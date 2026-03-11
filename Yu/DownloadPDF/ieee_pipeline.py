@@ -3,6 +3,8 @@ import os
 import re
 import sys
 import time
+import shutil
+import tempfile
 from pathlib import Path
 from urllib.parse import urlparse, parse_qs
 
@@ -86,20 +88,35 @@ def preview_config_and_query(cfg, query: str):
 
 
 # =========================================================
-# 2) 浏览器启动（持久化 profile）
+# 2) 浏览器启动（每次运行使用全新临时 profile）
 # =========================================================
 def ensure_dirs(cfg):
-    cfg.PROFILE_DIR.mkdir(parents=True, exist_ok=True)
+    cfg.TEMP_PROFILE_PARENT.mkdir(parents=True, exist_ok=True)
     cfg.BASE_DIR.mkdir(parents=True, exist_ok=True)
     cfg.PDF_DIR.mkdir(parents=True, exist_ok=True)
 
 
-def start_driver_persistent(profile_dir: Path, headless=False):
+def start_driver_fresh(headless=False, temp_profile_parent: Path = None):
+    """
+    每次运行创建一个全新的临时 Chrome profile，
+    从而强制用户重新登录，不复用历史 cookie。
+    """
+    if temp_profile_parent is None:
+        temp_profile_parent = Path("./tmp_profiles").resolve()
+
+    temp_profile_parent.mkdir(parents=True, exist_ok=True)
+
+    temp_profile_dir = Path(
+        tempfile.mkdtemp(prefix="ieee_profile_", dir=str(temp_profile_parent))
+    ).resolve()
+
     opts = Options()
     if headless:
         opts.add_argument("--headless=new")
 
-    opts.add_argument(f"--user-data-dir={profile_dir}")
+    # 每次运行都用新的临时 profile
+    opts.add_argument(f"--user-data-dir={temp_profile_dir}")
+
     opts.add_argument("--start-maximized")
     opts.add_argument("--disable-blink-features=AutomationControlled")
     opts.add_argument("--no-sandbox")
@@ -127,7 +144,7 @@ def start_driver_persistent(profile_dir: Path, headless=False):
             )
         }
     )
-    return driver
+    return driver, temp_profile_dir
 
 
 # =========================================================
@@ -501,13 +518,18 @@ def main():
     }
 
     driver = None
+    temp_profile_dir = None
+
     try:
-        driver = start_driver_persistent(cfg.PROFILE_DIR, headless=cfg.HEADLESS)
+        driver, temp_profile_dir = start_driver_fresh(
+            headless=cfg.HEADLESS,
+            temp_profile_parent=cfg.TEMP_PROFILE_PARENT
+        )
         driver.get(cfg.IEEE_HOME_URL)
         time.sleep(3)
 
-        print("\n✅ Chrome 已用持久化 profile 启动：", cfg.PROFILE_DIR)
-        print("👉 如果这是第一次，请手动完成学校/机构登录一次；后续一般会自动保持。")
+        print("\n✅ Chrome 已用【临时 profile】启动：", temp_profile_dir)
+        print("👉 本次运行必须手动完成登录；脚本结束后该登录态不会保留。")
 
         session = build_session_from_driver(driver)
         print("✅ session ready, cookies:", len(driver.get_cookies()))
@@ -560,6 +582,13 @@ def main():
                 driver.quit()
             except Exception:
                 pass
+
+        if temp_profile_dir is not None and Path(temp_profile_dir).exists():
+            try:
+                shutil.rmtree(temp_profile_dir, ignore_errors=True)
+                print(f"🧹 已删除临时 profile: {temp_profile_dir}")
+            except Exception as e:
+                print(f"⚠️ 删除临时 profile 失败: {temp_profile_dir}, error={e}")
 
 
 if __name__ == "__main__":

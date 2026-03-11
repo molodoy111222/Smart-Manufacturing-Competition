@@ -22,7 +22,6 @@ class Config:
     ])
 
     CONTROL_TERMS: list = field(default_factory=lambda: [
-
         "course keeping",
         "heading control",
         "yaw control",
@@ -42,7 +41,6 @@ class Config:
     METHOD_TERMS: list = field(default_factory=lambda: [
         "Mamdani",
         "Takagi-Sugeno",
-
         "disturbance observer",
         "wave disturbance",
         "wind disturbance",
@@ -72,7 +70,9 @@ class Config:
     # 3) 浏览器配置
     # =========================
     HEADLESS: bool = False
-    PROFILE_DIR: Path = Path("./ieee_profile").resolve()
+
+    # 不再使用固定 profile；改成临时 profile 的父目录
+    TEMP_PROFILE_PARENT: Path = Path("./tmp_profiles").resolve()
 
     # =========================
     # 4) 输出目录配置
