@@ -1,0 +1,11 @@
+{
+  "query_text": "(USV OR \"unmanned surface vessel\" OR \"unmanned surface vehicle\" OR \"uncrewed surface vessel\" OR \"autonomous surface vessel\" OR \"surface vessel\" OR \"surface vehicle\" OR \"marine surface vehicle\" OR \"marine craft\" OR \"surface craft\" OR \"robotic surface vessel\") AND ((\"course keeping\" OR \"heading control\" OR \"yaw control\" OR \"heading tracking\" OR \"trajectory tracking\" OR \"path following\" OR \"line-of-sight guidance\" OR \"LOS guidance\" OR \"station keeping\" OR \"dynamic positioning\" OR \"formation control\" OR \"cooperative control\" OR \"collision avoidance\" OR \"path planning\") AND (Mamdani OR Takagi-Sugeno OR \"disturbance observer\" OR \"wave disturbance\" OR \"wind disturbance\" OR \"ocean current\" OR \"time delay\" OR \"communication delay\" OR \"sensor noise\" OR \"GPS error\"))",
+  "max_items": 40,
+  "rows_per_page": 25,
+  "sleep_s": 0.8,
+  "start_year": 2023,
+  "end_year": 2026,
+  "sort_by": "citationCount",
+  "sort_desc": true,
+  "top_n_after_sort": 100
+}
