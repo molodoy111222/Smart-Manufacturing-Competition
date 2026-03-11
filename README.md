@@ -10,6 +10,9 @@ git push origin main
 git pull --rebase origin main
 
 激活conda:
+第一次使用:
 conda env create -f environment.yml
+后续使用:
+conda env update -f environment.yml --prune
 conda activate env
 
