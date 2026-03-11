@@ -7,4 +7,4 @@ git commit -m "remove python files and add team folders"
 git push origin main
 
 每次开发前记得拉取仓库:
-git pull origin main
+git pull --rebase origin main
