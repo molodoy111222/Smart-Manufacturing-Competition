@@ -1,0 +1,27 @@
+(Chapter 12) 
+
+ž Experimental scenarios run (Chapter 10) 
+
+ž Results of experiments (associated with each scenario) (Chapter 10) 
+
+ž Final report (Section 11.2.1) 
+
+ž Project review (Section 11.3.3) 
+
+It is good practice to keep a record of all the experimental scenarios run and of the results associated with them. Again, the separation of the experimental factors and the results from the model code aids this process, since this information can be stored in a series of appropriately named files. Ulgen (1991) describes how the Production Modeling Corporation ensure simulation projects are properly managed by defining various documents that must be generated at each stage. 
+
+The final form of documentation is for the users of a model. This is only required if the model is to be handed over to a user for experimentation. Such documentation should include: 
+
+ž The project specification: providing background to the project and the conceptual model. 
+
+ž Input data: interpretation and sources of data. 
+
+ž Experimental factors: their meaning, range and how to change them. 
+
+ž Guide to running the model. 
+
+ž Results: accessing and interpreting results. 
+
+Much of this can be extracted from the model and project documentation. 
+
+The lists above are only a guide to the documents that might be required for documenting the model and the project, and providing help for the users of a model. It is not always necessary to document a model to this extent. In Section 13.2 different model types are described. If a model is to be thrown away after use then the need for model documentation is much reduced. It merely needs to be enough for the lifetime of the simulation project, providing the modeller with a record of the model and giving the clients and users sufficient confidence in the wo

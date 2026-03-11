@@ -1,0 +1,7 @@
+fa45-4ff9-bf25-e7c24c101d06/d53d11e116ff416444697fe91ef2769dd5692e78acc812ad371814dcdcd9df50.jpg)
+
+Figure 9.2 Example of Steady-State Output: Daily Throughput from a Production Line.
+
+feed through the system and eventually they begin to be output. As a result the throughput recorded in the model starts at a low level and gradually builds up to its steady-state level. This period in the simulation run is known as the initial transient because it occurs at the start of a run (initial) and because the distribution of the output is constantly changing (transient). The output data obtained during the initial transient are obviously unrealistic: most production facilities do not start without any work-in-progress on a Monday morning! The inclusion of such data would bias the results obtain from the simulation (initialization bias). Therefore, these data should normally be ignored and only the steady-state data should be accounted for. 
+
+Although steady-state output is described with respect to non-terminating simulations, it is possible that a terminating simulation may also reach a steady state, particularly if the termination point implies a long run-length. Similarly, the output from a non-terminating simulation may not reach a steady state.

@@ -1,0 +1,29 @@
+# References
+
+Banks, J., Carson, J.S. and Nelson, B.L. (1996) Discrete-Event System Simulation, 2nd edn. Upper Saddle River, NJ: Prentice-Hall. 
+
+Brooks, R.J. and Tobias, A.M. (1996) ‘‘Choosing the best model: level of detail, complexity and model performance’’. Mathematical and Computer Modelling, 24(4), 1–14. 
+
+Checkland, P. (1981) Systems Thinking, Systems Practice. Chichester, UK: Wiley. 
+
+Clark, D.N. (1999) ‘‘Strategic level MS/OR tool usage in the United Kingdom and New Zealand: a comparative survey’’. Asia-Pacific Journal of Operational Research, 16(1), 35–51. 
+
+Coyle, R.G. (1996) System Dynamics Modelling: A Practical Approach. London: Chapman & Hall. 
+
+Fildes, R. and Ranyard, J.C (1997). ‘‘Success and survival of operational research groups – a review’’. Journal of the Operational Research Society, 48(4), 336–360. 
+
+Gell-Mann, M. (1994) The Quark and the Jaguar: Adventures in the Simple and the Complex. London: Abacus. 
+
+Gogg, T. and Mott, J. (1992) Improve Quality and Productivity with Simulation. Palos Verdes Pnsl., CA: JMI Consulting Group. 
+
+Jeffrey, P. and Seaton, R. (1995) ‘‘The use of operational research tools: a survey of operational research practitioners in the UK’’. Journal of the Operational Research Society, 46(7), 797–808. 
+
+Law, A.M. and Kelton, W.D. (2000) Simulation Modeling and Analysis, 3rd edn. New York: McGraw-Hill. 
+
+Pidd, M. (1998) Computer Simulation in Management Science, 4th edn. Chichester, UK: Wiley. 
+
+Pidd, M. (2003) Tools for Thinking: Modelling in Management Science, 2nd edn. Chichester, UK: Wiley. 
+
+Robinson, S. and Higton, N. (1995) ‘‘Computer simulation for quality and reliability engineering’’. Quality and Reliability Engineering International, 11, 371–377. 
+
+Senge, P.M. (1990) The Fifth Discipline: The Art and Practice of th

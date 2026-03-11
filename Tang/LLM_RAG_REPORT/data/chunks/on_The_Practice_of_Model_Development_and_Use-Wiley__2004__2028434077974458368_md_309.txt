@@ -1,0 +1,3 @@
+up Period: Time-Series of Mean Result from Five Replications with the User Help Desk Model.
+
+particularly noisy, subtle patterns in the data may go unnoticed. I have seen time-series output that looks as though it is in steady state, but more detailed analysis reveals a trend in the data and that the warm-up period needs to be somewhat longer than originally thought.

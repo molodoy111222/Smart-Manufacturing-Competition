@@ -1,0 +1,5 @@
+# Searching factor/level combinations efficiently
+
+The model user should identify factor changes that have the greatest impact in improving the simulation result or moving the simulation result towards the desired target. The user can then concentrate on continuing to change those experimental factors in the direction that gives the improvement. For instance, if the addition of service personnel leads to the greatest improvement, then further service personnel could be added. 
+
+In taking this approach, the model user must be aware of potential interaction effects that occur if multiple factors are changed at the same time and of the need for differences that are practically as well as statistically significant. A further concern is identifying a scenario that appears optimal when a wider search would reveal a better result. This can only be tackled by jumping to quite different factor/level combinations to see if there is a significant improvement.

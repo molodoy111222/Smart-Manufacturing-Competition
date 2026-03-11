@@ -1,0 +1,3 @@
+# 2.2.4 Summary: modelling the progress of time
+
+Three approaches for modelling the progress of time are described above: time-slicing, discrete-event simulation and continuous simulation. The main focus of this book is on discrete-event simulation. This approach is embodied in a variety of commercial simulation software packages (Chapter 3).

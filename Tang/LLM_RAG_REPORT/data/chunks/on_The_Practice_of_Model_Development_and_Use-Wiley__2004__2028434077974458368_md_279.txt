@@ -1,0 +1,9 @@
+.</td></tr><tr><td>.</td><td>.</td><td>.</td></tr><tr><td>.</td><td>.</td><td>.</td></tr></table>
+
+Suppose that instead of using different streams of random numbers for each of the service points we break our rule and use the same stream for each (the stream in Table 8.1). The resulting service times at each service point are shown in Table 8.2. 
+
+A second experiment is run, but this time with only two service points. The resulting service times are shown in Table 8.3. What can be seen is that not only has the number of service points changed between the two simulation runs, but also the service times sampled at each service point. In other words, the random sampling has not been replicated exactly from one experiment to another. Therefore, the results of the two experiments cannot be compared directly, at least in terms of the effect of a change in the number of service points. This problem would not have occurred, however, had different pseudo random number streams been used to sample service times at each of the service points. The removal of service point 3 would not have affected the service times sampled at service points 1 and 2. As a result, any difference in the results from the two experiments could be attributed purely to the change in the number of service points. 
+
+Table 8.2 Service Times at the Three Service Points Assuming the same Stream of Random Numbers is used for Sampling Times at Each.
+
+<table><tr><td rowspan="2">Service number</td><td colspan="3">Service time (min)</td></tr><tr><td>Service point 1</td><td>Service point 2</td><td>Service point 3</td></tr><tr><td>1</td><td>2.29</td><td>4.36</td><td>1.66</td></tr><tr><td>2</td><td>5.08</td><td>5.79</td><td>3.38</td></tr><tr><td>3</td><td>2.46</td><td>5.63</td><td>6.08</td></tr><tr><td>4</td><td>4.05</

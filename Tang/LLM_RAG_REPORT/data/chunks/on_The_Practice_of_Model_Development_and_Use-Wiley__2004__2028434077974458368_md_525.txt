@@ -1,0 +1,11 @@
+# Assumptions
+
+ž Conveyor breakdowns are infrequent, therefore they are not modelled. 
+
+ž The plant works continuously for 5 days a week, therefore no shifts are modelled. 
+
+ž No work, including repair to machines, takes place over a weekend. 
+
+ž Capacity of final test and OP70 is sufficient. 
+
+ž Machine repair is the priority task for maintenance staff.

@@ -1,0 +1,8 @@
+pha / 2}}{d \bar {X}}\right) ^ {2}
+$$
+
+where: 
+
+$d \ =$ the percentage deviation of the confidence interval about the mean 
+
+By performing some initial replications (say five to ten) to estimate S and ${ \overline { { X } } } .$ , the number of replications required to achieve a specified percentage deviation $( d )$ can be determined. The accuracy of this method depends, of course, on the accuracy with which S and $\overline { { X } }$ are estimated from the initial replications. For more details on this approach see Banks et al. (2001) and Law and Kelton (2000).

@@ -1,0 +1,29 @@
+# References
+
+Balci, O. and Nance, R.E. (1985) ‘‘Formulated problem verification as an explicit requirement of model credibility’’. Simulation, 45(2), 76–86. 
+
+Checkland, P.B. (1981) Systems Thinking, Systems Practice. Chichester, UK: Wiley. 
+
+Courtois, P.J. (1985) ‘‘On time and space decomposition of complex structures’’. Communications of the ACM, 28(6), 590–603. 
+
+Eden, C. and Ackermann, F. (2001) ‘‘SODA– the principles’’. In Rational Analysis for a Problematic World Revisited, 2nd edn. (Rosenhead, J.V. and Mingers, J., eds), Chichester, UK: Wiley, pp. 21–41. 
+
+Ehrenberg, A. (1999) ‘‘What we can and cannot get from graphs, and why’’. Journal of Targeting, Measurement and Analysis for Marketing, 8(2), 113–134. 
+
+Gass, S.I. (1977) ‘‘Evaluation of complex models’’. Computers and Operations Research, 4, 27–35. 
+
+Innis, G. and Rexstad, E. (1983) ‘‘Simulation model simplification techniques’’. Simulation, 41(1), 7–15. 
+
+Lehaney, B. and Paul, R.J. (1996) ‘‘The use of soft systems methodology in the development of a simulation of out-patient services at Watford General Hospital’’. Journal of the Operational Research Society, 47(7), 864–870. 
+
+Morris, W.T. (1967) ‘‘On the art of modeling’’. Management Science, 13(12), B707–717. 
+
+Pidd, M. (1999) ‘‘Just modeling through: a rough guide to modeling’’. Interfaces, 29(2), 118–132. 
+
+Powell. S.G. (1995) ‘‘Six key modeling heuristics’’. Interfaces, 25(4), 114–125. 
+
+Robinson, S. (1994) ‘‘Simulation projects: building the right conceptual model’’. Industrial Engineering, 26(9), 34–36. 
+
+Robinson, S. (1998) ‘‘Measuring service quality in the process of delivering a simulation study: the customer’s perspective’’. International Transactions in Operational Research, 5(5), 357–374. 
+
+Robinson, S. and Pidd, M. (1998) ‘‘Provider and custome

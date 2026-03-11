@@ -1,0 +1,19 @@
+# Visual checks
+
+The visual display of the model proves to be a powerful aid for verification and validation. By running the model and watching how each element behaves both the logic of the model and the behaviour against the real world can be checked. Various ideas aid this approach: 
+
+ž Stepping through the model event by event. 
+
+ž Stopping the model, predicting what will happen next, running the model on and checking what happens. 
+
+ž Interactively setting up conditions to force certain events to take place. 
+
+ž Creating extreme conditions, such as a very high arrival rate, to determine whether the model behaves as expected. 
+
+ž Isolating areas of the model so it runs faster, reducing the time to perform thorough verification and validation. 
+
+ž Explaining the model as it runs to those knowledgeable about the real system in order to gain their opinion. 
+
+ž Tracing the progress of an item through the model. 
+
+It is useful simply to watch a model running for a period of time. In so doing a lot can be learnt about the behaviour of the simulation. It is also useful to demonstrate the model, formally and informally, to those who have a detailed knowledge of the system. Not only does this enable them to identify any shortcomings in the model, but by involving them this should increase the credibility of the work (assuming that not too many errors are found!).

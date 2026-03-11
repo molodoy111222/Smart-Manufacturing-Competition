@@ -1,0 +1,5 @@
+/td><td>Customer arrives</td></tr><tr><td></td><td>Operator 2 starts service</td></tr></table>
+
+time. To illustrate this point, the call centre simulation is summarized as a discrete-event simulation in Table 2.2. 
+
+Table 2.2 has been created by simply identifying the events in Table 2.1. This obviously requires a time-slicing simulation to be carried out first. It is normal, however, to perform the discrete-event simulation directly. A number of mechanisms have been proposed for carrying out discrete-event simulation, among them are the event-based, activity-based, process-based and three-phase approaches. For a detailed discussion on these see Pidd (1998). In order to develop an understanding of discrete-event simulation, the three-phase approach is described here (Tocher 1963). This approach is used by a number of commercial simulation software packages, but this is not to say that the other mechanisms are not in common use within commercial software as well. From the software user’s perspective, however, the specifics of the underlying simulation method are generally hidden.

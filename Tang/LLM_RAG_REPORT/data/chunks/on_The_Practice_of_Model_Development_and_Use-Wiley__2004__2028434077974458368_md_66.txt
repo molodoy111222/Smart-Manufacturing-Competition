@@ -1,0 +1,9 @@
+d><td>Oper. 2</td></tr><tr><td>B</td><td>Empty</td><td>Idle</td><td>X3</td><td>Idle</td><td>Empty</td><td>Y1</td></tr><tr><td>C</td><td>Empty</td><td>Idle</td><td>Empty</td><td>X3</td><td>Empty</td><td>Y1</td></tr><tr><td colspan="5">Event List</td><td colspan="2">Results</td></tr><tr><td>Event</td><td>Time</td><td></td><td></td><td></td><td colspan="2">Work complete</td></tr><tr><td>B5</td><td>18</td><td></td><td></td><td></td><td>X</td><td>2</td></tr><tr><td>B2</td><td>20</td><td></td><td></td><td></td><td>Y</td><td>0</td></tr><tr><td>B1</td><td>20</td><td></td><td></td><td></td><td></td><td></td></tr><tr><td>B4</td><td>20</td><td></td><td></td><td></td><td></td><td></td></tr></table>
+
+entering the C-phase, event C1 is executed. Call X1 is moved to the router and the router is scheduled to complete at time 6 minutes (event B3). No further C-events can be executed. 
+
+Returning to the A-phase, the clock is advanced to time 6 minutes and event B3 is executed in the B-phase. As a result, call X1 is transferred to the operator 1 queue 
+
+Table 2.13 Call Centre Simulation: Clock $= 1 8$ (Event B5).
+
+<table><tr><td colspan="7">Model Status</td></tr><tr><td>Phase</td><td>Router queue</td><td>Router</td><td>Oper. 1 queue</td><td>Oper. 1</td><td>Oper. 2 queue</td><td>Oper. 2</td></tr><tr><td>B</td><td>Empty</td><td>Idle</td><td>Empty</td><td>X3</td><td>Empty</td><td>Idle</td></tr><tr><td>C</td><td>Empty</td><td>Idle</td><td>Empty</td><td>X3</td><td>Empty</td><td>Idle</td></tr><tr><td colspan="5">Event List</td><td colspan="2">Results</td></tr><tr><td>Event</td><td>Time</td><td></td><td></td><td></td><td colspan="2">Work complete</td></tr><tr><td>B2</td><td>20</td><td></td><td></td><td></td><td>X</td><td>2</td></tr><tr><td>B1</td><td>20</td><td></td><td></td><td></td><td>Y</td><t

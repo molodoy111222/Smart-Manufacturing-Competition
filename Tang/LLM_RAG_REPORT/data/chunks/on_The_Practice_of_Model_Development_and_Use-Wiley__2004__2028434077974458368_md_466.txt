@@ -1,0 +1,21 @@
+# References
+
+Arthur, J.D. and Nance, R.E. (1996) ‘‘Independent verification and validation: a missing link in simulation methodology?’’ Proceedings of the 1996 Winter Simulation Conference (Charnes, J.M., Morrice, D.J., Brunner, D.T. and Swain, J.J., eds). Piscataway, NJ: IEEE, pp. 230 – 236. 
+
+Balci, O. (1985) Guidelines for Successful Simulation Studies. Technical Report TR-85-2, Department of Computer Science, Virginia Tech, Blacksburg, VA. 
+
+Balci, O. (1994) ‘‘Validation, verification, and testing techniques throughout the life cycle of a simulation study’’. Annals of Operations Research, 53, 121–173. 
+
+Balci, O. (1997) ‘‘Principles of simulation model validation, verification, and testing’’. Transactions of the Society for Computer Simulation, 14(1), 3–12. 
+
+Balci, O. (2001) ‘‘A methodology for certification of modeling and simulation applications’’. ACM Transactions on Modeling and Computer Simulation, 11(4), 352–377. 
+
+Balci, O., Adams, R.J., Myers, D.S. and Nance, R.E. (2002) A Collaborative Evaluation Environment for Credibility Assessment of Modeling and Simulation Applications. Proceedings of the 2002 Winter Simulation Conference (Yucesan, E., Chen, C.-H., Snowden, S.L. and Charnes, J.M., eds). Piscataway, NJ: IEEE; pp. 214–220. 
+
+Carson, J.S. (1986) ‘‘Convincing users of model’s validity is challenging aspect of modeler’s job’’. Industrial Engineering, 18(6), 74–85. 
+
+Checkland, P. (1981) Systems Thinking, Systems Practice. Chichester, UK: Wiley. 
+
+Cochran, J.K., Mackulak, G.T. and Savory, P.A. (1995) ‘‘Simulation project characteristics in industrial settings’’. Interfaces, 25(4), 104 – 113. 
+
+Davis, P.K. (1992) Generalizing concepts of verification, validation and accreditation (VV&A) for military simulation. R-4249-ACQ, October 1992, RAND, Santa Monica,

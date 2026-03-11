@@ -1,0 +1,3 @@
+at the use of common random numbers is working correctly and that it is appropriate to use a paired-t confidence interval. Since the confidence interval is a long way to the right of zero this gives a lot of confidence that the result from scenario 1 is greater than the result from scenario 2. Because the aim is to reduce the time in the system, scenario 2 is to be preferred. 
+
+A spreadsheet (CompareTwo.xls) is provided on the web site (www.wileyeurope.com/ go/robinson) that calculates a paired-t confidence interval from a series of replications with two scenarios. It also includes a check as to whether the variance is being reduced by the use of common random numbers.

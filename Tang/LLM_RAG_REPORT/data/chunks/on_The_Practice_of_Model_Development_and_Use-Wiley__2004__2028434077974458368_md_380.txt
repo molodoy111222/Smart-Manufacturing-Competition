@@ -1,0 +1,13 @@
+l level of confidence required is $9 5 \%$ (a significance level of five percent), then the individual significance levels need to be calculated at $5 / 4 = 1 . 2 5 \%$ . 
+
+The four intervals with $\alpha = 1 . 2 5 \%$ are given in Table 10.5. This clearly shows that scenarios 2, 3 and 5 are all significant improvements (the mean time in the system is less) over scenario 1. Meanwhile scenario 4 is not significantly different from scenario 1. If, instead of comparing each scenario to a base scenario, the model user wishes to compare every scenario to every other, then $c = s ( s - 1 ) / 2$ . In the example above there are, therefore, 10 $( 5 \times 4 / 2 )$ confidence intervals to be constructed. In this case, to obtain an overall confidence of $90 \%$ , the individual intervals have to be calculated at $1 \%$ significance. The resulting confidence intervals are shown in Table 10.6 and the conclusions in Table 10.7. 
+
+The use of the Bonferroni inequality is quite effective as long as the number of scenarios remains small. As the amount of scenarios increases, however, the number of confidence intervals can quickly become unmanageable, particularly if a full comparison of all scenarios is required. For instance, a full comparison of 10 scenarios requires 450 $1 0 \times 9 / 2 )$ intervals. 
+
+Table 10.4 User Help Desk Model: Results for Five Scenarios.
+
+<table><tr><td>Scenario</td><td>Mean time in the system</td></tr><tr><td>1</td><td>2333.59</td></tr><tr><td>2</td><td>2092.51</td></tr><tr><td>3</td><td>2010.46</td></tr><tr><td>4</td><td>2330.86</td></tr><tr><td>5</td><td>2083.28</td></tr></table>
+
+Table 10.5 Four Confidence Intervals Comparing Scenarios 2–5 to the Base (Scenario 1) for the User Help Desk Model (Overall Confidence $= 9 5 \%$ ).
+
+<table><tr><td rowspan="2">

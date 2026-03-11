@@ -1,0 +1,9 @@
+the process of delivering a simulation study: the customer’s perspective’’. International Transactions in Operational Research, 5(5), 357–374. 
+
+Robinson, S. and Pidd, M. (1998) ‘‘Provider and customer expectations of successful simulation projects’’. Journal of the Operational Research Society, 49(3), 200–209. 
+
+Sterman, J.D. (2000) Business Dynamics: Systems Thinking and Modeling for a Complex World. New York: Irwin/McGraw-Hill. 
+
+Yin, H.Y. and Zhou, Z.N. (1989) ‘‘Simplification techniques of simulation models’’. Proceedings of Beijing International Conference on System Simulation and Scientific Computing, Chinese Association for System Simulation, Beijing pp. 782–786. 
+
+Zeigler, B.P. (1976) Theory of Modelling and Simulation. Chichester, UK: Wiley.

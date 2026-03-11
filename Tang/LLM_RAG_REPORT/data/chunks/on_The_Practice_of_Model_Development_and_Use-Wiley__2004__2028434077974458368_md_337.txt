@@ -1,0 +1,17 @@
+# 9.6.3 Performing a single long run
+
+If, instead of using multiple replications, a single long run is to be performed an appropriate length of run needs to be determined. Robinson (1995) describes a graphical method for determining the run-length of a single long run with the aim of ensuring that the results are sufficiently accurate. 
+
+Initially, three replications are performed with the model. These should be run for longer than the anticipated run-length. An initial estimate could be made using Banks et al.’s (2001) rule of thumb that the run-length should be at least 10 times the length of the warm-up period (Section 9.6.1). Time-series data are generated for the key output data and then cumulative means are calculated for each of the replications. The cumulative means are plotted on a graph. As the run-length increases, it is expected that the cumulative means of the three replications will converge. If the replications were run for an infinite period, they would produce exactly the same result! The level of convergence is calculated as follows: 
+
+$$
+C _ {i} = \frac {\operatorname {M a x} (\overline {{Y}} _ {i 1} , \overline {{Y}} _ {i 2} , \overline {{Y}} _ {i 3}) - \operatorname {M i n} (\overline {{Y}} _ {i 1} , \overline {{Y}} _ {i 2} , \overline {{Y}} _ {i 3})}{\operatorname {M i n} (\overline {{Y}} _ {i 1} , \overline {{Y}} _ {i 2} , \overline {{Y}} _ {i 3})}
+$$
+
+where: 
+
+$$
+\begin{array}{l} C _ {i} = \text {c o n v e r g e n c e a t p e r i o d} i \\ \overline {{Y}} _ {i j} = \text {c u m u l a t i v e m e a n o f o u t p u t d a t a} i \\ \end{array}
+$$
+
+The run-length is selected as the point where the convergence is seen as acceptable. This might typically be at a level of less than $5 \%$ . Because of variations in the output data the convergence may te

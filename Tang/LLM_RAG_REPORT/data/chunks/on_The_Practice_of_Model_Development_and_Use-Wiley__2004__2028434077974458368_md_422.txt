@@ -1,0 +1,3 @@
+# 11.3 Implementation and Simulation Project Success
+
+For most modellers there is a certain satisfaction in seeing the findings from a simulation study being implemented. From time to time I drive past factories or visit retail outlets and proudly explain to my family how I have helped to design and improve their operations. On the other hand, it is always a disappointment when the results are apparently ignored. It is not surprising, therefore, that a number of studies have focused on implementation and closely allied to this simulation project success. Here this work is classified under three headings: defining simulation project success, achieving simulation project success and measuring simulation project success.

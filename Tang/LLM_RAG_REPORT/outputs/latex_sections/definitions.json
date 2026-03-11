@@ -1,0 +1,50 @@
+{
+  "defined_terms": [
+    "变异性",
+    "互联性",
+    "复杂性",
+    "在制品",
+    "交付周期",
+    "瓶颈",
+    "晶圆批次 (Lot)",
+    "正常运行时间 (TTF)",
+    "维修时间 (TTR)",
+    "设备利用率",
+    "基准场景 (Baseline)",
+    "瓶颈验证场景 (Bottleneck Verification)",
+    "策略比较场景 (Policy Comparison)",
+    "策略A (批量优化)",
+    "策略B (维护策略改进)",
+    "策略C (投料策略协同)"
+  ],
+  "defined_symbols": [
+    "t",
+    "λ",
+    "T_process",
+    "μ",
+    "σ",
+    "T_total",
+    "T_queue,i",
+    "T_process,i",
+    "T_failure,i",
+    "T_{total}",
+    "T_{queue,i}",
+    "System_WIP",
+    "WIP_Cap",
+    "Release_New_Lot",
+    "U_i",
+    "L_{q,i}",
+    "\\lambda_{out}",
+    "T_{queue, etching}",
+    "\\mu_{etching}",
+    "T_{process, etching}"
+  ],
+  "defined_rules": [
+    "批处理规则（满批才加工）",
+    "Release_New_Lot = (System_WIP < WIP_Cap)",
+    "满批才加工",
+    "该设备前队列持续为正或增长趋势显著",
+    "该设备利用率接近100%且其状态主要为“加工”而非“故障”或“等待”",
+    "局部减缓该设备的加工速率会导致系统吞吐量 \\lambda_{out} 下降"
+  ]
+}

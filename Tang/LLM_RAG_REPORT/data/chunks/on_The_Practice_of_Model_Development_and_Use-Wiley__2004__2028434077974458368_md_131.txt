@@ -1,0 +1,9 @@
+me if there are only a limited number of alternatives to consider. On the other hand, it may require a large amount of effort if many scenarios are under consideration (Section 10.2.2). As a rough estimate it is useful to think in terms of a one third split between conceptual modelling (including data collection and analysis), model coding and experimentation, bearing in mind that each of these processes is regularly revisited during the life of a project. In stating this, the need for verification and validation is included as part of the time devoted to each process. Model coding, therefore, 
+
+![image](https://cdn-mineru.openxlab.org.cn/result/2026-03-02/384d0524-fa45-4ff9-bf25-e7c24c101d06/0c9f37fc2aabeb5faa82d4ff61700ca5e533c14f04e043f161d01212a04d2d8f.jpg)
+
+Figure 4.3 Average Time for Simulation Studies in Industrial Settings (Source: Cochran et al. 1995).
+
+may be as little as $20 \%$ of the total time required for the simulation project. Implementation is not included in this split because it is often treated as a separate project that stems from the simulation study. 
+
+A common error in estimating the duration of a simulation study is to concentrate solely on the model coding phase. As a result, not enough time is devoted to planning the model and obtaining and analysing the data. Experimentation also becomes something of an afterthought, rushed at the end of the study without obtaining the maximum benefit from the model.

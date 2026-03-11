@@ -1,0 +1,5 @@
+# 11.2.3 Implementation as learning
+
+The modeller, model user and clients all gain an improved understanding of the real world not just from the results of the simulation experiments, but from the whole process of developing and using the simulation model (Section 1.3.2). This learning is often much wider than the direct focus of the simulation study. It is for this reason that the outcome of a simulation study is described not just as solutions to the problem being tackled, but also as an improved understanding (Section 4.2). 
+
+Because this learning is normally intangible rather than explicit, it cannot be identified directly. As a result there is no formal process for implementation. It does, however, lead to a change in management attitudes, beliefs and behaviours. Argyris (1999) describes this as double-loop learning. The importance of such learning, albeit informal and difficult to identify, should not be underestimated. It is a strong argument for keeping the clients involved throughout the modelling process in order to maximize their potential for learning.

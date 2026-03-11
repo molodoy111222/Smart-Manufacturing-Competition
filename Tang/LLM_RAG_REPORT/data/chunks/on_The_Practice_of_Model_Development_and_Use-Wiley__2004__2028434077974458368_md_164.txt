@@ -1,0 +1,7 @@
+# Component list
+
+This provides a list of the components in the model with some description of the detail included for each. Table 5.1 provides an example for the single server queue. Another example can be found in Section 6.2.4. Although this approach is very simple, it does not provide a visual representation of the conceptual model and it is difficult to capture complex logic and the process flow. 
+
+Table 5.1 Component List for Single Server Queue.
+
+<table><tr><td>Component</td><td>Detail</td></tr><tr><td>Customers</td><td>Time between arrivals (distribution)</td></tr><tr><td>Queue</td><td>Capacity</td></tr><tr><td>Service desk</td><td>Service time (distribution)</td></tr></table>

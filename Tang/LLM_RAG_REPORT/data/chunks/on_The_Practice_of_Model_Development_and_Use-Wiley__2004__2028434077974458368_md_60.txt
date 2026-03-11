@@ -1,0 +1,5 @@
+he time of the next event. In the B-phase all B-events due at the clock time are executed. In the C-phase all C-events are attempted and those for which the conditions are met are executed. Since the successful execution of a C-event may mean that another C-event can now be executed, the simulation continues to attempt C-events until no further events can be executed. The simulation then returns to the A-phase unless it is deemed that the simulation is complete. Typically a simulation is run for a predetermined run-length or possibly a set number of arrivals (Section 9.6). 
+
+![image](https://cdn-mineru.openxlab.org.cn/result/2026-03-02/384d0524-fa45-4ff9-bf25-e7c24c101d06/a7bca833f96d1b626c02a5dc6604f504accf8a3aca3e8df74c501d3c2e68f6e6.jpg)
+
+Figure 2.3 The Three-Phase Simulation Approach.

@@ -1,0 +1,21 @@
+# A1.7 Conclusions and Recommendations
+
+Under expected levels of demand, Wardeon require either six information lines and eight ticket sales lines, or eight information lines and six ticket sales lines. The model predicts that the performance of the system is indifferent between the two options. 
+
+The model predicts that the maximum capacity of the system (with eight information lines and eight ticket lines) is reached when demand is about $20 \%$ higher than currently predicted. Further expansion in demand would require additional resources if performance objectives are still to be met. 
+
+![image](https://cdn-mineru.openxlab.org.cn/result/2026-03-02/384d0524-fa45-4ff9-bf25-e7c24c101d06/910644463b5649a400c3b16636e8fb47c63e0e538933444b566d6e7cab37086b.jpg)
+
+Figure A1.7 Sensitivity Analysis on Increased Arrivals: Mean and $9 5 \%$ Confidence Intervals for Percentage of Lost Calls.
+
+![image](https://cdn-mineru.openxlab.org.cn/result/2026-03-02/384d0524-fa45-4ff9-bf25-e7c24c101d06/5923b29e28e13cc8e7ef012cc1d7f1381f0149321d79a10dac9c4e3612021fd1.jpg)
+
+Figure A1.8 Sensitivity Analysis on Increased Arrivals: Mean and $9 5 \%$ Confidence Intervals for Percentage of Calls with Total Waiting Time of less than 2 Minutes.
+
+![image](https://cdn-mineru.openxlab.org.cn/result/2026-03-02/384d0524-fa45-4ff9-bf25-e7c24c101d06/eb6b22a122ad46e11e01c53df10e6c78b86dd64a2c2f1fb7bf8678c5e7b14aaa.jpg)
+
+Figure A1.9 Sensitivity Analysis on Increased Arrivals: Mean and $9 5 \%$ Confidence Intervals for Mean Total Waiting Time.
+
+In the light of these findings it is recommended that: 
+
+ž The system is set up with at least either six/eight or eight/six information and ticket sales lines respectively.

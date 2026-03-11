@@ -1,0 +1,25 @@
+’. Interfaces, 25(4), 104 – 113. 
+
+Davis, P.K. (1992) Generalizing concepts of verification, validation and accreditation (VV&A) for military simulation. R-4249-ACQ, October 1992, RAND, Santa Monica, CA. 
+
+Fossett, C.A., Harrison, D., Weintrob, H. and Gass, S.I. (1991) ‘‘An assessment procedure for simulation models: a case study’’. Operations Research, 39(5), 710–723. 
+
+Gass, S.I. (1977) ‘‘Evaluation of complex models’’. Computers and Operations Research, 4, 27–35. 
+
+Gass, S.I. (1983) ‘‘Decision-aiding models: validation, assessment, and related issues for policy analysis’’. Operations Research, 31(4), 603–631. 
+
+Gass, S.I. (1993) ‘‘Model accreditation: a rationale and process for determining a numerical rating’’. European Journal of Operational Research, 66, 250–258. 
+
+Gass, S.I. and Joel, L.S. (1981) ‘‘Concepts of model confidence’’. Computers and Operations Research, 8(4), 341–346. 
+
+Kleijnen, J.P.C. (1995) ‘‘Verification and validation of simulation models’’. European Journal of Operational Research, 82(1), 145–162. 
+
+Kleijnen, J.P.C., Bettonvil, B. and Groenendaal, W.V. (1998) ‘‘Validation of trace-driven simulation models: a novel regression test’’. Management Science, 44(6), 812–819. 
+
+Kleijnen, J.P.C., Cheng, R.C.H. and Bettonvil, B. (2001) ‘‘Validation of trace-driven simulation models: Bootstrap methods’’. Management Science, 47(11), 1533–1538. 
+
+Knepell, P.L. and Arangno, D.C. (1993) Simulation Validation: A Confidence Assessment Methodology. Monograph 3512–04. Los Alamitos, CA: IEEE Computer Society Press. 
+
+Landry, M., Malouin, J.L. and Oral, M. (1983) ‘‘Model validation in operations research’’. European Journal of Operational Research, 14(3), 207–220. 
+
+Montgomery, D.C. and Runger, G.C. (1994) Applied Statistics and Probability for Engineers. New York: W

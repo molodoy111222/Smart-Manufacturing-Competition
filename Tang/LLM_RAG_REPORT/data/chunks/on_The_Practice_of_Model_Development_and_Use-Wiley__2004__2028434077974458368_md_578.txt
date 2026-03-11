@@ -1,0 +1,123 @@
+l 64 
+
+batch experimentation 171–2 
+
+batch means methods for constructing confidence intervals 174–6 
+
+‘‘beer distribution game’’ 5 
+
+Belgium 204–5 
+
+beta distribution 289–90 
+
+bimodal distribution 109 
+
+binary decision 210 
+
+binomial distribution 104–5, 296–7 
+
+black-box modelling 88 
+
+black-box validation 211, 217–20 
+
+accuracy 92 
+
+comparison with other models 219 
+
+comparison with real system 217–19 
+
+and relation to white-box validation 220 
+
+Bonferroni inequality 180–82 
+
+bootstrapping 110 
+
+business 233–5 
+
+C++ 40 
+
+C events 17–18 
+
+case studies 
+
+Panorama Televisions 259–78 
+
+Wardeon Cinema 237–58 
+
+category A data 97 
+
+category B data 97 
+
+category C data 97–8 
+
+dealing with 98–9, 105 
+
+checking the code 216 
+
+chi-square test 115, 301–2 
+
+critical values for 301 – 2 
+
+choosing the best scenario(s) 183 
+
+clients 57 
+
+coding the model 128–33 
+
+separate data, code and results 129–30 
+
+use of pseudo random number streams 130–33 
+
+column charts 283 
+
+combinations 172 
+
+combinatorial complexity 5–6 
+
+common random numbers 133 
+
+communicating the conceptual model 69–74 
+
+representing the conceptual model 71–4 
+
+simulation project specification 69–71 
+
+communication 10, 39 
+
+comparing alternatives 172, 177–83 
+
+choosing the best scenario(s) 183 
+
+comparison of many scenarios 180–82 
+
+comparison of two scenarios 178–80 
+
+problem of combinations 172 
+
+and search experimentation 172 
+
+comparison of many scenarios 180–82 
+
+comparison to historic data 268–70 
+
+comparison of two scenarios 178–80 
+
+complexity 4–7, 68 
+
+component list 71 
+
+component reuse 229 
+
+comprehension 10 
+
+computer aided design 2, 96 
+
+computer generated random numbers 31–3 
+
+computer user help desk example 142–3 
+
+conceptual learning 170 
+
+conceptual model validation 210, 214–15 
+
+conceptual modelling

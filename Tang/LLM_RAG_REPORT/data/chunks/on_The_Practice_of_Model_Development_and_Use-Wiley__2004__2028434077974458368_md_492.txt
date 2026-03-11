@@ -1,0 +1,15 @@
+# Assumptions
+
+ž There are sufficient call router lines. 
+
+ž There is no requirement to increase the number of CSR lines. 
+
+ž The arrival pattern defined in 2-hour slots is sufficiently accurate. 
+
+ž Lost customers returning later are already accounted for in the arrival data, so do not need to be modelled explicitly. 
+
+ž Equipment failures occur rarely and so do not need to be modelled. 
+
+ž No attempt should be made to model individual customer behaviour (e.g. individual waiting time thresholds), since no data are available. Use a single threshold time for leaving queues. 
+
+ž Data obtained on call arrivals and the nature of calls from the previous telephone system at the Nottingham cinema is sufficiently accurate for predicting future demand.

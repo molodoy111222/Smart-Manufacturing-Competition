@@ -1,0 +1,11 @@
+lytic Hierarchy Process. New York: McGraw-Hill. 
+
+Schriber, T. (1974) Simulation Using GPSS. New York: Wiley. 
+
+Seila, A.F. (2002) ‘‘Spreadsheet simulation’’. Proceedings of the 2002 Winter Simulation Conference (Yucesan, E., Chen, C.-H., Snowden, S.L., Charnes, J.M., eds). IEEE, Piscataway, NJ, pp. 17–22. 
+
+Swain, J.J. (2001) ‘‘Power tools for visualization and decision-making’’. ORMS Today, 28(1), 52–63. 
+
+Van Breedman, A., Raes, J. and van de Velde, K. (1990) ‘‘Segmenting the simulation software market’’. OR Insight, 3(2), 9 – 13. 
+
+Winston, W.L. (1998) Financial Models Using Simulation and Optimization: A Step-by-Step Guide with Excel and Palisade’s Decisiontools Software. Newfield, NY: Palisade Corp.

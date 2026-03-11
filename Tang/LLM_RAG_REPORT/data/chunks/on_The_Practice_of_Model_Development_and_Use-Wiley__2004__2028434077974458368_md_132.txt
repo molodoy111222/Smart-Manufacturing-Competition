@@ -1,0 +1,17 @@
+# 4.4 The Simulation Project Team
+
+Simulation studies are not the effort of an individual modeller, but rely upon teamwork. Ormerod (2001) identifies the following roles in a typical operational research intervention: 
+
+ž The doers: the interveners 
+
+ž The done for: the clients 
+
+ž The done with: project team members 
+
+ž The done to: those interviewed 
+
+ž The done without: members of the organization and society who are not involved in the project, but are affected by it 
+
+Translating this into the specific context of a simulation study, a variety of roles are outlined in Table 4.1. It is important to note that these are roles rather than individuals. In other words, a person may take on more than one role, or many people may be required to share a single role. For instance, the modeller is often the project manager and the model user, in that he/she performs the experimentation. Sometimes the client and the modeller are the same person, if the client chooses to develop his/her own model. There may, however, be a number of people tasked with being data providers. Note that the model user appears twice in the list, first as a ‘‘done for’’ and second as a ‘‘doer’’. In the early part of the project the model user is effectively a client, since the model is being developed for his/her use. In the latter part he/she turns doer, using the model to provide information to the organization. All this means that the simulation project team may consist of anything from one person, playing many roles, to a larger group of up to 10 or more, playing single roles. The exact make-up of the project team depends on the nature and scale of the simulation project being performed. 
+
+The first three categories have direct involvement in the project team, while the latter two have little or no

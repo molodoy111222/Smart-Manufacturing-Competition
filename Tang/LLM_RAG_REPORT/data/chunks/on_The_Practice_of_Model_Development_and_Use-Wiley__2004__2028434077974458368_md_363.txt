@@ -1,0 +1,13 @@
+# The problem of combinations
+
+In performing simulation experiments it is quite common to find that there are a large number of scenarios to be considered (the solution space is large). This is especially true for search experimentation, but can also be true when comparing alternatives. Take, for instance, a simulation study of a manufacturing plant in which there are four experimental factors. Each factor can be given a number of different levels as follows: 
+
+ž Factor 1 cycle times: $- 2 0 \%$ , $- 1 0 \%$ , as is, $+ 1 0 \%$ , $+ 2 0 \%$ (5 levels) 
+
+ž Factor 2 buffer sizes: $- 5 0 \%$ , $- 2 5 \%$ , as is, $+ 2 5 \%$ , $+ 5 0 \%$ (5 levels) 
+
+ž Factor 3 machine efficiency: $8 5 \%$ , $90 \%$ , $9 5 \%$ (3 levels) 
+
+ž Factor 4 number of maintenance operators: 4, 5, 6, 7 (4 levels) 
+
+In total there are 300 scenarios $( 5 \times 5 \times 3 \times 4$ ). If five replications are performed with each scenario and each replication takes 30 minutes to run, then full experimentation would require 750 hours. That is about four and a half weeks! Bearing in mind that for many simulation studies these figures, particularly for total scenarios, would be quite conservative, it is obvious that full experimentation is often not possible. There are simply too many combinations of experimental factors and levels. Further to this, the situation is often made worse because the experimental factors do not take on discrete levels as suggested above, but they are in fact continuous variables. One of the key issues in (search) experimentation is reducing the number of scenarios to a manageable level. This is an issue that is discussed in Section 10.5.

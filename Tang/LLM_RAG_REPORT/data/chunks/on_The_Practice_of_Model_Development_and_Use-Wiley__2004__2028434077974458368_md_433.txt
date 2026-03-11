@@ -1,0 +1,9 @@
+# 12.2 What is Verification and Validation?
+
+Verification is the process of ensuring that the model design (conceptual model) has been transformed into a computer model with sufficient accuracy (Davis 1992). Validation, on the other hand, is the process of ensuring that the model is sufficiently accurate for the 
+
+purpose at hand (Carson 1986). Verification has quite a narrow definition and in many respects it can be seen as a subset of the wider issue of validation. 
+
+There are two key concepts in validation: the ideas of sufficient accuracy and models that are built for a specific purpose. By now it should be clear that no model is ever $100 \%$ accurate, indeed, a model is not meant to be completely accurate, but a simplified means for understanding and exploring reality (Pidd 2003). In verification and validation the aim is to ensure that the model is sufficiently accurate. Further, this accuracy is with reference to the purpose for which the model is to be used. As a consequence, the purpose, or objectives, of a model must be known before it can be validated. This purpose may have been determined at the start of the simulation study, being expressed through the objectives (Section 6.2.2), or it may be an alternative use for an existing model. Under this definition for validation it is possible to think in terms of absolute validity; a model is either sufficiently accurate for its purpose or it is not. In other words, validity is a binary decision with a conclusion of ‘‘yes’’ or ‘‘no’’. Proving this is a different matter, as is discussed in Section 12.3. 
+
+Validity and accuracy are related but separate concepts. While validity is a binary decision, accuracy is measured on a scale of zero to $100 \%$ . The relationship between the two concepts can be illustrated with

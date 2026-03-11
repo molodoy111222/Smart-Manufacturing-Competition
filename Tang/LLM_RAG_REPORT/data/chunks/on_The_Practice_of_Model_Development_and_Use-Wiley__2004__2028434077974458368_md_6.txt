@@ -1,0 +1,35 @@
+# CHAPTER 3
+
+Software for Simulation 37 
+
+3.1 Introduction 37 
+
+3.2 Visual interactive simulation 38 
+
+3.3 Simulation software . 39 
+
+3.3.1 Spreadsheets 39 
+
+3.3.2 Programming languages . . 40 
+
+3.3.3 Specialist simulation software 40 
+
+3.3.4 Comparing spreadsheets, programming languages and specialist simulation software . 41 
+
+3.4 Selection of simulation software . . 43 
+
+3.4.1 The process of software selection . . 43 
+
+3.4.2 Step 1: Establish the modelling requirements 44 
+
+3.4.3 Step 2: Survey and shortlist the software . . 44 
+
+3.4.4 Step 3: Establish evaluation criteria 44 
+
+3.4.5 Step 4: Evaluate the software in relation to the criteria . . . . 45 
+
+3.4.6 Step 5: Software selection . 46 
+
+3.5 Conclusion 47 
+
+References . 48

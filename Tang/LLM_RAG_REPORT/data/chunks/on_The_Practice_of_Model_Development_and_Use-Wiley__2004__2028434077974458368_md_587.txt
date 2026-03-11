@@ -1,0 +1,117 @@
+152–7 
+
+performing a single long run 159–62 
+
+variance reduction 157–8 
+
+numerical reports 279–82 
+
+cumulative total and percentage 279 
+
+mean average and standard deviation 280 
+
+median average and quartiles 280–82 
+
+minimum and maximum 282 
+
+modal average 282 
+
+statistical analysis 282 
+
+obtaining accurate results 54, 137–68, 248–9, 270–71 
+
+dealing with initialization bias 143 – 51 
+
+example model 142–3 
+
+issues in 141 – 2 
+
+key issue in simulation experimentation 137 
+
+nature of simulation models and output 137–41 
+
+selecting the number of replication and run-length 151–63 
+
+warm-up and initial conditions 143–51 
+
+obtaining data 96–100 
+
+data accuracy 99 
+
+data format 99–100 
+
+dealing with unobtainable (category C) data 98–9 
+
+obtaining sufficient output data 142 
+
+ongoing use models 228 
+
+operating systems 3 
+
+operational research applications 204–5 
+
+operations systems 3 
+
+optimization 183, 192–4 
+
+OR Insight 12 
+
+organizational change 231 
+
+organizational politics 204 
+
+ORMS Today 41 
+
+surveys 44 
+
+other approaches to experimental design 190 
+
+other modelling approaches 9 
+
+other types of distribution 300 
+
+other types of output 140 
+
+overconfidence 11 
+
+oversimplification 92 
+
+Panorama Televisions 259–78 
+
+conceptual modelling 259–64 
+
+experimentation 270–77 
+
+model coding 267 
+
+model data 265–7 
+
+recommendations 277–8 
+
+verification and validation 268–70 
+
+parameters 113–14 
+
+PDF see probability density function 
+
+Pearson type V distribution 300 
+
+Pearson type VI distribution 300 
+
+performance level 80 
+
+performing multiple replications 152–7 
+
+confidence interval method 154–6 
+
+further issues 156 – 7 
+
+graphical method 152–3 
+
+multiple replications and simulation software 157 
+
+rule of thumb 152 
+
+performing a single long run 159–62 
+
+further issues in select

@@ -1,0 +1,19 @@
+procedure above assumes that the same number of replications have been performed for both scenarios. Both Law and Kelton (2000) and Banks et al. (2001) discuss how confidence intervals for differences can be calculated when unequal numbers of replications have been performed. The confidence interval formula also assumes that common random numbers have been used for the two scenarios (Section 8.3.2). Goldsman and Nelson (1998) describe how a confidence interval can be calculated when common random numbers are not in use, or when they are not working properly (see also the formula in Section 12.4.4). It is noted in Section 8.3.2 that common random numbers are not always effective because changing a scenario may alter the pattern of random number usage. If common random numbers are working properly then it is expected that: 
+
+$$
+S _ {D} ^ {2} <   S _ {1} ^ {2} + S _ {2} ^ {2}
+$$
+
+where: 
+
+$\mathrm { S } _ { D } =$ standard deviation of the differences in the results from scenario 1 and 2 
+
+$\mathrm { S } _ { 1 } =$ standard deviation of the results from scenario 1 
+
+$\mathrm { S } _ { 2 } =$ standard deviation of the results from scenario 2 
+
+In other words, the variance $( \mathsf { S } ^ { 2 } )$ has been reduced. This test should be performed before going on to calculate a paired-t confidence interval. Note that the paired-t confidence 
+
+Table 10.3 Paired-t Confidence Interval for Two Scenarios from the User Help Desk Model.
+
+<table><tr><td>Replication</td><td>Scenario 1: mean time in system</td><td>Scenario 2: mean time in system</td><td>Difference (S1 - S2)</td></tr><tr><td>1</td><td>2484.72</td><td>2120.00</td><td>364.72</td></tr><tr><td>2</td><td>2354.64</td><td>2085.46</td><td>269.18</td></tr><tr><td>3</td><td>2396.47</td><td>2181.19</td><td>215.28</td></tr><tr><t

@@ -1,0 +1,11 @@
+$ a s early as day 6, but it does not remain consistently below this level until day 246. As the run-length is increased the convergence improves and it is at about the $2 \%$ level at day 500. 
+
+![image](https://cdn-mineru.openxlab.org.cn/result/2026-03-02/384d0524-fa45-4ff9-bf25-e7c24c101d06/b6963953495f5f7684ce050dea0ef79bb13a81dd72c38e0162f781376270d124.jpg)
+
+Figure 9.8 Run-Length Selection: Cumulative Means from Three Replications with the User Help Desk Model.
+
+A longer run would be required, however, to confirm that the convergence remains below this level. 
+
+Since a run-length of about 250 days gives a convergence of below $5 \%$ , the distributions of the output data are now compared for this number of days. Figure 9.9 shows histograms of the daily mean time in the system for the three replications. These include the data from the first 250 days. The histograms are reasonably similar with the exception of the slightly higher frequency in the 1500 to 2000 range for replication 3. It is concluded that a run-length of 250 days is reasonable. 
+
+Having selected a run-length, then only one replication needs to be performed during further experimentation. That said, as with the selection of a warm-up period and the number of replications, changes to the model that are made during experimentation may affect the run-length required. Therefore, the run-length should be checked from time to time by applying the method above. This is particularly necessary for the final results.

@@ -1,0 +1,21 @@
+# 10.4.2 Comparison of many scenarios
+
+The paired-t confidence interval can be extended to enable more than two scenarios to be compared at once by use of the Bonferroni inequality. This states that if we want to 
+
+make c confidence interval statements with an overall significance level of $\alpha$ , the individual confidence intervals should be formed with a significance level of $\alpha / c$ . For example, if 10 confidence intervals are to be formed for comparison and an overall significance level of $10 \%$ ( $9 0 \%$ confidence) is required, each confidence interval should be calculated with a significance level of $1 \%$ $9 9 \%$ confidence). 
+
+This is best illustrated with an example. Five scenarios have been simulated with the user help desk model, each with different staffing levels, as follows: 
+
+ž Scenario 1: technical team $= 2$ , help desk staff $= 1$ (current set-up) 
+
+ž Scenario 2: technical team $= 3$ , help desk staff $= 1$ 
+
+ž Scenario 3: technical team $= 4$ , help desk staff $= 1$ 
+
+ž Scenario 4: technical team $= 2$ , help desk staff $= 2$ 
+
+ž Scenario 5: technical team $= 3$ , help desk staff $= 2$ 
+
+In each case six replications have been run and the output data from the initial transient have been deleted. Common random numbers have been employed. The results for the mean time in the system are shown in Table 10.4. If the model user wishes to compare each scenario to the current set-up (base scenario), then four paired-t confidence intervals need to be constructed $\mathit { c } = \mathit { s } - 1$ , where s is the number of scenarios). If the overall level of confidence required is $9 5 \%$ (a significance level of five percent), then the individual significance levels need to be calculated at $5 / 4 = 1 . 2 5 \%$ . 
+
+The four intervals with $\a

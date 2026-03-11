@@ -1,0 +1,13 @@
+# 1.3.3 The disadvantages of simulation
+
+There are a number of problems with using simulation and these must not be ignored when deciding whether or not it is appropriate. 
+
+ž Expensive. Simulation software is not necessarily cheap and the cost of model development and use may be considerable, particularly if consultants have to be employed. 
+
+ž Time consuming. It has already been stated that simulation is a time consuming approach. This only adds to the cost of its use and means that the benefits are not immediate. 
+
+ž Data hungry. Most simulation models require a significant amount of data. This is not always immediately available and, where it is, much analysis may be required to put it in a form suitable for the simulation. 
+
+ž Requires expertise. Simulation modelling is more than the development of a computer program or the use of a software package. It requires skills in, among other things, conceptual modelling, validation and statistics, as well as skills in working with people and project management. These are the skills that are discussed in this book. This expertise is not always readily available. 
+
+ž Overconfidence. There is a danger that anything produced on a computer is seen to be right. With simulation this is further exacerbated with the use of an animated display, giving an appearance of reality. When interpreting the results from a simulation, consideration must be given to the validity of the underlying model and the assumptions and simplifications that have been made.

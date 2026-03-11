@@ -1,0 +1,19 @@
+# 8.2 Structuring the Model
+
+Before a line of code is written in the simulation software it is worthwhile spending time away from the computer determining how to structure the model in the chosen software. Rushing to the computer keyboard without first thinking through the model structure can easily lead to code that is inefficient or has to be deleted and rewritten because it is inappropriate. At worst, a complete model, or at least a section of a model, may need to be restarted because the code is poorly designed. Although it takes time to think through the structure of the model before entering the code, this is often time saved because many errors and inefficiencies are avoided. 
+
+As a conceptual model is a non-software specific description of the simulation model (Section 5.3), so the model structure is a software specific description. This is the point at which the modeller considers how the conceptual model might be implemented in the 
+
+specific software that is to be used for the simulation study. For the first time the modeller starts to think about the constructs of the simulation software and how they relate to the problem being tackled. 
+
+In designing the model structure the modeller should have four aims in mind: 
+
+ž Speed of coding: the speed with which the code can be written. 
+
+ž Transparency: the ease with which the code can be understood. 
+
+ž Flexibility: the ease with which the code can be changed. 
+
+ž Run-speed: the speed with which the code will execute. 
+
+These are not mutually exclusive, for instance, to enhance transparency it may be necessary to use a more long-winded form of code. The modeller should also have in mind the general project objectives (Section 6.2.2), that is, the level of visual display required and the data input, results viewin

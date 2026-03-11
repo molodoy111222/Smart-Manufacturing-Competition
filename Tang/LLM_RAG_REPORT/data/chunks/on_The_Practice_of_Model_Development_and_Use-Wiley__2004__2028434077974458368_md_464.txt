@@ -1,0 +1,21 @@
+# Exercises
+
+E12.1 Compare and contrast the difficulties that might be encountered in validating a simulation model of: 
+
+a) An existing manufacturing plant 
+
+b) A unique construction project 
+
+E12.2 Table 12.1 shows the results (mean customer waiting time) obtained from 10 replications with a simulation model of a bank. Each replication was run for a period of one day. It also shows the data collected by observing 10 days of operation of the bank. Does this data give confidence in the validity of the model? 
+
+E12.3 Obtain and read some simulation case studies (see Exercise E1.3 in Chapter 1 for potential sources). Identify the methods used to verify and validate the models. Can you identify any ways in which the verification and validation could be improved upon? 
+
+E12.4 Carry out some verification and validation tests with the bank model developed from the case described in Exercise E6.1 (Chapter 6). 
+
+E12.5 Carry out some verification and validation tests with the Wardeon Cinema model (Appendix 1: Section A1.2.1). 
+
+E12.6 Carry out some verification and validation tests with the Panorama Televisions model (Appendix 2: Section A2.2.1). 
+
+Table 12.1 Simulation Results and Real World Data for Mean Customer Waiting Time (minutes) at a Bank.
+
+<table><tr><td>Replication/Day</td><td>Simulation result (mean customer waiting time)</td><td>Bank data (mean customer waiting time)</td></tr><tr><td>1</td><td>1.06</td><td>0.97</td></tr><tr><td>2</td><td>1.02</td><td>1.01</td></tr><tr><td>3</td><td>1.06</td><td>1.00</td></tr><tr><td>4</td><td>1.03</td><td>1.01</td></tr><tr><td>5</td><td>1.01</td><td>0.98</td></tr><tr><td>6</td><td>1.11</td><td>1.03</td></tr><tr><td>7</td><td>0.98</td><td>1.02</td></tr><tr><td>8</td><td>1.08</td><td>0.95</td></tr><tr><td>9</td><td>1.06</td><td>1.00</

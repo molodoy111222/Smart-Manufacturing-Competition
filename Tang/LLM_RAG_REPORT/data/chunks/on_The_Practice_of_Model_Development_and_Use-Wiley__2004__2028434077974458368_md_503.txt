@@ -1,0 +1,15 @@
+# The nature of the simulation model output
+
+There are three key output statistics (Section A1.2.3): 
+
+ž Percentage of lost calls 
+
+ž Percentage of calls completed with a total waiting time of less than 2 minutes 
+
+ž Mean total waiting time 
+
+The output is expected to be transient since the arrival rate changes throughout the day. A graph of the percentage of lost calls (Figure A1.2) shows that these output data rise to a peak and then fall. This seems to confirm that the output is transient. 
+
+![image](https://cdn-mineru.openxlab.org.cn/result/2026-03-02/384d0524-fa45-4ff9-bf25-e7c24c101d06/055904665e5609a551b0d1ac0dcbb799b6ea100d5f536923d9ab067a424268ec.jpg)
+
+Figure A1.2 Wardeon Cinema: Time-Series of the Percentage of Lost Calls.

@@ -1,0 +1,27 @@
+# References
+
+Banks, J., Carson, J.S., Nelson, B.L. and Nicol, D.M. (2001) Discrete-Event System Simulation, 3rd edn. Upper Saddle River, NJ: Prentice Hall. 
+
+Cochran, J.K., Mackulak, G.T. and Savory, P.A. (1995) ‘‘Simulation project characteristics in industrial settings’’. Interfaces, 25(4), 104 – 113. 
+
+Dietz, M. (1992) ‘‘Outline of a successful simulation project’’. Industrial Engineering, 24(11), 50 – 53. 
+
+Gogg, T. and Mott, J. (1992) Improve Quality and Productivity with Simulation. Palos Verdes Pnsl., CA: JMI Consulting Group. 
+
+Hoover, S.V. and Perry, R.F. (1990) Simulation: A Problem-Solving Approach. Reading, MA: Addison-Wesley. 
+
+Landry, M., Malouin, J.L. and Oral, M. (1983) ‘‘Model validation in operations research’’. European Journal of Operational Research, 14(3), 207–220. 
+
+Law A.M. (1993) ‘‘A forum on crucial issues in the simulation modeling’’. Industrial Engineering, 25(5), 32–36. 
+
+Law, A.M. and Kelton, W.D. (2000) Simulation Modeling and Analysis, 2nd edn. New York, McGraw-Hill. 
+
+Musselman, K.J. (1992) ‘‘Conducting a successful simulation project’’. Proceedings of the 1992 Winter Simulation Conference (Swain, J.J., Goldsman, D., Crain, R.C. and Wilson, J.R., eds), Piscataway, NJ: IEEE, pp. 115–121. 
+
+Nordgren, W.B. (1995) ‘‘Steps for proper simulation project management’’. Proceedings of the 1995 Winter Simulation Conference (Alexopoulos, C., Kang, K., Lilegdon, W.R. and Goldsman, D., eds). Piscataway, NJ: IEEE, pp. 68–73. 
+
+Ormerod, R.J. (1996) ‘‘On the nature of OR – entering the fray’’. Journal of the Operational Research Society, 47(1), 1–17. 
+
+Ormerod, R.J. (2001) ‘‘Viewpoint: the success and failure of methodologies – a comment on Connell’’ (2001): evaluating soft OR’’. Journal of the Operational Research Society, 52(10), 1176–1179. 
+
+Shannon

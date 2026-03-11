@@ -1,0 +1,113 @@
+hill-climbing’’ search strategy 193 
+
+histograms 283–4 
+
+advantages and disadvantages 284 
+
+to indicate variability 284 
+
+how to achieve success 204–6 
+
+how to measure success 206–7 
+
+human activity systems 3 
+
+human interaction 90 
+
+hybrid methods for identifying initialization 
+
+bias 144 
+
+Icam definition 128 
+
+IDEF0 128 
+
+identification of important experimental factors 
+
+iGrafx Flowcharter 72 
+
+IIE Solutions 12, 41 
+
+surveys 44 
+
+implementation 54, 201–6 
+
+definition 201–3 
+
+and simulation project success 203–7 
+
+implementation of model 202–3 
+
+importance of conceptual modelling 63–5 
+
+inaccuracy of real world data 213–14 
+
+independence 27, 32–3 
+
+independent random numbers 27, 32 
+
+independent verification and validation 221–2 
+
+informal approaches to search experimentation 184–6 
+
+identifying important experimental factors 184–5 
+
+searching factor/level combinations efficiently 186 
+
+understanding solution space 185–6 
+
+information 96 
+
+INFORMS College on Computer Simulation 41 
+
+initial conditions 141–2, 150 
+
+dealing with initialization bias 143 – 51 
+
+mixed and warm-up 150–51 
+
+setting 150 
+
+and warm-up 151 
+
+initial transient period 140 
+
+initialization bias 140–51, 249, 271–2 
+
+dealing with 142–51, 249, 271–2 
+
+determining warm-up period 143–9 
+
+initial conditions versus warm-up 151 
+
+key issue in assuring accuracy of estimates 141 
+
+mixed initial conditions and warm-up 150–51 
+
+setting initial conditions 150 
+
+tests 144 
+
+inputs and outputs of conceptual model design 82–3 
+
+inspection of output reports 216–17 
+
+instrumental learning 170 
+
+integer uniform distribution 298 
+
+intelligent searching 193 
+
+interaction effect 188–9 
+
+interactive experimentation 171–2 
+
+interactive reports 287 
+
+interconnections 4–7, 84 
+
+Interfaces 12 
+
+interveners 57 
+
+interviewee

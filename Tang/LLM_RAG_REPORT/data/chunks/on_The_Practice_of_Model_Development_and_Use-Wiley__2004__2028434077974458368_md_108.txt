@@ -1,0 +1,9 @@
+# 3.4.4 Step 3: Establish evaluation criteria
+
+Criteria for comparing the shortlisted simulation packages need to be established. Table 3.3 provides a list of criteria, grouped under a series of headings, that might be used. Note that some of these criteria (e.g. ability to perform multiple replications) are explained in the proceeding chapters. Other useful lists of criteria can be found in Holder (1990), Van Breedman et al. (1990), Banks and Gibson (1997), Nikoukaran et al. (1999) and Law and Kelton (2000). Hlupic et al. (1999) provide the most comprehensive list with over 250 criteria. 
+
+It is not suggested that every criterion from these lists should be included in a software evaluation. The criteria should be selected on the basis of the organization’s needs and the modelling requirements, as discussed in step 1. The list of criteria is probably best negotiated between key members of the organization, possibly with the help of some expert opinion. 
+
+Table 3.3 Some Criteria for Simulation Software Selection.
+
+<table><tr><td>Hardware/software requirements</td><td>Experimentation</td></tr><tr><td>Hardware platform required</td><td>Probable run-speed</td></tr><tr><td>Operating system required</td><td>Run control (step, animated, batch)</td></tr><tr><td>Software protection (hardware security device?)</td><td>Interactive capability</td></tr><tr><td>Availability of network licences</td><td>Number of random number streams available</td></tr><tr><td>Features for use on the world wide web</td><td>Control of random number streams</td></tr><tr><td></td><td>Ability to perform multiple replications</td></tr><tr><td>Model coding and testing</td><td>Facilities for organizing batches of runs</td></tr><tr><td>Ease of model development</td><td>Provision of advice on warm-up, run-leng

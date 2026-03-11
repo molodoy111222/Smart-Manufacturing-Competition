@@ -1,0 +1,11 @@
+# $2 ^ { k }$ factorial designs
+
+One approach to experimental design, described by Law and Kelton (2000), is to adopt a $2 ^ { k }$ factorial design, where $k$ is the number of experimental factors. Take, for instance, 
+
+Table 10.9 $2 ^ { k }$ Factorial Design with Three Experimental Factors.
+
+<table><tr><td>Scenario</td><td>Factor 1</td><td>Factor 2</td><td>Factor 3</td><td>Response</td></tr><tr><td>1</td><td>-</td><td>-</td><td>-</td><td>R1</td></tr><tr><td>2</td><td>+</td><td>-</td><td>-</td><td>R2</td></tr><tr><td>3</td><td>-</td><td>+</td><td>-</td><td>R3</td></tr><tr><td>4</td><td>+</td><td>+</td><td>-</td><td>R4</td></tr><tr><td>5</td><td>-</td><td>-</td><td>+</td><td>R5</td></tr><tr><td>6</td><td>+</td><td>-</td><td>+</td><td>R6</td></tr><tr><td>7</td><td>-</td><td>+</td><td>+</td><td>R7</td></tr><tr><td>8</td><td>+</td><td>+</td><td>+</td><td>R8</td></tr></table>
+
+the example of a simulation with three experimental factors. In a $2 ^ { k }$ factorial design each factor is set at two levels denoted by a − and $^ +$ sign. In our example there are, therefore, a total of eight $( 2 ^ { 3 } )$ scenarios as shown in Table 10.9. The factor levels chosen might represent the range over which it is expected each factor will be changed. For a quantitative factor, the minimum and maximum value might be chosen. For a qualitative factor, two extreme options might be selected. See the discussion at the end of this sub-section for more comment on the selection of factor levels. 
+
+All eight scenarios are then simulated and the results (responses $R _ { 1 }$ to $R _ { 8 }$ ) recorded. Based on these results the effect of changing each factor can be computed as the mean average effect on the response of changing a factor from its − to its $+$ level. This is known as the main effe

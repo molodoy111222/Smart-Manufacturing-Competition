@@ -1,0 +1,9 @@
+t graph the hump of the fitted distribution is too far to the left and the tail too long. In the third graph, the hump is too far to the right and the tail a little short. Although not a perfect fit, the second graph seems reasonable. Of course, an alternative distribution could be tried. 
+
+The problem with inspecting histograms is that the shape of the distributions can be quite different depending on the cell ranges chosen. This can easily lead to erroneous 
+
+Table 7.5 Distribution Fitting Example: Expected and Observed Frequencies.
+
+<table><tr><td rowspan="2">Repair time range (minutes)</td><td colspan="4">Frequency (percentage)</td></tr><tr><td>Erlang (7.62, 1)</td><td>Erlang (7.62, 3)</td><td>Erlang (7.62, 5)</td><td>Empirical</td></tr><tr><td>0–3</td><td>32.54</td><td>11.64</td><td>4.99</td><td>10.00</td></tr><tr><td>3–6</td><td>21.95</td><td>30.39</td><td>30.90</td><td>37.00</td></tr><tr><td>6–9</td><td>14.81</td><td>26.67</td><td>34.32</td><td>23.00</td></tr><tr><td>9–12</td><td>9.99</td><td>16.30</td><td>19.08</td><td>14.00</td></tr><tr><td>12–15</td><td>6.74</td><td>8.35</td><td>7.47</td><td>7.00</td></tr><tr><td>15–18</td><td>4.55</td><td>3.86</td><td>2.37</td><td>5.00</td></tr><tr><td>18–21</td><td>3.07</td><td>1.66</td><td>0.65</td><td>2.00</td></tr><tr><td>21–24</td><td>2.07</td><td>0.68</td><td>0.16</td><td>2.00</td></tr><tr><td>24–27</td><td>1.40</td><td>0.27</td><td>0.04</td><td>0.00</td></tr><tr><td>27–30</td><td>0.94</td><td>0.10</td><td>0.01</td><td>0.00</td></tr><tr><td>&gt;30</td><td>1.95</td><td>0.06</td><td>0.00</td><td>0.00</td></tr><tr><td>Total</td><td>100.00</td><td>100.00</td><td>100.00</td><td>100.00</td></tr></table>
+
+conclusions. It is a good idea, therefore, to try a number of cell widths to ensure that the correct conclusion is reached.

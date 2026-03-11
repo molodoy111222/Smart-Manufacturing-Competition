@@ -1,0 +1,5 @@
+/2026-03-02/384d0524-fa45-4ff9-bf25-e7c24c101d06/4713e6ada0d9fd70bacf7b5abcae7b5987e8a4aee131fc3681768d46d703748d.jpg)
+
+Figure 5.4 Activity Cycle Diagram for Single Server Queue.
+
+simulation models. As a result, they are probably less useful if a simulation package is to be employed. For a more detailed description of activity cycle diagrams see Pidd (1998).

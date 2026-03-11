@@ -1,0 +1,3 @@
+# 5.5 Communicating the Conceptual Model
+
+In order to determine whether the conceptual model meets the four requirements set out in Section 5.4.1, it is important that there is a shared understanding of the modelling context (real world) and model design between the modeller and clients (as well as the other roles in the simulation study). As such, there needs to be a mechanism for communicating the conceptual model. This is one of the roles of a project specification.

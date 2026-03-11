@@ -1,0 +1,11 @@
+failure are very much the reverse of these. Others provide similar lists of factors in success and/or failure, for instance, Annino and Russell (1979), McLeod (1982), Raju (1982), Bean et al. (1989), Law and McComas (1989, 1990), Keller et al. (1991) and Law (1993). It should be noted, however, that the majority of these lists are based on speculation rather than empirical evidence. 
+
+Robinson and Pidd (1998) investigated simulation project success by interviewing both modellers and clients of simulation studies. In doing so they identified 338 factors that contribute to simulation project success. These are classified into the 19 dimensions listed in Table 11.1. To be successful the modeller must pay attention to all these areas. Success, however, does not necessarily require high achievement in every area. Instead, the modeller should concentrate on meeting the clients’ expectations. For example, some clients expect frequent, possibly daily, communication with the modeller, while others are content with contact, say, once a week. Later, Robinson (2002) describes a simulation quality trilogy involving the quality of the content, the quality of the process and the quality of the outcome (Figure 11.2). These terms are defined as follows: 
+
+ž Quality of the Content: the extent to which the technical work within the modelling process conforms to the requirements of the study. 
+
+ž Quality of the Process: the extent to which the process of the delivery of the work conforms to the clients’ expectations. 
+
+ž Quality of the Outcome: the extent to which the simulation study is useful within the wider context for which it is intended. 
+
+The quality of the outcome is seen to derive directly from the former two, hence the diagonal arrows in the diagram. Meanwhile, there is a relati

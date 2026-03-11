@@ -1,0 +1,39 @@
+# Data Collection and Analysis 95
+
+7.1 Introduction 95 
+
+7.2 Data requirements . . 95 
+
+7.3 Obtaining data . . 97 
+
+7.3.1 Dealing with unobtainable (category C) data . . . 98 
+
+7.3.2 Data accuracy 99 
+
+7.3.3 Data format . . 99 
+
+7.4 Representing unpredictable variability . . . 100 
+
+7.4.1 Traces 100 
+
+7.4.2 Empirical distributions . . 101 
+
+7.4.3 Statistical distributions . . 102 
+
+7.4.4 Traces versus empirical distributions versus statistical distributions . 107 
+
+7.4.5 Bootstrapping 110 
+
+7.4.6 Further issues in representing unpredictable variability: correlation and non-stationary data 110 
+
+7.5 Selecting statistical distributions 111 
+
+7.5.1 Selecting distributions from known properties of the process . . . . . 112 
+
+7.5.2 Fitting statistical distributions to empirical data . . . . 112 
+
+7.6 Conclusion 121 
+
+Exercises . 121 
+
+References . 124

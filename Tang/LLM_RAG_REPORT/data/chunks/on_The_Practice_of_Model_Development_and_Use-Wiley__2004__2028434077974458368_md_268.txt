@@ -1,0 +1,21 @@
+# References
+
+Banks, J., Carson, J.S., Nelson, B.L. and Nicol, D.M. (2001) Discrete-Event System Simulation, 3rd edn. Upper Saddle River, NJ: Prentice Hall. 
+
+Barton, R.R. and Schruben, L.W. (2001) ‘‘Resampling methods for input modeling’’. Proceedings of the 2001 Winter Simulation Conference (Peters, B.A., Smith, J.S., Medeiros, D.J. and Rohrer, M.W., eds). Piscataway, NJ: IEEE, pp. 372–378. 
+
+Biller, B. and Nelson, B.L. (2002) ‘‘Answers to the top ten input modeling questions’’. Proceedings of the 2002 Winter Simulation Conference (Yucesan, E., Chen, C.-H., Snowden, S.L. and Charnes, J.M., eds). Piscataway, NJ: IEEE, pp. 35–40. 
+
+Cheng, R.C.H. (2001) ‘‘Analysis of simulation experiments by bootstrap resampling’’. Proceedings of the 2001 Winter Simulation Conference (Peters, B.A., Smith, J.S., Medeiros, D.J. and Rohrer, M.W., eds). Piscataway, NJ: IEEE, pp. 179–186. 
+
+Chernick, M.R. (1999). Bootstrap Methods: A Practitioners Guide. New York: Wiley. 
+
+Deler, B. and Nelson, B.L. (2001) ‘‘Modeling and generating multivariate time series with arbitrary marginals and autocorrelation structures’’. Proceedings of the 2001 Winter Simulation Conference (Peters, B.A., Smith, J.S., Medeiros, D.J. and Rohrer, M.W., eds). Piscataway, NJ: IEEE, pp. 275–282. 
+
+Demirel, O.F. and Willemain, T.R. (2002) ‘‘Generation of simulation input scenarios using bootstrap methods’’. Journal of the Operational Research Society, 53(1), 69–78. 
+
+Hartley III, D.S. (2002) ‘‘Simulating without data’’. Proceedings of the 2002 Winter Simulation Conference (Yucesan, E., Chen, C.-H., Snowden, S.L. and Charnes, J.M., eds). Piscataway, NJ: IEEE, pp. 975–980. 
+
+Hjorth, J.S.U. (1993) Computer Intensive Statistical Methods: Validation, Model Selection and Bootstrap. London: Chapman & Hall. 
+
+Kleijnen, J.P.C., Ch

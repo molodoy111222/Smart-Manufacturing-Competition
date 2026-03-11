@@ -1,0 +1,19 @@
+d>2343.55</td><td>96.980</td><td>2295.32</td><td>2391.78</td><td>2.06%</td></tr><tr><td>19</td><td>2339.05</td><td>2343.31</td><td>94.253</td><td>2297.88</td><td>2388.74</td><td>1.94%</td></tr><tr><td>20</td><td>2193.30</td><td>2335.81</td><td>97.679</td><td>2290.10</td><td>2381.53</td><td>1.96%</td></tr></table>
+
+![image](https://cdn-mineru.openxlab.org.cn/result/2026-03-02/384d0524-fa45-4ff9-bf25-e7c24c101d06/e1007a00628d093ebb9c8b439c4512d51cbf61c65c2901b17e4ed9cc5b8ec799.jpg)
+
+Figure 9.7 Confidence Interval Method: Plot of Cumulative Mean and $9 5 \%$ Confidence Intervals.
+
+as more replications are performed. The final column in Table 9.5 shows the percentage deviation of the confidence interval on either side of the mean. This acts as a measure of the narrowness of the interval. The model user must determine what constitutes a sufficiently narrow interval. The number of replications is selected at the point where the interval reaches and remains below the desired level of deviation. In the example, if less than $10 \%$ deviation is seen as satisfactory, then three replications would suffice. If, however, $5 \%$ is required, then six replications need to be performed. It is not only important that the interval is sufficiently narrow, but also that the cumulative mean line is reasonably flat (as with the graphical method). 
+
+An alternative means for determining the number of replications required is to rearrange the confidence interval formula above so that n (the number of replications) is on the left-hand side, as follows: 
+
+$$
+n = \left(\frac {1 0 0 S t _ {n - 1 , \alpha / 2}}{d \bar {X}}\right) ^ {2}
+$$
+
+where: 
+
+$d \ =$ the percentage deviation of the confidence interval about the mean 
+
+By performing some initial replications (say five to ten) to estimate S and

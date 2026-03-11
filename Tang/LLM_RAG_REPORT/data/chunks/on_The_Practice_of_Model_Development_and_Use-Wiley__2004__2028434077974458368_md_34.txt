@@ -1,0 +1,17 @@
+exity: 
+
+ž An action has dramatically different effects in the short and long run. 
+
+ž An action has a very different set of consequences in one part of the system to another. 
+
+ž An action leads to non-obvious consequences (counter intuitive behaviour). 
+
+![image](https://cdn-mineru.openxlab.org.cn/result/2026-03-02/384d0524-fa45-4ff9-bf25-e7c24c101d06/e37ad437d5f6ab9d1f99e87df75e657dc7b0e1dcb53adc2dcffb9c96314419e9.jpg)
+
+Figure 1.3 Simple Kanban System Demonstrating Feedback.
+
+These effects make it very difficult to predict the performance of a system when actions are taken, or changes are made. 
+
+The effects described above often arise because of feedback within a system. Feedback occurs when the components of a system are interconnected in a loop structure. As a result an action taken at one point in a system eventually leads to a feedback effect on that same point in the system. A simple example is a kanban system (Figure 1.3). Machine M1 feeds buffer B1. The rate at which M1 works depends upon the number of parts in B1. The smaller the inventory in B1 the faster M1 works, and vice versa. M1 is connected to B1 through the flow of parts and B1 is connected to M1 through the flow of information about the quantity of parts in the buffer. There is, therefore, a loop structure and so feedback occurs. For instance, if M1 is made to work faster, this increases the number of parts in B1, which in turn reduces the speed at which M1 works. This is, of course, a very simple example. 
+
+The interconnections in operations systems are often not unidirectional, and so loop structures and feedback are quite common. In particular, physical items and information often flow in opposite directions. In a supply chain, for instance, physical items often move towards the customers while i

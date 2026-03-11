@@ -1,0 +1,9 @@
+<td></td><td></td><td colspan="2">Work complete</td></tr><tr><td>B2</td><td>20</td><td></td><td></td><td></td><td>X</td><td>2</td></tr><tr><td>B1</td><td>20</td><td></td><td></td><td></td><td>Y</td><td>1</td></tr><tr><td>B4</td><td>20</td><td></td><td></td><td></td><td></td><td></td></tr></table>
+
+(Table 2.7). In the C-phase the call is transferred to operator 1, who is scheduled to complete the call at time 10 via event B4. 
+
+At time 10, three B-events are executed, B2, B1 and B4 respectively (Table 2.8). These events are all executed before entering the C-phase. As a result of their ordering, call Y1 is selected to enter the router queue before call X2. Here a first-in-first-out priority is used, but an alternative priority could be adopted if required, for instance, answer customer type X calls before customer type Y. 
+
+The two arrival events lead to further arrival events being scheduled, B1 at 15 minutes and B2 at 20 minutes. When event B4 is executed, call X1 leaves the model and the work complete count is incremented by 1. Event C1 is executed in the C-phase making call Y1 move to the router and scheduling event B3. No further C-events can be executed. 
+
+The simulation then continues in a similar manner through the three phases (Tables 2.9–2.13). For the purposes of this example the simulation is stopped at time 18 minutes (Table 2.13). At this point two calls from customer type X have been completed and one from a customer type Y. Call X3 is being served by operator 1.

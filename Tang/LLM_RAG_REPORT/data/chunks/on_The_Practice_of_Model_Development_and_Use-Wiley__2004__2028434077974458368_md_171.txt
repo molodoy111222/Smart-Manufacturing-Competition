@@ -1,0 +1,19 @@
+ociety for Computer Simulation, 8(1), 1–41. 
+
+Richter, H. and Marz, L. (2000). ‘‘Toward a standard process: the use of UML for designing simulation ¨ models’’. Proceedings of the 2000 Winter Simulation Conference (Joines, J.A, Barton, R.R., Kang, K. and Fishwick, P.A., eds). Piscataway, NJ: IEEE, pp. 394–398. 
+
+Robinson, S. (1994) ‘‘Simulation projects: building the right conceptual model’’. Industrial Engineering, 26(9), 34–36. 
+
+Salt, J. (1993) ‘‘Simulation should be easy and fun’’. Proceedings of the 1993 Winter Simulation Conference (Evans, G.W., Mollaghasemi, M., Russell, E.C. and Biles, W.E., eds). Piscataway, NJ: IEEE, pp. 1–5. 
+
+Shannon, R.E. (1975) Systems Simulation: the Art and Science. Englewood Cliffs, NJ: Prentice-Hall. 
+
+Som, T.K. and Sargent, R.G. (1989) ‘‘A formal development of event graphs as an aid to structured and efficient simulation programs’’. ORSA Journal on Computing, 1(2), 107–125. 
+
+Torn, A.A. (1981) ‘‘Simulation graphs: a general tool for modeling simulation designs’’. Simulation, 37(6), 187–194. 
+
+Ward, S.C. (1989) ‘‘Arguments for constructively simple models’’. Journal of the Operational Research Society, 40(2), 141–153. 
+
+Willemain, T.R. (1994) ‘‘Insights on modeling from a dozen experts’’. Operations Research, 42(2), 213–222. 
+
+Zeigler, B.P. (1976) Theory of Modelling and Simulation. Chichester, UK: Wiley.

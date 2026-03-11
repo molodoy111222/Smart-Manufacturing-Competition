@@ -1,0 +1,15 @@
+s for Three Replications.
+
+![image](https://cdn-mineru.openxlab.org.cn/result/2026-03-02/384d0524-fa45-4ff9-bf25-e7c24c101d06/7333b71edb7c2f8eb042c46954199117641b9065cf52966ab579818a139013f2.jpg)
+
+Figure A2.9 Panorama Televisions Run-Length Selection: Histograms of 30 Days’ Results for Three Replications.
+
+Table A2.4 Panorama Televisions: Increasing the Number of Pallets.
+
+<table><tr><td>Number of pallets</td><td>Mean daily throughput</td><td>Standard deviation of daily throughput</td><td>Batch means 95% confidence interval</td></tr><tr><td>30 (current set-up)</td><td>414.17</td><td>36.54</td><td>395.34, 433.00</td></tr><tr><td>50</td><td>431.00</td><td>40.02</td><td>415.21, 446.79</td></tr><tr><td>75</td><td>424.77</td><td>44.99</td><td>406.81, 442.73</td></tr><tr><td>100</td><td>0.00</td><td>0.00</td><td>n/a</td></tr></table>
+
+It is clear that the throughput is well below the target level of 500 units per day for all scenarios. The throughput is zero with 100 pallets because there are too many pallets in the system and the production facility becomes completely blocked. 
+
+Since it is not possible to achieve the required throughput by increasing pallets alone, some initial experiments are performed in which the buffering is increased as well (objective two). Table A2.5 shows the effect of increasing the buffers by $100 \%$ and $200 \%$ . The number of pallets is also increased to take advantage of the additional buffering. Even with an increase of $200 \%$ , the throughput is well below the target of 500 units per day. 
+
+In order to investigate the reasons why the target throughput is not being achieved the report on machine utilization is inspected (Table A2.6). These results are obtained from the simulation run with a $200 \%$ increase in buffering. It is notable tha

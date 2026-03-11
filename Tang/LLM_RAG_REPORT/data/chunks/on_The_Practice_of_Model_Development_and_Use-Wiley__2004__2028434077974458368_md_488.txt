@@ -1,0 +1,5 @@
+# Notes:
+
+ž The three time-series can be compared to see if there are particular periods where the rate of call arrivals and resource availability are not well matched. This will be demonstrable by resource under/over-utilization or excessive queue lengths. 
+
+ž Reports on queue sizes and resource utilization will point to specific areas where problems occur.

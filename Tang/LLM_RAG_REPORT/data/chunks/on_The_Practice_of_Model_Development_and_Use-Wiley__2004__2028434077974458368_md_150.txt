@@ -1,0 +1,25 @@
+del is designed around the software that is available to the modeller. Indeed, because the processes in a simulation study are performed iteratively, there is an interplay between the computer model as it is being coded and the conceptual model, with constant adjustments to both. 
+
+The second feature is that the definition outlines the key components of the conceptual model, which are as follows: 
+
+ž Objectives: the purpose of the model and modelling project. 
+
+ž Inputs: those elements of the model that can be altered to effect an improvement in, or better understanding of, the real world; otherwise known as the experimental factors. 
+
+ž Outputs: report the results from simulation runs. 
+
+ž Content: the components that are represented in the model and their interconnections. 
+
+ž Assumptions made either when there are uncertainties or beliefs about the real world being modelled. 
+
+ž Simplifications incorporated in the model to enable more rapid model development and use (Section 6.3). 
+
+Assumptions and simplifications are identified as separate facets. Assumptions are ways of incorporating uncertainties and beliefs about the real world into the model. Simplifications are ways of reducing the complexity of the model. As such, assumptions are a facet of limited knowledge or presumptions, while simplifications are a facet of the desire to create simple models. 
+
+The content of the model should be described in terms of two dimensions (Robinson 1994): 
+
+ž The scope of the model: the model boundary or the breadth of the real system that is to be included in the model. 
+
+ž The level of detail: the detail to be included for each component in the model’s scope. 
+
+The purpose of the conceptual model is to set out the basis on which the computer based simulation (computer model) is

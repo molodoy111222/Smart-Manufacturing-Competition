@@ -1,0 +1,5 @@
+move any correlation from the data. The resulting confidence interval based on 62 batches (samples) is calculated in Table 10.2. Using Schmeiser’s approach the batch size could have been doubled to eight, giving 31 batches. Indeed, this yields a very similar result. 
+
+Notice how the batch means confidence interval differs slightly from the interval (2224.98 − 2442.19) determined from six independent replications in Section 9.6.1. The two intervals largely overlap, showing that they give a similar result, although the batch means interval is narrower. 
+
+A spreadsheet (BatchMeans.xls) that uses Fishman’s procedure for determining the batch size is available on the web site (www.wileyeurope.com/go/robinson). The spreadsheet also calculates the resulting confidence interval.

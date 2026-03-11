@@ -1,0 +1,3 @@
+# 12.4 Methods of Verification and Validation
+
+There are many methods of verification and validation available to simulation modellers. Here a summary of some useful approaches is provided. For a detailed review of verification and validation techniques see Balci (1994). It should be noted that good quality documentation (Section 8.4) provides significant help to any verification and validation effort.

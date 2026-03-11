@@ -1,0 +1,9 @@
+td><td>81.2766</td><td>0.93</td><td>5</td></tr><tr><td>96</td><td>10.56</td><td>16.2324</td><td>1.96</td><td>7</td></tr><tr><td>97</td><td>9.86</td><td>61.1575</td><td>1.42</td><td>3</td></tr><tr><td>98</td><td>9.72</td><td>77.974</td><td>1.62</td><td>4</td></tr><tr><td>99</td><td>9.77</td><td>278.813</td><td>1.18</td><td>6</td></tr><tr><td>100</td><td>10.68</td><td>121.635</td><td>3.77</td><td>7</td></tr><tr><td>Mean</td><td>10.11</td><td>153.41</td><td>2.25</td><td>5.16</td></tr><tr><td>St. dev.</td><td>0.52</td><td>197.67</td><td>1.00</td><td>2.09</td></tr></table>
+
+E7.4 Use the Distributions.xls spreadsheet (see the web site www.wileyeurope.com/go/ robinson) to investigate the effect of changing distribution parameters on the shape, mean and standard deviation of the distributions. 
+
+E7.5 Identify the data requirements for the bank model described in Exercise E6.1 (Chapter 6). 
+
+E7.6 Identify the data requirements for the Wardeon Cinema case described in Appendix 1 (Section A1.2.1). 
+
+E7.7 Identify the data requirements for the Panorama Televisions case described in Appendix 2 (Section A2.2.1).

@@ -1,0 +1,11 @@
+# Determine the parameters
+
+Having selected what is believed to be an appropriate distribution, the next step is to determine the parameters of that distribution. For the Erlang distribution this requires an estimate of the mean and the $k$ parameter. 
+
+The mean can be calculated from the histogram data, as shown in Table 7.4. This is an estimate based on the data summarized in the histogram. A better estimate can be obtained if the underlying data are available by summing the data and dividing by the number of observations. Of course, both are estimates of the population mean based on the sample of data obtained. 
+
+There is no means for estimating the $k$ parameter. The only approach available is trial and error. In this case, the distribution seems to be skewed to the right and the hump is near to the left. As a result, low values of $k$ will be tried (one, three and five), although it seems unlikely that one will suffice since the hump is not completely to the left. 
+
+Table 7.4 Distribution Fitting Example: Calculation of the Mean.
+
+<table><tr><td>Repair time range (minutes)</td><td>(a) Frequency</td><td>(b) Range mid-point</td><td>(a) × (b)</td></tr><tr><td>0–3</td><td>10</td><td>1.5</td><td>15</td></tr><tr><td>3–6</td><td>37</td><td>4.5</td><td>166.5</td></tr><tr><td>6–9</td><td>23</td><td>7.5</td><td>172.5</td></tr><tr><td>9–12</td><td>14</td><td>10.5</td><td>147</td></tr><tr><td>12–15</td><td>7</td><td>13.5</td><td>94.5</td></tr><tr><td>15–18</td><td>5</td><td>16.5</td><td>82.5</td></tr><tr><td>18–21</td><td>2</td><td>19.5</td><td>39</td></tr><tr><td>21–24</td><td>2</td><td>22.5</td><td>45</td></tr><tr><td>24–27</td><td>0</td><td>25.5</td><td>0</td></tr><tr><td>27–30</td><td>0</td><td>28.5</td><td>0</td></tr><tr><td>Total</td><td>100</td><td></td><td>762</td></tr

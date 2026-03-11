@@ -1,0 +1,5 @@
+# 6.4 Conclusion
+
+The issue of how to develop a conceptual model is discussed from two standpoints: first, by presenting a framework for conceptual modelling, enabling a modeller to design a conceptual model from scratch; secondly, by describing a number of methods for simplifying an existing conceptual model. The framework is illustrated with reference to an example of a fast-food restaurant. The framework and methods of simplification are further illustrated by the mini case studies at the end of the book, Wardeon Cinema (Appendix 1, Section A1.2) and Panorama Televisions (Appendix 2, Section A2.2). 
+
+A final issue that has not been discussed is the validation of the conceptual model. This is covered in Section 12.4.1 as part of a more general discussion on the verification and validation of simulation models.

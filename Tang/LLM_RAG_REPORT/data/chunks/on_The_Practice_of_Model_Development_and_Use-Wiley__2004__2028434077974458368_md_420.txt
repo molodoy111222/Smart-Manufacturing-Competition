@@ -1,0 +1,9 @@
+# 11.2.2 Implementing the model
+
+From the modeller’s perspective his/her involvement in a simulation study does not always lead directly to a set of recommendations that are to be implemented. Instead, the model might be handed over to the clients for their own use, in which case the clients become the modeller users. This may be because the clients want to perform their own experiments 
+
+or because they want to share the experimentation with the modeller. In other cases, the simulation is designed to help make recurring decisions, for instance, determining a weekly production schedule or staff rosters. It is normal, in this situation, for the clients (or at least someone in their organization) to run the simulation as and when decisions are required. At less of an extreme, the clients sometimes prefer the modeller to perform the experiments, but they like to receive and run a copy of the model in order to improve their understanding and confidence in the results. All these circumstances require the hand-over of the model to the clients, otherwise described as implementing the model. 
+
+Model implementation requires adequate user documentation (Section 8.4) and training. It is also important to consider continued support for the model users and maintenance of the model. The modeller needs to have time available to help the model users, fix errors in the model, make improvements to the model and keep the model aligned to the real world. If external consultants have been used to develop the simulation, then a contract should be put in place for continued support and maintenance. 
+
+Of course, if the clients perform their own experimentation the findings still need to be implemented, even if this simply means putting the weekly production schedule or staff rosters into effec

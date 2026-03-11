@@ -1,0 +1,9 @@
+# 3.3.4 Comparing spreadsheets, programming languages and specialist simulation software
+
+Table 3.2 provides a broad comparison of the approaches to simulation modelling described above. This is only intended to give a general sense of where the advantages and 
+
+Table 3.2 A Comparison of Spreadsheets, Programming Languages and Specialist Simulation Software for Simulation Modelling.
+
+<table><tr><td>Feature</td><td>Spreadsheet</td><td>Programming language</td><td>Specialist simulation software</td></tr><tr><td>Range of application</td><td>Low</td><td>High</td><td>Medium</td></tr><tr><td>Modelling flexibility</td><td>Low</td><td>High</td><td>Medium</td></tr><tr><td>Duration of model build</td><td>Medium</td><td>Long</td><td>Short</td></tr><tr><td>Ease of use</td><td>Medium</td><td>Low</td><td>High</td></tr><tr><td>Ease of model validation</td><td>Medium</td><td>Low</td><td>High</td></tr><tr><td>Run-speed</td><td>Low</td><td>High</td><td>Medium</td></tr><tr><td>Time to obtain software skills</td><td>Short (medium for macro use)</td><td>Long</td><td>Medium</td></tr><tr><td>Price</td><td>Low</td><td>Low</td><td>High</td></tr></table>
+
+disadvantages of the different approaches lie; it is not a detailed comparison. What it shows is that programming languages generally provide the greatest range of applications and modelling flexibility. Models developed in programming languages are also likely to run faster than equivalent models in the other software. Meanwhile, specialist simulation software tends to win on speed of model build and ease of use. Spreadsheets are probably better than programming languages in respect of speed of model build and ease of use (at least for smaller applications), but they are not as quick or straightforward to use as the specialist software. Indeed

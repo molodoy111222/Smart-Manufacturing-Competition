@@ -1,0 +1,19 @@
+# 10.6 Sensitivity Analysis
+
+In sensitivity analysis the consequences of changes in model inputs are assessed. In this context model inputs are interpreted more generally than just experimental factors and include all model data. The concept is shown in Figure 10.7. The input (I) is varied, the simulation run and the effect on the response is measured. If there is a significant shift in the response (the gradient is steep), then the response is sensitive to the change in the input. If there is little change (the gradient is shallow), then the response is insensitive to the change. 
+
+Sensitivity analysis is useful in three main areas: 
+
+ž Assessing the effect of uncertainties in the data, particularly category C data (Section 7.3.1). 
+
+![image](https://cdn-mineru.openxlab.org.cn/result/2026-03-02/384d0524-fa45-4ff9-bf25-e7c24c101d06/809a21a30bd0fc8fc13a91dbf9d1d130547dca85aedb57e47fe1df180c3c8f56.jpg)
+
+Figure 10.7 Sensitivity Analysis.
+
+ž Understanding how changes to the experimental factors affect the responses. 
+
+ž Assessing the robustness of the solution. 
+
+All of these can provide useful information to both the model user and the clients by improving their understanding of the model. The latter is particularly important so the client understands how small changes might affect the proposed solution to the problem being tackled by the simulation study. Indeed, a client may prefer a more robust solution (one that applies across a range of input values) that gives a worse result, to one that is very sensitive to small changes in the inputs, particularly if there are uncertainties about the real system. 
+
+The main approach to performing sensitivity analysis is to vary the model inputs, run the simulation and record the change in the responses. Of course, this can be a ver

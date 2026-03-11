@@ -1,0 +1,11 @@
+# 10.5.1 Informal approaches to search experimentation
+
+Albeit that there is a significant body of theory on search experimentation, anecdotal evidence suggests that most simulation experimentation is performed in an informal manner. The lack of use of formal methods probably results from the need to apply nonelementary statistics when employing them. Many simulation model users do not possess the necessary skills and simulation software generally does not provide much support for search experimentation, with the exception of optimization (Section 10.5.4). On the other hand, informal approaches can be quite effective and have the advantage that the model user is closely involved with the selection of scenarios. 
+
+The discussion that follows describes some informal approaches to search experimentation. These are classified under three headings that relate closely to those listed above: 
+
+ž Identifying important experimental factors (similar to experimental design) 
+
+ž Developing an understanding of the solution space (similar to metamodelling) 
+
+ž Searching factor/level combinations efficiently (similar to optimization)

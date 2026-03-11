@@ -1,0 +1,17 @@
+to leave them to perform an intelligent search over an extended period, for instance, overnight. Because simulation optimization cannot guarantee the best outcome and because they are often used to perform an intelligent search of the solution space, I prefer the term ‘‘searchization’’ to optimization. 
+
+Although simulation optimization provides some significant advantages in terms of searching the solution space, there are also some shortcomings in its use: 
+
+ž It can lead to a concentration on instrumental learning (what is the result?) rather than conceptual learning (why is that happening?). The latter is a key benefit of simulation. 
+
+ž It deals with a single objective function when there may be multiple objectives. 
+
+ž The simulation is a simplification of reality and so it must be remembered that it is the model, not necessarily reality, that is being optimized. Results must be interpreted in the light of wider knowledge about the real world. 
+
+ž The practical significance of results can be lost in the search for statistically better outcomes. 
+
+ž The benefits of group debate around the model may be lost as the model user and clients rely too heavily on the optimization process to provide ‘‘the result’’. 
+
+Many of these problems can be overcome by careful use of the optimization process and by not relying solely on optimization, but on other experimental methods as well. 
+
+The discussion above concentrates on heuristic search methods because these seem to be most commonly in use, particularly in simulation optimization software. Other methods have been devised and research continues into improving optimization methods. Both Fu (2001) and Olafsson and Kim (2002) provide a useful overview of simulation optimization and methods. Other discussions can be found in si

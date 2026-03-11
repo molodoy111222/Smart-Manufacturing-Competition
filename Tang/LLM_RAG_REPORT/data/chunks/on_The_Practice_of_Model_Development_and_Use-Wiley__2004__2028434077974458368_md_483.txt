@@ -1,0 +1,11 @@
+# A1.2.2 Modelling objectives
+
+The purpose of the simulation model is for the management at Wardeon Nottingham to assure itself that the telephone system proposed by Dodgey will provide a satisfactory level of service. 
+
+Specific objectives are to: 
+
+1. Determine the number of resources (information lines and ticket sales lines) required so that less than $5 \%$ of calls are lost (balk or abandon) on busy days and total waiting time is less than 2 minutes for $80 \%$ of calls (the mean waiting time to be less than 1 minute). 
+
+2. Determine the maximum capacity of the system (number of calls that can be handled), while maintaining the required service level. 
+
+Note: The question concerning the number of CSR staff required is not addressed by these objectives. This is because time-scales are pressing and so there is insufficient time. This phase of work will concentrate on the physical equipment required. Staff requirements can be determined following the board meeting in a second phase of work.

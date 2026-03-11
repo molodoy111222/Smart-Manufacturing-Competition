@@ -1,0 +1,3 @@
+scenarios, which are then run in the full simulation model. It is also dangerous to extrapolate results from the metamodel outside the range of the factor/level combinations used to create the model. 
+
+For those wishing to investigate metamodelling further, more detailed introductions can be found in Kleijnen (1998), Law and Kelton (2000) and Banks et al. (2001).

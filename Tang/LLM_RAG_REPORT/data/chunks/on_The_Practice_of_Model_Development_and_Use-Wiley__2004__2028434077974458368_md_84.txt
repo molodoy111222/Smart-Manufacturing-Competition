@@ -1,0 +1,3 @@
+over the experimental conditions as with the use of the random number table (Table 2.14). In order to change the model conditions in terms of variability, a different random number seed $( X _ { 0 } )$ needs to be selected. By changing the seed different streams of pseudo random numbers are generated. These streams are referred to as pseudo random number streams. 
+
+More detailed discussion on generating random numbers can be found in Kleijnen and van Groenendaal (1992), L’Ecuyer (1994), Pidd (1998) and Law and Kelton (2000). These also describe methods for testing whether the generated random numbers meet the conditions of uniformity and independence.

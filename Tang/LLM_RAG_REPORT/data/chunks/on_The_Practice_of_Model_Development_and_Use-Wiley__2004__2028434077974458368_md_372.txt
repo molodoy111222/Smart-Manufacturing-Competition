@@ -1,0 +1,13 @@
+# 10.3.2 Measures of variability
+
+An average does not provide a complete picture of model performance. Take, for instance, the two histograms in Figure 10.3. Both have the same mean (and indeed mode), but the variability is much greater in the second histogram. In most operations systems a lower level of variability is preferred since it is easier to match resources to the levels of demand. Indeed, a worse average with low variability may be selected in preference to a better average with high variability. 
+
+Apart from creating histograms of the output data, useful measures of variability are the minimum, maximum and standard deviation. Be aware of outliers when stating the minimum and maximum, otherwise these measures may be misleading. For a median, quartiles and more generally quantiles provide a measure of variability. Time-series plots are 
+
+![image](https://cdn-mineru.openxlab.org.cn/result/2026-03-02/384d0524-fa45-4ff9-bf25-e7c24c101d06/8e5485f28e51fe9b1bb928dc2a12418143e1fb4ea6020a9216ec9a566273d033.jpg)
+
+![image](https://cdn-mineru.openxlab.org.cn/result/2026-03-02/384d0524-fa45-4ff9-bf25-e7c24c101d06/25bc0f56379bb1f9e951c6ced0fc11179f64207e1aaa4324cd9b38a871d42be0.jpg)
+
+Figure 10.3 Histograms with the Same Mean, but Different Levels of Variability.
+
+also important, since they show the pattern of variability over time, for instance, whether there are cycles in the data. All these reports are discussed in Appendix 3.

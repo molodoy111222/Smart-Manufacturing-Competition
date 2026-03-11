@@ -1,0 +1,17 @@
+# 7.5.2 Fitting statistical distributions to empirical data
+
+When empirical data are available then it is often possible to fit a statistical distribution to those data. This process consists of three stages: 
+
+ž Select a statistical distribution. 
+
+ž Determine the parameters. 
+
+ž Test the goodness-of-fit. 
+
+It is not a case of selecting a single distribution or set of parameters, but a series of distributions should be tried with different parameter values. In other words, there should be a number of iterations through these stages. The following example is used to illustrate each stage in fitting a distribution: 
+
+Data have been collected on the repair time of a machine. In total, 100 observation have been made and recorded in the histogram shown in Figure 7.11. 
+
+![image](https://cdn-mineru.openxlab.org.cn/result/2026-03-02/384d0524-fa45-4ff9-bf25-e7c24c101d06/b072cc4923f610f7739a1f061321dfb0d94510b425646514efc227c7f42e869c.jpg)
+
+Figure 7.11 Distribution Fitting Example: Repair Time Data.

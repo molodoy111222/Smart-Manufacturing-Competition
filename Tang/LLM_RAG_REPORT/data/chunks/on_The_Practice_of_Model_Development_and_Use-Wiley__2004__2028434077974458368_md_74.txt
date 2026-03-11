@@ -1,0 +1,7 @@
+# 2.3.3 Relating random numbers to variability in a simulation
+
+The random numbers in Table 2.14 can be used to sample the type of an arriving call. They can be associated with the customer type such that $60 \%$ of the random numbers relate to type X calls and $40 \%$ to type Y calls as follows: 
+
+<table><tr><td>Random numbers</td><td>Customer type</td></tr><tr><td>00–59</td><td>X</td></tr><tr><td>60–99</td><td>Y</td></tr></table>
+
+Reading across the top row of random numbers, the first customer to arrive would be a type Y (93), the second a type X (43) and so on. The sequence for the first 10 customers is Y (93), X (43), X (08), X (21), Y (61), X (40), Y (88), X (36), X (10), X (09). Note that the ratio of X to Y customers is 7:3 for this sequence. When a coin is tossed 10 times there will not necessarily be five heads and five tails. At an extreme it is in fact possible that there will be 10 of one or the other. This is not because the coin is biased, but because the process is random. Over very many tosses it is expected that the ratio of heads to tails will be exactly 1:1. In the same way, using random numbers to determine whether customers are of type X or Y over a few arrivals is not expected to give an exact ratio of 6 (X): 4 (Y). Over a great many arrivals, however, the ratio will be more-or-less achieved.

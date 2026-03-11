@@ -1,0 +1,99 @@
+# Simulation
+
+The Practice of Model Development and Use
+
+# Simulation: The Practice of Model Development and Use
+
+Stewart Robinson
+
+Warwick Business School
+
+# Simulation: The Practice of Model Development and Use
+
+# Simulation: The Practice of Model Development and Use
+
+Stewart Robinson
+
+Warwick Business School
+
+Email (for orders and customer service enquiries): cs-books@wiley.co.uk Visit our Home Page on www.wileyeurope.com or www.wiley.com
+
+All Rights Reserved. No part of this publication may be reproduced, stored in a retrieval system or transmitted in any form or by any means, electronic, mechanical, photocopying, recording, scanning or otherwise, except under the terms of the Copyright, Designs and Patents Act 1988 or under the terms of a licence issued by the Copyright Licensing Agency Ltd, 90 Tottenham Court Road, London W1T 4LP, UK, without the permission in writing of the Publisher. Requests to the Publisher should be addressed to the Permissions Department, John Wiley & Sons Ltd, The Atrium, Southern Gate, Chichester, West Sussex PO19 8SQ, England, or emailed to permreq@wiley.co.uk, or faxed to (+44) 1243 770620.
+
+This publication is designed to provide accurate and authoritative information in regard to the subject matter covered. It is sold on the understanding that the Publisher is not engaged in rendering professional services. If professional advice or other expert assistance is required, the services of a competent professional should be sought.
+
+# Other Wiley Editorial Offices
+
+John Wiley & Sons Inc., 111 River Street, Hoboken, NJ 07030, USA
+
+Jossey-Bass, 989 Market Street, San Francisco, CA 94103-1741, USA
+
+Wiley-VCH Verlag GmbH, Boschstr. 12, D-69469 Weinheim, Germany
+
+John Wiley & Sons Australia Ltd, 33 Park Road, Milton, Queensland 4064, Australia
+
+John Wiley & Sons (Asia) Pte Ltd, 2 Clementi Loop #02-01, Jin Xing Distripark, Singapore 129809
+
+John Wiley & Sons Canada Ltd, 22 Worcester Road, Etobicoke, Ontario, Canada M9W 1L1
+
+Wiley also publishes its books in a variety of electronic formats. Some content that appears in print may not be available in electronic books.
+
+# Library of Congress Cataloging-in-Publication Data
+
+Robinson, Stewart, 1964-
+
+Simulation $:$ the practice of model development and use / Stewart Robinson.
+
+p. cm.
+
+Includes bibliographical references and index.
+
+ISBN 0-470-84772-7 (pbk.)
+
+1. Computer simulation. 2. Simulation methods. I. Title.
+
+QA76.9.C65R63 2003
+
+003′ .3 – dc22
+
+2003063093
+
+# British Library Cataloguing in Publication Data
+
+A catalogue record for this book is available from the British Library
+
+ISBN 0-470-84772-7
+
+Typeset in 10/12pt Goudy by Laserwords Private Limited, Chennai, India Printed and bound in Great Britain by Biddles Ltd, Guildford and King’s Lynn This book is printed on acid-free paper responsibly manufactured from sustainable forestry in which at least two trees are planted for each one used for paper production.
+
+For Jane, Naomi, Martha and Aaron
+
+# ACKNOWLEDGEMENTS
+
+xv
+
+# PREFACE
+
+xvii
+
+# CHAPTER 1
+
+www.simulation: What, Why and When? 1
+
+1.1 Introduction 1
+
+1.2 What is simulation? . . 2
+
+1.3 Why simulate? 4
+
+1.3.1 The nature of operations systems: variability, interconnectedness and complexity 4
+
+1.3.2 The advantages of simulation 8
+
+1.3.3 The disadvantages of simulation . . 10
+
+1.4 When to simulate 11
+
+1.5 Conclusion 11
+
+Exercises . 12

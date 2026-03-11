@@ -1,0 +1,29 @@
+nology, 15(5), 366–382. 
+
+Holder, K. (1990) ‘‘Selecting simulation software’’. OR Insight, 3(4), 19–24. 
+
+Hurrion, R.D. (1976) The design, use and required facilities of an interactive visual computer simulation language to explore production planning problems. PhD Thesis, University of London. 
+
+Law, A.M. and Kelton, W.D. (2000) Simulation Modeling and Analysis, 3rd edn. New York: McGraw-Hill. 
+
+Law, A. and McComas, M. (1989) ‘‘Pitfalls to avoid in the simulation of manufacturing systems’’. Industrial Engineering, 21(5), 28–69. 
+
+Nikoukaran, J. and Paul, R.J. (1999) ‘‘Software selection for simulation in manufacturing: a review’’. Simulation Practice and Theory, 7(1), 1–14. 
+
+Nikoukaran, J., Hlupic, V. and Paul, R.J. (1999) ‘‘A hierarchical framework for evaluating simulation software’’. Simulation Practice and Theory, 7(3), 219–231. 
+
+Pidd, M. (1989) ‘‘Choosing discrete simulation software’’. OR Insight, 2(3), 22–23. 
+
+Pidd, M. (1992) ‘‘Object orientation and three phase simulation’’. Proceedings of the 1992 Winter Simulation Conference (Swain, J.J., Goldsman, D., Crain, R.C. and Wilson, J.R., eds). Piscataway, NJ: IEEE, pp. 689–693. 
+
+Pidd, M. (1998) Computer Simulation in Management Science, 4th edn. Chichester, UK: Wiley. 
+
+Robinson, S. (2001) ‘‘Soft with a hard centre: discrete-event simulation in facilitation’’. Journal of the Operational Research Society, 52(8), 905–915. 
+
+Robinson, S. and Pidd, M. (1998) ‘‘Provider and customer expectations of successful simulation projects’’. Journal of the Operational Research Society, 49(3), 200–209. 
+
+Saaty, T.L. (1980) The Analytic Hierarchy Process. New York: McGraw-Hill. 
+
+Schriber, T. (1974) Simulation Using GPSS. New York: Wiley. 
+
+Seila, A.F. (2002) ‘‘Spreadsheet simulation’’. Proceedings of the 2002 Winter Simulation

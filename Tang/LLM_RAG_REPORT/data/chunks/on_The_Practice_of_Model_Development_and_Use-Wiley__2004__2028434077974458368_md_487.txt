@@ -1,0 +1,13 @@
+# Responses (to determine reasons for failure to meet objectives)
+
+ž Percentage of lost calls by area 
+
+ž Queue sizes: mean, minimum and maximum 
+
+ž Resource utilization (cumulative percentage) 
+
+ž Time-series of calls arriving at call router by hour 
+
+ž Time-series of mean resource utilization by hour 
+
+ž Time-series of mean size of each queue by hour

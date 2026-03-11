@@ -1,0 +1,11 @@
+ion, on behalf of the modeller and the clients, that the conceptual model will lead to a computer model that is useful as an aid to decision-making within the specified context. 
+
+Whereas the definitions of validity and credibility are specific to the modeller and the clients respectively, utility is seen as a joint agreement about the usefulness of the model. The concept of utility, as defined here, moves away from simply asking if the model is sufficiently accurate, to whether it is useful. Within any context a range of models could be designed, all of which might be sufficiently accurate for the purpose at hand. As such, all these models would be valid and credible. However, if a proposed model is large and cumbersome, albeit sufficiently accurate, it may have limited utility. Indeed, a less accurate (but still sufficiently accurate), more flexible model that runs faster may have greater utility by enabling a wider range of experimentation within a time-frame. 
+
+The final requirement, feasibility, is defined as follows: 
+
+A perception, on behalf of the modeller and the clients, that the conceptual model can be developed into a computer model. 
+
+Various factors may make a model infeasible. For instance, it might not be possible to build the proposed model within the required time-scale, the data requirements of the model may be too onerous, or there is insufficient knowledge of the real system to develop the proposed model. Whichever, it is important that the conceptual model can be developed into a computer model. 
+
+A final point to note is that these four concepts are not mutually exclusive. A modeller’s perception of a model’s accuracy is likely to be highly correlated with the clients’ perceptions of the same. Nor is an infeasible model a useful model. It is usefu

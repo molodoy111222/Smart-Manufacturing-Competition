@@ -1,0 +1,17 @@
+# Histograms
+
+A histogram records the variation in the level of a response, in other words, its distribution. They are also known as frequency charts, bar charts and column charts. Figure A3.3 is an example showing the distribution of waiting times for customers at a supermarket checkout. 
+
+Stacked bar charts can be used to show additional information about the responses recorded in a histogram. Each bar is split into a number of ranges and either shaded or coloured differently. In Figure A3.4, the histogram shown in Figure A3.3 is shaded to show the waiting times at each individual checkout. 
+
+![image](https://cdn-mineru.openxlab.org.cn/result/2026-03-02/384d0524-fa45-4ff9-bf25-e7c24c101d06/3afe04f9f82b413c5c49d092bbedb80122e1b17e3888fd56abf10e8f5eff226b.jpg)
+
+Figure A3.3 A Histogram Showing Waiting Time at a Supermarket Checkout.
+
+![image](https://cdn-mineru.openxlab.org.cn/result/2026-03-02/384d0524-fa45-4ff9-bf25-e7c24c101d06/cb8762ce545ff56e6925eb102ff0eaf98609a0c91dadff186567517b341b38f0.jpg)
+
+Figure A3.4 A Stacked Bar Chart Showing Waiting Time at each Individual Supermarket Checkout.
+
+Histograms clearly show the variability in a model. They are often used to complement a time-series, showing, for instance, the distribution of daily throughput. Histograms are also used for recording responses that cannot be collected at regular intervals of time, for example, the repair times of a machine. A major use is to validate the samples taken from an input distribution, say the inter-arrival times of customers. The histogram is then compared with the data that were entered into the model. 
+
+Their main disadvantage is that no record is taken of the time at which an event occurred. As a result, the history of events is lost. It is useful to have such a record, since it is t

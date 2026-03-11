@@ -1,0 +1,131 @@
+xample 119–20 
+
+determine parameters 113–14 
+
+distribution fitting software 121 
+
+issues in distribution fitting 120 
+
+select a statistical distribution 113 
+
+test goodness-of-fit 114–19 
+
+flexibility 44, 128 
+
+Flowcharter 72 
+
+formula for standard deviation 280 
+
+Fortran 37 
+
+fractional factorial designs 190 
+
+framework for conceptual modelling 77–87 
+
+content of design 83–5 
+
+inputs and outputs to design 82–3 
+
+modelling objectives 80–82 
+
+problem situation 78–80 
+
+role of data 85–6 
+
+summary 86–7 
+
+frequency charts 283 
+
+frequency distribution 28 
+
+further analysis 130 
+
+gaming 235 
+
+gamma distribution 104, 291–2 
+
+and Erlang distribution 104 
+
+Gantt charts 284 
+
+Geer Mountain Software 59, 121 
+
+general project objectives 81–2 
+
+general purpose simulation packages 40 
+
+general validity 213 
+
+generating random numbers 27, 32–3 
+
+generation of data 159 
+
+generation of variability 30 
+
+generic models 229 
+
+genetic algorithms 193 
+
+geometric distribution 300 
+
+good simplification 91–2 
+
+goodness-of-fit 114–19 
+
+chi-square test 115 
+
+GPSS 37 
+
+granularity level 25 
+
+graphical method for identifying initialization 
+
+bias 144 
+
+graphical method for performing multiple 
+
+replications 152–3 
+
+graphical reports 282–6 
+
+Gantt charts 284 
+
+histograms 283–4 
+
+pie charts 284–5 
+
+scatter diagrams 285–6 
+
+time-series 282 – 3 
+
+grouping entities 88 
+
+guesswork 144 
+
+hand simulation 19–24 
+
+hardware and software requirements 58–9 
+
+heuristic method of identifying output 
+
+behaviour 140 
+
+heuristic search approaches 192–4 
+
+heuristics approach for identifying initialization 
+
+bias 144 
+
+‘‘hill-climbing’’ search strategy 193 
+
+histograms 283–4 
+
+advantages and disadvantages 284 
+
+to indicate variability 284 
+
+how to achieve success 204–6 
+
+how to measure success 206–7 
+
+human activity s

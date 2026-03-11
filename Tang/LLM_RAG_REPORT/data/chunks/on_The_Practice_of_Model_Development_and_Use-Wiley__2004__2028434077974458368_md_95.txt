@@ -1,0 +1,15 @@
+length the simulation could stop and ask the user what action he/she wishes to take. 
+
+The main benefits of VIS are as follows: 
+
+ž Greater understanding of the model. The visual display enables the model user to track events as they occur in the simulation and to identify potential shortcomings in the operations system. 
+
+ž Easier model verification and validation (Chapter 12). Coding errors can be identified by spurious events that occur while the model runs. The interactive capability can be used to force the model into specific conditions, and so to test its correctness. Non-simulation experts can view the model as it runs and comment on its validity. 
+
+ž Enables interactive experimentation (Section 10.2.1). New ideas can be implemented in the model, improving the understanding of the model and the operations system, and enabling potential improvements to be identified. 
+
+ž Improved understanding of the results. The results can be related to specific events that have been observed during model runs. The simulation can also be re-run and observed to understand why specific results have been obtained. 
+
+ž Improved communication of the model and its findings to all parties. Non-simulation experts are able to relate to the model, enabling a wider group to participate in a simulation study. 
+
+ž Provides the potential for using simulation in group problem solving. Validation and experimentation can be carried out in a group setting with input from a range of interested parties (Robinson 2001). This can facilitate greater creativity and consensus in problem solving.

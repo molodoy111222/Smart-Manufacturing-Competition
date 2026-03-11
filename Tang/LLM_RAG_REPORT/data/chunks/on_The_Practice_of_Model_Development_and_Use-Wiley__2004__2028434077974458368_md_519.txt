@@ -1,0 +1,5 @@
+rations to dampen the effects of stoppages. Design engineers have considered this proposal and believe that, due to physical constraints on space, the buffering could be increased by a maximum of $200 \%$ . This will also require further pallets to be bought. In fact, there is some uncertainty as to whether enough pallets are currently being used. 
+
+Increasing the number of pallets may provide a solution without the need for further storage. 
+
+Extra storage is expensive, so before investing Panorama want to be sure it is necessary. Also, special pallets have to be used at a cost of $\$ 1000$ each, so it is important to minimize the number required. Target throughput must be achieved, but expenditure should be kept to a minimum. The management at Panorama would like some proposals on how to improve the line within 10 working days.

@@ -1,0 +1,3 @@
+# 7.5 Selecting Statistical Distributions
+
+The simulation modeller, in co-operation with the rest of the simulation modelling team, must decide which statistical distributions are most appropriate for the model that is being developed. Distributions can be selected either from known properties of the process being modelled, or by fitting a distribution to empirical data. Both approaches are now described.

@@ -1,0 +1,19 @@
+modelling. 
+
+ž To know the processes involved in a simulation project. 
+
+ž To be able to develop an appropriate model for a problem situation. 
+
+ž To be able to collect and analyse the data required for a simulation model. 
+
+ž To be able to perform simulation experiments, analyse the results and draw conclusions. 
+
+ž To ensure that a simulation model has been verified and validated so there is sufficient confidence to use the model in decision-making. 
+
+ž To know how to manage a simulation project successfully. 
+
+The assumption is that the reader has access to, and some level of competence with, a simulation software package. In this respect the book takes a non-software specific view and so should be useful whatever software is being used. Indeed, almost all the principles and techniques described apply to the use of non-specialist simulation software (e.g. programming languages and spreadsheets) as well. 
+
+At whom is this book aimed? In short, to anyone who has a problem that needs to be tackled with simulation. Who is anyone? Undergraduates and postgraduates who are learning about the principles of simulation, particularly from the perspective of how to investigate a problem with a simulation model. My observation is that most simulation courses now ask students to tackle a (pseudo-) real problem as part of the assessment. Meanwhile, some students are asked to take on larger-scale problems as part of a practical or research project. Both should find this book useful. Beyond those in education, practitioners, both novice and longer-in-the-tooth, who are trying to develop and hone their simulation skills should also benefit from the content of this book. 
+
+What types of problems are we considering? In summary, those that relate to operations systems. These systems are

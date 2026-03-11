@@ -1,0 +1,11 @@
+05a1c042575f46e.jpg)
+
+(a) Discontinuous
+
+![image](https://cdn-mineru.openxlab.org.cn/result/2026-03-02/384d0524-fa45-4ff9-bf25-e7c24c101d06/f38b3830a8f6c524a6d2bc1a1704c96e92d4209b29ba5316432cf7bbb58bcb51.jpg)
+
+(b) Bimodal
+
+Figure 7.10 Discontinuous and Bimodal Distributions.
+
+afterwards. Ultimately, the nature of the data available and the purpose of the modelling effort determine the appropriate method of representing unpredictable variability. For further discussion on this topic see Law and Kelton (2000) and Biller and Nelson (2002).

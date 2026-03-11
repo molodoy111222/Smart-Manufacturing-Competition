@@ -1,0 +1,33 @@
+# Batch means methods for constructing confidence intervals from a single run
+
+In the batch means method the time-series of output data $( Y _ { 1 } , Y _ { 2 } , \ldots , Y _ { n } )$ is divided into k batches of length $b$ , such that the mean of each batch is calculated as follows: 
+
+$$
+\overline {{Y _ {i}}} (b) = \frac {1}{b} \sum_ {j = 1} ^ {b} Y _ {(i - 1) b + j}
+$$
+
+where: 
+
+$$
+\overline {{Y}} _ {i} (b) = \text {b a t c h m e a n s o f l e n g t h} b
+$$
+
+Figure 10.2 shows the concept diagrammatically. Obviously, data from the initial transient should be deleted from the time-series. 
+
+The idea is that the batches of data are less correlated than the individual observations. For instance, the throughput from week to week in a manufacturing plant is less likely to be correlated than the daily throughput. A machine failure at the end of a week will have less effect on the next week’s throughput than on the next day’s throughput. Also, as the size of the batches increase so the correlation between the batches should reduce. If the batch size is sufficiently large, it can be assumed that the batches are independent of one another. It is then possible to construct a confidence interval in the normal fashion: 
+
+$$
+C I = \overline {{X}} \pm t _ {k - 1, \alpha / 2} \frac {S}{\sqrt {k}}
+$$
+
+where: 
+
+$\mathrm { S } =$ standard deviation of the batch means 
+
+${ \overline { { X } } } =$ mean of the individual data 
+
+$t _ { k - 1 , \alpha / 2 } =$ value from Student’s t-distribution with $k - 1$ degree of freedom and a significance level of $\alpha / 2$ 
+
+![image](https://cdn-mineru.openxlab.org.cn/result/2026-03-02/384d0524-fa45-4ff9-bf25-e7c24c101d06/89d29953fe60fe8f2f4de7846251c2571808470c4b19b23ee8af3f390096d591.jpg)
+
+Figure 10.2 Formation of Batch Means from a Time-Series

@@ -1,0 +1,33 @@
+r simplicity it is assumed that the customers are directed to the service points in strict rotation, so: 
+
+ž customer 1 is served at service point 1 
+
+ž customer 2 is served at service point 2 
+
+ž customer 3 is served at service point 3 
+
+ž customer 4 is served at service point 1 
+
+ž customer 5 is served at service point 2 and so on. 
+
+The service time is distributed negative exponentially with a mean of 5 minutes. Table 8.1 provides a sequence of random numbers (a pseudo random number stream) and the associated samples from the negative exponential distribution, calculated as: 
+
+$$
+x = \frac {- 1}{\lambda} \log_ {e} (1 - u)
+$$
+
+where: 
+
+$$
+x = \text {r a n d o m}
+$$
+
+$1 / \lambda =$ mean inter-arrival time $\lambda =$ mean arrival rate) 
+
+$u =$ random number, $0 < = u < 1$ 
+
+Table 8.1 Pseudo Random Number Stream and Negative Exponential (mean $= 5$ ) Samples.
+
+<table><tr><td>Sample number</td><td>Random number stream</td><td>Negative exponential (mean = 5)</td></tr><tr><td>1</td><td>0.367733</td><td>2.29</td></tr><tr><td>2</td><td>0.582229</td><td>4.36</td></tr><tr><td>3</td><td>0.283212</td><td>1.66</td></tr><tr><td>4</td><td>0.638273</td><td>5.08</td></tr><tr><td>5</td><td>0.685906</td><td>5.79</td></tr><tr><td>6</td><td>0.491007</td><td>3.38</td></tr><tr><td>7</td><td>0.387991</td><td>2.46</td></tr><tr><td>8</td><td>0.675745</td><td>5.63</td></tr><tr><td>9</td><td>0.703629</td><td>6.08</td></tr><tr><td>10</td><td>0.555504</td><td>4.05</td></tr><tr><td>11</td><td>0.813298</td><td>8.39</td></tr><tr><td>12</td><td>0.607994</td><td>4.68</td></tr><tr><td>.</td><td>.</td><td>.</td></tr><tr><td>.</td><td>.</td><td>.</td></tr><tr><td>.</td><td>.</td><td>.</td></tr></table>
+
+Suppose that instead of using different streams of random numbers for each of the service points we b

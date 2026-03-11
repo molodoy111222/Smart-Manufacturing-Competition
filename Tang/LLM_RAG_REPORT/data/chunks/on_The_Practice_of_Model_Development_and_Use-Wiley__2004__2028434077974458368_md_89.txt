@@ -1,0 +1,11 @@
+take-off is expected to be the same. Develop a three-phase discrete-event simulation of the problem. 
+
+a) Define the B-events and C-events for the problem. 
+
+b) Create samples from the distributions for inter-arrival time and aeroplane size. 
+
+c) Simulate a period of operation at the airport. 
+
+E2.4 Section 2.3.6 describes an algorithm for generating random numbers. Research and identify alternative mechanisms for generating random numbers. What are the benefits and problems with alternative generators? How can the efficacy of a random number generator be tested? (Hint: use the references in Section 2.3.6 as a starting point.) 
+
+E2.5 Section 2.3.5 describes how samples can be taken from a normal distribution. Various algorithms are available for sampling from a range of statistical distributions. For each of the distributions described in Appendix 4 identify a sampling algorithm. (Hint: use the references in Section 2.3.5 as a starting point.)

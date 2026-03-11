@@ -1,0 +1,25 @@
+# References
+
+Brooks, R.J. and Tobias, A.M. (1996) ‘‘Choosing the best model: level of detail, complexity and model performance’’. Mathematical and Computer Modelling, 24(4), 1–14. 
+
+Chwif, L., Barretto, M.R.P. and Paul, R.J. (2000) ‘‘On simulation model complexity’’. Proceedings of the 2000 Winter Simulation Conference (Joines, J.A., Barton, R.R., Kang, K. and Fishwick, P.A., eds). Piscataway, NJ: IEEE: pp. 449–455. 
+
+Davis, R. (2001) Business Process Modelling with ARIS: A Practical Guide. Berlin, Germany: Springer-Verlag. 
+
+Hills, P.R. (1971) HOCUS. Egham, Surrey, UK: P-E Group. 
+
+Innis, G. and Rexstad, E. (1983) ‘‘Simulation model simplification techniques’’. Simulation, 41(1), 7–15. 
+
+Law, A.M. (1991) ‘‘Simulation model’s level of detail determines effectiveness’’. Industrial Engineering, 23(10), 16–18. 
+
+Law, A.M. and McComas, M.G. (2001) ‘‘How to build valid and credible simulation models’’. Proceedings of the 2001 Winter Simulation Conference (Peters, B.A., Smith, J.S., Medeiros, D.J. and Rohrer, M.W., eds). Piscataway, NJ: IEEE. pp. 22–29. 
+
+Overstreet, M.C. and Nance, R.E. (1985) ‘‘A specification language to assist in analysis of discrete event simulation models’’. Communications of the ACM, 28(2), 190–201. 
+
+Peters, B.A., Smith, J.S., Medeiros, D.J. and Rohrer, M.W. (2001) Proceedings of the 2001 Winter Simulation Conference. Piscataway, NJ: IEEE. 
+
+Pidd, M. (1998) Computer Simulation in Management Science, 4th edn. Chichester, UK: Wiley. 
+
+Pooley, R.J. (1991) ‘‘Towards a standard for hierarchical process oriented discrete event diagrams’’. Transactions of the Society for Computer Simulation, 8(1), 1–41. 
+
+Richter, H. and Marz, L. (2000). ‘‘Toward a standard process: the use of UML for designing simulation ¨ models’’. Proceedings of the 2000 Winter Simulatio

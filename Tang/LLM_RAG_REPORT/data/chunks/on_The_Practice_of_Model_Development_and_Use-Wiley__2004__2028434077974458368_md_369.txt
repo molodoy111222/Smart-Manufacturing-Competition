@@ -1,0 +1,11 @@
+user help desk example described in Section 9.4. Based on a single simulation run of 250 days (following a warm-up period of 8 days) and using Fishman’s procedure, a batch size of 4 
+
+Table 10.1 Batch Means Data for the User Help Desk Model $( b = 4 )$ ).
+
+<table><tr><td>Day</td><td>Mean time in system</td><td>Batch mean (b = 4)</td></tr><tr><td>1</td><td>1986.58</td><td></td></tr><tr><td>2</td><td>2521.63</td><td>2500.43</td></tr><tr><td>3</td><td>3509.34</td><td></td></tr><tr><td>4</td><td>1984.15</td><td></td></tr><tr><td>5</td><td>1368.02</td><td></td></tr><tr><td>6</td><td>3148.23</td><td>1866.43</td></tr><tr><td>7</td><td>1012.93</td><td></td></tr><tr><td>8</td><td>1936.55</td><td></td></tr><tr><td>9</td><td>2563.83</td><td></td></tr><tr><td>10</td><td>2259.49</td><td>2909.97</td></tr><tr><td>11</td><td>3424.89</td><td></td></tr><tr><td>12</td><td>3391.68</td><td></td></tr><tr><td>:</td><td>:</td><td>:</td></tr><tr><td>247</td><td>2054.63</td><td></td></tr><tr><td>248</td><td>3361.63</td><td>2303.91</td></tr><tr><td>249</td><td>1597.56</td><td></td></tr><tr><td>250</td><td>2988.13</td><td></td></tr><tr><td>Mean</td><td>2401.38</td><td></td></tr></table>
+
+Table 10.2 Batch Means Method: $9 5 \%$ Confidence Interval for User Help Desk Model.
+
+<table><tr><td></td><td></td><td colspan="3">95% Confidence Interval</td></tr><tr><td>Mean of mean time in system</td><td>Standard deviation</td><td>Lower interval</td><td>Upper interval</td><td>Deviation</td></tr><tr><td>2401.38</td><td>310.73</td><td>2322.47</td><td>2480.29</td><td>3.29%</td></tr></table>
+
+days is sufficient to remove any correlation from the data. The resulting confidence interval based on 62 batches (samples) is calculated in Table 10.2. Using Schmeiser’s approach the batch size could have been doubled to ei

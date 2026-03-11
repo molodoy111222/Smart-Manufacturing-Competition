@@ -1,0 +1,21 @@
+c for the initial transient problem in $\mathrm { { M } } / \mathrm { { M } } / k$ queueing systems’’. European Journal of Operational Research, 72, 376–386. 
+
+Schruben, L.W. (1982) ‘‘Detecting initialization bias in simulation output’’. Operations Research, 30(3), 569–590. 
+
+Schruben, L.W., Singh, H. and Tierney, L. (1983) ‘‘Optimal tests for initialization bias in simulation output’’. Operations Research, 31(6), 1167–1178. 
+
+Tocher, K.D. (1963) The Art of Simulation. London: The English Universities Press. 
+
+Vassilacopoulos, G. (1989) ‘‘Testing for initialization bias in simulation output’’. Simulation, 52(4), 151–153. 
+
+Welch, P. (1983) ‘‘The statistical analysis of simulation results. In The Computer Performance Modeling Handbook (Lavenberg, S., ed.). New York: Academic Press, pp. 268–328. 
+
+White, K.P. Jr. (1997) ‘‘An effective truncation heuristic for bias reduction in simulation output’’. Simulation, 69(6), 323–334. 
+
+White, K.P. and Spratt, S.C. (2000) ‘‘A comparison of five steady-state truncation heuristics for simulation’’. Proceedings of the 2000 Winter Simulation Conference (Joines, J.A. Barton, R.R. Kang K. and Fishwick, P.A., eds). Piscataway, NJ: IEEE, pp. 755–760. 
+
+Wilson, J.R. and Pritsker, A.B. (1978) ‘‘A survey of research on the simulation startup problem’’. Simulation, 31, 55–59. 
+
+Wisniewski, M. (2002) Quantitative Methods for Decision Makers, 3rd edn. London: Prentice Hall. 
+
+Yucesan, E. (1993) ‘‘Randomization tests for initialization bias in simulation output’’. Naval Research Logistics Quarterly, 40, 643–663.

@@ -1,0 +1,11 @@
+# Final experimentation
+
+Final experimentation is performed with two maintenance operators. In effect this means that a third experimental factor has been introduced to the simulation study. Table A2.7 shows the results obtained from different combinations of buffer size increase and numbers of pallets. It is immediately obvious that the addition of a maintenance operator has led to an increase in throughput. 
+
+For a specific buffer size, the throughput rises as the number of pallets is increased. If the number of pallets is increased too far, however, the throughput falls. This result is expected and is due to increased blocking as the system becomes clogged with pallets. 
+
+The maximum throughput achieved is with a $200 \%$ increase in the buffer size and with either 125 or 150 pallets. With these levels for the experimental factors we are $9 5 \%$ certain that the mean throughput is between 475 and 503 units per day. This suggests it is quite unlikely that the throughput will meet the target level, but this can only be confirmed by increasing the run-length or performing more replications, thereby narrowing the confidence interval. A run of 200 days gives a mean of 490.14 and a $9 5 \%$ confidence interval of 485.67 to 494.61, lending more weight to the conclusion that the target throughput cannot be achieved. 
+
+Table A2.7 Panorama Televisions: Increasing the Buffer Sizes and Number of Pallets (with Two Maintenance Operators).
+
+<table><tr><td>Increase in buffer size</td><td>Number of pallets</td><td>Mean daily throughput</td><td>Standard deviation of daily throughput</td><td>Batch means 95% confidence interval</td></tr><tr><td>0%</td><td>50</td><td>460.10</td><td>36.12</td><td>443.80, 476.40</td></tr><tr><td>0%</td><td>75</td><td>447.40</td><td>36.16</td><td>432.25, 4

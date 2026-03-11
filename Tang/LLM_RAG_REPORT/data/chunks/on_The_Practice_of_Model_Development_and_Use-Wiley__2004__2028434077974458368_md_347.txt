@@ -1,0 +1,27 @@
+# Exercises
+
+E9.1 For the following simulation models identify the expected type of model (terminating or non-terminating) and the nature of the simulation output (transient, steady-state, steady-state cycle). 
+
+a) A model of a refrigerator manufacturing plant that aims to determine plant throughput. 
+
+b) A model of a chemical plant that tests the production schedule for the next week. 
+
+c) A model of a supermarket checkout that aims to determine customer service levels over a typical day. 
+
+d) A model of a supermarket checkout that aims to determine customer service levels during a busy period. 
+
+e) A model of a hospital emergency unit that aims to determine service levels for patients. 
+
+E9.2 The time-series graphs below show typical simulation output. For each graph identify the type of model (terminating or non-terminating) and the nature of the simulation output (transient, steady-state, steady-state cycle). 
+
+![image](https://cdn-mineru.openxlab.org.cn/result/2026-03-02/384d0524-fa45-4ff9-bf25-e7c24c101d06/3bd826f156c65a779d30517e362c84f270c9156f8ba8b8a26dc643cef235c803.jpg)
+
+(a)
+
+![image](https://cdn-mineru.openxlab.org.cn/result/2026-03-02/384d0524-fa45-4ff9-bf25-e7c24c101d06/6899d1b2f389960e0af3a4cfd0d61da437b75229a1a96521e133310a7950b0e3.jpg)
+
+![image](https://cdn-mineru.openxlab.org.cn/result/2026-03-02/384d0524-fa45-4ff9-bf25-e7c24c101d06/66be3b5bbf1688a82e38d107a02882bab54400e4b2a03d1976e434b66c9c75db.jpg)
+
+![image](https://cdn-mineru.openxlab.org.cn/result/2026-03-02/384d0524-fa45-4ff9-bf25-e7c24c101d06/e49dc0df49a18551240b3a8bfe67aa369fbdc3e292353fd96d5ed9440828a73e.jpg)
+
+E9.3 Investigate the effect of changing the pseudo random number streams on the results obtained from a simulation model. For instance, experiment with the bank model (described in Chapt

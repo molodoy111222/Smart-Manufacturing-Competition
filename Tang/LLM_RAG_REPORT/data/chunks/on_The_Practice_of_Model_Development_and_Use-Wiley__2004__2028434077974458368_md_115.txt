@@ -1,0 +1,9 @@
+# 3.5 Conclusion
+
+This chapter describes the nature and range of simulation software and the process of selecting a simulation package. Most simulation models are developed as visual interactive simulations (VIS) giving the user an animated display of the model as it runs and the ability to interact with the running model. Three broad types of software are available for developing simulations: spreadsheets, programming languages and specialist simulation software. The choice of software depends upon the nature of the study being performed. In general, as the complexity of the model increases it soon becomes necessary to move from spreadsheets to specialist simulation software. For very complex models a programming language is probably required. 
+
+A range of specialist simulation software is available. Most could be described as visual interactive modelling systems (VIMS) that enable the modeller to develop the simulation 
+
+from a predefined set of objects through a series of menus. Many of these packages also provide some form of programming interface that enhances their modelling capability. 
+
+The process of selecting a specialist simulation package involves the establishment of modelling requirements, shortlisting of packages, and the selection and evaluation of criteria that reflect the needs of the organization. It is also useful to determine importance weights for the criteria. It should be noted, however, that most simulation modellers simply use and re-use the software that they are familiar with and that is available to them.

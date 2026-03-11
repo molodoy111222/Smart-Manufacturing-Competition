@@ -1,0 +1,9 @@
+# 5.3 What is a Conceptual Model?
+
+Zeigler (1976) sheds some light on the definition of a conceptual model by distinguishing between four terms: the real system is that which the simulation model is to represent. The experimental frame is the limited set of circumstances under which the real system has been observed, in other words, there is not a complete understanding of the real system. The base model is capable of accounting for the complete behaviour of the real system. Since this model is very complex it cannot be fully known. Meanwhile, in the lumped model the components of the system are lumped together and the interconnections are simplified. The structure of this model is fully known to the modeller. In our terms, the lumped model and conceptual model can be considered equivalent. 
+
+This definition, however, provides little more than a sense that the conceptual model is a simplified representation of the real system. A more descriptive definition of a conceptual model is as follows: 
+
+The conceptual model is a non-software specific description of the simulation model that is to be developed, describing the objectives, inputs, outputs, content, assumptions and simplifications of the model. 
+
+There are two key features of this definition. First, it specifically identifies the independence of the conceptual model from the software in which the simulation is to be developed. Indeed, in an ideal world the software should be selected on the basis of the understanding of the conceptual model. Since the world is less than ideal, it is often the case that the conceptual model is designed around the software that is available to the modeller. Indeed, because the processes in a simulation study are performed iteratively, there is an interplay between the computer model a

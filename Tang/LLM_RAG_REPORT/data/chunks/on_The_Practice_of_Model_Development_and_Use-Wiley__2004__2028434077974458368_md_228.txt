@@ -1,0 +1,7 @@
+3</td></tr><tr><td>5.46</td><td>2</td></tr><tr><td>.</td><td>.</td></tr><tr><td>.</td><td>.</td></tr><tr><td>.</td><td>.</td></tr></table>
+
+![image](https://cdn-mineru.openxlab.org.cn/result/2026-03-02/384d0524-fa45-4ff9-bf25-e7c24c101d06/939f2b7a49af2fa9ffccd4ddb8528c8304fbf5c7383bc497911e25dbc4448baa.jpg)
+
+Figure 7.2 Example of an Empirical Distribution: Call Arrivals at a Call Centre.
+
+range. The process for sampling continuous values is described in Section 2.3.3. If the data are not in ranges, for instance, the distribution describes a fault type on a machine, then the distribution is discrete and should be specified as such. Most simulation software give the option to define an empirical distribution as either continuous or discrete.

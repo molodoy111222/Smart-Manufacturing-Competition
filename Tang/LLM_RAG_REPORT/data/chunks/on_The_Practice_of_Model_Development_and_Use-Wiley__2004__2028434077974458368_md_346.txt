@@ -1,0 +1,13 @@
+# 9.7 Conclusion
+
+In summary, there are a series of decisions that need to be taken when performing simulation experiments. These are as follows: 
+
+ž Determine the nature of the simulation model: terminating or non-terminating. 
+
+ž Determine the nature of the simulation model output: transient or steady-state (steadystate cycle, shifting steady-state). 
+
+ž Determine how to deal with initialization bias: warm-up period, initial conditions or mixed warm-up and initial conditions. This is an issue for both terminating and non-terminating simulations. 
+
+ž Determine the amount of output data required: multiple replications or long runs. For terminating simulations the only option is to perform multiple replications. Either approach can be used for non-terminating models. 
+
+In this chapter, methods for determining the length of the warm-up period, the number of replications and the length of a long run are described. These methods are further illustrated by the Wardeon Cinema and Panorama Televisions case studies in Appendix 1 (Section A1.6.1) and Appendix 2 (Section A2.6.1) respectively. Now our attention turns to the second issue in experimentation, searching the solution space.

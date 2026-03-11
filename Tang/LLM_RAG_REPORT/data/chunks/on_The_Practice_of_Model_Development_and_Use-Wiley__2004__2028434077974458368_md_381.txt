@@ -1,0 +1,13 @@
+.28</td></tr></table>
+
+Table 10.5 Four Confidence Intervals Comparing Scenarios 2–5 to the Base (Scenario 1) for the User Help Desk Model (Overall Confidence $= 9 5 \%$ ).
+
+<table><tr><td rowspan="2">Comparison</td><td colspan="2">98.75% confidence intervals for differences</td><td rowspan="2">Conclusion</td></tr><tr><td>Lower interval</td><td>Upper interval</td></tr><tr><td>Scenario 1 to 2</td><td>136.06</td><td>346.09</td><td>Scen. 1 &gt; Scen. 2</td></tr><tr><td>Scenario 1 to 3</td><td>209.89</td><td>436.37</td><td>Scen. 1 &gt; Scen. 2</td></tr><tr><td>Scenario 1 to 4</td><td>-60.00</td><td>65.45</td><td>No difference</td></tr><tr><td>Scenario 1 to 5</td><td>147.69</td><td>352.93</td><td>Scen. 1 &gt; Scen. 2</td></tr></table>
+
+Table 10.6 Confidence Interval Comparison between all Scenarios for the User Help Desk Model (Overall Confidence $= 9 0 \%$ ).
+
+<table><tr><td rowspan="2">Scenario</td><td colspan="4">99% confidence intervals for differences</td></tr><tr><td>2</td><td>3</td><td>4</td><td>5</td></tr><tr><td>1</td><td>129.94, 352.21</td><td>203.28, 442.97</td><td>-63.66, 69.11</td><td>141.71, 358.91</td></tr><tr><td>2</td><td></td><td>63.32, 100.79</td><td>-309.31, -167.39</td><td>-23.50, 41.97</td></tr><tr><td>3</td><td></td><td></td><td>-406.45, -234.36</td><td>-107.39, -38.25</td></tr><tr><td>4</td><td></td><td></td><td></td><td>169.20, 325.97</td></tr></table>
+
+Table 10.7 Conclusions from Confidence Interval Comparison between all Scenarios for the User Help Desk Model.
+
+<table><tr><td>Scenario</td><td>2</td><td>3</td><td>4</td><td>5</td></tr><tr><td>1</td><td>Scen. 1 &gt; Scen. 2</td><td>Scen. 1 &gt; Scen. 3</td><td>No difference</td><td>Scen. 1 &gt; Scen. 5</td></tr><tr><td>2</td><td></td><td>Scen. 2 &gt; Scen. 3</td><td>Scen. 2 &lt; Scen. 4</td><td>No diff

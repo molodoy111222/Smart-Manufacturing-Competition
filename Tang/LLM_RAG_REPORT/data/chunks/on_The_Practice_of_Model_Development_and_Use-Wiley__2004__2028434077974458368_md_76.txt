@@ -1,0 +1,9 @@
+td><td>23</td><td>62</td><td>03</td></tr><tr><td>19</td><td>36</td><td>86</td><td>85</td><td>43</td><td>17</td><td>99</td><td>74</td><td>72</td><td>63</td></tr><tr><td>22</td><td>00</td><td>88</td><td>14</td><td>84</td><td>56</td><td>89</td><td>95</td><td>05</td><td>94</td></tr><tr><td>87</td><td>43</td><td>20</td><td>07</td><td>35</td><td>41</td><td>51</td><td>10</td><td>11</td><td>31</td></tr><tr><td>66</td><td>00</td><td>05</td><td>46</td><td>23</td><td>22</td><td>22</td><td>25</td><td>21</td><td>70</td></tr><tr><td>43</td><td>28</td><td>43</td><td>18</td><td>66</td><td>86</td><td>42</td><td>91</td><td>55</td><td>48</td></tr><tr><td>28</td><td>20</td><td>62</td><td>82</td><td>06</td><td>82</td><td>79</td><td>60</td><td>73</td><td>67</td></tr><tr><td>77</td><td>78</td><td>43</td><td>27</td><td>54</td><td>89</td><td>22</td><td>02</td><td>78</td><td>35</td></tr><tr><td>72</td><td>67</td><td>13</td><td>42</td><td>46</td><td>33</td><td>27</td><td>66</td><td>34</td><td>24</td></tr><tr><td>06</td><td>70</td><td>58</td><td>78</td><td>07</td><td>89</td><td>71</td><td>75</td><td>03</td><td>60</td></tr></table>
+
+Up to this point it has been assumed that calls arrive at a fixed interval. This is obviously unrealistic and there is likely to be some level of variation in the time between call arrivals. Figure 2.5 shows a frequency distribution for the inter-arrival time of calls at the call centre. The mean of this distribution is 3 minutes, but actual inter-arrival times can vary from zero (calls arriving together) to 7 minutes. 
+
+![image](https://cdn-mineru.openxlab.org.cn/result/2026-03-02/384d0524-fa45-4ff9-bf25-e7c24c101d06/1c95d5e514a92fd2d5ec98d877181012c63cae4b49d66b139f96aba71302fa18.jpg)
+
+Figure 2.5 Frequency Distribution for Inter-Arrival Time of Calls.
+
+Table 2.15 Rela

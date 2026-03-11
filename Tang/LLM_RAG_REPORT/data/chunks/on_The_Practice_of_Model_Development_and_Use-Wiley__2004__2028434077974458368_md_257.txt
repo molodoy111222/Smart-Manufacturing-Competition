@@ -1,0 +1,17 @@
+![image](https://cdn-mineru.openxlab.org.cn/result/2026-03-02/384d0524-fa45-4ff9-bf25-e7c24c101d06/58f529ed923fcda960d5944eb6b3d35f9427c372c2b43e1efc815e7e1e89dec1.jpg)
+
+(a) Erlang (7.62, 1) versus empirical data
+
+Figure 7.13 Distribution Fitting Example: Probability–Probability Plots.
+
+![image](https://cdn-mineru.openxlab.org.cn/result/2026-03-02/384d0524-fa45-4ff9-bf25-e7c24c101d06/7eb03c472fd97bc3e6b633dedc3d8f6f61f99bd9374f4d6fa9f6494298b8238a.jpg)
+
+(b) Erlang (7.62, 3) versus empirical data
+
+![image](https://cdn-mineru.openxlab.org.cn/result/2026-03-02/384d0524-fa45-4ff9-bf25-e7c24c101d06/d3e43e61d1df2cfd0ae013f8ca307350238d90d0339a6af428e0aba6121bc7c1.jpg)
+
+(c) Erlang (7.62, 5) versus empirical data
+
+Figure 7.13 (continued).
+
+instance, the Kolmogorov–Smirnov test, but these cannot be applied to such a wide range of distributions. For further details on the chi-square test and other goodness-of-fit tests, see Law and Kelton (2000) and Banks et al. (2001).

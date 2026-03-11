@@ -1,0 +1,19 @@
+validation in operations research’’. European Journal of Operational Research, 14(3), 207–220. 
+
+Montgomery, D.C. and Runger, G.C. (1994) Applied Statistics and Probability for Engineers. New York: Wiley. 
+
+Oren, T.I. (1981) ‘‘Concepts and criteria to assess acceptability of simulation studies: a frame of ¨ reference’’. Communications of the ACM, 28(2), 190–201. 
+
+Pidd, M. (2003) Tools for Thinking: Modelling in Management Science, 2nd edn. Chichester, UK: Wiley. 
+
+Pugh, R.E. (1977) Evaluation of Policy Simulation Models. Washington DC: Information Resource Press. 
+
+Sargent, R.G. (1981) An Assessment Procedure and a Set of Criteria for Use in the Evaluation of Computerized Models and Computer-Based Modelling Tools. RADC-TR-80-409, Rome Air Development Center, Air Force Systems Command, Griffiths Air Force Base, NY. 
+
+Sargent, R.G. (1999) ‘‘Validation and verification of simulation models’’. Proceedings of the 1999 Winter Simulation Conference (Farrington, P.A. Nembhard, H.B. Sturrock, D.T. and Evans, G.W., eds). Piscataway, NJ: IEEE, pp. 39–48. 
+
+Schruben, L.W. (1980) ‘‘Establishing the credibility of simulations’’. Simulation, 34(3), 101–105. 
+
+Williams, M.L. and Sikora, J. (1991) ‘‘SIMVAL minisymposium–a report’’. PHALANX, Bulletin of the Military Operations Research Society, 24(2), 1–6. 
+
+Winston, W.L. (1994) Operations Research: Applications and Algorithms, 3rd edn. Belmont, CA: Duxbury Press.

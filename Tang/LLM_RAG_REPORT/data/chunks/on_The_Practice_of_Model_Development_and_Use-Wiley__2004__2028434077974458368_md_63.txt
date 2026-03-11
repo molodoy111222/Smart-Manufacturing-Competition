@@ -1,0 +1,13 @@
+/td><td>10</td><td></td><td></td><td></td><td>Y</td><td>0</td></tr><tr><td>B4</td><td>10</td><td></td><td></td><td></td><td></td><td></td></tr></table>
+
+Table 2.8 Call Centre Simulation: Clock $= 1 0$ (Events B2, B1, B4).
+
+<table><tr><td colspan="7">Model Status</td></tr><tr><td>Phase</td><td>Router queue</td><td>Router</td><td>Oper. 1 queue</td><td>Oper. 1</td><td>Oper. 2 queue</td><td>Oper. 2</td></tr><tr><td>B</td><td>X2, Y1</td><td>Idle</td><td>Empty</td><td>Idle</td><td>Empty</td><td>Idle</td></tr><tr><td>C</td><td>X2</td><td>Y1</td><td>Empty</td><td>Idle</td><td>Empty</td><td>Idle</td></tr><tr><td colspan="5">Event List</td><td colspan="2">Results</td></tr><tr><td>Event</td><td>Time</td><td></td><td></td><td></td><td colspan="2">Work complete</td></tr><tr><td>B3</td><td>11</td><td></td><td></td><td></td><td>X</td><td>1</td></tr><tr><td>B1</td><td>15</td><td></td><td></td><td></td><td>Y</td><td>0</td></tr><tr><td>B2</td><td>20</td><td></td><td></td><td></td><td></td><td></td></tr></table>
+
+Two initial events are scheduled for the arrival of the first customers X and Y, which will occur at time 5 minutes and 10 minutes respectively. Note that the event list is placed in chronological sequence so the A-phase can simply pick the event at the top of the list. 
+
+The simulation then enters the A-phase which advances the clock to time 5 minutes when the first B-event, B1, is due (Table 2.6). In the B-phase, the call from the first 
+
+Table 2.9 Call Centre Simulation: Clock $= 1 1$ (Event B3).
+
+<table><tr><td colspan="7">Model Status</td></tr><tr><td>Phase</td><td>Router queue</td><td>Router</td><td>Oper. 1 queue</td><td>Oper. 1</td><td>Oper. 2 queue</td><td>Oper. 2</td></tr><tr><td>B</td><td>X2</td><td>Idle</td><td>Empty</td><td>Idle</td><td>Y1</td><td>Idle</td></tr><tr><t

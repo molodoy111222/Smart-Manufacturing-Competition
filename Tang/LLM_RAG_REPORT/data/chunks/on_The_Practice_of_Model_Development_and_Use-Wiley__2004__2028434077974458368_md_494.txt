@@ -1,0 +1,9 @@
+# Calls
+
+Mean arrival rates and inter-arrival times for recent Saturdays (busiest period). Inter-arrival data used as the mean of a negative exponential distribution. 
+
+<table><tr><td>Time of day</td><td>(a) Mean arrival rate per hour</td><td>Mean inter-arrival time (minutes) 60/(a)</td></tr><tr><td>08:00–10:00</td><td>120</td><td>0.5</td></tr><tr><td>10:00–12:00</td><td>150</td><td>0.4</td></tr><tr><td>12:00–14:00</td><td>200</td><td>0.3</td></tr><tr><td>14:00–16:00</td><td>240</td><td>0.25</td></tr><tr><td>16:00–18:00</td><td>400</td><td>0.15</td></tr><tr><td>18:00–20:00</td><td>240</td><td>0.25</td></tr><tr><td>20:00–22:00</td><td>150</td><td>0.4</td></tr></table>
+
+Note: opening hours are 8:00–22:00 
+
+<table><tr><td colspan="2">Nature of call:</td></tr><tr><td>Information</td><td>60%</td></tr><tr><td>Ticket sales</td><td>30%</td></tr><tr><td>CSR</td><td>10%</td></tr></table>

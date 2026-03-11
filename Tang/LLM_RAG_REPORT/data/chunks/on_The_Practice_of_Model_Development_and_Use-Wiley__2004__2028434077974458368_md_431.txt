@@ -1,0 +1,21 @@
+d McComas, M. (1989) ‘‘Pitfalls to avoid in the simulation of manufacturing systems’’. Industrial Engineering, 21(5), 28–69. 
+
+Law, A.M. and McComas, M. (1990) ‘‘Secrets of successful simulation studies’’. Industrial Engineering, 22(5), 47–72. 
+
+McLeod, J. (1982) Computer Modeling and Simulation: Principles of Good Practice. Simulation Series, 10(2). La Jolla, CA: The Society for Computer Simulation. 
+
+Raju, S.K.S. (1982) Survey of Participants in the SCS Workshop on Model Acceptance: Some Preliminary Results. In: Computer Modeling and Simulation: Principles of Good Practice (McLeod, J., ed.), Simulation Series, 10(2). La Jolla, CA: The Society for Computer Simulation, pp. 77–82. 
+
+Robinson, S. (1998) ‘‘Measuring service quality in the process of delivering a simulation study: the customer’s perspective’’. International Transactions in Operational Research, 5(5), 357–374. 
+
+Robinson, S. (2002) ‘‘General concepts of quality for discrete-event simulation’’. European Journal of Operational Research, 138(1), 103–117. 
+
+Robinson, S. and Pidd, M. (1998) ‘‘Provider and customer expectations of successful simulation projects’’. Journal of the Operational Research Society, 49(3), 200–209. 
+
+Shirani, A., Aiken, M. and Reithel, B. (1994) ‘‘A model of user information satisfaction’’. Data Base, 25(4), 17–23. 
+
+Slevin, D.P. and Pinto, J.K. (1986) ‘‘The project implementation profile: new tool for project managers’’. Project Management Journal, 17(4), 57–70. 
+
+Tilanus, C.B., de Gans, O.B. and Lenstra, J.K. (1986) Quantitative Methods in Management: Case Studies of Failures and Successes. Chichester, UK: Wiley. 
+
+Ulgen, O. (1991) ‘‘Proper management techniques are keys to a successful simulation project’’. Industrial Engineering, 23(8), 37–41.

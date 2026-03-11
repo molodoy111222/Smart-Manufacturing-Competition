@@ -1,0 +1,11 @@
+# References
+
+Ackoff, R.L. and Sasieni, M.W. (1968) Fundamentals of Operations Research. Chichester, UK: Wiley. 
+
+Dale, B.G. (1994) Managing Quality, 2nd edn. Hemel Hempstead, UK: Prentice Hall. 
+
+Juran, J.M. and Godfrey, A.B. (1999) Juran’s Quality Handbook, 5th edn. New York: McGraw-Hill. 
+
+Law, A.M. and Kelton, W.D. (2000) Simulation Modeling and Analysis, 3rd edn. New York: McGraw-Hill. 
+
+Winston, W.L. (1994) Operations Research: Applications and Algorithms, 3rd edn. Belmont, CA: Duxbury Press.

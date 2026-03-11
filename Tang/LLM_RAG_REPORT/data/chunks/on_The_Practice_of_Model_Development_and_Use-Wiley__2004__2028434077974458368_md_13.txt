@@ -1,0 +1,43 @@
+# CHAPTER 10
+
+Experimentation: Searching the Solution Space 169 
+
+10.1 Introduction 169 
+
+10.2 The nature of simulation experimentation 171 
+
+10.2.1 Interactive and batch experimentation 171 
+
+10.2.2 Comparing alternatives and search experimentation . . . . . . . . 172 
+
+10.3 Analysis of results from a single scenario 173 
+
+10.3.1 Point estimates . . 173 
+
+10.3.2 Measures of variability . . 176 
+
+10.4 Comparing alternatives 177 
+
+10.4.1 Comparison of two scenarios . . 178 
+
+10.4.2 Comparison of many scenarios . . 180 
+
+10.4.3 Choosing the best scenario(s) 183 
+
+10.5 Search experimentation 183 
+
+10.5.1 Informal approaches to search experimentation . . 184 
+
+10.5.2 Experimental design . . 186 
+
+10.5.3 Metamodelling . . . 190 
+
+10.5.4 Optimization (‘‘searchization’’) 192 
+
+10.6 Sensitivity analysis . . 194 
+
+10.7 Conclusion 195 
+
+Exercises . 196 
+
+References . 198

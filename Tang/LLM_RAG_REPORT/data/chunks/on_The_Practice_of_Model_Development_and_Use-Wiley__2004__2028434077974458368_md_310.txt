@@ -1,0 +1,33 @@
+# Welch’s method
+
+Welch (1983) proposes a method based on the calculation and plotting of moving averages. This involves the following steps: 
+
+ž Perform a series of replications (at least five) to obtain time-series of the output data. 
+
+ž Calculate the mean of the output data across the replications for each period $( { \overline { { Y } } } _ { i } )$ . 
+
+ž Calculate a moving average based on a window size $\boldsymbol { \mathfrak { W } }$ (start with $w = 5$ ). 
+
+ž Plot the moving average on a time-series. 
+
+ž Are the data smooth? If not, increase the size of the window $( \boldsymbol { \mathfrak { w } } )$ and return to the previous two steps. 
+
+ž Identify the warm-up period as the point where the time-series becomes flat. 
+
+The moving averages are calculated using the following formula: 
+
+$$
+\overline {{Y}} _ {i} (w) = \left\{ \begin{array}{l l} \sum_ {s = - (i - 1)} ^ {i - 1} \overline {{Y}} _ {i + s} & \text {i f} i = 1, \ldots , w \\ \frac {2 i - 1}{w} & \\ \sum_ {s = - w} ^ {w} \overline {{Y}} _ {i + s} & \\ \frac {2 w + 1}{w} & \text {i f} i = w + 1, \ldots , m - w \end{array} \right.
+$$
+
+where: 
+
+$\overline { { Y } } _ { i } ( w ) \ =$ moving average of window size w 
+
+$\overline { { Y } } _ { i } ~ =$ time-series of output data (mean of the replications) 
+
+$i \ =$ period number 
+
+$\begin{array} { r l } { m } & { { } = } \end{array}$ number of periods in the simulation run 
+
+The method is best illustrated with an example. Table 9.3 shows the mean average $( \overline { { Y } } _ { i } )$ of the results obtained from five replications with the user help desk model (as in Table 9.2) and the moving average based on a window size of five. Note that the first five moving averages cannot include the full window of data and so use the top half of the formula above.

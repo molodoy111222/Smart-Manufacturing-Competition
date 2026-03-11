@@ -1,0 +1,27 @@
+# Approximate distributions
+
+Approximate distributions are not based on strong theoretical underpinnings, but they provide a useful approximation in the absence of data. As such they are useful in providing a first pass distribution, particularly when dealing with category C data. 
+
+The simplest form of approximate distribution is the uniform distribution, which can either be discrete or continuous (Figure 7.8 (a) and (b) respectively). This distribution is 
+
+![image](https://cdn-mineru.openxlab.org.cn/result/2026-03-02/384d0524-fa45-4ff9-bf25-e7c24c101d06/d95985e599bfbe8b754edba49a4b68772712aef605e858b96e5ce6362c7f8e16.jpg)
+
+Figure 7.6 Binomial Distribution.
+
+Poisson (mean = 2)
+
+![image](https://cdn-mineru.openxlab.org.cn/result/2026-03-02/384d0524-fa45-4ff9-bf25-e7c24c101d06/6d7ef4367ef6fe01e7026c027c3c67c2ab1b441d02ef59db7a4309091ee9a5d6.jpg)
+
+Figure 7.7 Poisson Distribution.
+
+![image](https://cdn-mineru.openxlab.org.cn/result/2026-03-02/384d0524-fa45-4ff9-bf25-e7c24c101d06/a71b188db18e5275cb991e649a848b07dd9feb9ff496e6c20138ccc37eb8808e.jpg)
+
+(a) Discrete uniform ( $m i n = 5$ , $m a x = 2 0$ )
+
+![image](https://cdn-mineru.openxlab.org.cn/result/2026-03-02/384d0524-fa45-4ff9-bf25-e7c24c101d06/70ef0f9d9a0ffd9fbdf038cb1d7a34b8792956b43eaaf74215879e6ba7deba59.jpg)
+
+(b) Continuous uniform $m i n = 1 0$ , $m a x = 5 0$
+
+Figure 7.8 Uniform Distribution.
+
+useful when all that is known is the likely minimum and maximum of a value. It might be that little is known about the size of orders that are received by a warehouse, except for the potential range, smallest to largest. A discrete uniform distribution could provide a useful approximation, at least until more data come to light. The time to perform a task may not be known, but a maximum and minimum might be estimated and

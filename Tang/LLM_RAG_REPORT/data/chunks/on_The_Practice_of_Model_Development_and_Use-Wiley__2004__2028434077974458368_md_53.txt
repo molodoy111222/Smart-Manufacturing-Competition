@@ -1,0 +1,11 @@
+. In total there are 22 such points as opposed to the 72 $( 2 4 \times 3 )$ calculations performed in Table 2.1. This problem is only likely to be exacerbated the larger the simulation becomes. 
+
+A second problem is determining the value of !t. Albeit that a one-minute time-step seems obvious for the example above, in most simulations the duration of activities cannot 
+
+![image](https://cdn-mineru.openxlab.org.cn/result/2026-03-02/384d0524-fa45-4ff9-bf25-e7c24c101d06/82509726762f7c25ae4f27997927d6cf2226e2d7dc86781b0c2c91dec19cb690.jpg)
+
+Figure 2.1 Time-Slicing Approach: Simple Telephone Call Centre Simulation.
+
+Table 2.1 Time-Slicing Approach: Simple Telephone Call Centre Simulation.
+
+<table><tr><td>Time</td><td>Call arrival</td><td>Operator 1</td><td>Operator 2</td></tr><tr><td>0</td><td>3</td><td></td><td></td></tr><tr><td>1</td><td>2</td><td></td><td></td></tr><tr><td>2</td><td>1</td><td rowspan="2">5</td><td></td></tr><tr><td>3</td><td>3</td><td></td></tr><tr><td>4</td><td>2</td><td>4</td><td></td></tr><tr><td>5</td><td>1</td><td>3</td><td></td></tr><tr><td>6</td><td>3</td><td>2</td><td>5</td></tr><tr><td>7</td><td>2</td><td>1</td><td>4</td></tr><tr><td>8</td><td>1</td><td>5</td><td>2</td></tr><tr><td>9</td><td>3</td><td>4</td><td>1</td></tr><tr><td>10</td><td>2</td><td>3</td><td></td></tr><tr><td>11</td><td>3</td><td>2</td><td>5</td></tr><tr><td>12</td><td>3</td><td>1</td><td>4</td></tr><tr><td>13</td><td>2</td><td>1</td><td>3</td></tr><tr><td>14</td><td>1</td><td>5</td><td>2</td></tr><tr><td>15</td><td>3</td><td>4</td><td>1</td></tr><tr><td>16</td><td>2</td><td>3</td><td></td></tr><tr><td>17</td><td>1</td><td>2</td><td>5</td></tr><tr><td>18</td><td>3</td><td>1</td><td>4</td></tr><tr><td>19</td><td>2</td><td>5</td><td>2</td></tr><tr><td>20</td><td>1</td><td>4</td><

@@ -1,0 +1,3 @@
+in the number of entities processed, for instance, the number of customers entering or leaving a bank. If this is the case, the same procedures can still be adopted for determining the warm-up period, number of replications and run-length. Rather than drawing time-series, however, the number of entities would be plotted on the x-axis of the graphs. 
+
+An Excel spreadsheet (Run Length.xls) is provided on the web site (www.wileyeurope.com /go/robinson) that calculates the cumulative means and convergence based on three replications. The user can enter his/her own data and view the results in both tabular and graphical format (time-series and histograms).

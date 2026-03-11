@@ -1,0 +1,9 @@
+# Truncated normal (mean, standard deviation, lower limit, upper limit)
+
+![image](https://cdn-mineru.openxlab.org.cn/result/2026-03-02/384d0524-fa45-4ff9-bf25-e7c24c101d06/7e3d10b4beda3ebc1130aa5c00c06745e3c83e3c4f3dd6dcedb2c9b8b05926a9.jpg)
+
+Potential applications: similar to normal distribution but avoids problem of extreme values (e.g. negative values) 
+
+Range of values: if lower limit specified: lower limit $< = x < \infty$ if upper limit specified: $- \infty < x < = \tau$ upper limit if both limits specified: lower limit $< = x < =$ upper limit 
+
+Comments: other distributions can also be truncated by re-sampling if the value of $x$ is outside the required range

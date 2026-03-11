@@ -1,0 +1,9 @@
+orward, in practice sampling from such distributions requires either direct or numerical integration of the distribution’s probability density function (to obtain its cumulative distribution function). Thankfully simulation software packages provide functions that give samples from a range of useful statistical distributions (Section 7.4.3 and Appendix 4) without the need to refer to the underlying theory. As a result, this process is not described in any more detail here. Pidd (1998) and Law and Kelton (2000) both describe procedures for sampling from distributions in some detail. 
+
+![image](https://cdn-mineru.openxlab.org.cn/result/2026-03-02/384d0524-fa45-4ff9-bf25-e7c24c101d06/c89b8443fc27fe0bab85adae06b04aaa32991df46a591bb52470d32d006c55ee.jpg)
+
+Figure 2.6 Sampling from a Normal Distribution.
+
+![image](https://cdn-mineru.openxlab.org.cn/result/2026-03-02/384d0524-fa45-4ff9-bf25-e7c24c101d06/b684626bd2dd28cd36d9def7adcd2029391ed7ad17a048b023e69d2c0e8e831a.jpg)
+
+Figure 2.7 Sampling from the Cumulative Distribution Function for a Normal Distribution.

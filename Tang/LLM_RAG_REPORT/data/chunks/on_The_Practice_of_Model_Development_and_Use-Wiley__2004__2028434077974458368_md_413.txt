@@ -1,0 +1,25 @@
+# References
+
+Alexopoulos, C. and Seila, A.F. (1998) ‘‘Output data analysis’’. In Handbook of Simulation (Banks, J., ed.). New York: Wiley, pp. 225–272. 
+
+Banks, J., Carson, J.S., Nelson, B.L. and Nicol, D.M. (2001) Discrete-Event System Simulation, 3rd edn. Upper Saddle River, NJ: Prentice Hall. 
+
+Box, G.E.P. and Draper, N.R. (1987) Empirical Model Building and Response Surfaces. New York: Wiley. Box, G.E.P., Hunter, W.G. and Hunter J.S. (1978) Statistics for Experimenters. New York: Wiley. 
+
+Cheng, R.C.H. and Lamb, J.D. (1998) ‘‘Interactive implementation of optimal simulation experiment designs’’. Proceedings of the 1998 Winter Simulation Conference (D.J. Medeiros, E.F. Watson, M. Manivannan and J. Carson, eds). Piscataway, NJ: IEEE, pp. 707–712. 
+
+Daniel, W.W. and Terrell, J.C. (1995) Business Statistics for Management and Economics, 7th edn. Boston, MA: Houghton Mifflin Company. 
+
+Debuse, J.C.W., Rayward-Smith, V.J. and Smith, G.D. (1999) ‘‘Parameter optimisation for a discrete event simulator’’. Computers and Industrial Engineering, 37, 181–184. 
+
+Fishman, G.S. (1978) ‘‘Grouping observations in digital simulation’’. Management Science, 24(5), 510–521. 
+
+Fishman, G.S. (1996) Monte Carlo: Concepts, Algorithms, and Applications. New York: Springer-Verlag. 
+
+Fu, M.C. (2001) ‘‘Simulation optimization’’. Proceedings of the 2001 Winter Simulation Conference (Peters, B.A., Smith, J.S., Medeiros, D.J. and Rohrer, M.W., eds). Piscataway, NJ: IEEE, pp. 53 – 61. 
+
+Glasserman, P. (1991) Gradient Estimation via Perturbation Analysis. Boston: Kluwer. 
+
+Goldsman, D. and Nelson, B.L. (1998) Comparing systems via simulation. In: Handbook of Simulation (Banks, J., ed.). New York: Wiley, pp. 273–306. 
+
+Goldsman, D. and Nelson, B.L. (2001) ‘‘Statistical selection of the best system’’.

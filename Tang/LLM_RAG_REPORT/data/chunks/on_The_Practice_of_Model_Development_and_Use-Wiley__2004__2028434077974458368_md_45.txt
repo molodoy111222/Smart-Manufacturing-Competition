@@ -1,0 +1,23 @@
+# 1.4 When to Simulate
+
+In general terms simulation, at least as it is described in this book, is used for modelling queuing systems. These consist of entities being processed through a series of stages, with queues forming between each stage if there is insufficient processing capacity. On the surface this may seem to be a limited set of circumstances, but the applications are many and various. Many systems can be conceived as queuing systems, whether it is people, physical items or information that are represented by the entities moving through the system. 
+
+It is impossible to give a full list of applications for which simulation might be used. It is, however, useful to give some indication of the range of systems that can be modelled. Banks et al. (1996) suggest the following list: 
+
+ž Manufacturing systems 
+
+ž Public systems: health care, military, natural resources 
+
+ž Transportation systems 
+
+ž Construction systems 
+
+ž Restaurant and entertainment systems 
+
+ž Business process reengineering/management 
+
+ž Food processing 
+
+ž Computer system performance 
+
+There are no doubt other applications that can be added to this list, for instance, service and retail systems.

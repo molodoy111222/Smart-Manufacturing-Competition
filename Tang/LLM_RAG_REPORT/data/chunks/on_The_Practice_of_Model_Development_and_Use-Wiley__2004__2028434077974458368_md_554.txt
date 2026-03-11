@@ -1,0 +1,3 @@
+# Minimum and maximum
+
+The simplest way of measuring spread is to report the maximum and minimum responses obtained. These are very useful when shown in conjunction with other measures of spread such as the standard deviation. However, the possibility of outlying values giving an extreme maximum or minimum means that these measures should not be reported in isolation.

@@ -1,0 +1,13 @@
+# A4.4 Other Distributions
+
+The distributions listed above are those that are perhaps most commonly used in simulation models. There are a number of other distributions that may be used on some occasions. These distributions are listed below as well as their potential applications. For further details on these distributions see Law and Kelton (2000). 
+
+ž Geometric: number of failures before success, number of successes before failure, number of items in a batch. 
+
+ž Log-logistic: time to perform a task. 
+
+ž Negative binomial: number of failures before success, number of successes before failure, number of items in a batch. 
+
+ž Pearson type V: time to perform a task. 
+
+ž Pearson type VI: time to perform a task.

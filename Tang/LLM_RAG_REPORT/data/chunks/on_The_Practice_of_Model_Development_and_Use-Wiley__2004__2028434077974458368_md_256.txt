@@ -1,0 +1,9 @@
+td><td>0.36</td><td>0.47</td></tr><tr><td>6–9</td><td>0.69</td><td>0.69</td><td>0.70</td><td>0.70</td></tr><tr><td>9–12</td><td>0.79</td><td>0.85</td><td>0.89</td><td>0.84</td></tr><tr><td>12–15</td><td>0.86</td><td>0.93</td><td>0.97</td><td>0.91</td></tr><tr><td>15–18</td><td>0.91</td><td>0.97</td><td>0.99</td><td>0.96</td></tr><tr><td>18–21</td><td>0.94</td><td>0.99</td><td>1.00</td><td>0.98</td></tr><tr><td>21–24</td><td>0.96</td><td>1.00</td><td>1.00</td><td>1.00</td></tr><tr><td>24–27</td><td>0.97</td><td>1.00</td><td>1.00</td><td>1.00</td></tr><tr><td>27–30</td><td>0.98</td><td>1.00</td><td>1.00</td><td>1.00</td></tr><tr><td>&gt;30</td><td>1.00</td><td>1.00</td><td>1.00</td><td>1.00</td></tr></table>
+
+level of significance and the number of degrees of freedom. In the example it is 11.07. If the chi-square value is less than the critical value then the hypothesis is accepted and the proposed distribution cannot be rejected as a good fit. If the chi-square value is more than the critical value then the hypothesis and the proposed distribution are rejected. The results for the example are shown in Table 7.8. The Erlang (7.62, 3) is the only one to pass the test and therefore it seems to be the most appropriate. 
+
+The advantage of the chi-square test is that it can be applied to any distribution. It suffers, however, from a similar disadvantage to the histogram inspection method, in that the use of different cell ranges can lead to quite different results. There is also an absence of guidance on how to choose cell widths. Other tests exist which overcome this problem, for 
+
+![image](https://cdn-mineru.openxlab.org.cn/result/2026-03-02/384d0524-fa45-4ff9-bf25-e7c24c101d06/58f529ed923fcda960d5944eb6b3d35f9427c372c2b43e1efc815e7e1e89dec1.jpg)
+
+(a) Erlang (7.62, 1) versus

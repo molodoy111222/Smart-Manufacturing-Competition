@@ -1,0 +1,19 @@
+# 4.2 Simulation Studies: An Overview of Key Modelling Processes
+
+There are as many diagrams and descriptions that outline the key processes in a simulation study as there are authors who have written about the subject. Among them are Shannon (1975), Szymankiewicz et al. (1988), Hoover and Perry (1990), Ulgen (1991), Dietz (1992), Gogg and Mott (1992), Musselman (1992), Nordgren (1995), Shannon (1998), Law and Kelton (2000) and Banks et al. (2001). Each has their preferred way of explaining how to approach simulation modelling. A detailed inspection of these explanations shows that they are in the main very similar, outlining a set of processes that must be performed. The main differences lie in the naming of the processes and the number of sub-processes into which they are split. The outline of a simulation study described below is based in part on the work of Landry et al. (1983). 
+
+Figure 4.1 shows an outline of a simulation study. The boxes are the key stages in a study and represent the important deliverables: 
+
+ž A conceptual model: a description of the model that is to be developed. 
+
+ž A computer model: the simulation model implemented on a computer. 
+
+![image](https://cdn-mineru.openxlab.org.cn/result/2026-03-02/384d0524-fa45-4ff9-bf25-e7c24c101d06/336043849695b00197f1a66c3e1e4889189e45230a35cb6a54643d3a4c272b55.jpg)
+
+Figure 4.1 Simulation Studies: Key Stages and Processes. (Brooks, R.J. and Robinson, S., Simulation 2000, Palgrave Macmillan, Reproduced with Permission of Palgrave Macmillan.)
+
+ž Solutions and/or understanding: derived from the results of the experimentation. 
+
+ž An improvement in the real world: obtained from implementing the solutions and/or understanding gained. 
+
+The arrows are the processes that enable movement between the stages. Each proce

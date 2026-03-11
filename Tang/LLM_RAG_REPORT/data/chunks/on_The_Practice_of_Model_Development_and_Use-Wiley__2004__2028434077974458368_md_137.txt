@@ -1,0 +1,25 @@
+# 4.6 Project Costs
+
+Most simulation software is not cheap and most simulation projects take a few weeks to complete. As a result, simulation is certainly not cheap. This of course must be balanced against the benefits that can be gained from the use of simulation that are often an order of magnitude greater than the cost. The following costs may fall into the budget for a simulation study (approximate costs are in brackets): 
+
+ž Simulation software purchase $( \$ 500 - \$ 20,000)$ 
+
+ž Simulation software maintenance $5 - 2 0 \%$ of purchase cost) 
+
+ž Hardware purchase $( \$ 1000-92000 )$ 
+
+ž Hardware maintenance $( 5 - 2 0 \%$ of purchase cost) 
+
+ž Simulation software training (free– $\$ 2000$ per person) 
+
+ž Training in simulation modelling $( \$ 1000-\$ 52500$ per person) 
+
+ž Person time: modelling, data collection, experimentation, project management, meetings (up to $\$ 2000$ per day) 
+
+ž Consultancy support (up to $\$ 2000$ per day) 
+
+Training in simulation modelling is separated from simulation software training because simulation vendors only tend to offer the latter. The wider skills required for simulation modelling need to be obtained from elsewhere. It is these skills that this book tries to develop. The last category refers to the use of a modelling supporter. 
+
+Organizations need to consider the advantages and disadvantages of employing external consultants over developing and using in-house expertise. External consultants already have the simulation expertise and so the cost of training is avoided. There may not be a 
+
+need to purchase the simulation software either, since the consultant should already own a licence. If the organization wishes to have a copy of the model, run-only licences are often available at a lower cost than the full software. These

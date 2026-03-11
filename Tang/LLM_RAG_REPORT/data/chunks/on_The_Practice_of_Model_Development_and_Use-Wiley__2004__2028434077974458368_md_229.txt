@@ -1,0 +1,11 @@
+# 7.4.3 Statistical distributions
+
+Statistical distributions are defined by some mathematical function or probability density function (PDF). There are many standard statistical distributions available to the simulation modeller. Perhaps the best known is the normal distribution that is specified by two parameters: mean (its location) and standard deviation (its spread). The PDF for a normal distribution with a mean of two and standard deviation of one is shown in Figure 7.3. For a given range of values of $x _ { i }$ , the area under the curve gives the probability of obtaining that range of values. So for the normal distribution the most likely values of x occur around the mean, with the least likely values to the far right-hand and left-hand sides of the distribution. 
+
+![image](https://cdn-mineru.openxlab.org.cn/result/2026-03-02/384d0524-fa45-4ff9-bf25-e7c24c101d06/f4a38064950540fb57b1fb31686eded428bfa2648a28a332246deecb7bdd3d2a.jpg)
+
+Figure 7.3 The Normal Distribution.
+
+Although familiar, the normal distribution only has limited application in simulation modelling. It can be used, for instance, to model errors in weight or dimension that occur in manufacturing components. One problem with the normal distribution is that it can easily generate negative values, especially if the standard deviation is relatively large in comparison to the mean. This is completely invalid if, say, the distribution is being used to sample the time required for an activity. 
+
+It is obvious from an inspection of Figure 7.2 that the inter-arrival time data are not normally distributed. Some other distribution needs to be used. Appendix 4 provides descriptions of a variety of distributions that can be used in developing simulation models. Here, some of the most useful distributions are des

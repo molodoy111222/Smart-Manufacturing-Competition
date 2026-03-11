@@ -1,0 +1,19 @@
+7c24c101d06/9642912f6528125cbdc43f7400d422ccd7d3b074442de37174b58d9702b3ae67.jpg)
+
+20 interconnections
+
+Figure 1.2 Job Shop Systems: Interconnections and Combinatorial Complexity.
+
+potential interconnections. As the number of machines increases so the interconnections increase at an even faster rate. Figure 1.2 shows the possible interconnections for job shops with two, three, four and five machines. There are two interconnections between any two machines since parts can move in either direction. The total number of interconnections can be calculated as $n ( n - 1 )$ , where $n$ is the number of machines in the job shop. 
+
+On the other hand, dynamic complexity is not necessarily related to size. Dynamic complexity arises from the interaction of components in a system over time (Sterman 2000). This can occur in systems that are small, as well as large. Systems that are highly interconnected are likely to display dynamic complexity. 
+
+Senge (1990) illustrates dynamic complexity with the ‘‘beer distribution game’’. This represents a simple supply chain consisting of a retailer, wholesaler and factory. The retailer orders cases of beer from the wholesaler, who in turn orders beer from the factory. There is a delay between placing an order and receiving the cases of beer. The game demonstrates that a small perturbation in the number of beer cases sold by the retailer can cause large shifts in the quantity of cases stored and produced by the wholesaler and factory respectively. Such a system is subject to dynamic complexity. 
+
+Senge (1990) describes three effects of dynamic complexity: 
+
+ž An action has dramatically different effects in the short and long run. 
+
+ž An action has a very different set of consequences in one part of the system to another. 
+
+ž An action leads to n

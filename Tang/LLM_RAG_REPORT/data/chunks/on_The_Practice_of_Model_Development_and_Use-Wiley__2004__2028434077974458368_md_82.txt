@@ -1,0 +1,27 @@
+# 2.3.6 Computer generated random numbers
+
+Large-scale simulation models can require thousands or even millions of random numbers during a run. Generating so many numbers manually, using say the top hat method, is obviously impractical. A lot of computer memory is also required to store so many numbers. In order to address this issue, it is more normal for the computer to generate the random numbers as they are required. 
+
+By nature, computers do not behave in a random fashion, and so they are not apt at creating random numbers. There are, however, algorithms that give the appearance of producing random numbers, albeit that the results are completely predictable! Although 
+
+it is always possible to predict the next number in the sequence (using the algorithm), when a stream of the numbers is inspected, they have the properties of uniformity and independence required for randomness. As a result, random numbers generated in this fashion are known as pseudo random numbers. 
+
+A simple, but commonly used, algorithm for generating random numbers is as follows: 
+
+$$
+X _ {i + 1} = a X _ {i} + c (m o d m)
+$$
+
+where: 
+
+$X _ { i }$ : stream of random numbers (integer) on the interval $( 0 , m - 1 )$ 
+
+a : multiplier constant 
+
+$c :$ additive constant 
+
+m : modulus; mod m means take the remainder having divided by m 
+
+Values for each of the constants are selected along with a starting value for $X ( X _ { 0 } )$ , otherwise known as the ‘‘seed’’. If the random numbers are required on a scale of 0 – 1, as is more common with computer generated numbers, then the $X _ { i }$ can be divided by m. 
+
+Table 2.17 illustrates the algorithm with $X _ { 0 } = 8$ , $a = 4$ , $c = 0$ and $m = 2 5$ . This gives random numbers on a range of 0 to 24, the maximum always being one less than the valu

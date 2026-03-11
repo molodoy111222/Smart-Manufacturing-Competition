@@ -1,0 +1,15 @@
+# 10.5.3 Metamodelling
+
+A metamodel is a model of a model, in our case a model of the simulation output. Because the metamodel is normally an analytical model it runs much faster than the simulation. It is, therefore, possible to investigate many more scenarios with a metamodel than with the simulation itself. The downside is that the metamodel is an approximation of the simulation output and so the results it provides are not as accurate. There is also the overhead of creating the metamodel. 
+
+As a starting point in creating a metamodel a series of results, representing a range of factor/level combinations, must be generated from the simulation. Careful selection of the scenarios to be simulated is important in order to assure the greatest accuracy of the metamodel with the minimum number of simulation runs. This requires appropriate experimental design techniques. 
+
+Figure 10.5 shows an example for a simulation of a manufacturing plant in which the response (throughput) is plotted against two experimental factors (machine efficiency and buffer size). These data have been generated from 100 scenarios, represented by each point 
+
+![image](https://cdn-mineru.openxlab.org.cn/result/2026-03-02/384d0524-fa45-4ff9-bf25-e7c24c101d06/e88b5ccb86c3502c47e4a4d3da33203d194accaa3d737173c1697338216d881e.jpg)
+
+Figure 10.5 Response Surface for Manufacturing Model.
+
+on the graph. The plane is referred to as the response surface. If the response surface includes the full range of factor/level combinations that are possible, it represents the complete solution space; otherwise it is a subset of the solution space. Obviously, if there are more than two experimental factors and one response, the response surface cannot be plotted as shown in Figure 10.5. 
+
+Once the scenario results have be

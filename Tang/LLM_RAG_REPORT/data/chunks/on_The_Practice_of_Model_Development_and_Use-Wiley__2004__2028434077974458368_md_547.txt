@@ -1,0 +1,13 @@
+# A2.7 Conclusions and recommendations
+
+Based on the experiments performed, the following conclusions are reached: 
+
+ž An additional maintenance operator is required. 
+
+ž Increasing the buffer sizes and number of pallets improves the throughput. 
+
+ž A mean throughput of around 490 units per day (485 to 495 with $9 5 \%$ confidence) can be achieved with a $200 \%$ increase in buffer sizes and 125 pallets. 
+
+ž It does not appear that target throughput can be achieved by increasing the number of pallets and buffer sizes (within defined limits) alone. 
+
+Since the target throughput cannot be achieved, it is recommended that additional policies should be considered. For example, increasing the buffering by more than $200 \%$ , improving preventative maintenance to reduce the number of breakdowns, and changing the production schedule to reduce the number of set-ups. It is possible that the latter two policies would reduce the need for additional buffering and pallets. These could be investigated as part of a further simulation study.

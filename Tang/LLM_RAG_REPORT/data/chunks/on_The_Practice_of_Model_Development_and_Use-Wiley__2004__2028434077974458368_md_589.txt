@@ -1,0 +1,127 @@
+ion approach 15–24 
+
+summary 26 
+
+time-slicing approach 14–15 
+
+project objectives 81–2 
+
+project selection 60 
+
+project specification 69–71, 91 
+
+project team 57–8 
+
+roles 57 
+
+project time-scales 56–7 
+
+prototyping 64, 91, 128 
+
+code 128 
+
+pseudo random numbers 32, 130–33 
+
+streams 33, 101, 130–33 
+
+use of 130–33 
+
+public policy models 221 
+
+qualitative operational research 231 
+
+quantile–quantile plot 115 
+
+quantile estimation 176 
+
+quantiles and quartiles 281 
+
+quantitative operational research 231 
+
+quartiles 280–82 
+
+and quantiles 281 
+
+queuing theory 9, 293 
+
+random numbers 26–7 
+
+computer generated 31–3 
+
+definition 26 
+
+types of 27 
+
+and variability in simulation 27 
+
+random sampling 133 
+
+raw materials 84 
+
+real system performance 209 
+
+real systems 8, 65 
+
+and black-box validation 217–19 
+
+and conceptual modelling 64 
+
+real world 213–14 
+
+inaccuracy of real world data 213–14 
+
+reasons for simulation 4 – 11 
+
+advantages of simulation 8–10 
+
+disadvantages of simulation 10–11 
+
+nature of operations systems 4–7 
+
+reduction of rule set 90 
+
+regression 191 
+
+regular use models 228–9 
+
+relating random numbers to variability in simulation 27 
+
+replacement of components with random variables 89 
+
+replications 151–63 
+
+representing the conceptual model 71–4 
+
+activity cycle diagram 72–4 
+
+component list 71 
+
+logic flow diagram 72 
+
+process flow diagram 72 
+
+representing unpredictable variability 
+
+100–111 
+
+bootstrapping 110 
+
+correlation and non-stationary data 110–111 
+
+empirical distributions 101 – 2 
+
+further issues 110–111 
+
+statistical distributions 102 – 7 
+
+traces 100–101 
+
+traces, empirical distributions and statistical distributions compared 107–110 
+
+requirements of a conceptual model 66–9 
+
+four suggested requirements 66–7 
+
+simplicity 68 – 9 
+
+response sur

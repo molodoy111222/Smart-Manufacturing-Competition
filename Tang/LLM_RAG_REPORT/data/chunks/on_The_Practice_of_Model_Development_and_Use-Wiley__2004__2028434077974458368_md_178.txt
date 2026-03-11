@@ -1,0 +1,5 @@
+</tr></table>
+
+being required, even at the point when the model is being used for experimentation, as new facets of the problem situation emerge. 
+
+As stated earlier, the conceptual modelling framework is illustrated with an example of a fast-food restaurant. Table 6.1 describes the problem situation at the restaurant.

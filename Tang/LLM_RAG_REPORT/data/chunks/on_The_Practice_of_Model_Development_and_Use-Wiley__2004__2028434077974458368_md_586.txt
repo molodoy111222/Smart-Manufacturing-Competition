@@ -1,0 +1,101 @@
+–7 
+
+relating random numbers to variability in simulation 27 
+
+sampling from standard statistical distributions 30–31 
+
+summary 33 
+
+modelling variability in times 27–30 
+
+modes of simulation practice 230–35 
+
+facets of the modes of simulation practice 231–3 
+
+modes of practice in business and the military 233–5 
+
+three modes of practice 230–31 
+
+multiple regression models 191 
+
+multiple replications 108, 142, 152–7 
+
+advantage of 162 
+
+confidence interval method 154–6 
+
+further issues in selecting number of replications 156–7 
+
+graphical method 152–3 
+
+performing 152–7 
+
+rule of thumb 152 
+
+and simulation software 157 
+
+versus long runs 162–3 
+
+natural systems 2 
+
+nature of operations systems 4–7 
+
+need for simulation 7 
+
+nature of simulation experimentation 171–2 
+
+comparing alternatives and search experimentation 172 
+
+interactive and batch experimentation 171–2 
+
+nature of simulation models and output 137–41 
+
+determining the nature of simulation output 140–41 
+
+other types of output 140 
+
+steady-state output 138–40 
+
+terminating and non-terminating output 138 
+
+transient output 138 
+
+need for simulation 7 
+
+negative binomial distribution 300 
+
+negative exponential distribution 103–4, 293 
+
+and relationship to Poisson distribution 103–4 
+
+the Netherlands 204–5 
+
+noisy data 144, 146 
+
+non-linear nature of simulation modelling 54–5 
+
+non-stationary data 110–111 
+
+non-terminating simulations 138 
+
+normal distribution 294 
+
+null hypothesis 175, 217 
+
+number of replication and run-length 151–63 
+
+multiple replications versus long runs 162–3 
+
+performing multiple replications 152–7 
+
+performing a single long run 159–62 
+
+variance reduction 157–8 
+
+numerical reports 279–82 
+
+cumulative total and percentage 279 
+
+mean average and standard deviation 280 
+
+median average and

@@ -1,0 +1,107 @@
+splitting models 90–91 
+
+methods of reporting simulation results 279–88 
+
+graphical reports 282–6 
+
+numerical reports 279–82 
+
+viewing reports 286–7 
+
+methods of verification and validity 214–21 
+
+black-box validation 217–20 
+
+conceptual model validation 214–15 
+
+data validation 215 
+
+experimentation validation 220 
+
+solution validation 220–21 
+
+verification and white-box validation 215–17 
+
+Microsoft Visio 72 
+
+the military 56, 201, 233–5 
+
+independent verification and validation 221 
+
+simulation as software engineering 234 
+
+minimum and maximum 282 
+
+modal average 282 
+
+model assessment 221 
+
+model coding 53, 56, 127–36 
+
+aspects of model to check during 215–16 
+
+coding the model 128–33 
+
+documenting the model and simulation project 133–5 
+
+in Panorama Televisions case 267 
+
+structuring the model 127–8 
+
+in Wardeon Cinema case 244 
+
+and white-box validation 212 
+
+model inputs and outputs 240, 262 
+
+model performance 209 
+
+model railways 2 
+
+model realization 96 
+
+model simplification methods 87–92 
+
+aggregation of model components 88 
+
+excluding components and details 89 
+
+replacing components with random variables 89 
+
+model testing 55, 209–226 
+
+modelling context 69 
+
+modelling equipment failure 296 
+
+see also Weibull distribution 
+
+modelling objectives 80–82 
+
+general project objectives 81–2 
+
+in Panorama Televisions case 262 
+
+in Wardeon Cinema case 239 
+
+modelling variability 4–7, 9, 26–33 
+
+computer generated random numbers 31–3 
+
+modelling predictable variability 33 
+
+modelling unpredictable variability 26 
+
+modelling variability in times 27–30 
+
+random numbers 26–7 
+
+relating random numbers to variability in simulation 27 
+
+sampling from standard statistical distributions 30–31 
+
+summary 33 
+
+modelling variability in times 27–30 
+
+modes of simulation practice

@@ -1,0 +1,9 @@
+hroughput is not being achieved the report on machine utilization is inspected (Table A2.6). These results are obtained from the simulation run with a $200 \%$ increase in buffering. It is notable that the operations (particularly Test and OP50) are waiting for a considerable time for maintenance labour. This implies that the machine is broken or waiting for set-up while the maintenance operator is working on another machine. It would, therefore, seem advisable to employ an additional maintenance operator. 
+
+Table A2.5 Panorama Televisions: Increasing the Buffer Sizes (and Number of Pallets).
+
+<table><tr><td>Increase in buffer size</td><td>Number of pallets</td><td>Mean daily throughput</td><td>Standard deviation of daily throughput</td><td>Batch means 95% confidence interval</td></tr><tr><td>100%</td><td>100</td><td>439.93</td><td>44.06</td><td>422.38, 457.48</td></tr><tr><td>200%</td><td>150</td><td>440.60</td><td>42.58</td><td>424.61, 456.59</td></tr></table>
+
+Table A2.6 Panorama Televisions: Machine Utilization Report (with $2 0 0 \%$ Buffer Increase and 150 Pallets).
+
+<table><tr><td>Operation</td><td>% working</td><td>% idle</td><td>% blocked</td><td>% set-up</td><td>% broken down</td><td>% waiting for maintenance labour</td></tr><tr><td>OP10</td><td>58.06</td><td>0.00</td><td>41.94</td><td>0.00</td><td>0.00</td><td>0.00</td></tr><tr><td>OP20</td><td>64.24</td><td>0.00</td><td>20.79</td><td>5.55</td><td>5.58</td><td>3.84</td></tr><tr><td>OP30</td><td>61.19</td><td>1.23</td><td>22.63</td><td>5.60</td><td>6.04</td><td>3.30</td></tr><tr><td>OP40</td><td>61.20</td><td>1.76</td><td>37.04</td><td>0.00</td><td>0.00</td><td>0.00</td></tr><tr><td>Test</td><td>48.29</td><td>0.09</td><td>24.67</td><td>9.75</td><td>6.80</td><td>10.41</td></tr><tr><td>Rework</td><td>57.76</td><
