@@ -1,9 +1,0 @@
-# Discrete distributions
-
-The binomial distribution describes the number of successes, or failures, in a specified number of trials. It can be used, for instance, to model the number of defects in a batch 
-
-of items. The distribution has two parameters, the number of trials and the probability of success. 
-
-The binomial distribution can be explained with reference to an everyday example. We know that if someone rolls a die there is $1 / 6$ chance of getting the number six. We also know, however, that if the die is rolled 60 times that person will not necessarily get 10 sixes. There might be anywhere between zero and 60 sixes, although the number is most likely to be somewhere close to 10. The person has carried out 60 trials, each one with a $1 / 6$ probability of success (here defined as getting a six). The binomial distribution in Figure 7.6 shows the probability of obtaining different numbers of sixes from those 60 trials. Note that 10 sixes has the highest probability. 
-
-The Poisson distribution (Figure 7.7) is a second type of discrete distribution. It is used to represent the number of events that occur in an interval of time, for instance, total customer arrivals in an hour. It can also be used to sample the number of items in a batch of random size, for example, the number of boxes on a pallet. It is defined by one parameter, the mean. The Poisson distribution is closely related to the negative exponential distribution in that it can be used to represent arrival rates $( \lambda )$ , whereas the negative exponential distribution is used to represent inter-arrival times $( 1 / \lambda )$ .

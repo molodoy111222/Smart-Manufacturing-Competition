@@ -1,9 +1,0 @@
-# General project objectives
-
-ž Time-scale: 10 working days 
-
-ž Nature of model display: simple schematic 
-
-ž Nature of model use: by modeller 
-
-The model is largely required for performing experiments and obtaining results, communication is not a major need. Therefore, the level of visual impact need only enable effective model testing and experimentation.

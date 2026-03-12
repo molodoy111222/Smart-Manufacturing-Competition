@@ -1,7 +1,0 @@
-# 10.2.2 Comparing alternatives and search experimentation
-
-When comparing alternatives there are a limited number of scenarios to be compared. These scenarios are often known at the start of the simulation study, for instance, there may be three alternative factory layouts. On other occasions the scenarios emerge as the simulation study progresses. The number of scenarios (the solution space) is often small, although there are occasions when a large number exist. 
-
-Meanwhile, in search experimentation there are no predefined scenarios. Instead, one or more experimental factors are varied until a target or optimum level is reached. For instance, the aim might be to reach a target throughput or to achieve an optimum level of customer service by balancing the cost of resources with the cost of lost custom. For this type of experimentation there either needs to be a clearly defined target, normally expressed in the objectives of the project, or a well defined function (e.g. cost or profit) to be optimized. 
-
-Comparing alternatives and search experimentation are not mutually exclusive. Indeed, a simulation study might involve some comparison of predefined alternatives and also some searching for a target or optimum. The comparison of alternatives is discussed in more detail in Section 10.4 and search experimentation in Section 10.5.

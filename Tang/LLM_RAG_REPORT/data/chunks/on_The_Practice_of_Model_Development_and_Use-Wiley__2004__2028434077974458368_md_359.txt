@@ -1,3 +1,0 @@
-# 10.2 The Nature of Simulation Experimentation
-
-Simulation experiments can take on various forms. These are described here as two pairs: interactive and batch experimentation, and comparing alternatives and search experimentation. The first pair describes the means by which the simulation runs are performed. The second pair describes the means by which the scenarios for experimentation are determined.

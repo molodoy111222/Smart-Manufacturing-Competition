@@ -1,3 +1,0 @@
-# 10.3 Analysis of Results from a Single Scenario
-
-Simulation experiments are performed in order to determine the performance of the model, which is measured by the values of the responses. Section 6.2.3 discusses how appropriate responses are selected for a model. For each response two measures are generally of interest: the average (or point estimate) and the variability.

@@ -1,3 +1,0 @@
-# Modal average
-
-The third way of expressing the average is the mode. This is the value that occurs most frequently. So, in the example above, the mode would be the most frequent size of the queue. This again is useful if the distribution of responses is skewed, pointing to the value that is most likely to occur. It is not possible, however, to perform any further statistical analysis with the mode.

@@ -1,9 +1,0 @@
-ther distribution needs to be used. Appendix 4 provides descriptions of a variety of distributions that can be used in developing simulation models. Here, some of the most useful distributions are described. They are split into three types: 
-
-ž Continuous distributions: for sampling data that can take any value across a range. 
-
-ž Discrete distributions: for sampling data that can take only specific values across a range, for instance, only integer or non-numeric values. 
-
-ž Approximate distributions: used in the absence of data. 
-
-The process for sampling values from statistical distributions is outlined in Section 2.3.4. Most simulation software, however, provide functions for sampling from these distributions, so the users need only concern themselves with entering the correct parameters.

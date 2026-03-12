@@ -1,3 +1,0 @@
-s are overestimating or underestimating the length of the initial transient, relying on very restrictive assumptions and using highly complex statistical procedures. 
-
-For our purposes two fairly straightforward graphical methods are described: time-series inspection and Welch’s method. Both literature research and anecdotal evidence suggest that these methods are in reasonably common use in practice. Although they are not without their shortcomings, the methods are fairly effective and are certainly better than the other alternative that is commonly used, guesswork!

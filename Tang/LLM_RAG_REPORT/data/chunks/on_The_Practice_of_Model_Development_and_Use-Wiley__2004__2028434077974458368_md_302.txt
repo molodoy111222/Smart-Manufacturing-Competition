@@ -1,3 +1,0 @@
-# 9.5 Dealing with Initialization Bias: Warm-up and Initial Conditions
-
-This section describes two methods for dealing with initialization bias: a warm-up period and setting initial conditions. The third option of using mixed initial conditions and warm-up is also discussed, as well as the advantages and disadvantages of the different methods.

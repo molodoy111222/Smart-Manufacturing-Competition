@@ -1,9 +1,0 @@
-# General project objectives
-
-ž Time-scale: a final report must be available in 3 weeks. 
-
-ž Nature of model display: 2D schematic, showing flow of calls through the system. 
-
-ž Nature of model use: by modeller. 
-
-The visual display needs to be representative, but not over-intricate, since some managers are sceptical about the use of simulation.

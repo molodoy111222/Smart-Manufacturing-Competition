@@ -1,7 +1,0 @@
-# 9.3.1 Initialization bias: warm-up and initial conditions
-
-The first issue, the removal of initialization bias, applies to non-terminating simulations and sometimes needs to be addressed for terminating simulations. Many terminating simulations 
-
-start from, and return to, an empty condition. For instance, most service operations open and close each day with no customers present. There are, however, situations where the empty condition is not a realistic starting point. If a week’s production schedule is run through a simulation model, it would be wrong to assume that there is no work-in-progress on Monday morning. We may want to model the lunch period in a bank and it would be incorrect to ignore the customers who are present at the beginning of this period. 
-
-There are two ways of handling initialization bias. The first is to run the model for a warm-up period. Basically this entails running the model until it reaches a realistic condition (steady-state for a non-terminating simulation) and only collecting results from the model after this point. The second approach is to set initial conditions in the model. Rather than run the model until it is in a realistic condition, the model is placed in a realistic condition at the start of the run. This often means placing work-in-progress into the model at the beginning of a run, for example, customers or parts. A third option is to use a mix of initial conditions and warm-up. These approaches are discussed in detail in Section 9.5.

@@ -1,9 +1,0 @@
-# 3.3.1 Spreadsheets
-
-Spreadsheet packages, such as Excel, provide some rudimentary capabilities for simulation modelling. It is relatively straightforward to develop a simple time-slice model using the basic capabilities of a spreadsheet. In Excel, random numbers can be generated using the ‘‘RAND’’ function. Samples can be taken from empirical distributions using the ‘‘IF’’ function or more succinctly with a lookup function (‘‘VLOOKUP’’ or ‘‘HLOOKUP’’). Some functions for sampling from statistical distributions are provided by Excel, for instance, 
-
-normal and gamma distributions (Section 7.4.3 and Appendix 4). Various spreadsheet add-ins can be obtained that provide specific simulation capabilities. $@$ RISK is one such add-in that provides capabilities for distribution sampling and modelling the progression of time (Winston 1998). 
-
-Beyond a very rudimentary level, however, it becomes necessary to use some programming capabilities within the spreadsheet, for instance, macros or Visual Basic for Applications in Excel. It is also difficult to develop a model animation using a spreadsheet, although a basic display can be provided. 
-
-For a useful discussion on spreadsheet simulation see Seila (2002). Meanwhile, Greasley (1998) describes an example of a simulation model developed in a spreadsheet.

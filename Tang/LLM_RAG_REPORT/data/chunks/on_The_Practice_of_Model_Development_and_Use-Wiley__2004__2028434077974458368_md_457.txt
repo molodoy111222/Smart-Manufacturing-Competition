@@ -1,9 +1,0 @@
-or similar systems. For instance, a more detailed model of the system may have been developed for some other purpose. This presupposes, of course, that the other model is itself valid. 
-
-![image](https://cdn-mineru.openxlab.org.cn/result/2026-03-02/384d0524-fa45-4ff9-bf25-e7c24c101d06/bdcd29c79040b87f7fe771514e7336b42cd346a4be40392230151d79da5befab.jpg)
-
-Figure 12.3 Black-Box Validation: Comparison with an Alternative Model.
-
-![image](https://cdn-mineru.openxlab.org.cn/result/2026-03-02/384d0524-fa45-4ff9-bf25-e7c24c101d06/f61259bef531f8dc7d510fc071e5ba264ba6e340c8c95502c3adf9f06f5f6edc.jpg)
-
-Figure 12.4 Black-Box and White-Box Validation of a Simple Model.

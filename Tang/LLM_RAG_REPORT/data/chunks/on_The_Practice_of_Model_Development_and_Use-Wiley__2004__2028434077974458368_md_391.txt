@@ -1,3 +1,0 @@
-# 10.5.2 Experimental design
-
-Experimental design acts as a way of identifying important experimental factors, that is, those factors to which changes are most likely to yield the desired result. It is a formal method for carrying out the preliminary experimentation described in Section 10.5.1. As such, experimental design can be valuable, particularly in the early stages of experimentation, for identifying scenarios that should be simulated.

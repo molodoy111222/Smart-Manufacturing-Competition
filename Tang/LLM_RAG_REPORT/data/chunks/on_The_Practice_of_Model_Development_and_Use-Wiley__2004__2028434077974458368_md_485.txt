@@ -1,7 +1,0 @@
-# Responses (to determine achievement of objectives)
-
-ž Percentage of lost calls $\left( = \right.$ number of lost calls (balked or left)/total number of calls received) for the full system. 
-
-ž Percentage of completed calls with a total waiting time of less than 2 minutes. 
-
-ž Histogram of total waiting time for all completed calls, including mean, standard deviation, maximum and minimum.

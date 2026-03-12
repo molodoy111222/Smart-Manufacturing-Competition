@@ -1,9 +1,0 @@
-ows this to be the case. 
-
-It is difficult to predict the performance of the full simulation model using mathematical calculations due to the re-circulation of calls, balking and leaving. The first will increase the utilization of the service points, while the latter two will reduce it. Despite this, it is worth comparing the results of the full simulation model with the predictions made in Table A1.1, although some discrepancies are expected. Such a comparison will raise concerns about the validity of the model if the simulation results are very different from the predictions and the differences cannot be explained. 
-
-Table A1.4 shows the results for the full simulation model. For the router, ticket sales and CSR there is about a $5 \%$ discrepancy, in each case the simulated result is higher. This would suggest the effect of re-circulating calls dominates over leaving and balking. The difference 
-
-Table A1.3 Wardeon Cinema: Simulation Results for the Simplified Simulation Model.
-
-<table><tr><td></td><td>Replication</td><td>Router</td><td>Information</td><td>Ticket sales</td><td>CSR</td></tr><tr><td></td><td>1</td><td>43.33</td><td>89.05</td><td>76.31</td><td>35.66</td></tr><tr><td></td><td>2</td><td>45.08</td><td>90.07</td><td>78.99</td><td>37.20</td></tr><tr><td></td><td>3</td><td>44.53</td><td>87.70</td><td>75.70</td><td>37.91</td></tr><tr><td></td><td>4</td><td>44.42</td><td>89.05</td><td>79.72</td><td>36.97</td></tr><tr><td></td><td>5</td><td>44.83</td><td>88.15</td><td>79.68</td><td>36.50</td></tr><tr><td></td><td>6</td><td>44.90</td><td>89.13</td><td>79.41</td><td>40.31</td></tr><tr><td></td><td>7</td><td>46.20</td><td>91.51</td><td>79.61</td><td>36.35</td></tr><tr><td></td><td>Mean</td><td>44.75</td><td>89.24</td><td>78.49</td><td>37.27</td></tr><tr><td></td><t

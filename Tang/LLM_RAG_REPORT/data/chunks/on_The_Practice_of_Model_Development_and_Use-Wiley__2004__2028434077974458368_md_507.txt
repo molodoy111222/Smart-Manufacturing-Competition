@@ -1,9 +1,0 @@
-td>64.92</td><td>63.04</td><td>2.506</td><td>61.25</td><td>64.83</td><td>2.84%</td></tr></table>
-
-Table A1.7 Wardeon Cinema: Results for Mean Total Waiting Time.
-
-<table><tr><td rowspan="2">Replication</td><td rowspan="2">Mean total wait time</td><td rowspan="2">Cumulative mean</td><td rowspan="2">Standard deviation</td><td colspan="3">95% confidence interval</td></tr><tr><td>Lower interval</td><td>Upper interval</td><td>% deviation</td></tr><tr><td>1</td><td>1.40</td><td>1.40</td><td>n/a</td><td>n/a</td><td>n/a</td><td>n/a</td></tr><tr><td>2</td><td>1.47</td><td>1.44</td><td>0.048</td><td>1.01</td><td>1.87</td><td>29.83%</td></tr><tr><td>3</td><td>1.48</td><td>1.45</td><td>0.042</td><td>1.35</td><td>1.56</td><td>7.18%</td></tr><tr><td>4</td><td>1.40</td><td>1.44</td><td>0.044</td><td>1.37</td><td>1.51</td><td>4.91%</td></tr><tr><td>5</td><td>1.43</td><td>1.44</td><td>0.039</td><td>1.39</td><td>1.48</td><td>3.33%</td></tr><tr><td>6</td><td>1.34</td><td>1.42</td><td>0.052</td><td>1.37</td><td>1.48</td><td>3.88%</td></tr><tr><td>7</td><td>1.60</td><td>1.45</td><td>0.082</td><td>1.37</td><td>1.52</td><td>5.22%</td></tr><tr><td>8</td><td>1.46</td><td>1.45</td><td>0.076</td><td>1.38</td><td>1.51</td><td>4.37%</td></tr><tr><td>9</td><td>1.57</td><td>1.46</td><td>0.082</td><td>1.40</td><td>1.52</td><td>4.30%</td></tr><tr><td>10</td><td>1.39</td><td>1.45</td><td>0.080</td><td>1.40</td><td>1.51</td><td>3.95%</td></tr></table>
-
-minutes and the mean total waiting time respectively. For the scenarios not run (scenarios 2, 4, 6 and 8), the results have been determined by interpolation, for example, scenario $2 =$ (scenario $1 +$ scenario 3)/2. The tables provide a very simple metamodel. 
-
-The results for the percentage of lost calls (Table A1.9) show that only scenario 9 gives the r

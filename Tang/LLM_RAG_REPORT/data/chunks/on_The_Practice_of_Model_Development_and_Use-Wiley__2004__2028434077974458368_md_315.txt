@@ -1,3 +1,0 @@
-ere are significant revisions to the model. It is also worth checking the warm-up period for the runs from which final results are taken. 
-
-An Excel spreadsheet (Warmup.xls) is provided on the web site (www.wileyeurope.com/ go/robinson) that implements both the time-series inspection method and Welch’s method. The user may enter his/her own data, view a time-series and apply Welch’s method with a chosen window size.

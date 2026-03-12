@@ -1,7 +1,0 @@
-# Notes:
-
-ž Balking is defined as a call attempting to enter any of the queues (call router, information, ticket sales, CSR) and being unable to because the queue is already full of pending calls. This is a failure of the system. 
-
-ž Leaving calls are defined as callers who hang up while waiting in a queue. This is a decision of the caller. 
-
-ž Total waiting time will be recorded for all completed calls and will be the total time the call has spent in all of the queues.

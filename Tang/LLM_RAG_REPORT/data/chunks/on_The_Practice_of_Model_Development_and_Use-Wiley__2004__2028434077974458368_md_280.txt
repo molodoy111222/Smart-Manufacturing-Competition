@@ -1,9 +1,0 @@
-r><tr><td>1</td><td>2.29</td><td>4.36</td><td>1.66</td></tr><tr><td>2</td><td>5.08</td><td>5.79</td><td>3.38</td></tr><tr><td>3</td><td>2.46</td><td>5.63</td><td>6.08</td></tr><tr><td>4</td><td>4.05</td><td>8.39</td><td>4.68</td></tr><tr><td>.</td><td>.</td><td>.</td><td>.</td></tr><tr><td>.</td><td>.</td><td>.</td><td>.</td></tr><tr><td>.</td><td>.</td><td>.</td><td>.</td></tr></table>
-
-Table 8.3 Service Times at Two Service Points Assuming the same Stream of Random Numbers is used for Sampling Times at Each.
-
-<table><tr><td rowspan="2">Service number</td><td colspan="2">Service time (minutes)</td></tr><tr><td>Service point 1</td><td>Service point 2</td></tr><tr><td>1</td><td>2.29</td><td>4.36</td></tr><tr><td>2</td><td>1.66</td><td>5.08</td></tr><tr><td>3</td><td>5.79</td><td>3.38</td></tr><tr><td>4</td><td>2.46</td><td>5.63</td></tr><tr><td>.</td><td>.</td><td>.</td></tr><tr><td>.</td><td>.</td><td>.</td></tr><tr><td>.</td><td>.</td><td>.</td></tr></table>
-
-The use of different streams of random numbers for each part of a model that involves random sampling is known as the use of common random numbers. This is part of a much wider body of theory on variance reduction techniques that is briefly discussed in Section 9.6.2. There is some further discussion on the use of common random numbers when comparing the results from simulation experiments in Section 10.4. 
-
-A word of caution must be given, however, on the use of common random numbers. Although the approach can be shown to work in certain cases, such as the one described above, there is no guarantee that it will always perform as desired. In very complex models, with many interactions, it is not difficult to envisage a situation where changing, removing or adding an element would have knock-on effects that meant t

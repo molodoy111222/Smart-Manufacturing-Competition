@@ -1,3 +1,0 @@
-tion 5.4.1, since a model that is not transparent to the client is unlikely to have credibility. 
-
-Such exhortations highlight the importance of developing simple models. The requirements stated in the previous section give the modeller a guide in determining whether a conceptual model is appropriate. Neither describes how a modeller might go about deciding what to include and what to exclude from a model. This is the subject of the next chapter. The next chapter also includes a discussion on some useful methods of simplification (Section 6.3).

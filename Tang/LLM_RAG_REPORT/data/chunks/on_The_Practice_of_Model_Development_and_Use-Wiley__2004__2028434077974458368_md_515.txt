@@ -1,7 +1,0 @@
-# W A R D E O N C I N E M A
-
-ž To allow for increased demand in the future the system should be set up with eight information and ticket sales lines. 
-
-ž If demand is expected to grow by more than $20 \%$ , further information and ticket sales lines are required. 
-
-Further work should investigate the number of CSR staff to have available at different times of the day.

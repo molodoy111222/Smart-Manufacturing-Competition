@@ -1,3 +1,0 @@
-# 12.4.2 Data validation
-
-Data are obviously a potential source of inaccuracy in a simulation model and can in their own right move a model from being sufficiently accurate to being invalid. Every effort should be made to ensure that the data are as accurate as possible. The modeller should investigate the sources of data to determine their reliability. The data should be analysed for inconsistencies and any cause for concern investigated. Beyond this, much has to be put down to trust especially when the modeller is simply presented with data. Where problems do occur with the data, these must be dealt with. Section 7.3 describes some methods for dealing with data that are unavailable, inaccurate or in the wrong format.

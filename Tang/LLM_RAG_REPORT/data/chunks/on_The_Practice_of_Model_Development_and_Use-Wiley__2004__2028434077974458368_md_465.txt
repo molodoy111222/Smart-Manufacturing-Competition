@@ -1,1 +1,0 @@
->1.01</td><td>0.98</td></tr><tr><td>6</td><td>1.11</td><td>1.03</td></tr><tr><td>7</td><td>0.98</td><td>1.02</td></tr><tr><td>8</td><td>1.08</td><td>0.95</td></tr><tr><td>9</td><td>1.06</td><td>1.00</td></tr><tr><td>10</td><td>1.02</td><td>1.06</td></tr><tr><td>Mean</td><td>1.04</td><td>1.00</td></tr><tr><td>St. dev.</td><td>0.04</td><td>0.03</td></tr></table>

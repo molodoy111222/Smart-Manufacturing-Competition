@@ -1,9 +1,0 @@
-ckages are disappearing. As a result, any review or list of software is out-of-date almost as soon as it is written. To provide a starting point, however, a list of some of the software packages available at the time of writing is provided in Table 3.1. Useful places for finding information on the available software are: 
-
-ž IIE Solutions have regular simulation software surveys (e.g. Elliott 2001). 
-
-ž ORMS Today also provide surveys of simulation software (e.g. Swain 2001). 
-
-ž The Winter Simulation Conference (www: Winter Simulation Conference) includes a fairly comprehensive exhibition and tutorial papers on simulation software. 
-
-ž The INFORMS (Institute for Operations Research and the Management Sciences) College on Computer Simulation provides a list of simulation software and links to the associated vendors through their web site (www: INFORMS-Computer Simulation).

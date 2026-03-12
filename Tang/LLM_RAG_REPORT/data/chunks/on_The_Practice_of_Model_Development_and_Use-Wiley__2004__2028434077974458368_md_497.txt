@@ -1,9 +1,0 @@
-that having joined the queue it is assumed no calls will abandon the queue. 
-
-Table A1.1 Deterministic Model: Expected Service Point Utilizations.
-
-<table><tr><td>Metric</td><td>Calculation</td><td>Call router</td><td>Information</td><td>Ticket sales</td><td>CSR</td></tr><tr><td>Arrival rate per hour (a)</td><td>Total calls per hour × proportion of calls going to service</td><td>214 × 1.0 = 214</td><td>214 × 0.6 = 128.4</td><td>214 × 0.3 = 64.2</td><td>214 × 0.1 = 21.4</td></tr><tr><td>Calls handled per hour (b)</td><td>60 minutes/service time × number of lines</td><td>60/0.5 × 4 = 480</td><td>60/2 × 4 = 120</td><td>60/3 × 4 = 80</td><td>60/3 × 3 = 60</td></tr><tr><td>Utilization</td><td>a/b</td><td>214/480 = 44.58%</td><td>128.4/120 &gt; 100%</td><td>64.2/80 = 80.25%</td><td>21.4/60 = 35.67%</td></tr></table>
-
-Table A1.2 Wardeon Cinema: Simulation Results for the Deterministic Model.
-
-<table><tr><td>Service point</td><td>Utilization</td></tr><tr><td>Call router</td><td>44.58%</td></tr><tr><td>Information</td><td>100% (Queue length = 849)</td></tr><tr><td>Ticket sales</td><td>80.25%</td></tr><tr><td>CSR</td><td>35.67%</td></tr></table>

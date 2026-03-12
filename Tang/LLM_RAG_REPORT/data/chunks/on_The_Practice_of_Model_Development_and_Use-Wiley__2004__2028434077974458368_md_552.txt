@@ -1,9 +1,0 @@
-ignificantly skewed. When looking at the average size of a queue it might be that the queue is frequently small 
-
-![image](https://cdn-mineru.openxlab.org.cn/result/2026-03-02/384d0524-fa45-4ff9-bf25-e7c24c101d06/5516a23a293e9375572bcb8c39387506640bc5ae1923e1af07b279cef80f9761.jpg)
-
-![image](https://cdn-mineru.openxlab.org.cn/result/2026-03-02/384d0524-fa45-4ff9-bf25-e7c24c101d06/04531a90df225763b26d06ddd1e8c69136314e03c6e093c82cb49f88aa695c35.jpg)
-
-Figure A3.1 Median and Quartiles of Daily Throughput.
-
-and just occasionally it is very large. The mean would tend to give a lot of weight to the large values while the median would not. Therefore, the median might be the preferred measure in this case. The main disadvantage of the median is that, unlike the mean, there is little in the way of further statistical analysis that can be performed with it.

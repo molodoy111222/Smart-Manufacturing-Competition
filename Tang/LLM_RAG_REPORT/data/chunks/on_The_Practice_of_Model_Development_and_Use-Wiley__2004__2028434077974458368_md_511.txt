@@ -1,9 +1,0 @@
-in Table A1.12. This demonstrates that both scenarios meet the requirements of Wardeon Cinema. Further to this, paired-t confidence intervals show no significant difference between the results for the two scenarios. Meanwhile, a comparison of scenarios 6, 8 and 9 (Table A1.13) shows that scenario 9 is a significant improvement over the other two scenarios. Note that common random numbers have been implemented in the model, making the calculation of a paired-t confidence interval valid. 
-
-Figure A1.6 shows the variability in the total waiting time for enquiries in the three scenarios. What it shows is that the majority of enquiries wait for less than 1 minute in total, with some waiting for up to 7 minutes. Close inspection of the data shows that the maximum total wait in all replications for these scenarios is about 9 minutes. There is very little difference between the scenarios except that more enquiries wait for less than 1 minute in scenario 9 (eight information and ticket sales lines), which is to be expected. 
-
-Based on these findings, the management of Wardeon need to decide whether to adopt scenario 6 (eight information lines and six ticket sales lines) or scenario 8 (six information lines and eight ticket sales lines). They may, of course, prefer to adopt scenario 9 (eight information and ticket sales lines), especially as there are plans to expand the cinema 
-
-Table A1.13 Wardeon Cinema: Paired-t Confidence Interval Comparison of Scenarios 6, 8 and 9 $9 8 . 3 3 \%$ Intervals giving Overall Confidence of $9 5 \%$ ).
-
-<table><tr><td colspan="5">Percentage of Lost Calls</td></tr><tr><td rowspan="2">Scenario</td><td colspan="4">98.33% confidence intervals</td></tr><tr><td colspan="2">8</td><td colspan="2">9</td></tr><tr><td>6</td><td>-0.56, 0.80</td><td>No differe

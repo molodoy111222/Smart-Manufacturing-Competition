@@ -1,0 +1,451 @@
+// E账通二维码登录
+
+var qrTimeout;
+
+function switchQrEpassLoginTab(viewCode, isPopView) {
+
+    qrTimeout = setTimeout('qrEpassLogin('+viewCode+','+isPopView+')', 3000);
+}
+var currentAjax= null;
+//E 账通和微信二维码的提交逻辑
+function qrEpassLogin(viewCode,isPopView) {
+    if(currentAjax){
+        currentAjax.abort();
+    }
+    if(isPopView){
+        //tabFromId = 'authen210Form';
+        tabFromId = 'authen2'+viewCode+"Form";
+    }else{
+        //tabFromId = 'authen10Form';
+        tabFromId = 'authen'+viewCode+"Form";
+    }
+    var urlPath = basePath + "/authcenter/ActionAuthChain?authnLcKey="+$("#authnLcKey").val();
+    var view = "";
+    currentAjax = $.ajax({
+        url: urlPath,
+        type: "POST",
+        cache: false,
+        async: true,
+        //data : {epsessionId: $('#epsessionId').val()},//参数列表
+        data: $('#'+tabFromId).serialize(),
+        success: function (data) {
+            var jsonStr = JSON.stringify(data);
+            if (data.loginFailed == "false") {
+                //  document.getElementById('authen10Form').submit();
+
+                if(isPopView){
+                    $("#pop"+viewCode+"LgView").addClass("stepHide");
+                }
+                document.getElementById(tabFromId).submit();
+            } else {
+                view = data.view;
+                if(!isNaN(Number(view))){ //判断是否是数字，如果是数字的话,就认为是二级的登录页面
+
+                    if(vvis=="vvis"){
+                        setTabChain(data);
+                    }else{
+                        if(view =="4"){ //二级短信
+                            $("#fs4_username24").val(data.showViewExcepUsername);
+                        }else if(view =="3"){//二级otp
+                            $("#fs3_username23").val(data.showViewExcepUsername);
+                        }else if(view =="1"){
+                            $("#j_username21").val(data.showViewExcepUsername);
+                        }else if(view =="10"){
+                            //判断是否是E账通二维码的认证
+                            $("#spAuthChainCode2"+view).val(data.currentAuChainCodeEx);
+                            generateEpassQr(true);
+                        }else if(view=='12'){ //判断是否是二级微信认证
+                            generateWeChatQr(true);
+                        }else if(view='11'){
+                            generateDingDingQr(true);
+                        }else if(view='20'){
+                            generateThirdAppQr(true);
+                        }
+                        if(isPopView){
+                            $("#pop"+viewCode+"LgView").addClass("stepHide");  //10.二维码的二级弹窗去掉
+                        }
+                        //防止弹窗的前面有生物识别的页面，先隐藏掉（）
+                        $("#modalBodyCommon").addClass("stepHide");
+                        $("#modalStepHideCommon").addClass("stepHide");
+                        //设置二级认证页面上，认证方式的认证链code
+                        // $("#pop"+prePopView+"LgView").addClass("stepHide");
+                        $("#spAuthChainCode2"+view).val(data.currentAuChainCodeEx);
+                        $("#pop"+view+"LgView").removeClass("stepHide");
+                        prePopView= view;//弹第二个弹窗时，把上一个（第一个弹窗）隐藏掉
+
+                    }
+
+
+                } else  if (view == "modify_password") {
+                    $("#pop"+prePopView+"LgView").addClass("stepHide");
+                    $("#fs1_j_authMethodID").val(data.j_authMethodID);
+                    $("#servletPath").val(data.servletPath);
+                    change_password_view(data);
+                    return;
+                } else if (view == "remind_password") {
+                    remind_password_view(data);
+                    return;
+                } else if (view == "biometrics") {
+                    if (tabFromId == "authen4Form") {
+                        $("#isPassSMSCheck").val("true");
+                    }
+                    if (tabFromId == "authen3Form") {
+                        $("isPassOtpCheck").val("true");
+                    }
+
+                    $("#pop"+prePopView+"LgView").addClass("stepHide");
+                    clearTimeout(qrTimeout);
+                    if(urlPath.indexOf("?")==-1){
+                        change_biometrics_view(data.authList, urlPath+"?doBiomAuth=1");
+                    } else{
+                        change_biometrics_view(data.authList, urlPath+"&doBiomAuth=1");
+                    }
+                    // change_biometrics_view(data.authList,  urlPath+'?doBiomAuth=1');
+                    prePopView= view;//弹第二个弹窗时，把上一个（第一个弹窗）隐藏掉
+                }
+                else if (view == "frexcept") {
+                    if (tabFromId == "authen4Form") {
+                        $("#isPassSMSCheck").val("true");
+                    }
+                    if (tabFromId == "authen3Form") {
+                        $("isPassOtpCheck").val("true");
+                    }
+
+                    $("#pop"+prePopView+"LgView").addClass("stepHide");
+                    if(urlPath.indexOf("?")==-1){
+                        change_biometrics_view(data.authList, urlPath+"?epassFrExcept=1");
+                    } else{
+                        change_biometrics_view(data.authList, urlPath+"&epassFrExcept=1");
+                    }
+                    prePopView= view;//弹第二个弹窗时，把上一个（第一个弹窗）隐藏掉
+                }else if (view == "faceexcept") {
+                    if (tabFromId == "authen4Form") {
+                        $("#isPassSMSCheck").val("true");
+                    }
+                    if (tabFromId == "authen3Form") {
+                        $("isPassOtpCheck").val("true");
+                    }
+                    $("#pop"+prePopView+"LgView").addClass("stepHide");
+                    if(urlPath.indexOf("?")==-1){
+                        change_biometrics_view(data.authList, urlPath+"?epassFaceExcept=1");
+                    } else{
+                        change_biometrics_view(data.authList, urlPath+"&epassFaceExcept=1");
+                    }
+                    // change_biometrics_view(data.authList, urlPath+'?epassFaceExcept=1');
+                    prePopView= view;//弹第二个弹窗时，把上一个（第一个弹窗）隐藏掉
+                }else if (view == "voiceexcept") {
+                    if (tabFromId == "authen4Form") {
+                        $("#isPassSMSCheck").val("true");
+                    }
+                    if (tabFromId == "authen3Form") {
+                        $("isPassOtpCheck").val("true");
+                    }
+                    $("#pop"+prePopView+"LgView").addClass("stepHide");
+                    if(urlPath.indexOf("?")==-1){
+                        change_biometrics_view(data.authList, urlPath+"?epassVoiceExcept=1");
+                    } else{
+                        change_biometrics_view(data.authList, urlPath+"&epassVoiceExcept=1");
+                    }
+                    //change_biometrics_view(data.authList, urlPath+'?epassVoiceExcept=1');
+                    prePopView= view;//弹第二个弹窗时，把上一个（第一个弹窗）隐藏掉
+                }else if (view == "gestureexcept") {
+                    if (tabFromId == "authen4Form") {
+                        $("#isPassSMSCheck").val("true");
+                    }
+                    if (tabFromId == "authen3Form") {
+                        $("isPassOtpCheck").val("true");
+                    }
+                    $("#pop"+prePopView+"LgView").addClass("stepHide");
+                    if(urlPath.indexOf("?")==-1){
+                        change_biometrics_view(data.authList, urlPath+"?epassGestureExcept=1");
+                    } else{
+                        change_biometrics_view(data.authList, urlPath+"&epassGestureExcept=1");
+                    }
+                    prePopView= view;//弹第二个弹窗时，把上一个（第一个弹窗）隐藏掉
+                }else if (view == "face") {
+                    $("#pop"+prePopView+"LgView").addClass("stepHide");
+                    change_biometrics_view("face", urlPath);
+                    prePopView= view;//弹第二个弹窗时，把上一个（第一个弹窗）隐藏掉
+                } else if (view == "voice") {
+                    $("#pop"+prePopView+"LgView").addClass("stepHide");
+                    change_biometrics_view("voice", urlPath);
+                    prePopView= view;//弹第二个弹窗时，把上一个（第一个弹窗）隐藏掉
+                } else if (view == "none") {
+                    form_submit();
+                }else if (view == "bindWechatUid") {
+                    $("#pop"+viewCode+"LgView").addClass("stepHide");  //10.二维码的二级弹窗去掉
+                    bind_wechat_view(data);
+                    return;
+                }else if (view == "bindEyekeyUid") {
+                    $("#pop"+viewCode+"LgView").addClass("stepHide");  //10.二维码的二级弹窗去掉
+                    bind_eyekey_view(data);
+                    return;
+                }
+                if (data[LoginHandlerAUTHENTICATIONINFOKEY] != undefined) {
+                    var resultMsgKey = data[LoginHandlerAUTHENTICATIONINFOKEY];
+                    var resultMsgType = 'info';
+                    setMsg(resultMsgType, resultMsgKey);
+                    setInfoOrErrorMsg(resultMsgType, resultMsgKey);
+
+                }else if (data[LoginHandlerAUTHENTICATIONERRORTIPKEY] != undefined) {
+                    console.log('epass-error;;',data[LoginHandlerAUTHENTICATIONERRORTIPKEY]);
+                    //实际e账通二维码的异常信息
+                    var resultMsgKey = data[LoginHandlerAUTHENTICATIONERRORTIPKEY];
+                    var resultMsgType = 'error';
+                    if(resultMsgKey.indexOf('融合认证等待超时') != 0 && resultMsgKey.indexOf('微信二维码超时') != 0 && resultMsgKey.indexOf('WeChat qr code timeout') != 0){
+                        var resultMsgKey = data[LoginHandlerAUTHENTICATIONERRORTIPKEY];
+                        if (data.popViewException) {
+                            var resultMsgType = 'error'+data.popViewException;
+                            setMsgPop(resultMsgType, resultMsgKey);
+                            setMsg(resultMsgType, resultMsgKey);
+                            setInfoOrErrorMsg(resultMsgType, resultMsgKey);
+                        } else {
+                            var resultMsgType = 'error'
+                            setMsg(resultMsgType, resultMsgKey);
+                            setInfoOrErrorMsg(resultMsgType, resultMsgKey);
+                        }
+
+                    }
+
+
+                    if(isPopView){
+                        //二级弹窗提示信息
+                        $("#QRImage210").attr("src", "/idp/themes/default/images/ewm.png");
+                        //使用bind方法绑定click事件
+                        $("#QRImage210").one("click", function () {
+                            //  window.location.reload();
+                            generateEpassQr(true);
+                        });
+                    }else{
+                        $("#QRImage").attr("src", "/idp/themes/default/images/ewm.png");
+                        //使用bind方法绑定click事件
+                        $("#QRImage").one("click", function () {
+                            //  $("#tabA10").click();
+                            //  window.location.reload();
+                            generateEpassQr(false);
+                        });
+                        $("#wx_QRImage").attr("src", "/idp/themes/default/images/ewm.png?date=1");
+                        //使用bind方法绑定click事件
+                        $("#wx_QRImage").one("click", function () {
+                            //  $("#tabA10").click();
+                            //  window.location.reload();
+                            generateWeChatQr(false);
+                        });
+                    }
+
+                }
+
+            }
+        },
+        error: function (data) {
+        }
+    });
+
+}
+// 钉钉二维码登录
+
+function generateDingDingQr(isPopView){
+    var loginContainerFlag='';
+    if(isPopView){
+        loginContainerFlag='login_container';
+    }else{
+        loginContainerFlag='login_container_temp';
+    }
+    var objTemp = DDLogin({
+        id: loginContainerFlag,//这里需要你在自己的页面定义一个HTML标签并设置id，例如<div id="login_container"></div>或<span id="login_container"></span>
+        // goto: "https%3a%2f%2foapi.dingtalk.com%2fconnect%2foauth2%2fsns_authorize%3fappid%3ddingoawjpvwcepmsdvy1gt%26response_type%3dcode%26scope%3dsnsapi_login%26state%3dSTATE%26redirect_uri%3dhttps%3a%2f%2fwww.sina.com.cn",
+        goto: "https%3A%2F%2Foapi.dingtalk.com%2Fconnect%2Foauth2%2Fsns_authorize%3Fappid%3Ddingoafdz04iphkaw8wk4h%26response_type%3Dcode%26scope%3Dsnsapi_login%26state%3DSTATE%26redirect_uri%3Dhttp%3A%2F%2Fidscloud-am-idp-webmodule.test.bamboocloud.com%2Fidp%2FdingdingRedirect.jsp",
+        style: "border:none;background-color:#FFFFFF;",
+        width: "320",
+        height: "300"
+    });
+    var hanndleMessageTemp = function (event) {
+        var origin = event.origin;
+        if (origin == "https://login.dingtalk.com") { //判断是否来自ddLogin扫码事件。
+            var loginTmpCodeTemp = event.data; //拿到loginTmpCode后就可以在这里构造跳转链接进行跳转了
+            if(isPopView){//弹窗
+                $("#dingding_state").val("STATE");
+                $("#dingidng_code").val(loginTmpCodeTemp);
+                qrEpassLogin(11,true);
+            }else{//基础认证
+                $("#dingding_stateTemp").val("STATE");
+                $("#dingidng_codeTemp").val(loginTmpCodeTemp);
+                qrEpassLogin(11,false);
+            }
+
+        }
+    }
+
+    if (typeof window.addEventListener != 'undefined') {
+        window.addEventListener('message', hanndleMessageTemp, false);
+    } else if (typeof window.attachEvent != 'undefined') {
+        window.attachEvent('onmessage', hanndleMessageTemp);
+    }
+}
+
+//2018-09-21 :by txs  生成E账通二维码 start
+function generateEpassQr(isPopView){
+    // alert("11111");
+    // debugger;
+    var chainCodeE=$("#spAuthChainCode10").val();
+    if(isPopView){
+        chainCodeE=$("#spAuthChainCode210").val();
+    }
+    $.ajax({
+        url: basePath + '/authcenter/generateEpassQr?chainCode='+chainCodeE,
+        type: 'POST',
+        data:'',
+        success: function (result) {
+            if(result!=null && result.imageEqId!=null){
+                if(isPopView){
+                    /**
+                     * 二层弹窗的E账通二维码认证
+                     */
+
+                    //1.show generate qr code
+                    $('#epsessionId_2_10').val(result.epsessionId);
+                    $('#QRImage210').attr('src',result.imageEqId);
+
+                    //2.Launching background polling requests
+                    switchQrEpassLoginTab("10",true);
+                }else{
+                    //1.show generate qr code
+                    $('#epsessionId_1_10').val(result.epsessionId);
+                    $('#QRImage').attr('src',result.imageEqId);
+
+                    //2.Launching background polling requests
+                    switchQrEpassLoginTab("10",false);
+                }
+
+            }
+        },
+        complete: function () {
+
+        },
+        error: function (result) {
+
+        }
+    });
+
+
+}
+
+function testhaha(){
+    $.ajax({
+        url: basePath + '/gate/getMachineQr',
+        type: 'POST',
+        data:'',
+        success: function (result) {
+            //debugger;
+            var fsdf=$.parseJSON(result);
+            if(fsdf!=null && fsdf.machineQr!=null){
+
+                $('#testqr').attr('src',fsdf.machineQr);
+
+            }
+        },
+        complete: function () {
+
+        },
+        error: function (result) {
+
+        }
+    });
+}
+
+
+//2018-09-21 :by txs  生成E账通二维码 end
+
+//2018-10-19 :by txs  生成微信二维码 start
+function generateWeChatQr(isPopView){
+    $.ajax({
+        url: basePath + '/authcenter/getWechatQrpic',
+        type: 'POST',
+        data:'',
+        success: function (result) {
+            if(result!=null && result.imageEqId!=null){
+                if(isPopView){
+                    /**
+                     * 二层弹窗的E账通二维码认证
+                     */
+
+                    //1.show generate qr code
+                    $('#qrCodeToken212').val(result.epsessionId);
+                    $('#wx_QRImage212').attr('src',result.imageEqId);
+
+                    //2.Launching background polling requests
+                    switchQrEpassLoginTab("12",true);
+                }else{
+                    //1.show generate qr code
+                    $('#qrCodeToken').val(result.epsessionId);
+                    $('#wx_QRImage').attr('src',result.imageEqId);
+
+                    //2.Launching background polling requests
+                    switchQrEpassLoginTab("12",false);
+                }
+
+            }
+        },
+        complete: function () {
+
+        },
+        error: function (result) {
+
+        }
+    });
+
+
+}
+
+//2018-10-19 :by txs  生成微信二维码 end
+
+
+//2019-02-19 :by txs  生成第三方APP二维码 start
+function generateThirdAppQr(isPopView){
+    console.log('generateThirdAppQr',isPopView)
+    $.ajax({
+        url: basePath + '/authcenter/getThirdAppQrpic',
+        type: 'POST',
+        data:'',
+        success: function (result) {
+            if(result!=null && result.imageEqId!=null){
+                if(isPopView){
+                    /**
+                     * 二层弹窗的E账通二维码认证
+                     */
+
+                    //1.show generate qr code
+                    $('#thirdappqrCodeToken220').val(result.epsessionId);
+                    $('#thirdappQRImage220').attr('src',result.imageEqId);
+
+                    //2.Launching background polling requests
+                    switchQrEpassLoginTab("20",true);
+                }else{
+                    //1.show generate qr code
+                    $('#thirdappqrCodeToken').val(result.epsessionId);
+                    $('#thirdappQRImage').attr('src',result.imageEqId);
+
+                    //2.Launching background polling requests
+                    switchQrEpassLoginTab("20",false);
+                }
+
+            }
+        },
+        complete: function () {
+
+        },
+        error: function (result) {
+
+        }
+    });
+
+
+}
+
+
+function workWeChatDoSubmit(usernameId,code) {
+    /*   if(null == code || code == ''){*/
+    console.log('2454354354545435')
+    window.location.href = basePath + '/authcenter/getUserInfo'
+    /* }*/
+}

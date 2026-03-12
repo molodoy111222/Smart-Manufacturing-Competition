@@ -1,7 +1,0 @@
-# 12.4.1 Conceptual model validation
-
-There are no formal methods for validating a conceptual model. The project specification (Section 5.5.1) is the prime means available for determining what confidence should be 
-
-placed in the model. The specification should be circulated among those who have a detailed knowledge of the system and feedback sought on whether the model is appropriate. Where issues occur, these should be dealt with either by adjusting the conceptual model, or by clarifying any misunderstandings. By gaining wide acceptance for the conceptual model the confidence of the modeller and the clients is increased. 
-
-It is also useful for the modeller and the clients jointly to assess the assumptions and simplifications for the level of confidence that can be placed in them and their likely impact on the accuracy of the model. Albeit purely based on judgement, such an assessment both ensures that the potential effect of all the assumptions and simplifications is considered and helps identify any areas of particular concern. Those assumptions and simplifications about which there is little confidence, and which it is believed have a high impact, need to be addressed. One approach is to try and remove them by altering the model or investigating the real system further. Alternatively, and when it is not possible to remove them, sensitivity analysis can be performed later in the project to determine their impact.

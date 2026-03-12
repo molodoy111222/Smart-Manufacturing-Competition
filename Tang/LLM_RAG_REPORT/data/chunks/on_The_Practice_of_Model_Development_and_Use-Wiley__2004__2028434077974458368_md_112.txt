@@ -1,9 +1,0 @@
-ntation. Try to obtain copies of the documentation. 
-
-ž Literature. From time-to-time written descriptions and reviews of simulation software appear, largely in books and conference and journal papers. Be wary of software reviews, however. Most reviews I have seen of packages I know well contain significant inaccuracies. This is either because the software has been enhanced since the review was written, or because the reviewer simply did not have sufficient knowledge of the package and so makes incorrect statements about its capabilities. 
-
-ž Expert opinion. Obtain the views of independent simulation experts, but bear in mind that they may be subject to some bias. 
-
-The extent to which all of these sources can be used depends upon the time available for the evaluation. Obviously any evaluation approach that requires the development of models is going to require significantly more time. 
-
-The evaluation should lead to an assessment of the extent to which each package meets the criteria set out in Section 3.4.4. A simple ‘‘yes’’ or ‘‘no’’ by each criterion to indicate whether or not a package has that capability may suffice. However, because there are degrees of capability, it is probably better to devise a scale for scoring the criteria, say 1 to 5, indicating the level of adherence. Some criteria can be assessed objectively (e.g. purchase price), while for others subjective judgements must be made (e.g. quality of documentation). As far as possible, it is best to find objective measures to evaluate the criteria.

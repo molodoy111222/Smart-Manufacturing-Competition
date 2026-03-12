@@ -1,0 +1,538 @@
+// 二级认证逻辑
+
+var prePopView="";
+function doSubmit(usernameId) {
+    var authenTypes = $("#authenTypes").val();
+    var spAuthentication = $("#spAuthentication").val();
+    var authMethodIDs = $("#authMethodIDs").val();
+//		var username = $("#"+usernameId).val();
+
+    /*if (typeof(passwordId) != "undefined") {
+        $("#" + passwordId).val(encryptByDES($("#" + passwordId).val()));
+    }*/
+    //debugger;
+    var passmm="";
+    var dataes=$('#' + tabFromId).serialize();
+    if (typeof(passwordId) != "undefined" && $("#" + passwordId).val().length<100) {
+        var pass=$("#" + passwordId).val();
+        passmm=encryptByRSA(pass);
+        pass=encodeURIComponent(pass);
+        dataes=dataes.replace('j_password='+pass,'j_password='+passmm);
+
+    }
+
+    var urlPath = basePath + "/authcenter/ActionAuthChain?authnLcKey="+$("#authnLcKey").val();
+    var view = "";
+
+    $('.loginBt').each(function() {
+        $(this).attr('disabled', 'disabled');
+    })
+
+    $.ajax({
+        url: urlPath,
+        type: "POST",
+        cache: false,
+        async: true,
+        data: dataes,
+        success: function (data) {
+            console.log("ActionAuthChain", JSON.stringify(data));
+            $("#loginButton").html(login1);
+            view = data.view;
+            if (!data.loginFailed || data.loginFailed == "false") {
+                //覆盖掉 明文密码串
+                if (typeof(passwordId) != "undefined") {
+                    $("#" + passwordId).val(passmm);
+                }
+
+                setTimeout(function(){
+                    $("#loginButton").removeAttr("disabled");
+                },1500);
+                form_submit();
+                return;
+            }
+            // $("#loginButton").removeAttr("disabled");
+            $('.loginBt').each(function() {
+                $(this).removeAttr('disabled');
+            })
+
+            /* if (typeof(passwordId) != "undefined") {
+                 $("#" + passwordId).val(decryptByDESModeEBC($("#" + passwordId).val()));
+             }*/
+            $("#zhezhao").hide();
+            //show view base view
+            if (view) {
+                if(!isNaN(Number(view))){ //判断是否是数字，如果是数字的话,就认为是二级的登录页面
+                    var vvis = data.vvis;
+
+                    if(vvis=="vvis"){
+                        setTabChain(data);
+                    }else{
+                        if(view =="4"){ //二级短信
+                            if(data.showViewExcepUsername == null || data.showViewExcepUsername == undefined ){
+                                location.reload();
+                                return;
+                            }
+                            //$("#fs4_username24").val(data.showViewExcepUsername);
+                            change_biometrics_view(data.view, urlPath+"&doBiomAuth=1", data);
+                        }else if(view =="3"){//二级otp
+                            if(data.showViewExcepUsername == null || data.showViewExcepUsername == undefined ){
+                                location.reload();
+                                return;
+                            }
+                            $("#fs3_username23").val(data.showViewExcepUsername);
+                        }else if(view =="1"){
+                            if(data.showViewExcepUsername == null || data.showViewExcepUsername == undefined ){
+                                location.reload();
+                                return;
+                            }
+                            $("#j_username21").val(data.showViewExcepUsername);
+                        }else if(view =="10"){ //判断是否是E账通二维码的认证
+                            $("#spAuthChainCode2"+view).val(data.currentAuChainCodeEx);
+                            generateEpassQr(true);
+                        }else if(view =="11"){
+                            $.getScript('https://g.alicdn.com/dingding/dinglogin/0.0.5/ddLogin.js',function(){
+                                generateDingDingQr(true);
+                            });
+
+                        }else if(view=='12'){//判断是否是二级微信认证
+                            generateWeChatQr(true);
+                        }else if(view=='20'){
+                            generateThirdAppQr(true);
+                        }else if(view=='13'){//判断是否是二级静脉认证
+                            //$("#j_username21").val(data.showViewExcepUsername);
+                        }else if(view=='16'){//判断是否是二级指纹认证
+                            actionFinger2();
+                        }else if(view=='17'){//判断是否是二级虹膜认证
+                        }else if(view=='18'){//判断是否是二级人脸认证
+                        }
+                        //防止弹窗的前面有生物识别的页面，先隐藏掉（）
+                        $("#modalBodyCommon").addClass("stepHide");
+                        $("#modalStepHideCommon").addClass("stepHide");
+                        $("#pop"+prePopView+"LgView").addClass("stepHide");
+                        //设置二级认证页面上，认证方式的认证链code
+                        $("#spAuthChainCode2"+view).val(data.currentAuChainCodeEx);
+                        $("#pop"+view+"LgView").removeClass("stepHide");
+                        prePopView= view;//弹第二个弹窗时，把上一个（第一个弹窗）隐藏掉
+                    }
+
+                }  else if (view == "modify_password") {
+                    $("#pop"+prePopView+"LgView").addClass("stepHide");
+                    $("#servletPath").val(data.servletPath);
+                    change_password_view(data);
+                    prePopView= view;//弹第二个弹窗时，把上一个（第一个弹窗）隐藏掉
+
+                }else if (view == "remind_password") {
+
+                    $("#pop"+prePopView+"LgView").addClass("stepHide");
+                    remind_password_view(data);
+
+                    prePopView= view;//弹第二个弹窗时，把上一个（第一个弹窗）隐藏掉
+                } else if (view == "bindCertUid") {
+                    $("#pop"+prePopView+"LgView").addClass("stepHide");
+                    bind_cert_view(data);
+                    return;
+                }else if (view == "bindFidoUid") {
+
+                    $("#pop"+prePopView+"LgView").addClass("stepHide");
+                    var userName= $("form[id="+tabFromId+"] input[name='j_username']").val();
+                    bind_fido_view(data,userName);
+                    return;
+                }else if (view == "biometrics") {
+                    if (tabFromId == "authen4Form") {
+                        $("#isPassSMSCheck").val("true");
+                    }
+                    if (tabFromId == "authen3Form") {
+                        $("isPassOtpCheck").val("true");
+                    }
+                    $("#pop"+prePopView+"LgView").addClass("stepHide");
+                    if(urlPath.indexOf("?")==-1){
+                        change_biometrics_view(data.authList, urlPath+"?doBiomAuth=1", data);
+                    } else{
+                        change_biometrics_view(data.authList, urlPath+"&doBiomAuth=1", data);
+                    }
+                    //change_biometrics_view(data.authList, urlPath+'?doBiomAuth=1');
+                    prePopView = view;//弹第二个弹窗时，把上一个（第一个弹窗）隐藏掉
+                }else if (view == "frexcept") {
+                    if (tabFromId == "authen4Form") {
+                        $("#isPassSMSCheck").val("true");
+                    }
+                    if (tabFromId == "authen3Form") {
+                        $("isPassOtpCheck").val("true");
+                    }
+                    $("#pop"+prePopView+"LgView").addClass("stepHide");
+                    if(urlPath.indexOf("?")==-1){
+                        change_biometrics_view(data.authList, urlPath+"?epassFrExcept=1");
+                    } else{
+                        change_biometrics_view(data.authList, urlPath+"&epassFrExcept=1");
+                    }
+                    prePopView= view;//弹第二个弹窗时，把上一个（第一个弹窗）隐藏掉
+                }else if (view == "faceexcept") {
+                    if (tabFromId == "authen4Form") {
+                        $("#isPassSMSCheck").val("true");
+                    }
+                    if (tabFromId == "authen3Form") {
+                        $("isPassOtpCheck").val("true");
+                    }
+                    $("#pop"+prePopView+"LgView").addClass("stepHide");
+                    if(urlPath.indexOf("?")==-1){
+                        change_biometrics_view(data.authList, urlPath+"?epassFaceExcept=1");
+                    } else{
+                        change_biometrics_view(data.authList, urlPath+"&epassFaceExcept=1");
+                    }
+                    //change_biometrics_view(data.authList, urlPath+'?epassFaceExcept=1');
+                    prePopView= view;//弹第二个弹窗时，把上一个（第一个弹窗）隐藏掉
+                }else if (view == "voiceexcept") {
+                    if (tabFromId == "authen4Form") {
+                        $("#isPassSMSCheck").val("true");
+                    }
+                    if (tabFromId == "authen3Form") {
+                        $("isPassOtpCheck").val("true");
+                    }
+                    $("#pop"+prePopView+"LgView").addClass("stepHide");
+                    if(urlPath.indexOf("?")==-1){
+                        change_biometrics_view(data.authList, urlPath+"?epassVoiceExcept=1");
+                    } else{
+                        change_biometrics_view(data.authList, urlPath+"&epassVoiceExcept=1");
+                    }
+                    // change_biometrics_view(data.authList, urlPath+'?epassVoiceExcept=1');
+                    prePopView= view;//弹第二个弹窗时，把上一个（第一个弹窗）隐藏掉
+                }else if (view == "gestureexcept") {
+                    if (tabFromId == "authen4Form") {
+                        $("#isPassSMSCheck").val("true");
+                    }
+                    if (tabFromId == "authen3Form") {
+                        $("isPassOtpCheck").val("true");
+                    }
+                    $("#pop"+prePopView+"LgView").addClass("stepHide");
+                    if(urlPath.indexOf("?")==-1){
+                        change_biometrics_view(data.authList, urlPath+"?epassGestureExcept=1");
+                    } else{
+                        change_biometrics_view(data.authList, urlPath+"&epassGestureExcept=1");
+                    }
+
+                    prePopView= view;//弹第二个弹窗时，把上一个（第一个弹窗）隐藏掉
+                }else if (view == "face") {
+                    $("#pop"+prePopView+"LgView").addClass("stepHide");
+                    change_biometrics_view("face", urlPath);
+                    prePopView= view;//弹第二个弹窗时，把上一个（第一个弹窗）隐藏掉
+                } else if (view == "voice") {
+                    $("#pop"+prePopView+"LgView").addClass("stepHide");
+                    change_biometrics_view("voice", urlPath);
+                    prePopView= view;//弹第二个弹窗时，把上一个（第一个弹窗）隐藏掉
+                } else if (view == "none") {
+                    form_submit();
+                } else if (view == "bindWechatUid") {
+                    bind_wechat_view(data);
+                    return;
+                } else if (view == "bindQQUid") {
+                    bind_qq_view(data);
+                    return;
+                }else if (view == "bindVeinUid") {
+                    bind_vein_view(data);
+                    return;
+                }else if (view == "bindEyekeyUid") {
+                    bind_eyekey_view(data);
+                    return;
+                }
+                else if (view == "certificationView") {
+                    $("#spAuthChainCode14").val(data.currentAuChainCodeEx);
+                    $("#userNameCerti").val(data.j_username);
+                    certification_view(data);
+                    return;
+                }else if(view == "startFidoLogin"){
+                    var signReqData = JSON.parse(data.responseData);
+                    var appId = signReqData.appId;
+                    var challenge = signReqData.challenge;
+                    var signRequests = signReqData.signRequests;
+                    $("#spAuthChainCode219").val(data.currentAuChainCodeEx);
+                    $("#j_username219").val(data.j_username);
+                    $("#fidoOp_219").val('2');
+                    $('#promptModal').dialog({
+                        modal: true,
+                        open: function (event, ui) {
+                            $(".ui-dialog-titlebar-close", $(this).parent()).hide();
+                        }
+                    });
+                    checkSign(urlPath,appId, challenge, signRequests);
+
+                }
+            }
+
+            //判断是否是二级页面错误提示
+            if(data.popViewException !=null && data.popViewException !==undefined ){
+                //show error
+                if (data[LoginHandlerAUTHENTICATIONERRORTIPKEY] != undefined) {
+                    if ($("#j_checkcodeImgCode" + loginType)[0] && $("#j_checkcodeImgCode" + loginType)[0].src.indexOf("Kaptcha.jpg") != -1) {
+                        updateCheckCodeImg("j_checkcodeImgCode" + loginType);
+                    }
+
+                    var resultMsgKey = data[LoginHandlerAUTHENTICATIONERRORTIPKEY];
+                    if(resultMsgKey == 'success'){
+                        window.location.href = data.wyFaceAuthUrl;
+                        return;
+                    }
+                    var resultMsgType = 'error'+data.popViewException;
+                    setMsgPop(resultMsgType, resultMsgKey);
+                    // setInfoOrErrorMsg(resultMsgType, resultMsgKey);
+                }
+                //给表单第一个input加上 鼠标焦点
+                var inputobj=$("#"+ tabFromId).find("input");
+                if(inputobj.length>0){
+                    inputobj[0].focus();
+                }
+
+            }else{
+                //show information
+                if (data[LoginHandlerAUTHENTICATIONINFOKEY] != undefined) {
+                    var resultMsgKey = data[LoginHandlerAUTHENTICATIONINFOKEY];
+                    var resultMsgType = 'info';
+                    setMsg(resultMsgType, resultMsgKey);
+                    setInfoOrErrorMsg(resultMsgType, resultMsgKey);
+                }
+                //show error
+                // debugger
+                if (data[LoginHandlerAUTHENTICATIONERRORTIPKEY] != undefined) {
+                    if ($("#j_checkcodeImgCode" + loginType)[0] && $("#j_checkcodeImgCode" + loginType)[0].src.indexOf("Kaptcha.jpg") != -1) {
+                        // updateCheckCodeImg("j_checkcodeImgCode" + loginType);
+                        if(loginType==4 || loginType==3){
+                            updateCheckCodeImg("j_checkcodeImgCode" + loginType+"1");
+                        }else{
+                            updateCheckCodeImg("j_checkcodeImgCode" + loginType);
+                        }
+                        /* updateCheckCodeImg("j_checkcodeImgCode31");
+                         updateCheckCodeImg("j_checkcodeImgCode41");*/
+                    }else if($("#j_checkcodeImgCode" + loginType+"1")[0] && $("#j_checkcodeImgCode" + loginType+"1")[0].src.indexOf("Kaptcha.jpg") != -1){
+                        updateCheckCodeImg("j_checkcodeImgCode" + loginType+"1");
+                    } else if(data[LoginHandlerAUTHENTICATIONERRORTIPKEY] == I18NMessage.checkcodeErrormsg){
+                        if(loginType==4 || loginType==3){
+                            updateCheckCodeImg("j_checkcodeImgCode" + loginType+"1");
+                        }else{
+                            updateCheckCodeImg("j_checkcodeImgCode" + loginType);
+                        }
+
+                        /*updateCheckCodeImg("j_checkcodeImgCode31");
+                        updateCheckCodeImg("j_checkcodeImgCode41");*/
+                    }
+                    console.log('loginType:',loginType)
+                    // if((loginType==4 || loginType==3) && $("#j_checkcodeImgCode" + loginType+"1")[0].src.indexOf("Kaptcha.jpg") != -1){
+                    //     updateCheckCodeImg("j_checkcodeImgCode" + loginType+"1");
+                    // }
+
+                    var tmpVal = $("#" + usernameId).val();
+                    $("#" + usernameId).val("").focus().val(tmpVal);
+
+                    //给表单第一个input加上 鼠标焦点
+                    var inputobj=$("#"+ tabFromId).find("input");
+                    if(inputobj.length>0){
+                        inputobj[0].focus();
+                        inputobj[0].blur();
+                    }
+
+                    var resultMsgKey = data[LoginHandlerAUTHENTICATIONERRORTIPKEY];
+                    var resultMsgType = 'error';
+                    setMsg(resultMsgType, resultMsgKey);
+                    setInfoOrErrorMsg(resultMsgType, resultMsgKey);
+                }
+            }
+        },
+        error:function(XMLHttpRequest, textStatus, errorThrown){
+            // 状态码
+            //console.log(XMLHttpRequest.status);
+            // 状态
+            //console.log(XMLHttpRequest.readyState);
+            // 错误信息
+            //console.log(textStatus);
+            $("#loginButton").removeAttr("disabled");
+        },
+        beforeSend: function (req) {
+            $("#loginButton").attr("disabled", "disabled");
+            //if (x_cert)
+            //   req.setRequestHeader("X-Client-Cert", x_cert);
+        }
+    });
+
+}
+
+/**
+ * 二级页面展示 tab
+ * @param authChainList
+ */
+function setTabChain(data){
+    //debugger;
+    var authChainList=data.authChainList;
+    var authMethodIDs = authChainList[0].chainFirstView;
+    var authChainCode=authChainList[0].chainCode;
+
+    $('#tabBarIds').empty();
+    for(var i=0;i<authChainList.length;i++){
+        var authChainEntity=authChainList[i];
+        var tab="<a id=\"tabA"+authChainEntity.chainFirstView+"\""
+            +" href=\"javascript:void(0)\"   onclick=\"switchAuthTab(\'"+authChainEntity.chainFirstView+"\',\'"+authChainEntity.chainCode+"\');\">"
+            +"<li id=\"tabView"+authChainEntity.chainCode+"\""+" class=\"dq\">"
+            +"<span class=\"tab tab"+authChainEntity.chainFirstView+"\""+" title=\""+authChainEntity.chainName+"\"></span></li></a>";
+
+        $("#tabBarIds").append(tab);
+        // $("tabBarIds").append("sdfsdfdsf");
+        if(authChainEntity.chainFirstView==11){
+            $("tabBarIds").append("<script src='//g.alicdn.com/dingding/dinglogin/0.0.5/ddLogin.js'></script>");
+        }
+
+    }
+
+    //var tabcons = $(".tabCon");
+    //debugger;
+    /*for(var j=0;i<tabcons.length;j++){
+        var kk=tabcons[j];
+        //var ll=$("#tab1Con");
+        //ll.hide();
+        //kk.css("display","none");
+    }*/
+    var ll=$("#tab1Con");
+    ll.hide();
+
+    /*var tabID = "#tab" + authMethodIDs+ "Con";
+    $(tabID).show();*/
+
+    switchAuthTab(authMethodIDs,authChainCode);
+
+    var spCode = "#spAuthChainCode"+authMethodIDs;
+    $(spCode).val(authChainCode);
+    // $("#fs41_username").val(data.showViewExcepUsername);
+
+    $("input[name='j_username']").each(function (i, e) {
+        $(e).val(data.showViewExcepUsername);
+        $(e).attr("readonly","readonly");
+    });
+
+    //4.显示二维码
+    if(authMethodIDs == 10){
+        generateEpassQr(false);
+    }else if(authMethodIDs ==11){//5.显示钉钉二维码
+        generateDingDingQr(false);
+    }else if(authMethodIDs ==12){ //6.显示微信二维码
+        generateWeChatQr(false);
+        $("#refreashWechatQrCodeBtn").bind("click", function () {
+            // window.location.reload();
+            generateWeChatQr(false);
+        });
+    }else if(authMethodIDs ==20){//5.显示第三方APP二维码
+        generateThirdAppQr(false);
+        $("#refreashThirdAppQrCodeBtn").bind("click", function () {
+            // window.location.reload();
+            generateWeChatQr(false);
+        });
+    }else if(authMethodIDs ==103){ //显示epass fr
+
+        if(urlPath.indexOf("?")==-1){
+            change_biometrics_view("fr", urlPath+"?epassFrExcept=1");
+        } else{
+            change_biometrics_view("fr", urlPath+"&epassFrExcept=1");
+        }
+
+    }else if(authMethodIDs ==102){ //显示epass face
+
+    }else if(authMethodIDs ==105){ //显示epass gesture
+
+    }else if(authMethodIDs ==104){ //显示epass voice
+
+    }
+
+
+}
+
+
+//弹出生物识别窗口
+function change_biometrics_view(auth_list, urlPath, data) {
+    if(auth_list === "sms"){
+        $("#pop4LgView").removeClass("stepHide");
+        // $("#fs4_mobile24").val(data["mobile"]);
+        $("#fs4_username24").val(data["show_username"]);
+        if(data["mobile"]){
+            var opMobile = $("<option>").val("sms").text(I18NMessage.loginMobileTip + ": "+data["mobile"]);
+            $("#sel_auth_method").append(opMobile);
+        }
+        if(data["email"]){
+            var opEmail = $("<option>").val("email").text(I18NMessage.loginMailTip + ": "+data["email"]);
+            $("#sel_auth_method").append(opEmail);
+        }
+
+        if(data["face"]){
+            var opFace = $("<option>").val("face").text(I18NMessage.loginFaceTip + ": "+I18NMessage.loginFaceAuthTip);
+            $("#sel_auth_method").append(opFace);
+        }
+        /*if(data["mobile"] == null && data["email"] == null){
+            if(data["wyFaceAuthUrl"] == null){
+                document.getElementById('tjmodalBody').style.backgroundColor = "#0e130a78";
+                document.getElementById("authenoyForm").style.borderRadius = "10px";
+                document.getElementById("authenoyForm").style.border ="1px solid #E2E3E9";
+                document.getElementById("authenoyForm").style.height ="152px";
+                document.getElementById("authen4Form").style.display = "none";
+                document.getElementById("tongzhi2").style.display = "block";
+
+                if(data["engWyFaceMsg"] == null){
+                    $('#tongzhi2').text(I18NMessage.invalidUserInfoNeedContactErrormsg);
+                }else {
+                    $('#tongzhi2').text(data["engWyFaceMsg"]);
+                }
+
+            }else{
+                document.getElementById("buttonContainer").style.display = "block";
+                document.getElementById("containerSelect").style.display = "block";
+                document.getElementById('tjmodalBody').style.backgroundColor = "#0e130a78";
+                document.getElementById("authenoyForm").style.height ="152px";
+                document.getElementById("authen4Form").style.display = "none";
+                $('#tongzhi2').text(data["wyFaceAuthUrl"]);
+            }
+        }*/
+        $("#sel_auth_method").trigger("change");
+        setTimeout(function () {
+            window.location.reload();
+        }, 180000);
+        return;
+    }else if(auth_list == "4"){
+        $("#pop4LgView").removeClass("stepHide");
+        $("#fs4_mobile24").val(data["mobile"]);
+        $("#fs4_username24").val(data["showViewExcepUsername"]);
+        return;
+    }
+
+    dynamicLoadCss("/idp/themes/default/styles/iconfont/iconfont.css?"+Number(new Date()));
+
+    /*
+     * 修改弹窗内部显示样式
+     */
+    var htmlStr = "";
+    var footerStr = "";
+    $("#choseCommon").html(htmlStr);
+    $("#modalFooterCommon").html(footerStr);
+    htmlStr += "<div class=\"choseIcon stepOne\">"
+    footerStr += "<div class='step step1 active'><div class='stepText'>";
+    var authTypeArray = auth_list.split(",");
+    for (var j = 0; j < authTypeArray.length; j++) {
+        var icon;
+        var dataText;
+        var temp = foreachAuthList(authTypeArray[j]);
+        icon = temp.icon;
+        dataText = temp.text;
+        footerStr += "<p style=' white-space:nowrap; word-break:break-all;'>[" + dataText + "]</p>";
+        htmlStr += "<i class='iconfont active " + icon + "' data-text='" + dataText + "'></i>";
+    }
+    footerStr += "</div></div>";
+
+    htmlStr += "</div>"
+    $("#choseCommon").append(htmlStr);
+    $("#modalFooterCommon").append(footerStr);
+    $("#modalFooterCommon").css({zIndex: 0})
+    /*
+     * 弹窗显示
+     */
+    $("#modalBodyCommon").removeClass("stepHide");
+    $("#modalStepHideCommon").removeClass("stepHide");
+    $("#modalBodyCommon").animate({"marginTop": "-15%", "opacity": "1"}, 300);
+    $("html,body").css({overflow: "hidden"}); //禁用滚动条
+
+    setTimeout(function () {
+        namepass_post(urlPath);
+    }, 500);
+}
+

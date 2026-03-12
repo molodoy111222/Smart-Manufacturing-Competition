@@ -1,9 +1,0 @@
-td></tr><tr><td>Schruben&#x27;s modified test</td><td>Nelson (1992)</td></tr><tr><td>Optimal test</td><td>Schruben et al. (1983)</td></tr><tr><td>Rank test</td><td>Vassilacopoulos (1989)</td></tr><tr><td>The new maximum test</td><td>Goldsmans et al. (1994)</td></tr><tr><td>Batch means test</td><td>Goldsmans et al. (1994)</td></tr><tr><td>Area test</td><td>Goldsmans et al. (1994)</td></tr><tr><td rowspan="2">Hybrid methods</td><td>Pawlikowski&#x27;s sequential method</td><td>Pawlikowski (1990)</td></tr><tr><td>Scale invariant truncation point method</td><td>Jackway and deSilva (1992)</td></tr></table>
-
-Sometimes it may be necessary to adjust the observation interval in the time-series in order to identify subtle patterns in the data. For instance, the data could be plotted hourly rather than daily. Beyond simply inspecting a time-series, it is also useful to watch the model running (assuming there is a visual display of the simulation). In doing so it may be possible to identify unusual behaviours, such as abnormally high or low levels of work-in-progress in parts of the model. Abnormal behaviour suggests that the model may still be in an initial transient phase. 
-
-This very simple method does have some shortcomings. Because it relies upon a subjective assessment, the findings are probably affected by the experience of the user. If the data are 
-
-Table 9.2 Results from Five Replications with the User Help Desk Model.
-
-<table><tr><td rowspan="2">Day</td><td colspan="5">Mean time in system</td><td rowspan="2">Mean</td></tr><tr><td>Repl. 1</td><td>Repl. 2</td><td>Repl. 3</td><td>Repl. 4</td><td>Repl. 5</td></tr><tr><td>1</td><td>93.98</td><td>56.88</td><td>142.04</td><td>110.87</td><td>82.32</td><td>97.22</td></tr><tr><td>2</td><td>618.08</td><td>501.71</td><td>292.19</td><

@@ -1,9 +1,0 @@
-# A2.2.2 Modelling objectives
-
-Panorama’s overall aim is to achieve a throughput of 500 units per day from the television assembly line. Therefore, the specific modelling objective is to: 
-
-ž Determine whether 500 units per day can be achieved with additional pallets only. 
-
-If this cannot be achieved with the current design, then the objective is to: 
-
-ž Identify the additional storage and pallets required to achieve 500 units per day.

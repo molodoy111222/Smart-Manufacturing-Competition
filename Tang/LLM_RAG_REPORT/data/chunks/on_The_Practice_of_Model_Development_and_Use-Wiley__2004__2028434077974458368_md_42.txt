@@ -1,9 +1,0 @@
-# Simulation: the management perspective
-
-Among the most compelling reasons for using simulation are the benefits that are gained by managers. 
-
-ž Fostering creativity. ‘‘Ideas which can produce considerable improvements are often never tried because of an employee’s fear of failure’’ (Gogg and Mott 1992). With a simulation, however, ideas can be tried in an environment that is free of risk. This can only help to encourage creativity in tackling problem situations. 
-
-ž Creating knowledge and understanding. At the end of many months of simulation modelling, the manager of the organization informed me that all of the benefits could have been obtained without the use of simulation by simply thinking about the problem in more detail. My defence lay in the fact that they would not have thought through the issues had the simulation not been there to act as a catalyst. The development and use of a simulation model forces people to think through issues that otherwise may not have been considered. The modeller seeks information, asks for data and questions assumptions, all of which lead to an improved knowledge and understanding of the system that is being simulated. Shannon (1975) recognizes that the development of the model alone, without the need for experimentation, may create sufficient understanding to bring about the necessary improvement to the real system. As the old adage states ‘‘a problem stated is a problem half solved’’. 
-
-ž Visualization and communication. Many good ideas have been trampled under foot because the benefits could not be demonstrated to a senior manager. Visual simulations prove a powerful tool for communication. It may be that an idea has already been proven but it is deemed necessary to build a simulation model in order to convince senior managers

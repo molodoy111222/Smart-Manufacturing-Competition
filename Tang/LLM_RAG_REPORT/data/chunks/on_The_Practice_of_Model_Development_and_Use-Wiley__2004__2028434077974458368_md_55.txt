@@ -1,9 +1,0 @@
-# 2.2.2 The discrete-event simulation approach (three-phase method)
-
-In discrete-event simulation only the points in time at which the state of the system changes are represented. In other words the system is modelled as a series of events, that is, instants in time when a state-change occurs. Examples of events are a customer arrives, a customer starts receiving service and a machine is repaired. Each of these occurs at an instant in 
-
-Table 2.2 Discrete-Event Simulation Approach: Simple Telephone Call Centre Simulation.
-
-<table><tr><td>Time</td><td>Event</td></tr><tr><td>3</td><td>Customer arrives</td></tr><tr><td></td><td>Operator 1 starts service</td></tr><tr><td>6</td><td>Customer arrives</td></tr><tr><td></td><td>Operator 2 starts service</td></tr><tr><td>8</td><td>Operator 1 completes service</td></tr><tr><td>9</td><td>Customer arrives</td></tr><tr><td></td><td>Operator 1 starts service</td></tr><tr><td>11</td><td>Operator 2 completes service</td></tr><tr><td>12</td><td>Customer arrives</td></tr><tr><td></td><td>Operator 2 starts service</td></tr><tr><td>14</td><td>Operator 1 completes service</td></tr><tr><td>15</td><td>Customer arrives</td></tr><tr><td></td><td>Operator 1 starts service</td></tr><tr><td>17</td><td>Operator 2 completes service</td></tr><tr><td>18</td><td>Customer arrives</td></tr><tr><td></td><td>Operator 2 starts service</td></tr><tr><td>20</td><td>Operator 1 completes service</td></tr><tr><td>21</td><td>Customer arrives</td></tr><tr><td></td><td>Operator 1 starts service</td></tr><tr><td>23</td><td>Operator 2 completes service</td></tr><tr><td>24</td><td>Customer arrives</td></tr><tr><td></td><td>Operator 2 starts service</td></tr></table>
-
-time. To illustrate this point, the call centre simulation is summarized as a discrete-event simulation

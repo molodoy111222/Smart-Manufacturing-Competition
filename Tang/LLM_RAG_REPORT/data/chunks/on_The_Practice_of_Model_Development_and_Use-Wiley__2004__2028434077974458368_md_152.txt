@@ -1,3 +1,0 @@
-# 5.4 Requirements of the Conceptual Model
-
-In designing a conceptual model it is useful to have a set of requirements in mind. In this way the model can be designed so as to meet these requirements. So what are the requirements for an effective conceptual model? This question is first answered by describing four main requirements after which the overarching need to keep the model as simple as possible is discussed.

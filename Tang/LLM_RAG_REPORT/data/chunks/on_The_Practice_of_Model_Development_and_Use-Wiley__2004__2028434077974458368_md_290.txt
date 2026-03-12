@@ -1,5 +1,0 @@
-# 9.2 The Nature of Simulation Models and Simulation Output
-
-The nature of a simulation model and its output affects the means by which accurate results are obtained from a model. For the purposes of this discussion it is assumed that the simulation output is stochastic, that is, the model contains random events. Although it is 
-
-possible to have a simulation model that does not contain any random events, it is not common practice. It is worth noting that for such deterministic models, some of the issues described below still require attention.

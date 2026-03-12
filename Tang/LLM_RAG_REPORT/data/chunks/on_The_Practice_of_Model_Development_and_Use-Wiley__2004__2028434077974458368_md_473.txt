@@ -1,7 +1,0 @@
-# Regular use models
-
-Some simulations are developed for operational use, that is, aiding decision-making on a regular basis (e.g. scheduling decisions). These are described as models for regular use. Such models may require a high level of accuracy, especially if they are intended to download real-time data from the real system. Although these models are used on a long-term basis, the model development is largely carried out before hand-over to the user. From this point on developments mostly involve keeping the model in line with the real system. 
-
-Although these models are often focused on helping to answer only one or two questions, they may require a high level of accuracy to assure the quality of the decisions that are made based on their results. This probably requires a detailed model. Much effort must also go into model validation. An elegant user interface is probably required as the model user may not have any simulation expertize. For the same reason user documentation is important. Procedures for maintaining the model and supporting the model users on a long-term basis 
-
-need to be put in place. To ensure continued maintenance and support it is important that the model is well documented.

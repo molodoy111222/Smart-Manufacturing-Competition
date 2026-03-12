@@ -1,1 +1,0 @@
-ot mutually exclusive. A modeller’s perception of a model’s accuracy is likely to be highly correlated with the clients’ perceptions of the same. Nor is an infeasible model a useful model. It is useful, however, to separate these concepts, so a modeller can be cognizant of them when designing the conceptual model.

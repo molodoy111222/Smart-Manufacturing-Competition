@@ -1,0 +1,44 @@
+paths:
+  raw_dir: "data/raw"
+  example_dir: "data/example"
+
+  cleaned_dir: "data/cleaned"
+  example_cleaned_dir: "data/example_cleaned"
+
+  chunks_dir: "data/chunks"
+  example_chunks_dir: "data/example_chunks"
+
+  index_dir: "index"
+  style_index_dir: "style_index"
+
+  outputs_dir: "outputs"
+  skeleton_path: "writing_skeleton.md"
+
+chunking:
+  max_chars: 2200
+  overlap_chars: 300
+  min_chars: 300
+  split_on_headings: true
+
+retrieval:
+  top_k: 10
+  style_top_k: 4
+  context_max_chars: 12000
+  style_context_max_chars: 5000
+
+llm:
+  base_url: "https://api.siliconflow.cn/v1"
+  model: "Pro/deepseek-ai/DeepSeek-V3.2"
+  temperature: 0.3
+  max_tokens_section: 4200
+  max_tokens_outline: 1400
+  max_tokens_summary: 900
+  timeout_s: 180
+
+embedding:
+  model_name: "C:/Users/ROG/.cache/huggingface/hub/models--BAAI--bge-small-zh-v1.5/snapshots/7999e1d3359715c523056ef9478215996d62a620"
+  device: "cuda"
+  batch_size: 64
+  normalize_embeddings: true
+  use_fp16: true
+  faiss_use_gpu: true

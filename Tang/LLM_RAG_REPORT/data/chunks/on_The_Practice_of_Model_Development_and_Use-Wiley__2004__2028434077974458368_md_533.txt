@@ -1,9 +1,0 @@
-# The nature of the simulation model output
-
-There is one key output statistics: daily throughput (Section A2.2.3). Because the input data are constant throughout a simulation run, the output is expected to reach a steady state. Note that although there is a rolling production schedule, changing the product only causes relatively short stoppages and it does not affect the speed of the line. It is also expected that an initial transient exists, since the model starts from an unrealistic state of containing no work-in-progress. Figure A2.5 shows a time-series of daily throughput which 
-
-![image](https://cdn-mineru.openxlab.org.cn/result/2026-03-02/384d0524-fa45-4ff9-bf25-e7c24c101d06/a9400d6c2ce505cb3e45f9de929b66946b678b74588e4e797f628e58340493d3.jpg)
-
-Figure A2.5 Panorama Televisions: Time-Series of Daily Throughput.
-
-seems to confirm that the output is steady-state. There is, however, little evidence of any initialization bias.

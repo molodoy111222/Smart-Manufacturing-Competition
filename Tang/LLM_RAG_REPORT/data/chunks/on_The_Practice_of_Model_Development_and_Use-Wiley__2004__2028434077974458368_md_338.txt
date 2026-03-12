@@ -1,9 +1,0 @@
-un-length is selected as the point where the convergence is seen as acceptable. This might typically be at a level of less than $5 \%$ . Because of variations in the output data the convergence may temporarily increase with a longer run, particularly when there are only a few observations. It is important, therefore, that the convergence value is not only within an acceptable level, but that it is also fairly steady at the selected run-length. If an acceptable and steady value is not obtained with the output data generated, the run-length should be increased. 
-
-It is also recommended that histograms are drawn and compared for the output data from each of the replications. If the model run is sufficiently long the distribution of the output data, as well as the mean, should be reasonably similar. It is expected, however, that the distributions will take longer to converge than the means, and so a very close correspondence is not expected. 
-
-Again, the method is illustrated with reference to the user help desk example (Section 9.4). Figure 9.8 shows a graph of the cumulative means of the mean time in the system for 500 days of simulation (following a warm-up period of 8 days). It was found that a run-length of 80 days is insufficient to obtain a convergence that is consistently less than $5 \%$ . The first data point is not displayed, since the lines are very divergent and the scale becomes unreadable. 
-
-Table 9.8 shows the data for the mean time in the system, the cumulative means and the convergence for days 1 to 10, 241 to 250 and 491 to 500. The convergence is below $5 \%$ a s early as day 6, but it does not remain consistently below this level until day 246. As the run-length is increased the convergence improves and it is at about the $2 \%$ level at day 500. 
-
-![im

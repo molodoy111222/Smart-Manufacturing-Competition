@@ -1,3 +1,0 @@
-# 12.3.5 There is not enough time to verify and validate everything
-
-There is simply not enough time to verify and validate every aspect of a model (Balci 1997). Those that develop software have experienced users breaking what was thought to be perfectly sound code. This is a problem that affects both verification and validation. The modeller’s job is to ensure that as much of the model is verified and validated as possible, both in terms of the model details (conceptual model validity, verification, whitebox validation and data validation), the overall validity (black-box validation) and the experimental procedures (experimentation validation).

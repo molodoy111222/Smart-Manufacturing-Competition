@@ -1,9 +1,0 @@
-# Objective 1: Number of resources
-
-Wardeon have the option of increasing the number of information lines and ticket sales lines. In total this gives nine scenarios for experimentation as shown in Table A1.8. Rather than run all nine scenarios, only the five shown in bold are performed initially. 
-
-Table A1.9 to A1.11 show the results (mean and $9 5 \%$ confidence intervals) for the percentage of lost calls, the percentage of calls with a total waiting time of less than 2 
-
-Table A1.5 Wardeon Cinema: Results for Percentage of Lost Calls.
-
-<table><tr><td rowspan="2">Replication</td><td rowspan="2">% lost calls</td><td rowspan="2">Cumulative mean</td><td rowspan="2">Standard deviation</td><td colspan="3">95% confidence interval</td></tr><tr><td>Lower interval</td><td>Upper interval</td><td>% deviation</td></tr><tr><td>1</td><td>19.20</td><td>19.20</td><td>n/a</td><td>n/a</td><td>n/a</td><td>n/a</td></tr><tr><td>2</td><td>20.27</td><td>19.73</td><td>0.758</td><td>12.92</td><td>26.55</td><td>34.53%</td></tr><tr><td>3</td><td>19.04</td><td>19.50</td><td>0.670</td><td>17.84</td><td>21.16</td><td>8.54%</td></tr><tr><td>4</td><td>17.65</td><td>19.04</td><td>1.073</td><td>17.33</td><td>20.75</td><td>8.97%</td></tr><tr><td>5</td><td>19.12</td><td>19.05</td><td>0.930</td><td>17.90</td><td>20.21</td><td>6.06%</td></tr><tr><td>6</td><td>18.17</td><td>18.91</td><td>0.907</td><td>17.96</td><td>19.86</td><td>5.03%</td></tr><tr><td>7</td><td>20.35</td><td>19.11</td><td>0.992</td><td>18.20</td><td>20.03</td><td>4.80%</td></tr><tr><td>8</td><td>19.12</td><td>19.11</td><td>0.918</td><td>18.35</td><td>19.88</td><td>4.02%</td></tr><tr><td>9</td><td>20.66</td><td>19.29</td><td>1.002</td><td>18.52</td><td>20.06</td><td>3.99%</td></tr><tr><td>10</td><td>19.77</td><td>19.33</td><td>0.957</td><td

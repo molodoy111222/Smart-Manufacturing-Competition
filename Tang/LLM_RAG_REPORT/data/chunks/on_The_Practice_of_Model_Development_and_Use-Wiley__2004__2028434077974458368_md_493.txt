@@ -1,5 +1,0 @@
-# Simplification
-
-ž Only model the busiest period (Saturday). If the resources are able to cope with the busiest period, then they are able to cope with quieter periods. 
-
-ž Staff rosters are not to be modelled. It is assumed that there are three CSR staff available throughout the day. The interest at this stage is in the capability of the system rather than the staffing of the system, which can be considered in a second phase of the work.

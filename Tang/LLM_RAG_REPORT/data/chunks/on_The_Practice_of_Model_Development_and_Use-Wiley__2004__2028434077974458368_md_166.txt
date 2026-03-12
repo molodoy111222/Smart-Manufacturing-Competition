@@ -1,3 +1,0 @@
-# Logic flow diagram
-
-Logic flow diagrams use standard flow diagram symbols to represent the logic of the model rather than the process flow. Figure 5.3 shows an example for the single server queue. These diagrams are good for capturing logic and the nomenclature is likely to be familiar to the user. The process flow is not always obvious, however, and these diagrams can quickly become large, complex and cumbersome for models of any reasonable scale. Software such as Visio (www: Microsoft Visio) and Flowcharter (www: iGrafx Flowcharter) support flow diagramming.

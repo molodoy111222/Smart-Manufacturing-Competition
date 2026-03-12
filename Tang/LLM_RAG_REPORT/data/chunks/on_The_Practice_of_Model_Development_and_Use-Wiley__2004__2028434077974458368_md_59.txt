@@ -1,9 +1,0 @@
-B4</td><td>Finish activity</td><td>Operator 1 completes work and outputs to world (increment result work complete X by 1)</td><td></td></tr><tr><td>B5</td><td>Finish activity</td><td>Operator 2 completes work and outputs to world (increment result work complete Y by 1)</td><td></td></tr></table>
-
-Table 2.4 Telephone Call Centre Simulation: C-Events.
-
-<table><tr><td>Event</td><td>Type</td><td>Condition</td><td>Change in state</td><td>Future events to schedule</td></tr><tr><td>C1</td><td>Start activity</td><td>Call in router queue and router is idle</td><td>Router takes call from router queue and starts work</td><td>B3</td></tr><tr><td>C2</td><td>Start activity</td><td>Call is in operator 1 queue and operator 1 is idle</td><td>Operator 1 takes call from operator 1 queue and starts work</td><td>B4</td></tr><tr><td>C3</td><td>Start activity</td><td>Call is in operator 2 queue and operator 1 is idle</td><td>Operator 2 takes call from operator 2 queue and starts work</td><td>B5</td></tr></table>
-
-determined. This may involve placing work-in-progress in the model in order to create a realistic initial condition (Section 9.5.2). The initial B-events are also scheduled, for instance, the arrival of the first customers. Scheduled events are placed into an event list that keeps a record of all future events that have been scheduled. The simulation then moves into three phases that are continuously repeated. 
-
-In the A-phase, which is also known as the simulation executive, the time of the next event is determined by inspecting the event list. The simulation clock is then advanced to the time of the next event. In the B-phase all B-events due at the clock time are executed. In the C-phase all C-events are attempted and those for which the conditions are met are executed. Since the

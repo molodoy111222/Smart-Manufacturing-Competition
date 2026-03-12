@@ -1,5 +1,0 @@
-# Black-box modelling
-
-In black-box modelling a section of an operation is represented as a time delay. Model entities that represent parts, people, information and such like enter the black-box and leave at some later time. This approach can be used for modelling anything from a group of machines or service desks to a complete factory or service operation. I have developed a model of a complete manufacturing supply chain as a series of interconnected plants, each modelled as a black-box. 
-
-Figure 6.2 illustrates the approach. As an entity $X _ { i }$ enters the black-box, the time at which it is due to leave, $t _ { i }$ , is calculated. When the simulation reaches time $t _ { i }$ , the entity leaves the box. The time an entity spends in the box can of course be sampled from a distribution. The approach can also be extended to account for re-sequencing of entities (e.g. re-work), stoppages and shifts by manipulating the values of $t _ { i }$ for each entity in the box.

@@ -1,9 +1,0 @@
-# 9.2.5 Determining the nature of the simulation output
-
-As a general rule, the output from terminating simulations is transient and from nonterminating simulations is steady-state (possibly with a cycle or shifts). This, however, is 
-
-not always the case. Some further investigation is needed before deciding on the nature of the output. 
-
-First, the input data should be inspected. Do they change during a simulation run? For instance, the customer arrival rate might change as the simulation run progresses. If they do not change, then it is probable that the model output is steady-state. If the data change, and the model is terminating, then this is indicative of transient output. If the model is non-terminating, and the data change according to a regular cycle, then this suggests the output is steady-state-cycle. 
-
-Secondly, the output data should be investigated, particularly by viewing time-series. If the output is steady-state, then the time-series should reveal a typical initial transient and then steady-state pattern as shown in Figure 9.2. If, however, the output is transient, then the time-series should not settle, as in Figure 9.1. Steady-state cycle output should be reasonably easy to detect, assuming that multiple cycles are not overlaid. Shifts in steady state are not so readily identified by straightforward inspection and require more detailed analysis (Robinson et al. 2002).

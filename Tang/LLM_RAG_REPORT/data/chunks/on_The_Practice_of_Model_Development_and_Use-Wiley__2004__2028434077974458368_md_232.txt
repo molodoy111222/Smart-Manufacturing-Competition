@@ -1,7 +1,0 @@
-ive exponential distribution. 
-
-Another use for the negative exponential distribution is to represent the time to complete a task, for instance, the time to serve a customer or repair a machine. In this context it suffers from the limitation that it is possible to get near zero times which in most situations is not realistic. 
-
-The Erlang distribution (Figure 7.5) is named after Agner Erlang, a Danish mathematician, and is based on his observations of queuing in telephone systems. It has two parameters, the mean and a positive integer $k$ . The value of $k$ determines the skew of the distribution, that is, the length of the tail to the right. If $k$ is one, the Erlang distribution is the same as a negative exponential distribution with an equivalent mean. As the value of $k$ increases the skew reduces and the hump of the distribution moves towards the centre. Typically values of $k$ between two and five are used. 
-
-The Erlang distribution is used to represent the time to complete a task. For values of $k$ greater than one it overcomes the limitation of the negative exponential distribution by giving a very low probability of near zero times. It is also used for modelling inter-arrival times, particularly if the arrivals cannot occur in very close succession, such as the arrival of ships into a harbour. It should be noted that the Erlang distribution is a special case of the gamma distribution described in Appendix 4.

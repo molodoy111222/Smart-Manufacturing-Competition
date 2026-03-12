@@ -1,9 +1,0 @@
-# Responses (to determine achievement of objectives)
-
-ž Time-series of daily throughput 
-
-ž Histogram of daily throughput 
-
-ž Mean, standard deviation, minimum and maximum daily throughput 
-
-These three reports will enable an analysis of the distribution of daily throughput and its behaviour over time.

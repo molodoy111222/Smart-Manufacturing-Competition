@@ -1,9 +1,0 @@
-# General project objectives
-
-In designing a simulation model the modelling objectives are not the only concern. The modeller should also be aware of some more general project objectives. Time-scale is particularly important. If there is only a limited time available for the project, then the modeller may be forced into a more conservative model design. This helps reduce model development time and quicken its run-speed, reducing the time required for experimentation. 
-
-Table 6.2 Fast-Food Restaurant Illustration: Modelling Objectives. 
-
-The number of service staff required during each period of the day to ensure that $9 5 \%$ of customers queue for less than 3 minutes for service. Due to space constraints, a maximum of six service staff can be employed at any one time. 
-
-The modeller should also clarify the nature of the model required by the clients, specifically in terms of the visual display and the type of model use. What level of visual display is needed? Is a simple schematic sufficient, or is a 3D view required? Do the clients wish to use the model themselves? If so, what data input and results viewing facilities do they require? What level of interactive capability is necessary to enable appropriate experimentation? All these issues have an impact on the design of the simulation model.

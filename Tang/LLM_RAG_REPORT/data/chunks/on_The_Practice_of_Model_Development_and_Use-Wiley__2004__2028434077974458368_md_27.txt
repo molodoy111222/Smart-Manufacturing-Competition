@@ -1,9 +1,0 @@
-built a half-size replica of the Eiffel Tower, and this for a ‘‘simple’’ physical structure! 
-
-A final aspect to consider is the nature of simulation model use. Some modelling approaches attempt to provide optimum answers (e.g. linear programming) or near optimum 
-
-answers (e.g. heuristic methods). This is not the case for a simulation model. A simulation simply predicts the performance of an operations system under a specific set of inputs. For instance, it might predict the average waiting time for telephone customers at a call centre when a specific number of operators are employed. It is the job of the person using the simulation model to vary the inputs (the number of operators) and to run the model in order to determine the effect. As such, simulation is an experimental approach to modelling, that is, a ‘‘what-if’’ analysis tool. The model user enters a scenario and the model predicts the outcome. The model user continues to explore alternative scenarios until he/she has obtained sufficient understanding or identified how to improve the real system. As a consequence, simulation should be seen as a form of decision support system, that is, it supports decision-making rather than making decisions on behalf of the user. It should be noted, however, that most modern simulation software provide facilities for automating the experimentation process with the aim of finding an optimum scenario. These facilities and their application are discussed in Section 10.5.4. 
-
-These four aspects (operations systems, purpose, simplification and experimentation) are now added to the previous definition so that simulation is defined as: 
-
-Experimentation with a simplified imitation (on a computer) of an operations system as it progresses through time, for the purpose of better unders

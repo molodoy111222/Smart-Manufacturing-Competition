@@ -1,3 +1,0 @@
-# 3.3.2 Programming languages
-
-Simulation models can be developed using general purpose programming languages such as Visual Basic, $\mathrm { C } + +$ and Java. The use of languages gives the modeller a great deal of flexibility in model design. It can be time consuming, however, since the modeller needs to develop the simulation capabilities from scratch, for instance, the three-phase executive set out in Section 2.2.2. Modern programming languages such as $\mathrm { C } + +$ support object orientated approaches which can be beneficial for simulation modelling (Pidd 1992). Java is particularly useful for developing simulations that are to run across the world wide web.
