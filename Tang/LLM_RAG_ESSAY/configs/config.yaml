@@ -1,6 +1,7 @@
 paths:
   raw_dir: "data/raw"
   example_dir: "data/example"
+  structure_dir: "data/structure"
 
   cleaned_dir: "data/cleaned"
   example_cleaned_dir: "data/example_cleaned"
@@ -26,6 +27,9 @@ retrieval:
   context_max_chars: 12000
   style_context_max_chars: 5000
 
+skeleton:
+  mode: "direct"   # 可选: direct / from_raw
+
 llm:
   base_url: "https://api.siliconflow.cn/v1"
   model: "Pro/deepseek-ai/DeepSeek-V3.2"
@@ -33,6 +37,8 @@ llm:
   max_tokens_section: 4200
   max_tokens_outline: 1400
   max_tokens_summary: 900
+  max_tokens_skeleton_section: 2200
+  max_tokens_skeleton_summary: 700
   timeout_s: 180
 
 embedding:
