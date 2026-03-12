@@ -1,0 +1,11 @@
+# 1.2 BI-RRT算法原理
+
+BI-RRT是RRT算法的进化版。它从起点 $x_{\mathrm{start}}$ 和终点 $x_{\mathrm{goal}}$ 开始，分别构建两棵搜索树，直到两棵树相遇，最终实现路径规划。具体步骤如下：如图2所示，首先，对第一棵树进行扩展。在搜索空间中以一定概率选择任意随机点 $x_{\mathrm{rand}}$ 作为采样点，然后在搜索树上找到距离 $x_{\mathrm{rand}}$ 最近的节点 $x_{\mathrm{near}}$ ，并以一定步长向 $x_{\mathrm{rand}}$ 的方向扩展得到新的节点 $x_{\mathrm{new}}$ 。接下来，检查 $x_{\mathrm{near}}$ 和 $x_{\mathrm{new}}$ 之间是否有障碍物，若无障碍物，则将 $x_{\mathrm{new}}$ 添加到搜索树中，否则放弃 $x_{\mathrm{new}}$ 。第二棵树的扩展步骤与第一棵树相同。两棵树不断交替扩展，直至它们之间的距离小于设定的阈值。此时，从每棵树的 $x_{\mathrm{new}}$ 节点开始，向各自的 $x_{\mathrm{near}}$ 节点回溯，生成路径的节点。最后，通过连接这些节点的线段生成路径。
+
+![image](https://cdn-mineru.openxlab.org.cn/result/2026-03-12/045f1616-6b12-4e68-b986-07d4e08f2997/23e7dbdc6bbce7069ef37ee41a617c0dca31f3efed7b0dfdfa3449ec574650dc.jpg)
+
+图2 BI-RRT示意图
+
+Fig. 2 Schematic diagram of the BI-RRT
+
+虽然BI-RRT相比RRT搜索速度更快，但BI-RRT的扩展方向缺少导向性和启发性，冗余的扩展降低了路径的搜索效率。此外，传统BI-RRT算法生成了大量冗余节点，导致得到的路径拐点较多。本文针对上述问题，对传统BI-RRT算法进行改进，以提高路径搜索效率和路径的平滑度。

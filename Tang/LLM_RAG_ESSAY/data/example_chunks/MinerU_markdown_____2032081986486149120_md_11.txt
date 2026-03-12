@@ -1,0 +1,60 @@
+扰观测器 (16), 可实现对广义不确定项 $\varpi_{i}$ 的估计, 相应估计误差 $\varpi_{ei} = \varpi_{i} - \hat{\varpi}_{i}$ 可在有限时间内收敛, 且各状态分量收敛时间同步.
+
+证明. 根据式 $(12) \sim (14)$ , 可得:
+
+$$
+\dot {x} _ {e} = - \gamma_ {1 i} M _ {i} ^ {- 1} x _ {e} + M _ {i} ^ {- 1} \varpi_ {i} \tag {20}
+$$
+
+对不确定项和外界干扰 $\varpi_{i}$ 的估计误差为：
+
+$$
+\begin{array}{l} \varpi_ {e i} = \hat {\varpi} _ {i} - \varpi_ {i} = \\ \frac {1}{\gamma_ {2 i}} M _ {i} (\gamma_ {1 i} \gamma_ {2 i} M _ {i} ^ {- 1} \hat {x} _ {e} + \gamma_ {2 i} \dot {x} _ {e}) - \\ M _ {i} \left(\dot {x} _ {e} + \gamma_ {1 i} M _ {i} ^ {- 1} x _ {e}\right) = \gamma_ {1 i} \tilde {x} _ {e} \tag {21} \\ \end{array}
+$$
+
+结合式(15)、式(17)，可得：
+
+$$
+\begin{array}{l} \dot {\dot {x}} _ {e} = \dot {\dot {x}} _ {e} - \dot {x} _ {e} = \\ \gamma_ {3 i} y - \gamma_ {2 i} \gamma_ {3 i} \hat {x} _ {e} + \frac {1}{\gamma_ {2 i}} \dot {y} - \\ \gamma_ {4 i} \mathrm {s i g n} _ {n} (\tilde {x} _ {e}) ^ {\beta} - \dot {x} _ {e} = \\ - \gamma_ {2 i} \gamma_ {3 i} \tilde {x} _ {e} - \gamma_ {4 i} \operatorname {s i g n} _ {n} \left(\tilde {x} _ {e}\right) ^ {\beta} \tag {22} \\ \end{array}
+$$
+
+因此
+
+$$
+\dot {\varpi} _ {e i} = \gamma_ {1 i} \dot {\bar {x}} _ {e} = - \gamma_ {2 i} \gamma_ {3 i} \varpi_ {e i} - \gamma_ {4 i} \gamma_ {1 i} \operatorname {s i g n} _ {n} (\varpi_ {e i}) ^ {\beta} \tag {23}
+$$
+
+选择如下形式的李雅普诺夫函数：
+
+$$
+V _ {1} = \tilde {x} _ {e} ^ {\mathrm {T}} \tilde {x} _ {e} \tag {24}
+$$
+
+对 $V_{1}$ 求导，可得：
+
+$$
+\dot {V} _ {1} = - 2 \gamma_ {2 i} \gamma_ {3 i} V _ {1} - 2 \gamma_ {4 i} V _ {1} ^ {\frac {1 + \beta}{2}} \tag {25}
+$$
+
+由引理2可得，系统是有限时间稳定的.求解式(25)，可得：
+
+$$
+V _ {1} \equiv 0, \tilde {x} _ {e} \equiv 0, t \geq T _ {1} \tag {26}
+$$
+
+收敛时间为:
+
+$$
+T _ {1} = \frac {1}{\gamma_ {2 i} \gamma_ {3 i} (1 - \beta)} \ln \frac {\gamma_ {2 i} \gamma_ {3 i} V _ {1} ^ {\frac {1 - \beta}{2}} \left(t _ {0}\right) + \gamma_ {4 i}}{\gamma_ {4 i}} \tag {27}
+$$
+
+根据式 (21), 可得:
+
+$$
+\varpi_ {e i} \equiv 0, t \geq T _ {1} \tag {28}
+$$
+
+因此，当 $t \geq T_{1}$ 时，干扰观测器的观测值等于实际值. 又因为：
+
+$$
+\frac {\dot {\tilde {x}} _ {e}}{\| \dot {\tilde {x}} _ {e} \|} = \frac {- \gamma_ {2} \gamma_ {3} \tilde {x} _ {e} - \gamma_ {4} \mathrm {s i g n} _ {n} (\tilde {x} _ {e}) ^ {\beta}}{\| \gamma_ {2} \gamma_ {3} \tilde {x} _

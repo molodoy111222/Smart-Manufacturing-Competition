@@ -1,0 +1,51 @@
+# 3．3 模拟海域下的仿真研究
+
+和 相关参数如表 所示 改进蚁群（ $\mathrm { A C O + G A }$ ）算法的相关参数如表 2 所示。
+
+模拟海域环境中四种算法的实验结果如图所示 具体实验数据对比如表 所示 仿真结果表明 相比其他三种较为优秀的 路径规划算法 本文 在路径长度 最大转向角度
+
+表1模拟海域下MISSA相关参数及取值
+
+Tab.1MISSA related parameters and values in simulated sea areas
+
+<table><tr><td>参数</td><td>数值</td></tr><tr><td>最大迭代次数 \( t_{\text{max}} \)</td><td>300</td></tr><tr><td>麻雀种群规模 Num</td><td>20</td></tr><tr><td>安全阈值 S</td><td>0.9</td></tr><tr><td>发现者个数 PD</td><td>3</td></tr><tr><td>观察者个数 SD</td><td>4</td></tr><tr><td>转向角系数 \( \zeta \)</td><td>0.15</td></tr></table>
+
+表2模拟海域下 $\mathbf { A C O + G A }$ 相关参数及取值
+
+Tab.2 $\mathbf { A C O + G A }$ related parameters and values in simulated sea areas
+
+<table><tr><td>参数</td><td>数值</td></tr><tr><td>最大迭代次数</td><td>300</td></tr><tr><td>蚂蚁种群规模</td><td>20</td></tr><tr><td>个体穿越概率</td><td>0.2</td></tr><tr><td>个体突变概率</td><td>0.05</td></tr></table>
+
+和转向次数等关键性能指标上均表现最佳 规划的路径最光滑 虽然 较传统 和改进∗算法的最短路径获取时间更长 但 时间更短是因为陷入了局部最优 无法规划出全局最优路径 而改进 $\mathbf { A } ^ { * }$ 规划的路径却存在 实际航行中无法接受的较大转向角 最终 由综合性能指数可以看出 本文 规划的路径质量最优，可保障水面无人艇的航行安全。
+
+![image](https://cdn-mineru.openxlab.org.cn/result/2026-03-12/31d1bcc8-4797-419a-9c0d-1e3683e33df0/7c9ca94d1b2ca551ee8a09917b3bd397186212239db8efa6499fd7a51e8e206a.jpg)
+
+（a)改进A*
+
+![image](https://cdn-mineru.openxlab.org.cn/result/2026-03-12/31d1bcc8-4797-419a-9c0d-1e3683e33df0/7656c784d7475ab5dd46165a69c9523df26645f9be7f82f6edc308dbdef9f3df.jpg)
+
+(b)ACO+GA
+
+![image](https://cdn-mineru.openxlab.org.cn/result/2026-03-12/31d1bcc8-4797-419a-9c0d-1e3683e33df0/74a0009c267174b677130edef1a06e1a7215cb27a917d100759ccf13962d14da.jpg)
+
+(c)SSA
+
+![image](https://cdn-mineru.openxlab.org.cn/result/2026-03-12/31d1bcc8-4797-419a-9c0d-1e3683e33df0/c11e86e8b180b62c3ced22b7773e31032a00b4af9f82bb3e2855328a679d795a.jpg)
+
+(d）本文MISSA
+
+图6模拟海域环境下四种算法规划路径
+
+Fig.6 Planning paths of four algorithms in simulated seaenvironment
+
+![image](https://cdn-mineru.openxlab.org.cn/result/2026-03-12/31d1bcc8-4797-419a-9c0d-1e3683e33df0/8260d242e7e05ad6af0d52f8f5f94f39cf4cb943d97f0131f64bb215483bda5a.jpg)
+
+图7模拟海域环境最短路径收敛图
+
+Fig.7Simulated sea environment shortest path convergence diagram
+
+表3模拟海域下的实验数据对比
+
+Tab.3Comparison of experimental data in simulated sea areas
+
+<table><tr><td>模拟海

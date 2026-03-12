@@ -1,0 +1,54 @@
+x _ {1} ^ {\mathrm {T}} \operatorname {s i g n} _ {n} \left(x _ {1}\right) ^ {\alpha} = - 2 V _ {2} ^ {\frac {\alpha + 1}{2}} \tag {44}
+$$
+
+所以， $x_{1}$ 是有限时间稳定的，且收敛时间为：
+
+$$
+T _ {3} = \frac {V ^ {\frac {1 - \alpha}{2}} \left(x _ {1} (0)\right)}{1 - \alpha} \tag {45}
+$$
+
+又因为：
+
+$$
+\frac {\dot {x} _ {1}}{\| \dot {x} _ {1} \|} = \frac {x _ {2}}{\| x _ {2} \|} = - \frac {\operatorname {s i g n} _ {n} \left(x _ {1}\right) ^ {\alpha}}{\| \operatorname {s i g n} _ {n} \left(x _ {1}\right) ^ {\alpha} \|} = - \frac {x _ {1}}{\| x _ {1} \|} \tag {46}
+$$
+
+根据引理4可知， $x_{1}$ 具有有限时间稳定和比例
+
+保持特性, 具有限时间同步稳定的, 且稳定时间为 $T_{3}$ . 因此, 编队误差 $z_{1}$ 各状态可在有限时间内, 在时刻 $T$ 同时收敛到平衡点, 且 $T \leq T_{1} + T_{2} + T_{3}$ .
+
+由式 (46) 可知:
+
+$$
+\dot {x} _ {1} = \kappa \left(x _ {1}\right) x _ {1} \tag {47}
+$$
+
+式中， $\kappa (x_{1}) = -\| \dot{x}_{1}\| /\| x_{1}\|$
+
+对 $x_{1}$ 中任意2个不为零状态 $x_{1i}(t) / x_{1j}(t)$ ， $i\neq$ $j$ 求导，可得：
+
+$$
+\frac {\mathrm {d}}{\mathrm {d} t} \left(\frac {x _ {1 i} (t)}{x _ {1 j} (t)}\right) = \frac {\dot {x} _ {1 i} (t) x _ {1 j} (t) - x _ {1 i} (t) \dot {x} _ {1 j} (t)}{x _ {1 j} ^ {2} (t)} \tag {48}
+$$
+
+将 $\dot{x}_{1i}(t) = \kappa (x_1)x_{1i}(t)$ ， $\dot{x}_{1j}(t) = \kappa (x_1)x_{1j}(t)$ 代入式(48)，可得：
+
+$$
+\frac {\mathrm {d}}{\mathrm {d} t} \left(\frac {x _ {1 i} (t)}{x _ {1 j} (t)}\right) = 0 \tag {49}
+$$
+
+所以， $\forall x_{1i}(t),x_{1j}(t)\neq 0,i\neq j,x_{1i}(t) / x_{1j}(t) = c_{ij},$ 式中 $c_{ij}$ 为非零常数，可得：
+
+$$
+x _ {1 i} (t) = c _ {i j} x _ {1 j} (t) \tag {50}
+$$
+
+由式 (44) 可知, $x_{1}$ 在有限时间内收敛到原点, 假设 $x_{1}$ 中任意 2 个不为零状态 $x_{1i}(t), x_{1j}(t), i \neq j$ 不同时收敛, 收敛到原点的时刻分别为 $T_{i}$ 和 $T_{j}$ 且 $T_{i} \neq T_{j}$ , 即 $x_{1i}(T_{i}) = 0$ , $x_{1j}(T_{j}) = 0$ .
+
+结合式 (50), 可得:
+
+$$
+\lim  _ {t \rightarrow T _ {i} ^ {-}} x _ {1 i} (t) = 0 \Longrightarrow c _ {i j} \lim  _ {t \rightarrow T _ {i} ^ {-}} x _ {1 j} (t) = 0 \tag {51}
+$$
+
+由此可得 $x_{1j}(T_i) = 0$ ，与假设 $x_{1j}(T_j) = 0$ 矛盾，所以假设 $T_{i}\neq T_{j}$ 不成立，系统的每个状态分量必然在同一时刻收敛. □

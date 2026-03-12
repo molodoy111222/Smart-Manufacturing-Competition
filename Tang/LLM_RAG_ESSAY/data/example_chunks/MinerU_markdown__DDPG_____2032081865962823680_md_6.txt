@@ -1,0 +1,35 @@
+# 3 基于DRL的智能参数调整
+
+RL是机器学习的一个重要分支，它主要研究的是智能体如何在环境中采取行动，以最大化其对环境的累积奖励。在这个过程中，智能体与环境不断地交互，通过尝试不同的行为并观察结果，来学习如何采取最优的行动。马尔科夫决策过程(Markov decision process, MDP)是DL中的一个基本概念，一个MDP中由状态空间 $S$ 、动作决策空间 $A$ 、初始状态的分布 $p(s_{1})$ 以及转移模型 $p(s_{t + 1}|s_t,a_t)$ 和奖励函数 $r(s_t,a_t)$ 组成。在每个时间步内智能体收到一个状态 $s_t$ ，并做出动作 $a_{t}$ ，获得奖励 $r_t$ 。智能体的行为策略描述为 $\pi$ ，其是将状态映射到动作的概率分布。RL的目标是找到一个最优策略 $\pi^{*}$ ，使某一状态的回报最大化，即累计回报值 $R_{t} = r_{t + 1} + \gamma r_{t + 2} + \gamma^{2}r_{t + 3} + \dots$ （其中 $\gamma$ 为折扣因子）。动作价值函数广泛的应用在RL算法中，动作价值函数如式(6)所示。通过计算期望值，可以评估在给定状态下执行某一动作的预期回报。
+
+$$
+Q \left(s _ {t}, a _ {t}\right) = E _ {s _ {i} \geqslant t, a _ {i} \geqslant t} \sim \pi \left[ R _ {t} \mid s _ {t}, a _ {t} \right] \tag {6}
+$$
+
+DDPG算法是一种Actor-Critic的DRL方法。策略函数 $\pi (s|\theta_{\mathrm{a}})$ 和动作价值函数 $Q(s,a|\theta_{\mathrm{c}})$ 是深度神经网络（deep neural networks, DNN), 其中 $\theta_{\mathrm{a}}$ 和 $\theta_{\mathrm{c}}$ 为参数，并采用随机梯度下方法更新参数。
+
+$$
+\theta_ {\mathrm {c}} \leftarrow \theta_ {\mathrm {c}} - \alpha_ {\mathrm {c}} \frac {1}{N} \sum_ {i \in B} \nabla_ {\theta_ {\mathrm {c}}} \left(y _ {i} - Q \left(s _ {i}, a _ {i} \mid \theta_ {\mathrm {c}}\right)\right) ^ {2}
+$$
+
+$$
+\theta_ {\mathrm {a}} \leftarrow \theta_ {\mathrm {a}} - \alpha_ {\mathrm {a}} \frac {1}{N} \sum_ {i \in B} \nabla a _ {i} Q \left(s _ {i}, a _ {i} \mid \theta_ {\mathrm {c}}\right) \nabla_ {\theta_ {\mathrm {a}}} \pi \left(s _ {i} \mid \theta_ {\mathrm {a}}\right) \tag {7}
+$$
+
+式中： $\alpha_{\mathrm{c}}$ 和 $\alpha_{\mathrm{a}}$ 为学习率； $N$ 为随机采样样本的数量； $B$ 代表经验池； $y_{i}$ 为动作价值估计，并由下式确定：
+
+$$
+y _ {i} = r _ {i} + \gamma Q ^ {\prime} \left(s _ {i + 1}, \pi^ {\prime} \left(s _ {i + 1} \mid \theta_ {\mathrm {a} ^ {\prime}}\right) \mid \theta_ {\mathrm {c} ^ {\prime}}\right) \tag {8}
+$$
+
+式中： $\theta_{\mathrm{a'}}$ 和 $\theta_{\mathrm{c'}}$ 是两个目标网络的参数。在DDPG算法中引入目标网络来稳定训练，通过下式更新学习参数：
+
+$$
+\left\{ \begin{array}{l} \theta_ {\mathrm {c} ^ {\prime}} = (1 - \tau) \theta_ {\mathrm {c} ^ {\prime}} + \tau \theta_ {\mathrm {c}} \\ \theta_ {\mathrm {a} ^ {\prime}} = (1 - \tau) \theta_ {\mathrm {a} ^ {\prime}} + \tau \theta_ {\mathrm {a}} \end{array} \right. \tag {9}
+$$
+
+式中， $\tau$ 为目标网络的更新速率。
+
+DDPG算法的工作结构如图4所示。算法执行过程如下：
+
+1) 由Actor网络生成一组动作 $a_{t}$ ，并加入Ornstein-Uhlen

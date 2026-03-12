@@ -1,0 +1,39 @@
+# 1.2 约束条件
+
+定义1 多艇协同约束。任一任务 $T_{j} \in T$ 只能被无人艇集合 $V$ 完成一次。设 $X_{i,j} \in \{0,1\}$ 为决策变量，当无人艇 $V_{i}$ 被分配执行任务 $T_{j}$ 时， $X_{i,j}$ 取值为1，否则取值为0。则多无人艇协同约束可以表示为
+
+$$
+\left\{ \begin{array}{l} c X _ {i, j} = \left\{ \begin{array}{l l} 1, & \text {任 务} T _ {j} \text {被} V _ {i} \text {执 行} \\ 0, & \text {任 务} T _ {j} \text {没 有 被} V _ {i} \text {执 行} \end{array} \right. \\ \sum_ {i = 1} ^ {N _ {V}} X _ {i, j} = 1, \quad j = 1, 2, \dots , N _ {T} \end{array} \right. \tag {1}
+$$
+
+定义2 任务时间窗约束。如果某个任务必须在要求的时间范围内完成，则称该任务有任务时间窗约束。在多无人艇进行协同分配时，通常约束了行动主体无人艇及动态目标。任务时间约束可以表示为
+
+$$
+\mathrm {E T} _ {i} \leqslant t _ {i} \leqslant \mathrm {L T} _ {i} \tag {2}
+$$
+
+式中： $t_i$ 为第 $i$ 个任务的执行时刻； $\mathrm{ET}_i$ 和 $\mathrm{LT}_i$ 分别为执行该任务给定的最早时刻限制和最晚时刻限制。
+
+定义3 待选任务搜索角约束。多无人艇执行任务时，若相邻3个任务之间的距离较短，对无人艇的操纵能力要求是比较高的。为了满足无人艇操纵性的要求，假设从第2个任务开始，无人艇搜索下一个可选任务时，待选任务必须满
+
+足一定的搜索角范围。设执行的相邻3个任务前后分别为 $T_{i}, T_{j}, T_{k}$ ，其中 $T_{i}$ 和 $T_{k}$ 分别为 $T_{j}$ 的前一、后一任务，第 $m$ 艘无人艇的搜索角范围约束表示为 $\mathrm{Angle}_{m}, m = 1,2,\dots,N_{V}$ 。待选任务搜索角约束可以表示为
+
+$$
+\operatorname {A n g l e} \left(T _ {i}, T _ {j}, T _ {k}\right) \leqslant \operatorname {A n g l e} _ {m}, m = 1, 2, \dots , N _ {V} \tag {3}
+$$
+
+实质上，该约束为第 $m$ 艘无人艇角速度约束的一种变形。无人艇执行任务过程中，必须满足自身的角速度能力约束，即简化为
+
+$$
+\omega_ {i} <   \omega_ {\text {i m a x}} \tag {4}
+$$
+
+式中： $\omega_{\mathrm{imax}}$ 为第 $i$ 艘无人艇在其定常速度 $\nu (V_{i})$ 下的角速度上限。为便于判别，Angle $m$ 可进一步表达为分段函数：
+
+$$
+\mathrm {A n g l e} _ {m} = \left\{ \begin{array}{l} \mathrm {a n g l e} _ {1}, \quad \mathrm {D i s t} _ {j, k} \leqslant d _ {1} \\ \mathrm {a n g l e} _ {2}, \quad d _ {1} <   \mathrm {D i s t} _ {j, k} \leqslant d _ {2} \\ \vdots \\ \mathrm {a n g l e} _ {c}, \quad d _ {c - 1} <   \mathrm {D i s t} _ {j, k} \leqslant d _ {c} \\ 1 8 0 ^ {\circ}, \quad \mathrm {D i s t} _ {j, k} > d _ {c} \end{array} \right. \tag {5}
+$$
+
+式中： $\mathrm{Dist}_{j,k}$ 表示任务 $T_{j}$ 到任务 $T_{k}$ 之间的欧式距离； $\mathrm{angle}_{1}, \mathrm{angle}_{2}, \dots, \mathrm{angle}_{c}$ 表示角度常量， $\mathrm{angle}_{1} < \mathrm{angle}_{2} < \dots < \mathrm{angle}_{c} < 180^{\circ}$ ； $d_{1}, d_{2}, \dots, d_{c-1}, d_{c}$ 等表示距离常量，单位为 $\mathrm{m}$ ，有 $d_{1} < d_{2} < \dots < d_{c-1} < d_{c}$ 。
+
+定义4 无人艇运动约束。无人艇具有惯性，艏向角无法突然变化，因此无人艇需要规划一条曲率连续的路径。将无人艇

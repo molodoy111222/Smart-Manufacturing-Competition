@@ -1,0 +1,49 @@
+cc4084527368bc0562c37708367.jpg)
+
+(e) 改进的BI-RRT的实验结果
+
+(e) Results of the improved BI-RRT
+
+图9 狭窄通道水域中的对比实验
+
+Fig.9 Comparative experiments in narrow-passage waters
+
+表 1 狭窄通道水域中仿真数据对比
+
+Table 1 Comparison of simulation data in narrow-passage waters
+
+<table><tr><td>参数</td><td>BI-RRT</td><td>BI-RRtstar</td><td>IB-RRtstar</td><td>改进 BI-RRT</td></tr><tr><td>平均时间/s</td><td>0.44</td><td>2.17</td><td>1.72</td><td>0.28</td></tr><tr><td>平均采样点数/个</td><td>83</td><td>1500</td><td>1500</td><td>38</td></tr><tr><td>平均拐点数/个</td><td>30</td><td>18</td><td>6</td><td>0</td></tr><tr><td>平均路径长度/m</td><td>898.60</td><td>642.54</td><td>637.70</td><td>640.45</td></tr></table>
+
+在复杂环境水域中，同样进行了100次BI-RRT、BI-RRTstar、IB-RRTstar以及改进的BI-RRT算法的实验。随机选取了每种算法的一次实验结果进行比较，如图10所示。实验结果显示，BI-RRT算法存在大量冗余的扩展，搜索树的扩展和连接处存在大角度转折，路径的拐点较多，如图10(a)中标注的椭圆1和椭圆2处。BI-RRTstar的实验结果如图10(b)所示，IB-RRTstar的实验结果如图10(c)所示。虽然路径平滑度得到了改进，但消耗了大量时间。改进BI-RRT的结果如图10(d)所示，较粗的折线表示未进行后期优化的结果，而较细的折线表示剪枝优化后的结果。改进后的算法搜索树的节点较少，路径的转角大和拐点多的问题得到了有效的改善。图10(e)表示改进BI-RRT的结果，优化的路径平滑无拐点。上述4种算法的100次仿真实验结果如表2所示。
+
+![image](https://cdn-mineru.openxlab.org.cn/result/2026-03-12/045f1616-6b12-4e68-b986-07d4e08f2997/e7928f36c7a6118a7bea948611fa88ab3c83d4adc5842f82cc8717435019bf69.jpg)
+
+(a) BI-RRT的实验结果
+
+(a) Results of BI-RRT experiments
+
+![image](https://cdn-mineru.openxlab.org.cn/result/2026-03-12/045f1616-6b12-4e68-b986-07d4e08f2997/eed2f6dbba59a57e74f5973bcc481ab95c92f684e3e94ae909f79511d82fc11d.jpg)
+
+(b) BI-RRTstar的实验结果
+
+(b) Results of BI-RRTstar experiments
+
+![image](https://cdn-mineru.openxlab.org.cn/result/2026-03-12/045f1616-6b12-4e68-b986-07d4e08f2997/8bbf1308e791e76851f53948c79f0aa1abc6b95d3c86a11da8f6279fb0b00955.jpg)
+
+(c) IB-RRTstar的实验结果
+
+(c) Results of IB-RRTstar experiments
+
+![image](https://cdn-mineru.openxlab.org.cn/result/2026-03-12/045f1616-6b12-4e68-b986-07d4e08f2997/fe0847146656a5a6bda22f8f4288fe0462bb41ee4cad6b226d7d7458a372d0e2.jpg)
+
+(d) 改进的BI-RRT(未平滑)的实验结果
+
+(d) Results of the improved BI-RRT (non-smoothed)
+
+![image](https://cdn-mineru.openxlab.org.cn/result/2026-03-12/045f1616-6b12-4e68-b986-07d4e08f2997/f087e65128f4a266272e5d6f53fabbe5436930e4d51e05512467aa4cce39cb2e.jpg)
+
+(e) 改进的BI-RRT的实验结果
+
+(e) Results of the improved BI-RRT
+
+图10 复杂

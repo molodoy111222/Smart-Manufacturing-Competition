@@ -1,0 +1,17 @@
+# 3.4 外场测试工况V
+
+图15展示了无人艇在测试工况V中的运动状态以及期望状态。该工况下船体初始位置与障
+
+碍物的距离较近, 其正车航行的风险较大, 因此计算出一条倒车的路径。当船体移动到第 1 条路径终点时, 规划算法便将期望路径切换为正向的直线。在正反车切换过程中, 由于推进器的加减速时间是受限的, 这使得船体无法在加速的同时保证跟踪精度。这种程度的跟踪误差是可接受的, 且该误差随着船体驶向靠泊点而逐渐减小。在 $t = 112 \sim 114$ s 时间段, $|d| = 0.089 \mathrm{~m}, |\theta - \theta_{\mathrm{d}}| = 0.052 \mathrm{rad}$ , $|u| = 0.032 \mathrm{~m} / \mathrm{s}$ , 便可计算得到 $P_{\mathrm{b}} = 0.89$ , 满足靠泊精度要求。
+
+![image](https://cdn-mineru.openxlab.org.cn/result/2026-03-12/65228f96-a06a-431d-953e-8f6dcb08d502/f691148f26d99af8149db3b6aeca76a8d3f6985ebd2b15a423d9b563db4dae6e.jpg)
+
+(a)平面轨迹
+
+![image](https://cdn-mineru.openxlab.org.cn/result/2026-03-12/65228f96-a06a-431d-953e-8f6dcb08d502/6b56935870a9b0f054615c81da11b312506d2aeee50df2387df7c8ea108829f5.jpg)
+
+(c) 脂向角
+
+图15 测试工况V的无人艇运动状态以及期望状态
+
+Fig. 15 The motion state of USV in test case V

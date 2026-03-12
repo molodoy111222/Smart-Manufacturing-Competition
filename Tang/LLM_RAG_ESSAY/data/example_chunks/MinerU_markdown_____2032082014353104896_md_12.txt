@@ -1,0 +1,47 @@
+# 3 实验结果与分析
+
+为了验证改进的BI-RRT算法的有效性，本文通过计算机进行仿真实验。实验中，将全局路径规划的起始点设置为(30,30)，目标点设为(470,470)，步长设为30，USV的船长设为 $5\mathrm{m}$ ，最大角度变换不超过 $90^{\circ}$ 。将USV的船长设为卷积核的长度，对栅格化的地图进行膨胀处理。地图中的黑色代表障碍物，白色代表可行水域。在狭窄通道水域和复杂水域的环境中，分别使用改进BI-RRT、BI-RRT、
+
+BI-RRTstar 和 IB-RRTstar 进行仿真实验。其中，BI-RRTstar 和 IB-RRTstar 算法的最大迭代次数设为 1500。
+
+在狭窄通道水域环境中，对BI-RRT、BI-RRTstar、IB-RRTstar以及改进的BI-RRT算法分别进行了100次实验，每次试验结果都具有随机性，因此随机选取了每种算法的一次实验结果进行比较，比较结果如图9所示。在BI-RRT算法中，由于随机点缺乏目标导向性，导致生成了大量冗余的节点，而搜索树的扩展和连接处也存在大角度转折，因此路径的拐点较多，如图9(a)中的椭圆1和椭圆2处所示。BI-RRTstar在BI-RRT的基础上进行了大量的父节点更新和重连接的操作，减少了路径的拐点，但大量的迭代过程需要更多的时间，如图9(b)所示。IB-RRTstar同样需要进行大量的迭代，结果如图9(c)所示。改进的BI-RRT算法在未进行后期优化的情况下，路径较原始的BI-RRT算法更加平滑，扩展节点更少，搜索树的扩展和连接处也不存在大角度转折，从而减少了路径的拐点，如图9(d)中较粗的折线所示。在剪枝优化后，改进的BI-RRT算法进一步减少了路径的拐点，如图9(d)中较细的折线所示。最终，在改进的BI-RRT算法的基础上进行了3次B样条优化处理，生成的路径不存在拐点，如图9(e)所示。表1展示了狭窄通道水域环境中各算法100次实验的结果。
+
+![image](https://cdn-mineru.openxlab.org.cn/result/2026-03-12/045f1616-6b12-4e68-b986-07d4e08f2997/0c3d1da11b71e9a22fec3335ca903a0929d42c6129aa462361e652e78b1d4123.jpg)
+
+(a) BI-RRT的实验结果
+
+(a) Results of BI-RRT experiments
+
+![image](https://cdn-mineru.openxlab.org.cn/result/2026-03-12/045f1616-6b12-4e68-b986-07d4e08f2997/0081cc90e1591ceab6576248b37b1baf900bf9408b1ceae996a3821f568c7256.jpg)
+
+(b) BI-RRTstar的实验结果
+
+(b) Results of BI-RRTstar experiments
+
+![image](https://cdn-mineru.openxlab.org.cn/result/2026-03-12/045f1616-6b12-4e68-b986-07d4e08f2997/74766ffd566eb5cfb7fd693168ed6bc55d047b4ffa1ec43009f2e400ce96b078.jpg)
+
+(c) IB-RRTstar的实验结果
+
+(c) Results of IB-RRTstar experiments
+
+![image](https://cdn-mineru.openxlab.org.cn/result/2026-03-12/045f1616-6b12-4e68-b986-07d4e08f2997/9326b70a5f5140deb7adb6e31dc5b673da88734e7be09bcddd05d2103d0e55f3.jpg)
+
+(d) 改进的BI-RRT（未平滑）的实验结果
+
+(d) Results of the improved BI-RRT (non-smoothed)
+
+![image](https://cdn-mineru.openxlab.org.cn/result/2026-03-12/045f1616-6b12-4e68-b986-07d4e08f2997/c6852e56752a321518ffe073301f0c4dcccf4cc4084527368bc0562c37708367.jpg)
+
+(e) 改进的BI-RRT的实验结果
+
+(e) Results of the improved BI-RRT
+
+图9 狭窄通道水域中的对比实验
+
+Fig.9 Comparative experiments in narrow-passage waters
+
+表 1 狭窄通道水域中仿真数据对比
+
+Table 1 Comparison of simulation data in narrow-passage waters
+
+<table><tr><td>参数</td><td>BI-RRT</td><td>BI-RRtstar</t

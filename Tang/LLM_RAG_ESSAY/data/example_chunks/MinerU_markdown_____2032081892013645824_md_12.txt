@@ -1,0 +1,31 @@
+# 3．1 环境建模
+
+水面无人艇的工作环境可以视为一个二维空间 本文采用栅格法对环境进行建模 每个栅格所占面积的大小取决 的尺寸 为确保规划路线的安全性 本文对障碍物进行膨胀处理 膨化半径为 $D _ { s }$ 障碍物膨化后若不足一个栅格 则按一个栅格计算。 $D _ { s }$ 可以表示为：
+
+$$
+D _ {s} = D _ {r} + \sigma \tag {15}
+$$
+
+式中： $\sigma$ 为安全避碰距离； $D _ { r }$ 为 USV 的艇宽。
+
+图 为本文构建的两个工作环境 其中图 为模拟海域环境模型 栅格大小为 $2 0 \times 2 0$ ；
+
+![image](https://cdn-mineru.openxlab.org.cn/result/2026-03-12/31d1bcc8-4797-419a-9c0d-1e3683e33df0/7e9a2ca9bc4826269350ae5b89b381839aab79a6ac0fa519ca94ef74490e0d3d.jpg)
+
+图3模拟海域环境模型
+
+Fig.3 Simulated sea environment model
+
+![image](https://cdn-mineru.openxlab.org.cn/result/2026-03-12/31d1bcc8-4797-419a-9c0d-1e3683e33df0/306cdf3cbeec0313bad869d754d646bd85c8fa331ea0bff43cb0c62f5a58f3a1.jpg)
+
+图4大连长海县海域海图
+
+Fig.4Nautical map of Dalian Changhai county sea area
+
+![image](https://cdn-mineru.openxlab.org.cn/result/2026-03-12/31d1bcc8-4797-419a-9c0d-1e3683e33df0/a4c3989413937bea2300c701e89150cfb9592fc3ea55db62e8d1ed720bdac7b1.jpg)
+
+图5实际海域环境模型
+
+Fig.5 Actual sea environment model
+
+图 为大连长海县海域海图 图 为根据图 经二值化和膨胀化处理后得到的 $3 0 \times 3 0$ 海域环境模型 环境模型中的障碍物用黑色栅格表示 路径规划的起点和终点分别用绿色五角星和红色五角星表示。

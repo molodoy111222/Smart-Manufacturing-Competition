@@ -1,0 +1,43 @@
+# 2.1.2 高斯偏置随机点生成策略
+
+传统的 BI-RRT 算法在路径搜索时存在目标导向性不足的问题，因为其采样点分布比较均匀，覆盖了整个搜索空间。这种情况导致搜索树进行了大量的盲目扩展，浪费了大量的计算资源，同时也降低了算法的收敛速度。为了改善这个问题，本文提出一种基于高斯采样的 BI-RRT 算法，该算法能够在一定的概率下以高斯分布的方式出现在目标点附近。改进后随机点 $x_{\mathrm{rand}}$ 的求取如下：
+
+$$
+\boldsymbol {x} _ {\text {r a n d}} = \left\{ \begin{array}{l} \text {r a n d}, p <   \eta \\ f (\boldsymbol {x}, \boldsymbol {\mu}, \boldsymbol {B}), \eta <   p <   \lambda \\ x _ {\text {g o a l}}, p > \lambda \end{array} \right. \tag {2}
+$$
+
+式中：rand为地图中的随机点； $p$ 为(0，1)之间的随机数； $\eta$ $\lambda$ 为目标偏向阈值； $f(x,\mu ,B)$ 为二元高斯联合分布密度函数，其中 $\mathbf{x}$ 为随机点向量， $\pmb{\mu}$ 为均值向量， $\pmb{B}$ 为协方差矩阵。求取公式如下：
+
+$$
+f (\boldsymbol {x}, \boldsymbol {\mu}, \boldsymbol {B}) = \frac {1}{\sqrt {| \boldsymbol {B} |} 2 \pi} \mathrm {e} ^ {\left(- \frac {1}{2} (x - \mu) B ^ {- 1} (x - \mu) ^ {\mathrm {T}}\right)} \tag {3}
+$$
+
+在北东坐标系下，当协方差矩阵 $\pmb{B}$ 的正对角线的值相同时，若反对角线的值为负，则二维高斯分布的图像的长轴方向与坐标系横轴的正方向夹角为 $135^{\circ}$ ；若反对角线的值为零，则不存在偏角；若反对角线的值为正，则二维高斯分布的图像的长轴方向与坐标系横轴正方向的夹角为 $45^{\circ}$ ，具体如图3所示。
+
+![image](https://cdn-mineru.openxlab.org.cn/result/2026-03-12/045f1616-6b12-4e68-b986-07d4e08f2997/eaa25d5ec65902f96de8095f16a69e390a2dce23a1e5a5ea7d9f3695b8524e71.jpg)
+
+(a)协方差反对角线为负
+
+(a) Result for which the inverse diagonal of the covariance is negative
+
+![image](https://cdn-mineru.openxlab.org.cn/result/2026-03-12/045f1616-6b12-4e68-b986-07d4e08f2997/e036f33e930295c10518d2e47a2a121c260b30f6f25b733d2ede576a82fd3bb1.jpg)
+
+(b)协方差反对角线为0
+
+(b) Result for which the inverse diagonal of the covariance is zero
+
+![image](https://cdn-mineru.openxlab.org.cn/result/2026-03-12/045f1616-6b12-4e68-b986-07d4e08f2997/f324decd5cc01baf555bfc98740ff39b88bce13384d6274c6eb557c904f3465a.jpg)
+
+(c)协方差反对角线为正
+
+(c) Result for which the inverse diagonal of the covariance is positive
+
+图3 不同协方差矩阵下随机点的分布
+
+Fig. 3 Random point distribution with different covariance matrixes
+
+为了提高采样点的利用率，将二维高斯分布的图像的长轴方向与起始点和目标点连线方向垂直。为方便分析，对随机点进行旋转变换。如图4所示， $\theta_{1}$ 为起始点和目标点的连线与水平轴的正方向的夹角； $\theta_{2}$ 为高斯分布的图像的长轴与起始点和目标点连线的夹角； $\theta_{3}$ 为随机点需要旋转的角度。
+
+![image](https://cdn-mineru.openxlab.org.cn/result/2026-03-12/045f1616-6b12-4e68-b986-07d4e08f2997/6160ff89431bfcd187145d31387c491a9d7aa918b6897f0ddbda7a143a42c5ff.jpg)
+
+图4坐

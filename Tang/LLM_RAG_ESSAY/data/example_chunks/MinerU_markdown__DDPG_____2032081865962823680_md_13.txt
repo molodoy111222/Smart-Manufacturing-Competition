@@ -1,0 +1,37 @@
+# 参考文献：
+
+[1] 程烨. 小型无人艇研究现状及关键技术 [J]. 中国造船, 2020, 61(增刊 1): 241-249.
+
+CHENG Y. Research status and key technologies of small USV[J]. Shipbuilding of China, 2020, 61(Supp 1): 241-249 (in Chinese).
+
+[2] 郑华荣, 魏艳, 瞿逢重. 水面无人艇研究现状 [J]. 中国造船, 2020, 61(增刊1): 228-240.
+
+ZHENG H R, WEI Y, QU F Z. Review on recent developments of unmanned marine surface vessels[J]. Shipbuilding of China, 2020, 61(Supp 1): 228-240 (in Chinese).
+
+[3] LIU Z Q, YU L W, XIANG Q, et al. Research on USV trajectory tracking method based on LOS algorithm[C]// Proceedings of the 14th International Symposium on Computational Intelligence and Design (ISCID). Hangzhou, China: IEEE, 2021.
+
+[4] 刘全, 翟建伟, 章宗长, 等. 深度强化学习综述 [J]. 计算机学报, 2018, 41(1): 1-27.
+
+LIU Q, ZHAI J W, ZHANG Z Z, et al. A survey on deep reinforcement learning[J]. Chinese Journal of Computers, 2018, 41(1): 1-27 (in Chinese).
+
+[5] 何立, 沈亮, 李辉, 等. 强化学习中的策略重用: 研究进
+
+展[J].系统工程与电子技术，2022,44(3):884-899.
+
+HE L, SHEN L, LI H, et al. Survey on policy reuse in reinforcement learning[J]. Systems Engineering and Electronics, 2022, 44(3): 884-899 (in Chinese).
+
+[6] DAOUN D, IBNAT F, ALOM Z, et al. Reinforcement learning: a friendly introduction[C]/The International Conference on Deep Learning, Big Data and Blockchain. Cham: Springer, 2021: 134-146.
+
+[7] HEUILLET A, COUTHOUIS F, DÍAZ-RODRÍGUEZ N. Explainability in deep reinforcement learning[J]. Knowledge-Based Systems, 2021, 214: 106685.
+
+[8] 李宝安. 基于深度强化学习的无人艇控制研究 [J]. 中国造船, 2020, 61(增刊 1): 14-20.
+
+LI B A. Research on control of unmanned surface vehicle based on deep reinforcement learning[J]. Shipbuilding of China, 2020, 61(Suppl 1): 14-20 (in Chinese).
+
+[9] DENG W N, LI H, WEN Y Q. Data-driven unmanned surface vessel path following control method based on reinforcement learning[C]/2019 Chinese Control and Decision Conference (CCDC). Nanchang, China: IEEE, 2019: 3035-3040.
+
+[10] ZHAO Y J, QI X, MA Y, et al. Path following optimization for an underactuated USV using smoothly-convergent deep reinforcement learning[J]. IEEE Transactions on Intelligent Transportation Systems, 2021, 22(10): 6208-6220.
+
+[11] 祝亢, 黄珍, 王绪明. 基于深度强化学习的智能船舶航迹跟踪控制 [J]. 中国舰船研究, 2021, 16(1): 105-113.
+
+ZHU K, HUANG Z, WANG X M. Tracking

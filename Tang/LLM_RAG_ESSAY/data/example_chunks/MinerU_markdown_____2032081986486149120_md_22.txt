@@ -1,0 +1,23 @@
+# References
+
+1 Zhang Wei-Dong, Liu Xiao-Cheng, Han Peng. Progress and challenges of overwater unmanned systems. Acta Automatica Sinica, 2020, 46(5): 847-857 (张卫东，刘笑成，韩鹏.水上无人系统研究进展及其面临的挑战.自动化学报，2020, 46(5): 847-857)
+
+2 Xie Shao-Rong, Liu Jian-Jian, Zhang Dan. Current development of control technology for unmanned surface vessel clusters under complex sea conditions. Journal of Unmanned Undersea Systems, 2020, 28(6): 584-596 (谢少荣，刘坚坚，张丹. 复杂海况无人艇集群控制技术研究现状与发展. 水下无人系统学报，2020, 28(6): 584-596)
+
+3 Wu G, Xu T, Sun Y, Zhang J. Review of multiple unmanned surface vessels collaborative search and hunting based on swarm intelligence. International Journal of Advanced Robotic Systems, 2022, 19(2): 1729-1735
+
+4 Liu H, Zhang H, Meng D, Su H. Scanning-Chain formation control for multiple unmanned surface vessels to pass through water channels. IEEE Transactions on Cybernetics, 2022, 52(3): 1850-1861
+
+5 Liu Z, Hou H, Wang Y. Formation-containment control of multiple underactuated surface vessels with sampling communication via hierarchical sliding mode approach. ISA Transactions, 2022, 124: 458-467
+
+6 Liang X, Qu X, Hou Y, Li Y, Zhang R. Distributed coordinated tracking control of multiple unmanned surface vehicles under complex marine environments. Ocean Engineering, 2020, 205: Article No. 107328
+
+7 Li He, Wang Ning, Xue Hao-Yuan. Leader-follower fixed-time formation control of unmanned surface vehicles. Chinese Journal of Ship Research, 2020, 15(2): 111-118 (李贺, 王宁, 薛皓原. 水面无人艇领航——跟随固定时间编队控制. 中国舰船研究, 2020, 15(2): 111-118)
+
+8 Guo G, Gao Z, Dong K. Prescribed-time formation control of surface vessels with asymmetric constraints on LOS range and bearing angles. Nonlinear Dynamics, 2021, 104: 3701-3712
+
+9 Han Z, Wang Y, Sun Q. Straight-path following and formation control of USVs using distributed deep reinforcement learning and adaptive neural network. IEEE/CAA Journal of Automatica Sinica, 2023, 10(2): 572-574
+
+10 Li D, Ge S, Lee T. Simultaneous arrival to origin convergence: sliding-mode control through the norm-normalized sign function. IEEE Transactions on Automatic Control, 2021, 67(4): 1966-1972
+
+11 Sanyal A, Bohn J. Finite-time stabilisation of simple mechanical systems us

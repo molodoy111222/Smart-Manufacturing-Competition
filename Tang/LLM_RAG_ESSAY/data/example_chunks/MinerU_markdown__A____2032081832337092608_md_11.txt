@@ -1,0 +1,18 @@
+{o}} + d _ {V}} \left[ 2 - \frac {d _ {\mathrm {o}} - d _ {\mathrm {o}} ^ {\max}}{\alpha + d _ {\mathrm {o}}} - \frac {d _ {\mathrm {o}} - d _ {\mathrm {o}} ^ {\max}}{d _ {\mathrm {o}} + d _ {V}} \right] \tag {15}
+$$
+
+式中， $\pmb{\nu}_i$ 表示与轨迹点 $\pmb{x}_i$ 距离最小的 GVD 边的坐标。
+
+计算当前轨迹的梯度 $\nabla F(\pmb {x})$ ，使得下降方向 $\Delta x = -\nabla F(x)$ ，需选择一个 $t,$ 使得 $F(\pmb {x} + t\Delta \pmb {x}) <   F(\pmb {x})$ 这时可采用回溯线搜索(backtracking line search)计算得到该 $t$ 。给定 $\alpha \in (0,0.5),\beta \in (0,1)$ ,初始 $t = 1$ 重复 $t\coloneqq \beta t$ ，直到
+
+$$
+F (\boldsymbol {x} + t \Delta \boldsymbol {x}) <   F (\boldsymbol {x}) + \alpha t \nabla F (\boldsymbol {x}) ^ {\mathrm {T}} \Delta \boldsymbol {x} \tag {16}
+$$
+
+便可获得平滑之后的路径。图6展示了路径平滑算法的效果，图中，红色曲线是平滑后的路径，蓝色曲线是混合A*搜索算法得到的路径，蓝色虚线是GVD边。可见，平滑之后的路径更加靠近GVD边，且更加平滑。
+
+![image](https://cdn-mineru.openxlab.org.cn/result/2026-03-12/65228f96-a06a-431d-953e-8f6dcb08d502/a2e18d5608168235bed5b5ba1edb4356f0d842ae5724b8ce56d4127a70172d1a.jpg)
+
+图6 路径平滑结果
+
+Fig. 6 Path smoothing results

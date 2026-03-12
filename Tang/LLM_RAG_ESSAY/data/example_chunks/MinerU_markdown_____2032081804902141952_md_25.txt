@@ -1,0 +1,71 @@
+ubic Hermite curve
+
+![image](https://cdn-mineru.openxlab.org.cn/result/2026-03-12/15ce5d15-0a9a-4500-9a5b-11dd5e44e941/07db13a3a8e49cc6c7442ffd92ebbc7724a73daa2ff823ad25fa28fa9387c58a.jpg)
+
+(a) APF法
+
+(a) APF method
+
+![image](https://cdn-mineru.openxlab.org.cn/result/2026-03-12/15ce5d15-0a9a-4500-9a5b-11dd5e44e941/593df24ca21e27a5fee114f2a4b50b93d890f557168e642cedfd0fb47369ab28.jpg)
+
+(b) APF 法+三次 Hermite 曲线
+
+(b) APF method and cubic Hermite curve
+
+图13 放大区域1对比图
+
+Fig. 13 Comparison chart of enlarged area 1
+
+![image](https://cdn-mineru.openxlab.org.cn/result/2026-03-12/15ce5d15-0a9a-4500-9a5b-11dd5e44e941/afe3e888b53783e89cb8c0fab4bbc4200ef6a7ab7e975b5dd83d399464a0b68b.jpg)
+
+(a) APF法
+
+(a) APF method
+
+![image](https://cdn-mineru.openxlab.org.cn/result/2026-03-12/15ce5d15-0a9a-4500-9a5b-11dd5e44e941/8f8c26c9d477f08bddab0774c8576cad6339d43bd6e30c540521c83c30554e23.jpg)
+
+(b) APF 法+三次 Hermite 曲线
+
+(b) APF method and cubic Hermite curve
+
+图14放大区域2对比图
+
+Fig. 14 Comparison chart of enlarged area 2
+
+![image](https://cdn-mineru.openxlab.org.cn/result/2026-03-12/15ce5d15-0a9a-4500-9a5b-11dd5e44e941/1ba6e6b5a1c1d3a5d34933f08ddd28e476a64faadbda2a1940ac23c129755c99.jpg)
+
+(a) APF法
+
+(a) APF method
+
+![image](https://cdn-mineru.openxlab.org.cn/result/2026-03-12/15ce5d15-0a9a-4500-9a5b-11dd5e44e941/ed3e12469fde0e7cf66c4f637f824da7751216b07b66cd1395ae1831aa8cb823.jpg)
+
+(b) APF 法+三次 Hermite 曲线
+
+(b) APF method and cubic Hermite curve
+
+图15 放大区域3对比图
+
+Fig. 15 Comparison chart of enlarged area 3
+
+![image](https://cdn-mineru.openxlab.org.cn/result/2026-03-12/15ce5d15-0a9a-4500-9a5b-11dd5e44e941/09a5253b33637849c81c0be0016185ad845d78a3d21b7d47921d4c33c897f4b2.jpg)
+
+(a) APF法
+
+(a) APF method
+
+![image](https://cdn-mineru.openxlab.org.cn/result/2026-03-12/15ce5d15-0a9a-4500-9a5b-11dd5e44e941/e3ccf55cb497bb0e6a6b35b4aa85b04fb9b937948cec9e1ba5a1ba7d3a68f989.jpg)
+
+(b) APF 法+三次 Hermite 曲线
+
+(b) APF method and cubic Hermite curve
+
+图16 放大区域4对比图
+
+Fig. 16 Comparison chart of enlarged area 4
+
+表 7 路径曲率半径与最小回转半径对比
+
+Table 7 Comparison between path curvature radius and minimum turning radius
+
+<table><tr><td rowspan="2">参数</td><td colspan="4">放大区域</td></tr><tr><td>1</td><td>2</td><td>3</td><td>4</td></tr><tr><td>回转

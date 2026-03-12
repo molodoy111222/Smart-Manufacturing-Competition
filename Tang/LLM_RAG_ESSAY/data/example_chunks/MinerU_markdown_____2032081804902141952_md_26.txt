@@ -1,0 +1,13 @@
+ubic Hermite curve
+
+图16 放大区域4对比图
+
+Fig. 16 Comparison chart of enlarged area 4
+
+表 7 路径曲率半径与最小回转半径对比
+
+Table 7 Comparison between path curvature radius and minimum turning radius
+
+<table><tr><td rowspan="2">参数</td><td colspan="4">放大区域</td></tr><tr><td>1</td><td>2</td><td>3</td><td>4</td></tr><tr><td>回转角度/(°)</td><td>89.89</td><td>32.79</td><td>82.72</td><td>149.48</td></tr><tr><td>纵向速度/(m/s)</td><td>0.55</td><td>0.84</td><td>0.59</td><td>0.55</td></tr><tr><td>最小回转半径rc/m</td><td>4.31</td><td>6.54</td><td>4.59</td><td>4.30</td></tr><tr><td>APF法的曲率半径Rc/m</td><td>0</td><td>0</td><td>0</td><td>0</td></tr><tr><td>本文方法的曲率半径Rc/m</td><td>5.45</td><td>10.53</td><td>5.71</td><td>7.17</td></tr></table>
+
+由图11~图16和表7可知，改进前无人艇在通过任务点和避障时，路径存在折角，路径曲率半径 $R_{c}$ 均为0，不满足无人艇运动约束条件；通过三次Hermite曲线平滑处理后，路径曲率半径 $R_{c}$ 增大，且均大于相应航速下的最小回转半径 $r_c$ ，满足无人艇运动约束条件。

@@ -1,0 +1,30 @@
+3 t ^ {2} + 2 t ^ {3}\right) \boldsymbol {P} _ {0} + \left(t - 2 t ^ {2} + t ^ {3}\right) \boldsymbol {V} _ {0} + \\ \left(- t ^ {2} + t ^ {3}\right) \boldsymbol {V} _ {1} + \left(3 t ^ {2} - 2 t ^ {3}\right) \boldsymbol {P} _ {1} \tag {25} \\ \end{array}
+$$
+
+使用三次Hermite曲线对无人艇路径进行平滑处理，即可得到每个插值点的位置向量与切向量。插值点是由改进APF法得到的路径点筛选确定的。
+
+对第 $m$ 个路径点 $X_{m} = (x_{m},y_{m})$ ，首先需要确定切向量 $V_{m}$ 的方向。令 $F_{m - 1}$ 为第 $m - 1$ 个路径点指向第 $m$ 个路径点的单位向量， $F_{m}$ 为第 $m$ 个路径点指向第 $m + 1$ 个路径点的单位向量，取 $V_{m}$ 方向为 $F_{m - 1}$ 与 $F_{m}$ 夹角的角平分线方向。路径起点处取 $F_{1}$ 为 $V_{m}$ ，路径终点处取 $F_{n - 1}$ 为 $V_{m}$ 。 $V_{m}$ 方向如下：
+
+$$
+\left\{ \begin{array}{l} \boldsymbol {F} _ {m - 1} = \boldsymbol {X} _ {m} - \boldsymbol {X} _ {m - 1} \\ \boldsymbol {F} _ {m} = \boldsymbol {X} _ {m + 1} - \boldsymbol {X} _ {m} \\ \boldsymbol {V} _ {m} = \boldsymbol {F} _ {m - 1} + \boldsymbol {F} _ {m} \end{array} \right. \tag {26}
+$$
+
+令 $F_{m - 1}$ 和 $F_{m}$ 夹角为 $\theta$ ，根据各路径处 $\theta$ 的大小，将所有路径点分为目标点型、直线-曲线型、转折点型3种类型，具体可以分类如下：
+
+$$
+\left\{ \begin{array}{l} X _ {m} \in X _ {\mathrm {g o a l}}, \text {目 标 点 型} \\ X _ {m} \notin X _ {\mathrm {g o a l}} (\theta \leqslant 2 0 ^ {\circ}), \text {直 线 － 曲 线 型} \\ X _ {m} \notin X _ {\mathrm {g o a l}} (\theta > 2 0 ^ {\circ}), \text {转 折 点 型} \end{array} \right. \tag {27}
+$$
+
+式中： $X_{m}$ 为某无人艇第 $m$ 个路径点位置； $X_{\mathrm{goal}}$ 为某无人艇所遍历的目标点位置集合。
+
+同时，无人艇航速 $\nu_{m}$ 与切向量 $V_{m}$ 的模可通过经验公式求得
+
+$$
+| \boldsymbol {v} _ {m} | = \left\{ \begin{array}{l} \left(k _ {6} - k _ {7} \theta\right) \cdot \text {s t e p}, \theta <   9 0 ^ {\circ} \\ k _ {8} \cdot \text {s t e p}, \theta \geqslant 9 0 ^ {\circ} \end{array} \right. \tag {28}
+$$
+
+$$
+| \boldsymbol {V} _ {m} | = \left\{ \begin{array}{l} k _ {9} \cdot \text {s t e p}, \theta \leqslant 2 0 ^ {\circ} \\ \left(k _ {1 0} \theta^ {2} + k _ {1 1} \theta + k _ {1 2}\right) \cdot \text {s t e p}, \theta > 2 0 ^ {\circ} \end{array} \right. \tag {29}
+$$
+
+式中： $k_{6}, k_{7}, k_{8}, k_{9}, k_{10}, k_{11}, k_{12}$ 均为经验系数；step为步长。

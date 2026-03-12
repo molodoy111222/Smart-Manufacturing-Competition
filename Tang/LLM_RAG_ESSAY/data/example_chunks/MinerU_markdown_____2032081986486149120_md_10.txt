@@ -1,0 +1,68 @@
+# 2.1 有限时间同步干扰观测器设计
+
+受文献 [34] 启发, 根据第 $i$ 艘无人艇数学模型 (6), 可得:
+
+$$
+\left\{ \begin{array}{l} \dot {\eta} _ {i} = R \left(\eta_ {i} (t)\right) \nu_ {i}, \quad i = L, 1, 2, \dots , N \\ \dot {\nu} _ {i} = - \gamma_ {1 i} M _ {i} ^ {- 1} \nu_ {i} + M _ {i} ^ {- 1} \tau_ {i} + M _ {i} ^ {- 1} \varpi_ {i} + \theta_ {i} \end{array} \right. \tag {12}
+$$
+
+式中， $\varpi_{i} = \tau_{wi} - \Delta D_{i}(\nu_{i})\nu_{i}$ 为外部环境干扰和模型不确定性， $\theta_{i} = M_{i}^{-1}(\gamma_{1i}\nu_{i} - C_{i}(\nu_{i})\nu_{i} - D_{i}(\nu_{i})\nu_{i}), \gamma_{1i}$ 为正实数.
+
+基于式(12)，引入不含不确定性和干扰项的辅助系统 $\dot{x}_a$ .辅助系统是根据 $\dot{\nu}_i$ 设计的，去除不确定性和干扰项，所有变量已知，所以辅助变量 $\dot{x}_a$ 也是可测的，方便后文计算估计误差：
+
+$$
+\dot {x} _ {a} = - \gamma_ {1 i} M _ {i} ^ {- 1} x _ {a} + M _ {i} ^ {- 1} \tau_ {i} + \theta_ {i} \tag {13}
+$$
+
+定义新的误差变量 $x_{e}$ 和输出变量 $y$
+
+$$
+x _ {e} = \nu_ {i} - x _ {a} \tag {14}
+$$
+
+$$
+y = \gamma_ {2 i} x _ {e} \tag {15}
+$$
+
+式中， $\gamma_{2i}$ 是正常数。根据 $x_{a}$ 和 $y$ 定义，可设计如下干扰观测器估计不确定项和外部环境干扰值：
+
+$$
+\hat {\varpi} _ {i} = \frac {1}{\gamma_ {2 i}} M _ {i} \left(\gamma_ {1 i} \gamma_ {2 i} M _ {i} ^ {- 1} \hat {x} _ {e} + \dot {y}\right) \tag {16}
+$$
+
+式中， $\hat{x}_e$ 是 $x_e$ 的估计值，其观测器的形式为：
+
+$$
+\dot {\hat {x}} _ {e} = - \gamma_ {2 i} \gamma_ {3 i} \hat {x} _ {e} + \frac {1}{\gamma_ {2 i}} \dot {y} + \gamma_ {3 i} y -
+$$
+
+$$
+\gamma_ {4 i} \operatorname {s i g n} _ {n} \left(\tilde {x} _ {e}\right) ^ {\beta} \tag {17}
+$$
+
+式中, 观测误差 $\tilde{x}_e = \hat{x}_e - x_e$ , $\gamma_{3i}$ 和 $\gamma_{4i}$ 是正的增益系数, $\beta$ 是正常数, 且 $0 < \beta < 1$ . $\mathrm{sign}_n$ 为范数符号函数, 在时间同步控制中发挥重要作用, 其表达式为[10]:
+
+$$
+\operatorname {s i g n} _ {n} (x) = \left\{ \begin{array}{l l} \frac {x}{\| x \|}, & x \neq 0 \\ 0, & x = 0 \end{array} \right. \tag {18}
+$$
+
+其指数形式为：
+
+$$
+\operatorname {s i g n} _ {n} (x) ^ {\alpha} = \| x \| ^ {\alpha} \operatorname {s i g n} _ {n} (x) \tag {19}
+$$
+
+式中， $\| \cdot \|$ 表示“.”的 $L_{2}$ 范数， $\alpha$ 是正的可调节常数
+
+定理1. 通过有限时间同步干扰观测器 (16), 可实现对广义不确定项 $\varpi_{i}$ 的估计, 相应估计误差 $\varpi_{ei} = \varpi_{i} - \hat{\varpi}_{i}$ 可在有限时间内收敛, 且各状态分量收敛时间同步.
+
+证明. 根据式 $(12) \sim (14)$ , 可得:
+
+$$
+\dot {x} _ {e} = - \gamma_ {1 i} M _ {i} ^ {- 1} x _ {e} + M _ {i} ^ {- 1} \varpi_ {i} \tag {20}
+$$
+
+对不确定项和外界干扰 $\varpi_{i}$ 的估计误差为：
+
+$$
+\begin{ar

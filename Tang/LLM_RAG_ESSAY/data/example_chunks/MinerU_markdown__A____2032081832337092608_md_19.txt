@@ -1,0 +1,23 @@
+# 3.1 仿真测试工况I
+
+图12为进港和靠泊的仿真结果。对于平行靠泊的情形，当船体与码头之间的距离逐渐变小，将导致船首与码头的碰撞风险变大。故需通过高精度的艏向控制确保靠拢过程的安全，所设置的靠泊阈值 $\hat{d} = 0.2\mathrm{m}$ ， $\hat{\theta} = 0.1$ rad， $\hat{u} = 0.4\mathrm{m / s}$ 可以发现，对于平行靠泊，也可通过延伸靠泊点附
+
+![image](https://cdn-mineru.openxlab.org.cn/result/2026-03-12/65228f96-a06a-431d-953e-8f6dcb08d502/89e871c704afc4a87b88abf160619d978c796aa3a5aa913315c96e37ff6c8b74.jpg)
+
+(a)平面轨迹
+
+![image](https://cdn-mineru.openxlab.org.cn/result/2026-03-12/65228f96-a06a-431d-953e-8f6dcb08d502/fe526d2a7165ab1aa73329bf8864a16d7f14d370d03e3958cb004aa585b97d05.jpg)
+
+(b) 实时速度
+
+![image](https://cdn-mineru.openxlab.org.cn/result/2026-03-12/65228f96-a06a-431d-953e-8f6dcb08d502/37f7a4e9f4df370e9f908cd0c91625b5fb02cc3bb75ec85ff3141e570ea840e5.jpg)
+
+(c) 脂向角
+
+图12 测试工况I的无人艇运动状态以及期望状态
+
+Fig. 12 The motion state of USV in test case I
+
+近的期望路径从而便于纯追踪法计算期望艏向角，提高艏向控制精度。
+
+对于工况I,在船体航行轨迹中间设置了一个障碍物，进港阶段所规划的路径能够避开该障碍物，且与障碍物保持一定的安全距离，使得无人艇能够安全地绕开障碍物并接近进港终点；在靠泊过程中，其航速维持在 $0.7\mathrm{m / s}$ 左右；接近靠泊点时，降低航速以减小碰撞风险。在 $t = 126$ s时刻， $|d| = 0.015\mathrm{m},|\theta -\theta_{\mathrm{d}}| = 0.008\mathrm{rad},|u| = 0.38\mathrm{m / s}$ ，便可计算得到 $P_{\mathrm{b}} = 0.95$ ，满足靠泊精度要求。

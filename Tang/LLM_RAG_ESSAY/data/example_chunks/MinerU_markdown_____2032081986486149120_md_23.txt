@@ -1,0 +1,27 @@
+nica, 2023, 10(2): 572-574
+
+10 Li D, Ge S, Lee T. Simultaneous arrival to origin convergence: sliding-mode control through the norm-normalized sign function. IEEE Transactions on Automatic Control, 2021, 67(4): 1966-1972
+
+11 Sanyal A, Bohn J. Finite-time stabilisation of simple mechanical systems using continuous feedback. International Journal of Control, 2015, 88(4): 783-791
+
+12 Mung N, Golestani M. Energy-efficient disturbance observer-based attitude tracking control with fixed-time convergence for spacecraft. IEEE Transactions on Aerospace and Electronic Sys
+
+ten5, 2023, 59(4): 3659-3668
+
+13 Jiang Y, Hu W. Fixed-time-synchronized consensus tracking of multi-agent systems. In: Proceedings of the 5th International Conference on Intelligent Autonomous Systems. Dalian, China: IEEE, 2022. 345-350
+
+14 Du J, Hu X, Krstic M, Sun Y. Robust dynamic positioning of ships with disturbances under input saturation. Automatica, 2016, 73: 207-214
+
+15 Do K. Practical control of underactuated ships. Ocean Engineering, 2010, 37(13): 1111-1119
+
+16 Dai S, He S, Ma Y, Yuan C. Distributed cooperative learning control of uncertain multiagent systems with prescribed performance and preserved connectivity. IEEE Transactions on Neural Networks and Learning Systems, 2021, 32(7): 3217-3229
+
+17 Moreno J A, Osorio M. Strict Lyapunov functions for the super-twisting algorithm. IEEE Transactions on Automatic Control, 2012, 57(4): 1035-1040
+
+18 Chen Q, Xu L, Zhou Y, Li S. Finite time observer-based super-twisting sliding mode control for vehicle platoons with guaranteed strong string stability. IET Intelligent Transport Systems, 2022, 16(12): 1726-1737
+
+19 Wang Ning, Wang Ren-Hui, Lu Ting. Fixed-time precision tracking control of an unmanned surface vehicle constrained by thruster saturations. Control Theory & Applications, 2023, 40(1): 55-64 (王宁，王仁慧，鲁挺.推进器饱和约束的水面无人艇固定时间精准跟踪控制.控制理论与应用，2023,40(1):55-64)
+
+20 Xia G, Zhang Y, Zhang W, Zhang K, Yang H. Robust adaptive super-twisting sliding mode formation controller for homing of multi-underactuated AUV recovery system with uncertainties. ISA Transactions, 2022, 130: 136-151
+
+21 Li D, Tee K, Xie L, Yu H. Time-synchronized control for disturbed sys

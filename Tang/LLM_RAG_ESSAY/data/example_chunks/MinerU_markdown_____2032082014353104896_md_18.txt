@@ -1,0 +1,5 @@
+11: 2640-2645.
+
+[21] QURESHI A H, AYAZ Y. Intelligent bidirectional rapidly-exploring random trees for optimal motion planning in complex cluttered environments[J]. Robotics and Autonomous Systems, 2015, 68: 1-11.
+
+[22] LIU H Y, ZHANG X B, WEN J, et al. Goal-biased bidirectional RRT based on curve-smoothing [J]. IFAC-PapersOnLine, 2019, 52(24): 255-260.

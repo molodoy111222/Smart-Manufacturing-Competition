@@ -1,0 +1,11 @@
+# Improved bi-directional rapidly-exploring random tree path planning for USV
+
+ZHAO Guixiang $^{1}$ , ZHOU Jian $^{2}$ , LI Yunmiao $^{1}$ , WANG Chenxu $^{1, *}$
+
+(1. School of Marine Science and Technology, Tianjin University, Tianjin 300110, China;
+
+2. Jiangsu Automation Research Institute, Beijing 100036, China)
+
+Abstract: Aiming at the problems of bi-directional rapidly-exploring random tree (BI-RRT) algorithm in global path planning, such as low search efficiency and many turning points, an improved BI-RRT algorithm for global path planning of unmanned surface vehicle (USV) is proposed. The proposed algorithm adopts the idea of extreme greed, a Gaussian biased random point sampling method and a heuristic node expansion strategy. The node expansion and search tree connection are also angularly constrained, and the generated paths are cut and optimized with three B-samples. The results show that the improved BI-RRT reduces the average time, random sampling points, and average path by $40.5\%$ , $65.0\%$ , and $24.0\%$ , respectively, compared to the previous BI-RRT. The improved algorithm has a significant reduction in time consumption, sampling points and search tree expansion, with improved path smoothing and shorter paths.
+
+Keywords: path planning; unmanned surface vehicles (USV); bi-directional rapidly-exploring random tree (BI-RRT); Gaussian biased random points; angular constraints

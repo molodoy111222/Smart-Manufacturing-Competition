@@ -1,0 +1,13 @@
+F, CHEN Y, SHEN L C. UAV cooperative multi-task assignment based on ant colony algorithm[J]. Acta Aeronautica et Astronautica Sinica, 2008(S1): 184-191.
+
+[28] 宋佳瑞. 基于人工势场法的机器人避障问题研究[D]. 沈阳：沈阳工业大学，2017.
+
+SONG J R. Obstacle avoidance problem study of robot based on artificial potential field method[D]. Shenyang: Shenyang University of Technology, 2017.
+
+[29]谢翔.基于多新息辨识理论的USV运动模型参数辨识[D].武汉：武汉理工大学，2017.
+
+XIE S. Motion model parameters identification of USV based on multi-innovation theory[D]. Wuhan: Wuhan University of Technology, 2017.
+
+[30]贾胜伟.基于运动模型的水面无人艇路径规划[D].大连：大连理工大学，2022.
+
+JIA S W. Path planning of unmanned surface vehicle based on motion model[D]. Dalian: Dalian University of Technology, 2022.

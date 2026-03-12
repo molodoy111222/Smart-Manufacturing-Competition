@@ -1,0 +1,9 @@
+consequence of radar projection. This is achieved by integrating polygon angle similarity and the similarity of centreline connections, in addition to triangle similarity. Secondary detection and association are conducted on unassociated radar points in the vicinity of images and unassociated optical detection frames. This is achieved by selecting the nearest neighbouring radar points based on bearing lines.
+
+The empirical data analysis reveals a notable enhancement in the modified YOLOv7-tiny algorithm's $\mathrm{mAP}@0.5$ , which has increased from 0.883 to 0.93. The proposed topological bidirectional fusion algorithm achieved a remarkable accuracy rate of $92.76\%$ , which surpassed the performance of the traditional IoU method. This enhancement provides a foundation for the potential of long-range radar and optical fusion detection for maritime Unmanned Surface Vehicles (USVs) and serves as a significant reference for research in the field of radar and optical association detection on USVs. The findings highlight the potential of advanced algorithmic approaches in addressing the challenges posed by environmental factors and platform instability, thereby paving the way for more reliable and effective situational awareness in marine environments.
+
+Key words: Topology bidirectional fusion; Radar-optical fusion; Coarse correlation gate; Improved YOLOv7-tiny; Similarity
+
+OCIS Codes: 100.4999; 100.5070; 100.3020
+
+CSTR: 32255.14.10.3788/gzxb20255401.0110002

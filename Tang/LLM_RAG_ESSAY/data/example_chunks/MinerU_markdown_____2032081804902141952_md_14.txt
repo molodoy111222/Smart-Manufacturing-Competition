@@ -1,0 +1,21 @@
+# 2.3 基于人工蚂蚁的任务分配计划求解
+
+人工蚂蚁计划是无人艇集合 $V$ 构造任务分配计划的最小集合。人工蚂蚁计划 $\mathrm{AP}_l(l = 1,2,\dots ,m)$ 在分配任务时，每执行一个任务都需要选择一个人工蚂蚁 $\mathrm{Ant}_{i,l}(i = 1,2,\dots ,N_V)$ 去执行该任务，对应于无人艇 $V_{i}$ 。选择蚂蚁须基于当前的分配情况，具体可以表示为
+
+$$
+p _ {i, l} ^ {(k)} (c) = \frac {\operatorname {A b l e} _ {\text {cap}} ^ {(k , i , l)} (c)}{\sum_ {s = 1} ^ {N _ {V}} \operatorname {A b l e} _ {\text {cap}} ^ {(k , s , l)} (c)} \tag {17}
+$$
+
+式中： $P_{i,l}^{(k)}(c)$ 为第 $c$ 次迭代中人工蚂蚁计划 $\mathrm{AP}_l$ 进行第 $k$ 次状态转移时 $\mathrm{Ant}_{i,l}$ 被选中的概率； $\mathrm{Able}_{\mathrm{cap}}^{(k,i,l)}(c)$ 为当前对 $\mathrm{Ant}_{i,l}$ 的待选倾向评估。
+
+$$
+\left\{ \begin{array}{l} \mathrm {A b l e} _ {\text {cap}} ^ {(k, i, l)} (c) = \operatorname {L e n g t h} _ {\text {cap}} ^ {(k, i, l)} (c) \cdot \max  _ {s \in \text {t a s k a l l o w} _ {i, l}} \tau (z, s) \cdot M _ {\text {cap}} ^ {(k, i, l)} (c) \\ \operatorname {L e n g t h} _ {\text {cap}} ^ {(k, i, l)} (c) = \frac {L _ {\max } \left(V _ {i}\right) - \operatorname {L e n g t h} _ {\text {cur}} ^ {(k , i , l)} (c)}{L _ {\max } \left(V _ {i}\right)} \\ M _ {\text {cap}} ^ {(k, i, l)} (c) = \frac {\left\| \text {t a s k a l l o w} _ {i , l} \right\|}{N _ {T}} \cdot M _ {\text {r e m}} ^ {(k, i, l)} (c) \\ M _ {\text {r e m}} ^ {(k, i, l)} (c) = M _ {\max } \left(V _ {i}\right) - M _ {\text {c u r}} ^ {(k, i, l)} (c) \end{array} \right. \tag {18}
+$$
+
+式中：Length $_{\mathrm{cap}}^{(k,i,l)}(c)$ 为Ant $_{i,l}$ 的航程剩余量权系数；max $\tau (z,s)$ 为Ant $_{i,l}$ 从当前点到待选任务对应路径的信息素浓度最大值，反映蚁群在本次算法执行过程中之前所有时刻累积的经验； $M_{\mathrm{cap}}^{(k,i,l)}(c)$ 为Ant $_{i,l}$ 当前执行任务能力的估计； $L_{\mathrm{max}}(V_i)$ 为无人艇 $V_{i}$ 的最大航程限制，Length $_{\mathrm{cur}}^{(k,i,l)}(c)$ 为Ant $_{i,l}$ 当前计划已消耗的航程；taskallow $_{i,l}$ 为Ant $_{i,l}$ 当前状态转移候选集合（即Ant $_{i,l}$ 对应的无人艇 $V_{i}$ 在约束条件限制下所能执行的任务集合）， $\left\| \text{taskallow}_{i,l} \right\|$ 为该候选集合中包含任务的数量； $M_{\mathrm{rem}}^{(k,i,l)}(c)$ 为Ant $_{i,l}$ 当前还能执行的任务数量最大值； $M_{\mathrm{max}}(V_i)$ 为无人艇 $V_{i}$ 的任务数限制； $M_{\mathrm{cur}}^{(k,i,l)}(c)$ 为Ant $_{i,l}$ 当前分配计划中包含的任务数。
+
+由于任务搜索角、无人艇协同等约束条件，无人艇能够选择的任务在每一次迭代中每次状态转移待选的任务集合都是变化的。综合考虑多种约束，给出人工蚂蚁的动态任务待选集合，可以提高算法的效率。对于待选任务集合taskallow $_{i,l}$ 中的每一个任务 $T_{j} \in T (j = 1,2,\dots ,N_{T})$ ，应满足：
+
+（1） $T_{j}$ 未被执行，执行 $T_{j}$ 满足搜索角约束；
+
+(2) 任

@@ -1,0 +1,28 @@
+tial F _ {\mathrm {o}}}{\partial \boldsymbol {x} _ {i}} = \left\{ \begin{array}{l l} 2 \omega_ {\mathrm {o}} \left(\left\| \boldsymbol {x} _ {i} - \boldsymbol {o} _ {i} \right\| _ {2} - d _ {\mathrm {o}} ^ {\max }\right) \frac {\boldsymbol {x} _ {i} - \boldsymbol {o} _ {i}}{\left\| \boldsymbol {x} _ {i} - \boldsymbol {o} _ {i} \right\| _ {2}}, \\ \text {i f} \| \boldsymbol {x} _ {i} - \boldsymbol {o} _ {i} \| _ {2} \leqslant d _ {\mathrm {o}} ^ {\max } \\ \mathbf {0}, \quad \text {i f} \| \boldsymbol {x} _ {i} - \boldsymbol {o} _ {i} \| _ {2} > d _ {\mathrm {o}} ^ {\max } \end{array} \right. \tag {14}
+$$
+
+引入 $F_{\rho}$ ，其使得规划路径靠近GVD边，也能提高安全性。同样，对于 $d_{\mathrm{o}}(x,y)\leqslant d_{\mathrm{o}}^{\max}$ ，计算 $F_{\rho}$ 对 $x_{i}$ 的梯度。
+
+$$
+\frac {\partial \rho_ {V}}{\partial \boldsymbol {x} _ {i}} = \frac {\partial \rho_ {V}}{\partial d _ {\mathrm {o}}} \frac {\partial d _ {\mathrm {o}}}{\partial \boldsymbol {x} _ {i}} + \frac {\partial \rho_ {V}}{\partial d _ {V}} \frac {\partial d _ {V}}{\partial \boldsymbol {x} _ {i}}
+$$
+
+$$
+\frac {\partial d _ {\mathrm {o}}}{\partial \boldsymbol {x} _ {i}} = \frac {\boldsymbol {x} _ {i} - \boldsymbol {o} _ {i}}{\| \boldsymbol {x} _ {i} - \boldsymbol {o} _ {i} \| _ {2}}
+$$
+
+$$
+\frac {\partial d _ {V}}{\partial \boldsymbol {x} _ {i}} = \frac {\boldsymbol {x} _ {i} - \boldsymbol {v} _ {i}}{\| \boldsymbol {x} _ {i} - \boldsymbol {v} _ {i} \| _ {2}}
+$$
+
+$$
+\frac {\partial \rho_ {V}}{\partial d _ {V}} = \frac {\alpha}{\alpha + d _ {\mathrm {o}}} \left(\frac {d _ {\mathrm {o}} - d _ {\mathrm {o}} ^ {\max }}{d _ {\mathrm {o}} ^ {\max }}\right) ^ {2} \frac {d _ {\mathrm {o}}}{(d _ {\mathrm {o}} + d _ {V}) ^ {2}}
+$$
+
+$$
+\frac {\partial \rho_ {V}}{\partial d _ {\mathrm {o}}} = \frac {\alpha}{\alpha + d _ {\mathrm {o}}} \frac {d _ {\mathrm {o}} - d _ {\mathrm {o}} ^ {\max}}{\left(d _ {\mathrm {o}} ^ {\max}\right) ^ {2}} \frac {d _ {V}}{d _ {\mathrm {o}} + d _ {V}} \left[ 2 - \frac {d _ {\mathrm {o}} - d _ {\mathrm {o}} ^ {\max}}{\alpha + d _ {\mathrm {o}}} - \frac {d _ {\mathrm {o}} - d _ {\mathrm {o}} ^ {\max}}{d _ {\mathrm {o}} + d _ {V}} \right] \tag {15}
+$$
+
+式中， $\pmb{\nu}_i$ 表示与轨迹点 $\pmb{x}_i$ 距离最小的 GVD 边的坐标。
+
+计算当前轨迹的梯度 $\nabla F(\pmb {x}

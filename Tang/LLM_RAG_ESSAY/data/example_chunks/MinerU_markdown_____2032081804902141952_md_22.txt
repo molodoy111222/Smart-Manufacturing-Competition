@@ -1,0 +1,47 @@
+/td><td>T19</td><td>(348,243)</td></tr><tr><td>T6</td><td>(172,204)</td><td>T20</td><td>(467,261)</td></tr><tr><td>T7</td><td>(208,139)</td><td>T21</td><td>(463,229)</td></tr><tr><td>T8</td><td>(242,157)</td><td>T22</td><td>(427,264)</td></tr><tr><td>T9</td><td>(321,209)</td><td>T23</td><td>(458,335)</td></tr><tr><td>T10</td><td>(146,351)</td><td>T24</td><td>(203,430)</td></tr><tr><td>T11</td><td>(126,394)</td><td>T25</td><td>(242,402)</td></tr><tr><td>T12</td><td>(413,78)</td><td>T26</td><td>(360,364)</td></tr></table>
+
+表3（续）
+
+Table 3 (Continued)
+
+<table><tr><td>任务</td><td>对应坐标/m</td><td>任务</td><td>对应坐标/m</td></tr><tr><td>T13</td><td>(363,156)</td><td>T27</td><td>(385,383)</td></tr><tr><td>T14</td><td>(395,184)</td><td>-</td><td>-</td></tr></table>
+
+表 4 障碍物设置
+
+Table 4 Setting of obstacles
+
+<table><tr><td>障碍物</td><td>圆心坐标/m</td><td>障碍物半径/m</td></tr><tr><td>O1</td><td>(185,90)</td><td>25</td></tr><tr><td>O2</td><td>(110,150)</td><td>25</td></tr><tr><td>O3</td><td>(195,275)</td><td>45</td></tr><tr><td>O4</td><td>(350,100)</td><td>40</td></tr><tr><td>O5</td><td>(360,300)</td><td>15</td></tr></table>
+
+![image](https://cdn-mineru.openxlab.org.cn/result/2026-03-12/15ce5d15-0a9a-4500-9a5b-11dd5e44e941/7295aa74985f963dce267b25bf86d617db5b5c9ad03ee99693d1a0f624c684fa.jpg)
+
+图5仿真场景设置
+
+Fig. 5 Setting of simulation scenario
+
+![image](https://cdn-mineru.openxlab.org.cn/result/2026-03-12/15ce5d15-0a9a-4500-9a5b-11dd5e44e941/2dc7192a1bb0eb4fee36b23734a7c4bec2b377acb0a389b6d27ee01a0a271f2a.jpg)
+
+图6任务点聚类结果示意图
+
+Fig. 6 Schematic diagram of clustering results for task points
+
+![image](https://cdn-mineru.openxlab.org.cn/result/2026-03-12/15ce5d15-0a9a-4500-9a5b-11dd5e44e941/38c5df4a60471f7dd7033921e327ab2adcd89d30b7d63d4cca451c12203269dd.jpg)
+
+★：无人艇 $V_{1}$ 任务点； $\triangle$ ：无人艇 $V_{2}$ 任务点；
+
+$\bigcirc$ ：无人艇 $V_{3}$ 任务点：障碍物。
+
+图7 任务点簇群划分结果示意图
+
+Fig. 7 Schematic diagram of division result of task point clusters
+
+![image](https://cdn-mineru.openxlab.org.cn/result/2026-03-12/15ce5d15-0a9a-4500-9a5b-11dd5e44e941/8163516a1a23d419c9c0af02bd64b3cc5e28f5af4cda1f780fdcad9debe360e3.jpg)
+
+：无人艇起点； $\triangle$ ：目标任务点；
+
+：无人艇 $V_{1}$ ：- - - ：无人艇 $V_{2}$
+
+：无人艇 $V_{3}$ ：障碍物。
+
+图8 无搜索角约束的任务分配结果示意图
+
+Fig.8

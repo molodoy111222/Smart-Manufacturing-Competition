@@ -1,0 +1,9 @@
+nvergence diagram inactual sea environment
+
+表6实际海域下的实验数据对比
+
+Tab.6Comparison of experimental data in actual sea areas
+
+<table><tr><td>实际海域环境</td><td>改进A*</td><td>ACO+GA</td><td>SSA</td><td>MISSA</td></tr><tr><td>路径长度</td><td>45.28</td><td>47.70</td><td>49.41</td><td>43.90</td></tr><tr><td>转向次数</td><td>7</td><td>14</td><td>7</td><td>4</td></tr><tr><td>最大转向角/rad</td><td>0.82</td><td>1.57</td><td>0.79</td><td>0.38</td></tr><tr><td>路径获取时间/s</td><td>0.04</td><td>1.56</td><td>0.21</td><td>0.43</td></tr><tr><td>综合性能指数</td><td>0.363</td><td>0.193</td><td>0.292</td><td>0.426</td></tr></table>
+
+实验结果表明 在路径长度 转向次数和最大转向角三个指标上均优于其他算法 且当海域环境变化时 算法表现稳定 规划路径的综合指数明显高于其他算法 算法具有较强的环境适应能力 对地图环境的变化具有很好的鲁棒性 在保障无人艇安全航行的同时兼顾了其能效 因而 可更好地满足水面无人艇全局路径规划要求。

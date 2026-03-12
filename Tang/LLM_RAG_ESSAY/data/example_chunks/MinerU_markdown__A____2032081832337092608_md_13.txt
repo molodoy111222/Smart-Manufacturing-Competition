@@ -1,0 +1,21 @@
+# 1.3 基于贝塞尔曲线的“最后一公里”靠泊路径规划算法
+
+从进港终端状态到靠泊点是无人艇靠泊过程中最重要的一段路径，在确保满足运动学和推进器等约束的同时，需要在初始状态和目标状态之间设计一段曲率连续的路径。本文通过贝塞尔曲线设计“最后一公里”靠泊路径规划算法。其参数表达式为
+
+$$
+\operatorname {B e z i e r} (n, t) = \sum_ {i = 0} ^ {n} \underbrace {\binom {n} {i}} _ {\text {b i n o m i a l t e r m}} \cdot \underbrace {(1 - t) ^ {n - i} \cdot t ^ {i}} _ {\text {p o l y n o m i a l t e r m}} \tag {17}
+$$
+
+式中， $0 < t < 1$ 。本文针对靠泊路径采用了3次贝塞尔曲线，如图8所示，其由4个控制点确定，参数化表达式为
+
+$$
+B (t) = (1 - t) ^ {3} A _ {0} + 3 t (1 - t) ^ {2} A _ {1} + 3 t ^ {2} (1 - t) A _ {2} + t ^ {3} A _ {3} \tag {18}
+$$
+
+式中：控制点 $A_{0}$ 即为进港终点的位置； $A_{3}$ 为靠泊点的位置； $A_{0}A_{1}$ 的角度与进港终点的艏向角一致，其长度为 $L_{\mathrm{s}}$ ； $A_{2}A_{3}$ 的角度与靠泊点的艏向角一致，长度为 $L_{\mathrm{e}}$ ，通过调整 $L_{\mathrm{s}}$ 和 $L_{\mathrm{e}}$ 可改变贝塞尔曲线的形状。
+
+![image](https://cdn-mineru.openxlab.org.cn/result/2026-03-12/65228f96-a06a-431d-953e-8f6dcb08d502/32abe93f8ac48b33aebda04c59ba2b9ae9f05b2c2e88e330279c3b31a8a439fd.jpg)
+
+图8 基于3次贝塞尔曲线的靠泊路径
+
+Fig. 8 The path planning method based on Bezier curve

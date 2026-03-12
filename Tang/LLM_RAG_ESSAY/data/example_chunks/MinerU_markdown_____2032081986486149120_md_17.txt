@@ -1,0 +1,37 @@
+, 各艇的角
+
+![image](https://cdn-mineru.openxlab.org.cn/result/2026-03-12/9ac197f4-4f54-41a8-a31e-1f361b0c9dc7/197e85d266a75cd46499ce2e6c6925767b8bf25ee2cee0da5dcb91b5629354a5.jpg)
+
+图3 北-东坐标系下编队运动曲线
+
+Fig.3 Formation moving curve in the north-east frame
+
+![image](https://cdn-mineru.openxlab.org.cn/result/2026-03-12/9ac197f4-4f54-41a8-a31e-1f361b0c9dc7/9ff17cab884f271bfeb775c076137348f7b8eff4c996abfb5c93799c51fcded7.jpg)
+
+图4 各无人艇运动速度曲线
+
+Fig.4 Velocity curve of unmanned surface vehicles
+
+速度达到一致并稳定在 $0.04 \mathrm{rad} / \mathrm{s}$ . 图 5 为无人艇东向位置、北向位置和艏向角变化曲线, 分析可知,与 $U$ 型曲线和期望的编队距离相对应. 图 6 为各无人艇的编队误差曲线, $z_{Li1} 、 z_{Li2}$ 和 $z_{Li3}$ 分别表示纵向、横向和艏向 3 个自由度的误差. 图 7 为本文提出的有限时间同步控制方法作用下, 跟随者 1 和跟随者 2 的编队误差收敛曲线, $z_{L11} 、 z_{L12}$ 和 $z_{L13}$ 为跟随者 1 的纵向编队误差、横向编队误差和艏向误差, $z_{L21} 、 z_{L22}$ 和 $z_{L23}$ 为跟随者 2 的纵向编队误差、横向编队误差和艏向误差. 由图 7 可以看出, 虽然每艘无人艇各自由度的初始状态不同, 但是在本文提出的时间同步收敛编队控制器作用下, 在 10.5 s 左右, 2 艘无人艇的所有自由度编队误差同时收敛到平衡点; 接着, 在第 $100 \mathrm{~s}$ 进入 $U$ 型曲线的圆弧段; 在 $170 \mathrm{~s}$ 左右, 2 艘无人艇的所有自由度编队误
+
+![image](https://cdn-mineru.openxlab.org.cn/result/2026-03-12/9ac197f4-4f54-41a8-a31e-1f361b0c9dc7/5be59a66b645b4a2d8d09b37a494dbc2e48762ea47bb25751e4d0e6e75c14c82.jpg)
+
+![image](https://cdn-mineru.openxlab.org.cn/result/2026-03-12/9ac197f4-4f54-41a8-a31e-1f361b0c9dc7/151fb583e38fd0fe2a721c3714e8ede4155572e825978459248a637f07b870a6.jpg)
+
+![image](https://cdn-mineru.openxlab.org.cn/result/2026-03-12/9ac197f4-4f54-41a8-a31e-1f361b0c9dc7/5e5510beba85dda785221e10e6609088018a6e782ce2d6d1890914b45a95e598.jpg)
+
+图5 各无人艇位置和艏向角变化曲线
+
+Fig.5 Position and heading variation curve of each unmanned surface vehicles
+
+![image](https://cdn-mineru.openxlab.org.cn/result/2026-03-12/9ac197f4-4f54-41a8-a31e-1f361b0c9dc7/20c03b2a83cf7a8b29594d6456ac15d45865a8c8b89bb4a796e887c112c68ffe.jpg)
+
+![image](https://cdn-mineru.openxlab.org.cn/result/2026-03-12/9ac197f4-4f54-41a8-a31e-1f361b0c9dc7/404b0a24699414a197dfc67ee50bb165f8aabb8dc70a93d6ff2bbe11910d0853.jpg)
+
+![image](https://cdn-mineru.openxlab.org.cn/result/2026-03-12/9ac197f4-4f54-41a8-a31e-1f361b0c9dc7/ad5dd1c28c7cdc74ef0f3fe4a8981ed2c62d0efe6597b6d2c4e8ac3d26148f4e.jpg)
+
+图6 各无人艇的编队误差曲线
+
+Fig.6 Formation error curve of unmanned surface vehicles
+
+差又同时

@@ -1,0 +1,25 @@
+surement, 2020, 155: 107533.
+
+[20] HE You, WANG Guohong. Multisensor information fusion with application [M]. Publishing House of Electronics Industry, 2007.
+何友，王国宏. 多传感器信息融合及应用[M]. 电子工业出版社，2007.
+
+[21] MA Songde, ZHANG Zhengyou. Computer vision[M]. Science Press, 1998. 马颂德，张正友. 计算机视觉[M]. 科学出版社，1998.
+
+[22] TANG Hao, XIONG Wei, DONG Kai, et al. Radar-optical fusion detection of UAV based on improved YOLOv7-tiny[J]. Measurement Science and Technology, 2024, 35(8): 085110.
+
+[23] ZHU Xufang, LI Aofeng, XIA Jiawei. Detection and tracking algorithm of ships based on information fusion for unmanned surface vessel[J]. Journal of Naval University of Engineering, 2022, 34(5): 20-26. 朱旭芳，黎奥丰，夏家伟.基于信息融合的无人艇船舶检测与跟踪[J].海军工程大学学报，2022，34(5)：20-26.
+
+[24] CHUM O, MATAS J. Matching with PROSAC-progressive sample consensus [C]. 2005 IEEE Computer Society Conference on Computer Vision and Pattern Recognition (CVPR'05), IEEE, 2005, 1: 220-226.
+
+[25] CUI Yaqi, XIONG Wei, GU Xiangqi. Anti-bias association algorithm for marine target track based on triangular stability[J]. Journal of Systems Engineering and Electronics, 2020, 42(10): 2223-2230.
+崔亚奇，熊伟，顾祥岐.基于三角稳定的海上目标航迹抗差融合算法[J].系统工程与电子技术，2020，42(10)：2223-2230.
+
+[26] SONG Qiang, XIONG Wei, HE You. A track alignment-correlation algorithm based on topological description of complex number field[J]. Journal of Astronautics, 2011, 32(3): 560-566. 宋强，熊伟，何友.基于复数域拓扑描述的航迹对准融合算法[J].宇航学报，2011，32(3)：560-566.
+
+[27] CHEN Zhaotong, CHEN Jiangping, PAN Li. Correlation method for marine vessel track based on topological polygon
+
+[J]. Advances in Earth Science, 2022, 37(6): 588-599.
+
+陈兆彤，陈江平，潘励.基于拓扑多边形的海上船舶航迹融合方法[J].地球科学进展，2022，37(6)：588-599.
+
+[28] WEI Zhiqing, ZHANG Fengkai, CHANG Shuo, et al. Mmwave radar and vision fusion for object detection in autonomous driving: a review[J]. Sensors, 2022, 22(7): 2542.

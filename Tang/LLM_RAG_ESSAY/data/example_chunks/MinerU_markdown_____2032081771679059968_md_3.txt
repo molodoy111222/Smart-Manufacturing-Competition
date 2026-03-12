@@ -1,0 +1,29 @@
+# 1 改进人工势场模型
+
+APF 算法是由 Khatib 于 1989 年首次提出，其基本思想是通过人为构建的引力势场和斥力势场，使智能体避开障碍物向目标点前进．两种势场的表
+
+达式为
+
+$$
+U _ {\text {a t t}} \left(\rho_ {\mathrm {g}}\right) = \eta \rho_ {\mathrm {g}} ^ {2} / 2; \tag {1}
+$$
+
+$$
+U _ {\text {r e p}} \left(\rho_ {\text {o b s}}\right) = \left\{ \begin{array}{l l} \beta \left(\rho_ {\text {o b s}} ^ {- 1} - \rho_ {0} ^ {- 1}\right) ^ {2} / 2 & \left(\rho_ {\text {o b s}} \leqslant \rho_ {0}\right), \\ 0 & \left(\rho_ {\text {o b s}} > \rho_ {0}\right), \end{array} \right. \tag {2}
+$$
+
+式中： $U _ { \mathrm { a t t } }$ 和 $U _ { \mathrm { r e p } }$ 分别为引力势能和斥力势能； $\eta$ 和$\beta$ 分别为引力增益系数和斥力增益系数； $\rho _ { \mathrm { g } }$ 和 $\rho _ { \mathrm { o b s } }$ 分别为物体到目标点的距离和物体到障碍物的距离；$\rho _ { 0 }$ 为障碍物斥力势场影响半径
+
+在传统人工势场法中，当障碍物与目标点较远或者目标点位于障碍物斥力场影响范围内时，会导致算法规划出的路径不理想．两者的根本原因在于斥力势场与引力势场相互独立，导致了极端场景的出现．为避免极端场景出现，有学者在斥力势场中加入引力势场元素，其改进的表达式[16]为
+
+$$
+U _ {\text {r e p}} \left(\rho_ {\text {o b s}}\right) = \left\{ \begin{array}{l} \beta \left(\rho_ {\text {o b s}} ^ {- 1} - \rho_ {0} ^ {- 1}\right) ^ {2} \rho_ {\mathrm {g}} ^ {2} / 2 \quad \left(\rho_ {\text {o b s}} \leqslant \rho_ {0}\right); \\ 0 \quad \left(\rho_ {\text {o b s}} > \rho_ {0}\right), \end{array} \right. \tag {3}
+$$
+
+式中斥力场势能的计算仅与物体到障碍物的距离有关，使得障碍物附近的势能分布接近于圆台．无人艇的运动存在着大时滞、响应慢等特点，因此无人艇在避让障碍物时应提前施舵转向，当无人艇艏向发生偏转后应提前回舵．但目前的人工势场法因其势能计算仅与距离有关，无法在势能变化中考虑无人艇艏向的变化．针对这一问题，在现有的斥力场和引力场中加入角度因子，尝试使势能变化更加符合船舶运动特性．改进的势场表达式为
+
+$$
+\begin{array}{l} U _ {\text {a t t}} \left(\rho_ {\mathrm {g}}\right) = \left\{ \begin{array}{l l} \eta \rho_ {\mathrm {g}} ^ {2} (1 - k \max  \gamma) / 2 & \left(\rho_ {\mathrm {o b s}} \leqslant \rho_ {0}\right), \\ \eta \rho_ {\mathrm {g}} ^ {2} / 2 & \left(\rho_ {\mathrm {o b s}} > \rho_ {0}\right); \end{array} \right. (4) \\ U _ {\mathrm {r e p}} \left(\rho_ {\mathrm {o b s}}\right) = \left\{ \begin{array}{l} (\gamma / 2) \beta \left(\rho_ {\mathrm {o b s}} ^ {- 1} - \rho_ {0} ^ {- 1}\right) ^ {2} \rho_ {\mathrm {g}} ^ {2} \quad \left(\rho_ {\mathrm {o b s}} \leqslant \rho_ {0}\right), \\ 0 \quad \left(\rho_ {\mathrm {o b s}} > \rho_ {0}\right); \end{array} \right. (5) \\ \gamma = \left[ (\cos \theta + 1) / 2 \right] ^ {2}, (6) \\ \end{array}
+$$
+
+式中：γ为角度因子； $k$ 为引力折减系数； $\the

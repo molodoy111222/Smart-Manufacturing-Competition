@@ -1,0 +1,13 @@
+# 2.1.3 启发式节点扩展方法
+
+传统BI-RRT最近节点 $x_{\mathrm{near}}$ 的选择仅考虑与随机点 $x_{\mathrm{rand}}$ 的距离，因此 $x_{\mathrm{near}}$ 的选择也过于随机，这也是导致搜索效率较低的原因之一。根据A-Star算法中的启发式路径代价的思想，本文对最近节点 $x_{\mathrm{near}}$ 进行改进， $x_{\mathrm{near}}$ 的计算如下：
+
+$$
+x _ {\text {n e a r}} = \min  \left(\operatorname {C o s t} \left(x _ {\text {t r e e}}, x _ {\text {s t a r t}}\right) + \operatorname {d i s} \left(x _ {\text {t r e e}}, x _ {\text {g o a l}}\right)\right) \tag {7}
+$$
+
+式中： $\mathrm{Cost}(x_{\mathrm{tree}}, x_{\mathrm{start}})$ 为搜索树上的节点至起始点的路径之和； $\mathrm{dis}(x_{\mathrm{tree}}, x_{\mathrm{goal}})$ 为搜索树上的节点到目标点的距离。常用的距离计算公式主要包括欧氏距离和曼哈顿距离，为进一步提高计算速度，本文通过曼哈顿距离计算搜索树和目标点之间的距离，如下所示：
+
+$$
+\operatorname {d i s} (x, y) = \left| x _ {(1)} - y _ {(1)} \right| + \left| x _ {(2)} - y _ {(2)} \right| \tag {8}
+$$

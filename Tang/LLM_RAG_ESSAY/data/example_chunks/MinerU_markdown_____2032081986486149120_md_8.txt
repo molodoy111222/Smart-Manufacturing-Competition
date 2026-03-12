@@ -1,0 +1,44 @@
+(6) 转化为:
+
+$$
+M _ {i} \left(\eta_ {i} (t)\right) \ddot {\eta} _ {i} (t) + C _ {i} \left(\eta_ {i} (t), \dot {\eta} _ {i} (t)\right) \dot {\eta} _ {i} (t) +
+$$
+
+$$
+D _ {i} \left(\eta_ {i} (t), \dot {\eta} _ {i} (t)\right) \dot {\eta} _ {i} (t) = R _ {i} \left(\eta_ {i} (t)\right) \left(\tau_ {i} + \tau_ {w i}\right) \tag {8}
+$$
+
+式中，
+
+$$
+\begin{array}{l} M _ {i} \left(\eta_ {i} (t)\right) = R _ {i} \left(\eta_ {i} (t)\right) M _ {i} R _ {i} ^ {- 1} \left(\eta_ {i} (t)\right) \\ C _ {i} \left(\eta_ {i} (t), \dot {\eta} _ {i} (t)\right) = R _ {i} \left(\eta_ {i} (t)\right) \left[ C _ {i} \left(\nu_ {i}\right) - \right. \\ M _ {i} R _ {i} ^ {- 1} \left(\eta_ {i} (t)\right) \dot {R} _ {i} \left(\eta_ {i} (t)\right) ] R _ {i} ^ {- 1} \left(\eta_ {i} (t)\right) \\ \end{array}
+$$
+
+$$
+D _ {i} \left(\eta_ {i} (t), \dot {\eta} _ {i} (t)\right) = R _ {i} \left(\eta_ {i} (t)\right) D _ {i} \left(\nu_ {i}\right) R _ {i} ^ {- 1} \left(\eta_ {i} (t)\right)
+$$
+
+本文考虑了无人艇的不确定阻尼项 $D_{i}(\nu_{i})$ $D_{i}(\nu_{i}) = \bar{D}_{i}(\nu_{i}) + \Delta D_{i}(\nu_{i})$ ，其中 $\bar{D}_i(\nu_i)$ 是阻尼项的名义值.因此，式(8)可重新写为：
+
+$$
+\begin{array}{l} M _ {i} \left(\eta_ {i} (t)\right) \ddot {\eta} _ {i} (t) + C _ {i} \left(\eta_ {i} (t), \dot {\eta} _ {i} (t)\right) \dot {\eta} _ {i} (t) + \\ \bar {D} _ {i} \left(\eta_ {i} (t), \dot {\eta} _ {i} (t)\right) \dot {\eta} _ {i} (t) = \bar {\tau} _ {i} + \rho_ {i} (t) \tag {9} \\ \end{array}
+$$
+
+式中，控制输入 $\bar{\tau}_i = R_i(\psi_i)\tau_i$ ，包含模型不确定项和外部环境干扰的未知项为 $\rho_{i}(t) = -R_{i}(\eta_{i}(t))\times$ $\Delta D_{i}(\nu_{i})R_{i}^{-1}(\eta_{i}(t))(\dot{\eta}_{i}(t)) + R_{i}(\eta_{i}(t))\tau_{wi} = R_{i}(\eta_{i}(t))\times$ $(\tau_{wi} - \Delta D_i(\nu_i)\nu_i)$
+
+对拉普拉斯矩阵 $L = D - A$ ，定义一个新的拉普拉斯矩阵 $\iota$
+
+$$
+\iota = \iota_ {i j} \in \mathbf {R} ^ {N \times N}
+$$
+
+式中，
+
+$$
+\iota_ {i j} = \left\{ \begin{array}{l l} 0, & l _ {i i} = 0 \\ 1, & l _ {i i} \neq 0 \text {且} i = j \\ \frac {l _ {i j}}{l _ {i i}}, & l _ {i i} \neq 0 \text {且} i \neq j \end{array} \right.
+$$
+
+在本文网络拓扑结构的有向拉普拉斯矩阵 $\iota$ 可表示为：
+
+$$
+\iota = \iota_ {i j (N + 1) \times (N + 1)} = \left[ \begin{array}{c c} \mathbf {0} & \mathbf {0} _ {1 \times N} \\ \iota_ {1} & \iota_ {2} \end{array} \right] \tag {10}

@@ -1,0 +1,32 @@
+rm {p s i}} \leqslant 0. 1 \\ - e _ {\mathrm {p s i}} - 0. 1 e _ {\mathrm {p s i} \text {l a s t}}, & e _ {\mathrm {p s i}} > 0. 1 \end{array} \right. \tag {11}
+$$
+
+$$
+r _ {y _ {\mathrm {e}}} = \left\{ \begin{array}{l l} 0, & y _ {\mathrm {e}} \leqslant 1 \\ - 0. 1, & y _ {\mathrm {e}} > 1 \end{array} \right. \tag {12}
+$$
+
+$$
+r = r _ {\mathrm {y} _ {\mathrm {e}}} + r _ {\mathrm {p s i}} \tag {13}
+$$
+
+奖励函数的目的是使目标 USV 尽快贴合期望轨迹, 并控制 USV 在距离期望轨迹 $1 \mathrm{~m}$ 的范围内。针对 DDPG 算法累计误差较大的问题, 本文对 Actor 网络和 Target-Actor 网络延迟进行更新, 即在对 Critic 网络更新 $N$ 次后, 再对 Actor 网络和 Target-Actor 网络进行更新。
+
+$$
+N = \left\lfloor 1 + \frac {N _ {\mathrm {a}}}{N _ {\mathrm {m}}} \right\rfloor \tag {14}
+$$
+
+式中， $N_{\mathrm{a}}$ 表示目前总经验池的数量； $N_{\mathrm{m}}$ 表示经验池的最大容量。式(14)表示训练开始时，经验池容量还没有达到最大， $N$ 向下取整取为1。在训练初期，大多数经验价值不大，对智能体的学习不利，所以快速存储经验；当经验池的容量达到最大时，则让智能体充分学习经验。
+
+针对训练速度慢的问题，本文的方法是将经验池分为成功探索经验池和失败探索经验池。同时，为了消除数据之间的相关性，本文设计了自适应批次数量函数，见式(15)，即在成功经验池和失败经验池中各自抽取 $B$ 条经验数据：
+
+$$
+\sigma = 1 + \frac {n _ {\mathrm {e}}}{n _ {\max }} \tag {15}
+$$
+
+$$
+B = \lfloor \sigma * n \rfloor \tag {16}
+$$
+
+式中： $n_{\mathrm{e}}$ 为训练次数； $n_{\mathrm{max}}$ 为设置的总训练次数；
+
+$\sigma$ 为倍数； $n$ 为原来样本数量。

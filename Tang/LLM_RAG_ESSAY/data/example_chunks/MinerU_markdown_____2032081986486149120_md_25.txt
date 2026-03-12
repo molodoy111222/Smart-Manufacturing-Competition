@@ -1,0 +1,39 @@
+114813
+
+30 Wang Hong-Bin, Gao Jing, Su Bo, Wang Yue-Ling. Fixed-time formation of AUVs based on event-triggered control. Acta Automatica Sinica, 2022, 48(9): 2277-2287
+
+(王洪斌, 高静, 苏博, 王跃灵. 基于事件触发的 AUVs 固定时间编队控制. 自动化学报, 2022, 48(9): 2277-2287)
+
+31 Gao Zhen-Yu, Guo Ge. Fixed-time formation control of AUVs based on a disturbance observer. Acta Automatica Sinica, 2019, 45(6): 1094-1102 (高振宇，郭戈. 基于扰动观测器的 AUVs 固定时间编队控制. 自动化学报, 2019, 45(6): 1094-1102)
+
+32 Li D, Yu H, Tee K P, Wu Y, Ge S S, Lee T H. On time-synchronized stability and control. IEEE Transactions on Systems, Man, and Cybernetics: Systems, 2021, 52(4): 2450-2463
+
+33 Yin Zhao, He Wei, Zou Yao, Mu Xin-Xing, Sun Chang-Yin. Efficient formation of flapping-wing aerial vehicles based on wild geese queue effect. Acta Automatica Sinica, 2021, 47(6): 1355-1367
+
+(尹墨，贺威，邹尧，穆新星，孙长银.基于“雁阵效应”的扑翼飞行机器人高效集群编队研究.自动化学报，2021,47(6):1355-1367)
+
+34 Xiao B, Dong Q, Ye D, Liu L, Huo X. A general tracking control framework for uncertain systems with exponential convergence performance. IEEE/ASME Transactions on Mechatronics, 2017, 23(1): 111-120
+
+![image](https://cdn-mineru.openxlab.org.cn/result/2026-03-12/9ac197f4-4f54-41a8-a31e-1f361b0c9dc7/2f7c17b92ff01423df8b3fae1c29a438067bafa0cccf34bd713da55b02eb35d9.jpg)
+
+王端松 皖西学院高级工程师.2020年获得哈尔滨工程大学博士学位.主要研究方向为智能船舶编队控制，农业智能装备控制技术
+
+E-mail: dswangsd@126.com
+
+(WANG Duan-Song Senior engineer at West Anhui University. He
+
+received his Ph.D. degree from Harbin Engineering University in 2020. His research interest covers intelli
+
+gent ship formation control and agricultural intelligent equipment control technology.)
+
+![image](https://cdn-mineru.openxlab.org.cn/result/2026-03-12/9ac197f4-4f54-41a8-a31e-1f361b0c9dc7/09d3ab42b61a8416d4c061d6381f44284f123e822f435883cf5463e675fd7073.jpg)
+
+李东禹 北京航空航天大学副教授. 2019年获得哈尔滨工业大学博士学位. 主要研究方向为航天器集群协同, 空间态势感知和星座组网安全. 本文通信作者.
+
+E-mail: dongyuli@buaa.edu.cn
+
+(LI Dong-Yu Associate professor
+
+at Beihang University. He received his Ph.D. degree from Harbin Institute of Technology in 2019. His research interest covers spacecraft cluster collaboration, space situational awareness, and constellation networking security. Corresponding author of this paper.)
+
+![image](https:/

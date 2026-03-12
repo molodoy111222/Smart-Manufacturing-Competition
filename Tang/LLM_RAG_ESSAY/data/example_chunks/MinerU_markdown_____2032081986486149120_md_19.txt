@@ -1,0 +1,39 @@
+9dc7/360ce00fad576066e58c3ce205c114a3c45088e10a2bde7a49d06a4deec723cf.jpg)
+
+图9 改变初始值编队位姿误差收敛曲线
+
+Fig.9 Formation position and attitude-error convergence curve in the situation of the initial values changed
+
+队期望点较近的无人艇慢速移动等待快速移动的距离期望点较远的无人艇, 防止过早到达目标点, 这也是符合期望的.
+
+然后, 将本文提出的有限时间同步控制方法与文献 [25] 提出的基于符号函数的有限时间非线性滑模控制方法进行比较.
+
+无人艇编队有限时间非线性滑模控制器设计为：
+
+$$
+\begin{array}{l} u _ {i} = - \iota_ {i L} \ddot {\eta} _ {L} - \frac {l _ {i j}}{l _ {i i}} \sum \ddot {E} _ {i j} - \frac {1}{2} C _ {i} p _ {i} \left(z _ {i}, \dot {z} _ {i}\right) - \\ K _ {i} \operatorname {s i g n} \left(\sigma_ {i}\right) \tag {52} \\ \end{array}
+$$
+
+滑模面 $\sigma_{i}$ 设计为 $\sigma_{i}(z_{i},\dot{z}_{i}) = \dot{z}_{i} + C_{i}H_{i}(z_{i})|z_{i}|^{\frac{1}{2}}$ ，其中 $C_i = \mathrm{diag}\{c_{i1},c_{i2},c_{i3}\}$ ， $H_{i}(z_{i}) = \mathrm{diag}\{\mathrm{sign}(z_{i1}),$ $\mathrm{sign}(z_{i2}),\mathrm{sign}(z_{i3})\}$ ，sign为符号函数，其取值为-1、0或1.控制参数选取为： $K_{1} = K_{2} = \mathrm{diag}\{2,2,2\}$ $C_1 = C_2 = \mathrm{diag}\{2,2,2\}$
+
+线性滑模控制器设计为：
+
+$$
+u _ {i} = - \iota_ {i L} \ddot {\eta} _ {L} - \frac {l _ {i j}}{l _ {i i}} \sum \ddot {E} _ {i j} - C _ {i} \dot {z} _ {i} - K _ {i} \operatorname {s i g n} \left(\sigma_ {l s m i}\right) \tag {53}
+$$
+
+式中，滑模面 $\sigma_{lsmi} = \dot{z}_i + C_i z_i$
+
+使用文献 [25] 提出的基于符号函数的有限时间滑模控制方法和线性滑模控制方法, 编队中无人艇的各自由度编队误差收敛曲线如图 10 和图 11 所示. 由图 10 可以看出, 虽然编队误差在有限时间内能够收敛, 但各自由度收敛的时间先后不同, 初始误差小的状态分量 $z_{L11}$ 和 $z_{L21}$ 很快到达平衡点, 而状态分量 $z_{L12}$ 和 $z_{L22}$ 初始误差为 15 和 -15 , 由于初始误差较大, 所以其收敛时间远大于 $z_{L11}$ 和 $z_{L21}$ . 同理, 由图 11 可以看出, 各状态分量由于初始误差不同, 收敛到平衡点的时间也不同. 通过与图 7 的对
+
+![image](https://cdn-mineru.openxlab.org.cn/result/2026-03-12/9ac197f4-4f54-41a8-a31e-1f361b0c9dc7/c5ebc1cfaddfed8180cdc77799e5a76d06d0a59cf51684ddc38fd1eebcebee99.jpg)
+
+图10 基于符号函数的有限时间非线性滑模控制编队位姿误差收敛曲线[25]
+
+Fig.10 Formation position and attitude-error convergence curve of finite time nonlinear sliding mode control error based on sign function[25]
+
+![image](https://cdn-mineru.openxlab.org.cn/result/2026-03-12/9ac197f4-4f54-41a8-a31e-1f361b0c9dc7/df5af4cbaee27a2d033d12dbc29fdb238c79376747757dc4145bcb95fd07a9de.jpg)
+
+图11 线性滑模控制的编队伍姿误差收敛曲线
+
+Fig.11 Formation position and attitude-error convergence curve of linear sliding mode co

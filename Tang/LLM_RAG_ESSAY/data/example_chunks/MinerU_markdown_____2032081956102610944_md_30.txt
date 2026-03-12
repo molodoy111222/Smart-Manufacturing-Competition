@@ -1,0 +1,15 @@
+# Topology-Based Bidirectional Radar-Optical Fusion Algorithm for USV Detection at Sea
+
+TANG Hao $^{1}$ , PENG Xuan $^{2}$ , XIONG Wei $^{1}$ , CUI Yaqi $^{1}$ , HU Jianqiu $^{3}$ , XING Huiyuan $^{4}$
+
+(1 Institute of Information Fusion, Naval Aviation University, Yantai 264001, China)
+
+(2 The People's Liberation Army 31092 Troops, Beijing 100000, China)
+
+(3 Jiangsu Automation Research Institute, Lianyungang 222061, China)
+
+(4 The People's Liberation Army 72506 Troops, Shijiazhuang 050000, China)
+
+Abstract: In recent years, there have been significant developments in the field of Unmanned Surface Vehicles (USVs), with a notable increase in the number of applications in both military and civilian contexts. Equipped with radar and optical systems, USVs are designed to markedly enhance detection capabilities. While radars are capable of determining target distance and bearing in all weather conditions, they are limited in their ability to classify targets. In contrast, optical systems have strong colour perception and classification abilities, with angular resolution comparable to that of lidar systems. However, their ranging capabilities are limited, and they are susceptible to instability in adverse weather conditions. The fusion of radar and optical systems, by leveraging their complementary advantages, effectively augments the detection capabilities of USVs.
+
+Radar-optical fusion methods can be broadly categorised into two primary approaches: the linkage method and the matrix transformation method. The linkage method entails the rotation of the optical servo in accordance with the azimuth and elevation angles of radar-detected targets, thus enabling the optical system to capture target images. Subsequently, the data is transmitted to the data centre, where it is analysed and decisions are made by the relevant personnel. Although this method is particularly focused on angular transformation and is effective in scenarios with fewer, unobstructed targets, it is unable to accurately detect multiple targets simultaneously. In contrast, the matrix transformation method unifies radar and optical information within a single coordinate system through the application of

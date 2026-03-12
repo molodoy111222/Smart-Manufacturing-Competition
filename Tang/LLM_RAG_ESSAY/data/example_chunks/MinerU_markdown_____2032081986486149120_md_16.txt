@@ -1,0 +1,47 @@
+# 3 仿真实验
+
+本文选取3艘无人艇组成编队系统对本文提出的时间同步收敛编队控制方法进行仿真验证. 无人艇模型参数设置为[25]： $M_{i} = \mathrm{diag}\{200,250,80\}$ ， $D_{i} = \mathrm{diag}\{70,100,50\}$
+
+3 艘无人艇间的通信关系如图 2 所示, 连接矩阵 $A$ 和拉普拉斯矩阵 $L$ 可写为:
+
+$$
+A = \left[ \begin{array}{c c c} 0 & 0 & 0 \\ 1 & 0 & 1 \\ 1 & 1 & 0 \end{array} \right]
+$$
+
+$$
+L = \left[ \begin{array}{c c c} 0 & 0 & 0 \\ - 1 & 2 & - 1 \\ - 1 & - 1 & 2 \end{array} \right]
+$$
+
+进一步, 可得有向拉普拉斯矩阵:
+
+![image](https://cdn-mineru.openxlab.org.cn/result/2026-03-12/9ac197f4-4f54-41a8-a31e-1f361b0c9dc7/59077ecc07a433ac923e3d422abd43dcac7d229fcae374f96b4a019c18403641.jpg)
+
+图2 无人艇间的通信关系
+
+Fig.2 The communication relationship of unmanned surface vehicles
+
+$$
+\iota = \left[ \begin{array}{c c c} 0 & 0 & 0 \\ - \frac {1}{2} & 1 & - \frac {1}{2} \\ - \frac {1}{2} & - \frac {1}{2} & 1 \end{array} \right]
+$$
+
+领航者、跟随者1和跟随者2的初始位置和艏向角分别为 $\eta_{L} = [0;0;0]$ 、 $\eta_{1} = [0;30;\pi /4]$ 和 $\eta_{2} = [0; -30;\pi /3]$ .无人艇相对位置分别为 $E_{1L} = [0;20;0]$ 、 $E_{12} = [0;40;0]$ 、 $E_{2L} = [0; -20;0]$ 和 $E_{21} = [0; -40;0]$ .不失一般性，系统不确定性选取为[22]： $\Delta D\cdot \nu =$ $[0.3uv^2 +0.4v^2 r;0.1uv;0.2ur^2 +0.3urv^3 ]$ ，外部干扰选取为：
+
+$$
+\tau_ {w i} = \left[ \begin{array}{l} 5 0 \sin (0. 0 2 t) \cos (t) \\ 5 0 \sin (0. 0 3 t) \cos (0. 8 t) \\ 5 0 \sin (0. 0 3 t) \cos (0. 8 t) \end{array} \right]
+$$
+
+设置领航者的期望轨迹为 $U$ 型曲线：当 $t \leq t_1$ 时， $x(t) = 2t, y(t) = 0$ ；当 $t_1 \leq t \leq t_2$ 时：
+
+$$
+\left\{ \begin{array}{l} x (t) = 2 t _ {1} + 1 5 0 \sin \left(\frac {2}{1 5 0} (t - t _ {1})\right) \\ y (t) = 1 5 0 - 1 5 0 \cos \left(\frac {2}{1 5 0} (t - t _ {1})\right) \end{array} \right.
+$$
+
+对本文提出的无人艇编队控制方法仿真验证如图3～8所示. 图3为3艘在北-东坐标系下无人艇编队运动曲线, 2艘跟随无人艇由初始状态在时间同步收敛编队控制器作用下, 很快达到期望的编队队形, 到达 $U$ 型曲线的圆弧段时产生的交叉现象, 是因为领航者与跟随者间的相对距离 $E_{ij}$ 是在北-东坐标系下定义的. 图4为各无人艇运动速度变化曲线, 可以看出, 各无人艇的纵向速度稳定在 $2 \mathrm{~m} / \mathrm{s}$ , 横向速度为 $0 \mathrm{~m} / \mathrm{s}$ , 躇摇角速度在直线运动时为 $0 \mathrm{rad} / \mathrm{s}$ , 曲线运动阶段经过短暂调整后, 各艇的角
+
+![image](https://cdn-mineru.openxlab.org.cn/result/2026-03-12/9ac197f4-4f54-41a8-a31e-1f361b0c9dc7/197e85d266a75cd46499ce2e6c6925767b8bf25ee2cee0da5dcb91b5629354a5.jpg)
+
+图3 北-东坐标系下编队运动曲线
+
+Fig.3 Formation moving curve in the north-east frame
+
+![image](https://cdn-mineru.openxlab.org.cn/result

@@ -1,0 +1,43 @@
+# 4 仿真验证
+
+仿真基于Python编程语言，在tensorflow框架下执行并验证。在DRL中，每次的奖励值是衡量训练效果的重要指标，图7为改进DDPG算法与DDPG算法训练1500次的奖励回报对比结果。由图7可见，改进后的DDPG算法显著缩减训练时间，且收敛迅速，后期网络表现更稳定。
+
+![image](https://cdn-mineru.openxlab.org.cn/result/2026-03-12/13218257-fccb-4f22-b571-da3df462b99d/d23e25e20dcac40bc49096a69407b68d7063cf9ddaee30fdc643c1f3b538b814.jpg)
+
+图7改进DDPG与DDPG算法奖励收敛曲线
+
+Fig. 7 Reward convergence curve of improved DDPG and DDPG
+
+上述训练完成后，保存DDPG中使奖励函数达到最大的Actor网络参数，将其应用于轨迹跟踪仿真。本文以要求USV沿着理想的直线路径航行为例，初始航向与该路径平行。为了验证改进DDPG智能参数匹配器抗干扰性和航行稳定性，在横向力和回转力矩允许范围内，同时加入 $[-0.2\times 10^{3},0.2\times 10^{3}]$ 的设计干扰，包括横向干扰力（单位N)和转瓣干扰力矩(单位 $\mathrm{N}\cdot \mathrm{m}$ )，如图8所示。
+
+![image](https://cdn-mineru.openxlab.org.cn/result/2026-03-12/13218257-fccb-4f22-b571-da3df462b99d/041c15f706d857542102d066c2cfd815d235bd87856c7bb22a03d203278bce21.jpg)
+
+(a)横向干扰力
+
+![image](https://cdn-mineru.openxlab.org.cn/result/2026-03-12/13218257-fccb-4f22-b571-da3df462b99d/c32164e33ef4b06af0d5d9e35115ab35e89e1ec9168fb390f26ebeb639a329f6.jpg)
+
+(b) 转瓣干扰力矩
+
+图8 设计干扰
+
+Fig. 8 Design interference
+
+仿真时，预设期望轨迹为点(20,20)到点(160,20)的线段。USV从(0,0)出发，初始航向角为 $0^{\circ}$ ，初始纵向速度 $u = 1.242\mathrm{m / s}$ ，横向速度为 $0\mathrm{m / s}$ ，可视距离 $\Delta$ 取两倍船长， $K_{\mathrm{p}}$ 范围为 $[-0.50,0.50]$ ， $K_{\mathrm{d}}$ 范围为 $[-50,50]$ ，最大舵角范围为 $[-35^{\circ},35^{\circ}]$ ，最大打舵速度为 $16.667(\circ) / \mathrm{s}$ 。最大时间步设为1750步，时间步间隔 $0.1\mathrm{s}$ 。当USV距离终点小于 $1\mathrm{m}$ 时仿真结束。改进DDPG参数器输出的控制参数如图9所示。
+
+将改进DDPG智能参数器与DDPG智能参数器、自适应PID控制器做对比。跟踪轨迹对比曲线如图10所示。USV航行速度、角速度曲线如图11所示。
+
+由图10可知，在扰动情况下，3种控制器都较好地完成了轨迹跟踪，但改进后的参数器超调量更小，收敛速度更快，更好地完成了轨迹跟踪。由图11可以看出，与自适应控制器相比，基于DDPG算法的参数器速度量抖动更小，曲线更平滑；与DDPG算法参数器相比，改进后DDPG算
+
+![image](https://cdn-mineru.openxlab.org.cn/result/2026-03-12/13218257-fccb-4f22-b571-da3df462b99d/d1a429fcde6ff9f96fe1d027c5948e31199b2a2bd85195e436faadef98abf954.jpg)
+
+(a) $K_{\mathrm{p}}$ 曲线
+
+![image](https://cdn-mineru.openxlab.org.cn/result/2026-03-12/13218257-fccb-4f22-b571-da3df462b99d/32c0afe964ba08e68f89080b1233166f3bc54bf4db14c1624aca017ddf90452c.jpg)
+
+(b) $K_{\mathrm{d}}$ 曲线
+
+图9 $K_{\mathrm{p}}$ 和 $K_{\mathrm{d}}$ 曲线
+
+Fig. 9 $K_{\mathrm{p}}$ and $K_{\mathrm{d}}$ curves
+
+![image](https://cdn-mineru.openxlab.org.cn/result/2026-03-12/13218257-fccb-4f22-b571-da3df462b

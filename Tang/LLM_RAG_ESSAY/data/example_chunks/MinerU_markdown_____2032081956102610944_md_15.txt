@@ -1,0 +1,15 @@
+# 2.5.2 系统误差门限
+
+$k$ 时刻雷达 $\alpha$ 和相机 $\beta$ 上报同一目标(雷达探测为目标 $i$ , 相机探测为目标 $j$ ) 的航迹点间距 $R_{ij}(k)$ 经过推导可表示为[26]
+
+$$
+\begin{array}{l} R _ {i j} (k) = \left\{\left[ \hat {x} _ {\beta} ^ {j} (k) - \hat {x} _ {\alpha} ^ {i} (k) \right] ^ {2} + \left[ \hat {y} _ {\beta} ^ {j} (k) - \hat {y} _ {\alpha} ^ {i} (k) \right] ^ {2} \right\} ^ {1 / 2} = \\ \left\{2 \hat {x} _ {\alpha} ^ {i} (k) \Delta r _ {\beta} \left[ \sin \left(\theta_ {\beta} ^ {j} (k) + \Delta \theta_ {\alpha}\right) \right] - \sin \left(\theta_ {\beta} ^ {j} (k) + \Delta \theta_ {\beta}\right) + 2 \hat {x} _ {\alpha} ^ {i} (k) \Delta r _ {\alpha} \left[ \sin \left(\theta_ {\alpha} ^ {i} (k) + \Delta \theta_ {\alpha}\right) \right] - \sin \left(\theta_ {\alpha} ^ {i} (k) + \Delta \theta_ {\beta}\right) + \right. \tag {7} \\ 2 \hat {y} _ {\alpha} ^ {i} (k) \Delta r _ {\beta} \left[ \cos \left(\theta_ {\beta} ^ {j} (k) + \Delta \theta_ {\alpha}\right) \right] - \cos \left(\theta_ {\beta} ^ {j} (k) + \Delta \theta_ {\beta}\right) + 2 \hat {y} _ {\alpha} ^ {i} (k) \Delta r _ {\alpha} \left[ \cos \left(\theta_ {\alpha} ^ {i} (k) + \Delta \theta_ {\alpha}\right) \right] - \cos \left(\theta_ {\alpha} ^ {i} (k) + \Delta \theta_ {\beta}\right) + \\ 2 \left[ \hat {x} _ {\alpha} ^ {i} (k) ^ {2} + 2 \hat {y} _ {\alpha} ^ {i} (k) ^ {2} \right] \left[ 1 - \cos \left(\Delta \theta_ {\beta} - \Delta \theta_ {\alpha}\right) \right] + \Delta r _ {\alpha} ^ {2} + \Delta r _ {\beta} ^ {2} \bigg \} ^ {1 / 2} \\ \end{array}
+$$
+
+式中， $\Delta r_{\alpha}, \Delta r_{\beta}$ 为雷达和相机的位置误差， $\Delta \theta_{\alpha}, \Delta \theta_{\beta}$ 为雷达和相机的角度误差，其余值为确定值。因此根据式(7)可知，若 $R_{ij}(k)$ 取最大值 $R_{\mathrm{max}}, \Delta \theta_{\alpha}, \Delta \theta_{\beta}, \Delta r_{\alpha}, \Delta r_{\beta}$ 的值应为
+
+$$
+\Delta \theta_ {\alpha} = \Delta \theta_ {\alpha \max }, \Delta \theta_ {\beta} = \Delta \theta_ {\beta \max }, \Delta r _ {\alpha} = \Delta r _ {\alpha \max }, \Delta r _ {\beta} = - \Delta r _ {\beta \max } \tag {8}
+$$
+
+因此，采用航迹点间距的最大值 $R_{\mathrm{max}}$ 作为系统误差门限。对于 $k$ 时刻所有目标均进行上述计算，取其中最大值作为该时刻的系统误差门限。

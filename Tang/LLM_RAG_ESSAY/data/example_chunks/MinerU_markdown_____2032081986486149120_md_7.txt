@@ -1,0 +1,44 @@
+# 1.3 问题描述
+
+考虑由 $N + 1$ 艘无人艇组成的编队系统，第 $i$ 艘无人艇的运动学和动力学模型可表示为[8]：
+
+$$
+\left\{ \begin{array}{l} \dot {\eta} _ {i} = R \left(\eta_ {i} (t)\right) \nu_ {i}, \quad i = L, 1, 2, \dots , N \\ \dot {\nu} _ {i} = M _ {i} ^ {- 1} \left(- C _ {i} \left(\nu_ {i}\right) \nu_ {i} - D _ {i} \left(\nu_ {i}\right) \nu_ {i} + \tau_ {i} + \tau_ {w i}\right) \end{array} \right. \tag {6}
+$$
+
+式中， $L$ 表示领航者，1,2,, $N$ 表示 $N$ 个跟随者. $\tau_{i} = [\tau_{ui},\tau_{vi},\tau_{ri}]^{\mathrm{T}}$ 为控制输入， $\tau_{wi}$ 为风、浪和流造成的外部环境干扰， $\eta_i(t) = [x_i,y_i,\psi_i]^{\mathrm{T}}$ 表示第 $i$ 艘无人艇在大地坐标系下的北向位置、东向位置和艏向角， $\nu_{i} = [u_{i},v_{i},r_{i}]^{\mathrm{T}}$ 表示第 $i$ 艘无人艇在船体坐标系下的纵向速度、横向速度和艏摇角速度，如图1所示． $R^{\mathrm{T}}(\eta_i(t)) = R^{-1}(\eta_i(t))$ 表示从船体坐标系到北-东坐标系的无人艇编队运动曲线，且：
+
+$$
+R \left(\eta_ {i} (t)\right) = \left[ \begin{array}{c c c} \cos \psi_ {i} & - \sin \psi_ {i} & 0 \\ \sin \psi_ {i} & \cos \psi_ {i} & 0 \\ 0 & 0 & 1 \end{array} \right] \tag {7}
+$$
+
+$M_{i}\in \mathbf{R}^{3\times 1},C_{i}(\nu_{i})\in \mathbf{R}^{3\times 1},D_{i}(\nu_{i})\in \mathbf{R}^{3\times 1}$ 分别表示惯性质量矩阵，科里奥利向心力矩阵和水动力阻尼矩阵，形式如下：
+
+$$
+M _ {i} = M _ {i} ^ {\mathrm {T}} = \left[ \begin{array}{c c c} m _ {1 1 i} & 0 & 0 \\ 0 & m _ {2 2 i} & m _ {2 3 i} \\ 0 & m _ {3 2 i} & m _ {3 3 i} \end{array} \right]
+$$
+
+$$
+C _ {i} (\nu_ {i}) = \left[ \begin{array}{c c c} 0 & 0 & - m _ {2 2 i} v _ {i} \\ 0 & 0 & m _ {1 1 i} u _ {i} \\ m _ {2 2 i} v _ {i} & - m _ {1 1 i} u _ {i} & 0 \end{array} \right]
+$$
+
+$$
+D _ {i} (\nu_ {i}) = \left[ \begin{array}{c c c} d _ {1 1 i} & 0 & 0 \\ 0 & d _ {2 2 i} & d _ {2 3 i} \\ 0 & d _ {3 2 i} & d _ {3 3 i} \end{array} \right]
+$$
+
+为了方便，可将无人艇运动学模型和动力学模
+
+![image](https://cdn-mineru.openxlab.org.cn/result/2026-03-12/9ac197f4-4f54-41a8-a31e-1f361b0c9dc7/37dd472b2571da5a8e0d6475882fcb29a71d17ed6127613c7854dc1c945b2665.jpg)
+
+图1 北一东坐标系的无人艇编队运动曲线
+
+Fig.1 Unmanned surface vehicles' moving curve in the north-east frame
+
+型 (6) 转化为:
+
+$$
+M _ {i} \left(\eta_ {i} (t)\right) \ddot {\eta} _ {i} (t) + C _ {i} \left(\eta_ {i} (t), \dot {\eta} _ {i} (t)\right) \dot {\eta} _ {i} (t) +
+$$
+
+$$
+D _ {i} \left(\eta_ {i} (t), \dot {\eta} _ {i} (t)\right) \dot {\eta} _ {i} (t) = R _ {i} \left(\eta_ {i} (t)\right) \left(\tau_ {i} + \ta

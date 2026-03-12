@@ -1,0 +1,9 @@
+# 2.1 USV的运动模型
+
+动态窗口法需要对 USV 的运动轨迹进行模拟，因此需要建立 USV 的运动模型。不考虑海洋波浪和其他外力的影响，假设 USV 在某一时间段 $\Delta t$ 内作匀速直线运动，且在整个搜索过程中所处高度不变，则 USV 的运动模型如下：
+
+$$
+\left. \begin{array}{l} x (t + 1) = x (t) + v (t) \Delta t \cos [ \theta (t) ] \\ y (t + 1) = y (t) + v (t) \Delta t \sin [ \theta (t) ] \\ \theta (t + 1) = \theta (t) + \omega (t) \Delta t \end{array} \right\} \tag {7}
+$$
+
+式中： $x(t)$ 和 $y(t)$ 为 $t$ 时刻 USV 的位置坐标； $\theta(t)$ 为 $t$ 时刻 USV 的方位角； $\nu(t)$ 为 $t$ 时刻 USV 的线速度； $\omega(t)$ 为 $t$ 时刻 USV 的角速度。

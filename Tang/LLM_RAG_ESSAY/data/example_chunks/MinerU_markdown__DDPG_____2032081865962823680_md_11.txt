@@ -1,0 +1,15 @@
+mparison of heading angle change curves
+
+![image](https://cdn-mineru.openxlab.org.cn/result/2026-03-12/13218257-fccb-4f22-b571-da3df462b99d/93fd79bb47f99f497595a870137611cd3a566010efe77fb4664c61dedc38d58d.jpg)
+
+图13 舱角变化曲线对比
+
+Fig. 13 Comparison of rudder angle change curves
+
+表 1 两种控制器在扰动情况下误差数据对比表
+
+Table 1 Comparison of error data of two controllers in the case of follower disturbance
+
+<table><tr><td>控制器</td><td>稳定后横向误差均值/m</td><td>稳定后航向角偏差均值/(°)</td></tr><tr><td>改进DDPG</td><td>0.291</td><td>0.80</td></tr><tr><td>DDPG</td><td>0.425</td><td>2.08</td></tr><tr><td>自适应PID[16]</td><td>0.997</td><td>3.02</td></tr></table>
+
+向, 并保持稳定的跟踪效果, 且稳定后的平均航向角偏差小于 $1^{\circ}$ 。由图 13 可知, 当 USV 受到干扰时, 改进的参数器克服了打大舵的问题, 稳定后的舵角在 $0^{\circ}$ 附近上线波动, 最大波动角度不超过 $6^{\circ}$ , 且动舵频率也在一个合理的范围之内。

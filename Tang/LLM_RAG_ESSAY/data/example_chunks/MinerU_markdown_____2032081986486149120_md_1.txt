@@ -1,0 +1,25 @@
+# Finite Time Synchronized Formation Control of Unmanned Surface Vehicles With External Disturbances
+
+WANG Duan-Song $^{1}$ LI Dong-Yu $^{2}$ LIANG Xiao-Ling $^{3}$
+
+Abstract A finite time synchronization control framework for unmanned surface vehicles is proposed to address the issue of different convergence times of various states in finite time control. The finite time synchronization formation control method designed under this framework can cleverly achieve that all degrees of freedom errors of unmanned surface vehicles converge to an equilibrium point at the same time. Firstly, to address the issue of incompatibility between existing disturbance observers and time synchronization stabilization frameworks, a finite time synchronization disturbance observer is designed. Furthermore, utilizing the ratio persistence property, a finite time synchronous formation controller is designed, and the stability of the proposed control algorithm is demonstrated. Finally, simulation research was conducted on three unmanned surface vehicles, and the results verified the effectiveness and superiority of the proposed control algorithm. The control method proposed in this article has practical significance for the fields of navigation, aerospace, and industry that require time-synchronous control.
+
+Key words Time-synchronous control, unmanned surface vehicles, formation, finite time control, disturbance observer
+
+Citation Wang Duan-Song, Li Dong-Yu, Liang Xiao-Ling. Finite time synchronized formation control of unmanned surface vehicles with external disturbances. Acta Automatica Sinica, 2024, 50(5): 1047-1058
+
+无人艇作为由多种高技术集成的现代海洋运载装备，具有小型化、智能化和多用途等特点。无人艇编队可完成单艘艇无法完成的任务，如编队扫雷、
+
+收稿日期2023-09-04 录用日期2024-02-07
+
+Manuscript received September 4, 2023; accepted February 7, 2024
+
+国家自然科学基金 (62103028, 52301417), 皖西学院科研启动基金 (WGKQ2022050), 浙江省自然科学基金 (LGG22F030018) 资助
+
+Supported by National Natural Science Foundation of China (62103028, 52301417), Startup Fund for Distinguished Scholars of West Anhui University (WGKQ2022050), and Natural Science Foundation of Zhejiang Province (LGG22F030018)
+
+本文责编委鲁仁全
+
+Recommended by Associate Editor LU Ren-Quan
+
+1. 皖西学院电气与光电工程学院 六安 237012 2. 北京航空航天大学网络空

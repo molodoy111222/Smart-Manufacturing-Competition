@@ -1,0 +1,23 @@
+h following optimization for an underactuated USV using smoothly-convergent deep reinforcement learning[J]. IEEE Transactions on Intelligent Transportation Systems, 2021, 22(10): 6208-6220.
+
+[11] 祝亢, 黄珍, 王绪明. 基于深度强化学习的智能船舶航迹跟踪控制 [J]. 中国舰船研究, 2021, 16(1): 105-113.
+
+ZHU K, HUANG Z, WANG X M. Tracking control of intelligent ship based on deep reinforcement learning[J]. Chinese Journal of Ship Research, 2021, 16(1): 105-113
+
+(in both Chinese and English).
+
+[12] ZHAO Y J, MA Y, HU S L. USV formation and path-following control via deep reinforcement learning with random braking[J]. IEEE Transactions on Neural Networks and Learning Systems, 2021, 32(12): 5468-5478.
+
+[13] 苑光明, 冯国强, 丁承君, 等. 具有变异特征的蚁群优化 PID 的 USV 航向控制 [J]. 传感器与微系统, 2020, 39(8): 16-19.
+
+YUAN G M, FENG G Q, DING C J, et al. USV course control by ant colony optimization PID with mutation characteristics[J]. Transducer and Microsystem Technologies, 2020, 39(8): 16-19 (in Chinese).
+
+[14] ZHANG Q, DING Z Y, ZHANG M J. Adaptive self-regulation PID control of course-keeping for ships[J]. Polish Maritime Research, 2020, 27(1): 39-45.
+
+[15] LIAO Y L, JIA Z H, ZHANG W B, et al. Layered berthing method and experiment of unmanned surface vehicle based on multiple constraints analysis[J]. Applied Ocean Research, 2019, 86: 47-60.
+
+[16] ASFIHANI T, ARIF D K, SUBCHAN, et al. Comparison of LQG and adaptive PID controller for USV heading control[J]. Journal of Physics:Conference Series, 2019, 1218(1): 012058.
+
+[17] 袁鹏, 徐泓桑, 张雪飞, 等. 基于速度选择切换型视线法的无人帆船循迹航行 [J]. 中国舰船研究, 2020, 15(1): 31-37.
+
+YUAN P, XU H S, ZHANG X F, et al. Unmanned sailing boat path tracking control based on speed selection switching LOS method[J]. Chinese Journal of Ship Research, 2020, 15(1): 31-37 (in both Chinese and English).

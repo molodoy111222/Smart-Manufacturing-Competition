@@ -1,0 +1,43 @@
+转艏动态特性，相较于方法2，累积转角分别减少了 $8 . 2 6 \%$ 和 $2 9 . 0 7 \%$ ；同时，方法4的路径长度最短．仿真结果表明：提出的方法4既能消除人工势场法中的艏向突变现象，使艏向变化更加符合无人艇的转艏动态特性，也能使规划路径更为符合无人艇的航行特性
+
+为进一步验证规划路径的可行性，利用LOS引导律和PID控制器对方法2、方法3和方法4的规
+
+![image](https://cdn-mineru.openxlab.org.cn/result/2026-03-12/5526d8df-586a-4871-8955-163a6903a7e7/25cb3e98f73dca2f379d0315eff27e078f4e7ee55c4b0285a5f06a32fa8579d6.jpg)
+
+图4　多障碍物环境规划路径对比
+
+![image](https://cdn-mineru.openxlab.org.cn/result/2026-03-12/5526d8df-586a-4871-8955-163a6903a7e7/21b2d9c3c6e492060f2eb9883492a7ccb7250ff664ca45717b888dbc03319283.jpg)
+
+![image](https://cdn-mineru.openxlab.org.cn/result/2026-03-12/5526d8df-586a-4871-8955-163a6903a7e7/7e8982c356ca1cdeee9d9aeb0dd7a5993aca4a12fc0ced0aed2a1b9dd6119243.jpg)
+
+图5　多障碍物环境艏向和转艏速度变化对比
+
+表2　多障碍物环境下仿真结果对比
+
+<table><tr><td>方法</td><td>最大转角/(°)</td><td>累积转角/(°)</td><td>路径长度/m</td></tr><tr><td>1</td><td>151.65</td><td>1992.03</td><td>476</td></tr><tr><td>2</td><td>11.67</td><td>445.63</td><td>464</td></tr><tr><td>3</td><td>18.03</td><td>408.82</td><td>466</td></tr><tr><td>4</td><td>17.47</td><td>316.07</td><td>446</td></tr></table>
+
+划路径进行循迹控制仿真，由于方法1规划出的路径存在局部振荡的现象，因此不对该方法进行循迹控制仿真．船舶的初始位置为(0，10)，初始艏向
+
+为 $2 5 ^ { \circ }$ ，纵向速度为 $2 \mathrm { m / s }$ ，前向距离为 $2 0 ~ \mathrm { m }$ ，算法周期为 $2 \mathrm { ~ s ~ }$ ．PID参数 $k _ { \mathrm { p } } = 0 . 4$ ， $k _ { \mathrm { i } } = 0$ ， $k _ { \mathrm { d } } = 1 . 2$ ．仿真结果如图6和图7所示
+
+![image](https://cdn-mineru.openxlab.org.cn/result/2026-03-12/5526d8df-586a-4871-8955-163a6903a7e7/7946b2ede5d740a3ef62f26e5e6cbd8d4de37aea6927ba02534e8ce8ffa54869.jpg)
+
+（a）方法2
+
+![image](https://cdn-mineru.openxlab.org.cn/result/2026-03-12/5526d8df-586a-4871-8955-163a6903a7e7/d2dda16829363641f0b7d024a365861eda847b20ab05d51cfaadf54d6f8c8946.jpg)
+
+（b）方法3
+
+![image](https://cdn-mineru.openxlab.org.cn/result/2026-03-12/5526d8df-586a-4871-8955-163a6903a7e7/b809bfe489122d2821fb78053ac88e75f4db5d36c31d2e3c9607a43a26b3c063.jpg)
+
+（c）方法4
+
+期望路径；一循环路径.
+
+图6　路径循迹仿真结果
+
+![image](https://cdn-mineru.openxlab.org.cn/result/2026-03-12/5526d8df-586a-4871-8955-163a6903a7e7/f8d160c3c2a632b1ce402bf738e6f518ce65adf42dc559631261327ddb5eb2e7.jpg)
+
+（a)横向偏差
+
+![image](https://cdn-mineru.openxlab.org.cn/result/2026-03-12/5526d8df-586a-4871-895

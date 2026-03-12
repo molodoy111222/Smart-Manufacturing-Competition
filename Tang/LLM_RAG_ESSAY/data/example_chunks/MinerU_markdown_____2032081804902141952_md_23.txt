@@ -1,0 +1,39 @@
+task point clusters
+
+![image](https://cdn-mineru.openxlab.org.cn/result/2026-03-12/15ce5d15-0a9a-4500-9a5b-11dd5e44e941/8163516a1a23d419c9c0af02bd64b3cc5e28f5af4cda1f780fdcad9debe360e3.jpg)
+
+：无人艇起点； $\triangle$ ：目标任务点；
+
+：无人艇 $V_{1}$ ：- - - ：无人艇 $V_{2}$
+
+：无人艇 $V_{3}$ ：障碍物。
+
+图8 无搜索角约束的任务分配结果示意图
+
+Fig.8 Schematic diagram of task allocation result without search angle constraint
+
+![image](https://cdn-mineru.openxlab.org.cn/result/2026-03-12/15ce5d15-0a9a-4500-9a5b-11dd5e44e941/8c1e499b10bfdd95542245cd636463bc5eea39d52d1d060aa408070ec951aa2c.jpg)
+
+$\bullet$ ：无人艇起点； $\triangle$ ：目标任务点；
+
+：无人艇 $V_{1}$ ：- - - - 无人艇 $V_{2}$
+
+：无人艇 $V_{3}$ ：障碍物。
+
+图9有搜索角约束的任务分配结果示意图
+
+Fig.9 Schematic diagram of task allocation result with search angle constraint
+
+![image](https://cdn-mineru.openxlab.org.cn/result/2026-03-12/15ce5d15-0a9a-4500-9a5b-11dd5e44e941/f52cff07b667c1d22024a4970ca9f522f0feaa05569ad6b855e25e5dc97429c5.jpg)
+
+---：无人艇 $V_{1}$ ；----：无人艇 $V_{2}$ ：——：无人艇 $V_{3}$ 。
+
+图10有搜索角约束下各无人艇的航程代价变化图
+
+Fig. 10 Diagram of voyage cost variation of each unmanned surface vessel with search angle constraint
+
+表 5 有无搜索角约束的任务分配顺序对比
+
+Table 5 Comparison of task allocation sequences with and without search angle constraint
+
+<table><tr><td>无人艇</td><td>有/无搜索角约束</td><td>任务分配计划</td><td>转角值/rad</td></tr><tr><td rowspan="2">\(V_1\)</td><td>无</td><td>\(1\rightarrow4\rightarrow8\rightarrow9\rightarrow19\rightarrow20\rightarrow21\rightarrow28\rightarrow27\rightarrow14\rightarrow13\)</td><td>10.355</td></tr><tr><td>有</td><td>\(1\rightarrow4\rightarrow8\rightarrow9\rightarrow19\rightarrow21\rightarrow28\rightarrow27\rightarrow14\rightarrow13\rightarrow20\)</td><td>7.427</td></tr><tr><td rowspan="2">\(V_2\)</td><td>无</td><td>\(2\rightarrow5\rightarrow6\rightarrow10\rightarrow11\rightarrow12\rightarrow22\rightarrow29\rightarrow30\)</td><td>4.824</td></tr><tr><td>有</td><td>\(2\rightarrow5\rightarrow6\rightarrow10\rightarrow11\rightarrow12\rightarrow22\rightarrow29\rightarrow30\)</td><td>4.824</td></tr><tr><td rowspan="2">\(V_3\)</td><td>无</td><td>\(3\rightarrow7\rightarrow15\rightarrow16\rightarrow17\rightarrow18\rightarrow24\rightarrow23\rightarrow25\rightarrow26\)</td><td>9.849</td></tr><tr><td>有</td><td>\(3\righ

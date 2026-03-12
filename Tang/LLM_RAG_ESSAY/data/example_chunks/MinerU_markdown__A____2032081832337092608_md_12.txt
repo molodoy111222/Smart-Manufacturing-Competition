@@ -1,0 +1,9 @@
+# 1.2.4 算法框架
+
+本文提出的无人艇进港路径规划算法在子节点扩展过程中引入可行操纵模型及其对应的惩罚函数，同时使用Reeds-Shepp曲线提高搜索算法的效率。如图7所示，当混合A*搜索算法获得路径之后，通过基于优化的曲线平滑算法，使得路径曲率较为连续地变化，且远离环境障碍物。
+
+![image](https://cdn-mineru.openxlab.org.cn/result/2026-03-12/65228f96-a06a-431d-953e-8f6dcb08d502/171444996552b6d8858a596876ddf572b7bf453aafdedb5fcaa9c53757d73a5c.jpg)
+
+图7 混合A*搜索算法框架
+
+Fig. 7 The framework of hybrid A* search algorithm

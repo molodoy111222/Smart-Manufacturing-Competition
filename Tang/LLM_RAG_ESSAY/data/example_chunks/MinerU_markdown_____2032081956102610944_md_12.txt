@@ -1,0 +1,10 @@
+= 1} ^ {n} u _ {i} / n, \sum_ {i = 1} ^ {n} v _ {i} / n\right) \tag {4}
+$$
+
+以 $r_{\varepsilon}(u_0,v_0)$ 为中心，根据直线拟合所得误差角对雷达投影点 $r_{\varepsilon}(u_i,v_i)$ 进行偏转，偏转角度为 $\theta$ ，偏转公式为
+
+$$
+\left\{ \begin{array}{l} u _ {i} ^ {\prime} = \left(u _ {i} - u _ {0}\right) \cos \theta - \left(v _ {i} - v _ {0}\right) \sin \theta + u _ {0} \\ v _ {i} ^ {\prime} = \left(u _ {i} - u _ {0}\right) \sin \theta + \left(v _ {i} - v _ {0}\right) \cos \theta + v _ {0} \end{array} \right. \tag {5}
+$$
+
+将偏转得到的 $r_{\varepsilon}(u_i', v_i')$ 绘制在相机图上，获得带有雷达投影点的相机图像。
