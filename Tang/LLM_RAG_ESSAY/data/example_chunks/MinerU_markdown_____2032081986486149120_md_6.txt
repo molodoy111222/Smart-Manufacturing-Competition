@@ -1,9 +1,0 @@
-# 1.2 代数图论
-
-图 $G$ 由 $N$ 个无人艇和连接无人艇的边组成，可表示为 $G = \{V, \varepsilon\}$ ， $V = \{1, \dots, N\}$ 表示 $N$ 个无人艇，集合 $\varepsilon \subseteq V \times V$ 为连接2个节点 $i$ 和 $j$ 边组成的边集，表示2艘无人艇体间的通信关系，如果边是有方向的，则称为有向图，只能单向通信，如 $(i, j) \in \varepsilon$ 表示第 $j$ 艘无人艇可获取第 $i$ 艘无人艇的信息，反之不成立；如果边没有方向，则称为无向图。自连接是不允许的即 $(i, i) \notin \varepsilon$ 。图的邻接矩阵可定义为 $A = [a_{ij}] \in \mathbf{R}^{N \times N}$ ，如果 $(i, j) \in \varepsilon$ ，则 $a_{ij} = 1$ ；否则， $a_{ij} = 0$ [33]。
-
-定义一个入度矩阵 $D = \mathrm{diag}\{d_1,\dots ,d_n\}$ 和拉普拉斯矩阵 $L = D - A$ ， $d_{i} = \sum_{j = 1}^{N}a_{ij}$ .拉普拉斯矩阵 $L = (l_{ij})\in \mathbf{R}^{N\times N}$ 可进一步表示为 $l_{ii} = \sum_{j\neq i}a_{ij},$
-
-$$
-l _ {i j} = - a _ {i j}, i \neq j.
-$$

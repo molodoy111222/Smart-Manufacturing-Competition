@@ -1,9 +1,0 @@
-# 1.2.1 Reeds-Shepp曲线
-
-对于欠驱动无人艇, 其运动模型为
-
-$$
-\left\{ \begin{array}{l} x (t) = x (0) + \int_ {0} ^ {t} \varepsilon (\tau) \cos \phi (\tau) \mathrm {d} \tau \\ y (t) = y (0) + \int_ {0} ^ {t} \varepsilon (\tau) \sin \phi (\tau) \mathrm {d} \tau \\ \phi (t) = \phi (0) + \int_ {0} ^ {t} \eta (\tau) \mathrm {d} \tau \end{array} \right. \tag {7}
-$$
-
-式中， $\gamma (t) = [x(t),y(t),\phi (t)]$ ，为船体可行轨迹。假设无人艇能够以固定的半径转向，满足运动学约束，且能够正车和倒车，那么Reeds-Shepp曲线[19]（图2)就是连接起点和终点的最短路径。该曲线不仅能保证无人艇到达终点，而且能保证无人艇的航向在终点到达预期航向。

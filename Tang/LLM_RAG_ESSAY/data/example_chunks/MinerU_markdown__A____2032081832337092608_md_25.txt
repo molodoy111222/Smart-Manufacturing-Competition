@@ -1,9 +1,0 @@
-Technical University of Denmark, 1981.
-
-[19] LAVALLE S M. Planning algorithms[M]. New York: Cambridge University Press, 2006.
-
-[20] Baidu Apollo Team (2017). Apollo: open source autonomous driving[J/OL]. [2019-02-11]. https://github.com/ApolloAuto/apoll.
-
-[21] SNIDER J M. Automatic steering methods for autonomous automobile path tracking: CMU-RITR-09-08[R]. Pittsburgh: Robotics Institute, 2009.
-
-[22] LEE D T, DRYSDALE III R L. Generalization of Voronoi diagrams in the plane[J]. SIAM Journal on Computing, 1981, 10(1): 73-87.

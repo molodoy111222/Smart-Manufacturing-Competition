@@ -1,6 +1,0 @@
-c {\mathrm {L T} _ {j} - t _ {\text {a r r i v e}} ^ {(u , v , j)}}{\mathrm {L T} _ {j} - \mathrm {E T} _ {j}}, \quad \text {其 他} \end{array} \right. \tag {22}
-$$
-
-式中： $k_{1}$ ， $k_{2}$ 为权系数，满足 $0\leqslant k_1,k_2\leqslant 1$ 且 $k_{1} + k_{2} = 1$ ； $\mathrm{Dist}_{i,j}$ 表示从任务 $T_{i}$ 到任务 $T_{j}$ 所需要的航程值； $\mathrm{Dist}_{\mathrm{max}}$ 、 $\mathrm{Dist}_{\mathrm{min}}$ 分别表示两两任务之间转移距离的最大值和最小值； $t_{\mathrm{arrive}}^{(u,v,j)}$ 和 $t_j^{(u,v)}$ 分别为 $\mathrm{Ant}_{u,v}$ 转移至任务 $T_{j}$ 和执行任务 $T_{j}$ 的时刻（后一时刻仍处于上一个任务点）， $t_{\mathrm{arrive}}^{(u,v,j)} = t_i^{(u,v)} + \mathrm{Dist}_{i,j} / v_{u,v}$ 。
-
-由上述公式可以看出，人工蚂蚁在选择后继任务的时候，一方面，到当前任务目标飞行距离较短的任务将被优先选择；另一方面，任务时间约束裕量越小的任务将优先被选择。

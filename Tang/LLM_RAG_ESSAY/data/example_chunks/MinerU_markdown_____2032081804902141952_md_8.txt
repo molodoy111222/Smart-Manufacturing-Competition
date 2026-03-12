@@ -1,9 +1,0 @@
-# （2）总任务计划的耗时
-
-每艘无人艇最后都得到了一个任务分配计划，对于构建的整个任务计划来说，任务执行时间由执行时间最长的无人艇决定。耗时指标可以表达为
-
-$$
-G _ {2} = \frac {\operatorname* {m a x} \left\{\text {T i m e} \left(\text {P l a n} _ {1}\right) , \text {T i m e} \left(\text {P l a n} _ {2}\right) , \cdots , \text {T i m e} \left(\text {P l a n} _ {N _ {V}}\right) \right\}}{\operatorname* {m a x} \left\{\frac {L _ {\max } \left(V _ {1}\right)}{v \left(V _ {1}\right)}, \frac {L _ {\max } \left(V _ {2}\right)}{v \left(V _ {2}\right)}, \dots , \frac {L _ {\max } \left(V _ {N _ {V}}\right)}{v \left(V _ {N _ {V}}\right)} \right\}} \tag {9}
-$$
-
-式中：Time $(\mathrm{Plan}_i)(i = 1,2,\dots ,N_V)$ 表示无人艇 $V_{i}$ 完成自己的分配计划 $\mathrm{Plan}_i$ 的时间； $L_{\max}(V_i)$ 和 $\nu (V_{i})$ 分别表示无人艇 $V_{i}$ 的最大航程限制和航速大小。

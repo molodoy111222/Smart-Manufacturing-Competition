@@ -1,9 +1,0 @@
-# Path Planning for Unmanned Surface Vehicle Based on D\*DWA
-
-DUAN Qiuhui
-
-(The 10th Research Institute of China Electronic Technology Group Corporation, Chengdu 610036, China)
-
-Abstract: To solve the problem that path planning for unmanned surface vehicles in dynamic environments struggles to meet the requirements of global optimality and real-time obstacle avoidance, an algorithm that integrates the improved D* algorithm and the improved dynamic window approach is proposed, namely D*DWA. Firstly, the environmental map is modeled using a grid-based approach, and a hierarchical clustering method is employed to partition the map into regions based on the coordinates of obstacles. Then, a quantitative index vector for regional obstacle complexity is established to optimize the cost function in the D* algorithm, thereby obtaining basic information about the globally optimal path. Finally, based on the key node information in the globally optimal path, an evaluation function for the dynamic window approach is designed to quickly plan a globally optimal and smooth path. The proposed D*DWA is compared with other path planning algorithms through simulation experiment. The experimental results demonstrate that this algorithm improves the efficiency of path planning and enhances path smoothness.
-
-Key words: Unmanned surface vehicle; path planning; hierarchical clustering method; improved D* algorithm; dynamic window approach

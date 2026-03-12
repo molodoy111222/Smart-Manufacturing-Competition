@@ -1,9 +1,0 @@
-# 2.2.1 实验环境配置
-
-使用SGD优化器迭代训练，输入图像统一缩放为 $640\times 640$ 分辨率。训练过程学习率逐步下降，初始学习率为 $1.00\times 10^{-2}$ 。初始迭代次数为200，批训练规模(batch size)设置为16。实验环境如表1所示。
-
-表 1 实验环境
-
-Table 1 Experimental configuration
-
-<table><tr><td>Configuration</td><td>Parameter</td></tr><tr><td>System environment</td><td>Windows 11</td></tr><tr><td>GPU</td><td>RTX 406 0</td></tr><tr><td>Accelerated environment</td><td>CUDA 12.1</td></tr><tr><td>Libraries</td><td>PyTorch 1.11.0</td></tr><tr><td>Language</td><td>Python 3.8</td></tr></table>

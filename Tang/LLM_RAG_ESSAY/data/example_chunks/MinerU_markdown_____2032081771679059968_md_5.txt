@@ -1,5 +1,0 @@
-点之间的斥力分量； $F _ { \mathrm { r e p \_ a n g l e } }$ 为障碍物方位角的斥力分量． $F _ { \mathrm { r e p \_ o b s } }$ ， $F _ { \mathrm { r e p \_ g } }$ 和 $F _ { \mathrm { r e p \_ a n g l e } }$ 的方向如图1所示．
-
-![image](https://cdn-mineru.openxlab.org.cn/result/2026-03-12/5526d8df-586a-4871-8955-163a6903a7e7/0f973887ead7c5a6f6424872befa30dfb18ae4134f42ad20ae3a74942f4cd9e5.jpg)
-
-图1　斥力分量方向

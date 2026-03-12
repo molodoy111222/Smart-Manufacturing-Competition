@@ -1,3 +1,0 @@
-after fitting the desired path faster. [ Conclusion ] The improved algorithm greatly reduces the cost of training time, enhances the steady-state performance of the agent in the later stages of training and achieves more accurate path tracking.
-
-Key words: USV; deep reinforcement learning; intelligent control; trajectory tracking; parameter setting
