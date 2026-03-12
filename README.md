@@ -16,3 +16,7 @@ conda env create -f environment.yml
 conda env update -f environment.yml --prune
 conda activate env
 
+如果终端不能连接到github，以管理员模式启动cmd，尝试:（7890替换为自己的代理端口）
+set https_proxy=http://127.0.0.1:7890
+set http_proxy=http://127.0.0.1:7890
+curl -I https://github.com
