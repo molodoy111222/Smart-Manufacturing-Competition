@@ -1,0 +1,29 @@
+端到端控制方法［J］． 仪器仪表学报，2018，39 ( 10) :36-43．
+
+ZHANG H J，SU Z B，SU B． End to end control method of robot based on deep Q learning network［J］． Chinese Journal of Scientific Instrument，2018，39( 10) : 36-43
+
+［19］ MNIH V， KAVUKCUOGLU K， SILVER D， et al． Human-level control through deep reinforcement learning ［J］． Nature，2015，518( 7540) : 529-533．
+
+［20］ LILLICRAP T P， HUNT J J， PRITZEL A， et al． Continuous control with deep reinforcement learning． Computer Science，2016，8( 6) : 178-187．
+
+［21］ 朱美强，李明，程玉虎，等．基于拉普拉斯特征映射的启发式 Q 学习［J］． 控制与决策，2014，29( 3) : 425-430．
+
+ZHU M Q，LI M，CHENG Y H，et al． Heuristically accelerated Q-learning algorithm based on laplacianeigenmap［J］． Control and Decision，2014，29 ( 3) : 425-430．
+
+［22］ SILVER D， HUANG A， MADDISON C J， et al． Mastering the game of Go with deep neural networks and
+
+tree search［J］． Nature，2016，529( 7587) : 484-489．
+
+［23］ FANG M，GROENF C A，LI H． Collaborative multiagent reinforcement learning based on a novel coordination tree frame with dynamic partition ［J］． Engineering Applications of Artificial Intelligence，2014，27( 7) : 191-198．
+
+［24］ TAMPUU A， MATIISEN T， KODELJA D， et al． Multiagent cooperation and competition with deep reinforcement learning ［J］． PLoS ONE， 12 ( 4 ) : e0172395．
+
+［25］ ADOLFO P，WEN Y，ALBERTO S． Position /force control of robot manipulators using reinforcement lear-ning［J］． The Industrial Robot，2019，46( 2) : 267-280．
+
+26］ 徐继宁，曾杰． 基于深度强化算法的机器人动态目标点跟随研究［J］．计算机科学，2019，46( S2) : 94-97．XU J N，ZENG J． Dynamic target following based onreinforcement learning of robot-car ［J ］． ComputerScience，2019，46( S2) : 94-97．
+
+27］ 张浩杰，苏治宝，苏波．基于深度 Q 网络学习的机器人端到端控制方法［J］．仪器仪表学报，2018，39( 10) :36-43．ZHANG H J，SU ZH B，SU B． End to end controlmethod for mobile robots based on deep Q network［J］．Chinese Journal of Scientific Instrument，2018，39( 10) :36-43．
+
+［28］ KAR S，MOUAJM F，POOR H V． QD-Learning: a collaborative distributed strategy for multi-agent reinforcement learning through consensus plus innovations［J］． IEEE Transactions on Signal Processing，2013， 61( 7) : 1848-1862．
+
+［29］ STPHANE L，BENOIT M，PABLO M． Neural network based reinforcement learning for audio-visual gaze control in human-robot interaction ［J］． Pattern Recognition Letter

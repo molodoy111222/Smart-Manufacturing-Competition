@@ -1,0 +1,27 @@
+1
+
+[100] Lu Z Y, Wang N, Yang C G. A constrained DMPs framework for
+
+robot skills learning and generalization from human demonstrations. IEEE/ASME Trans Mechatron, 7022, PP(99): 1
+
+[101] Arulkumaran K, Deisenroth M P, Brundage M, et al. Deep reinforcement learning: A brief survey. IEEE Signal Process Mag, 2017, 34(6): 26
+
+[102] Pastor P, Kalakrishnan M, Chitta S, et al. Skill learning and task outcome prediction for manipulation // 2011 IEEE International Conference on Robotics and Automation. Shanghai, 2011: 3828
+
+[103] Kormushev P, Calinon S, Caldwell D G. Robot motor skill coordination with EM-based Reinforcement Learning // 2010 IEEE/RSJ International Conference on Intelligent Robots and Systems. Taipei, 2010: 3232
+
+[104] Kormushev P, Calinon S, Saegusa R, et al. Learning the skill of archery by a humanoid robot iCub // 2010 10th IEEE-RAS International Conference on Humanoid Robots. Nashville, 2010: 417
+
+[105] Rosenstein M T, Barto A G, van Emmerik R E A. Learning at the level of synergies for a robot weightlifter. Robotics Auton Syst, 2006, 54(8): 706
+
+[106] Abbeel P, Ng A Y. Apprenticeship learning via inverse reinforcement learning // Proceedings of the Twenty-First International Conference on Machine Learning. Banff, 2004: 1
+
+[107] Ziebart B D, Maas A L, Bagnell J A, et al. Maximum entropy inverse reinforcement learning // Proceedings of the Twenty-Third AAAI Conference on Artificial Intelligence. Chicago, 2008: 1433
+
+[108] Levine S, Popovic Z, Koltun V. Feature construction for inverse reinforcement learning // 2010 Conference and Workshop on Neural Information Processing Systems. Vancouver, 2010, 23: 1342
+
+[109] Ratliff N, Bradley D, Bagnell J A, et al. Boosting structured prediction for imitation learning // 2006 Conference of the Proceedings International on Neural Information Processing Systems. Vancouver, 2006: 1153
+
+[110] Krishnan S, Garg A, Liaw R, et al. SWIRL: A sequential windowed inverse reinforcement learning algorithm for robot tasks with delayed rewards. Int J Robotics Res, 2019, 38(2-3): 126
+
+[111] Ho J, Ermon S. Generative adversarial imitation learning // 30th Conference on Neural Information Processing Systems (NIPS 2016). Barcelona, 2

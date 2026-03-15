@@ -1,0 +1,27 @@
+# 2.2.1 人体控制策略感知
+
+本节使用GPR拟合人体控制策略，训练集记为 $X = [s_i \quad v_{H,i}]_{i=1,\dots,N}$ ，其中 $N$ 为数据集的大小， $\pmb{s}_i$ 表示球杆系统的状态，作为GPR的特征， $\pmb{v}_{H,i} = [v_{H,x,i} \quad v_{H,z,i}]$ 表示长杆人控制端的速度，作为GPR标签，如图1所示.
+
+高斯过程的先验均值函数理论上可以随意选择，本文选取高斯过程的先验均值函数为0，即 $m(x) = 0$ 。真正对GPR的预测效果起较大影响的是高斯过程的先验协方差函数。GPR利用核函数来构建先验协方差函数，考虑到平滑性，本文使用高斯核函数：
+
+$$
+k \left(\boldsymbol {x}, \boldsymbol {x} ^ {\prime}\right) = \sigma_ {f} ^ {2} \exp \left[ - \frac {1}{2} \left(\boldsymbol {x} - \boldsymbol {x} ^ {\prime}\right) ^ {\mathrm {T}} W ^ {- 1} \left(\boldsymbol {x} - \boldsymbol {x} ^ {\prime}\right) \right] \tag {5}
+$$
+
+因此, GPR 的超参为 $\sigma_{f}$ 以及核协方差矩阵 $\mathbf{W}$ . 这些超参可以在训练集上通过最小化边缘似然来优化.
+
+对一个测试样本 $\pmb{x} = \pmb{s}^{*}$ 以及训练集 $X$ ，记“测试-测试协方差”、“测试-训练协方差”以及“训练-训练协方差”分别为 $K(\pmb{x},\pmb{x})_{1\times 1}$ 、 $K(\pmb{x},X)_{1\times N}$ 和 $K(X,X)_{N\times N}$ ，其中 $K(\pmb{x},X)_{1j} = k(\pmb{s}^{*},\pmb{s}_{j})$ 。GPR的输出为一个高斯分布，其均值和协方差表示为：
+
+$$
+\boldsymbol {v} _ {H} ^ {*} = K (\boldsymbol {x}, X) (K (X, X) + \sigma^ {2} I) ^ {- 1} V \tag {6}
+$$
+
+$$
+\Sigma^ {*} = K (\boldsymbol {x}, \boldsymbol {x}) + \sigma^ {2} I -
+$$
+
+$$
+K (\boldsymbol {x}, X) (K (X, X) + \sigma^ {2} I) ^ {- 1} K ^ {\mathrm {T}} (\boldsymbol {x}, X) \tag {7}
+$$
+
+式中， $V = [v_{H,1},\dots ,v_{H,N}]^{\mathrm{T}}$ ， $\sigma^2$ 表示数据集的测量方差，同样可以作为超参被优化

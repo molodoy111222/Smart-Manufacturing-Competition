@@ -1,0 +1,15 @@
+# Assembly sequence planning based on deep reinforcement learning
+
+ZHAO Ming-hui $^{1}$ , ZHANG Xue-bo $^{1\dagger}$ , GUO Xian $^{1}$ , OU Yong-sheng $^{2}$
+
+(1. Institute of Robotics and Automatic Information System, College of Artificial Intelligence,
+
+Tianjin Key Laboratory of Intelligent Robotics, Nankai University, Tianjin 300350, China;
+
+2. Shenzhen Institutes of Advanced Technology, Chinese Academy of Sciences, Shenzhen Guangdong 518055, China)
+
+Abstract: In order to solve the sequence planning problem of complex assembly models and improve the flexibility of the algorithm to any initial state, this paper proposes an integrated bi-directional assembly sequence planning method BAsPW-DQN. Aiming at the complex assembly model, a bi-directional assembly sequence planning method including forward assembly and wrong part disassembly process is proposed, on this basis, curriculum learning and transfer learning methods are introduced to improve the training efficiency and assembly capabilities of the integrated assembly sequence planning method. And a training platform is developed, which combines the physical simulator Gazebo and deep network framework TensorFlow. The test results show that the bi-directional network can complete the assembly tasks of general assembly in any initial state (such as none-assembly, partial assembly and misassembly) in a few steps demonstrating the effectiveness and flexibility of the proposed method.
+
+Key words: intelligent assembly; assembly sequence planning; deep reinforcement learning; Gazebo
+
+Citation: ZHAO Minghui, ZHANG Xuebo, GUO Xian, et al. Assembly sequence planning based on deep reinforcement learning. Control Theory & Applications, 2021, 38(12): 1901 - 1910

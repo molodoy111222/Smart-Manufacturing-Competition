@@ -1,0 +1,25 @@
+# References
+
+1 Amirshirzad N, Kumru A, Oztop E. Human adaptation to human-robot shared control. IEEE Transactions on Human-Machine Systems, 2019, 49(2): 126-136
+
+2 Wojtara Y, Murayama H, Howard M, Shimoda S, Sakai S, Fujimoto H, et al. Human-robot collaboration in precise posi
+
+tioning of a three-dimensional object. Automatica, 2009, 45(2): 333-342
+
+3 Dumora J, Geffard F, Bidard C, Brouillet T, Fraisse P. Experimental study on haptic communication of a human in a shared human-robot collaborative task. In: Proceedings of the 2012 IEEE/RSJ International Conference on Intelligent Robots and Systems. Vilamoura, Portugal: IEEE, 2012. 5137-5144
+
+4 Karayiannidis Y, Smith C, Kragic D. Mapping human intentions to robot motions via physical interaction through a jointly-held object. In: Proceedings of the 23rd IEEE International Symposium on Robot and Human Interactive Communication. Edinburgh, UK: IEEE, 2014. 391-397
+
+5 Karayiannidis Y, Smith C, Vina F E, Kragic D. Online kinematics estimation for active human-robot manipulation of jointly held objects. In: Proceedings of the 2013 IEEE/RSJ International Conference on Intelligent Robots and Systems. Tokyo, Japan: IEEE, 2013. 4872-4878
+
+6 Burdet E, Milner T E. Quantization of human motions and learning of accurate movements. Biological Cybernetics, 1998, 78(4): 307-318
+
+7 Maeda Y, Hara T, Arai T. Human-robot cooperative manipulation with motion estimation. In: Proceedings of the 2001 IEEE/RSJ International Conference on Intelligent Robots and Systems. Maui, USA: IEEE, 2001. 2240-2245
+
+8 Corteville B, Aertbelien E, Bruyninckx H, Schutter J D, Brussel H V. Human-inspired robot assistant for fast point-to-point movements. In: Proceedings of the 2007 IEEE International Conference on Robotics and Automation. Roma, Italy: IEEE, 2007. 3639-3644
+
+9 Miossec S, Kheddar A. Human motion in cooperative tasks: Moving object case study. In: Proceedings of the 2009 IEEE International Conference on Robotics and Biomimetics. Bangkok, Thailand: IEEE, 2009. 1509-1514
+
+10 Sheng W H, Thobbi A, Gu Y. An integrated framework for human-robot collaborative manipulation. IEEE Transactions on Cybernetics, 2015, 45(10): 2030-2041
+
+11 Thobbi A, Gu Y,

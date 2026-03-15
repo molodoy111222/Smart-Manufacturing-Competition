@@ -1,0 +1,19 @@
+80a9d5b13c75e560c2c27d4229.jpg)
+
+(d) 多区域 1
+
+![image](https://cdn-mineru.openxlab.org.cn/result/2026-03-13/10132f0b-590f-4f86-ba78-a6e690255c72/ca8ec9571f25800c6aa5a9d696c5611761ff6e5eadef071b5699f75c5d9123fe.jpg)
+
+(e)多区域2
+
+图8 测试环境
+
+Fig.8 Test environment
+
+异步优势演员评论(A3C)方法[24]优化参数， $\varepsilon$ 在探索环境的前 $10^{6}$ 步由1线性降低到0.1，并固定为0.1，学习率从 $[10^{-4}, 5 \times 10^{-3}]$ 区间内按对数均匀分布取样，折扣因子 $\gamma = 0.99$ 。机器人学习导航的过程主要以奖励分值-时间（ $S-t$ ）图呈现，奖励为 $1 \mathrm{~h}$ 内（虚拟时间）机器人所获奖励与完成回合数的平均值，每个回合机器人执行4500步动作。
+
+表 1 神经网络参数
+
+Tab. 1 Neural network parameters
+
+<table><tr><td>网络部分</td><td>动作选取</td><td>奖励预测</td></tr><tr><td>卷积层1</td><td>16,8,4</td><td>16,8,4</td></tr><tr><td>卷积层2</td><td>32,4,2</td><td>32,4,2</td></tr><tr><td>全连接层</td><td>256</td><td>128</td></tr><tr><td>LSTM</td><td>256</td><td>无</td></tr></table>

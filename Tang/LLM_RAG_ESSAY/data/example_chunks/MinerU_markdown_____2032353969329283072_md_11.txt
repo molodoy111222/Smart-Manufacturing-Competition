@@ -1,0 +1,41 @@
+# 4.2 单纯拆卸仿真结果及分析
+
+对于难度一的任务, 给定 400 种不合理构型, 每次的初始状态从中随机选择, 要求智能体可以在 7 步内完成拆卸任务得到合理构型. 下面给出难度一的拆卸
+
+任务仿真结果图，由图8损失函数下降曲线可以看出，经过训练，网络预测的值函数与目标的误差趋近于零，并且由图9成功率曲线可以看出，7步内完成任务的成功率从初始的 $42\%$ 增长至 $96\%$ ，并稳定在 $90\%$ 以上.
+
+![image](https://cdn-mineru.openxlab.org.cn/result/2026-03-13/17f914d1-e5b3-4c9e-bc32-75f815b5bc73/7d02579f5eeb8b59dd9b7415155a4ec4f1b555553614095c6eac2282400b8abd.jpg)
+
+图8难度1仿真损失函数图
+
+Fig. 8 Loss function curve of Difficulty 1
+
+![image](https://cdn-mineru.openxlab.org.cn/result/2026-03-13/17f914d1-e5b3-4c9e-bc32-75f815b5bc73/2ed0bf781cb530448ba87b53949200568982dbd8cd000913135bdc4c8f90a4eb.jpg)
+
+图9难度1仿真成功率曲线
+
+Fig. 9 Success rate of Difficulty 1
+
+由于难度2任务的装配序列更加复杂，所以给定1200种不合理构型，每次的初始状态从中随机选择，也要求智能体可以在7步内完成拆卸任务得到合理构型。如图10所示为难度2在7步内完成拆卸任务的成功率曲线，可以看出，7步内的成功率从初始的 $76\%$ 可增长至 $100\%$ 。并在此基础上进行5步内完成任务的训练，由图11可看出成功率从初始的 $64\%$ 增长至最高 $97\%$ 并可以稳定在 $95\%$ 以上，证明了单纯拆卸序列规划方法的可行性及有效性。
+
+图12给出两个单纯拆卸任务的序列实例。实例中最左边为初始的错误构型，最右边为拆卸后得到的合理构型。实例1中由于左右两边零件的遮挡，导致中间的零件无法正确安装，经过训练后的网络可以准确找到引起当前问题的零件，通过拆卸掉这两个零件，从而得到一个合理的装配状态。实例2中由于其它零件的错误安装顺序，导致应当安装在最中间的零件无法安装，由图12中的红色框可以看出，网络能够正确拆
+
+卸顺序错误的零件, 从而使得后续的零件可以在当前构型下继续安装以完成装配任务.
+
+![image](https://cdn-mineru.openxlab.org.cn/result/2026-03-13/17f914d1-e5b3-4c9e-bc32-75f815b5bc73/6f53d4f39fcff9ccc4da6409d7ba53e98bd7c2961a3a421dd9492507e3b2218d.jpg)
+
+图10难度2在7步内完成任务成功率曲线
+
+Fig. 10 Experimental results of Difficulty 2 in 7 steps
+
+![image](https://cdn-mineru.openxlab.org.cn/result/2026-03-13/17f914d1-e5b3-4c9e-bc32-75f815b5bc73/5170e0b98a26e873ce166ae180ec04c6f46c95a8eebdca13507e59a0d85eb52a.jpg)
+
+图11 难度2在5步内完成任务成功率曲线
+
+Fig. 11 Experimental results of Difficulty 2 in 5 steps
+
+![image](https://cdn-mineru.openxlab.org.cn/result/2026-03-13/17f914d1-e5b3-4c9e-bc32-75f815b5bc73/8eedfcb109037b7afb12a94913b0530d0a5371e52b7d701ea2ba1ea22300f3f8.jpg)
+
+图12 两个单纯拆卸序列实例
+
+Fig. 12 Two examples of disassembly sequence

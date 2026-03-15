@@ -28,7 +28,7 @@ retrieval:
   style_context_max_chars: 5000
 
 skeleton:
-  mode: "direct"   # 可选: direct / from_raw
+  mode: "from_raw"   # 可选: direct / from_raw
 
 llm:
   base_url: "https://api.siliconflow.cn/v1"

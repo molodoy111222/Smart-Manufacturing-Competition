@@ -1,0 +1,29 @@
+es. IEEE Trans Neural Netw, 2010, 21(5): 796
+
+[24] He W, Li Z, Dong Y, et al. Design and adaptive control for an upper limb robotic exoskeleton in presence of input saturation. IEEE Trans Neural Netw Learn Syst, 2018, 30(1): 97
+
+[25] Zheng W H, Jia Y M. Adaptive tracking control for omnidirectional mobile robots with full-state constraints and input saturation. Chin J Eng, 2019, 41(9): 1176
+
+（郑文昊，贾英民.具有状态约束与输入饱和的全向移动机器人自适应跟踪控制.工程科学学报，2019,41(9):1176）
+
+[26] Spong M W. Modeling and control of elastic joint robots. J Dyn Syst Meas Control, 1987, 109(4): 310
+
+[27] Chen G R, Desages A, Julian P. Trajectory tracking and robust stability for a class of time-delayed flexible-joint robotic manipulators. Int J Control, 1997, 68(2): 259
+
+[28] Chang Y C, Wu M F. Robust tracking control for a class of flexible-joint time-delay robots using only position measurements. Int J Syst Sci, 2016, 47(14): 3336
+
+[29] Li H Y, Zhao S Y, He W, et al. Adaptive finite-time tracking control of full state constrained nonlinear systems with dead-zone. Automatica, 2019, 100: 99
+
+[30] Zhang Z K, Duan G R, Hou M Z. Robust adaptive dynamic surface control of uncertain non-linear systems with output constraints. IET Control Theory Appl, 2017, 11(1): 110
+
+[31] Kostarigka A K, Doulgeri Z, Rovithakis G A. Prescribed performance tracking for flexible joint robots with unknown dynamics and variable elasticity. Automatica, 2013, 49(5): 1137
+
+[32] Guo T, Wu X W. Backstepping control for output-constrained nonlinear systems based on nonlinear mapping. Neural Comput Appl, 2014, 25(7-8): 1665
+
+[33] Meng W C, Yang Q M, Si J, et al. Adaptive neural control of a class of output-constrained nonaffine systems. IEEE Trans Cybern, 2016, 46(1): 85
+
+[34] Wang M, Yang A L. Dynamic learning from adaptive neural control of robot manipulators with prescribed performance. IEEE Trans Syst Man Cybern:Syst, 2017, 47(8): 2244
+
+[35] Wang M, Wang C, Shi P, et al. Dynamic learning from neural control for strict-feedback systems with guaranteed predefined performance. IEEE Trans Neural Netw Learn Syst, 2016, 27(12): 2564
+
+[36] Tee K P, Ge S S, Tay E H. Barrier Lyapunov Functions for the control of output-constrained nonlinear sy

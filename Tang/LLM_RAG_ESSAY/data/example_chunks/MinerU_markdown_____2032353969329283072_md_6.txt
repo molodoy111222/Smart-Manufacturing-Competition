@@ -1,0 +1,31 @@
+or assembly model
+
+<table><tr><td>层</td><td>核</td><td>特征图</td></tr><tr><td>input</td><td>—</td><td>80×80×2</td></tr><tr><td>conv1</td><td>[8, 8, 2, 32]</td><td>20×20×32</td></tr><tr><td>pool1</td><td>[1, 2, 2, 1]</td><td>10×10×32</td></tr><tr><td>conv2</td><td>[4, 4, 32, 64]</td><td>5×5×64</td></tr><tr><td>conv3</td><td>[3, 3, 64, 64]</td><td>5×5×64</td></tr><tr><td>FC1</td><td>[5×5×64, 512]</td><td>512</td></tr><tr><td>FC2</td><td>[512, 2]</td><td>2</td></tr></table>
+
+对于马尔科夫决策过程形式化后的装配序列规划问题, 网络训练的目标是通过调整神经网络参数 $\theta$ , 最大化采样轨迹的累积回报 $J(\theta)$ :
+
+$$
+J (\theta) = E _ {s _ {0}, a _ {0}, \tau} \left[ \sum_ {k = 0} ^ {\lim } \gamma^ {k} R _ {t + k + 1} \right], \tag {3}
+$$
+
+$$
+\tau = s _ {0}, a _ {0}, r _ {0}, s _ {1}, a _ {1}, r _ {1}, \dots , \tag {4}
+$$
+
+其中: $\gamma$ 为折扣因子, $k$ 为时间步长, 序列 $\tau$ 为智能体从初始状态 $s_{0}$ 开始, 采取动作 $a$ , 得到回报 $r$ , 直至终止状态的采样轨迹.
+
+为了采样最佳动作, 本文使用了off-policy的策略方式, 以此确保在实践中有足够的探索行为, 从而可以访问状态空间中的每个状态.
+
+该训练过程基于值函数逼近的深度Q学习网络 (deep Q-learning networks, DQN)算法[27], 采用经验回放, 在采集训练数据后, 使用均匀随机抽样的方法,从经验回放池中抽取训练数据, 优化目标函数. 损失函数 $L_{i}(\theta_{i})$ 表示为
+
+$$
+L _ {i} \left(\theta_ {i}\right) = E _ {s, a \sim \rho} \left[ \left(y _ {i} - Q (s, a; \theta_ {i})\right) ^ {2} \right], \tag {5}
+$$
+
+$$
+y _ {i} = E _ {s ^ {\prime} \sim \xi} [ r + \gamma \max  _ {a ^ {\prime}} Q (s ^ {\prime}, a ^ {\prime}; \theta_ {i - 1}) | s, a ], \tag {6}
+$$
+
+其中: $\theta_{i}$ 为当前网络参数, $\rho$ 代表可能的状态动作分布, $Q(s, a)$ 为行为值函数. $y_{i}$ 是TD目标, 可看作为 $Q$ 的真值. 通过对抽取出的数据进行小批量更新的训练, 不
+
+断减小 $y_{i}$ 与网络预测值 $Q(s, a; \theta_{i})$ 之间的差值，对网络参数进行更新改进。

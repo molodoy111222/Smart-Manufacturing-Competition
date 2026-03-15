@@ -1,0 +1,25 @@
+laborate from simulation for robot-assisted dressing[J]. IEEE Robotics and Automation Letters, 2020, 5(2): 2746-2753.
+
+[61] Ghadirzadeh A, Chen X, Yin W J, et al. Human-centered collaborative robots with deep reinforcement learning[J]. IEEE Robotics and Automation Letters, 2021, 6(2): 566-571.
+
+[62] 金哲豪，刘安东，俞立. 基于GPR和深度强化学习的分层人机协作控制[J]. 自动化学报，DOI: 10.16383/j.aas.c190451. (Jin Z H, Liu A D, Yu L. Hierarchical humanrobot cooperative control based on GPR and DRL[J]. Acta Automatica Sinica, DOI: 10.16383/j.aas.c190451.)
+
+[63] Huang B, Ye M, Hu Y, et al. A multirobot cooperation framework for sewing personalized stent grafts[J]. IEEE Transactions on Industrial Informatics, 2017, 14(4): 1776-1785.
+
+[64] Bae H, Kim G, Kim J, et al. Multi-robot path planning method using reinforcement learning[J]. Applied Sciengces-basei, 2019, 9(15): 3057.
+
+[65] Semnani S, Liu H, Everett M, et al. Multi-agent motion planning for dense and dynamic environments via deep reinforcement learning[J]. IEEE Robotics and Automation Letters, 2020, 5(2): 3221-3226.
+
+[66] Semnani S H, Ruiter D, Liu H. Force-based algorithm for motion planning of large agent
+
+teams[EB/OL]. (2019-09-10)[2020-09-01]. https://arxiv.org/ftp/arxiv/papers/1909/1909.05415.pdf.
+
+[67] Freed B, Sartoretti G, Choset H. Simultaneous policy and discrete communication learning for multi-agent cooperation[J]. IEEE Robotics and Automation Letters, 2020, 5(2): 2498-2505.
+
+[68] Zhang H, Li D, He Y. Multi-robot cooperation strategy in game environment using deep reinforcement learning[C]. The IEEE International Conference on Robotics and Biomimetics. Kuala Lumpur: IEEE, 2018: 886-891.
+
+[69] Ma J, Lu H, Xiao J, et al. Multi-robot target encirclement control with collision avoidance via deep reinforcement learning[J]. Journal of Intelligent & Robotics Systems, 2020, 99(2): 371-386.
+
+[70] Wang J, Cao J, Stojmenovic M, et al. Pattern-RL: Multi-robot cooperative pattern formation via deep reinforcement learning[C]. THe 18th IEEE International Conference on Machine Learning and Applications. Boca Raton: IEEE, 2019: 210-215.
+
+[71] Lathuilière S, Massé B, Mesejo P, et al. Deep reinforcement learning for audio-visual gaze control[C]. The IEEE

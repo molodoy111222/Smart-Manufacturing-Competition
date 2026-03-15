@@ -1,0 +1,11 @@
+nd efficient collaboration between cobots and humans can be achieved, involving robotics, cognitive sciences, machine learning, artificial intelligence, philosophy, and others. HRC has been included in the key support research programs such as Smart Manufacturing 2025 and the Development Plan of New Generation Artificial Intelligence, recently becoming an important research
+
+direction in the field of intelligent robotics with a wide range of applications. This paper introduces several domestic and foreign collaborative robots and intelligent control methods of collaborative robots, including control methods based on perception information, high accuracy tracking control methods, and interaction control methods. It also discusses human intention estimation and robot skill learning methods for efficient human-robot collaboration. Finally, future directions of collaborative robots are explored.
+
+KEY WORDS collaborative robot; intelligent control; human-robot interaction; robot skill learning; human intention estimation
+
+近年来，协作机器人在高端制造、航空航天、医疗健康、社会服务等各个领域逐渐得到了应用和发展。在我国，人机协作已列入《智能制造2025》和《新一代人工智能发展规划》重点支持研究计划，并成为当前智能机器人领域的重要发展方向[1-3]。
+
+国际机器人联合会定义了4种类型的人机协作：(1)共同存在：人和机器人存在协作，但工作空间相互隔离开；(2)顺序协作：人和协作机器人共享工作空间的一部分或全部，但不同时在零件或机器上作业；(3)共同作业：协作机器人和人同时在同一零件上操作；(4)响应协作：协作机器人实时响应人的动作实现协作。当前人机协作的主要形式仍然停留在协作机器人和人共享工作空间，独立地或顺序地完成任务，实现共同存在或顺序协作。响应协作以人的运动行为为中心，使协作机器人主动协作人类完成种类复杂的操作任务，是当下人机协作领域的研究重点和未来的发展趋势。响应协作对协作机器人与人的共融性提出了较高的要求，为此，近年来围绕协作机器人的智能控制方法与人机协作技术展开了广泛的研究。
+
+本文围绕上述主题，对近年来协作机器人、协作机器人智能控制方法、人机协作技术的研究展开介绍。首先介绍常见协作机器人的基本情况；然后介绍协作机器人智能控制方法，包括视觉伺服控制、多模态融合控制、高精度跟踪控制、交互力控制等；接着介绍人机协作关键技术，包括人类意图估计和机器人技能学习技术；最后讨论协作机器人的发展方向。

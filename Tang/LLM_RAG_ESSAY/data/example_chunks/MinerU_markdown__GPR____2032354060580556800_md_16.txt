@@ -1,0 +1,37 @@
+(https://cdn-mineru.openxlab.org.cn/result/2026-03-13/ab3923c5-3e9e-40ae-a3cb-efb23e2653e1/6463db15e658f78f40a25b857e7d0a87ab5ef12b18993669df1f987f75af8c90.jpg)
+
+(b) 速度轨迹
+
+(b) Velocity trajectories
+
+![image](https://cdn-mineru.openxlab.org.cn/result/2026-03-13/ab3923c5-3e9e-40ae-a3cb-efb23e2653e1/613d23f08bef971c5a0680e3626956a7de2a9ce0b55648dfdbe0c1b0733d9954.jpg)
+
+(c) 角度轨迹
+
+(c) Angle trajectories
+
+图11 人机协作控制效果的实验验证
+
+Fig.11 The experimental validation of the HRC control
+
+量以达到快速降低误差的目的, 其并没有考虑长远的系统变化. 而基于DDPG的顶层期望控制策略的目标如式(1)所示, 是使长远的累计奖励最大化, 其考虑到了系统的长远变化, 并在快速性与稳定性之间做出权衡, 使系统不会有过大超调. 另外, 如第3.2节所述, 人的控制精度相对于数字控制器较低是很自然的. 因此, 用人机协作来提高协作任务的控制效率与精度是有必要的. 可以发现, 虽然人
+
+机协作的控制效果与期望控制策略的控制效果并不是理想情况下的完全一致，但是两者的小球位置误差与速度轨迹相差不大。单独由人作控制决策相比，人机协作明显提升了控制效率（ $t_{s, HRC} = 1.914 \mathrm{~s}$ ），验证了本文方法的高效性。
+
+进一步对比人机协作与期望控制策略之间的控制曲线可以发现，人机协作的控制曲线存在一定的抖动，这在长杆的倾角变化轨迹中尤为明显。显然，这是人体控制策略预测模型的预测误差造成的。如图12所示，可以发现虽然预测模型能较为准确地预测 $v_{H,z}$ 的变化趋势，但是对于其幅值的预测存在一定的误差，使得机器人并未完全补偿人的控制量，从而使人机协作的总控制量中仍然包含残留着的人的控制量，因此造成了长杆倾角抖动。然而，长杆倾角的抖动对球杆系统的控制目的（使小球停在目标位置处）并未造成较大的影响。
+
+![image](https://cdn-mineru.openxlab.org.cn/result/2026-03-13/ab3923c5-3e9e-40ae-a3cb-efb23e2653e1/6adad5c3be07d1c9df09f27b0951bfbb9e9f5f18fcc63053dd52f7b37df66dbc.jpg)
+
+(a) 人 $x$ 轴速度预测结果
+
+(a) Prediction result for huamnin $x$ -axis
+
+![image](https://cdn-mineru.openxlab.org.cn/result/2026-03-13/ab3923c5-3e9e-40ae-a3cb-efb23e2653e1/f1f0626ff8dddd364c20e47b4ad8fba803d451ea29dd900f4b7e860cef32fb41.jpg)
+
+(b) 人 $z$ 轴速度预测结果
+
+(b) Prediction result for huamn velocity in $z$ -axis
+
+图12 人体控制策略预测模型预测结果
+
+Fig.12 The prediction result of the human-control policy prediction model

@@ -1,0 +1,29 @@
+Human-robot collaboration based on motion intention estimation. IEEE/ASME Trans Mechatron, 2014, 19(3): 1007
+
+[79] Li Y N, Tee K P, Yan R, et al. A framework of human-robot coordination based on game theory and policy iteration. IEEE Trans Robotics, 2016, 32(6): 1408
+
+[80] Cohn D A, Ghahramani Z, Jordan M I. Active learning with statistical models. J Artif Intell Res, 1996, 4: 129
+
+[81] Calinon S, Pistillo A, Caldwell D G. Encoding the time and space constraints of a task in explicit-duration Hidden Markov Model // 2011 IEEE/RSJ International Conference on Intelligent Robots and Systems. San Francisco, 2011: 3413
+
+[82] Park D W, Kwon J, Lee K M. Robust visual tracking using autoregressive hidden Markov Model // 2012 IEEE Conference on Computer Vision and Pattern Recognition. Providence, 2012: 1964
+
+[83] Calinon S, Li Z B, Alizadeh T, et al. Statistical dynamical systems for skills acquisition in humanoids // 2012 12th IEEE-RAS International Conference on Humanoid Robots (Humanoids 2012). Osaka, 2012: 323
+
+[84] Wiest J, Höffken M, Kreßel U, et al. Probabilistic trajectory prediction with Gaussian mixture models // 2012 IEEE Intelligent Vehicles Symposium. Madrid, 2012: 141
+
+[85] Wang J M, Fleet D J, Hertzmann A. Gaussian process dynamical models for human motion. IEEE Trans Pattern Anal Mach Intell, 2008, 30(2): 283
+
+[86] Wang Y W, Sheng Y X, Wang J, et al. Optimal collision-free robot trajectory generation based on time series prediction of human motion. IEEE Robotics Autom Lett, 2018, 3(1): 226
+
+[87] Huang Z, Hasan A, Shin K, et al. Long-term pedestrian trajectory
+
+prediction using mutable intention filter and warp LSTM. IEEE Robotics Autom Lett, 2021, 6(2): 542
+
+[88] Zeng C, Yang C G, Li Q, et al. Research progress on humanrobot skill transfer. Acta Autom Sin, 2019, 45(10): 1813 (曾超, 杨辰光, 李强, 等. 人-机器人技能传递研究进展. 自动化学报, 2019, 45(10): 1813)
+
+[89] Khansari-Zadeh S M, Billard A. Learning stable nonlinear dynamical systems with Gaussian mixture models. IEEE Trans Robotics, 2011, 27(5): 943
+
+[90] Paraschos A, Daniel C, Peters J, et al. Using probabilistic movement primitives in robotics. Auton Robots, 2018, 42(3): 529
+
+[91] Rozo L, Calinon S, Caldwell D G, et al. Lear

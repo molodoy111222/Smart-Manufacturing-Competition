@@ -1,0 +1,33 @@
+# 3.4.2 目标位置实时检测
+
+本文的重点在于将深度学习和动态运动基元相结合，基于视觉实现机械臂抓取轨迹规划。因此，笔者对待检测的物体进行数据标注，建立了自己的数据集；将数据集送入Mask R-CNN网络进行训练，得到训练好的网络模型。
+
+通过 Kinect v2 深度相机的彩色摄像头读取彩色图像并作为 Mask R-CNN 的输入图像，可以得到待抓取物体以及目标位置的定位（方框），并用一个四元组 $(x, y, w, h)$ 来表征方框的位置，这 4 个参数分别表示方框左上角的 2 维坐标以及方框的宽度和高度。图 8 展示了对待抓取物体的目标检测效果，其中类别为 bottle 的物体为待抓取物体。
+
+![image](https://cdn-mineru.openxlab.org.cn/result/2026-03-13/13047955-6897-4744-b612-f6c8f05d881a/4cb93bf094c81dcfdac11eb6a0f6967063db6344526ae215b5588ab26152e825.jpg)
+
+图8目标检测效果
+
+通过目标检测得到的待抓取物体在图像中的位置以及三维点云信息，笔者可以获得其在 Kinect 坐标系下的 3 维坐标；和 3.4.1 节类似，将该坐标点转换为 Baxter 基坐标系下的坐标，并发布到 ROS 中，DMP 订阅该目标点并生成新的抓取轨迹。
+
+更改起始点（机械臂末端执行器的位置）和目标点（瓶子位置），泛化出的新的轨迹如图9所示，其中，红色圆圈表示起始点，蓝色圆圈表示目标点。机械臂抓取过程如图10所示，对于不同的目标点和起始点，新生成的轨迹
+
+仍具有与原始示教轨迹相同的运动趋势，证明模型的泛化效果有效。
+
+![image](https://cdn-mineru.openxlab.org.cn/result/2026-03-13/13047955-6897-4744-b612-f6c8f05d881a/0eb8539a5d34cf1f02f61a72bed7426005cfdce89e45bfb1e94519c09bb6e42a.jpg)
+
+图9目标检测获取的目标点泛化轨迹
+
+![image](https://cdn-mineru.openxlab.org.cn/result/2026-03-13/13047955-6897-4744-b612-f6c8f05d881a/de61092ef2dc530ca2366886a696825d97e8a3067a517c57b1480b832ac888d9.jpg)
+
+![image](https://cdn-mineru.openxlab.org.cn/result/2026-03-13/13047955-6897-4744-b612-f6c8f05d881a/7e688f30bf3f6b3b5d74f5480d595b7c6ec886cb55ff90510886c3dd831b52a5.jpg)
+
+![image](https://cdn-mineru.openxlab.org.cn/result/2026-03-13/13047955-6897-4744-b612-f6c8f05d881a/722c17781efdab12e3c9c5822584adf3e8fc9dbe6f280cd0ec032cf049f0e9e8.jpg)
+
+![image](https://cdn-mineru.openxlab.org.cn/result/2026-03-13/13047955-6897-4744-b612-f6c8f05d881a/34791d7e2e4314e3e8f9bf3eecf9823cbab24a9d3b1ccc62ea18876a8f782d5d.jpg)
+
+![image](https://cdn-mineru.openxlab.org.cn/result/2026-03-13/13047955-6897-4744-b612-f6c8f05d881a/0f738b58c3318cb2b1590683f470cfabeaef14fd9a4802dbee7289a350832464.jpg)
+
+![image](https://cdn-mineru.openxlab.org.cn/result/2026-03-13/13047955-6897-4744-b612-f6c8f05d881a/3b0b9ad4676fc71b14fa2915b36115f64f7547ce664880502a7e244d8201bf73.jpg)
+
+图10 机械臂抓取过程

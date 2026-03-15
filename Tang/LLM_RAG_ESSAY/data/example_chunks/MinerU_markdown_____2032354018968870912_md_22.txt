@@ -1,0 +1,27 @@
+rence on Machine Learning. New York: International Machine Learning Society, 2016: 1995-2003.
+
+[12] Gu S, Timothy L, Ilya S, et al. Continuous deep Q-learning with model-based acceleration[C]. The 33rd International Conference on Machine Learning. New York: International Machine Learning Society, 2016: 2829-2838.
+
+[13] John S, Sergey L, Philipp M, et al. Trust region policy optimization[C]. The 32nd International Conference on Machine Learning. Lille: International Machine Learning Society, 2015: 1889-1897.
+
+[14] Schulman J, Wolski F, Dhariwal P, et al. Proximal policy optimization Algorithms[EB/OL]. (2017-08-28) [2020-09-01]. https://arxiv.org/pdf/1707.06347.pdf.
+
+[15] Silver D, Lever G, Heess N, et al. Deterministic policy gradient algorithms[C]. The 31st International Conference on Machine Learning. Beijing: International
+
+Machine Learning Society. 2014: 387-395.
+
+[16] Timothy P L, Jonathan J H, Alexander P, et al. Continuous control with deep reinforcement learning[EB/OL]. (2019-07-05)[2020-09-01]. https://arxiv.org/pdf/1509.02971.pdf.
+
+[17] 多南讯, 吕强, 林辉灿, 等. 迈进高维连续空间: 深度强化学习在机器人领域中的应用[J]. 机器人, 2019, 41(2): 276-288.
+
+(Duo N X, Lv Q, Lin H C, et al. Step into high-dimensional and continuous action space: A survey on applications of deep reinforcement learning to robotics[J]. Robot, 2019, 41(2): 276-288.)
+
+[18] Mnih V, Adrià P B, Mehdi M, et al. Asynchronous methods for deep reinforcement learning[C]. The 33rd International Conference on Machine Learning. New York: International Machine Learning Society, 2016: 1928-1937.
+
+[19] Babaeizadeh M, Frosio I, Tyree S, et al. Reinforcement learning through asynchronous advantage actor-critic on a GPU[EB/OL]. (2017-03-02)[2020-09-01]. https://arxiv.org/pdf/1611.06256.pdf.
+
+[20] Fangyi Z, Jirgen L, Michael M, et al. Towards vision-based deep reinforcement learning for robotic motion control[EB/OL]. (2015-11-13)[2020-09-01]. https://arxiv.org/pdf/1511.03791.pdf.
+
+[21] Shariq I, Jonathan T, Thang T, et al. Toward sim-to- real directional semantic grasping[EB/OL]. (2020-03- 05)[2020-09-01]. https://arxiv.org/pdf/1909.02075.pdf.
+
+[22] Xie L H, Wang S, Markham A, et al. Towards monocular vision based obstacle avoidance through

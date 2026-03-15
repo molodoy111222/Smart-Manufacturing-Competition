@@ -1,0 +1,7 @@
+# 3. 机械臂进入抓取前的姿态调整与可视化交互
+
+在完成稳定目标锁定后，程序可依据图像轴向计算机械臂末端 $\boldsymbol { \mathsf { r Z } }$ 目标角，构造位于目标上方一定距离的姿态并调用IK逆解与 MoveJ 控制机械臂运动。
+
+当前实现明确为验证性质：代码中按键逻辑支持鼠标选择目标、锁定稳定目标、执行$\boldsymbol { \mathsf { r Z } }$ 验证、保存彩色与深度数据以及重置缓存等操作；执行阶段仅移动到 bolt 上方并按锁定轴向调整rz，不直接下抓，以便人工观察夹爪朝向与目标姿态的一致性。
+
+![image](https://cdn-mineru.openxlab.org.cn/result/2026-03-13/31cb0104-dce6-4d69-8e73-b3d7381d118c/5bd47e0e95e87ecfee30ec8dbb166540c73ae09709d6ae52da25baf6ba028dbc.jpg)

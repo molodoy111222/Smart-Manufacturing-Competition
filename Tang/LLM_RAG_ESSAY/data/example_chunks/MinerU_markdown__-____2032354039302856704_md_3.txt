@@ -1,0 +1,27 @@
+# 1 目标问题分析及建模
+
+相对单智能体强化学习，多智能体强化学习更适合
+
+多机器人协作的复杂问题，MDPs 是该类学习方法的数学模型基础。 该类多机器人强化学习结构如图1 所示。
+
+![image](https://cdn-mineru.openxlab.org.cn/result/2026-03-13/eb123e63-a5b3-4582-84be-1333cacddd04/c7cfe657600787b4a9fb3a7aa34a0165e32d5ef329bb9977ff4c606f093c2168.jpg)
+
+图 1 多机器人强化学习结构
+
+Fig．1 Multi-robot reinforcement learning structure
+
+将多机器人强化学习过程一般化为马尔可夫随机策略，可以用多元组 $M \colon < S , A ^ { i } , p ^ { i } , g ^ { i } >$ 表示， $, i = 1 , 2 , \cdots ,$ ，$n$ 。 其中， $_ { n }$ 为机器人个数; $S$ 代表环境状态集合， $\mathbf { \boldsymbol { s } } _ { t } ^ { i } \in S$ 表示第 $i$ 个机器人在 $t$ 时刻所处的状态; $A ^ { i }$ 为机器人个体可选择的动作集合， $a _ { t } ^ { i } \in A$ 表示第 $i$ 个机器人在 $t$ 时刻的动作。 多机器人联合动作集可表示为 $\boldsymbol { A } = \boldsymbol { A } ^ { 1 } \times \cdots \times \boldsymbol { A } ^ { n } , \boldsymbol { p } ^ { i }$ :$S \times A \times S \to \ { \mathfrak { b } }$ ，1］为状态转移概率函数; $g ^ { i } \colon S \times A \times S \longrightarrow$ $\pmb { R }$ 为回报函数，表示机器人个体 $i$ 在状态 $s _ { t } ^ { i }$ 执行动作 $a _ { t } ^ { i }$ 到动作 $s _ { t + 1 } ^ { i }$ 得到的立即回报。 设策略 $\pi \colon S ^ { i } \to A ^ { i }$ 为联合状态${ \vec { s } } = \left( \begin{array} { l }  s ^ { 1 } \medskip , \cdots , s ^ { n } \right) \end{array}$ 到联合动作空间 ${ \vec { \pmb { a } } } = \left( { \begin{array} { l } { a ^ { 1 } , \cdots , a ^ { n } } \end{array} } \right)$ 的一个映射，以使行为从环境中获得的累积回报值如式( 1)所示。
+
+$$
+R _ {t} ^ {i} (\pi) = r _ {t} ^ {i} + \gamma r _ {t + 1} ^ {i} + \gamma^ {2} r _ {t + 2} ^ {i} + \dots + \gamma^ {j} r _ {t + j} ^ {i} = \sum_ {j = 0} ^ {T} \gamma^ {j} r _ {t + j} ^ {i} \tag {1}
+$$
+
+式中: $\gamma \in [ 0 , 1 ]$ ］，代表折扣因子。
+
+其在策略 $\pi$ 下迭代学习规则如式( 2) 所示。
+
+$$
+\begin{array}{l} Q _ {t + 1} ^ {i} \left(\vec {\mathrm {s}} _ {t + 1}, \vec {\mathrm {a}} _ {t + 1}\right) = Q _ {t} ^ {i} \left(\vec {\mathrm {s}} _ {t}, \vec {\mathrm {a}} _ {t}\right) + \alpha \left[ \begin{array}{l} t + 1 \\ t + 1 \end{array} + \right. \\ \gamma \max  _ {a \in A ^ {\prime}} Q _ {t + 1} ^ {i} (\vec {\mathrm {s}} _ {t + 1}, \vec {\mathrm {a}} _ {t + 1}) - Q _ {t} ^ {i} (\vec {\mathrm {s}} _ {t}, \vec {\mathrm {a}} _ {t}) ] \tag {2} \\ \end{array}
+$$
+
+在复杂环境中每个机器人的感知能力有限，获得的信息往往带有局部性和不确定性。 局部信息可观测的多机器人系统构成了一个分布式马尔可夫模型。 学习过程中各智能体间的联合状态和联合动作的感知和相互影响，使得学习策略随状态、动作维数呈指数增长，容易导致信度分配

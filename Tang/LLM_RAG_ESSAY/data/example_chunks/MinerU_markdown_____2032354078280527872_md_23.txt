@@ -1,0 +1,25 @@
+an M X, Chen Z, Yao B, et al. Fast and accurate motion tracking of a linear motor system under kinematic and dynamic constraints: An integrated planning and control approach. IEEE Trans Control Syst Technol, 2021, 29(2): 804
+
+[58] Lozano R, Brogliato B. Adaptive hybrid force-position control for redundant manipulators // 29th IEEE Conference on Decision and Control. Honolulu, 1990: 1949
+
+[59] Hogan N. Impedance Control: An Approach to Manipulation // 1984 American Control Conference. San Diego, 1984: 304
+
+[60] Jung S, Hsia T C, Bonitz R G. On robust impedance force control of robot manipulators // Proceedings of International Conference on Robotics and Automation. Albuquerque, 1997: 2057
+
+[61] Xu G Z, Song A G, Li H J. Adaptive impedance control for upper-limb rehabilitation robot using evolutionary dynamic recurrent fuzzy neural network. J Intell Robotic Syst, 2011, 62(3-4): 501
+
+[62] Yang C G, Ganesh G, Haddadin S, et al. Human-like adaptation of force and impedance in stable and unstable interactions. IEEE Trans Robotics, 2011, 27(5): 918
+
+[63] Ficuciello F, Villani L, Siciliano B. Variable impedance control of redundant manipulators for intuitive human-robot physical interaction. IEEE Trans Robotics, 2015, 31(4): 850
+
+[64] Li X, Liu Y H, Yu H Y. Iterative learning impedance control for rehabilitation robots driven by series elastic actuators. Automatica, 2018, 90: 1
+
+[65] Sun T R, Peng L, Cheng L, et al. Composite learning enhanced robot impedance control. IEEE Trans Neural Netw Learn Syst, 2020, 31(3): 1052
+
+[66] Li Z J, Huang B, Ajoudani A, et al. Asymmetric bimanual control of dual-arm exoskeletons for human-cooperative manipulations. IEEE Trans Robotics, 2018, 34(1): 264
+
+[67] Li Z J, Huang B, Ye Z F, et al. Physical human-robot interaction of a robotic exoskeleton by admittance control. IEEE Trans Ind Electron, 2018, 65(12): 9614
+
+[68] Sadrfaridpour B, Wang Y. Collaborative assembly in hybrid manufacturing cells: An integrated framework for human-robot interaction. IEEE Trans Autom Sci Eng, 2018, 15(3): 1178
+
+[69] Peternel L, Tsagarakis N, Ajoudani A. A human-robot co-manipulation approach based on human sensorimotor information. IEEE Trans Neural Syst

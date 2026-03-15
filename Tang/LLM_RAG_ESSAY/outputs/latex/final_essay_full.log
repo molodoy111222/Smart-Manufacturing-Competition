@@ -1,4 +1,4 @@
-This is XeTeX, Version 3.141592653-2.6-0.999996 (TeX Live 2024) (preloaded format=xelatex 2024.8.23)  12 MAR 2026 23:07
+This is XeTeX, Version 3.141592653-2.6-0.999996 (TeX Live 2024) (preloaded format=xelatex 2024.8.23)  13 MAR 2026 17:59
 entering extended mode
  restricted \write18 enabled.
  file:line:error style messages enabled.
@@ -849,12 +849,18 @@ File: C://Users//ROG//Desktop//new//python_work//paperwork//工业大数据//fig
 File: C://Users//ROG//Desktop//new//python_work//paperwork//工业大数据//figure//页眉.png Graphic file (type bmp)
 <C://Users//ROG//Desktop//new//python_work//paperwork//工业大数据//figure//页眉.png>
  [5]
+
+LaTeX Warning: Reference `subsec:background' on page 6 undefined on input line 225.
+
 File: C://Users//ROG//Desktop//new//python_work//paperwork//工业大数据//figure//页眉.png Graphic file (type bmp)
 <C://Users//ROG//Desktop//new//python_work//paperwork//工业大数据//figure//页眉.png>
- [6]
+[6]
+
+LaTeX Warning: Reference `fig:system_model' on page 7 undefined on input line 242.
+
 File: C://Users//ROG//Desktop//new//python_work//paperwork//工业大数据//figure//页眉.png Graphic file (type bmp)
 <C://Users//ROG//Desktop//new//python_work//paperwork//工业大数据//figure//页眉.png>
- [7]
+[7]
 File: C://Users//ROG//Desktop//new//python_work//paperwork//工业大数据//figure//页眉.png Graphic file (type bmp)
 <C://Users//ROG//Desktop//new//python_work//paperwork//工业大数据//figure//页眉.png>
  [8]
@@ -882,9 +888,8 @@ File: C://Users//ROG//Desktop//new//python_work//paperwork//工业大数据//fig
 File: C://Users//ROG//Desktop//new//python_work//paperwork//工业大数据//figure//页眉.png Graphic file (type bmp)
 <C://Users//ROG//Desktop//new//python_work//paperwork//工业大数据//figure//页眉.png>
  [16]
-Overfull \hbox (9.36543pt too wide) in paragraph at lines 435--436
-\TU/SimSun(1)/m/n/12 构 造 一 个 全 局 代 价 矩 阵。|  假 设 系 统 中 有 $\OML/cmm/m/it/12 m$ \TU/SimSun(1)/m/n/12 艘 无 人 艇，|  构 成 集 合 $\OMS/cmsy/m/n/12 V \OT1/cmr/m/n/12 = \OMS/cmsy/m/n/12 f\OML/cmm/m/it/12 V[]; V[]; [] ; V[]\OMS/cmsy/m/n/12 g$\TU/SimSun(1)/m/n/12 ，|
- []
+
+LaTeX Warning: Reference `fig:system_architecture' on page 17 undefined on input line 439.
 
 File: C://Users//ROG//Desktop//new//python_work//paperwork//工业大数据//figure//页眉.png Graphic file (type bmp)
 <C://Users//ROG//Desktop//new//python_work//paperwork//工业大数据//figure//页眉.png>
@@ -898,28 +903,13 @@ File: C://Users//ROG//Desktop//new//python_work//paperwork//工业大数据//fig
 File: C://Users//ROG//Desktop//new//python_work//paperwork//工业大数据//figure//页眉.png Graphic file (type bmp)
 <C://Users//ROG//Desktop//new//python_work//paperwork//工业大数据//figure//页眉.png>
  [20]
-File: C://Users//ROG//Desktop//new//python_work//paperwork//工业大数据//figure//页眉.png Graphic file (type bmp)
-<C://Users//ROG//Desktop//new//python_work//paperwork//工业大数据//figure//页眉.png>
- [21]
-File: C://Users//ROG//Desktop//new//python_work//paperwork//工业大数据//figure//页眉.png Graphic file (type bmp)
-<C://Users//ROG//Desktop//new//python_work//paperwork//工业大数据//figure//页眉.png>
- [22]
-File: C://Users//ROG//Desktop//new//python_work//paperwork//工业大数据//figure//页眉.png Graphic file (type bmp)
-<C://Users//ROG//Desktop//new//python_work//paperwork//工业大数据//figure//页眉.png>
- [23]
-File: C://Users//ROG//Desktop//new//python_work//paperwork//工业大数据//figure//页眉.png Graphic file (type bmp)
-<C://Users//ROG//Desktop//new//python_work//paperwork//工业大数据//figure//页眉.png>
- [24]
-File: C://Users//ROG//Desktop//new//python_work//paperwork//工业大数据//figure//页眉.png Graphic file (type bmp)
-<C://Users//ROG//Desktop//new//python_work//paperwork//工业大数据//figure//页眉.png>
- [25]
 
 Package caption Warning: Unused \captionsetup[table] on input line 34.
 See the caption package documentation for explanation.
 
 File: C://Users//ROG//Desktop//new//python_work//paperwork//工业大数据//figure//页眉.png Graphic file (type bmp)
 <C://Users//ROG//Desktop//new//python_work//paperwork//工业大数据//figure//页眉.png>
-[26] (./final_essay_full.aux)
+[21] (./final_essay_full.aux)
  ***********
 LaTeX2e <2023-11-01> patch level 1
 L3 programming layer <2022/08/05>
@@ -929,18 +919,18 @@ L3 programming layer <2022/08/05>
 LaTeX Font Warning: Some font shapes were not available, defaults substituted.
 
 
-LaTeX Warning: Label(s) may have changed. Rerun to get cross-references right.
+LaTeX Warning: There were undefined references.
 
 Package rerunfilecheck Info: File `final_essay_full.out' has not changed.
-(rerunfilecheck)             Checksum: C76DEEBE802740A55476D9691732DB26;4900.
+(rerunfilecheck)             Checksum: 7131604FD19B020F72902314B161F51A;4803.
  ) 
 Here is how much of TeX's memory you used:
- 23964 strings out of 474773
- 535880 string characters out of 5761289
- 1944842 words of memory out of 5000000
- 45792 multiletter control sequences out of 15000+600000
+ 24050 strings out of 474773
+ 540955 string characters out of 5761289
+ 1945842 words of memory out of 5000000
+ 45878 multiletter control sequences out of 15000+600000
  569748 words of font info for 112 fonts, out of 8000000 for 9000
  1348 hyphenation exceptions out of 8191
- 93i,11n,97p,482b,1015s stack positions out of 10000i,1000n,20000p,200000b,200000s
+ 93i,10n,97p,543b,1015s stack positions out of 10000i,1000n,20000p,200000b,200000s
 
-Output written on final_essay_full.pdf (27 pages).
+Output written on final_essay_full.pdf (22 pages).

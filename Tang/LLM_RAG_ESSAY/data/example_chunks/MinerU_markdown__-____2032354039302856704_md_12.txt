@@ -1,0 +1,31 @@
+/td><td>200</td><td>42.2902</td><td>1.0850</td><td>65</td></tr><tr><td>25</td><td>500</td><td>200</td><td>43.8743</td><td>1.1544</td><td>69</td></tr><tr><td>30</td><td>500</td><td>200</td><td>45.7336</td><td>1.1885</td><td>83</td></tr><tr><td>40</td><td>500</td><td>200</td><td>53.1089</td><td>1.8051</td><td>138</td></tr></table>
+
+如图 7 所示，对 $N$ 分别取 5、 20、 40 时，分析比较了算法收敛性及机器人协同效率 。
+
+1) 当 $N = ~ 5$ 时，多机器人平均搜索路径长度 S珔最大，为 54. 17 个单位，时步比 $\overbar { T }$ 以及平均收敛代数$\overline { { M } }$ 也相对较大。 当 $N$ 取值逐步增大，随着加入联合搜索的机器人节点增加，协同搜索效果得到增强 。平均移动距离和时步比都相应降低 。
+
+![image](https://cdn-mineru.openxlab.org.cn/result/2026-03-13/eb123e63-a5b3-4582-84be-1333cacddd04/a45b13c30f60b0614dd236a4442ea8e4f834b20ca5e0b6941111f30120d1753e.jpg)
+
+(a)N=5
+
+![image](https://cdn-mineru.openxlab.org.cn/result/2026-03-13/eb123e63-a5b3-4582-84be-1333cacddd04/e07d54bac0a19c3ce80858fca56ba7f7ac87b65ec50516ace8674e4cf5874be6.jpg)
+
+(b)N=20
+
+![image](https://cdn-mineru.openxlab.org.cn/result/2026-03-13/eb123e63-a5b3-4582-84be-1333cacddd04/395e75ec61e44e8c7b4aceb96e9384d66992cce5510565c36457521e3f5fbc5a.jpg)
+
+(c)N=40
+
+图 7 机器人数量对协同效率及系统性能的影响
+
+Fig． 7 Influence of the number of the robots on cooperative efficiency and system performance
+
+2 ) 当 $N = ~ 2 0$ 时，本文算法所得结果最优 。 单位时 步比为 1. 085 0 。 但随着 $N$ 继续增大，在有限空间内，机器人相互耦合增强，协同触发函数交叉响应率提高，干扰增强，导致有效通信效率降低，搜索效率反而降低。 同时当 进 一 步 增 大 $N$ 时，S 则 随 着 $N$ 增大一直增加，这说明随着 $N$ 增大，时变特征群增多，多机器人所分布区间面积增大，从而导致群体间信息交互复杂，收敛路径长度增加，系统易出现不稳定。
+
+考虑到栅格图分辨率及环境设置对仿真结果影响较大。 可以通过协同触发响应函数中距离调节变量 $\eta$ 和响应阈值 $\theta _ { i k }$ 来控制机器人相互间的感知强度及敏感度，从而改变响应触发的概率和协同效率。 采用表 2 所示参数初始化系统，其中机器人个数 $N = 6 , \eta$ 分别取 0. 001，$0 . \ 0 0 5 , \ 0 . \ 0 0 8 , 0 . \ 0 1 , 0 . \ 0 5 , 0 . \ 1$ 时，用机器人的移动时间步长比和平均移动距离( 单位栅格) 来衡量搜索效率和能耗。 $\theta _ { i k } = 0 . 1$ 及0. 2的情况下，分别运行20次，仿真结果如表 4 所示 。
+
+表 4 距离调节因子 $\mathbf { \eta } ^ { \mathbf { \hat { \mathbf { \Pi } } } }$ 对算法影响分析
+
+Table 4 Influence analysis of distance adjustment factor $\pmb { \eta }$ on the algorithm
+
+<table><tr><td rowspan="2">η</td><td colspan="2">响应阈值 θik=0.1</td><td colspan="2">响应阈值 θik=0.2</td></tr><tr><td>T/s</td><td>s</td><td>T/s</td><td>s</td></tr><tr><td>0.001</td><td>2.333</td><td>55.6550</td><td>2.238</td><td>55.943</td></tr><tr><td>0.005</td><td>2

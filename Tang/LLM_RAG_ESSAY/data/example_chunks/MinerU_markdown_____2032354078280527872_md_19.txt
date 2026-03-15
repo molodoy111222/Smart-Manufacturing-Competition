@@ -1,0 +1,27 @@
+oing for textureless planar part grasping. IEEE Trans Ind Electron, 2019, 66(10): 7821
+
+[13] Prats M, Sanz P J, del Pobil A P. Vision-tactile-force integration and robot physical interaction // 2009 IEEE International Conference on Robotics and Automation. Kobe, 2009: 3975
+
+[14] Ilonen J, Bohg J, Kyrki V. Fusing visual and tactile sensing for 3-D object reconstruction while grasping // 2013 IEEE International Conference on Robotics and Automation. Karlsruhe, 2013: 3547
+
+[15] Alt N, Steinbach E. Navigation and manipulation planning using a visuo-haptic sensor on a mobile platform. IEEE Trans Instrum Meas, 2014, 63(11): 2570
+
+[16] Wang S X, Wu J J, Sun X Y, et al. 3D shape perception from monocular vision, touch, and shape priors // 2018 IEEE/RSJ International Conference on Intelligent Robots and Systems (IROS). Madrid, 2018: 1606
+
+[17] Li J H, Dong S Y, Adelson E. Slip detection with combined tactile and visual information // 2018 IEEE International Conference on Robotics and Automation (ICRA). Brisbane, 2018: 7772
+
+[18] Zheng W D, Liu H P, Sun F C. Lifelong visual-tactile cross-modal learning for robotic material perception. IEEE Trans Neural Netw Learn Syst, 2021, 32(3): 1192
+
+[19] Yu X B, He W, Li Q, et al. Human-robot co-carrying using visual and force sensing. IEEE Trans Ind Electron, 2021, 68(9): 8657
+
+[20] Karason S P, Annaswamy A M. Adaptive control in the presence of input constraints. IEEE Trans Autom Control, 1994, 39(11): 2325
+
+[21] Gao W Z, Selmic R R. Neural network control of a class of nonlinear systems with actuator saturation. IEEE Trans Neural Netw, 2006, 17(1): 147
+
+[22] Chen M, Ge S S, Ren B B. Adaptive tracking control of uncertain MIMO nonlinear systems with input constraints. Automatica, 2011, 47(3): 452
+
+[23] Chen M, Ge S S, How B V E. Robust adaptive neural network control for a class of uncertain MIMO nonlinear systems with input nonlinearities. IEEE Trans Neural Netw, 2010, 21(5): 796
+
+[24] He W, Li Z, Dong Y, et al. Design and adaptive control for an upper limb robotic exoskeleton in presence of input saturation. IEEE Trans Neural Netw Learn Syst, 2018, 30(1): 97
+
+[25] Zheng W H, Jia Y M. Adaptive tracking control for omnidirectional

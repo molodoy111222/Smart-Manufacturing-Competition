@@ -1,0 +1,31 @@
+2006, 50(4): 503 - 527.
+
+[12] WANG W, TSENG H. Complexity estimation for genetic assembly sequence planning. Journal of the Chinese Institute of Industrial Engineers, 2009, 26(1): 44 - 52.
+
+[13] CHO H. A neural network-based computational scheme for generating optimized robotic assembly sequence. Engineering Applications of Artificial Intelligence, 1995, 8(2): 129 - 145.
+
+[14] SINANOGLU C, BORKLU H R. An assembly sequence planning system for mechanical parts using neural network. Assembly Automation, 2005, 25(1): 38 - 52.
+
+[15] BENGIO Y, COURVILLE A, VINCENT P. Representation learning: A review and new perspectives. IEEE Transactions on Pattern Analysis and Machine Intelligence, 2013, 35(8): 1798 - 1828.
+
+[16] LECUN Y, BENGIO Y, HINTON G. Deep learning. Nature, 2015, 521(7553): 436 - 444.
+
+[17] ARULKUMARAN K, DEISENROTH M P, BRUNDAGE M, et al. Deep reinforcement learning: A brief survey. IEEE Signal Processing Magazine, 2017, 34(6): 26 - 38.
+
+[18] SUN P, SUN X, HAN L, et al. TStarBots: Defeating the cheating level built in AI in starcraft II in the full game. ArXiv, 2018, 1809.07193.
+
+[19] VINYALS O, EWALDS T, BARTUNOV S, et al. StarCraft II: A new challenge for reinforcement learning. ArXiv, 2017, 1708.04782.
+
+[20] SILVER D, HUANG A, MADDISON C J, et al. Mastering the game of go with deep neural networks and tree search. Nature, 2016, 529(7587): 484 - 489.
+
+[21] SILVER D, SCHRITTWIESER J, SIMONYAN K, et al. Mastering the game of go without human knowledge. Nature, 2017, 550(7676): 354 - 359.
+
+[22] QUILLEN D, JANG E, NACHUM O, et al. Deep reinforcement learning for vision based robotic grasping: A simulated comparative evaluation of off-policy methods. ArXiv: 1802.10264, 2018.
+
+[23] LI F, JIANG Q, ZHANG S, et al. Robot skill acquisition in assembly process using deep reinforcement learning. Neurocomputing, 2019, 345: 92 - 102.
+
+[24] DEGRIS T, PILARSKI P, SUTTON R S. Model-free reinforcement learning with continuous action in practice. American Control Conference. Montreal, QC, Canada: IEEE, 2012: 2177 - 2182.
+
+[25] SUTTON R S, BARTO A G. Reinforcement Learning: An Introduction. New Jersey: John Wiley & Sons Inc., 1998.
+
+[26] ZHAO M, GUO X, ZHANG X, et al. ASPW-D

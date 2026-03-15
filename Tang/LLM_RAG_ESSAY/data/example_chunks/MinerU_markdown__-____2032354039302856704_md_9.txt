@@ -1,0 +1,25 @@
+# 因此，重新定义五元组模型:
+
+多元组 $M \colon < S , A ^ { i } , p ^ { i } , g ^ { i } , f ^ { i } >$ ，其中 $f ^ { i }$ 表示响应个体响应触发函数，如式( 4) 所示，表明个体响应触发的情况下，开始对 $Q$ 值迭代计算。 定义在 $s _ { t }$ 时刻的 $Q$ 函数表达式如( 6) 所示。
+
+$$
+Q _ {t + 1} ^ {i} \left(\vec {s} _ {t}, \vec {a} _ {t}, f\right) = r _ {t} \cdot \max  _ {a _ {t}} \left\{Q _ {t + 1} ^ {i} \left(\vec {s} _ {t}, \vec {a} _ {t}, f\right) \mid \vec {a} _ {t} \in A ^ {i} \right\} \tag {6}
+$$
+
+其更新规则为如式( 7) 所示。
+
+$$
+\begin{array}{l} Q _ {t + 1} ^ {i} \left(\vec {s} _ {t + 1}, \vec {a} _ {t + 1}\right) = (1 - \alpha) Q _ {t - 1} ^ {i} \left(\vec {s} _ {t}, \vec {a} _ {t}, f\right) + \alpha \left[ \begin{array}{l} i \\ t + 1 \end{array} + \right. \\ \left. \gamma \max  _ {k} Q _ {t + 1} ^ {i} \left(\vec {s} _ {t + 1}, \vec {a} _ {t + 1}, f\right) \right] \tag {7} \\ \end{array}
+$$
+
+式中: $l$ 表示个体响应触发和当前时刻的差值。 当机器人个体没有响应触发时，将不通过式( 7) 更新 $Q$ 值，而直接选择当前状态 $Q$ 值。 当邻近机器人 $j$ 感应到协同触发函数响应时，这些个体选择学习率 $\beta$ 对目标进行学习，其中 $\beta \ : < \alpha$ 。
+
+$$
+Q _ {t + 1} ^ {i} \left(\vec {s} _ {t + 1}, \vec {a} _ {t + 1}\right) = (1 - \beta) Q _ {t - l} ^ {i} \left(\vec {s} _ {t}, \vec {a} _ {t}, f ^ {\phi}\right) +
+$$
+
+$$
+\beta \left[ _ {t + 1} ^ {i} + \gamma \max  _ {a \in A ^ {1}} Q _ {t + 1} ^ {i} \left(\vec {s} _ {t + 1}, \vec {a} _ {t + 1}, f ^ {*}\right) \right] \tag {8}
+$$
+
+触发响应强化学习算法流程如图4 所示。

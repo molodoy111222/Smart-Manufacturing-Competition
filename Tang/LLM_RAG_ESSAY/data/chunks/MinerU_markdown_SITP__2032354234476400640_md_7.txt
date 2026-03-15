@@ -1,0 +1,17 @@
+# 1. 核心应用场景定义与任务拆解
+
+选定实验室减速器机构作为典型复杂装配体，其装配过程包含顺序性、精细性和潜在的容错性要求。项目组将完整的减速器装配过程逐层拆解为一系列离散的、可定义的子任务，部分任务示意如下：
+
+<table><tr><td>TaskID</td><td>PartName</td><td>Action</td><td>Level</td><td>Count</td><td>HumanTime</td><td>RobotTime</td><td>Prerequisites</td></tr><tr><td>1a</td><td>飞盘组装</td><td>组装中间飞盘，上超细螺钉（含垫圈）</td><td>1</td><td>4</td><td>180</td><td>160</td><td></td></tr><tr><td>2a</td><td>左直角通管</td><td>组装左直角管，上超细螺钉（含垫圈）</td><td>2</td><td>2</td><td>180</td><td>160</td><td>1a</td></tr><tr><td>2b</td><td>右直角通管</td><td>组装右直角管，上超细螺钉（含垫圈）</td><td>3</td><td>2</td><td>180</td><td>160</td><td>1a</td></tr><tr><td>3a1</td><td>左转接盘1</td><td>组装左转接盘，上长粗螺钉</td><td>4</td><td>8</td><td>2</td><td>4</td><td>2a</td></tr></table>
+
+项目组将抽象任务转化为智能体可理解的状态与动作空间。部分动作空间定义如下：
+
+```ini
+[Count, HumanTime, RobotTime]
+TASK_CONFIG = {
+0: [4, 180, 160], # 1a
+1: [2, 180, 160], # 2a
+2: [2, 180, 160], # 2b
+3: [8, 2, 4], # 3a1
+4: [8, 7, 6], # 3a2
+```

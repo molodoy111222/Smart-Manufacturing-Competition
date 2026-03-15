@@ -1,0 +1,15 @@
+8]基于AC框架提出了异步优势动作评价算法(asynchronous advantage actor-critic,A3C)，使用异步梯度下降法优化DNN控制器,其架构如图6所示.A3C通过子网络复制来收集样本计算的累积
+
+梯度, 使得多个智能体实现并行训练, 且子网络的更新参数与主网络共享.
+
+![image](https://cdn-mineru.openxlab.org.cn/result/2026-03-13/786390cf-051a-4b89-947d-6d0b5cc0a2be/317ca9a1a41b7cfcba170a06bd3d5d231d6db034b4fdbb7e484f1c3520255a38.jpg)
+
+图6 A3C多线程并行架构[19]
+
+多任务执行可以使算法在计算效率和样本利用率上都有所提高，A3C通过创建多个智能体，在不同环境中异步、并行学习，提高神经网络训练的稳定性。其在行动者网络中使用多个线程并行运行，每个线程使用不同的探索策略，将样本收集的差异性最大化，以此降低数据间的相关性，并在策略的目标网络梯度中加入熵正则项，避免了过早收敛到次优策略。多线程训练使得A3C缩短了训练时间，同时其在连续运动控制问题上取得不错效果，包括赛车游戏和随机3D迷宫导航任务，是目前较为通用和成功的DRL算法。
+
+表 1 用于机器人运动控制的 DRL 算法对比
+
+<table><tr><td rowspan="2">算法</td><td rowspan="2"></td><td rowspan="2">特点</td><td rowspan="2">AC框架</td><td rowspan="2">样本利用率</td><td rowspan="2">学习速度</td><td colspan="2">应用</td><td rowspan="2">适用性</td></tr><tr><td>仿真环境</td><td>真实环境</td></tr><tr><td rowspan="4">基于值函数</td><td>DQN</td><td>经验回放</td><td>否</td><td>★★</td><td>★★</td><td>Atari Games[9]</td><td>机械臂运动控制[20]</td><td rowspan="4">离散空间任务,多用于较为单一的控制问题,如自主导航、物体抓取等</td></tr><tr><td>DoubleDQN</td><td>双Q学习</td><td>否</td><td>★★★</td><td>★★</td><td>Atari Games[10]</td><td>机器人物体抓取[21]</td></tr><tr><td>DuelingDQN</td><td>竞争网络</td><td>否</td><td>★★</td><td>★★★</td><td>Atari Games[11]</td><td>移动机器人自主避障[22]</td></tr><tr><td>NAF</td><td>优势函数</td><td>否</td><td>★★★</td><td>★★★</td><td>MuJoCoJaco机械臂控制[12]</td><td>机械臂操作控制[23]</td></tr><tr><td rowspan="4">基于策略梯度</td><td>TRPO</td><td>置信域策略优化</td><td>是</td><td>★★</td><td>★★</td><td>MuJoCo2D任务[13]</td><td>移动机器人自主导航[24]</td><td rowspan="4">连续空间任务,多用于大规模非线性控制问题,如人机协作、群体协同等</td></tr><tr><td>PPO</td><td>近端策略优化</td><td>是</td><td>★★★★</td><td>★★★</td><td>Roboschool机器人运动控制[14]</td><td>六足机器人步态控制[25]</td></tr><tr><td>DDPG</td><td>确定性策略梯度</td><td>是</td><td>★★★</td><td>★★★</td><td>MuJoCo3D任务[16]</td><td>移动机器人自主导航[26]</td></tr><tr><td>A3C</td><td>异步梯度</td><td>是</td><td>★★★★</td><td>★★★★</td><td>MuJoCoLabyrinth[18]</td><td>AUV避障及目标追踪[27]</td></tr></table>
+
+通过以上对DRL各典型算法的介绍，如表1所示，基于值函数的DRL算法主要以改进DQN结构为主，在面对高维连续控制任务时，DQN及其改进算法若将连续动作变量进一步离散化，则会导致所涉及状态和行为的维数巨大，在如此高维空间下进行策略搜索举步维艰，且现有计算资源及能力也无法应对；而基于策略梯度的DRL算法改进则集中于采用AC框架、异步方式[17]以及策略优化方式，通过直接利用DNN逼近策略，更适合于连续控制任务。显然，无论是结构优化或是算法改进，都使得算法的样本利用率和学习速度有所提高，而目前用于机器人运动控制的D

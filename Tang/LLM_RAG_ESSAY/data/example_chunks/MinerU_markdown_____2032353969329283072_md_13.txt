@@ -1,0 +1,22 @@
+end{array}
+$$
+
+图15 不同超参数损失函数曲线
+
+Fig. 15 Loss function curves of different hyperparameters
+
+紧接着将学习到的模型应用于随机初始化零件个数的情况: 对于初始零件个数随机的任意情况可以 $100\%$ 完成任务. 如双向序列规划过程实例所示, 训练好的网络对于如图16的不合理的初始装配状态, 可以快速找出应拆卸的零件(红框), 得到合理装配构型, 然后继续安装以完成装配任务.
+
+对于如图17的合理的初始装配状态，则可以快速完成任务。证明此双向网络对于任意的装配状态(包括各种合理或不合理的初始状态)均可以在较少步数内完成装配任务，验证了本文所提出的双向序列规划方法的有效性以及较高的适应能力。
+
+![image](https://cdn-mineru.openxlab.org.cn/result/2026-03-13/17f914d1-e5b3-4c9e-bc32-75f815b5bc73/3dd43064babc0aae6d67717f26e68f823d3609dac9fa0b0291670449fa7d909e.jpg)
+
+图16双向序列规划实例1
+
+Fig. 16 Bi-directional sequence Example 1
+
+![image](https://cdn-mineru.openxlab.org.cn/result/2026-03-13/17f914d1-e5b3-4c9e-bc32-75f815b5bc73/1b78fc6586aed616baa51012391afa0fb7a40d1307e164c85ffe8500e22e61f8.jpg)
+
+图17双向序列规划实例2
+
+Fig. 17 Bi-directional sequence Example 2

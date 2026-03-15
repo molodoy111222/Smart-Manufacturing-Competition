@@ -1,0 +1,33 @@
+# 参考文献：
+
+[1] 徐德. 室内移动式服务机器人的感知、定位与控制 [M]. 北京：科学出版社，2008.
+
+XU De. Perception, positioning and control of indoor mobile service robot [M]. Beijing: Science Press, 2008.
+
+[2] STEFFENACH H A, WITTER M, MOSER M B, et al. Spatial memory in the rat requires the dorsolateral band of the entorhinal cortex[J]. Neuron, 2005, 45(2): 301-313.
+
+[3] ARULKUMARAN K, DEISENROTH M, BRUND-
+
+AGE M, et al. A brief survey of deep reinforcement learning [EB/OL]. (2017-09-28) [2019-08-20]. https://arxiv.org/pdf/1708.05866.pdf.
+
+[4] MIROWSKI P, PASCANU R, VIOLA F, et al. Learning to navigate in complex environments [EB/OL]. (2017-01-13) [2019-08-13]. https://arxiv.org/pdf/1611.03673.pdf.
+
+[5] ZHU Y, MOTTAGHI P, KOLVE E, et al. Target-driven visual navigation in indoor scenes using deep reinforcement learning[C]// IEEE International Conference on Robotics and Automation. Singapore: IEEE, 2017, 3357-3364.
+
+[6] JADERBERG M, MNIH V, CZARNECKI W M, et al. Reinforcement learning with unsupervised auxiliary tasks [EB/OL]. (2016-11-16) [2019-04-20]. https://arxiv.org/pdf/1611.05397.pdf.
+
+[7] OH J, CHOCKALINGAM V, SATINDER P, et al. Control of memory, active perception, and action in apache [EB/OL]. (2016-05-30) [2019-05-07]. https://arxiv.org/pdf/1605.09128.pdf.
+
+[8] 黄健，严胜刚. 基于区域划分自适应粒子群优化的超短基线定位算法[J]. 控制与决策，2019，9(34)：2023-2030.
+
+HUANG Jian, YAN Shenggang. Ultra-short baseline positioning algorithm based on region-division adaptive particle swarm optimization[J]. Control and Decision, 2019, 9(34): 2023-2030.
+
+[9] 张俊，田慧敏. 一种基于边指针搜索及区域划分的三角剖分算法[J]. 自动化学报，2021，47(1)：100-107.
+
+ZHANG Jun, TIAN Huimin. A triangulation algorithm based on edge-pointer search and region-division[J]. Acta Automatica Sinica, 2021, 47(1): 100-107.
+
+[10] RUAN X G, REND Q, ZHU X Q, et al. Optimized data association based on Gaussian mixture model[J]. IEEE Access, 2020, 8: 2590-2598.
+
+[11] 朱续涛，何晓斌，刘悦，等.一种简易的脑片图像的半自动区域划分及细胞计数方法[J].波谱学杂志，2018，2(35)：133-140.ZHU Xutao，HE Xiaobin，LIU Yue，et al.A Convenient semi-automatic method for analyzing brain sections:Registration,segmentation and cell count-ing [J].Chinese Journal of Magnetic Resonance，2018，2(35)：133-140.
+
+[12] KULKARNI T D, SAEEDI A, GAUTAM S, et al. Deep successor reinforc

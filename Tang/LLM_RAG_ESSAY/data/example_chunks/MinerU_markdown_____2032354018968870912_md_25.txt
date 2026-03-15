@@ -1,0 +1,27 @@
+robot collision avoidance via deep reinforcement learning for navigation in complex scenarios[J]. International Journal of Robotics Research, 2020, 39(7): 856-892.
+
+[41] Shi H, Shi L, Xu M, et al. End-to-end navigation strategy
+
+with deep reinforcement learning for mobile robots[J]. IEEE Transactions on Industrial Informatics, 2020, 16(4): 2393-2402.
+
+[42] 刘亚欣, 王斯瑶, 姚玉峰, 等. 机器人抓取检测技术的研究现状[J]. 控制与决策, 2020, 35(12): 2817-2828. (Liu Y X, Wang S Y, Yao Y F, et al. Recent researches on robot autonomous grasp technology[J]. Control and Decision, 2020, 35(12): 2817-2828.)
+
+[43] Wang C, Zhang X, Zang X, et al. Feature sensing and robotic grasping of objects with uncertain information: A review[J]. Sensors, 2020, 20(13): 1-30.
+
+[44] Andrea F, Elisa T, Nicola C, et al. Robotic arm control and task training through deep reinforcement learning[EB/OL]. (2020-05-06)[2020-09-01]. https://arxiv.org/pdf/2005.02632.pdf.
+
+[45] Ahn K H, Song J B. Image preprocessing-based generalization and transfer of learning for grasping in cluttered environments[J]. International Journal of Control, Automation, and Systems, 2020, 18(9): 2306-2314.
+
+[46] He K, Gkioxari G, Dólár P, et al. Mask R-CNN[C]. The IEEE International Conference on Computer Vision. Venice: IEEE, 2017: 2980-2988.
+
+[47] Wang C, Zhang Q, Tian Q, et al. Learning mobile manipulation through deep reinforcement learning[J]. Sensors, 2020, 20(3): 1-18.
+
+[48] Tremblay J, To T, Sundaralingam B, et al. Deep object pose estimation for semantic robotic grasping of household objects[EB/OL]. (2018-09-27)[2020-09-01]. https://arxiv.org/pdf/1809.10790.pdf.
+
+[49] Du D, Zhou Q, Qi N, et al. Learning to control a free-floating space robot using deep reinforcement learning[C]. The IEEE International Conference on Unmanned Systems. Beijing: IEEE, 2019: 519-523.
+
+[50] 施群, 吕雷, 谢家骏. 可变环境下仿人机器人智能姿态控制[J]. 机械工程学报, 2020, 56(3): 64-72. (Shi Q, Lu L, Xie J J. Intelligent posture control of humanoid robot in variable environment[J]. Journal of Mechanical Engineering, 2020, 56(3): 64-72.)
+
+[51] Xi A, Chen C. Walking control of a biped robot on static and rotating platforms based on hybrid reinforcement learning[J]. IEEE Access. 2020, 8: 148411-148424.
+
+[5

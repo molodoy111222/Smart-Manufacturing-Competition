@@ -1,0 +1,28 @@
+# 2.1 顶层设计
+
+本节主要介绍如何利用DDPG设计球杆系统的期望控制策略.在此之前，必须先将球杆系统建立成马尔科夫决策模型，主要包括状态空间、动作空间和奖励函数的设计.
+
+1) 状态空间: 球杆系统的控制目的是使小球快速, 稳定地到达指定位置, 因此位置误差信号 $e$ 被用来构建状态. 另外, 据经验可知, 人在控制球杆的时候还会关注小球的速度 $\dot{x}$ 以及长杆的倾角 $\theta$ . 同时, 为了不使小球离开长杆, 小球的位置 $x$ 也被用来构建状态. 因此, 马尔科夫决策模型状态被定义为 $\boldsymbol{s} = [e x \dot{x} \theta]^{\mathrm{T}}$ .
+
+2)动作空间：本文以长杆的旋转角速度作为控制量，因此，动作被定义为 $a = \dot{\theta}$
+
+3)奖励函数：为了使小球快速，稳定地到达指定位置，本文设计的损失函数为 $c = [e\dot{x}\dot{\theta}]W_{c}[e\dot{x}\dot{\theta}]^{\mathrm{T}}$ ，其中 $W_{c}$ 为权重矩阵，令奖励函数 $r = -c.$ 另外，小球离开长杆
+
+被认为是控制失败，因此，一但检测到小球离开长杆，环境将给予一个幅值较大的损失函数并重新开始实验。
+
+DDPG算法可以用来为状态以及动作空间连续的马尔科夫决策模型寻找次优策略，主要包含Actor、Actor目标网络、Critic、Critic目标网络4个神经网络。记这4个神经网络的参数分别为 $\pmb{\theta}^{\mu}$ 、 $\pmb{\theta}^{\mu'}$ 、 $\pmb{\theta}^{Q}$ 、 $\pmb{\theta}^{Q'}$ 。Critic神经网络用来估计动作值函数 $Q(s, a)$ ，即对于马尔科夫决策模型在状态 $\pmb{s}$ 执行动作 $a$ 的价值，并利用Bellman方程来构建其损失函数：
+
+$$
+\left\{ \begin{array}{l} L \left(\boldsymbol {\theta} ^ {Q}\right) = \operatorname {E} _ {\boldsymbol {s} \sim \beta} \left[ \left(Q \left(\boldsymbol {s} _ {t}, a _ {t} \mid \boldsymbol {\theta} ^ {Q}\right) - y _ {t}\right) ^ {2} \right] \\ y _ {t} = r \left(\boldsymbol {s} _ {t}, a _ {t}\right) + \gamma Q ^ {\prime} \left(\boldsymbol {s} _ {t + 1}, \mu^ {\prime} \left(\boldsymbol {s} _ {t + 1} \mid \boldsymbol {\theta} ^ {\mu^ {\prime}}\right) \mid \boldsymbol {\theta} ^ {Q ^ {\prime}}\right) \end{array} \right. \tag {2}
+$$
+
+式中， $\beta$ 是一种随机策略，用来探索未知环境。Actor神经网络以 $s$ 作为输入，以 $a$ 作为输出，负责学习控制策略，其参数更新规则较为复杂。根据文献[25]给出的确定性策略梯度理论，Actor网络在策略 $\mu$ 下，目标函数对 $\theta^{\mu}$ 的梯度为：
+
+$$
+\begin{array}{l} \nabla \theta^ {\mu} J (\mu) = \operatorname {E} _ {\boldsymbol {s} \sim \beta} \left[ \nabla \theta^ {\mu} \mu (\boldsymbol {s} | \boldsymbol {\theta} ^ {\mu}) | _ {\boldsymbol {s} = \boldsymbol {s} _ {t}} \right. \\ \left. \bigtriangledown_ {a} Q ^ {\mu} \left(\boldsymbol {s}, a \mid \boldsymbol {\theta} ^ {Q}\right) \mid_ {\boldsymbol {s} = \boldsymbol {s} _ {t}, a = \mu \left(\boldsymbol {s} _ {t} \mid \boldsymbol {\theta} ^ {\mu}\right)} \right] \tag {3} \\ \end{array}
+$$
+
+设立目标网络是为了促进神经网络收敛，目标网络与原网络之间采用软更新原则：
+
+$$
+\left\{ \begin{array}{l} \boldsymbol {\theta} ^ {\mu^ {\prime}} = \tau \boldsymbol {\theta} ^ {\mu} + (1 - \tau) \boldsym

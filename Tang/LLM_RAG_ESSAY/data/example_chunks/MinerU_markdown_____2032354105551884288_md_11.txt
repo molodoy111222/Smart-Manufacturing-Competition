@@ -1,0 +1,33 @@
+# 参考文献
+
+[1]王田苗，陶永.我国工业机器人技术现状与产业化发展战略[J].机械工程学报，2014,50(09):1-13.
+
+[2]谭民，王硕.机器人技术研究进展[J].自动化报，2013,39(7):963-972.
+
+[3]王鹏，朱建新，朱振新，等.机器人视觉示教学习方法研究[J].机械设计与制造，2019(11):242-245.
+
+[4] ZHANG Qixiang, CHEN Junhong, LIANG Dayong, et al. An Object Attribute Guided Framework for Robot Learning Manipulations from Human Demonstration Videos// IEEE/RSJ International Conference on Intelligent Robots and Systems (IROS), 2019, Macau, China.
+
+[5]于建均，姚红柯，左国玉，等.基于动态系统的机器人模仿学习方法研究[J].智能系统学报，2019,14(5):1026-1034.
+
+[6]卢明林，张宇，张攀峰，等.基于遥操作的焊接机器人连续轨迹系统设计[J].机械设计与制造，2019(2):238-241+245.
+
+[7] CALINON S, LI Zhibin, ALIZADEH T, et al. Statistical Dynamical Systems for Skills Acquisition in Humanoids[P], 2012.
+
+[8] CALINON S, PISTILLO A, CALDWELL D G. Encoding the Time and Space Constraints of a Task in Explicit-duration Hidden Markov Model[P]/Intelligent Robots and Systems (IROS), IEEE/RSJ International Conference, 2011.
+
+[9] Schaal S. Dynamical Movement Primitives-A Framework for Motor Control in Humans and Humanoid Robotics//Adaptive Motion of Animals and Machines. Tokyo, Japan: Springer, 2006:261-280.
+
+[10] Ijspeert A J, Nakanishi J, Homann H, et al. Dynamical Movement Primitives: Learning Attractor Models for Motor Behaviors. Neural computation.2013;25(2):328 - 373. 26 (NIPS 2013):2616-2624.
+
+[11] 卢健，何金鑫，李哲，等. 基于深度学习的目标检测综述[J/OL]. 电光与控制：1-11[2019-12-31].
+
+[12]段仲静，李少波，胡建军，等.深度学习目标检测方法及主流框架综述[J/OL].激光与光电子学进展：1-18[2019-12-31].
+
+[13] GIRSHICK R, DONAHUE J, DARRELL T, et al. Rich Feature Hierarchies for Accurate Object Detection and Semantic Segmentation[P]/Computer Vision and Pattern Recognition (CVPR), IEEE Conference, 2014.
+
+[14] REN S, HE K, GIRSHICK R, et al. Faster R-CNN: Towards Real-Time Object Detection with Region Proposal Networks[J]. IEEE Transactions on Pattern Analysis and Machine Intelligence, 2017, 39(6):1137-1149.
+
+[15] HE Kaiming, GEORGIA G, PIOTR D, et al. Mask R-CNN[J]. IEEE Transactions on Pattern Analysis and Machine Intelligence, 2018.
+
+[16] ZHANG Zhengyou. Flexible Camera Calibration by Viewing a Plane from Unknown Orientations[P]/Computer Vision, the Seventh IEEE International Conference, 1999.

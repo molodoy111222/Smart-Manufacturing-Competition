@@ -1,0 +1,17 @@
+# 3.2.1 技能示教
+
+对于技能传递学习过程，通常需要人类导师对机器人进行技能示教，机器人收集并提取所需的运动信息，包括位置、速度、力/力矩，和一些协作任务中的人的肢体刚度，从而获得了技能信息的数据集，数据集的构建应进一步考虑运动表示、演示对齐、运动分割和生成。示教学习通常有如表3所示的3种方法。
+
+表 3 三种常见的示教学习方法对比
+
+Table 3 Comparison of three common demonstration methods
+
+<table><tr><td>Method</td><td>Difficulty for the teacher</td><td>Computational complexity</td><td>Advantages</td><td>Disadvantages</td></tr><tr><td>Kinesthetic teaching</td><td>Low</td><td>Low</td><td>Easy to demonstrate</td><td>Cannot execute fast movements, can only demonstrate one limb at a time</td></tr><tr><td>Teleoperation</td><td>Medium</td><td>Medium</td><td>Remote demonstrate</td><td>Time delay</td></tr><tr><td>Observational learning</td><td>Lowest</td><td>High</td><td>Easy to demonstrate, works for bimanual tasks or even whole-body motion</td><td>Correspondence difficulty caused by the different embodiment</td></tr></table>
+
+动觉示教方法：动觉示教又称物理交互示教，即人手动拖动机械臂进行示教并记录运动过程。动觉教学利用协作机器人力触感知能力。动觉教学可以连续进行记录整个运动轨迹，也可以通过在单独的时间实例中记录机器人状态的离散快照来进行，例如在关键帧的关键姿势序列教学中。动觉示教无需额外设备，便于操作，然而这种示教方法通常只适用于惯性较小的轻量型机械臂，并且受到工作空间的限制，多自由度机器人的动觉示教较为困难。
+
+遥操作示教：遥操作示教可以使用简单的操纵杆或其他远程控制装置实现对协作机器人的远程操作。机器人和人类导师不需要共享同一空间。遥操作示教的一个优势是通过主端的遥操作设备通常可以查看运动信息，然而遥操作示教所能控制的自由度同样有限，而且主端与从端设备之间
+
+存在通信延时问题
+
+通过视觉和可穿戴设备示教：通过摄像头和可穿戴设备捕捉人体运动，使用这种方法示教，人类不受约束自由移动，人体四肢和关节的角位移可以通过这些外部手段精确测量。然而，人体与机器人的运动学对应问题是这种示教方式的一大挑战，并且也存在设备与机器人的通信问题。

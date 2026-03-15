@@ -1,0 +1,29 @@
+# 参考文献(References)
+
+[1] Naeem M, Rizvi S T H, Coronato A. A gentle introduction to reinforcement learning and its application in different fields[J]. IEEE Access, 2020, 8: 209320-209344.
+
+[2] 陈宗海, 杨志华, 王海波, 等. 从知识的表达和运用综述强化学习研究[J]. 控制与决策, 2008, 23(9): 961-968.
+
+(Chen Z H, Yang Z H, Wang H B, et al. Recent researches on robot autonomous grasp technology[J]. Control and Decision, 2008, 23(9): 961-968.)
+
+[3] Benbrahim H, Franklin J A. Biped dynamic walking using reinforcement learning[J]. Robotics and Autonomous Systems, 1997, 22(3): 283-302.
+
+[4] Moussa M A. Combining expert neural networks using reinforcement feedback for learning primitive grasping behavior[J]. IEEE Transactions on Neural Networks, 2004, 15(3): 629-638.
+
+[5] Volodymyr M, Koray K, David S, et al. Playing atari with deep reinforcement learning[EB/OL]. (2013-12-19)[2020-09-01]. https://arxiv.org/pdf/1312.5602.pdf.
+
+[6] 刘全, 翟建伟, 章宗长, 等. 深度强化学习综述[J]. 计算机学报, 2018, 41(1): 1-27.
+
+(Liu Q, Zhai J W, Zhang Z C, et al. A survey of deep reinforcement learning[J]. Chinese Journal of Computers, 2018, 41(1): 1-27.)
+
+[7] Levine S, Finn C, Darrell T, et al. End-to-end training of deep visuomotor policies[J]. Journal of Machine Learning Research, 2016, 17(39): 1-40.
+
+[8] Chen Y F, Everett M, Liu M, et al. Socially aware motion planning with deep reinforcement learning[C]. IEEE/RSJ International Conference on Intelligent Robots and Systems. Vancouver: IEEE, 2017: 1343-1350.
+
+[9] Mnih V, Kavukcuoglu K, Silver D, et al. Human-level control through deep reinforcement learning[J]. Nature, 2015, 518(7540): 529-533.
+
+[10] Hasselt H V, Guez A, Silver D. Deep reinforcement learning with double Q-learning[C]. Association for the Advancement of Artificial Intelligence. Phoenix: AAAI, 2016: 2094-2100.
+
+[11] Wang Z, Tom S, Matteo H, et al. Dueling network architectures for deep reinforcement learning[C]. The 33rd International Conference on Machine Learning. New York: International Machine Learning Society, 2016: 1995-2003.
+
+[12] Gu S, Timothy L, Ilya S, et al. Continuous deep Q-learning with model-based acceleration[C]. The 33rd International Conference on Machine Learning. New York: International Machine Learning Society, 20

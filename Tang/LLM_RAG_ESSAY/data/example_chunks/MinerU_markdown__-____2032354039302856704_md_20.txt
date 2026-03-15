@@ -1,0 +1,27 @@
+agent reinforcement learning through consensus plus innovations［J］． IEEE Transactions on Signal Processing，2013， 61( 7) : 1848-1862．
+
+［29］ STPHANE L，BENOIT M，PABLO M． Neural network based reinforcement learning for audio-visual gaze control in human-robot interaction ［J］． Pattern Recognition Letters，2018． DOI: 10. 1109 / IROS．2018. 8594327．
+
+［30］ ZHOU X M，BAI T，GAO Y B． Vision-based robot navigation through combining unsupervised learning and
+
+hierarchical reinforcement learning［J］． Sensors，2019， 19( 7) : 1576．
+
+［31］ GUO W，ROBERT B，POLLEY D B． The cholinergic basal forebrain links auditory stimuli with delayed reinforcement to support learning［J］． Neuron，2019， 103: 1164-1177．
+
+［32］ LI Y N，CHEN L，TEE K P，LI Q Q． Reinforcement learning control for coordinated manipulation of multirobots［J］． Neurocomputing，2015，170: 168-175．
+
+［33］ 刘全，章鹏，钟珊，等． 连续空间中的一种动作加权行动者评论家算法［J］． 计算机学报，2017，40( 6) :1252-1264．LIU Q，ZHANG P，ZHONG SH，et al． An improvedactor-critic algorithm in continuous spaces with actionweighting［J］． Chinese Journal of Computers， 2017，40( 6) : 1252-1264．
+
+［34］ 徐晓苏，袁杰． 基于改进强化学习的移动机器人路径规划 方 法［J］． 中 国 惯 性 技 术 学 报，2019，27 ( 3) :314-320．
+
+XU X S，YUAN J． Path planning for mobile robot based on improved reinforcement learning algorithm［J］． Journal of Chinese Inertial Technology，2019，27( 3) : 314-320．
+
+作者简介
+
+![image](https://cdn-mineru.openxlab.org.cn/result/2026-03-13/eb123e63-a5b3-4582-84be-1333cacddd04/698bdf6bf61044a12ecb3695bd034a2c72618f6336c0bb2777554242061a4722.jpg)
+
+徐雪松( 通信作者) ，2001 年 、 2004 年和2009 年于湖南大学分别获得学士学位、硕士学位和博士学位。 现为湖南工商大学教授，主要研究方向为人工智能，多智能体及复杂系统优化。
+
+E-mail: xuxs@ hutb．edu．cn
+
+Xu Xuesong ( Corresponding author ) received his B. Sc. ， M．Sc and Ph. D. degrees all from Hunan University in 2001， 2004 and 2009，respectively． Now，he is a professor in Hunan Technology and Business University． His main research interests include artificial intelligence，multi-agent and complex system optimization．

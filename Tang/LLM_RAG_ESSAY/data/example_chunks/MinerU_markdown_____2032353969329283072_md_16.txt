@@ -1,0 +1,29 @@
+# 参考文献：
+
+[1] LI Bailin. Research and application of production control system for intelligent manufacturing. Harbin: Harbin Institute of Technology, 2019.
+
+(李柏林．面向智能制造的生产控制系统研究与应用.哈尔滨：哈尔滨工业大学，2019.)
+
+[2] XU L D, WANG C, BI Z, et al. Object-oriented templates for automated assembly planning of complex products. IEEE Transactions on Automation Science and Engineering, 2014,11(2): 492 - 503.
+
+[3] XU L D, WANG C, BI Z, et al. AutoAssem: An automated assembly planning system for complex products. IEEE Transactions on Industrial Informatics, 2012, 8(3): 669-678.
+
+[4] JONES R E, WILSON R H, CALTON T L. On constraints in assembly planning. IEEE Transactions on Robotics and Automation, 1998, 14(6): 849 - 863.
+
+[5] HOMEM DE MELLO L S, SANDERSON A C. Representations of mechanical assembly sequences. IEEE Transactions on Robotics and Automation, 1991, 7(2): 211-227.
+
+[6] KARJALAINEN I, XING Y, CHEN G, et al. Assembly sequence planning of automobile body components based on liaison graph. Assembly Automation, 2007, 27(2): 157-164.
+
+[7] HOMEM DE MELLO L S, SANDERSON A C. A correct and complete algorithm for the generation of mechanical assembly sequences. IEEE Transactions on Robotics and Automation, 1991, 7(2): 228 - 240.
+
+[8] ZHA X F, LIM S Y E, FOK S C. Integrated knowledge-based Petri net intelligent flexible assembly planning. Journal of Intelligent Manufacturing, 1998, 9(3): 235-250.
+
+[9] KASHKOUSH M, ELMARAGHY H. Knowledge-based model for constructing master assembly sequence. Journal of Manufacturing Systems, 2015, 34: 43 - 52.
+
+[10] CAKIR B, ALTIPARMAK F, DENGIZ B. Multi-objective optimization of a stochastic assembly line balancing: A hybrid simulated annealing algorithm. Computers and Industrial Engineering, 2011, 60(3): 376 - 384.
+
+[11] MARIAN R M, LUONG L H, ABHARY K. A genetic algorithm for the optimisation of assembly sequences. Computers and Industrial Engineering, 2006, 50(4): 503 - 527.
+
+[12] WANG W, TSENG H. Complexity estimation for genetic assembly sequence planning. Journal of the Chinese Institute of Industrial Engineers, 2009, 26(1): 44 - 52.
+
+[13] CHO H. A neural network-based computational scheme for generating optimized robotic assembly sequence. En
