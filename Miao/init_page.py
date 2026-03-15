@@ -186,7 +186,7 @@ def draw_radar_chart(scores: dict):
     values += values[:1]
     angles += angles[:1]
 
-    fig, ax = plt.subplots(figsize=(7, 7), subplot_kw=dict(polar=True))
+    fig, ax = plt.subplots(figsize=(4.5, 4.5), subplot_kw=dict(polar=True))
     ax.plot(angles, values, linewidth=2)
     ax.fill(angles, values, alpha=0.22)
     ax.set_xticks(angles[:-1])
@@ -435,7 +435,7 @@ if st.session_state.page == "home":
 
     with radar_col:
         fig = draw_radar_chart(scores)
-        st.pyplot(fig, use_container_width=True)
+        st.pyplot(fig, use_container_width=False)
 
     with insight_col:
         st.markdown('<div class="info-card">', unsafe_allow_html=True)
