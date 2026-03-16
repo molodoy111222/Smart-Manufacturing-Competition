@@ -1,0 +1,61 @@
+{
+  "paper_title": null,
+  "experiment_section_title": "Experiments",
+  "simulation_type": "ballooning multi-armed bandit",
+  "environment": {
+    "type": "ballooning multi-armed bandit",
+    "description": "At each round, one new arm arrives and remains available afterwards.",
+    "horizon_list": [
+      1000,
+      5000,
+      10000
+    ],
+    "reward_type": "Bernoulli",
+    "parameters": {
+      "lambda": [
+        0.5,
+        1.0,
+        2.0
+      ]
+    }
+  },
+  "distributions": [
+    {
+      "name": "Bernoulli",
+      "parameters": {
+        "mean": "quality"
+      }
+    },
+    {
+      "name": "sub-exponential",
+      "parameters": {
+        "lambda": [
+          0.5,
+          1.0,
+          2.0
+        ]
+      }
+    }
+  ],
+  "algorithms": [
+    "BL-MOSS",
+    "MOSS",
+    "UCB"
+  ],
+  "metrics": [
+    "total regret",
+    "expected regret"
+  ],
+  "repetitions": {
+    "arrival_instances": null,
+    "reward_subinstances": null,
+    "total_runs": null
+  },
+  "outputs": [
+    "regret curves"
+  ],
+  "assumptions": [
+    "regret is measured against the best currently available arm"
+  ],
+  "notes": ""
+}

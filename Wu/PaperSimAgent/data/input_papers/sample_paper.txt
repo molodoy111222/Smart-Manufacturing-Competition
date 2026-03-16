@@ -1,0 +1,15 @@
+Experiments
+
+We evaluate the BL-MOSS algorithm in a ballooning multi-armed bandit environment.
+At each round, one new arm arrives and remains available afterwards.
+Each arm generates Bernoulli rewards with mean equal to its quality.
+
+The arrival time of the best arm follows a sub-exponential distribution with parameter lambda.
+We consider lambda values in {0.5, 1.0, 2.0}.
+We evaluate time horizons T in {1000, 5000, 10000}.
+
+For each arrival instance, we generate several reward sub-instances and compute the total regret.
+The regret is measured against the best currently available arm.
+
+We compare BL-MOSS with MOSS and UCB.
+We report total regret, expected regret, and regret curves.
