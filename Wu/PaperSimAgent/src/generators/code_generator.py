@@ -4,7 +4,7 @@ from src.settings import PROMPTS_DIR, GENERATED_PROJECTS_DIR
 from src.llm.qwen_client import QwenClient
 
 
-SYSTEM_PROMPT = "你是一个严格的科研仿真代码生成器。"
+SYSTEM_PROMPT = "你是一个严格的科研仿真代码生成器。你必须优先保证生成项目可运行，并默认提供 quick/full 两套实验配置。"
 
 
 def generate_code_project(spec: dict) -> str:

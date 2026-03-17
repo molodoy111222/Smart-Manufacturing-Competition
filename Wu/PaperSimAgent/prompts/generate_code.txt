@@ -3,7 +3,10 @@
 任务：
 根据给定的实验规格 JSON，生成一个可运行的 Python 仿真项目。
 
-要求：
+总目标：
+生成的项目必须既能“快速验证可运行性”，又能“支持后续完整实验复现”。
+
+输出要求：
 1. 输出必须是 JSON
 2. JSON 顶层格式如下：
 {
@@ -15,18 +18,70 @@
     }
   ]
 }
-3. 至少生成以下文件：
-   - README.md
-   - requirements.txt
-   - main.py
-   - config.yaml
-4. 代码要尽量简单、清晰、可运行
-5. 优先使用：
+3. 不要输出 JSON 以外的解释文字
+
+必须生成的文件：
+1. README.md
+2. requirements.txt
+3. main.py
+4. config_quick.yaml
+5. config_full.yaml
+
+代码要求：
+1. 代码要尽量简单、清晰、可运行
+2. 优先使用：
    - numpy
    - pandas
    - matplotlib
-6. 输出结果尽量包含：
+   - pyyaml
+3. 输出结果尽量包含：
    - csv
    - png
-7. 如果论文信息不足，请根据实验规格中的 notes 做最保守实现
-8. 不要输出多余解释，只输出 JSON
+4. 不要只生成伪代码，必须生成可执行 Python 代码
+5. 如果论文信息不足，请根据实验规格中的 notes 做最保守实现
+6. 如果算法实现是近似版，必须在 README.md 中明确说明“这是近似实现，不是严格论文复现”
+
+关于配置文件的强制要求：
+你必须同时生成两套配置文件：
+
+1. config_quick.yaml
+用途：
+- 用于快速验证代码能否运行
+- 必须保证普通个人电脑上几分钟内可完成
+- 必须主动缩小实验规模
+- 需要缩小的内容包括但不限于：
+  - horizon_list / T_list
+  - 参数组合数量
+  - repetitions / num_runs / Monte Carlo 次数
+- 如果原论文规模较大，quick 配置必须使用明显更小的规模
+
+2. config_full.yaml
+用途：
+- 用于后续较完整复现实验
+- 尽量贴近实验规格 JSON 中描述的原始实验设置
+- 如果原始实验规模未知，可比 quick 配置更完整，但不要夸张扩大
+
+关于 main.py 的强制要求：
+1. main.py 默认优先读取 config_quick.yaml
+2. main.py 支持命令行参数切换配置文件，例如：
+   python main.py --config config_full.yaml
+3. main.py 运行时必须打印当前使用的配置文件名
+4. main.py 运行时必须打印关键实验进度，例如：
+   - 当前 horizon / T
+   - 当前参数值
+   - 当前重复次数
+这样用户能看出程序没有卡死
+
+关于工程结构的要求：
+1. 可以是单文件 main.py，也可以拆分成 src/ 结构
+2. 但必须保持运行入口清晰
+3. 文件路径必须真实可写入，不要输出不存在的占位路径
+
+关于结果输出的要求：
+1. quick 配置至少要生成：
+   - 一个 csv 结果文件
+   - 一张 png 图
+2. 输出目录要清晰，例如 outputs/
+3. README.md 中必须写明如何运行 quick 配置和 full 配置
+
+请严格遵守以上要求，只输出 JSON。

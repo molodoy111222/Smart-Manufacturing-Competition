@@ -12,7 +12,7 @@
     ],
     "reward_type": "Bernoulli",
     "parameters": {
-      "lambda": [
+      "lambda_values": [
         0.5,
         1.0,
         2.0
@@ -29,11 +29,8 @@
     {
       "name": "sub-exponential",
       "parameters": {
-        "lambda": [
-          0.5,
-          1.0,
-          2.0
-        ]
+        "parameter": "lambda",
+        "context": "arrival time of the best arm"
       }
     }
   ],
@@ -52,10 +49,13 @@
     "total_runs": null
   },
   "outputs": [
+    "total regret",
+    "expected regret",
     "regret curves"
   ],
   "assumptions": [
-    "regret is measured against the best currently available arm"
+    "Each arm generates Bernoulli rewards with mean equal to its quality",
+    "The regret is measured against the best currently available arm"
   ],
-  "notes": ""
+  "notes": "lambda values considered: 0.5, 1.0, 2.0; time horizons T: 1000, 5000, 10000"
 }
