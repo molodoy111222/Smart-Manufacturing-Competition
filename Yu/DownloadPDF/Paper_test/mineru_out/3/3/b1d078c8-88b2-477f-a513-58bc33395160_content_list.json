@@ -1,0 +1,1476 @@
+[
+    {
+        "type": "text",
+        "text": "Cooperative path planning for USVs assembly task ",
+        "text_level": 1,
+        "bbox": [
+            80,
+            89,
+            926,
+            121
+        ],
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "Pen Yao   \nCollege of Engineering   \nOcean University of China   \nQingdao, China   \nyp@ouc.edu.cn Yating Lou   \nCollege of Engineering   \nOcean University of China Qingdao, China   \nlyt1234@stu.ouc.edu.cn Keqiao Wu   \nCollege of Engineering   \nOcean University of China Qingdao, China   \nwukeqiao@stu.ouc.edu.cn ",
+        "bbox": [
+            142,
+            140,
+            331,
+            213
+        ],
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "",
+        "bbox": [
+            405,
+            138,
+            593,
+            212
+        ],
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "",
+        "bbox": [
+            667,
+            138,
+            855,
+            212
+        ],
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "Abstract—In recent years, with the gradual increase of human exploration and development of marine resources, unmanned surface vessel (USV) has shown great application prospects. In this paper, a distributed cooperative path planning method for USVs assembly task is proposed. First, a guidance vector field is constructed for local path planning based on the global path to guide USVs to avoid obstacles, and a reinforcement learning strategy is introduced for adaptive coefficient adjustment of the vector field. Then, the speed of each USV is regulated using the average consensus theory to satisfy the constraint of simultaneous arrival. Finally, simulation experiments are conducted to verify the feasibility and effectiveness of the proposed approach. ",
+        "bbox": [
+            65,
+            260,
+            489,
+            401
+        ],
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "Index Terms—guidance vector field, path planning, deep reinforcement learning. ",
+        "bbox": [
+            65,
+            402,
+            489,
+            426
+        ],
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "I. INTRODUCTION ",
+        "text_level": 1,
+        "bbox": [
+            211,
+            439,
+            342,
+            451
+        ],
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "In recent years, with the implementation of unmanned technology in marine resource exploration and exploitation, unmanned surface vessel (USV) is showing great application prospects in both military and civilian fields with their advantages of low cost, high mobility, and high autonomy [1]. However, facing various complex environmental factors such as unstructured unknown obstacles at sea and local detection will greatly increase the difficulty of multi-USV system operations. This paper studies the cooperative path planning problem of multi-USV assembly tasks in complex marine environments, aiming to improve the autonomy and cooperative effect of the multi-USV system. ",
+        "bbox": [
+            65,
+            458,
+            489,
+            627
+        ],
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "The assembly task requires multiple USVs to start from their initial positions and reach their individual target positions in the shortest possible time under various types of constraints such as obstacle avoidance, collision avoidance, and simultaneous arrival. This task includes single USV path planning and multi-USV assembly. When USV is sailing along the global path, avoidance is required for unknown obstacles, i.e. local variations on the global path. Kobayashi, Masato, and Motoi, Naoki [2] proposed a novel local path planning method based on the dynamic window approach (DWA) with virtual manipulators (DWV). The robot can avoid dynamic obstacles and generate safe paths that include non-straight lines and non-arc path lines. Li et al. [3] presented an improved artificial potential field (APF) based regression search (RS) method, which can very easily escape from local minima and oscillatory movements. The APF method is fast and can be used for local planning, but suffers from the problem of local minima [4]. In summary, the above methods are more suitable for simpler environment, while it is difficult to combine the requirements of computational efficiency and optimality in complex unstructured environments, resulting in great challenges for USV guidance safety. ",
+        "bbox": [
+            65,
+            629,
+            489,
+            882
+        ],
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "",
+        "bbox": [
+            507,
+            258,
+            932,
+            314
+        ],
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "Assembly entails the addition of further constraints such as collision avoidance and simultaneous arrival based on single USV path planning. To achieve collision avoidance among USVs, constraint equations can be added directly to the optimization problem [5], or other USVs can be used as virtual obstacles [6]. To achieve simultaneous arrival of USVs, a strict cooperative formation or cluster control strategy [7], [8] can be adopted, or a flexible path length or guidance speed adjustment strategy can be employed [9]. For example, in [10], the guidance speed was adjusted by average consensus theory, both of which satisfied the simultaneous arrival constraint in USV assembly. However, most of the existing studies are limited to cooperative path planning in small scenarios and static obstacles, lacking consideration of the local detection performance of sensors, communication delays, and other factors of USVs. This greatly increases the complexity of the USV’s cooperative path planning problem for assembly task and needs to be further investigated. ",
+        "bbox": [
+            509,
+            326,
+            931,
+            579
+        ],
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "Based on the above analysis, this paper proposes a distributed cooperative path planning method for handling multi-USV assembly task. The null-space guidance vector field (NSGVF) algorithm is first proposed based on the pre-planned global paths to achieve local path planning for USV and achieve the effect of avoiding unknown obstacles in the environment. Then, a deep reinforcement learning strategy is introduced for adaptive adjustment of the coefficient of vector field. Finally, the average consensus theory [11] is used to regulate the guidance speed to achieve simultaneous arrival of multi-USV. ",
+        "bbox": [
+            509,
+            590,
+            931,
+            744
+        ],
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "We construct the rest of the paper in the following order: Section II gives an overview of the problem for the multi-USV assembly task and the decomposition of the problem into two parts: single USV local path planning and multi-USV assembly. Section III presents local path planning based on the null-space guidance vector field. Section IV provides speed regulation based on average consensus theory. In Section V, we run simulations and give experimental results and analysis. Finally, Section VI concludes the paper. ",
+        "bbox": [
+            509,
+            756,
+            931,
+            883
+        ],
+        "page_idx": 0
+    },
+    {
+        "type": "discarded",
+        "text": "979-8-3503-0363-6/23/\\$31.00 ©2023 IEEE",
+        "bbox": [
+            33,
+            937,
+            322,
+            947
+        ],
+        "page_idx": 0
+    },
+    {
+        "type": "discarded",
+        "text": "Authorized licensed use limited to: TONGJI UNIVERSITY. Downloaded on March 18,2026 at 06:51:04 UTC from IEEE Xplore. Restrictions apply. ",
+        "bbox": [
+            112,
+            964,
+            878,
+            976
+        ],
+        "page_idx": 0
+    },
+    {
+        "type": "discarded",
+        "text": "526 ",
+        "bbox": [
+            475,
+            937,
+            502,
+            947
+        ],
+        "page_idx": 0
+    },
+    {
+        "type": "discarded",
+        "text": "2023 38th Youth Academic Annual Conference of Chinese Association of Automation (YAC) | 979-8-3503-0363-6/23/\\$31.00 ©2023 IEEE | DOI: 10.1109/YAC59482.2023.10401752 ",
+        "bbox": [
+            15,
+            261,
+            35,
+            863
+        ],
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "II. PROBLEM FORMULATION ",
+        "text_level": 1,
+        "bbox": [
+            174,
+            89,
+            383,
+            102
+        ],
+        "page_idx": 1
+    },
+    {
+        "type": "text",
+        "text": "The multi-USV assembly process requires single USVs to be able to navigate autonomously and avoid dynamic and static obstacles in the environment at all times while meeting inter-USV collision avoidance. In this paper, the problem is divided into two sub-problems: single-USV local path planning and multi-USV assembly. ",
+        "bbox": [
+            65,
+            108,
+            489,
+            192
+        ],
+        "page_idx": 1
+    },
+    {
+        "type": "text",
+        "text": "A. Single-USV Local Path Planning ",
+        "text_level": 1,
+        "bbox": [
+            67,
+            203,
+            315,
+            216
+        ],
+        "page_idx": 1
+    },
+    {
+        "type": "text",
+        "text": "For the path planning of a single USV, assume that the USV $v$ has obtained a global path $P = \\{ p _ { 1 } , p _ { 2 } , . . . , p _ { k - 1 } , p _ { k } \\}$ from the start point to the target point in the known sea as shown in Fig. 1. The USV $v$ follows a straight line segment $p _ { i } p _ { i + 1 } ( i = 1 , 2 , \\dots , k - 1 )$ . However, considering factors such as possible unknown dynamic obstacles in the environment, additional local path planning is required to ensure that the generated path can be applied in USV path tracking. ",
+        "bbox": [
+            65,
+            222,
+            490,
+            334
+        ],
+        "page_idx": 1
+    },
+    {
+        "type": "image",
+        "img_path": "images/3d5964932fd4104691442d180e5a2d1d78ec3dd120c52334db76a4ffc4d733fa.jpg",
+        "image_caption": [
+            "Fig. 1. Global Sea Map. "
+        ],
+        "image_footnote": [],
+        "bbox": [
+            112,
+            368,
+            431,
+            579
+        ],
+        "page_idx": 1
+    },
+    {
+        "type": "text",
+        "text": "B. Multi-USV Assembly ",
+        "text_level": 1,
+        "bbox": [
+            65,
+            631,
+            231,
+            644
+        ],
+        "page_idx": 1
+    },
+    {
+        "type": "text",
+        "text": "In this paper, a multi-USV system $V = \\{ v _ { 1 } , v _ { 2 } , \\ldots , v _ { n } \\}$ based on a distributed framework is utilized. It is assumed that each USV must plan its own path according to the information from the environment or the detected obstacles. In addition, each USV should avoid other USVs as obstacles in the environment. It is also assumed that there is no communication delay between USVs since they can communicate with each other and share their positions in real-time. To achieve the assembly task, each USV must be regulated to navigate at a speed that satisfies the constraint of simultaneous arrival. ",
+        "bbox": [
+            65,
+            650,
+            489,
+            792
+        ],
+        "page_idx": 1
+    },
+    {
+        "type": "text",
+        "text": "III. LOCAL PATH PLANNING BASED ON NULL SPACE GUIDANCE VECTOR FIELD ",
+        "text_level": 1,
+        "bbox": [
+            87,
+            802,
+            468,
+            830
+        ],
+        "page_idx": 1
+    },
+    {
+        "type": "text",
+        "text": "A. Modified Guidance Vector Field ",
+        "text_level": 1,
+        "bbox": [
+            67,
+            836,
+            312,
+            850
+        ],
+        "page_idx": 1
+    },
+    {
+        "type": "text",
+        "text": "In this paper, a global path is pre-planned using Glasius Bio-inspired Neural Network (GBNN) [12]. We utilize a modified guidance vector field (MGVF) based local path planning algorithm to simulate the flow field in two-dimensional environment to obtain smooth local paths. ",
+        "bbox": [
+            65,
+            855,
+            489,
+            883
+        ],
+        "page_idx": 1
+    },
+    {
+        "type": "text",
+        "text": "",
+        "bbox": [
+            507,
+            87,
+            931,
+            129
+        ],
+        "page_idx": 1
+    },
+    {
+        "type": "text",
+        "text": "The steps of the MGVF algorithm are as follows: after the target position is determined, the initial guidance vector field is first established without considering the obstacle environment. Then the influence of the obstacle on the initial guidance vector field is quantified and a modulation matrix is established. Then the initial guidance vector field is modified by the modulation matrix to obtain the MGVF in the obstacle environment. Finally, the planned path of the USV is obtained by iterative integration in the MGVF. ",
+        "bbox": [
+            507,
+            130,
+            932,
+            257
+        ],
+        "page_idx": 1
+    },
+    {
+        "type": "text",
+        "text": "First, the initial guidance vector field is established using the target location as the sink point, and its guidance vector $\\pmb { u } ( p )$ is defined as follows: ",
+        "bbox": [
+            507,
+            258,
+            932,
+            300
+        ],
+        "page_idx": 1
+    },
+    {
+        "type": "equation",
+        "img_path": "images/6e52cdd8797a6e7fa1ae4f994287e43ddadd7c61a8cf95eff4b2a1fddd1d0b3c.jpg",
+        "text": "$$\n\\boldsymbol { \\mathbf { \\mathit { u } } } ( p ) = - \\left[ \\frac { V _ { 0 } ( x - x _ { d } ) } { d ( p , p _ { d } ) } \\ \\frac { V _ { 0 } ( y - y _ { d } ) } { d ( p , p _ { d } ) } \\right] ^ { \\mathrm { T } }\n$$",
+        "text_format": "latex",
+        "bbox": [
+            584,
+            308,
+            853,
+            344
+        ],
+        "page_idx": 1
+    },
+    {
+        "type": "text",
+        "text": "where $V _ { 0 }$ denotes the navigation speed of the USV, $d ( p , p d )$ denotes the Euclidean distance between the USV’s current position $\\boldsymbol { p } = [ x , y ] ^ { \\mathrm { T } }$ and the target position $\\boldsymbol { p _ { d } } = [ x _ { d } , y _ { d } ] ^ { \\mathrm { T } }$ . ",
+        "bbox": [
+            507,
+            349,
+            932,
+            391
+        ],
+        "page_idx": 1
+    },
+    {
+        "type": "text",
+        "text": "Then, assuming the presence of $K$ obstacles in the environment, the perturbation of the initial guidance vector field by the obstacles is quantified by the modulation matrix: ",
+        "bbox": [
+            507,
+            391,
+            932,
+            433
+        ],
+        "page_idx": 1
+    },
+    {
+        "type": "equation",
+        "img_path": "images/f1f93e199413a19fbc22d54c19a231cbc65c84f92a4d79bc0249012c2e7c922b.jpg",
+        "text": "$$\nM ( p ) = \\sum _ { k = 1 } ^ { K } \\omega _ { k } ( p ) M _ { k } ( p )\n$$",
+        "text_format": "latex",
+        "bbox": [
+            626,
+            441,
+            813,
+            483
+        ],
+        "page_idx": 1
+    },
+    {
+        "type": "text",
+        "text": "where $\\omega _ { k } ( p )$ denotes the weight coefficient of the k-th obstacle, and its value depends on the distance of the USV from the obstacle. In general, the further the USV is from an obstacle, the smaller the weight coefficient of that obstacle. ",
+        "bbox": [
+            507,
+            486,
+            932,
+            542
+        ],
+        "page_idx": 1
+    },
+    {
+        "type": "text",
+        "text": "$M _ { k } ( p )$ denotes the modulation matrix for the k-th obstacle: ",
+        "bbox": [
+            524,
+            543,
+            932,
+            557
+        ],
+        "page_idx": 1
+    },
+    {
+        "type": "equation",
+        "img_path": "images/3a014d40690ac2fc286d4184a368c7308380b9af47145994549ee81d54672a30.jpg",
+        "text": "$$\n\\begin{array} { r } { M _ { k } ( p ) = I - \\frac { n _ { k } ( p ) n _ { k } ( p ) ^ { \\mathrm { T } } } { | I _ { k } ( p ) | ^ { \\frac { 1 } { \\rho _ { k } } } n _ { k } ( p ) ^ { \\mathrm { T } } n _ { k } ( p ) } } \\\\ { + \\frac { t _ { k } ( p ) n _ { k } ( p ) ^ { \\mathrm { T } } } { | I _ { k } ( p ) | ^ { \\frac { 1 } { \\varepsilon _ { k } } } | t _ { k } ( p ) | | n _ { k } ( p ) | } } \\end{array}\n$$",
+        "text_format": "latex",
+        "bbox": [
+            583,
+            562,
+            857,
+            637
+        ],
+        "page_idx": 1
+    },
+    {
+        "type": "text",
+        "text": "where $\\pmb { I }$ is a 2-order unit matrix; $T _ { k } ( p )$ is the surface equation of the k-th obstacle, ${ \\pmb n } _ { k } ( p ) \\ { \\pmb t } _ { k } ( p )$ are the normal and tangential vectors to the surface of the obstacle respectively. The direction of $\\scriptstyle t _ { k } ( p )$ is determined by the tangential direction $\\theta _ { k }$ coefficient and there are two possibilities $\\theta _ { k } = 0$ or $\\theta _ { k } = \\pi$ ",
+        "bbox": [
+            507,
+            640,
+            932,
+            710
+        ],
+        "page_idx": 1
+    },
+    {
+        "type": "text",
+        "text": "In (3), $\\rho _ { k }$ and $\\varepsilon _ { k }$ are defined as follows: ",
+        "bbox": [
+            524,
+            711,
+            806,
+            724
+        ],
+        "page_idx": 1
+    },
+    {
+        "type": "equation",
+        "img_path": "images/dc689aef010eb81e92712dfc8840d7154d231a292e3dcf1de22f92d27da8902f.jpg",
+        "text": "$$\n\\begin{array} { l } { \\rho _ { k } = \\rho _ { k } ^ { 0 } \\cdot e x p \\big [ 1 - \\frac { 1 } { d ( p , p _ { d } ) d ( p , o _ { k } ) } \\big ] } \\\\ { \\varepsilon _ { k } = \\varepsilon _ { k } ^ { 0 } \\cdot e x p \\big [ 1 - \\frac { 1 } { d ( p , p _ { d } ) d ( p , o _ { k } ) } \\big ] } \\end{array}\n$$",
+        "text_format": "latex",
+        "bbox": [
+            593,
+            732,
+            847,
+            796
+        ],
+        "page_idx": 1
+    },
+    {
+        "type": "text",
+        "text": "where $d ( p , o _ { k } )$ denotes the distance between the USV and the surface of the $\\mathrm { k \\Omega }$ -th obstacle. $\\rho _ { k } ^ { 0 }$ and $\\varepsilon _ { k } ^ { 0 }$ are constants greater than 0. $\\rho _ { k }$ and $\\varepsilon _ { k }$ represent the repulsive and tangential response coefficients for the $\\mathrm { k \\Omega }$ -th obstacle ",
+        "bbox": [
+            507,
+            798,
+            932,
+            853
+        ],
+        "page_idx": 1
+    },
+    {
+        "type": "text",
+        "text": "The obtained modulation matrix $M ( p )$ is then used to obtain the desired modified guidance vector field: ",
+        "bbox": [
+            509,
+            855,
+            932,
+            883
+        ],
+        "page_idx": 1
+    },
+    {
+        "type": "discarded",
+        "text": "527 ",
+        "bbox": [
+            475,
+            937,
+            500,
+            947
+        ],
+        "page_idx": 1
+    },
+    {
+        "type": "discarded",
+        "text": "Authorized licensed use limited to: TONGJI UNIVERSITY. Downloaded on March 18,2026 at 06:51:04 UTC from IEEE Xplore. Restrictions apply. ",
+        "bbox": [
+            110,
+            964,
+            878,
+            976
+        ],
+        "page_idx": 1
+    },
+    {
+        "type": "equation",
+        "img_path": "images/d61c310bd891ad4a0f4126b48b1a4c1eb6c945d60c69b689d3746c0c20e2c63a.jpg",
+        "text": "$$\n\\overline { { { \\pmb u } } } ( p ) = { \\pmb M } ( p ) { \\pmb u } ( p )\n$$",
+        "text_format": "latex",
+        "bbox": [
+            210,
+            100,
+            346,
+            117
+        ],
+        "page_idx": 2
+    },
+    {
+        "type": "text",
+        "text": "Finally, the next way point of the USV is obtained by integrating the guidance vector: ",
+        "bbox": [
+            65,
+            123,
+            489,
+            150
+        ],
+        "page_idx": 2
+    },
+    {
+        "type": "equation",
+        "img_path": "images/c23ad83cd0b7b9f1e233a1f4a55959f3c43629a6e4a06aaa9030bf348961f805.jpg",
+        "text": "$$\np _ { n e x t } = p + \\overline { { { \\bf u } } } ( p ) \\Delta T\n$$",
+        "text_format": "latex",
+        "bbox": [
+            201,
+            163,
+            354,
+            179
+        ],
+        "page_idx": 2
+    },
+    {
+        "type": "text",
+        "text": "where $\\Delta T$ is the step length. A series of discrete waypoints are obtained by iteratively solving the above steps, and the lines are connected to form the path of the USV. ",
+        "bbox": [
+            65,
+            185,
+            490,
+            226
+        ],
+        "page_idx": 2
+    },
+    {
+        "type": "text",
+        "text": "B. Null-Space Guidance Vector Field ",
+        "text_level": 1,
+        "bbox": [
+            67,
+            233,
+            327,
+            247
+        ],
+        "page_idx": 2
+    },
+    {
+        "type": "text",
+        "text": "To solve unstructured obstacles, an NSGVF method for unknown obstacles is proposed in this paper [13]. After establishing the initial guidance vector field, the USV senses the local environment information through the mounted lidar sensors and builds a modulation matrix based on the point cloud data. The guidance vectors generated from the point cloud information are calculated and prioritized according to each modulation matrix; the final guidance vectors are derived using the null-space strategy to realize the bypass of the unknown obstacles and complete the path planning. ",
+        "bbox": [
+            65,
+            251,
+            489,
+            393
+        ],
+        "page_idx": 2
+    },
+    {
+        "type": "text",
+        "text": "Assuming that a total of $k$ available point cloud data are received, the modulation matrix defined in (3) is improved by using $M _ { k } ( p )$ to denote the k-th modulation matrix. ",
+        "bbox": [
+            65,
+            393,
+            490,
+            434
+        ],
+        "page_idx": 2
+    },
+    {
+        "type": "equation",
+        "img_path": "images/7e450beedc07d9ff3f4ff2be4d7ce0fbc4fd441047bea13f8469362c578ec3d8.jpg",
+        "text": "$$\n\\begin{array} { r } { M _ { k } ( p ) = \\pmb { I } - \\frac { \\pmb { n } _ { k } ( p ) \\pmb { n } _ { k } ( p ) ^ { \\mathrm { T } } } { ( e ^ { d _ { k } ( p ) } ) ^ { \\frac { 1 } { \\rho _ { k } } } \\pmb { n } _ { k } ( p ) ^ { \\mathrm { T } } \\pmb { n } _ { k } ( p ) } } \\\\ { + \\frac { \\pmb { t } _ { k } ( p ) \\pmb { n } _ { k } ( p ) ^ { \\mathrm { T } } } { ( e ^ { d _ { k } ( p ) } ) ^ { \\frac { 1 } { \\varepsilon _ { k } } } | \\pmb { t } _ { k } ( p ) | | \\pmb { n } _ { k } ( p ) | } } \\end{array}\n$$",
+        "text_format": "latex",
+        "bbox": [
+            139,
+            441,
+            416,
+            519
+        ],
+        "page_idx": 2
+    },
+    {
+        "type": "text",
+        "text": "Then, combining (3) with (5) yields the total guidance vector: ",
+        "bbox": [
+            65,
+            519,
+            489,
+            546
+        ],
+        "page_idx": 2
+    },
+    {
+        "type": "equation",
+        "img_path": "images/d9048f277cd1d2646c1e775a02753adc19856d5ab950376636b1edba6a7e1b2e.jpg",
+        "text": "$$\n\\overline { { \\pmb { u } } } ( p ) = \\sum _ { k = 1 } ^ { K } { \\pmb { u } } _ { k } ( p )\n$$",
+        "text_format": "latex",
+        "bbox": [
+            213,
+            554,
+            342,
+            595
+        ],
+        "page_idx": 2
+    },
+    {
+        "type": "text",
+        "text": "where ${ \\pmb u } _ { k } ( \\ b { p } )$ represents the guidance vector generated by the $\\mathrm { k }$ -th point cloud information. ",
+        "bbox": [
+            65,
+            598,
+            489,
+            625
+        ],
+        "page_idx": 2
+    },
+    {
+        "type": "text",
+        "text": "Finally, the guidance vectors are fused using a null-space strategy to obtain the final NSGVF: ",
+        "bbox": [
+            65,
+            627,
+            489,
+            654
+        ],
+        "page_idx": 2
+    },
+    {
+        "type": "equation",
+        "img_path": "images/12a2dae77e3dc6449e7aed28be1630c719809f9f8d012cb0c53f0f86bceaf002.jpg",
+        "text": "$$\n\\overline { { \\pmb { u } } } ( p ) = \\pmb { u } _ { 1 } ( p ) + \\sum _ { k = 2 } ^ { K } \\biggl ( \\prod _ { j = 1 } ^ { k - 1 } \\Bigl ( I - \\frac { { \\pmb { u } } _ { j } ( p ) { \\pmb { u } } _ { j } ( p ) ^ { \\operatorname { T } } } { { \\pmb { u } } _ { j } ( p ) ^ { \\operatorname { T } } { \\pmb { u } } _ { j } ( p ) } \\Bigr ) \\pmb { u } _ { k } ( p ) \\biggr )\n$$",
+        "text_format": "latex",
+        "bbox": [
+            77,
+            668,
+            458,
+            711
+        ],
+        "page_idx": 2
+    },
+    {
+        "type": "text",
+        "text": "As in (6), the next waypoint of the USV is obtained by integrating the guidance vector $\\overline { { { \\pmb u } } } ( \\ b { p } )$ . ",
+        "bbox": [
+            65,
+            713,
+            489,
+            741
+        ],
+        "page_idx": 2
+    },
+    {
+        "type": "text",
+        "text": "From (7), it can be seen that the modulation matrix is closely related to the repulsive response coefficient $\\rho$ and tangential response coefficient $\\varepsilon$ of each obstacle. Usually, the repulsive response coefficient affects the timing of USV avoidance while the tangential response coefficient affects the magnitude. In addition, the tangential direction coefficient $\\theta$ affects the direction of USV avoidance. Therefore, different combinations of the abovementioned avoidance coefficients can be selected to obtain multiple paths. Therefore, these coefficients can be optimized to obtain the final USV path. ",
+        "bbox": [
+            65,
+            742,
+            489,
+            883
+        ],
+        "page_idx": 2
+    },
+    {
+        "type": "text",
+        "text": "C. Soft Actor Critic ",
+        "text_level": 1,
+        "bbox": [
+            509,
+            87,
+            647,
+            102
+        ],
+        "page_idx": 2
+    },
+    {
+        "type": "text",
+        "text": "As mentioned above, the repulsive response coefficient $\\rho$ , tangential response coefficient $\\varepsilon$ , and tangential direction coefficient $\\theta$ largely determine the merit of the planning results. To improve the quality of the planned paths and to enhance the generalizability of the NSGVF algorithm, we use deep reinforcement learning method to achieve adaptive adjustment of the key coefficients of the NSGVF algorithm. ",
+        "bbox": [
+            509,
+            106,
+            932,
+            205
+        ],
+        "page_idx": 2
+    },
+    {
+        "type": "text",
+        "text": "In this paper, the deep reinforcement learning framework of Soft Actor-Critic (SAC) is used, as shown in Fig. 2, with the pose of the USV and the sampled point cloud data as the state space, which is sampled at $5 ^ { \\circ }$ intervals over a range of $1 0 0 ^ { \\circ }$ in front of the USV. The state space is therefore defined as: ",
+        "bbox": [
+            507,
+            206,
+            932,
+            277
+        ],
+        "page_idx": 2
+    },
+    {
+        "type": "equation",
+        "img_path": "images/e9d156a8e64603788368504fb058e6eb7d7565ba8e4c410826ea38812002d287.jpg",
+        "text": "$$\n\\pmb { \\mathcal { S } } = \\left[ p ^ { \\mathrm { T } } , \\varphi ( p ) , ( p _ { d } - p ) ^ { \\mathrm { T } } , d _ { 1 } , d _ { 2 } , \\dots , d _ { 2 1 } \\right]\n$$",
+        "text_format": "latex",
+        "bbox": [
+            571,
+            287,
+            867,
+            313
+        ],
+        "page_idx": 2
+    },
+    {
+        "type": "text",
+        "text": "where $\\varphi ( p )$ is the current heading angle of the USV, and $d _ { 1 } , d _ { 2 } , \\ldots , d _ { 2 1 }$ denotes the distance information of point cloud of 21 groups. ",
+        "bbox": [
+            507,
+            319,
+            932,
+            361
+        ],
+        "page_idx": 2
+    },
+    {
+        "type": "text",
+        "text": "The NSGVF’s obstacle avoidance coefficients corresponding to the 21 point cloud data are taken as the action space: ",
+        "bbox": [
+            507,
+            362,
+            931,
+            389
+        ],
+        "page_idx": 2
+    },
+    {
+        "type": "equation",
+        "img_path": "images/562f49a8c3cdbb9547dcf5b50b83e7ab852f8ba23a3b4363328733a87f7f5f6b.jpg",
+        "text": "$$\n\\pmb { \\mathcal { A } } = \\left[ \\rho _ { 1 } , \\varepsilon _ { 1 } , \\theta _ { 1 } , \\rho _ { 2 } , \\varepsilon _ { 2 } , \\theta _ { 2 } , \\dots , \\rho _ { 2 1 } , \\varepsilon _ { 2 1 } , \\theta _ { 2 1 } \\right]\n$$",
+        "text_format": "latex",
+        "bbox": [
+            566,
+            400,
+            873,
+            425
+        ],
+        "page_idx": 2
+    },
+    {
+        "type": "text",
+        "text": "The reward function is defined as follows: ",
+        "bbox": [
+            526,
+            431,
+            820,
+            445
+        ],
+        "page_idx": 2
+    },
+    {
+        "type": "equation",
+        "img_path": "images/5565c652f5ada668a52e9b967b571051bbd62eec3a0ba1bf730a6aa00815fb0a.jpg",
+        "text": "$$\n\\pmb { \\mathcal { R } } = \\omega _ { o b s } r _ { o b s } + \\omega _ { a n g } r _ { a n g } + \\omega _ { l e n } r _ { l e n }\n$$",
+        "text_format": "latex",
+        "bbox": [
+            588,
+            460,
+            852,
+            476
+        ],
+        "page_idx": 2
+    },
+    {
+        "type": "text",
+        "text": "where $r _ { o b s }$ characterizes the distance of the USV to the surface of the obstacle, and the further the USV is from the obstacle, the greater the reward value will be. $r _ { a n g }$ indicates the amount of change in USV heading angle after performing NSGVF according to the current action, and the smaller the change in heading angle, the larger the reward can be. $r _ { l e n }$ indicates that the distance between the next waypoint planned after the execution of NSGVF and the target location, with smaller distance and greater reward value. $\\omega _ { o b s }$ , $\\omega _ { a n g }$ , $\\omega _ { l e n }$ denote the weights of the corresponding reward terms of the reward function. ",
+        "bbox": [
+            509,
+            484,
+            932,
+            638
+        ],
+        "page_idx": 2
+    },
+    {
+        "type": "text",
+        "text": "The USV is trained in simulation environment and the trained model of neural network is obtained after multiple iterations. The model can then adaptively adjust the obstacle avoidance coefficients required by the NSGVF according to the current state of the USV. In this way, the USV can achieve local path planning based on the NSGVF. ",
+        "bbox": [
+            507,
+            641,
+            932,
+            725
+        ],
+        "page_idx": 2
+    },
+    {
+        "type": "text",
+        "text": "IV. SPEED REGULATION BASED ON CONSENSUS THEORY ",
+        "text_level": 1,
+        "bbox": [
+            512,
+            736,
+            926,
+            749
+        ],
+        "page_idx": 2
+    },
+    {
+        "type": "text",
+        "text": "In this paper, a distributed multi-USV model is used, i.e. each USV plans its path separately based on the environment or detected obstacle information. In this paper, the navigation speed of each USV is adjusted according to the global and local paths so that the estimated time of arrival (ETA) of each USV converges to satisfy the constraint of simultaneous arrival. ",
+        "bbox": [
+            509,
+            755,
+            932,
+            853
+        ],
+        "page_idx": 2
+    },
+    {
+        "type": "text",
+        "text": "In this paper, a first-order dynamic model of a stable control system is used to determine each control input: ",
+        "bbox": [
+            507,
+            855,
+            932,
+            883
+        ],
+        "page_idx": 2
+    },
+    {
+        "type": "discarded",
+        "text": "",
+        "bbox": [
+            475,
+            937,
+            502,
+            946
+        ],
+        "page_idx": 2
+    },
+    {
+        "type": "discarded",
+        "text": "Authorized licensed use limited to: TONGJI UNIVERSITY. Downloaded on March 18,2026 at 06:51:04 UTC from IEEE Xplore. Restrictions apply. ",
+        "bbox": [
+            114,
+            964,
+            878,
+            976
+        ],
+        "page_idx": 2
+    },
+    {
+        "type": "equation",
+        "img_path": "images/63fa96e5f8433c0991429645aa2a2e8995a6071a3a53f6631df9f81daf938347.jpg",
+        "text": "$$\n\\dot { \\tau _ { i } } = - \\frac { k ( u _ { i } ^ { d } - u _ { i } ) } { u _ { i } } \\tau _ { i }\n$$",
+        "text_format": "latex",
+        "bbox": [
+            648,
+            97,
+            791,
+            129
+        ],
+        "page_idx": 3
+    },
+    {
+        "type": "image",
+        "img_path": "images/a4d4edb37772d2534172df98aa06d77d3037531a7afa75d4cc446b1232942052.jpg",
+        "image_caption": [
+            "Fig. 2. DRL framework. "
+        ],
+        "image_footnote": [],
+        "bbox": [
+            107,
+            87,
+            448,
+            242
+        ],
+        "page_idx": 3
+    },
+    {
+        "type": "text",
+        "text": "Since the USV arrival time is to be regulated consistently in this paper, $s _ { i }$ is the estimated time of arrival for the USV $\\tau _ { i }$ , i.e. $s _ { i } = \\tau _ { i }$ . The $\\dot { s } _ { i } = y _ { i }$ is known from (15), so the control input $y _ { i }$ is therefore obtained from (18) in the following form: ",
+        "bbox": [
+            507,
+            134,
+            932,
+            190
+        ],
+        "page_idx": 3
+    },
+    {
+        "type": "equation",
+        "img_path": "images/3101e5ca797ff79ffca3ab970f78529c21a4dd4e83af283fe69d9b6806ede40f.jpg",
+        "text": "$$\ny _ { i } = - \\frac { k ( u _ { i } ^ { d } - u _ { i } ) } { u _ { i } } \\tau _ { i }\n$$",
+        "text_format": "latex",
+        "bbox": [
+            647,
+            199,
+            793,
+            231
+        ],
+        "page_idx": 3
+    },
+    {
+        "type": "text",
+        "text": "Combining (16) with (19) yields: ",
+        "bbox": [
+            524,
+            235,
+            757,
+            249
+        ],
+        "page_idx": 3
+    },
+    {
+        "type": "equation",
+        "img_path": "images/57c91368ea0304e6af1234d8c420878c12b1830cfdc174ffeb51b427b8134062.jpg",
+        "text": "$$\nu _ { i } ^ { d } = u _ { i } + \\frac { u _ { i } } { k \\tau _ { i } } \\sum _ { j = 1 } ^ { N } a _ { i , j } ( \\tau _ { i } - \\tau _ { j } )\n$$",
+        "text_format": "latex",
+        "bbox": [
+            610,
+            257,
+            831,
+            300
+        ],
+        "page_idx": 3
+    },
+    {
+        "type": "equation",
+        "img_path": "images/2d2ae71a06a03fc9b3653df87dbc473f5297cbef021e2c8c153b281bce4060d5.jpg",
+        "text": "$$\n\\boldsymbol { a } = \\boldsymbol { k } ( \\boldsymbol { u } ^ { d } - \\boldsymbol { u } )\n$$",
+        "text_format": "latex",
+        "bbox": [
+            225,
+            301,
+            331,
+            320
+        ],
+        "page_idx": 3
+    },
+    {
+        "type": "text",
+        "text": "where $u ^ { d }$ denotes the desired speed of the USV; $k$ is the inverse of the time constants of each state, respectively. ",
+        "bbox": [
+            65,
+            326,
+            490,
+            355
+        ],
+        "page_idx": 3
+    },
+    {
+        "type": "text",
+        "text": "The information exchange relationship between $N$ USVs can be represented by a weighted directed graph $G \\ =$ $( V , E , A )$ , where $V = \\{ 1 , 2 , \\dots , N \\}$ is the set of vertices, each of which represents a USV; $E \\subseteq \\{ ( i , j ) : i , j \\in V , i \\neq j \\}$ is the set of edges in the directed graph, where $e _ { i j } = ( i , j ) \\in E$ denotes the direction of information transfer from the USV $v _ { i }$ to the USV $v _ { j }$ ; $\\pmb { A } = [ a _ { i j } ] \\in \\mathbf { R } ^ { N \\times N }$ is a weighted adjacency matrix, where each element $a _ { i j }$ denotes the weight of the communication connection between the $v _ { i }$ and the $v _ { j }$ . The Laplace matrix $\\pmb { L }$ is defined to describe the connectivity of the network, where each element has the following form: ",
+        "bbox": [
+            65,
+            356,
+            490,
+            511
+        ],
+        "page_idx": 3
+    },
+    {
+        "type": "equation",
+        "img_path": "images/31560510c704be23fd7746d2676b4725661c11c4f04110b5a52ee417eee80338.jpg",
+        "text": "$$\nl _ { i j } = \\left\\{ \\begin{array} { l l } { \\sum _ { i = 1 } ^ { N } a _ { i j } , } & { i = j } \\\\ { - a _ { i j } , } & { i \\neq j } \\end{array} \\right.\n$$",
+        "text_format": "latex",
+        "bbox": [
+            188,
+            520,
+            368,
+            559
+        ],
+        "page_idx": 3
+    },
+    {
+        "type": "text",
+        "text": "In the multi-USV system $G = ( V , E , A )$ , it is assumed that the state of each USV can be obtained using a 1-order dynamic model as follows: ",
+        "bbox": [
+            65,
+            564,
+            490,
+            606
+        ],
+        "page_idx": 3
+    },
+    {
+        "type": "equation",
+        "img_path": "images/e506c817a378d0658a211b4be8ccff5c98fb4567efaf48491ec378320a1ddd98.jpg",
+        "text": "$$\n{ \\dot { s _ { i } } } = y _ { i } , i \\in V\n$$",
+        "text_format": "latex",
+        "bbox": [
+            226,
+            621,
+            331,
+            636
+        ],
+        "page_idx": 3
+    },
+    {
+        "type": "text",
+        "text": "where $s _ { i }$ denotes the state of the USV $v _ { i } ; y _ { i }$ denotes the control input to the model. ",
+        "bbox": [
+            65,
+            643,
+            489,
+            671
+        ],
+        "page_idx": 3
+    },
+    {
+        "type": "text",
+        "text": "To achieve consensus of state, the control input $y _ { i }$ is given by the following form: ",
+        "bbox": [
+            65,
+            673,
+            489,
+            700
+        ],
+        "page_idx": 3
+    },
+    {
+        "type": "equation",
+        "img_path": "images/eb8e31569b19fa0871378edfe3e3b7e393e8ca838666dc599de5aef50153b829.jpg",
+        "text": "$$\ny _ { i } = - \\sum _ { j = 1 } ^ { N } a _ { i j } ( s _ { i } - s _ { j } ) , i \\in V\n$$",
+        "text_format": "latex",
+        "bbox": [
+            169,
+            707,
+            386,
+            751
+        ],
+        "page_idx": 3
+    },
+    {
+        "type": "text",
+        "text": "In this paper, assuming that all USVs start sailing at moment $t ~ = ~ 0$ , the estimated time of arrival $\\tau _ { i }$ for the USV $v _ { i }$ at moment $t$ can be defined as follows: ",
+        "bbox": [
+            63,
+            755,
+            490,
+            796
+        ],
+        "page_idx": 3
+    },
+    {
+        "type": "equation",
+        "img_path": "images/b422808979679e31c42996691eb7163be4a5ed5eae1fd7d6ebb79851a06ad426.jpg",
+        "text": "$$\n\\tau _ { i } = t + \\frac { l _ { i } } { u _ { i } }\n$$",
+        "text_format": "latex",
+        "bbox": [
+            235,
+            806,
+            321,
+            836
+        ],
+        "page_idx": 3
+    },
+    {
+        "type": "text",
+        "text": "where $l _ { i }$ is the length of the remaining path. Thus $l _ { i }$ denotes the remaining path length of the USV $v _ { i }$ , it is possible to obtain $i _ { i } = - u _ { i }$ . From (13) and (17), it follows that: ",
+        "bbox": [
+            65,
+            840,
+            489,
+            883
+        ],
+        "page_idx": 3
+    },
+    {
+        "type": "text",
+        "text": "where $u _ { i } ^ { d }$ is the desired speed of the USV. By bringing the obtained speed into each USV, the problem of simultaneous assembly of multi-USV can be solved. ",
+        "bbox": [
+            507,
+            307,
+            932,
+            349
+        ],
+        "page_idx": 3
+    },
+    {
+        "type": "text",
+        "text": "V. SIMULATION ",
+        "text_level": 1,
+        "bbox": [
+            652,
+            358,
+            788,
+            372
+        ],
+        "page_idx": 3
+    },
+    {
+        "type": "text",
+        "text": "A. Analysis of NSGVF Local Planning Results ",
+        "text_level": 1,
+        "bbox": [
+            509,
+            377,
+            833,
+            391
+        ],
+        "page_idx": 3
+    },
+    {
+        "type": "text",
+        "text": "In order to implement local path planning for USV, the SAC algorithm used in the NSGVF algorithm needs to be trained. In this paper, a simulation environment of size $5 0 0 \\mathrm { m } \\times 5 0 0 \\mathrm { m }$ is built in MATLAB software, containing 32 obstacles whose positions, sizes, and shapes are randomly generated. The SAC training parameters are set as follows: ",
+        "bbox": [
+            509,
+            396,
+            932,
+            480
+        ],
+        "page_idx": 3
+    },
+    {
+        "type": "table",
+        "img_path": "images/16fa22a3bc9fbd95a242bc4211c7616984804072267e73a17273af9d2257a5cd.jpg",
+        "table_caption": [
+            "TABLE ISAC ALGORITHM TRAINING PARAMETERS"
+        ],
+        "table_footnote": [],
+        "table_body": "<table><tr><td>Parameters</td><td>Value</td></tr><tr><td>Maximum number of training episodes</td><td>20000</td></tr><tr><td>Maximum step per episode</td><td>200</td></tr><tr><td>Sampling time</td><td>0.1s</td></tr><tr><td>Replay buffer</td><td>10000000</td></tr><tr><td>Weights of reward terms</td><td>Wobs=0.5,wang = 0.3,wlen = 0.2</td></tr></table>",
+        "bbox": [
+            510,
+            528,
+            934,
+            600
+        ],
+        "page_idx": 3
+    },
+    {
+        "type": "text",
+        "text": "Before starting training, the SAC algorithm does not have any priori information about the environment; after starting training, the agent is guided by the reward function to learn and gradually obtain the strategy that maximizes the cumulative reward. The change in cumulative reward for the training process of the SAC algorithm is shown in Fig. 3. ",
+        "bbox": [
+            509,
+            612,
+            932,
+            698
+        ],
+        "page_idx": 3
+    },
+    {
+        "type": "text",
+        "text": "From the analysis of Fig. 3, it can be seen that at the beginning of training, due to the absence of a priori information about the environment, the agent continuously tries to make mistakes under the role of the initial strategy and obtains a low cumulative reward. As training proceeds, SAC constantly updates its strategy through learning, making the cumulative reward gradually increase; after about 2000 training iterations, SAC’s strategy has converged, allowing the agent to achieve maximum cumulative reward and stabilize within a certain range. At this point, the training is complete. ",
+        "bbox": [
+            507,
+            699,
+            932,
+            840
+        ],
+        "page_idx": 3
+    },
+    {
+        "type": "text",
+        "text": "Once the SAC algorithm has been trained, the NSGVF algorithm can be applied to local path planning for the USV. It is assumed that there are unknown obstacles in the simulation environment of size $1 0 0 0 \\mathrm { m } \\times 1 0 0 0 \\mathrm { m }$ , so in this case the USV needs to detect and avoid the unknown obstacles on the global path when performing local planning. Also, the path generated by the GBNN algorithm is taken as the global path. NSGVF algorithm is used to plan the local path of each USV. Fig. 4 shows the planned path of each USV. ",
+        "bbox": [
+            507,
+            842,
+            932,
+            882
+        ],
+        "page_idx": 3
+    },
+    {
+        "type": "discarded",
+        "text": "529 ",
+        "bbox": [
+            475,
+            937,
+            502,
+            947
+        ],
+        "page_idx": 3
+    },
+    {
+        "type": "discarded",
+        "text": "Authorized licensed use limited to: TONGJI UNIVERSITY. Downloaded on March 18,2026 at 06:51:04 UTC from IEEE Xplore. Restrictions apply. ",
+        "bbox": [
+            112,
+            964,
+            878,
+            976
+        ],
+        "page_idx": 3
+    },
+    {
+        "type": "image",
+        "img_path": "images/08893853a67231323f43e5b97546571012d68f084d346f754f6ea7b4ee24b328.jpg",
+        "image_caption": [
+            "Fig. 3. The SAC training process. "
+        ],
+        "image_footnote": [],
+        "bbox": [
+            119,
+            98,
+            438,
+            267
+        ],
+        "page_idx": 4
+    },
+    {
+        "type": "text",
+        "text": "",
+        "bbox": [
+            65,
+            318,
+            490,
+            402
+        ],
+        "page_idx": 4
+    },
+    {
+        "type": "text",
+        "text": "B. Analysis of USV Assembly Results ",
+        "text_level": 1,
+        "bbox": [
+            67,
+            412,
+            326,
+            425
+        ],
+        "page_idx": 4
+    },
+    {
+        "type": "text",
+        "text": "The experiment uses six USVs to verify the feasibility of the proposed method and assumes no unknown obstacles in the environment exist. The GBNN path is used as the global path and the global path of each USV is known. The NSGVF algorithm is used for local planning and the average consensus theory is used to adjust the guidance speed of the NSGVF so that each USV arrives at the same time. The experimental results are shown in Fig. 5. ",
+        "bbox": [
+            65,
+            428,
+            489,
+            541
+        ],
+        "page_idx": 4
+    },
+    {
+        "type": "text",
+        "text": "In the above figure, each USV performs local path planning through the NSGVF algorithm, during which the average consensus theory is used to adjust the velocity magnitude so that the USVs can reach the target point simultaneously. The right part of Fig. 5 is a local zoomed-in view at the assembly location, showing the path of each USV as it approaches its respective target point. When approaching the target point, USV-4 is seen as an obstacle to USV-6 because it is close to the USV-4 and USV-4 is in front of USV-6, and USV-6 is also avoiding USV-4 as it approaches the target point. The remaining path, velocity, ETA, and control input for each USV changes during the assembly process as shown in Fig. 6. ",
+        "bbox": [
+            65,
+            543,
+            489,
+            712
+        ],
+        "page_idx": 4
+    },
+    {
+        "type": "text",
+        "text": "Since the initial velocity of the USVs is $0 ~ \\mathrm { m / s }$ , each USV is first accelerated in the velocity change, and the velocity is adjusted according to the average consensus theory when the velocity reaches $5 ~ \\mathrm { m / s }$ , and is finally stable in a certain size range. In addition, the ETA curve of each USV is finally overlapped through the average consensus theory. ",
+        "bbox": [
+            65,
+            713,
+            489,
+            796
+        ],
+        "page_idx": 4
+    },
+    {
+        "type": "text",
+        "text": "When unknown obstacles exist in the environment, the USV assembly experiment is conducted again with the same initial conditions as when there are no-unknown obstacles, and the experimental results are obtained as shown in Fig. 7. ",
+        "bbox": [
+            65,
+            799,
+            490,
+            855
+        ],
+        "page_idx": 4
+    },
+    {
+        "type": "text",
+        "text": "Similar to the USV assembly results in the environment without unknown obstacles, USV-2 is closer to USV-1 as it approaches its target point and therefore generates a leftward avoidance behavior according to NSGVF to avoid collision with USV-1. USV-6 also generates a leftward avoidance behavior to avoid USV-4. In addition, each USV also avoids unknown obstacles based on point cloud data through the NSGVF algorithm. ",
+        "bbox": [
+            67,
+            855,
+            489,
+            882
+        ],
+        "page_idx": 4
+    },
+    {
+        "type": "image",
+        "img_path": "images/0a4f163250836061bb96f8e359121a8d9de323ba7791d4c3b11b5731473bfb29.jpg",
+        "image_caption": [
+            "Fig. 4. Paths planned for 6 USVs. "
+        ],
+        "image_footnote": [],
+        "bbox": [
+            514,
+            98,
+            910,
+            545
+        ],
+        "page_idx": 4
+    },
+    {
+        "type": "image",
+        "img_path": "images/125bba833dfac69f9b3083fb925f90f17db92d628c7b45ff113e716f1d15d820.jpg",
+        "image_caption": [
+            "Fig. 5. Multi-USV assembly results. "
+        ],
+        "image_footnote": [],
+        "bbox": [
+            534,
+            580,
+            904,
+            698
+        ],
+        "page_idx": 4
+    },
+    {
+        "type": "text",
+        "text": "",
+        "bbox": [
+            509,
+            745,
+            931,
+            828
+        ],
+        "page_idx": 4
+    },
+    {
+        "type": "text",
+        "text": "VI. CONCLUSION ",
+        "text_level": 1,
+        "bbox": [
+            645,
+            837,
+            794,
+            850
+        ],
+        "page_idx": 4
+    },
+    {
+        "type": "text",
+        "text": "This paper addresses path planning in the multi-USV assembly task. Firstly, the NSGVF local path planning method is proposed and then combined with the SAC algorithm in deep reinforcement learning. The local planning method adjusts its obstacle avoidance coefficients by using the point cloud data returned from the lidar so that the USVs can avoid unknown obstacles and navigate in the specified direction. Secondly, the average consensus theory is used to adjust the navigational velocity of each USV to meet the constraint of simultaneous arrival. Finally, the experimental results show that the NSGVF local planning method can make the USVs avoid unknown obstacles on the global path smoothly and generate feasible local paths; the average consensus theory can adjust the navigational speed of the USVs, and finally make the estimated arrival time of the USVs be equal to achieve the USV assembly task. ",
+        "bbox": [
+            509,
+            855,
+            932,
+            883
+        ],
+        "page_idx": 4
+    },
+    {
+        "type": "discarded",
+        "text": "530 ",
+        "bbox": [
+            475,
+            937,
+            502,
+            947
+        ],
+        "page_idx": 4
+    },
+    {
+        "type": "discarded",
+        "text": "Authorized licensed use limited to: TONGJI UNIVERSITY. Downloaded on March 18,2026 at 06:51:04 UTC from IEEE Xplore. Restrictions apply. ",
+        "bbox": [
+            112,
+            964,
+            880,
+            976
+        ],
+        "page_idx": 4
+    },
+    {
+        "type": "image",
+        "img_path": "images/83910b5aee20be65bd82e5c414f2ab75bfa84be416d87fd70eaedcdfed924276.jpg",
+        "image_caption": [
+            "Fig. 6. The status of each USV. "
+        ],
+        "image_footnote": [],
+        "bbox": [
+            67,
+            86,
+            480,
+            231
+        ],
+        "page_idx": 5
+    },
+    {
+        "type": "image",
+        "img_path": "images/48c6b8e40e82f741b24a586c5bfd6089dc05454c961cf4245498c499baf7b284.jpg",
+        "image_caption": [
+            "Fig. 7. Multi-USV assembly results in unknown obstacle environment. "
+        ],
+        "image_footnote": [],
+        "bbox": [
+            67,
+            277,
+            478,
+            564
+        ],
+        "page_idx": 5
+    },
+    {
+        "type": "text",
+        "text": "",
+        "bbox": [
+            65,
+            623,
+            489,
+            820
+        ],
+        "page_idx": 5
+    },
+    {
+        "type": "text",
+        "text": "In future studies, we will further improve the kinematic model, considering the perturbation of USV by factors such as ocean currents in the marine environment, to make the proposed method more robust. ",
+        "bbox": [
+            65,
+            826,
+            489,
+            882
+        ],
+        "page_idx": 5
+    },
+    {
+        "type": "text",
+        "text": "REFERENCES ",
+        "text_level": 1,
+        "bbox": [
+            672,
+            89,
+            768,
+            100
+        ],
+        "page_idx": 5
+    },
+    {
+        "type": "text",
+        "text": "[1] J. E. Manley, ”Unmanned surface vehicles, 15 years of development,” OCEANS 2008, Quebec City, QC, Canada, 2008, pp. 1-4, doi: 10.1109/OCEANS.2008.5152052.   \n[2] M. Kobayashi and N. Motoi, ”Local Path Planning: Dynamic Window Approach With Virtual Manipulators Considering Dynamic Obstacles,” in IEEE Access, vol. 10, pp. 17018-17029, 2022, doi: 10.1109/AC-CESS.2022.3150036.   \n[3] G. Li, A. Yamashita, H. Asama and Y. Tamura, ”An efficient improved artificial potential field based regression search method for robot path planning,” 2012 IEEE International Conference on Mechatronics and Automation, Chengdu, China, 2012, pp. 1227-1232, doi: 10.1109/ICMA.2012.6283526.   \n[4] P. Yao, Z. Xie, ”Autonomous obstacle avoidance method for AUV based on modified guidance vector fields,” in Journal of Automation, 2020, 46(8): 1670-1680.   \n[5] Gheneti, B. H. (2019). Reconfigurable Autonomous Surface Vehicles: perception and trajectory optimization algorithms (Doctoral dissertation, Massachusetts Institute of Technology).   \n[6] P. Svec et al., ”Dynamics-aware target following for an autonomous surface vehicle operating under COLREGs in civilian traffic,” 2013 IEEE/RSJ International Conference on Intelligent Robots and Systems, Tokyo, Japan, 2013, pp. 3871-3878, doi: 10.1109/IROS.2013.6696910.   \n[7] Bibuli, M., Singh, Y., Sharma, S., Sutton, R., Hatton, D., Khan, A. (2018). A two layered optimal approach towards cooperative motion planning of unmanned surface vehicles in a constrained maritime environment. Ifac-Papersonline, 51(29), 378-383.   \n[8] Z. Qin, Research on unmanned surface boat motion control and cluster coordination planning methods. Heerbin: Harbin Engineering University.   \n[9] P. Yao, Z. Zhao and Q. Zhu, ”Path Planning for Autonomous Underwater Vehicles With Simultaneous Arrival in Ocean Environment,” in IEEE Systems Journal, vol. 14, no. 3, pp. 3185-3193, Sept. 2020, doi: 10.1109/JSYST.2019.2937346.   \n[10] Yao, P., Qi, S. Obstacle-avoiding path planning for multiple autonomous underwater vehicles with simultaneous arrival. Sci. China Technol. Sci. 62, 121–132 (2019).   \n[11] W. Ren, R. W. Beard and E. M. Atkins, ”Information consensus in multivehicle cooperative control,” in IEEE Control Systems Magazine, vol. 27, no. 2, pp. 71-82, April 2007, doi: 10.1109/MCS.2007.338264.   \n[12] P. Yao, K. Wu and Y. Lou, ”Path Planning for Multiple Unmanned Surface Vehicles Using Glasius Bio-Inspired Neural Network With Hungarian Algorithm,” in IEEE Systems Journal, doi: 10.1109/JSYST.2022.3222357.   \n[13] P. Yao, K. Wu, (2022, March). Obstacle Avoidance for AUV Based on Null Space Modified Guidance Vector Field and Fuzzy Coefficient Regulator. In Proceedings of 2021 International Conference on Autonomous Unmanned Systems (ICAUS 2021) (pp. 1558-1567). Singapore: Springer Singapore. ",
+        "bbox": [
+            514,
+            105,
+            932,
+            611
+        ],
+        "page_idx": 5
+    },
+    {
+        "type": "discarded",
+        "text": "Authorized licensed use limited to: TONGJI UNIVERSITY. Downloaded on March 18,2026 at 06:51:04 UTC from IEEE Xplore. Restrictions apply. ",
+        "bbox": [
+            112,
+            964,
+            878,
+            976
+        ],
+        "page_idx": 5
+    },
+    {
+        "type": "discarded",
+        "text": "531 ",
+        "bbox": [
+            475,
+            937,
+            500,
+            947
+        ],
+        "page_idx": 5
+    }
+]

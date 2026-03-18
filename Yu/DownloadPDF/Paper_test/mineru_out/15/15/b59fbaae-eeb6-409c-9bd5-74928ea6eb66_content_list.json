@@ -1,0 +1,1727 @@
+[
+    {
+        "type": "text",
+        "text": "Adaptive Control of Unmanned Surface Vehicles in Dynamic Marine Environments with Time-Varying Parameter Estimation ",
+        "text_level": 1,
+        "bbox": [
+            184,
+            34,
+            815,
+            106
+        ],
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "Sami SOUISSI Research Laboratory of Marine Technology & Naval Systems Manzel Borguiba Bizerte, Tunisia sami.souissi76@gmail.com ",
+        "bbox": [
+            114,
+            131,
+            344,
+            193
+        ],
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "Chiheb ZAOUI Research Laboratory of Marine Technology & Naval Systems Manzel Borguiba Bizerte, Tunisia chiheb.zaoui@gmail.com ",
+        "bbox": [
+            433,
+            130,
+            667,
+            193
+        ],
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "Saber HACHICHA Research Laboratory of Marine Technology & Naval Systems Manzel Borguiba Bizerte, Tunisia hachicha.saber@gmail.com ",
+        "bbox": [
+            699,
+            131,
+            931,
+            192
+        ],
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "Mohamed BOUKATTAYA   \nLaboratory of Sciences and   \nTechniques of Automatic control &   \ncomputer engineering (Lab-STA)   \nNational school of engineering of sfax,   \nUniversity of sfax Tunisia   \nmohamed.boukattaya@gmail.com ",
+        "bbox": [
+            122,
+            203,
+            336,
+            280
+        ],
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "Abstract— This paper addresses the trajectory tracking of an Unmanned Surface Vehicle (USV) using a double-loop adaptive technique to handle unknown ocean currents and disturbances. An outer loop estimates ocean current velocity using a back stepping approach, while an inner loop compensates for disturbances and unknown dynamic parameters through adaptation laws. The designed inner loop generates an enhanced thrust for each USV propeller, facilitating the convergence of the real and virtual velocities of the USV. Lyapunov stability theory is used for formulating the control stability analysis and computation of the adaptation laws for the overall system. Simulations on the Cyber Ship II model demonstrate the controller’s ability to accurately track the desired trajectory. The results of these simulations provide evidence that the proposed controller performs successfully in achieving the desired trajectory tracking objectives. ",
+        "bbox": [
+            55,
+            290,
+            484,
+            475
+        ],
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "Keywords: Unmanned surface vehicle (USV), kinematic control, backstepping approach, adaptive dynamic control, ocean current estimator, dynamic regressor, adaption laws, Lyapunov stability. ",
+        "bbox": [
+            53,
+            483,
+            484,
+            520
+        ],
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "I. INTRODUCTION ",
+        "text_level": 1,
+        "bbox": [
+            203,
+            536,
+            329,
+            548
+        ],
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "In light of the growing demand and extensive applicability of autonomous unmanned surface vehicles (USVs) for carrying out challenging missions in remote marine environments, including resource exploration, offshore surveillance, marine rescue, and oceanographic research [1-2]. Numerous companies, universities and ocean engineering communities, have dedicated their efforts to designing and enhancing advanced control systems to address the fundamental control challenges associated with USVs. As a result, the control issues concerning USVs have undergone extensive study and can be classified into the following types: position stabilization [3], path following [4], and trajectory tracking control [5-6]. In position stabilization missions, the primary objective is to keep the USV at a given destination point with a desired orientation, effectively minimizing both location and orientation errors. In path following tasks, the USV aims to traverse and navigate along a predetermined geometric reference path without considering specific time constraints. Conversely, motion control involves directing the USV to converge and accurately track a time-varying parameterized curve. this particular control problem has attracted considerable attention from diverse researchers due to its practical importance in achieving various control missions, as highlighted in [7]. It is important to highlight that the achievement of the marine activities mentioned above heavily relies on the automation capabilities, as well as the high maneuverability and control of the USV. In the same context it is important to know that the motion of the USV is often influenced by various lumped disturbances, including uncertainties, unmodeled dynamics induced by external factors, and environmental disturbances such as marine perturbations and ocean currents. These disturbances consistently affect the USV and can potentially compromise its stability. However, a significant challenge in the design of controllers for USVs lies in effectively addressing and mitigating the impact of uncertainty factors [8]. Over the past few decades, extensive research has focused on developing various nonlinear control strategies for USVs. The formulation of these control laws involves the utilization of techniques like model transformations and Lyapunov stability theory. The incorporation of the backstepping technique with other methodologies has demonstrated promise in efficiently addressing these factors, thereby enhancing the effectiveness of tracking control for USVs. In [9] The authors developed a controller using Lyapunov’s direct method and the backstepping technique to estimate in real-time the unknown parameters related to environmental disturbances and system uncertainties, enabling an under actuated ship to follow a prescribed path. In [10] an efficient neural network controller, incorporating an inner-outer loop control structure, is proposed to address trajectory-tracking control for a fully actuated USV under marine disturbances with unknown vehicle dynamics. In the outer loop, the backstepping-based kinematic controller generates a velocity control signal to ensure the convergence of the USV’s global tracking error. Simultaneously, the inner loop employs a neural network (NN) approach to produce a control torque, driving the actual USV velocity to match the desired velocity set by the outer loop. In [11], an adaptive neural tracking controller based on the backstepping method, incorporating a neural network and a neural shunting model with an auxiliary dynamic system, was designed. This controller is developed to handle unmodeled dynamics and external disturbances in the trajectory tracking control of a podded propulsion USV. Another solution to overcome the effects of the lumped disturbances acting on the USV is observer -based control, this technique has been used and integrated with various control methods to precisely approximate and compensate the effects of these uncertainties [12]. In [13], a terminal sliding mode observer-based approach was proposed to address the formation control problem of multiple surface vessels under external disturbances. The designed observer effectively estimates and compensates for marine perturbations within a finite time. In [14], an alternative approach is proposed to estimate and compensate for the unknown ocean currents acting on the USV. This method integrates a bio-inspired neural dynamics framework, which combines a motion planner with a Neurodynamics-based tracker and a current observer. The designed tracking controller provides an ocean currents estimation law and a compensation control law to guarantee a perfect tracking of the desired trajectory. The stability of this approach is rigorously demonstrated using Lyapunov stability theory. Sliding mode control (SMC) is another technique commonly used to address motion control challenges in USVs. Moreover, various control strategies have been integrated into this technique to achieve high accuracy in estimating uncertainties and disturbances, as well as in addressing the tracking control problem of USVs [15]. In this paper, the proposed approach employs an inner-outer loop control structure, integrating kinematic control with backstepping control and adaptive dynamic control. In the external control loop, a model for estimating ocean currents is designed, and adaptive update rules are established to dynamically predict the unmeasured components of the ocean current velocity on the fly. The inner loop of the control approach is designed based on the dynamic model of the USV. Adaptive laws are formulated to estimate the disturbance torque and the uncertain parameters of the system. Utilizing the information from the virtual velocity signal $\\upsilon _ { c }$ obtained from the ocean currents estimator in the outer loop, the dynamic controller generates a control torque input. This control torque enables the USV to converge in realtime velocity to the desired virtual velocity already established by the outer loop. The proposed control method in this work offers several significant contributions, which are detailed as follows: ",
+        "bbox": [
+            55,
+            557,
+            485,
+            934
+        ],
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "",
+        "bbox": [
+            514,
+            289,
+            942,
+            950
+        ],
+        "page_idx": 0
+    },
+    {
+        "type": "discarded",
+        "text": "Authorized licensed use limited to: TONGJI UNIVERSITY. Downloaded on March 18,2026 at 06:50:36 UTC from IEEE Xplore. Restrictions apply. ",
+        "bbox": [
+            117,
+            964,
+            873,
+            975
+        ],
+        "page_idx": 0
+    },
+    {
+        "type": "discarded",
+        "text": "2025 IEEE International Conference on Advanced Systems and Emergent Technologies (IC_ASET) | 979-8-3315-2501-9/25/\\$31.00 ©2025 IEEE | DOI: 10.1109/IC_ASET65966.2025.11231775 ",
+        "bbox": [
+            16,
+            305,
+            35,
+            887
+        ],
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "",
+        "bbox": [
+            55,
+            42,
+            485,
+            413
+        ],
+        "page_idx": 1
+    },
+    {
+        "type": "text",
+        "text": "(i) In this study, we introduce an ocean currents estimator designed to establish accurate update laws for real-time computation of the unmeasured velocity components, and of ocean currents. Unlike previous works [14-15], our developed ocean currents estimator is versatile enough to handle all types of ocean currents. ",
+        "bbox": [
+            55,
+            414,
+            485,
+            495
+        ],
+        "page_idx": 1
+    },
+    {
+        "type": "text",
+        "text": "(ii) By employing the regressor dynamics formulation, we propose a unified approach that allows adaptive updating laws to estimate both unknown dynamic parameters and external disturbances online. ",
+        "bbox": [
+            55,
+            496,
+            484,
+            551
+        ],
+        "page_idx": 1
+    },
+    {
+        "type": "text",
+        "text": "Consequently, we can obtain estimates of external torque disturbances solely based on the USV's position and velocity information, eliminating the need to install a torque sensor in its navigation system. ",
+        "bbox": [
+            55,
+            551,
+            485,
+            605
+        ],
+        "page_idx": 1
+    },
+    {
+        "type": "text",
+        "text": "This paper presents a comprehensive analysis of the USV's navigation in the presence of ocean currents and marine disturbances. In Section 2, we analyze the USV's behavior under these challenging environmental conditions. In Section 3, we define the problem statement, present the results of the adaptive controller, analyze the stability of the control system, and assess the convergence of the tracking errors. To demonstrate the effectiveness of the proposed controller, we perform numerical simulations in Section 4. Finally, Section 5 presents the conclusions of the study and outlines potential directions for future research. ",
+        "bbox": [
+            55,
+            606,
+            485,
+            754
+        ],
+        "page_idx": 1
+    },
+    {
+        "type": "text",
+        "text": "II. MODELING AND CONTROL OBJECTIVE ",
+        "text_level": 1,
+        "bbox": [
+            127,
+            766,
+            405,
+            777
+        ],
+        "page_idx": 1
+    },
+    {
+        "type": "text",
+        "text": "A. Kikinematic and Dynamic Models ",
+        "text_level": 1,
+        "bbox": [
+            57,
+            790,
+            310,
+            804
+        ],
+        "page_idx": 1
+    },
+    {
+        "type": "text",
+        "text": "Describing the USV's motion with precision necessitates the definition of two reference coordinate frames that align with the conventions of the nautical environment [16]. Figure 1 depicts the designed frames. The first reference frame, denoted as $\\mathfrak { R } _ { \\ e } ( O _ { e } , X _ { e } , Y _ { e } , Z _ { e } )$ , is the inertial-fixed frame with its origin $O _ { e }$ fixed at a specific point. The $O _ { e } X _ { e }$ − axis points to the north, and the $O _ { e } Y _ { e }$ − axis points to the east. The second reference frame, denoted as $\\mathfrak { R } _ { \\ b } ( O _ { b } , X _ { b } , Y _ { b } , Z _ { b } )$ , is the body reference frame. Conventionally, its origin $O _ { b }$ is set along the centerline of the USV's body and on the water plane. ",
+        "bbox": [
+            55,
+            807,
+            485,
+            932
+        ],
+        "page_idx": 1
+    },
+    {
+        "type": "text",
+        "text": "",
+        "bbox": [
+            512,
+            42,
+            942,
+            72
+        ],
+        "page_idx": 1
+    },
+    {
+        "type": "text",
+        "text": "The $O _ { b } X _ { b }$ − axis is directed forward toward the bow, the $O _ { e } Y _ { e }$ − axis extends toward starboard, and the $O _ { b } Z _ { b } -$ axis points downward. In the general case, a marine vehicle's complete configuration requires consideration of six independent degrees of freedom (DOF) to determine its position and orientation. However, for most USVs, movements in three degrees of freedom roll, pitch, and heave are minimal and can be considered negligible. Therefore, the motion of the USV is assumed to be primarily planar, and only three degrees of freedom, namely surge, sway, and yaw, are considered when developing the control law [17]. Hence, the marine vessel's position-orientation is expressed as $\\eta = \\left[ x \\quad y \\quad \\psi \\right] ^ { T } \\in \\Re ^ { 3 \\times 1 }$ where $\\scriptstyle ( x , \\ y )$ an $\\psi$ are respectively the absolute position and the heading angle of the marine vessel referred to $X _ { e } - \\mathrm { a n d } Y _ { e } -$ axis. Furthermore, the velocity of the marine ship in the bodyfixed reference frame $\\Re _ { \\textit { b } }$ can be represented by the vector $ { \\boldsymbol \\upsilon } = \\left[ {  { \\boldsymbol \\mu } } _ { \\mathrm { ~  ~ { ~ \\boldsymbol ~ \\nu ~ } ~ } } \\ r \\right] ^ { T } \\in \\mathfrak { R } ^ { 3 \\times 1 }$ , where $u$ and $\\nu$ represent the surge and sway velocities, and $r$ denotes the yaw velocity. ",
+        "bbox": [
+            514,
+            77,
+            944,
+            361
+        ],
+        "page_idx": 1
+    },
+    {
+        "type": "text",
+        "text": "The general kinematic model of the USV is described by the ordinary differential equation. ",
+        "bbox": [
+            512,
+            363,
+            942,
+            391
+        ],
+        "page_idx": 1
+    },
+    {
+        "type": "equation",
+        "img_path": "images/293ff9af17d62363cc3c46923db82c4879dfa47e23dd8e47a0384d4e8ba92fa2.jpg",
+        "text": "$$\n\\begin{array} { r } { \\dot { \\eta } = \\left[ \\begin{array} { c c c } { \\cos \\psi } & { - \\sin \\psi } & { 0 } \\\\ { \\sin \\psi } & { \\cos \\psi } & { 0 } \\\\ { 0 } & { 0 } & { 1 } \\end{array} \\right] \\left[ \\begin{array} { c } { u } \\\\ { \\nu } \\\\ { r } \\end{array} \\right] = R ( \\psi ) \\upsilon } \\end{array}\n$$",
+        "text_format": "latex",
+        "bbox": [
+            571,
+            394,
+            836,
+            450
+        ],
+        "page_idx": 1
+    },
+    {
+        "type": "text",
+        "text": "$R \\left( \\psi \\right) \\in \\Re ^ { 3 \\times 3 }$ represents the yaw rotation matrix and satisfies the following relationships ",
+        "bbox": [
+            512,
+            457,
+            942,
+            489
+        ],
+        "page_idx": 1
+    },
+    {
+        "type": "equation",
+        "img_path": "images/6dc0e55f55e2c505b3e597bdc548dbd10634caf6686dbee9fc89642bf1021f12.jpg",
+        "text": "$$\n\\begin{array} { r l } & { \\left\\| R ( \\psi ) \\right\\| = 1 ; R ^ { - 1 } \\left( \\psi \\right) = R ^ { T } \\left( \\psi \\right) ; \\dot { R } \\left( \\psi \\right) = R ( \\psi ) S \\left( r \\right) ; } \\\\ & { \\mathrm { w h e r e } S \\left( r \\right) = \\left[ \\begin{array} { l l l } { 0 } & { - r } & { 0 } \\\\ { r } & { 0 } & { 0 } \\\\ { 0 } & { 0 } & { 0 } \\end{array} \\right] . } \\end{array}\n$$",
+        "text_format": "latex",
+        "bbox": [
+            512,
+            494,
+            878,
+            576
+        ],
+        "page_idx": 1
+    },
+    {
+        "type": "text",
+        "text": "Considering the impact of unknown marine currents, equation (Eq. 1) is expressed in the following form: ",
+        "bbox": [
+            512,
+            581,
+            942,
+            609
+        ],
+        "page_idx": 1
+    },
+    {
+        "type": "equation",
+        "img_path": "images/aaa64dc09bd53c7af74bd976c10595b6f7e48421d2e84057144397f1b2fcd4a2.jpg",
+        "text": "$$\n\\dot { \\eta } = R \\left( \\psi \\right) \\upsilon + \\nu _ { _ c }\n$$",
+        "text_format": "latex",
+        "bbox": [
+            650,
+            612,
+            759,
+            630
+        ],
+        "page_idx": 1
+    },
+    {
+        "type": "text",
+        "text": "In this study, the ocean currents are considered to be timevarying. As a result, the vector $\\nu _ { c }$ representing these currents takes the following form: $\\nu _ { c } = \\left[ \\nu _ { c x } \\quad \\nu _ { c y } \\quad 0 \\right] ^ { T } \\in \\Re ^ { 3 \\times 1 }$ Where $\\nu _ { c x }$ and $\\nu _ { c y }$ correspond to the active components of the velocity vector of the ocean current. ",
+        "bbox": [
+            512,
+            631,
+            944,
+            722
+        ],
+        "page_idx": 1
+    },
+    {
+        "type": "image",
+        "img_path": "images/3f07879e71c0786ab729f0c2180ec455ea23627338c5744f988a8581a4f558e2.jpg",
+        "image_caption": [
+            "Fig. 1. The USV frames and Coordinate systems. "
+        ],
+        "image_footnote": [],
+        "bbox": [
+            510,
+            726,
+            941,
+            907
+        ],
+        "page_idx": 1
+    },
+    {
+        "type": "discarded",
+        "text": "Authorized licensed use limited to: TONGJI UNIVERSITY. Downloaded on March 18,2026 at 06:50:36 UTC from IEEE Xplore. Restrictions apply. ",
+        "bbox": [
+            115,
+            964,
+            877,
+            976
+        ],
+        "page_idx": 1
+    },
+    {
+        "type": "text",
+        "text": "The kinematic equation (Eq. 3) governing the motion of the USV is derived from the following system of equations: ",
+        "bbox": [
+            53,
+            40,
+            485,
+            68
+        ],
+        "page_idx": 2
+    },
+    {
+        "type": "equation",
+        "img_path": "images/a948669207b399f37aa31dd0e5749a8fbfe1287721b5a59b4cffb868db5891bb.jpg",
+        "text": "$$\n\\dot { \\eta } = \\left[ \\begin{array} { c c c } { \\cos \\psi } & { - \\sin \\psi } & { 0 } \\\\ { \\sin \\psi } & { \\cos \\psi } & { 0 } \\\\ { 0 } & { 0 } & { 1 } \\end{array} \\right] \\left[ \\begin{array} { c c c } { u } \\\\ { \\nu } \\\\ { r } \\end{array} \\right] + \\left[ \\begin{array} { c c c } { \\nu _ { c x } } \\\\ { \\nu _ { c y } } \\\\ { 0 } \\end{array} \\right]\n$$",
+        "text_format": "latex",
+        "bbox": [
+            129,
+            71,
+            379,
+            128
+        ],
+        "page_idx": 2
+    },
+    {
+        "type": "text",
+        "text": "The trajectory that the virtual USV aims to follow can be represented by the following equation. ",
+        "bbox": [
+            55,
+            131,
+            485,
+            159
+        ],
+        "page_idx": 2
+    },
+    {
+        "type": "equation",
+        "img_path": "images/83ad19cefb5755ca3f0286fe6b9ae47604950b9e37ddda41837b8b3828666fe2.jpg",
+        "text": "$$\n\\left\\{ \\begin{array} { l l } { \\dot { x } _ { d } = \\cos \\psi _ { d } . u _ { d } - \\sin \\psi _ { d } . \\nu _ { d } } \\\\ { \\dot { y } _ { d } = \\sin \\psi _ { d } . u _ { d } + \\cos \\psi _ { d } . \\nu _ { d } } \\\\ { \\dot { \\psi } _ { d } = r _ { d } } \\end{array} \\right.\n$$",
+        "text_format": "latex",
+        "bbox": [
+            151,
+            162,
+            341,
+            212
+        ],
+        "page_idx": 2
+    },
+    {
+        "type": "text",
+        "text": "$\\eta _ { d } = \\left[ x _ { d } \\quad y _ { d } \\quad \\psi _ { d } \\right] ^ { T } \\in \\mathfrak { R } ^ { 3 \\times 1 } \\quad \\mathrm { ~ a n d ~ } \\quad \\upsilon _ { d } = \\left[ u _ { d } \\quad \\nu _ { d } \\quad r _ { d } \\right] ^ { T } \\in \\mathfrak { R } ^ { 3 \\times 1 }$ are the desired posture and velocity vectors respectively. Equation (5) can be expressed in the following form: ",
+        "bbox": [
+            53,
+            214,
+            484,
+            263
+        ],
+        "page_idx": 2
+    },
+    {
+        "type": "equation",
+        "img_path": "images/eaee946a5bad2a0f3c3118c83775b221e3cde71d56d9f0307cb34b31933db522.jpg",
+        "text": "$$\n\\left\\{ \\begin{array} { l } { { u _ { d } = \\dot { x } _ { d } \\cos \\psi _ { d } + \\dot { y } _ { d } \\sin \\psi _ { d } } } \\\\ { { \\nu _ { d } = \\dot { y } _ { d } \\cos \\psi _ { d } - \\dot { x } _ { d } \\sin \\psi _ { d } } } \\\\ { { r _ { d } = \\dot { \\psi } _ { d } } } \\end{array} \\right.\n$$",
+        "text_format": "latex",
+        "bbox": [
+            152,
+            270,
+            337,
+            331
+        ],
+        "page_idx": 2
+    },
+    {
+        "type": "text",
+        "text": "The dynamic model of the fully actuated USV is given by: ",
+        "bbox": [
+            55,
+            333,
+            452,
+            349
+        ],
+        "page_idx": 2
+    },
+    {
+        "type": "equation",
+        "img_path": "images/b53d5a2111a489b5548ff360a55727d690ed4540318c3aa5aec33eb8f31d70c1.jpg",
+        "text": "$$\nM \\ddot { \\eta } + C ( \\upsilon ) \\dot { \\eta } + D ( \\upsilon ) \\dot { \\eta } = \\tau + \\tau _ { d }\n$$",
+        "text_format": "latex",
+        "bbox": [
+            147,
+            352,
+            349,
+            369
+        ],
+        "page_idx": 2
+    },
+    {
+        "type": "text",
+        "text": "Where the inertia matrix $M$ , is a $3 \\mathrm { x } 3$ matrix belonging to $\\Re ^ { 3 \\times 3 }$ , incorporates both the rigid-body mass $M _ { R B } \\in \\mathfrak { R } ^ { 3 \\times 3 }$ and the hydrodynamic added mass $M _ { \\mathit { A } } ; \\mathit { C } ( \\nu ) \\in \\Re ^ { 3 \\times 3 }$ is the matrix representing Coriolis and centripetal forces, which can be divided into two components $C _ { _ { R B } } ( \\upsilon )$ and $C _ { A } \\left( \\upsilon \\right)$ ; $D ( \\upsilon ) \\in \\mathfrak { R } ^ { 3 \\times 3 }$ is the damping matrix, obtained by adding the contribution of both linear damping forces $D _ { \\phantom { } _ { L } }$ and the nonlinear forces $D _ { \\scriptscriptstyle { N L } }$ . The general form and expressions of these matrices are given as follows: ",
+        "bbox": [
+            53,
+            374,
+            485,
+            532
+        ],
+        "page_idx": 2
+    },
+    {
+        "type": "equation",
+        "img_path": "images/6bcc5732ec4e4f93d8d1de9f54d6ced81b77f14710f63c15d5f7ab490ed15c15.jpg",
+        "text": "$$\n\\begin{array} { r l } { M = M _ { _ { R B } } + M _ { _ { A } } = \\left[ \\begin{array} { c c c } { m _ { _ { 1 1 } } } & { 0 } & { 0 } \\\\ { 0 } & { m _ { _ { 2 2 } } } & { m _ { _ { 2 3 } } } \\\\ { 0 } & { m _ { _ { 2 3 } } } & { m _ { _ { 3 3 } } } \\end{array} \\right] ; } & { { } } \\\\ { C ( \\nu ) = C _ { _ { R B } } ( \\nu ) + C _ { _ { A } } ( \\nu ) = \\left[ \\begin{array} { c c c } { 0 } & { 0 } & { c _ { _ { 1 3 } } ( \\nu ) } \\\\ { 0 } & { 0 } & { c _ { _ { 2 3 } } ( \\nu ) } \\\\ { - c _ { _ { 1 3 } } ( \\nu ) } & { - c _ { _ { 2 3 } } ( \\nu ) } & { 0 } \\end{array} \\right] } & { { } } \\end{array}\n$$",
+        "text_format": "latex",
+        "bbox": [
+            57,
+            535,
+            435,
+            649
+        ],
+        "page_idx": 2
+    },
+    {
+        "type": "equation",
+        "img_path": "images/1f4b149a06c62c892a6f2b3a3be0ef3eec90cd0aeae713bb49e2916f6990fc0d.jpg",
+        "text": "$$\nc _ { 1 3 } \\left( \\upsilon \\right) = - m _ { 2 2 } \\nu - m _ { 2 3 } r \\qquad \\mathrm { a n d } \\qquad c _ { 2 3 } \\left( \\upsilon \\right) = m _ { 1 1 } u\n$$",
+        "text_format": "latex",
+        "bbox": [
+            122,
+            653,
+            457,
+            669
+        ],
+        "page_idx": 2
+    },
+    {
+        "type": "equation",
+        "img_path": "images/db1ea368c5f027deb750fe35ddad4144f4f23df446a1d8742b0c7fc359aa210c.jpg",
+        "text": "$$\nD \\left( \\upsilon \\right) = D _ { \\cal L } + D _ { \\scriptscriptstyle { N L } } \\left( \\upsilon \\right) = \\left[ \\begin{array} { c c c } { { d _ { 1 1 } \\left( u \\right) } } & { { 0 } } & { { 0 \\nonumber } } \\\\ { { 0 } } & { { d _ { 2 2 } \\left( \\upsilon , r \\right) d _ { 2 3 } \\left( \\upsilon , r \\right) } } \\\\ { { 0 } } & { { d _ { 3 2 } \\left( \\upsilon , r \\right) d _ { 3 3 } \\left( \\upsilon , r \\right) \\nonumber } } \\end{array} \\right]\n$$",
+        "text_format": "latex",
+        "bbox": [
+            65,
+            673,
+            443,
+            729
+        ],
+        "page_idx": 2
+    },
+    {
+        "type": "text",
+        "text": "In (8) - (10): ",
+        "bbox": [
+            53,
+            736,
+            141,
+            750
+        ],
+        "page_idx": 2
+    },
+    {
+        "type": "equation",
+        "img_path": "images/bf0a02223c3894ccff5ccf54cde891e0a159d2eb4ea00db2a1f16b9e3cb69fe6.jpg",
+        "text": "$$\n\\begin{array} { r l r } & { m _ { 2 2 } = m - { Y _ { \\nu } } \\ ; \\ m _ { 2 3 } = m . \\ x _ { G } - { Y _ { \\cdot } } \\ ; \\ m _ { 3 2 } = m . \\ x _ { G } - N _ { \\nu } ; \\quad m _ { 3 3 } = I _ { z } - N _ { \\nu } } \\\\ & { \\ d _ { 1 1 } \\left( u \\right) = - { ( X _ { u } + X _ { | u | \\nu } \\left| \\nu \\right| ) } \\ ; \\qquad \\ d _ { 2 2 } \\left( \\nu , r \\right) = - { ( Y _ { \\nu } + { Y _ { | r | \\nu } } \\left| r \\right| } + Y _ { \\nu \\nu } \\left| \\nu \\right| ) ; } \\\\ & { d _ { 2 3 } \\left( \\nu , r \\right) = - { ( Y _ { r } + Y _ { | r | r } \\left| r \\right| } + Y _ { | \\nu | r } \\left| \\nu \\right| ) ; \\ d _ { 3 2 } \\left( \\nu , r \\right) = - { ( N _ { \\nu } + N _ { | r | \\nu } \\left| r \\right| } + Y _ { | \\nu | \\nu } \\left| \\nu \\right| ) } \\\\ & { d _ { 3 2 } \\left( \\nu , r \\right) = - { ( N _ { \\nu } + N _ { | r | \\nu } \\left| r \\right| } + Y _ { | \\nu | \\nu } \\left| \\nu \\right| ) ; \\quad \\ d _ { 3 3 } \\left( \\nu , r \\right) = - { ( N _ { r } + Y _ { | r | r } \\left| r \\right| } + N _ { | \\nu | r } \\left| \\nu \\right| ) } \\end{array}\n$$",
+        "text_format": "latex",
+        "bbox": [
+            57,
+            750,
+            484,
+            831
+        ],
+        "page_idx": 2
+    },
+    {
+        "type": "text",
+        "text": "Where $m$ is the USV's mass, $I _ { z }$ is the inertia moment of the USV, $x _ { G }$ is the center of gravity coordinate for the USV. $X _ { \\dot { u } } , Y _ { \\dot { \\nu } } , Y _ { \\dot { r } } , N _ { \\dot { r } }$ and $N _ { \\dot { \\nu } }$ are the added masses. $X _ { u } ~ , ~ Y _ { \\nu } ~ , ~ Y _ { r }$ , $N _ { \\nu } , N _ { r }$ $, N _ { r } \\ , \\ X _ { u | u | } \\ , \\ Y _ { v | v | } \\ , \\ Y _ { | v | r } , Y _ { | r | v } \\ , \\ Y _ { r | r | } \\ , \\ N _ { v | v | } \\ , \\ N _ { | r | v }$ and $N _ { r | r | }$ are the damping coefficients. For further details about the hydrodynamic parameters, the reader can refer to [16]. ",
+        "bbox": [
+            53,
+            832,
+            485,
+            934
+        ],
+        "page_idx": 2
+    },
+    {
+        "type": "text",
+        "text": "$\\boldsymbol { \\tau } = \\left[ \\tau _ { u } \\quad \\tau _ { \\nu } \\quad \\tau _ { r } \\right] ^ { T } \\in \\mathfrak { R } ^ { n \\times 1 }$ represents the control forces and moments within the body-fixed coordinate system, which are produced by actuators or control mechanisms. ",
+        "bbox": [
+            512,
+            43,
+            942,
+            91
+        ],
+        "page_idx": 2
+    },
+    {
+        "type": "text",
+        "text": "$\\begin{array} { r l } { \\boldsymbol { \\tau } _ { d } = \\left[ \\boldsymbol { d } _ { \\boldsymbol { u } } ^ { } \\quad \\boldsymbol { d } _ { \\boldsymbol { \\nu } } ^ { } \\quad \\boldsymbol { d } _ { \\boldsymbol { r } } ^ { } \\right] ^ { T } \\in \\Re ^ { n \\times 1 } } \\end{array}$ is the vector that characterizes external disturbance forces and moments within the same coordinate system. ",
+        "bbox": [
+            512,
+            93,
+            944,
+            141
+        ],
+        "page_idx": 2
+    },
+    {
+        "type": "text",
+        "text": "The dynamic model of the fully actuated USV fulfills the following properties: ",
+        "bbox": [
+            514,
+            141,
+            942,
+            168
+        ],
+        "page_idx": 2
+    },
+    {
+        "type": "text",
+        "text": "Property 1: The inertia matrix is described as symmetric, positive-definite, and non-singular. ",
+        "bbox": [
+            514,
+            168,
+            942,
+            195
+        ],
+        "page_idx": 2
+    },
+    {
+        "type": "text",
+        "text": "Furthermore, it satisfies the following inequality. ",
+        "bbox": [
+            514,
+            195,
+            845,
+            210
+        ],
+        "page_idx": 2
+    },
+    {
+        "type": "equation",
+        "img_path": "images/00a2b2ff8ebe78a9dbf3b64a4811d715a38256f138fb843d7d920842ab05748e.jpg",
+        "text": "$$\nm _ { \\operatorname* { m i n } } \\left\\| \\zeta \\right\\| ^ { 2 } \\leq \\zeta ^ { T } M \\zeta \\leq m _ { \\operatorname* { m a x } } \\left\\| \\zeta \\right\\| ^ { 2 } ; \\forall \\xi \\in \\mathfrak { R } ^ { n \\times 1 }\n$$",
+        "text_format": "latex",
+        "bbox": [
+            559,
+            210,
+            848,
+            230
+        ],
+        "page_idx": 2
+    },
+    {
+        "type": "text",
+        "text": "Where mmin and mmax are known positive scalar constants. ",
+        "bbox": [
+            512,
+            236,
+            922,
+            251
+        ],
+        "page_idx": 2
+    },
+    {
+        "type": "text",
+        "text": "Property 2: $\\dot { M } - 2 C ( \\upsilon )$ is antisymmetric and fulfills the subsequent equation: ",
+        "bbox": [
+            510,
+            257,
+            942,
+            290
+        ],
+        "page_idx": 2
+    },
+    {
+        "type": "equation",
+        "img_path": "images/e632899bc009878a994b0470ee05e6d0b215281056a2b7fa7497baee583fddcb.jpg",
+        "text": "$$\nX ^ { T } \\left( { \\dot { M } } \\ - 2 C ( \\upsilon ) \\right) X = 0 ; \\ \\forall X \\in \\ \\mathfrak { R } ^ { n \\times 1 }\n$$",
+        "text_format": "latex",
+        "bbox": [
+            578,
+            294,
+            830,
+            314
+        ],
+        "page_idx": 2
+    },
+    {
+        "type": "text",
+        "text": "Property 3: The hydrodynamic damping matrix $D ( \\upsilon )$ is asymmetrical and strictly positive. ",
+        "bbox": [
+            512,
+            318,
+            944,
+            351
+        ],
+        "page_idx": 2
+    },
+    {
+        "type": "text",
+        "text": "Property 4: In order to create a robust adaptive control scheme to modeling errors, it is essential to express the dynamics of the system in a linear manner, using the dynamic formulation of the regressor as presented in the following equation: ",
+        "bbox": [
+            512,
+            353,
+            944,
+            408
+        ],
+        "page_idx": 2
+    },
+    {
+        "type": "equation",
+        "img_path": "images/8d25cff4cde603d87dddc90c1c8001f181fbddec4192aeb0fb8cf0a213d0fd01.jpg",
+        "text": "$$\nM \\dot { \\boldsymbol { \\upsilon } } + C \\big ( \\boldsymbol { \\upsilon } \\big ) \\boldsymbol { \\upsilon } + D \\big ( \\boldsymbol { \\upsilon } \\big ) \\boldsymbol { \\upsilon } = \\boldsymbol { Y } \\big ( \\boldsymbol { \\upsilon } , \\dot { \\boldsymbol { \\upsilon } } \\big ) \\Theta\n$$",
+        "text_format": "latex",
+        "bbox": [
+            584,
+            415,
+            825,
+            434
+        ],
+        "page_idx": 2
+    },
+    {
+        "type": "text",
+        "text": "Where $\\Theta \\in \\Re ^ { p \\times 1 }$ represents the vector of uncertain parameters associated with a system. It includes properties such as mass, moment of inertia, friction coefficients, and other characteristics of the system. $Y \\left( \\upsilon , \\dot { \\upsilon } \\right) \\in \\Re ^ { n \\times p }$ is the dynamic regressor matrix. The variable $\\operatorname { \\prime p } ^ { \\phantom { \\prime } }$ signifies the number of parameters in the dynamics of USVs. ",
+        "bbox": [
+            512,
+            440,
+            944,
+            532
+        ],
+        "page_idx": 2
+    },
+    {
+        "type": "text",
+        "text": "B. Position-Tracking Error Dynamics ",
+        "text_level": 1,
+        "bbox": [
+            514,
+            541,
+            776,
+            555
+        ],
+        "page_idx": 2
+    },
+    {
+        "type": "text",
+        "text": "The position tracking errors can be defined in the fixed terrestrial reference as follows: ",
+        "bbox": [
+            510,
+            558,
+            942,
+            585
+        ],
+        "page_idx": 2
+    },
+    {
+        "type": "equation",
+        "img_path": "images/6a3a9b57000e16a34fb22f5c2f143ba385a89d9150da2e01d6cd9e9f7e03b75d.jpg",
+        "text": "$$\ne _ { \\eta } = \\eta _ { d } - \\eta = { \\left[ e _ { x } \\atop e _ { y } \\right] } = { \\left[ \\begin{array} { l } { x _ { d } - x } \\\\ { y _ { d } - y } \\\\ { \\psi _ { d } - \\psi } \\end{array} \\right] }\n$$",
+        "text_format": "latex",
+        "bbox": [
+            601,
+            589,
+            811,
+            647
+        ],
+        "page_idx": 2
+    },
+    {
+        "type": "text",
+        "text": "The equivalent tracking error is given as follows: ",
+        "bbox": [
+            514,
+            652,
+            847,
+            666
+        ],
+        "page_idx": 2
+    },
+    {
+        "type": "equation",
+        "img_path": "images/d4f5439d6b9005dce4e7a3c9691e7d0a681e2dd19bdf21164c5eddbd0c4e2ef8.jpg",
+        "text": "$$\n\\eta _ { e } = { \\left[ \\begin{array} { l } { x _ { e } } \\\\ { y _ { e } } \\\\ { \\psi _ { e } } \\end{array} \\right] } = { \\left[ \\begin{array} { l l l } { \\cos \\psi } & { \\sin \\psi } & { 0 } \\\\ { - \\sin \\psi } & { \\cos \\psi } & { 0 } \\\\ { 0 } & { 0 } & { 1 } \\end{array} \\right] } { \\left[ \\begin{array} { l } { e _ { x } } \\\\ { e _ { y } } \\\\ { e _ { \\psi } } \\end{array} \\right] } = R ^ { T } ( \\psi ) ~ e _ { \\eta }\n$$",
+        "text_format": "latex",
+        "bbox": [
+            531,
+            669,
+            875,
+            728
+        ],
+        "page_idx": 2
+    },
+    {
+        "type": "text",
+        "text": "From Equation (4) and Equation (5), the time derivatives of the equivalent tracking error $\\dot { \\eta } _ { e }$ can be expressed as follows: ",
+        "bbox": [
+            510,
+            732,
+            942,
+            761
+        ],
+        "page_idx": 2
+    },
+    {
+        "type": "equation",
+        "img_path": "images/67c892710fe162f3401c1cdb48fd62aa4f31b7fe59dfa809c6bcc916398d243a.jpg",
+        "text": "$$\n\\left\\{ \\begin{array} { l l } { \\dot { x } _ { e } = r y _ { e } + u _ { d } \\cos \\psi _ { e } - \\nu _ { d } \\sin \\psi _ { e } - u - \\nu _ { c x } \\cos \\psi - \\nu _ { c y } \\sin \\psi } \\\\ { \\dot { y } _ { e } = - r x _ { e } + u _ { d } \\sin \\psi _ { e } + \\nu _ { d } \\cos \\psi _ { e } - \\nu + \\nu _ { c x } \\sin \\psi - \\nu _ { c y } \\cos \\psi } \\\\ { \\dot { \\psi } _ { e } = r _ { d } - r } \\end{array} \\right.\n$$",
+        "text_format": "latex",
+        "bbox": [
+            526,
+            767,
+            880,
+            820
+        ],
+        "page_idx": 2
+    },
+    {
+        "type": "text",
+        "text": "III. ANALYSIS OF PROPOSED CONTROLLER ",
+        "text_level": 1,
+        "bbox": [
+            574,
+            830,
+            870,
+            844
+        ],
+        "page_idx": 2
+    },
+    {
+        "type": "text",
+        "text": "In this section, we adopt a mixed control strategy including two distinct loops: an external kinematic loop and an internal dynamic loop. In the outer-loop, an ocean current estimator is constructed based on the kinematic model of the USV with the backstepping technique, to develop suitable update laws for the unknown ocean current velocities, enabling their estimation, and to generate a virtual velocity $\\upsilon _ { c }$ that ensures accurate position tracking of the USV. While the inner loop is established based on the dynamic model, it generates the control torque required to drive the actual velocity of the USV to converge with the virtual velocity previously developed by the outer loop. Using property 4, the nonlinear vehicle dynamics parameters are estimated and the time-varying external disturbances are compensated. ",
+        "bbox": [
+            512,
+            847,
+            944,
+            945
+        ],
+        "page_idx": 2
+    },
+    {
+        "type": "discarded",
+        "text": "Authorized licensed use limited to: TONGJI UNIVERSITY. Downloaded on March 18,2026 at 06:50:36 UTC from IEEE Xplore. Restrictions apply. ",
+        "bbox": [
+            115,
+            964,
+            873,
+            976
+        ],
+        "page_idx": 2
+    },
+    {
+        "type": "text",
+        "text": "",
+        "bbox": [
+            55,
+            40,
+            485,
+            137
+        ],
+        "page_idx": 3
+    },
+    {
+        "type": "text",
+        "text": "A. Kinematic controller ",
+        "text_level": 1,
+        "bbox": [
+            55,
+            144,
+            221,
+            157
+        ],
+        "page_idx": 3
+    },
+    {
+        "type": "text",
+        "text": "The primary goal of this section is to estimate the unmeasured components of the ocean current velocity, thus creating a virtual velocity $\\upsilon _ { c }$ that allows the USV to follow the desired position. In the outer-loop control structure, an ocean current estimator is developed by combining the back stepping technique with Lyapunov stability theory. The following assumptions are necessary for the controller's development ",
+        "bbox": [
+            55,
+            162,
+            485,
+            262
+        ],
+        "page_idx": 3
+    },
+    {
+        "type": "text",
+        "text": "Assumption 1 [17,18] The component of the velocity vector of the USV $\\nu$ along the $Y _ { b } -$ axis is constrained by an unknown positive real value, so that su $\\| \\nu ( t ) \\| \\leq S _ { w }$ . ",
+        "bbox": [
+            53,
+            264,
+            487,
+            315
+        ],
+        "page_idx": 3
+    },
+    {
+        "type": "text",
+        "text": "Assumption 2 [17,18] The lumped of the external disturbances $d _ { i } \\left( i = u , ~ \\nu , ~ r \\right)$ are limited by positive real value $d _ { i \\mathrm { \\ m a x } } \\ ;$ i.e., $\\left\\| d _ { i } \\right\\| \\le d _ { i { \\mathrm { ~ m a x } } }$ ,where $d _ { i \\operatorname* { m a x } } \\big ( i = u , ~ \\nu , ~ r \\big )$ are positive constants with unspecified values. ",
+        "bbox": [
+            55,
+            324,
+            485,
+            395
+        ],
+        "page_idx": 3
+    },
+    {
+        "type": "text",
+        "text": "Assumption 3 [17,18] The velocity of the ocean currents is considered time-varying and is bounded by a positive limit $\\nu _ { c \\mathrm { \\ m a x } } \\sim 0$ . Such that $\\left. \\nu _ { c } \\right. = \\sqrt { \\nu _ { c x } ^ { 2 } + \\nu _ { c y } ^ { 2 } } \\leq \\nu _ { c \\mathrm { \\ m a x } }$ . ",
+        "bbox": [
+            55,
+            401,
+            485,
+            452
+        ],
+        "page_idx": 3
+    },
+    {
+        "type": "text",
+        "text": "Assumption 4 [19] The desired posture $\\boldsymbol { \\eta _ { d } } = \\left[ \\boldsymbol { x _ { d } } \\quad \\boldsymbol { y _ { d } } \\quad \\boldsymbol { \\psi _ { d } } \\right] ^ { T }$ and its first derivative are smooth and time-varying bounded; i.e., for all $t \\succ 0$ , there exist positive constants $\\rho _ { _ i }$ , $i = 1$ , 2 such that $\\left\\| \\eta _ { d } \\right\\| \\le \\rho _ { 1 }$ and $\\left\\| \\dot { \\eta } _ { d } \\right\\| \\leq \\rho _ { 2 }$ ",
+        "bbox": [
+            55,
+            460,
+            484,
+            530
+        ],
+        "page_idx": 3
+    },
+    {
+        "type": "text",
+        "text": "Assumption 5 All unknown variables, including the components of current velocities $\\nu _ { c x } \\mathrm { ~ , ~ } \\nu _ { c y }$ , the components of the vector of uncertainties of the USV parameters $\\Theta$ , as well as the components of the vector of external disturbances $\\tau _ { d }$ which will subsequently be estimated and compensated by the estimation laws , are assumed to be constant or to have slow variations. So that $\\left( { \\dot { \\ast } } \\right) = 0$ . ",
+        "bbox": [
+            55,
+            534,
+            485,
+            647
+        ],
+        "page_idx": 3
+    },
+    {
+        "type": "text",
+        "text": "1) Design of Kinematic Controller ",
+        "text_level": 1,
+        "bbox": [
+            57,
+            655,
+            295,
+            669
+        ],
+        "page_idx": 3
+    },
+    {
+        "type": "text",
+        "text": "To guarantee the tracking of the USV position, a stability analysis of the outer loop controller is conducted using the following Lyapunov candidate function: ",
+        "bbox": [
+            55,
+            675,
+            485,
+            717
+        ],
+        "page_idx": 3
+    },
+    {
+        "type": "equation",
+        "img_path": "images/83d3c0f4bf0b71b6d9e31a35f70744b1c300e8bd5c5022ae89b4b689c0df7a54.jpg",
+        "text": "$$\nV = \\frac { 1 } { 2 } { \\eta _ { e } } ^ { T } . \\eta _ { e } + \\frac { 1 } { 2 k _ { c x } } \\tilde { \\nu } _ { c x } ^ { 2 } + \\frac { 1 } { 2 k _ { c y } } \\tilde { \\nu } _ { c y } ^ { 2 }\n$$",
+        "text_format": "latex",
+        "bbox": [
+            136,
+            722,
+            356,
+            756
+        ],
+        "page_idx": 3
+    },
+    {
+        "type": "text",
+        "text": "Where $k _ { c x }$ and $k _ { c y }$ are positive constant. $\\tilde { \\nu } _ { _ { c x } } = \\nu _ { _ { c x } } - \\hat { \\nu } _ { _ { c x } }$ and $\\tilde { \\nu } _ { { } _ { c y } } = \\nu _ { { } _ { c y } } - \\hat { \\nu } _ { { } _ { c y } }$ are the estimation errors of the ocean current velocities. ",
+        "bbox": [
+            55,
+            758,
+            485,
+            808
+        ],
+        "page_idx": 3
+    },
+    {
+        "type": "text",
+        "text": "The first time derivative of Lyapunov candidate function can be written as follows: ",
+        "bbox": [
+            53,
+            812,
+            484,
+            839
+        ],
+        "page_idx": 3
+    },
+    {
+        "type": "equation",
+        "img_path": "images/10625c59cfbb10586c207366599160affa5151518c4f889c7ce5d3e27d1c3025.jpg",
+        "text": "$$\n\\dot { V } = x _ { e } \\dot { x } _ { e } + y _ { e } \\dot { y } _ { e } + \\psi _ { e } \\dot { \\psi } _ { e } + \\frac { 1 } { k _ { c x } } \\tilde { \\nu } _ { c x } \\dot { \\tilde { V } } _ { c x } + \\frac { 1 } { k _ { c y } } \\tilde { \\nu } _ { c y } \\dot { \\tilde { V } } _ { c y }\n$$",
+        "text_format": "latex",
+        "bbox": [
+            92,
+            845,
+            400,
+            880
+        ],
+        "page_idx": 3
+    },
+    {
+        "type": "text",
+        "text": "When we replace (17) into the above equation, we obtain: ",
+        "bbox": [
+            55,
+            883,
+            447,
+            899
+        ],
+        "page_idx": 3
+    },
+    {
+        "type": "equation",
+        "img_path": "images/5f88f1f7e76c0626403462735116a1237a83a31326ccc06fb476976508a1e63d.jpg",
+        "text": "$$\n\\begin{array} { l } { \\dot { V } = x _ { e } \\left( u _ { d } \\cos \\psi _ { e } - \\nu _ { d } \\sin \\psi _ { e } - u - \\hat { \\nu } _ { c x } \\cos \\psi - \\hat { \\nu } _ { c y } \\sin \\psi \\right) } \\\\ { + \\tilde { \\nu } _ { c x } ( - x _ { e } \\cos \\psi + y _ { e } \\sin \\psi + \\displaystyle { \\frac { 1 } { k _ { c x } } } \\dot { \\tilde { \\nu } } _ { c x } ) } \\\\ { + y _ { e } \\left( u _ { d } \\sin \\psi _ { e } + \\nu _ { d } \\cos \\psi _ { e } - \\nu + \\hat { \\nu } _ { c x } \\sin \\psi - \\hat { \\nu } _ { c y } \\cos \\psi \\right) } \\\\ { + \\tilde { \\nu } _ { c y } ( - x _ { e } \\sin \\psi - y _ { e } \\cos \\psi + \\displaystyle { \\frac { 1 } { k _ { c y } } } \\dot { \\tilde { \\nu } } _ { c y } ) + \\psi _ { e } \\left( r _ { d } - r \\right) } \\end{array}\n$$",
+        "text_format": "latex",
+        "bbox": [
+            522,
+            41,
+            887,
+            129
+        ],
+        "page_idx": 3
+    },
+    {
+        "type": "text",
+        "text": "Now, considering the adaptive kinematic control law: ",
+        "bbox": [
+            512,
+            134,
+            878,
+            147
+        ],
+        "page_idx": 3
+    },
+    {
+        "type": "equation",
+        "img_path": "images/845c6e18f126cd6f4c144a22ca5068550f5cc88630d57719ce0b10abc0449076.jpg",
+        "text": "$$\n\\boldsymbol { \\upsilon } _ { c } = \\left[ \\begin{array} { c } { u _ { c } } \\\\ { \\nu _ { c } } \\\\ { r _ { c } } \\end{array} \\right] = \\left[ \\begin{array} { c } { k _ { 1 } x _ { e } + u _ { d } \\cos \\psi _ { e } - \\nu _ { d } \\sin \\psi _ { e } - \\hat { \\nu } _ { c x } \\cos \\psi - \\hat { \\nu } _ { c y } \\sin \\psi } \\\\ { k _ { 2 } y _ { e } + u _ { d } \\sin \\psi _ { e } + \\nu _ { d } \\cos \\psi _ { e } + \\hat { \\nu } _ { c x } \\sin \\psi - \\hat { \\nu } _ { c y } \\cos \\psi } \\\\ { k _ { 3 } \\psi _ { e } + r _ { d } } \\end{array} \\right]\n$$",
+        "text_format": "latex",
+        "bbox": [
+            527,
+            149,
+            882,
+            195
+        ],
+        "page_idx": 3
+    },
+    {
+        "type": "text",
+        "text": "where $k _ { 1 } , k _ { 2 }$ and $k _ { 3 }$ are positive constant. ",
+        "bbox": [
+            514,
+            198,
+            793,
+            213
+        ],
+        "page_idx": 3
+    },
+    {
+        "type": "text",
+        "text": "The update laws governing the unknown current velocities is given by: ",
+        "bbox": [
+            514,
+            217,
+            942,
+            244
+        ],
+        "page_idx": 3
+    },
+    {
+        "type": "equation",
+        "img_path": "images/6c03a24d5569ee65bfc6b5f0acab7c2cac226fd9bf8cc9b0b7cb8bd2c21bf6c4.jpg",
+        "text": "$$\n\\begin{array} { r } { \\left\\{ \\dot { \\hat { V } } _ { c x } = k _ { c x } ( - x _ { e } \\cos \\psi + y _ { e } \\sin \\psi ) \\right. } \\\\ { \\left. \\dot { \\hat { V } } _ { c y } = k _ { c y } \\left( - x _ { e } \\sin \\psi - y _ { e } \\cos \\psi \\right) \\right. } \\end{array}\n$$",
+        "text_format": "latex",
+        "bbox": [
+            594,
+            247,
+            811,
+            288
+        ],
+        "page_idx": 3
+    },
+    {
+        "type": "text",
+        "text": "Finally, the expression of time derivative of $V$ is reduced to: ",
+        "bbox": [
+            514,
+            292,
+            919,
+            306
+        ],
+        "page_idx": 3
+    },
+    {
+        "type": "equation",
+        "img_path": "images/ac2b4569aa46794fd6a1621337fd63fd6f5cf4a8d10fa3837f0cf71e3e4e1738.jpg",
+        "text": "$$\n\\dot { V } = - k _ { 1 } x _ { e } ^ { 2 } - k _ { 2 } y _ { e } ^ { 2 } - k _ { 3 } \\psi _ { e } ^ { 2 }\n$$",
+        "text_format": "latex",
+        "bbox": [
+            623,
+            309,
+            786,
+            327
+        ],
+        "page_idx": 3
+    },
+    {
+        "type": "text",
+        "text": "Based on the above equations, it is clear that $V \\geq 0$ and $\\dot { V } \\leq 0$ . Hence, according to the Lyapunov criteria, we can assert that the Lyapunov function $V$ a monotonically decreasing function within the closed-loop system and remains bounded bellows by zero. According to hypothesis 4, based on the boundedness of the desired posture $\\eta _ { d }$ , we can assume two significant assertions based on the corresponding equations. Similarly, by examining Eq. (5), we can conclude that the components of the desired velocity vectors $u _ { d } ~ , ~ \\nu _ { d }$ and $r _ { d }$ are also bounded. Likewise, based on assumption (3) and given that the actual ocean currents $\\nu _ { c x }$ and $\\nu _ { c y }$ , as well as the estimation errors $\\tilde { \\nu } _ { c x }$ and $\\tilde { \\nu } _ { { } _ { c y } }$ , are bounded, it can be inferred that the estimated ocean currents $\\hat { \\nu } _ { c x }$ and $\\hat { \\nu } _ { c y }$ are bounded. Based on this above analysis, using Eq.(16) it is possible to verify the boundedness of the second temporal derivative of $\\ddot { V }$ , and thus, we can see that $\\dot { V }$ is uniformly continuous. We can conclude that $\\operatorname* { l i m } _ { t  \\infty } \\dot { V } ( t ) = 0 . \\mathrm { S o } \\operatorname* { l i m } _ { t  \\infty } x _ { e } ( t ) = 0 , \\operatorname* { l i m } _ { t  \\infty } y _ { e } ( t ) = 0$ and $\\operatorname* { l i m } _ { t  \\infty } \\psi _ { e } ( t ) = 0$ . ",
+        "bbox": [
+            514,
+            333,
+            944,
+            605
+        ],
+        "page_idx": 3
+    },
+    {
+        "type": "text",
+        "text": "B. Dynamic controller ",
+        "text_level": 1,
+        "bbox": [
+            514,
+            617,
+            672,
+            630
+        ],
+        "page_idx": 3
+    },
+    {
+        "type": "text",
+        "text": "The objective of this section is to evaluate in real time the external disturbances and the parametric uncertainties of the system in order to compensate them. The designed controller generates a control torque input $\\tau$ able to conduct the actual vehicle with real-time velocity $\\upsilon$ to converge to the virtual velocity $\\upsilon _ { c }$ already developed by the outer loop, To ensure the velocity tracking error converges to zero, it is regulated as follows: $e _ { \\upsilon } ( t ) = \\upsilon _ { c } ( t ) - \\upsilon ( t )$ ",
+        "bbox": [
+            514,
+            637,
+            944,
+            756
+        ],
+        "page_idx": 3
+    },
+    {
+        "type": "text",
+        "text": "The appropriate control input $\\tau$ is given as follows: ",
+        "bbox": [
+            512,
+            757,
+            862,
+            771
+        ],
+        "page_idx": 3
+    },
+    {
+        "type": "equation",
+        "img_path": "images/c2f6af3c16e547d4dc155532d100c737a82e67e992c5d05e0dde7417f5bf8132.jpg",
+        "text": "$$\n\\tau = M \\dot { \\upsilon } _ { c } + C \\big ( \\upsilon \\big ) \\upsilon _ { c } + D \\big ( \\upsilon \\big ) \\upsilon + K _ { p } e _ { \\upsilon } - \\hat { \\tau } _ { d }\n$$",
+        "text_format": "latex",
+        "bbox": [
+            568,
+            780,
+            842,
+            798
+        ],
+        "page_idx": 3
+    },
+    {
+        "type": "text",
+        "text": "Where $K _ { p } > 0$ is a diagonal positive definite matrix, ",
+        "bbox": [
+            512,
+            802,
+            863,
+            818
+        ],
+        "page_idx": 3
+    },
+    {
+        "type": "text",
+        "text": "Using the property 4, the Eq. (23) can be written as follows: ",
+        "bbox": [
+            512,
+            823,
+            919,
+            837
+        ],
+        "page_idx": 3
+    },
+    {
+        "type": "equation",
+        "img_path": "images/5dd02b398b2a58b5c8bc2182f6e85a6191a453536a0ed0f9b456979dbb0d8c9b.jpg",
+        "text": "$$\n\\tau = Y ( \\nu , \\upsilon _ { c } , \\dot { \\upsilon } _ { c } ) \\ \\hat { \\Theta } + K e _ { \\upsilon } - \\ \\hat { \\tau } _ { d }\n$$",
+        "text_format": "latex",
+        "bbox": [
+            600,
+            837,
+            808,
+            856
+        ],
+        "page_idx": 3
+    },
+    {
+        "type": "text",
+        "text": "Where $\\hat { \\Theta } \\in \\mathfrak { R } ^ { 9 \\times 1 }$ represents the estimated vector of the parameter uncertainties of the USV, and is given by: ",
+        "bbox": [
+            512,
+            862,
+            942,
+            889
+        ],
+        "page_idx": 3
+    },
+    {
+        "type": "equation",
+        "img_path": "images/ad198774a3938797bcf521bbfbeda656729bd1f2f9afb8379656be05e09ac0bb.jpg",
+        "text": "$$\n\\Theta = \\left[ m _ { 1 1 } \\quad m _ { 2 2 } \\quad m _ { 2 3 } \\quad m _ { 3 3 } \\quad d _ { 1 1 } \\quad d _ { 2 2 } \\quad d _ { 2 3 } \\quad d _ { 3 2 } \\quad d _ { 3 3 } \\right] ^ { T }\n$$",
+        "text_format": "latex",
+        "bbox": [
+            522,
+            893,
+            897,
+            913
+        ],
+        "page_idx": 3
+    },
+    {
+        "type": "discarded",
+        "text": "Authorized licensed use limited to: TONGJI UNIVERSITY. Downloaded on March 18,2026 at 06:50:36 UTC from IEEE Xplore. Restrictions apply. ",
+        "bbox": [
+            114,
+            964,
+            877,
+            976
+        ],
+        "page_idx": 3
+    },
+    {
+        "type": "text",
+        "text": "$Y \\left( \\nu , \\nu _ { { c } } , \\dot { \\nu } _ { { c } } \\right) \\in \\mathfrak { R } ^ { 3 \\times 9 }$ is the dynamic regressor matrix. The terms of the regressor matrix are calculated as following : $Y _ { i \\textit { j } } = \\frac { \\partial Y _ { i } } { \\partial \\theta _ { \\boldsymbol { J } } }$ ",
+        "bbox": [
+            55,
+            41,
+            487,
+            89
+        ],
+        "page_idx": 4
+    },
+    {
+        "type": "equation",
+        "img_path": "images/3e2c1a31cb9a8f6a31acde388496c8c043418f67d2b2a6577fa0d84ab6a53db1.jpg",
+        "text": "$$\nY _ { i } = \\sum _ { j = 1 } ^ { 3 } \\textit { \\textbf { m } } _ { i j } \\cdot \\frac { \\partial \\textit { \\textbf { \\textit { v } } _ { c \\textit { j } } } } { \\partial t } + \\sum _ { j = 1 } ^ { 3 } \\textit { \\textbf { c } } _ { i j } \\cdot \\textit { \\textbf { \\textit { v } } _ { c \\textit { j } } } + \\sum _ { j = 1 } ^ { 3 } \\textit { \\textbf { d } } _ { i j } . \\textit { \\textbf { \\textit { v } } _ { c \\textit { j } } }\n$$",
+        "text_format": "latex",
+        "bbox": [
+            78,
+            91,
+            411,
+            129
+        ],
+        "page_idx": 4
+    },
+    {
+        "type": "text",
+        "text": "The dynamic behavior of the closed loop system is given by: ",
+        "bbox": [
+            55,
+            131,
+            465,
+            147
+        ],
+        "page_idx": 4
+    },
+    {
+        "type": "equation",
+        "img_path": "images/6565a34cd1119065b1512d9321f2b39fc13d22733eacb2a9915d4127d0595e59.jpg",
+        "text": "$$\nM \\ \\dot { e } _ { \\upsilon } + C \\ e _ { \\upsilon } + K \\ e _ { \\upsilon } = \\ \\tilde { \\tau } _ { d } - Y ( \\upsilon , \\upsilon _ { c } , \\dot { \\upsilon } _ { c } ) \\ \\tilde { \\Theta }\n$$",
+        "text_format": "latex",
+        "bbox": [
+            99,
+            150,
+            381,
+            168
+        ],
+        "page_idx": 4
+    },
+    {
+        "type": "text",
+        "text": "Where $\\tilde { \\Theta } = \\Theta - \\hat { \\Theta }$ defines the parameter estimation error and $\\tilde { \\tau } _ { d } = \\tau _ { d } - \\hat { \\tau } _ { d }$ represents the errors in the estimation of the external disturbances forces. ",
+        "bbox": [
+            53,
+            174,
+            485,
+            220
+        ],
+        "page_idx": 4
+    },
+    {
+        "type": "text",
+        "text": "To prove the stability of the proposed dynamic control law Eq. (27), we will choose the Lyapunov candidate function $V$ : ",
+        "bbox": [
+            55,
+            222,
+            484,
+            249
+        ],
+        "page_idx": 4
+    },
+    {
+        "type": "equation",
+        "img_path": "images/1e0dbae0b00bfe19299428183ab0d2b35450df855c2ba082d8986f14d9de3f65.jpg",
+        "text": "$$\n{ \\boldsymbol { V } } = { \\frac { 1 } { 2 } } { \\boldsymbol { e } } _ { \\upsilon } ^ { \\ T } { \\boldsymbol { M } } \\ { \\boldsymbol { e } } _ { \\upsilon } + { \\frac { 1 } { 2 } } { \\tilde { \\boldsymbol { p } } } ^ { T } \\ \\Gamma \\ { \\boldsymbol { \\tilde { p } } } + { \\frac { 1 } { 2 } } \\ { \\tilde { \\tau } } _ { d } ^ { T } \\ K _ { d } \\ { \\boldsymbol { \\tilde { \\tau } } } _ { d }\n$$",
+        "text_format": "latex",
+        "bbox": [
+            102,
+            254,
+            389,
+            285
+        ],
+        "page_idx": 4
+    },
+    {
+        "type": "text",
+        "text": "Where $K _ { d }$ and $\\Gamma$ are diagonal positive definite matrices. ",
+        "bbox": [
+            55,
+            290,
+            445,
+            305
+        ],
+        "page_idx": 4
+    },
+    {
+        "type": "text",
+        "text": "The time derivative of Eq. (28) is computed as: ",
+        "bbox": [
+            57,
+            313,
+            376,
+            328
+        ],
+        "page_idx": 4
+    },
+    {
+        "type": "equation",
+        "img_path": "images/a30869732f2d983701ee6cc0eb5af6215f44ad1f2f9a222a0484d1abf21b0d3a.jpg",
+        "text": "$$\n\\dot { V } = e _ { \\upsilon } ^ { \\ T } M \\ \\dot { e } _ { \\upsilon } + \\frac { 1 } { 2 } e _ { \\upsilon } ^ { T } \\dot { M } \\ e _ { \\upsilon } + \\tilde { \\Theta } ^ { T } \\ \\Gamma \\ \\dot { \\tilde { \\Theta } } + \\tilde { \\tau } _ { d } ^ { T } \\ K _ { d } \\ \\dot { \\tilde { \\tau } _ { d } }\n$$",
+        "text_format": "latex",
+        "bbox": [
+            85,
+            333,
+            408,
+            363
+        ],
+        "page_idx": 4
+    },
+    {
+        "type": "text",
+        "text": "By using the fact that the matrices $K _ { d }$ and $\\Gamma$ are diagonal, it is easy to prove ${ \\tilde { \\tau } _ { d } } ^ { T } K _ { d } \\dot { \\tilde { \\tau } } _ { d } = \\dot { \\tilde { \\tau } } _ { d } ^ { T } K _ { d } \\tilde { \\tau } _ { d } = K _ { d } \\dot { \\tilde { \\tau } } _ { d } ^ { T } \\tilde { \\tau } _ { d }$ and $\\tilde { \\Theta } ^ { T } \\ \\Gamma \\ \\dot { \\tilde { \\Theta } } = \\dot { \\tilde { \\Theta } } ^ { T } \\ \\Gamma \\ \\tilde { \\Theta }$ , Then $\\dot { V }$ can be expressed as: ",
+        "bbox": [
+            53,
+            368,
+            487,
+            427
+        ],
+        "page_idx": 4
+    },
+    {
+        "type": "equation",
+        "img_path": "images/4d1ee458d2c267a0264a4a6986ba6d064aaed2c4a410f3d43c20fe2b80241fe5.jpg",
+        "text": "$$\n\\dot { V } = - e _ { \\upsilon } ^ { T } K _ { p } ~ e _ { \\upsilon } + ( e _ { \\upsilon } ^ { \\ T } + K _ { d } ~ \\dot { \\tilde { \\tau } } _ { d } ^ { T } ) . \\tilde { \\tau } _ { d } + ( - e _ { \\upsilon } ^ { \\ T } Y + \\dot { \\tilde { \\Theta } } ^ { T } ~ \\Gamma ) . \\tilde { \\Theta }\n$$",
+        "text_format": "latex",
+        "bbox": [
+            63,
+            432,
+            425,
+            454
+        ],
+        "page_idx": 4
+    },
+    {
+        "type": "text",
+        "text": "To ensure $\\dot { V } \\leq 0$ we must considered the following system: ",
+        "bbox": [
+            55,
+            458,
+            455,
+            472
+        ],
+        "page_idx": 4
+    },
+    {
+        "type": "equation",
+        "img_path": "images/b5c89b380ee30c351c25929679fa914ba42967294a6dcfaacd7545b5dac4e42f.jpg",
+        "text": "$$\n\\left\\{ \\begin{array} { l } { { \\dot { \\tilde { \\tau } } _ { d } = - { e _ { \\upsilon } } ^ { T } ( { K _ { d } } ^ { - 1 } ) ^ { T } } } \\\\ { { \\dot { \\tilde { \\Theta } } ~ = ~ ( \\Gamma ^ { - 1 } ) ^ { T } Y ^ { T } e _ { \\upsilon } } } \\end{array} \\right.\n$$",
+        "text_format": "latex",
+        "bbox": [
+            178,
+            479,
+            312,
+            521
+        ],
+        "page_idx": 4
+    },
+    {
+        "type": "text",
+        "text": "If we choose the law of adaptation of external disturbances forces as follows: ",
+        "bbox": [
+            53,
+            523,
+            485,
+            551
+        ],
+        "page_idx": 4
+    },
+    {
+        "type": "equation",
+        "img_path": "images/a3ffda3bb492f8d78d09e5dfc5eca579f440c4e65d96a82edf9cb873243414d4.jpg",
+        "text": "$$\n\\dot { \\hat { \\tau } } _ { d } = e _ { \\upsilon } ( K _ { d } ^ { \\phantom { } - 1 } ) ^ { T }\n$$",
+        "text_format": "latex",
+        "bbox": [
+            194,
+            555,
+            297,
+            573
+        ],
+        "page_idx": 4
+    },
+    {
+        "type": "text",
+        "text": "And the following parametric adaptation law: ",
+        "bbox": [
+            57,
+            578,
+            363,
+            592
+        ],
+        "page_idx": 4
+    },
+    {
+        "type": "equation",
+        "img_path": "images/dd5bf7cee10aa5e748c356614ea8660c41793016ed02a379d6871e39aa1ec4d9.jpg",
+        "text": "$$\n\\dot { \\hat { \\Theta } } \\ = \\ ( \\Gamma ^ { - 1 } ) ^ { T } Y ^ { T } e _ { \\upsilon }\n$$",
+        "text_format": "latex",
+        "bbox": [
+            183,
+            595,
+            309,
+            617
+        ],
+        "page_idx": 4
+    },
+    {
+        "type": "text",
+        "text": "Then, Eq. (30) simplifies to $\\dot { V } = - e _ { \\upsilon } ^ { T } K ~ e _ { \\upsilon } < ~ 0$ . We can deduce that $V \\geq 0$ and $\\dot { V } \\leq 0$ . Hence we can further conclude that $V$ is globally uniformly ultimately bordered and converges to a finite limit $l$ and verifies the following condition holds $0 \\leq l \\leq V \\leq V \\left( 0 \\right) < \\infty$ . ",
+        "bbox": [
+            53,
+            623,
+            485,
+            705
+        ],
+        "page_idx": 4
+    },
+    {
+        "type": "text",
+        "text": "The architecture of the proposed controller is shown in Fig. 2. ",
+        "bbox": [
+            53,
+            719,
+            473,
+            733
+        ],
+        "page_idx": 4
+    },
+    {
+        "type": "image",
+        "img_path": "images/05968148333786d1fa7f406360b08129137ae3236146e0d551b80e3a6c1d6477.jpg",
+        "image_caption": [
+            "Fig. 2. Block diagram of the proposed controller "
+        ],
+        "image_footnote": [],
+        "bbox": [
+            55,
+            742,
+            497,
+            903
+        ],
+        "page_idx": 4
+    },
+    {
+        "type": "text",
+        "text": "This section presents a computer simulation using a planar model of the experimental marine vehicle, Cyber Ship II [20]. The simulation aims to track a specific desired trajectory, defined as follows: ",
+        "bbox": [
+            510,
+            59,
+            942,
+            114
+        ],
+        "page_idx": 4
+    },
+    {
+        "type": "equation",
+        "img_path": "images/6025d5c9bc522b9a02b168eb1ed7b62588254d34cdd92a65435a00320bfef97b.jpg",
+        "text": "$$\n\\eta _ { d } = \\left[ 0 . 5 . \\left[ ( 2 0 + \\cos ( \\frac { 3 6 } { 5 0 } t ) ) . ( \\cos ( \\frac { 6 } { 5 0 } t ) ) \\right] \\right]\n$$",
+        "text_format": "latex",
+        "bbox": [
+            584,
+            121,
+            836,
+            213
+        ],
+        "page_idx": 4
+    },
+    {
+        "type": "text",
+        "text": "The initial location of the marine vehicle is set to: $\\eta ( 0 ) = \\left[ 1 0 \\ m \\quad 0 \\ m \\quad \\pi / 3 \\ r d \\right] ^ { T } .$ ",
+        "bbox": [
+            512,
+            218,
+            941,
+            252
+        ],
+        "page_idx": 4
+    },
+    {
+        "type": "text",
+        "text": "The disturbance vector is selected similar to [22]: ",
+        "bbox": [
+            512,
+            255,
+            848,
+            268
+        ],
+        "page_idx": 4
+    },
+    {
+        "type": "equation",
+        "img_path": "images/f494352f8f0580789a005ccc3418b23c11b5099fe09572f1022ff378d9f7ee68.jpg",
+        "text": "$$\nd ( t ) = \\left[ 1 + 0 . 1 \\sin ( 0 . 2 t ) + 0 . 3 \\sin ( 0 . 4 t ) + 0 . 3 \\cos ( 0 . 2 t ) \\right]\n$$",
+        "text_format": "latex",
+        "bbox": [
+            522,
+            271,
+            863,
+            320
+        ],
+        "page_idx": 4
+    },
+    {
+        "type": "text",
+        "text": "The USV is subjected to unknown time varying ocean currents are given as: ",
+        "bbox": [
+            512,
+            326,
+            942,
+            353
+        ],
+        "page_idx": 4
+    },
+    {
+        "type": "equation",
+        "img_path": "images/7d5958457e83aa1771f151490c793ce9c1731317f599cea5bcc54f43a6ad7580.jpg",
+        "text": "$$\n\\nu _ { c } ( t ) = \\left[ 1 . 5 \\sin ( 0 . 4 t ) 1 . 5 \\cos ( 0 . 4 t ) 0 \\right] ^ { T }\n$$",
+        "text_format": "latex",
+        "bbox": [
+            568,
+            358,
+            842,
+            378
+        ],
+        "page_idx": 4
+    },
+    {
+        "type": "text",
+        "text": "The proposed adaptive controller uses control gains set to : $\\mathbf { k } _ { 1 } = \\mathbf { k } _ { 2 } = \\mathbf { k } _ { 3 } = 1 0$ ; ${ \\bf k } _ { \\mathrm { c x } } { = } { \\bf k } _ { \\mathrm { c y } } { = } 1 5$ ; ${ \\mathrm { K } } { = } 3 0 0$ ; $\\Gamma = \\ 5 0 0 . \\ I _ { 9 \\times 9 }$ and $k _ { d } = ~ 3 0 0 . ~ I _ { 3 \\times 1 }$ . The simulation runs for 118 seconds to evaluate the controller's performance, with tracking performance and control inputs shown in Figures 3 through 8. ",
+        "bbox": [
+            510,
+            387,
+            944,
+            465
+        ],
+        "page_idx": 4
+    },
+    {
+        "type": "image",
+        "img_path": "images/1a06aa5112adcd5408ef74ef58f31686b49b77c07bf39d299ba64d4073063ccc.jpg",
+        "image_caption": [
+            "Figures 3, 4, and 5 illustrate the USV's trajectory tracking control, time responses, and tracking errors, respectively. These figures demonstrate that the designed controller enables the USV to follow the desired trajectory with high precision. "
+        ],
+        "image_footnote": [],
+        "bbox": [
+            581,
+            540,
+            894,
+            711
+        ],
+        "page_idx": 4
+    },
+    {
+        "type": "image",
+        "img_path": "images/794aff61aecbad7a6028462432c37704fba398a2eb17814d86acebbf3567fe91.jpg",
+        "image_caption": [
+            "Fig.3. Position tracking of the Fully- actuated USV ",
+            "Fig. 4. Temporal variation of the trajectories.the USV "
+        ],
+        "image_footnote": [],
+        "bbox": [
+            551,
+            736,
+            931,
+            922
+        ],
+        "page_idx": 4
+    },
+    {
+        "type": "discarded",
+        "text": "IV. SIMULATION RESULTS AND COMPARATIVE ANALYSIS ",
+        "bbox": [
+            534,
+            42,
+            910,
+            54
+        ],
+        "page_idx": 4
+    },
+    {
+        "type": "discarded",
+        "text": "Authorized licensed use limited to: TONGJI UNIVERSITY. Downloaded on March 18,2026 at 06:50:36 UTC from IEEE Xplore. Restrictions apply. ",
+        "bbox": [
+            115,
+            964,
+            878,
+            976
+        ],
+        "page_idx": 4
+    },
+    {
+        "type": "image",
+        "img_path": "images/4f9b8d2206b070c8524000987df193cac40051d924f257093f509e47ec417411.jpg",
+        "image_caption": [
+            "Fig.5. The posture tracking errors of the fully-actuated USV "
+        ],
+        "image_footnote": [],
+        "bbox": [
+            65,
+            40,
+            497,
+            219
+        ],
+        "page_idx": 5
+    },
+    {
+        "type": "image",
+        "img_path": "images/a8ab1badf860bcbe4112c76b2ead6f29efeca69b4d5b326c8285b326ffd8b911.jpg",
+        "image_caption": [
+            "Figure 6 shows that the USV's actual velocities converge to the commanded velocities set by the adaptive kinematic controller. ",
+            "Fig. 6. Control velocities "
+        ],
+        "image_footnote": [],
+        "bbox": [
+            62,
+            282,
+            485,
+            444
+        ],
+        "page_idx": 5
+    },
+    {
+        "type": "text",
+        "text": "Also, the estimation of the ocean currents governed by the proposed estimation law (21) are illustrated in Fig.7. Moreover, the time responses of control inputs efforts produced by the proposed controller (24) are shown in Fig. 8. ",
+        "bbox": [
+            53,
+            471,
+            485,
+            526
+        ],
+        "page_idx": 5
+    },
+    {
+        "type": "image",
+        "img_path": "images/e70e1a37e0c73719a4fe7f9809c62e9d210ab8d3941c4f17a5e9662bbf3894b8.jpg",
+        "image_caption": [
+            "Fig. 7. The estimation result of the ocean currents "
+        ],
+        "image_footnote": [],
+        "bbox": [
+            55,
+            532,
+            485,
+            690
+        ],
+        "page_idx": 5
+    },
+    {
+        "type": "image",
+        "img_path": "images/1ef05fa95ed6d9400978fff32f7d1af292ef37d5979c8a661731b40114a7dbb6.jpg",
+        "image_caption": [
+            "Fig. 8. Curves of the adaptive control input efforts. "
+        ],
+        "image_footnote": [],
+        "bbox": [
+            63,
+            713,
+            482,
+            894
+        ],
+        "page_idx": 5
+    },
+    {
+        "type": "text",
+        "text": "V. CONCLUSIONS ",
+        "text_level": 1,
+        "bbox": [
+            652,
+            41,
+            796,
+            54
+        ],
+        "page_idx": 5
+    },
+    {
+        "type": "text",
+        "text": "This paper presents an adaptive double-loop controller for trajectory tracking of an unmanned surface vehicle, addressing dynamic uncertainties, external disturbances, and ocean currents. The control scheme includes update laws to estimate and compensate for unknown parameters and disturbances. Stability is proven using Lyapunov theory, and simulation results validate the controller's robustness. ",
+        "bbox": [
+            514,
+            64,
+            942,
+            157
+        ],
+        "page_idx": 5
+    },
+    {
+        "type": "text",
+        "text": "REFERENCES ",
+        "text_level": 1,
+        "bbox": [
+            684,
+            169,
+            789,
+            182
+        ],
+        "page_idx": 5
+    },
+    {
+        "type": "text",
+        "text": "[1] Edoardo I. Sarda\\*, Huajin Qu, and Karl D. von Ellenrieder \" Stationkeeping control of an unmanned surface vehicle exposed to current and wind disturbances \", Ocean Engineering, vol. 127, pp. 305–324, 2016.   \n[2] He, W., Yin, Z., Sun, C.Y.. \"Adaptive neural network control of a marine vessel with constraints using the asymmetric barrier Lyapunov function\". IEEE Trans. Cybern. 47 (7), 1641–1651, 2017.   \n[3] Zhang, J., Yu, S. and Yan, Y. \"Fixed-time extended state observer based trajectory tracking and point stabilization control for marine vessels with uncertainties and disturbances\"Ocean Engineering, vol.186, pp.106–109, 2019. [4] Yingjie Deng a, Xianku Zhang a,\\*, Namkyun ${ \\mathrm { I m ~ b } } , ^ { * * }$ , Guoqing Zhang a, Qiang Zhang c \" Event-triggered robust fuzzy path following control for underactuated ships with input saturation\", Ocean Engineering, vol.186, pp. 106–122, 2019.   \n[5] Sami Souissi, Mohamed Boukattaya , Tarak Damak and Samir Nejim,\" Adaptive control for fully-actuated autonomous surface vehicle with uncertain model and unknown ocean currents\", Ocean Engineering, vol. 217, pp.108– 147, 2020.   \n[6] Z. Shen, Q. Wang, Sheng. Dong, and H. Yu, \"Dynamic surface control for tracking of unmanned surface vessel with prescribed performance and asymmetric time-varying full state constraints\", Ocean Engineering, vol. 253, 111319, 2022.   \n[7] S. He, S.-L. Dai, and F. Luo, \"Asymptotic trajectory tracking control with guaranteed transient behavior for MSV with uncertain dynamics and external disturbances,'' IEEE Trans. Ind. Electron., vol. 66, no. 5, pp. 3712-3730, May 2019.   \n[8] Fu, M., Wang, T., Wang, C. \"Fixed-time trajectory tracking control of a full state constrained marine surface vehicle with model uncertainties and external disturbances\". Int. J. Control Autom. Syst, vol. 13, pp. 1331–1345, 2019. [9] K.D. Do, Z.P. Jiang, J. Pan, \"Robust adaptive path following of underactuated ships \", Automatica, vol.40, pp. 929–944, 2004.   \n[10] C. Pan, X. Lai, S. Yang, and M. Wu, \"An efficient neural network approach to tracking control of an autonomous surface vehicle with unknown dynamics\", Expert Systems with Applications, vol. 40, pp. 1629–1635, 2013. [11] Mu, D.; Wang, G.; Fan, Y, \"Tracking control of podded propulsion unmanned surface vehicle with unknown dynamics and disturbance under input saturation\". Int. J. Control Autom. Syst. 2018, 16, 1905–1915.   \n[12] J. Du, T. X. Hu, M. Krstic and Y. Sun, \"Robust dynamic positioning of ships with disturbances under input saturation \", Automatica, vol.73, pp. 207– 214, 2016.   \n[13] Bing Xiao, Xuebo Yang, and Xing Huo, \"A Novel Disturbance Estimation Scheme for Formation Control of Ocean Surface Vessels\", IEEE Transactions on industrial electronics, 2016.   \n[14] Chan-gzhong Pan, Xuzhi Lai, Simon X. Yang and Min Wu, \"A bioinspired neural dynamics based approach to tracking control of autonomous surface vehicles subject to unknown ocean currents\", Neural Computing and Applications, vol. 26, pp. 1929–1938, 2015.   \n[15] W. Caharija, K. Pattersen, A.Sorensen, M. Candeloro, and J. Gravdahl, \"Relative velocity control and integral line of sight for path following of autonomous surface vessels: Merging intuition with theory\", Journal of Engineering for the Marine of Environment, vol. 228 (2), pp. 180–1191, 2014. [16] Fossen, T., 2011. Handbook of Marine Craft Hydrodynamics and Motion Control. Wiley Online Library.   \n[17] Chengju Zhang, Cong Wang, and Jinqiang Wang \"Neural network adaptive position tracking control of underactuated autonomous surface vehicle\", Journal of mechanical Science and Technology, vol. 34, pp. 855–865, 2020.   \n[18] K. Shojaei, Line-of-sight target tracking control of underactuated autonomous underwater vehicles, Ocean Engineering, vol. 133, pp. 244-252, 2017.   \n[19] F. Y. Bi , Y. J. Wei, J. Z. Zhang and W. Cao, \"Position tracking control of underactuated autonomous underwater vehicles in the presence of unknown ocean currents\", IET Control Theory and Applications, vol.4 ,(11) pp. 2369- 2380, 2010.   \n[20] Dai. SL. He. S and Lin. H, \"Transverse function with prescribed performance guarantees for underactuated marine surface vehicles\". International Journal of Robust and Nonlinear Control, vol.29 (3), pp. 1577– 1596, 2019. ",
+        "bbox": [
+            512,
+            192,
+            944,
+            921
+        ],
+        "page_idx": 5
+    },
+    {
+        "type": "discarded",
+        "text": "Authorized licensed use limited to: TONGJI UNIVERSITY. Downloaded on March 18,2026 at 06:50:36 UTC from IEEE Xplore. Restrictions apply. ",
+        "bbox": [
+            117,
+            964,
+            877,
+            976
+        ],
+        "page_idx": 5
+    }
+]

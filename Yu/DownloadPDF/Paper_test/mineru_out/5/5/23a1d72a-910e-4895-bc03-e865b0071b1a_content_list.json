@@ -1,0 +1,1557 @@
+[
+    {
+        "type": "text",
+        "text": "Finite-Time Prescribed Performance Trajectory Tracking Control of MSVs with An Improved Disturbance Observer ",
+        "text_level": 1,
+        "bbox": [
+            89,
+            97,
+            909,
+            146
+        ],
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "Yi Nie1, Zixuan Zheng1, Zhipeng Shen $^ { 1 , * }$ , Ning Zhang2, Haomiao Yu1 $^ { 1 }$ CollegeofMarineElectricalEngineering, DalianMaritimeUniversity, Dalian116026, P. R. China 2CollegeofF oreignLanguages, DalianMaritimeUniversity, Dalian116026, P. R. China E-mail: shenbert@dlmu.edu.cn ",
+        "bbox": [
+            157,
+            159,
+            842,
+            216
+        ],
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "Abstract: In order to achieve finite-time (FT) control for trajectory tracking of marine surface vehicles, a control scheme based on an improved nonlinear disturbance observer (INDO) and prescribed performance is proposed. Firstly, an INDO is designed using state estimation error feedback, and an adaptive law is employed to estimate the upper bound of its error, accurately estimating and compensating for unknown disturbances. Secondly, a non-logarithmic performance function is introduced to simplify computations effectively, enabling prescribed performance control for trajectory tracking. Finally, combining FT auxiliary functions with dynamic auxiliary functions, the negative impacts resulting from nonlinear saturation factors have been successfully mitigated. The effectiveness and superiority of the proposed control scheme are validated through simulation comparisons. ",
+        "bbox": [
+            112,
+            224,
+            887,
+            306
+        ],
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "Key Words: Prescribed Performance, Finite-Time, Input Saturation, Disturbance Observer, Trajectory Tracking Control ",
+        "bbox": [
+            110,
+            315,
+            836,
+            327
+        ],
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "1 Introduction ",
+        "text_level": 1,
+        "bbox": [
+            78,
+            352,
+            206,
+            366
+        ],
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "Due to increasing demands for ocean exploration and resource transportation, research on the trajectory tracking control of marine surface vessels (MSVs) is strategically significant [1]. This study focuses on formulating control laws ensuring internal stability of the vessel system for precise trajectory tracking. Designing controllers for MSVs is challenging, with uncertainties in model parameters, complex and powerful ocean disturbances, and incomplete kinematic constraints that designers must address when designing trajectory tracking controllers for MSVs. ",
+        "bbox": [
+            78,
+            377,
+            482,
+            517
+        ],
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "[2] designs a controller to mitigate the impact of UED on the system using a traditional nonlinear disturbance observer (NDO). [3] introduces a controller based on an improved nonlinear disturbance observer (INDO) and power convergence law. DO-based control strategies can significantly mitigate the adverse effects caused by UED on the control system. Moreover, the structure of DOs typically includes a known deterministic part of the controlled object’s model. The drawback of the DOs in the cited literature is the slow convergence of the estimation error for UED, and they mostly focus on achieving Lyapunov asymptotic stability. In practice, due to the poor transition characteristics of MSVs, using asymptotic convergence trajectory control may lead to inaccurate trajectory tracking. Especially during navigation in narrow channels with finite water depths, MSVs heading control requires high responsiveness. Therefore, achieving expectations in finite-time (FT) frames has high practical value. ",
+        "bbox": [
+            78,
+            519,
+            482,
+            773
+        ],
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "To address this issue, the concept of FT stability is introduced by [4]. The fundamental idea behind FT control is to ensure system stability while achieving the fastest convergence rate of the closed-loop system in an exponential fashion. The mentioned literature achieves some success in improving the steady-state control accuracy of MSVs for trajectory tracking. However, these studies do not comprehensively consider both the transient and steady-state performance of MSVs trajectory tracking errors. Therefore, the integration of FT control with prescribed performance control (PPC) is a necessary approach to further enhance the system’s performance. ",
+        "bbox": [
+            78,
+            774,
+            482,
+            887
+        ],
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "",
+        "bbox": [
+            514,
+            353,
+            919,
+            409
+        ],
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "PPC as presented in [5] aims to converge the tracking error to an arbitrarily small predetermined region. The fundamental concept is to ensure the stability of the system while also addressing both transient and steady-state behavior. Handling performance constraints typically involves two approaches: one is unconstrained controller design, and the other entails introducing a barrier Lyapunov function (BLF). In the context of spacecraft attitude tracking, [6] devises a FT PPC scheme. Additionally, [7] proposes an adaptive controller for a MSV system, achieving FT PPC. However, traditional PPC shows output limitations because tracking errors can only converge to a small finite set and cannot reach zero. In addition, using logarithmic functions may lead to issues related to computational complexity. ",
+        "bbox": [
+            515,
+            410,
+            919,
+            608
+        ],
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "To address these challenges, a straightforward nonlogarithmic performance function (NPF) was introduced in [8]. [9] building upon the NPF from [8], an asymmetric BLF was employed to transform a constrained system with unequal constraints into a system with equal constraints. In [10], the combination of a Tan-type BLF and dynamic surface control was utilized to achieve convergence of tracking errors within a FT. In [11], a fuzzy time-tolerant Control scheme was introduced, incorporating a BLF based on transient error to ensure both transient and steady-state performance. However, ensuring the piecewise continuity of the BLF, as well as the continuity and differentiability of the Lyapunov function, inevitably adds complexity to the control algorithm. Therefore, it is necessary to combine computationally efficient PPC with an IDO to bolster the robustness of the system. ",
+        "bbox": [
+            515,
+            610,
+            919,
+            834
+        ],
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "Taking inspiration from the above literature, we propose a finite-time prescribed performance control scheme combining FT auxiliary functions with dynamic auxiliary functions (FTPPCAF) based on INDO. The main content is as follows: ",
+        "bbox": [
+            514,
+            837,
+            917,
+            891
+        ],
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "• To enhance the MSV system’s capability in estimating time-varying disturbances, we have devised a novel ",
+        "bbox": [
+            532,
+            900,
+            917,
+            927
+        ],
+        "page_idx": 0
+    },
+    {
+        "type": "discarded",
+        "text": "This work received support from National Natural Science Foundation of China under Grant 51809028 and Grant 51879027. ",
+        "bbox": [
+            78,
+            904,
+            484,
+            927
+        ],
+        "page_idx": 0
+    },
+    {
+        "type": "discarded",
+        "text": "507 Authorized licensed use limited to: TONGJI UNIVERSITY. Downloaded on March 18,2026 at 06:50:43 UTC from IEEE Xplore. Restrictions apply. ",
+        "bbox": [
+            114,
+            957,
+            877,
+            976
+        ],
+        "page_idx": 0
+    },
+    {
+        "type": "discarded",
+        "text": "Proceedings of the 43rd Chinese Control Conference July 28-31, 2024, Kunming, China ",
+        "bbox": [
+            78,
+            39,
+            438,
+            67
+        ],
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "INDO for accurate estimation and compensation of UED, eliminating the need for prior knowledge of system disturbances.   \nTo further conserve computational resources, we implemented PPC through a NLF.   \n• In order to compensate for the adverse effects caused by nonlinear saturation factors, we combine FT auxiliary function with dynamic auxiliary function to develop FTPPCAF control scheme. ",
+        "bbox": [
+            97,
+            67,
+            484,
+            194
+        ],
+        "page_idx": 1
+    },
+    {
+        "type": "text",
+        "text": "The remaining sections are outlined as follows: Section 2 introduces the dynamic model and background knowledge of MSVs. Section 3 proposes the FTPPCAF scheme based on INDO and conducts stability analysis. Section 4 provides comparative simulation results, demonstrating the effectiveness and superiority of the proposed scheme. Finally, Section 5 concludes the paper. ",
+        "bbox": [
+            78,
+            198,
+            484,
+            296
+        ],
+        "page_idx": 1
+    },
+    {
+        "type": "text",
+        "text": "2 Problem Statement ",
+        "text_level": 1,
+        "bbox": [
+            78,
+            300,
+            260,
+            315
+        ],
+        "page_idx": 1
+    },
+    {
+        "type": "text",
+        "text": "2.1 Models of MSVs ",
+        "text_level": 1,
+        "bbox": [
+            78,
+            323,
+            236,
+            336
+        ],
+        "page_idx": 1
+    },
+    {
+        "type": "text",
+        "text": "A 3-DOF kinematic model for MSVs has been established, as shown in formula (1) ",
+        "bbox": [
+            78,
+            340,
+            482,
+            369
+        ],
+        "page_idx": 1
+    },
+    {
+        "type": "equation",
+        "img_path": "images/e4fe1c9f45b34da1a02b24811697e84a7d0a2721c4d915329665e419a2fb38ba.jpg",
+        "text": "$$\n\\left\\{ \\begin{array} { l } { \\dot { \\eta } = J \\left( \\varphi \\right) v } \\\\ { M \\dot { v } = f \\left( v \\right) + \\tau + \\omega } \\end{array} \\right.\n$$",
+        "text_format": "latex",
+        "bbox": [
+            189,
+            375,
+            364,
+            408
+        ],
+        "page_idx": 1
+    },
+    {
+        "type": "text",
+        "text": "where, $f ( v ) \\ = \\ - C ( v ) v \\ - \\ D v$ . $\\eta ~ = ~ \\left[ x , y , \\psi \\right] ^ { T }$ and $\\eta _ { d } = \\left[ x _ { d } , y _ { d } , \\psi _ { d } \\right] ^ { T }$ represent the actual and desired position information of the MSVs, respectively. $J \\left( { \\varphi } \\right)$ is the coordinate transformation matrix, C is Coriolis term, $\\mathrm { D }$ is the damping matrix, ${ \\boldsymbol { \\tau } } = \\left[ \\tau _ { u } , \\tau _ { v } , \\tau _ { r } \\right] ^ { T }$ is the system control input, $\\omega$ represents UED, and $\\| \\dot { \\boldsymbol { \\omega } } \\left( t \\right) \\| \\le E _ { d } < \\infty$ . ",
+        "bbox": [
+            77,
+            416,
+            484,
+            504
+        ],
+        "page_idx": 1
+    },
+    {
+        "type": "text",
+        "text": "2.2 Preliminary knowledge ",
+        "text_level": 1,
+        "bbox": [
+            78,
+            511,
+            285,
+            524
+        ],
+        "page_idx": 1
+    },
+    {
+        "type": "text",
+        "text": "Lemma 1 [12] For any real number $\\vartheta _ { I } > 0 , \\vartheta _ { 2 } > 0 , 0 <$ $\\gamma < 1$ , assuming that there is a positive definite function $V \\left( x \\right)$ satisfied $\\dot { V } ( x ) + \\vartheta _ { I } V ( x ) + \\vartheta _ { 2 } V ^ { \\gamma } ( x ) \\leq 0$ , then the stable time can be estimated by T ≤ 1ϑ (1 γ) $\\begin{array} { r } { T \\le \\frac { I } { \\vartheta _ { I } ( I - \\gamma ) } \\ln \\frac { \\vartheta _ { I } V ^ { 1 - \\gamma } ( x ) + \\vartheta _ { 2 } } { \\vartheta _ { 2 } } } \\end{array}$ . ",
+        "bbox": [
+            77,
+            529,
+            484,
+            592
+        ],
+        "page_idx": 1
+    },
+    {
+        "type": "text",
+        "text": "Lemma 2 [13] The error performance function can be expressed in the following form: ",
+        "bbox": [
+            77,
+            597,
+            482,
+            625
+        ],
+        "page_idx": 1
+    },
+    {
+        "type": "equation",
+        "img_path": "images/6d96d5d9239e7d133b44ec59f397f185e431f550235ef192e0ae384c44cda6a7.jpg",
+        "text": "$$\nF = \\{ ( t , e _ { i } ) | - \\delta _ { \\operatorname* { m i n } } \\varpi _ { i } ( t ) < e _ { i } ( t ) < \\delta _ { \\operatorname* { m a x } } \\varpi _ { i } ( t ) \\}\n$$",
+        "text_format": "latex",
+        "bbox": [
+            87,
+            634,
+            425,
+            649
+        ],
+        "page_idx": 1
+    },
+    {
+        "type": "text",
+        "text": "where, $i = ( 1 , 2 , 3 )$ , $x _ { 1 }$ is the trajectory tracking error, $\\lambda _ { 1 }$ is one of the auxiliary vectors of auxiliary system. ",
+        "bbox": [
+            78,
+            659,
+            484,
+            687
+        ],
+        "page_idx": 1
+    },
+    {
+        "type": "equation",
+        "img_path": "images/9a287b22ade573438b646c5d0e8c814f9a9b4de34adc04a6fa0821e56f86b08d.jpg",
+        "text": "$$\nx _ { 1 } = \\eta - \\eta _ { d } - \\lambda _ { 1 }\n$$",
+        "text_format": "latex",
+        "bbox": [
+            201,
+            695,
+            327,
+            711
+        ],
+        "page_idx": 1
+    },
+    {
+        "type": "text",
+        "text": "The expression of conventional performance function is: ",
+        "bbox": [
+            94,
+            719,
+            477,
+            733
+        ],
+        "page_idx": 1
+    },
+    {
+        "type": "equation",
+        "img_path": "images/cd136ea2c09caa72565e31d70fd50de84095c8ac80c8419e6c6d4b6abc9db5d1.jpg",
+        "text": "$$\n\\varpi ( t ) = ( \\varpi _ { 0 } - \\varpi _ { \\infty } ) e ^ { - k _ { i } t } + \\varpi _ { \\infty }\n$$",
+        "text_format": "latex",
+        "bbox": [
+            151,
+            741,
+            378,
+            758
+        ],
+        "page_idx": 1
+    },
+    {
+        "type": "text",
+        "text": "In this way, the corresponding constraints on the transient and steady-state performance of trajectory tracking errors can be simultaneously achieved. ",
+        "bbox": [
+            77,
+            767,
+            484,
+            808
+        ],
+        "page_idx": 1
+    },
+    {
+        "type": "text",
+        "text": "2.3 Dynamic auxiliary functions design ",
+        "text_level": 1,
+        "bbox": [
+            78,
+            815,
+            371,
+            830
+        ],
+        "page_idx": 1
+    },
+    {
+        "type": "text",
+        "text": "In practical marine engineering, it is usually challenging to achieve a large control law value due to the limitation of actuators. To address the input saturation issue, a adaptive auxiliary system is devised as follows: ",
+        "bbox": [
+            77,
+            833,
+            484,
+            890
+        ],
+        "page_idx": 1
+    },
+    {
+        "type": "text",
+        "text": "$\\lambda _ { 1 }$ and $\\lambda _ { 2 }$ are auxiliary vectors. $q _ { 1 }$ and $q _ { 1 }$ are positive definite parameter vectors, and it is necessary to assure they are large enough. Actual control input $\\tau _ { a }$ can be described as ",
+        "bbox": [
+            514,
+            67,
+            919,
+            110
+        ],
+        "page_idx": 1
+    },
+    {
+        "type": "equation",
+        "img_path": "images/6015b18e2e5b00f93215af76be4e5f8dedb3e818954db31337edfc57d45d1176.jpg",
+        "text": "$$\n\\tau _ { a } = \\left\\{ \\begin{array} { l l } { \\tau _ { a } ^ { + } , \\tau > \\tau _ { a } ^ { + } > 0 } \\\\ { \\tau , \\tau _ { a } ^ { - } \\leq \\tau < \\tau _ { a } ^ { + } ( i = 1 , 2 , 3 ) } \\\\ { \\tau _ { a } ^ { - } , \\tau < \\tau _ { a } ^ { - } < 0 } \\end{array} \\right.\n$$",
+        "text_format": "latex",
+        "bbox": [
+            563,
+            119,
+            835,
+            167
+        ],
+        "page_idx": 1
+    },
+    {
+        "type": "text",
+        "text": "where, $\\tau _ { a } ^ { + }$ and $\\tau _ { a } ^ { - }$ are respectively the maximum and minimum control moment provided by MSVs system. $\\tau =$ $\\left[ \\tau _ { u } , \\tau _ { v } , \\tau _ { r } \\right] ^ { T }$ and ${ \\tau _ { a } } = [ \\bar { \\tau _ { a u } } , \\tau _ { a v } , \\tau _ { a r } ] ^ { T }$ are the control inputs before and after the restriction respectively. ",
+        "bbox": [
+            514,
+            178,
+            919,
+            235
+        ],
+        "page_idx": 1
+    },
+    {
+        "type": "text",
+        "text": "3 Controller design and stability analysis ",
+        "text_level": 1,
+        "bbox": [
+            514,
+            243,
+            852,
+            258
+        ],
+        "page_idx": 1
+    },
+    {
+        "type": "text",
+        "text": "This paper proposes an FTPPCAF method, divided into two components: a kinematic controller and a dynamic controller. Firstly, we design an INDO with state error feedback based on the NDO to accurately estimate and compensate for UED. Secondly, in accordance with the defined PPF, the trajectory tracking errors of MSVs are transformed using a NPL. The introduction of the transformed error allows for unconstrained control instead of the original error. Finally, combining FT auxiliary functions and dynamic auxiliary functions, the control law is designed. ",
+        "bbox": [
+            514,
+            266,
+            919,
+            408
+        ],
+        "page_idx": 1
+    },
+    {
+        "type": "text",
+        "text": "3.1 Design of INDO ",
+        "text_level": 1,
+        "bbox": [
+            514,
+            415,
+            670,
+            428
+        ],
+        "page_idx": 1
+    },
+    {
+        "type": "text",
+        "text": "For the general first-order nonlinear system in [14]: ",
+        "bbox": [
+            527,
+            433,
+            877,
+            447
+        ],
+        "page_idx": 1
+    },
+    {
+        "type": "equation",
+        "img_path": "images/842f5c56eccf7cad9ca0c669b1a166f4ad2bd013d15e15dc3e4951abba8b2324.jpg",
+        "text": "$$\nM \\dot { \\boldsymbol { v } } = \\boldsymbol { f } ( \\boldsymbol { v } ) + \\boldsymbol { \\tau } + \\boldsymbol { \\omega }\n$$",
+        "text_format": "latex",
+        "bbox": [
+            626,
+            459,
+            774,
+            475
+        ],
+        "page_idx": 1
+    },
+    {
+        "type": "text",
+        "text": "The general structure of the NDO takes the following form: ",
+        "bbox": [
+            514,
+            486,
+            915,
+            501
+        ],
+        "page_idx": 1
+    },
+    {
+        "type": "equation",
+        "img_path": "images/c12563a71a4aecfb2ef5dd72478a8b945d3cd857639c86a0799866b9e1fcf251.jpg",
+        "text": "$$\n\\left\\{ \\begin{array} { l } { { \\hat { \\omega } = \\alpha + K M v } } \\\\ { { \\dot { \\alpha } = - K \\alpha - K \\left[ f \\left( v \\right) + \\tau + K M v \\right] } } \\end{array} \\right.\n$$",
+        "text_format": "latex",
+        "bbox": [
+            557,
+            510,
+            833,
+            545
+        ],
+        "page_idx": 1
+    },
+    {
+        "type": "text",
+        "text": "where, $\\hat { \\omega } = \\left[ \\hat { \\omega } _ { 1 } \\quad \\hat { \\omega } _ { 2 } \\quad \\hat { \\omega } _ { 3 } \\right] ^ { T } \\in R ^ { 3 }$ is the vector composed of the UED value. $K \\in R ^ { \\vec { 3 } \\times 3 }$ is the designed diagonal matrix with positive definite parameters. $\\alpha$ is the intermediate auxiliary state vector of the NDO. ",
+        "bbox": [
+            514,
+            555,
+            919,
+            615
+        ],
+        "page_idx": 1
+    },
+    {
+        "type": "text",
+        "text": "In order to improve the estimation ability of NDO for time-varying disturbance, INDO is designed based on the state error feedback. $\\hat { v }$ is defined as the estimated value of the state variable $\\upsilon$ , and its estimated error is $\\tilde { v } = v - \\hat { v }$ . The design INDO form is as follows: ",
+        "bbox": [
+            514,
+            616,
+            919,
+            686
+        ],
+        "page_idx": 1
+    },
+    {
+        "type": "equation",
+        "img_path": "images/b56dab3ee5dc791d55be5930f7ca3a719f40a446981a94f51608164a7d9cb90e.jpg",
+        "text": "$$\n\\left\\{ \\begin{array} { l } { \\dot { \\omega } = \\alpha + I M v } \\\\ { \\dot { \\alpha } = - I \\alpha - I \\left[ f \\left( v \\right) + \\tau + I M v \\right] + G M \\tilde { v } } \\\\ { M ( \\hat { v } ) ^ { \\prime } = f \\left( v \\right) + \\tau + \\hat { \\omega } } \\end{array} \\right.\n$$",
+        "text_format": "latex",
+        "bbox": [
+            536,
+            695,
+            853,
+            743
+        ],
+        "page_idx": 1
+    },
+    {
+        "type": "text",
+        "text": "where, $G$ is a design parameter. And the derivative of disturbance estimation error and velocity estimation error are expressed as: ",
+        "bbox": [
+            514,
+            754,
+            919,
+            794
+        ],
+        "page_idx": 1
+    },
+    {
+        "type": "equation",
+        "img_path": "images/e19e61f2f0de7b33fed1a07d94c46b58af895ffa110bd168c61720b162fe4448.jpg",
+        "text": "$$\n\\left\\{ \\begin{array} { l } { ( \\tilde { \\omega } ) ^ { \\prime } = \\dot { \\omega } - I \\tilde { \\omega } - G M \\tilde { v } } \\\\ { M ( \\tilde { v } ) ^ { \\prime } = M \\dot { v } - M ( \\hat { v } ) ^ { \\prime } = \\tilde { \\omega } } \\end{array} \\right.\n$$",
+        "text_format": "latex",
+        "bbox": [
+            586,
+            805,
+            803,
+            839
+        ],
+        "page_idx": 1
+    },
+    {
+        "type": "text",
+        "text": "Applying Laplace transformation to the above equation, we can obtain the transfer function where the interference is the input and the estimation error is the output as follows: ",
+        "bbox": [
+            514,
+            847,
+            919,
+            890
+        ],
+        "page_idx": 1
+    },
+    {
+        "type": "equation",
+        "img_path": "images/4c211d327765ada6c1ae53131bd3c799786a62e4da3255870ff937d9cb355b77.jpg",
+        "text": "$$\n\\left\\{ \\begin{array} { l } { \\dot { \\lambda } _ { 1 } = - q _ { 1 } \\lambda _ { 1 } + J \\left( \\varphi \\right) \\lambda _ { 2 } } \\\\ { \\dot { \\lambda } _ { 2 } = - q _ { 2 } M ^ { - 1 } \\lambda _ { 1 } + M ^ { - 1 } \\tau _ { \\Delta } } \\end{array} \\right.\n$$",
+        "text_format": "latex",
+        "bbox": [
+            147,
+            896,
+            371,
+            932
+        ],
+        "page_idx": 1
+    },
+    {
+        "type": "equation",
+        "img_path": "images/12a7ffcf50bb1bebe9970632dbf67f5c2e56f35f8f7ea6a9d0337687bc7d5e84.jpg",
+        "text": "$$\nG _ { \\omega } ^ { \\tilde { \\omega } } \\left( s \\right) = \\frac { s ^ { 2 } } { s ^ { 2 } + l s + k }\n$$",
+        "text_format": "latex",
+        "bbox": [
+            621,
+            901,
+            778,
+            932
+        ],
+        "page_idx": 1
+    },
+    {
+        "type": "discarded",
+        "text": "508Authorized licensed use limited to: TONGJI UNIVERSITY. Downloaded on March 18,2026 at 06:50:43 UTC from IEEE Xplore. Restrictions apply. ",
+        "bbox": [
+            114,
+            957,
+            878,
+            976
+        ],
+        "page_idx": 1
+    },
+    {
+        "type": "text",
+        "text": "It can be obtained that when $\\omega$ is a time variable, if its second derivative $\\ddot { \\omega }$ exists and is bounded, then the estimation error is bounded, and its boundary is ",
+        "bbox": [
+            77,
+            67,
+            484,
+            110
+        ],
+        "page_idx": 2
+    },
+    {
+        "type": "equation",
+        "img_path": "images/cb319018042fa18d6cb5cab0ad4c72ab52f0092e64f1f5eb0613b5531a4814bc.jpg",
+        "text": "$$\n| \\tilde { \\omega } | < \\frac { 1 } { k } | \\ddot { \\omega } | _ { \\mathrm { m a x } }\n$$",
+        "text_format": "latex",
+        "bbox": [
+            211,
+            117,
+            317,
+            146
+        ],
+        "page_idx": 2
+    },
+    {
+        "type": "text",
+        "text": "When $\\omega$ is constant or the slope input, the estimation error $\\tilde { \\omega }$ can converge to 0. Therefore, the design parameters of INDO should satisfy: $l > 0$ , $k > 0$ . Compared with traditional NDO, INDO can estimate time-varying disturbance better. ",
+        "bbox": [
+            77,
+            152,
+            484,
+            222
+        ],
+        "page_idx": 2
+    },
+    {
+        "type": "text",
+        "text": "3.2 Controller design ",
+        "text_level": 1,
+        "bbox": [
+            78,
+            230,
+            243,
+            243
+        ],
+        "page_idx": 2
+    },
+    {
+        "type": "text",
+        "text": "Step 1: To transform the constraint problem related to the trajectory tracking position error $x _ { 1 }$ into a bounded problem concerning the new error variable $H _ { 1 }$ , it is essential to define the upper and lower bounds for the PPF as follows: ",
+        "bbox": [
+            77,
+            248,
+            484,
+            304
+        ],
+        "page_idx": 2
+    },
+    {
+        "type": "equation",
+        "img_path": "images/3b570d30582d14090a3f0536eaae7bfdaa2840532bc794fa342400f6015506e7.jpg",
+        "text": "$$\n\\left\\{ \\begin{array} { l } { \\Omega _ { 1 } \\left( t \\right) = + \\hbar _ { \\operatorname* { m a x } } \\varpi _ { i } \\left( t \\right) } \\\\ { \\Omega _ { 2 } \\left( t \\right) = - \\hbar _ { \\operatorname* { m i n } } \\varpi _ { i } \\left( t \\right) } \\end{array} \\right.\n$$",
+        "text_format": "latex",
+        "bbox": [
+            169,
+            311,
+            349,
+            344
+        ],
+        "page_idx": 2
+    },
+    {
+        "type": "text",
+        "text": "Then, a suitable nonlinear error conversion function is designed as follows: ",
+        "bbox": [
+            77,
+            350,
+            480,
+            377
+        ],
+        "page_idx": 2
+    },
+    {
+        "type": "equation",
+        "img_path": "images/95ab648a8a9deda92bfb2da6d2ecdc174c87b0b332cc93435ae4c157dad50547.jpg",
+        "text": "$$\nH _ { 1 } = f \\left( x _ { 1 } , \\Omega _ { 1 } , \\Omega _ { 2 } \\right) = \\frac { x _ { 1 } } { \\left( \\Omega _ { 1 } - x _ { 1 } \\right) \\left( x _ { 2 } + \\Omega _ { 2 } \\right) }\n$$",
+        "text_format": "latex",
+        "bbox": [
+            107,
+            384,
+            421,
+            414
+        ],
+        "page_idx": 2
+    },
+    {
+        "type": "text",
+        "text": "In this context, $H _ { 1 }$ represents the updated error variable following the application of the error conversion function. Equation (14) fulfills the following three conditions: ",
+        "bbox": [
+            77,
+            420,
+            482,
+            461
+        ],
+        "page_idx": 2
+    },
+    {
+        "type": "text",
+        "text": "• $H _ { 1 } \\ = \\ f ( x _ { 1 } , \\Omega _ { 1 } , \\Omega _ { 2 } )$ is a strictly monotonically decreasing function of time $t$ .   \n· $e = 0$ if and only if $H _ { 1 } = 0$ .   \n• When the trajectory tracking error is closer to the upper and lower bound of the PPF (13), the error variable undergoes a transformation such that, after conversion, it tends to approach infinity. ",
+        "bbox": [
+            95,
+            464,
+            484,
+            564
+        ],
+        "page_idx": 2
+    },
+    {
+        "type": "text",
+        "text": "Lemma 3 [15] A logarithmic performance function has been utilized to constrain the system tracking error variable within the PPF. However, the complexity arises from the requirement to utilize the corresponding logarithmic inverse function in the error conversion process, potentially causing computational challenges and the singularity problem in the designed control law. ",
+        "bbox": [
+            77,
+            570,
+            484,
+            671
+        ],
+        "page_idx": 2
+    },
+    {
+        "type": "text",
+        "text": "The derivative of formula (14) can be obtained: ",
+        "bbox": [
+            95,
+            676,
+            413,
+            691
+        ],
+        "page_idx": 2
+    },
+    {
+        "type": "equation",
+        "img_path": "images/f594f7fb4438ad2dc0265f415e56e47c1b11453016d279aecf9fa09def8a5e82.jpg",
+        "text": "$$\n\\begin{array} { r } { \\dot { x } _ { 1 } \\left( \\Omega _ { 1 } - x _ { 1 } \\right) \\left( x _ { 1 } + \\Omega _ { 2 } \\right) - \\hphantom { x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x } } \\\\ { \\dot { H } _ { 1 } = \\frac { x _ { 1 } } { \\hphantom { x x x x x x x x x x x x x x x x } + \\left( \\Omega _ { 1 } - x _ { 1 } \\right) ^ { 2 } \\left( x _ { 1 } + \\Omega _ { 2 } \\right) } \\hphantom { x x x x x x x x x x x x x } } \\\\ { \\dot { H } _ { 1 } = \\frac { x _ { 1 } } { \\hphantom { x x x x x x x x x x x } \\left( \\Omega _ { 1 } - x _ { 1 } \\right) ^ { 2 } \\left( x _ { 1 } + \\Omega _ { 2 } \\right) ^ { 2 } } } \\end{array}\n$$",
+        "text_format": "latex",
+        "bbox": [
+            114,
+            698,
+            416,
+            777
+        ],
+        "page_idx": 2
+    },
+    {
+        "type": "equation",
+        "img_path": "images/78fee7f2443fc1f4aada25f2e249b5bfe4fb441ecf4d47b91b2757f9e57b28c2.jpg",
+        "text": "$$\n\\dot { H } _ { 1 } = \\Im \\dot { x } _ { 1 } + \\xi\n$$",
+        "text_format": "latex",
+        "bbox": [
+            211,
+            792,
+            317,
+            809
+        ],
+        "page_idx": 2
+    },
+    {
+        "type": "text",
+        "text": "where, ",
+        "bbox": [
+            78,
+            819,
+            126,
+            832
+        ],
+        "page_idx": 2
+    },
+    {
+        "type": "equation",
+        "img_path": "images/5dbc72fca14fd6e422136ee43914cede62bc167656de2d8d48a1d594a0a80362.jpg",
+        "text": "$$\n\\Im = \\frac { x _ { 1 } ^ { 2 } + \\Omega _ { 1 } \\Omega _ { 2 } } { \\left( \\Omega _ { 1 } - x _ { 1 } \\right) ^ { 2 } \\left( x _ { 1 } + \\Omega _ { 2 } \\right) ^ { 2 } }\n$$",
+        "text_format": "latex",
+        "bbox": [
+            166,
+            839,
+            363,
+            874
+        ],
+        "page_idx": 2
+    },
+    {
+        "type": "equation",
+        "img_path": "images/5788ffdf80f3c7e5db9324356ff2b03f44a38150e272af2e87d468aa329fb794.jpg",
+        "text": "$$\n\\xi = \\frac { - x _ { 1 } ^ { 2 } \\left( \\dot { \\Omega } _ { 1 } - \\dot { \\Omega } _ { 2 } \\right) - x _ { 1 } \\left( \\dot { \\Omega } _ { 2 } \\Omega _ { 1 } + \\Omega _ { 2 } \\dot { \\Omega } _ { 1 } \\right) } { \\left( \\Omega _ { 1 } - x _ { 1 } \\right) ^ { 2 } \\left( x _ { 1 } + \\Omega _ { 2 } \\right) ^ { 2 } }\n$$",
+        "text_format": "latex",
+        "bbox": [
+            107,
+            889,
+            418,
+            932
+        ],
+        "page_idx": 2
+    },
+    {
+        "type": "text",
+        "text": "Among them, $\\mathfrak { T } = d i a g \\left( \\mathfrak { T } _ { 1 } , \\mathfrak { T } _ { 2 } , \\mathfrak { T } _ { 3 } \\right)$ , $\\boldsymbol { \\xi } = \\left[ \\xi _ { 1 } , \\xi _ { 2 } , \\xi _ { 3 } \\right] ^ { T }$ ",
+        "bbox": [
+            514,
+            66,
+            885,
+            81
+        ],
+        "page_idx": 2
+    },
+    {
+        "type": "text",
+        "text": "Design the virtual control law $\\beta \\in R ^ { 3 }$ as follows: ",
+        "bbox": [
+            531,
+            83,
+            867,
+            96
+        ],
+        "page_idx": 2
+    },
+    {
+        "type": "equation",
+        "img_path": "images/f6f699dd79b91fcc21e45b0320687d36d70a36c6ee28d77eeb00c1257541e8d6.jpg",
+        "text": "$$\n\\beta = J ^ { T } \\left( \\varphi \\right) \\mathbb { S } ^ { - 1 } \\left( - P _ { 1 } H _ { 1 } - \\xi - \\mathbb { S } q _ { 1 } \\lambda _ { 1 } + \\mathbb { S } \\dot { \\eta } _ { d } - z \\Theta _ { 1 } \\right)\n$$",
+        "text_format": "latex",
+        "bbox": [
+            514,
+            103,
+            894,
+            121
+        ],
+        "page_idx": 2
+    },
+    {
+        "type": "text",
+        "text": "where, $Z > 0$ is a positive definite diagonal matrix, $Z =$ d $\\dot { \\boldsymbol { a } } g \\left( z _ { 1 } , z _ { 2 } , z _ { 3 } \\right)$ . $\\Theta _ { 1 }$ is the introduced differentiable function $\\Theta _ { 1 } = \\left[ \\Theta _ { 1 1 } , \\Theta _ { 1 2 } , \\Theta _ { 1 3 } \\right] ^ { T }$ , which is used to achieve finite time convergence of trajectory tracking error. ",
+        "bbox": [
+            514,
+            129,
+            921,
+            187
+        ],
+        "page_idx": 2
+    },
+    {
+        "type": "equation",
+        "img_path": "images/a91ae03b1a213fde188fb55a2cd30fce59ba0a8f557172fe8cadca4e103ebdf2.jpg",
+        "text": "$$\n\\Theta _ { j } = \\left\\{ \\begin{array} { l l } { s i g n \\left( h _ { 1 j } \\right) \\big | h _ { 1 j } \\big | ^ { 2 \\sigma - 1 } , \\big | h _ { 1 j } \\big | \\ge \\mu _ { j } } \\\\ { \\left[ \\left( 3 - 2 \\sigma \\right) \\mu _ { j } ^ { 2 \\sigma - 2 } \\right] h _ { 1 j } - } \\\\ { \\left[ \\left( 2 - 2 \\sigma \\right) \\mu _ { j } ^ { 2 \\sigma - 3 } \\right] h _ { 1 j } ^ { 2 } , \\big | h _ { 1 j } \\big | < \\mu _ { j } } \\end{array} \\right.\n$$",
+        "text_format": "latex",
+        "bbox": [
+            546,
+            194,
+            843,
+            245
+        ],
+        "page_idx": 2
+    },
+    {
+        "type": "text",
+        "text": "$\\sigma$ is a design parameter, $0 ~ < ~ \\sigma ~ < ~ 1$ . $\\mu _ { j } > 0$ is a small normal number.Substituting (19) into (15), we obtain ",
+        "bbox": [
+            514,
+            251,
+            919,
+            280
+        ],
+        "page_idx": 2
+    },
+    {
+        "type": "equation",
+        "img_path": "images/c0b74cd19441c08cbe5add5e9b9cd53e5ba2cbdcdd2dee7d7e8c23ce6599c5d3.jpg",
+        "text": "$$\n\\dot { H } _ { 1 } = - P _ { 1 } H _ { 1 } + J \\left( \\varphi \\right) \\Im S - Z \\Theta\n$$",
+        "text_format": "latex",
+        "bbox": [
+            584,
+            286,
+            816,
+            305
+        ],
+        "page_idx": 2
+    },
+    {
+        "type": "text",
+        "text": "Redefine $v _ { d }$ as a first-order low-pass filter for dynamic surface control (DSC). ",
+        "bbox": [
+            514,
+            313,
+            919,
+            340
+        ],
+        "page_idx": 2
+    },
+    {
+        "type": "equation",
+        "img_path": "images/69ae97c293cfa74dd9e6f0ca119c650af15ab56d4b1d78766469dc52d4b84398.jpg",
+        "text": "$$\n\\left\\{ \\begin{array} { l l } { T _ { d } \\dot { v } _ { d } + \\dot { v } _ { d } = \\beta } \\\\ { \\dot { v } _ { d } \\left( 0 \\right) = \\beta \\left( 0 \\right) } \\end{array} \\right.\n$$",
+        "text_format": "latex",
+        "bbox": [
+            630,
+            347,
+            759,
+            381
+        ],
+        "page_idx": 2
+    },
+    {
+        "type": "text",
+        "text": "In the given expression, $T _ { d }$ represents a time constant, and $\\beta$ stands for the defined virtual control law. The substitution of $\\dot { v } _ { d }$ for $\\dot { \\boldsymbol { \\beta } }$ is employed to circumvent computational complexities, such as differential explosion, which may arise when directly deriving $\\beta$ and its derivatives in conventional backstepping methods. The error in filtering, denoted as $Y$ and generated by the Dynamic State Correction (DSC), is defined as follows: ",
+        "bbox": [
+            514,
+            387,
+            919,
+            500
+        ],
+        "page_idx": 2
+    },
+    {
+        "type": "equation",
+        "img_path": "images/9aabd2a709840e7cf736824e2aa401b945bbeceb1c342b097f5431f873c09f2c.jpg",
+        "text": "$$\nY = v _ { d } - \\beta\n$$",
+        "text_format": "latex",
+        "bbox": [
+            657,
+            510,
+            744,
+            526
+        ],
+        "page_idx": 2
+    },
+    {
+        "type": "text",
+        "text": "By combining the earlier expressions (22) and (23), the time derivative of $Y$ can be derived as: ",
+        "bbox": [
+            514,
+            534,
+            919,
+            562
+        ],
+        "page_idx": 2
+    },
+    {
+        "type": "equation",
+        "img_path": "images/bd3b65aa5b0a14dc16df88186ff1ecca654e1c6b051666789d216bbcf378c866.jpg",
+        "text": "$$\n\\left\\{ \\begin{array} { l l } { \\dot { Y } = - \\frac { 1 } { T _ { d } } Y + \\kappa } \\\\ { \\kappa = - \\dot { \\beta } } \\end{array} \\right.\n$$",
+        "text_format": "latex",
+        "bbox": [
+            626,
+            567,
+            763,
+            602
+        ],
+        "page_idx": 2
+    },
+    {
+        "type": "text",
+        "text": "Step 2: Transform the trajectory tracking velocity error into a new error variable $H _ { 2 }$ , defining the error vector $H _ { 2 }$ . ",
+        "bbox": [
+            514,
+            610,
+            921,
+            638
+        ],
+        "page_idx": 2
+    },
+    {
+        "type": "equation",
+        "img_path": "images/829c78a7ff50e2d7892a700f1abd579c32d486b811807bcf85d592eae1d47ecb.jpg",
+        "text": "$$\nH _ { 2 } = v - v _ { d } - \\lambda _ { 2 }\n$$",
+        "text_format": "latex",
+        "bbox": [
+            635,
+            647,
+            766,
+            662
+        ],
+        "page_idx": 2
+    },
+    {
+        "type": "text",
+        "text": "Nevertheless, the presence of DO errors may impact the control effectiveness. To mitigate this, an adaptive law is incorporated to estimate the boundary of DO error, thereby reducing chattering and enhancing control accuracy. Consequently, the expression is formulated as follows: ",
+        "bbox": [
+            514,
+            671,
+            919,
+            742
+        ],
+        "page_idx": 2
+    },
+    {
+        "type": "equation",
+        "img_path": "images/5b62308bd7ca5854e6546ce9d6788544e9a9ae7cd4f9da05c01913f309273af2.jpg",
+        "text": "$$\n\\begin{array} { r } { ( \\hat { \\zeta } ) ^ { \\prime } = \\pi \\left[ \\Xi \\left( H _ { 2 } \\right) H _ { 2 } - O \\left( \\hat { \\zeta } - \\zeta ^ { 0 } \\right) \\right] } \\end{array}\n$$",
+        "text_format": "latex",
+        "bbox": [
+            571,
+            749,
+            828,
+            775
+        ],
+        "page_idx": 2
+    },
+    {
+        "type": "text",
+        "text": "In formula (26), let $\\pi ~ = ~ \\mathrm { d i a g } \\left( \\pi _ { 1 } , \\pi _ { 2 } , \\pi _ { 3 } \\right)$ and $O \\ =$ $\\mathrm { d i a g } \\left( O _ { 1 } , O _ { 2 } , O _ { 3 } \\right)$ be the designed diagonal matrix with positive definite parameters. Also, $\\zeta ^ { 0 } = \\left[ \\zeta _ { 1 } ^ { 0 } , \\zeta _ { 2 } ^ { 0 } , \\zeta _ { 3 } ^ { 0 } \\right] ^ { T } \\in R ^ { 3 }$ serves as a initial value for $\\hat { \\zeta } = \\left[ \\hat { \\zeta } _ { 1 } , \\hat { \\zeta } _ { 2 } , \\hat { \\zeta } _ { 3 } \\right] ^ { T } \\in R ^ { 3 }$ , which is the vector consisting of the estimated upper bound of the unknown uncertainty term, in this case, the upper bound of the DO error. ",
+        "bbox": [
+            514,
+            782,
+            919,
+            894
+        ],
+        "page_idx": 2
+    },
+    {
+        "type": "equation",
+        "img_path": "images/583ca816235be12a01d55b46d2db08f99de3758309fb1a6e4cd6ef7c4719929e.jpg",
+        "text": "$$\n\\Xi \\left( H _ { 2 } \\right) = d i a g \\left( \\operatorname { t a n h } \\frac { h _ { 2 1 } } { \\wp _ { 1 } } , \\operatorname { t a n h } \\frac { h _ { 2 2 } } { \\wp _ { 2 } } , \\operatorname { t a n h } \\frac { h _ { 2 3 } } { \\wp _ { 3 } } \\right)\n$$",
+        "text_format": "latex",
+        "bbox": [
+            527,
+            900,
+            870,
+            932
+        ],
+        "page_idx": 2
+    },
+    {
+        "type": "discarded",
+        "text": "509 Authorized licensed use limited to: TONGJI UNIVERSITY. Downloaded on March 18,2026 at 06:50:43 UTC from IEEE Xplore. Restrictions apply. ",
+        "bbox": [
+            114,
+            957,
+            877,
+            976
+        ],
+        "page_idx": 2
+    },
+    {
+        "type": "text",
+        "text": "$\\wp _ { i }$ is the design positive constant. And an adaptive law is designed to estimate the boundary vector of the DO error. Therefore, the optimal control law is as follows: ",
+        "bbox": [
+            77,
+            67,
+            484,
+            110
+        ],
+        "page_idx": 3
+    },
+    {
+        "type": "equation",
+        "img_path": "images/f1a59b0d9170d36ca44a83f0a608ee36708213e5bc315ecd5a7dee726e4a81fe.jpg",
+        "text": "$$\n\\begin{array} { c } { { \\tau = - P _ { 2 } H _ { 2 } - Z _ { 2 } \\Theta - \\Xi \\left( H _ { 2 } \\right) \\hat { \\zeta } } } \\\\ { { - J ^ { T } \\left( \\varphi \\right) \\Im H _ { 1 } - q _ { 2 } \\lambda _ { 2 } - \\hat { \\omega } + M \\dot { v } _ { d } } } \\end{array}\n$$",
+        "text_format": "latex",
+        "bbox": [
+            127,
+            115,
+            403,
+            155
+        ],
+        "page_idx": 3
+    },
+    {
+        "type": "text",
+        "text": "Lemma 4 The previously designed $_ { D O }$ serves the purpose of estimating and compensating for disturbances. However, the presence of $_ { D O }$ errors can impact the control effectiveness. Hence, the adaptive law in formula (28) is incorporated to estimate the upper bound of disturbance observation. The inclusion of the hyperbolic tangent function aims to mitigate chattering and enhance control accuracy. ",
+        "bbox": [
+            77,
+            160,
+            484,
+            260
+        ],
+        "page_idx": 3
+    },
+    {
+        "type": "text",
+        "text": "3.3 Stability analysis ",
+        "text_level": 1,
+        "bbox": [
+            78,
+            267,
+            242,
+            281
+        ],
+        "page_idx": 3
+    },
+    {
+        "type": "text",
+        "text": "For the closed-loop trajectory tracking control system defined by equations (1), (5), (19), (26), and (28), our consideration involves the following Lyapunov function: ",
+        "bbox": [
+            78,
+            286,
+            484,
+            327
+        ],
+        "page_idx": 3
+    },
+    {
+        "type": "equation",
+        "img_path": "images/4f3030f219ef5426fec4653924acdad87f261b52199746713051a6dea6db169e.jpg",
+        "text": "$$\nV = \\frac { 1 } { 2 } H _ { 1 } ^ { T } H _ { 1 } + \\frac { 1 } { 2 } H _ { 2 } ^ { T } M H _ { 2 } + \\frac { 1 } { 2 } Y ^ { T } Y + \\frac { 1 } { 2 } \\tilde { \\zeta } ^ { T } \\pi ^ { - 1 } \\tilde { \\zeta }\n$$",
+        "text_format": "latex",
+        "bbox": [
+            89,
+            332,
+            447,
+            362
+        ],
+        "page_idx": 3
+    },
+    {
+        "type": "text",
+        "text": "By differentiating the equation above, we can derive: ",
+        "bbox": [
+            95,
+            366,
+            450,
+            381
+        ],
+        "page_idx": 3
+    },
+    {
+        "type": "equation",
+        "img_path": "images/4f4207e0a6a929b06de5d898a4e29e653b845e8f79c0864614e911b37cbc7937.jpg",
+        "text": "$$\n\\begin{array} { r l } & { - \\mathcal { R } [ \\tilde { \\mathcal { R } } _ { 1 } , \\mathcal { R } _ { 2 } , \\mathcal { R } _ { 3 } ^ { \\nu } , \\mathcal { R } _ { 3 } ^ { \\nu } , \\mathcal { R } _ { 3 } ^ { \\nu } , \\mathcal { R } _ { 3 } ^ { \\nu } , \\mathcal { R } _ { 3 } ^ { \\nu } , \\mathcal { R } _ { 4 } ^ { \\nu } , \\mathcal { R } _ { 5 } ^ { \\nu } , \\mathcal { R } _ { 6 } ^ { \\nu } , \\mathcal { R } _ { 6 } ^ { \\nu } , \\mathcal { R } _ { 7 } ^ { \\nu } , } \\\\ & { - \\mathcal { R } _ { 1 } \\mathcal { R } _ { 1 } \\mathcal { R } _ { 1 } ^ { \\nu } , \\mathcal { R } _ { 2 } \\mathcal { R } _ { 6 } ^ { \\nu } , \\mathcal { R } _ { 7 } ^ { \\nu } , \\mathcal { R } _ { 8 } ^ { \\nu } , \\mathcal { R } _ { 7 } ^ { \\nu } , } \\\\ & { - \\mathcal { R } _ { 2 } \\mathcal { R } _ { 1 } ^ { \\nu } , \\mathcal { R } _ { 2 } ^ { \\nu } , \\mathcal { R } _ { 8 } ^ { \\nu } , \\mathcal { R } _ { 7 } ^ { \\nu } , } \\\\ & { \\quad \\quad \\quad \\quad \\quad \\quad \\quad \\quad \\quad \\quad \\quad \\quad \\quad \\quad \\quad \\quad \\quad \\quad \\quad \\quad \\quad \\quad \\quad \\quad \\quad \\quad \\quad \\quad \\quad \\quad \\quad \\quad \\quad \\quad \\quad \\quad \\quad \\quad \\quad \\quad } \\quad  \\\\ & & { \\quad \\quad \\quad \\quad \\quad \\quad \\quad \\quad \\quad \\quad \\quad \\quad \\quad \\quad \\quad \\quad \\quad \\quad \\quad \\quad \\quad \\quad \\quad \\quad \\quad \\quad \\quad \\quad \\quad \\quad \\quad \\quad \\quad \\quad \\quad \\quad \\quad \\quad \\quad \\quad \\quad \\quad \\quad \\quad \\quad \\quad \\quad \\quad } \\\\ & & { \\quad \\quad \\quad \\quad \\quad \\quad \\quad \\quad \\quad \\quad \\quad \\quad \\quad \\quad \\quad \\quad \\quad \\quad \\quad \\quad \\quad \\quad \\quad \\quad \\quad \\quad \\quad \\quad \\quad \\quad \\quad \\quad \\quad \\quad \\quad \\quad \\quad \\quad \\quad \\quad \\quad \\quad \\quad \\quad \\quad } \\\\ & &  \\quad \\quad \\quad \\quad \\quad \\quad \\quad \\quad \\quad \\quad \\quad \\quad \\quad \\quad \\end{array}\n$$",
+        "text_format": "latex",
+        "bbox": [
+            110,
+            380,
+            433,
+            752
+        ],
+        "page_idx": 3
+    },
+    {
+        "type": "text",
+        "text": "Let $\\begin{array} { r } { \\frac { 1 } { T _ { d } } = \\frac { 1 } { 2 } \\| R \\| ^ { 2 } + \\ell } \\end{array}$ , we can obtain, ",
+        "bbox": [
+            94,
+            757,
+            347,
+            776
+        ],
+        "page_idx": 3
+    },
+    {
+        "type": "equation",
+        "img_path": "images/42f7a3814f45af06153e56f80bf4582d85d5226edb42b40597c4297419efe99a.jpg",
+        "text": "$$\n\\dot { V } \\le - \\iota _ { 1 } V - \\iota _ { 2 } V ^ { \\gamma }\n$$",
+        "text_format": "latex",
+        "bbox": [
+            194,
+            781,
+            332,
+            799
+        ],
+        "page_idx": 3
+    },
+    {
+        "type": "text",
+        "text": "where, $\\iota _ { 1 } \\ = \\ \\operatorname* { m i n } \\left\\{ 2 \\lambda _ { \\operatorname* { m i n } } \\left( P _ { 1 } \\right) , 2 \\lambda _ { \\operatorname* { m i n } } \\left( P _ { 2 } \\right) , 2 \\lambda _ { \\operatorname* { m i n } } \\left( \\pi , \\ell \\right) \\right\\}$ . $\\iota _ { 2 } \\ = \\ \\operatorname* { m i n } \\left\\{ 2 \\lambda _ { \\operatorname* { m i n } } \\left( Z _ { 1 } \\right) , 2 \\lambda _ { \\operatorname* { m i n } } \\left( Z _ { 2 } \\right) \\right\\}$ . And $\\lambda _ { \\mathrm { m i n } } \\left( \\cdot \\right)$ is the smallest eigenvalue of the matrix. ",
+        "bbox": [
+            77,
+            807,
+            484,
+            850
+        ],
+        "page_idx": 3
+    },
+    {
+        "type": "text",
+        "text": "According to (30) and Lemma 1, it can be obtained that, in finite time, it can converge to the tiny domain near the zero with radius $\\mu _ { j }$ , and time $T$ is ",
+        "bbox": [
+            77,
+            850,
+            484,
+            893
+        ],
+        "page_idx": 3
+    },
+    {
+        "type": "equation",
+        "img_path": "images/919472cb337ffe68d565adc0dec510654f875e9a16f4b21a0c390471c862a543.jpg",
+        "text": "$$\nT \\leq \\frac { 1 } { \\iota _ { 1 } \\left( 1 - \\gamma \\right) } I n \\frac { \\iota _ { 1 } V ^ { 1 - \\gamma } \\left( 0 \\right) - \\iota _ { 2 } } { \\iota _ { 2 } }\n$$",
+        "text_format": "latex",
+        "bbox": [
+            141,
+            899,
+            386,
+            932
+        ],
+        "page_idx": 3
+    },
+    {
+        "type": "text",
+        "text": "4 Simulation results and discussions ",
+        "text_level": 1,
+        "bbox": [
+            514,
+            67,
+            811,
+            81
+        ],
+        "page_idx": 3
+    },
+    {
+        "type": "text",
+        "text": "This study conducted simulation experiments using the supply ship mentioned in [16] as the experimental subject. Table 1 lists the model parameters and design parameters. Other simulation parameters are given as the following Table 2. ",
+        "bbox": [
+            514,
+            89,
+            919,
+            159
+        ],
+        "page_idx": 3
+    },
+    {
+        "type": "table",
+        "img_path": "images/914a1837bf61af6b9c4c2ce510f2993008fe078e4c4cf14e600321d504efcc3f.jpg",
+        "table_caption": [
+            "Table 1: Model Parameters "
+        ],
+        "table_footnote": [],
+        "table_body": "<table><tr><td rowspan=1 colspan=1>symbol</td><td rowspan=1 colspan=1>value</td><td rowspan=1 colspan=1>symbol</td><td rowspan=1 colspan=1>value</td></tr><tr><td rowspan=1 colspan=1>M11</td><td rowspan=1 colspan=1>5.3122 × 106</td><td rowspan=1 colspan=1>C32</td><td rowspan=1 colspan=1>8.2831r</td></tr><tr><td rowspan=1 colspan=1>M22</td><td rowspan=1 colspan=1>8.2831× 106</td><td rowspan=1 colspan=1>D11</td><td rowspan=1 colspan=1>5.0242×104</td></tr><tr><td rowspan=1 colspan=1>M33</td><td rowspan=1 colspan=1>3.7454×109</td><td rowspan=1 colspan=1>D22</td><td rowspan=1 colspan=1>2.7229×105</td></tr><tr><td rowspan=1 colspan=1>C13</td><td rowspan=1 colspan=1>-8.2831v</td><td rowspan=1 colspan=1>D23</td><td rowspan=1 colspan=1>4.3933×106</td></tr><tr><td rowspan=1 colspan=1>C23</td><td rowspan=1 colspan=1>5.3122u</td><td rowspan=1 colspan=1>D32</td><td rowspan=1 colspan=1>-4.3933×106</td></tr><tr><td rowspan=1 colspan=1>C31</td><td rowspan=1 colspan=1>8.2831r</td><td rowspan=1 colspan=1>D33</td><td rowspan=1 colspan=1>4.1894×108</td></tr></table>",
+        "bbox": [
+            539,
+            184,
+            894,
+            281
+        ],
+        "page_idx": 3
+    },
+    {
+        "type": "text",
+        "text": "The control objective is to track the desired trajectory, $\\begin{array} { r l r } { x _ { d } } & { { } = } & { 5 0 + 6 t } \\end{array}$ , $\\begin{array} { r c l } { y _ { d } } & { = } & { 3 5 0 \\sin ( 0 . 0 2 t ) } \\end{array}$ , $\\begin{array} { r l } { \\psi _ { d } } & { { } = } \\end{array}$ arctan $( 7 \\cos ( 0 . 0 2 t ) / 6 )$ , $\\eta _ { d } ( 0 ) = [ 1 0 m , 0 m , \\pi / 4 ]$ , $v _ { d } ( 0 ) =$ $[ 0 , 0 , 0 ] m / s$ . To demonstrate the advantages of the developed INDO, this paper compares it with control algorithms based on NDO, where all parameters remain unchanged except for the design of disturbance observers. To test the effectiveness of the proposed FTPPCAF scheme, trajectory tracking experiments were conducted in two sets of UED simulation cases. ",
+        "bbox": [
+            514,
+            295,
+            919,
+            438
+        ],
+        "page_idx": 3
+    },
+    {
+        "type": "table",
+        "img_path": "images/3e189488ffc804ffd0e7d045cb246e2ce4f28cc622184f677930c433ae71d5b9.jpg",
+        "table_caption": [
+            "Table 2: Controller Parameters "
+        ],
+        "table_footnote": [],
+        "table_body": "<table><tr><td rowspan=1 colspan=1>parameter</td><td rowspan=1 colspan=1>value</td></tr><tr><td rowspan=1 colspan=1>K</td><td rowspan=1 colspan=1>diag{2,2,2}</td></tr><tr><td rowspan=1 colspan=1>I</td><td rowspan=1 colspan=1>diag{20,20,20}</td></tr><tr><td rowspan=1 colspan=1>G</td><td rowspan=1 colspan=1>diag{100,100,100}</td></tr><tr><td rowspan=1 colspan=1>q1</td><td rowspan=1 colspan=1>diag{5,50,5}</td></tr><tr><td rowspan=1 colspan=1>q2</td><td rowspan=1 colspan=1>diag{10,10,10}</td></tr><tr><td rowspan=1 colspan=1>Tu</td><td rowspan=1 colspan=1>[-1 × 10,9 × 104](kN)</td></tr><tr><td rowspan=1 colspan=1>Tu</td><td rowspan=1 colspan=1>[-1.5 × 107,1 × 105](kN)</td></tr><tr><td rowspan=1 colspan=1>Tr</td><td rowspan=1 colspan=1>[-1 × 10°,1 × 104](kN)</td></tr><tr><td rowspan=1 colspan=1>0</td><td rowspan=1 colspan=1>diag{8 × 10-5,1 × 10-5,0.9 × 10-5}</td></tr><tr><td rowspan=1 colspan=1>T</td><td rowspan=1 colspan=1>diag{1.1× 10,1.1 × 10,9 ×10²}</td></tr><tr><td rowspan=1 colspan=1>P1</td><td rowspan=1 colspan=1>diag{0.3,0.4,0.3}</td></tr><tr><td rowspan=1 colspan=1>P</td><td rowspan=1 colspan=1>diag{1×104,3 ×10,2 ×10}</td></tr><tr><td rowspan=1 colspan=1>0</td><td rowspan=1 colspan=1>0.75</td></tr><tr><td rowspan=1 colspan=1>P1</td><td rowspan=1 colspan=1>1</td></tr><tr><td rowspan=1 colspan=1>2</td><td rowspan=1 colspan=1>1</td></tr><tr><td rowspan=1 colspan=1>3</td><td rowspan=1 colspan=1>0.1</td></tr><tr><td rowspan=1 colspan=1>Z1</td><td rowspan=1 colspan=1>diag{5,5,5}</td></tr><tr><td rowspan=1 colspan=1>Z2</td><td rowspan=1 colspan=1>diag{5,5,0.5}</td></tr><tr><td rowspan=1 colspan=1>Td</td><td rowspan=1 colspan=1>0.3</td></tr><tr><td rowspan=1 colspan=1>S</td><td rowspan=1 colspan=1>0.1</td></tr><tr><td rowspan=1 colspan=1>S</td><td rowspan=1 colspan=1>0.1</td></tr><tr><td rowspan=1 colspan=1>S</td><td rowspan=1 colspan=1>0.01</td></tr><tr><td rowspan=1 colspan=1>Tc</td><td rowspan=1 colspan=1>diag(10,10,10)</td></tr><tr><td rowspan=1 colspan=1>R</td><td rowspan=1 colspan=1>diag(5×104,5×104,5×10)</td></tr></table>",
+        "bbox": [
+            539,
+            463,
+            892,
+            804
+        ],
+        "page_idx": 3
+    },
+    {
+        "type": "text",
+        "text": "4.1 Description of two case studies ",
+        "text_level": 1,
+        "bbox": [
+            515,
+            825,
+            773,
+            839
+        ],
+        "page_idx": 3
+    },
+    {
+        "type": "text",
+        "text": "Case Study 1 simulates UED using a first-order Markov process $\\dot { \\omega } = - T _ { c } ^ { - 1 } \\omega + R n$ . Meanwhile, introducing fluctuation factors into the simulation environment will significantly enhance the effectiveness and persuasiveness of the simulation. In Case Study 2, we use the Torsethaugen bimodal spectrum to simulate ocean waves, as illustrated in ",
+        "bbox": [
+            514,
+            843,
+            919,
+            927
+        ],
+        "page_idx": 3
+    },
+    {
+        "type": "discarded",
+        "text": "510Authorized licensed use limited to: TONGJI UNIVERSITY. Downloaded on March 18,2026 at 06:50:43 UTC from IEEE Xplore. Restrictions apply. ",
+        "bbox": [
+            110,
+            957,
+            875,
+            976
+        ],
+        "page_idx": 3
+    },
+    {
+        "type": "image",
+        "img_path": "images/cb1eb7e9f06643a344949e05640c258b6a83aa267643b5c022932fd3a1427388.jpg",
+        "image_caption": [
+            "",
+            "Fig. 1: Wavefront simulation curves "
+        ],
+        "image_footnote": [],
+        "bbox": [
+            100,
+            96,
+            462,
+            203
+        ],
+        "page_idx": 4
+    },
+    {
+        "type": "text",
+        "text": "4.2 Simulation comparative analysis ",
+        "text_level": 1,
+        "bbox": [
+            80,
+            248,
+            349,
+            261
+        ],
+        "page_idx": 4
+    },
+    {
+        "type": "text",
+        "text": "The simulation results are presented in Fig. 2 to Fig. 6 illustrates the actual MSV trajectories under two simulated sea conditions, comparing the reference trajectory with two control strategies. It is noticeable that both strategies enable the MSV to track the preset reference trajectory after a brief initial turn. This is because the initial position of the reference trajectory differs from that of the actual trajectory at certain times. ",
+        "bbox": [
+            78,
+            266,
+            484,
+            377
+        ],
+        "page_idx": 4
+    },
+    {
+        "type": "text",
+        "text": "The blue line indicates the preset reference trajectory, with the purple dotted line and green dashed line depicting the NDO-FTPPC scheme using traditional disturbance observers for Disturbance Cases One and Two, respectively. The yellow dotted line and red dashed line show the tracking curves for the improved disturbance observer INDO-FTPPC under various sea conditions. Three distinct observations can be made from the enlarged views: first, the INDO control strategy outperforms the NDO control scheme at sharp turns; second, the INDO curve exhibits superior tracking capabilities where the expected trajectory curvature is relatively gradual; third, under Disturbance Case One, the tracking performance is superior to that of Disturbance Case Two, but the INDO control scheme’s performance is not as good as that of the NDO control scheme, indicating that INDO possesses improved self-regulation and disturbance estimation capabilities. ",
+        "bbox": [
+            78,
+            380,
+            484,
+            619
+        ],
+        "page_idx": 4
+    },
+    {
+        "type": "image",
+        "img_path": "images/d3383849ca4a7d6348642b3c77d092077f7b6c175fda84193040dd72796ba7e7.jpg",
+        "image_caption": [
+            "Fig. 2: Actual and reference trajectories "
+        ],
+        "image_footnote": [],
+        "bbox": [
+            119,
+            641,
+            458,
+            768
+        ],
+        "page_idx": 4
+    },
+    {
+        "type": "text",
+        "text": "Fig. 3 shows the system control input. Fig. 4 illustrates the output tracking error curves for both control schemes, with the blue solid line indicating the symmetric time-varying constraint boundary. It is evident that the FTPPC control scheme, developed using INDO, successfully meets symmetric time-varying constraints on the ship’s output tracking error, and exhibits a faster convergence rate as highlighted in the enlarged local graph. Once the tracking is stable, the error is significantly reduced compared to that under the NDO control scheme. ",
+        "bbox": [
+            78,
+            814,
+            484,
+            927
+        ],
+        "page_idx": 4
+    },
+    {
+        "type": "text",
+        "text": "",
+        "bbox": [
+            514,
+            67,
+            919,
+            96
+        ],
+        "page_idx": 4
+    },
+    {
+        "type": "text",
+        "text": "Fig. 5 illustrates the interference estimation error of INDO. The adaptive rate, when appropriately parameterized, demonstrates strong capabilities for estimating and compensating for the upper bound of disturbance observation errors. Fig. 6 compares the UED under two sea conditions with the disturbance observations obtained under each control scheme, demonstrating that the INDO-FTPPC scheme effectively estimates and precisely compensates for UED across varying sea conditions, with enhanced accuracy and without drift errors. ",
+        "bbox": [
+            514,
+            97,
+            919,
+            237
+        ],
+        "page_idx": 4
+    },
+    {
+        "type": "image",
+        "img_path": "images/211170af789bea67593967e13d0b25a1a6d9223fbe0d851593d3cbc6082b8725.jpg",
+        "image_caption": [
+            "Fig. 3: System control input "
+        ],
+        "image_footnote": [],
+        "bbox": [
+            552,
+            252,
+            892,
+            381
+        ],
+        "page_idx": 4
+    },
+    {
+        "type": "image",
+        "img_path": "images/bcd8bcdf86120225cda868d9b7b21edd6023f291e7113d3b3429b8751ce8ff6e.jpg",
+        "image_caption": [
+            "Fig. 4: Output tracking errors of vessels "
+        ],
+        "image_footnote": [],
+        "bbox": [
+            556,
+            441,
+            894,
+            568
+        ],
+        "page_idx": 4
+    },
+    {
+        "type": "image",
+        "img_path": "images/a72edba5a746400154402dcb431445b8be8ba2ec86e66f94ad660c319c36ad02.jpg",
+        "image_caption": [
+            "Fig. 5: INDO error and upper bound estimation "
+        ],
+        "image_footnote": [],
+        "bbox": [
+            554,
+            631,
+            892,
+            760
+        ],
+        "page_idx": 4
+    },
+    {
+        "type": "text",
+        "text": "5 Conclusion ",
+        "text_level": 1,
+        "bbox": [
+            514,
+            807,
+            631,
+            821
+        ],
+        "page_idx": 4
+    },
+    {
+        "type": "text",
+        "text": "This paper aims at the MSVs with prescribed performance under the influence of input constraints, UED and model uncertainties. In this paper, a MSV trajectory tracking control scheme based on INDO-FTPPCAF algorithm is proposed for FT trajectory tracking problem. Firstly, a three-degreeof-freedom MSV motion model for trajectory tracking control design is given by reasonable simplification. Secondly, ",
+        "bbox": [
+            514,
+            828,
+            919,
+            927
+        ],
+        "page_idx": 4
+    },
+    {
+        "type": "discarded",
+        "text": "511Authorized licensed use limited to: TONGJI UNIVERSITY. Downloaded on March 18,2026 at 06:50:43 UTC from IEEE Xplore. Restrictions apply. ",
+        "bbox": [
+            117,
+            957,
+            877,
+            976
+        ],
+        "page_idx": 4
+    },
+    {
+        "type": "image",
+        "img_path": "images/6d48045d37c7e792a1e100eb0e7dcd6e2bc79eb14d4dd8bfc2c541160e7c1dad.jpg",
+        "image_caption": [
+            "Fig. 6: UED and observations "
+        ],
+        "image_footnote": [],
+        "bbox": [
+            115,
+            74,
+            458,
+            200
+        ],
+        "page_idx": 5
+    },
+    {
+        "type": "text",
+        "text": "time control for robotic manipulators with terminal sliding mode, Automatica, 41(11): 1957–1964, 2005.   \n[13] C. Bechlioulis, G. Rovithakis, Robust adaptive control of feedback linearizable MIMO nonlinear systems with prescribed performance, IEEE T. Automat. Contr., 53(9): 2090–2099, 2008.   \n[14] J. Du, X. Hu, and H. Liu, Adaptive robust output feedback control for a marine dynamic positioning system based on a high-gain observer, IEEE Trans. Neural Netw. Learn Syst., 26(11): 2775–2786, 2015.   \n[15] Y. Wang, H. Wang, M. Li, D. Wang, and M. Fu, Adaptive fuzzy controller design for dynamic positioning ship integrating prescribed performance, Ocean Eng., 219: 107956, 2021.   \n[16] T. Fossen, S. Sagatun, and A. Sørensen, Identification of dynamically positioned ships, Control Eng. Prac., 4: 369–376, 1996. ",
+        "bbox": [
+            514,
+            70,
+            921,
+            275
+        ],
+        "page_idx": 5
+    },
+    {
+        "type": "text",
+        "text": "INDO method based on state feedback is used to estimate and compensate UED. In addition, the performance function is introduced to convert the track tracking error of the MSV by the non-logarithmic error conversion function, so that the transient and steady performance of the MSV can meet the preset requirements. Through theoretical analysis, the proposed control scheme can guarantee the tracking error of the closed-loop system FTS. The simulation results verify the effectiveness of the INDO-FTPPC strategy. ",
+        "bbox": [
+            78,
+            263,
+            484,
+            390
+        ],
+        "page_idx": 5
+    },
+    {
+        "type": "text",
+        "text": "References ",
+        "text_level": 1,
+        "bbox": [
+            78,
+            409,
+            166,
+            423
+        ],
+        "page_idx": 5
+    },
+    {
+        "type": "text",
+        "text": "[1] L. Zhou, Z. Shen, Y. Nie, and H. Yu, Event-triggered adaptive dynamic programming for optimal tracking control of unmanned surface vessel with input constraints, T. I. Meas. Control, 45(15): 2835-2847, 2023.   \n[2] Z. Shen, X. Zhang, Recursive sliding-mode dynamic surface adaptive control for ship trajectory tracking with nonlinear gains, Acta Automatica, 44(10): 1833–1841, 2018.   \n[3] C. Li, X. Meng,and J. Wang, Design of aircraft tracking controller based on disturbance observer, J Syst Eng Electron, 44(8): 2593–2600, 2022.   \n[4] F. Amato, M. Ariola, and P. Dorato, Finite-time control of linear systems subject to parametric uncertainties and disturbances, Automatica, 37(9): 1459–1463, 2001.   \n[5] C. Bechlioulis, G. Rovithakis, Prescribed performance adaptive control of SISO feedback linearizable systems with disturbances, IEEE, 1035–1040, 2008.   \n[6] S. Gao, X. Liu, Y. Jing, and G. Dimirovski, A novel finite-time prescribed performance control scheme for spacecraft attitude tracking, Aerosp. Sci. Technol., 118: 107044, 2021.   \n[7] M. Fu, L. Wang, Adaptive finite-time event-triggered control of marine surface vehicles with prescribed performance and output constraints, Ocean Eng., 238: 109712, 2021.   \n[8] Z. Shen, Q. Wang, S. Dong, and H. Yu, Dynamic surface control for tracking of unmanned surface vessel with prescribed performance and asymmetric time-varying full state constraints, Ocean Eng., 253: 111319, 2022.   \n[9] J. Lin, H. Liu, and X. Tian, Neural network-based prescribed performance adaptive finite-time formation control of multiple underactuated surface vessels with collision avoidance, J Franklin I, 359(11): 5174–5205, 2022.   \n[10] S. Gao, X. Liu, Y. Jing, and G. Dimirovski, A novel finitetime prescribed performance control scheme for spacecraft attitude tracking, Aerosp. Sci. Technol., 118: 107044, 2021.   \n[11] W. Wu, Y. Zhang, W. Zhang, and W. Xie, Distributed finitetime performance-prescribed time-varying formation control of autonomous surface vehicles with saturated inputs, Ocean Eng., 266: 112866, 2022.   \n[12] S. Yu, X. Yu, B. Shirinzadeh, and Z. Man, Continuous finite-",
+        "bbox": [
+            77,
+            429,
+            484,
+            931
+        ],
+        "page_idx": 5
+    },
+    {
+        "type": "discarded",
+        "text": "512 Authorized licensed use limited to: TONGJI UNIVERSITY. Downloaded on March 18,2026 at 06:50:43 UTC from IEEE Xplore. Restrictions apply. ",
+        "bbox": [
+            117,
+            957,
+            875,
+            976
+        ],
+        "page_idx": 5
+    }
+]

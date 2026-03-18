@@ -1,0 +1,1530 @@
+[
+    {
+        "type": "text",
+        "text": "Trajectory Tracking of Unmanned Surface Vehicle based on Terminal Sliding Mode ",
+        "text_level": 1,
+        "bbox": [
+            93,
+            71,
+            906,
+            140
+        ],
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "$1 ^ { \\mathrm { s t } }$ Yue Xie School of Automation Chongqing University Chongqing, China xieyue $@$ stu.cqu.edu.cn ",
+        "bbox": [
+            93,
+            195,
+            245,
+            273
+        ],
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "$2 ^ { \\mathrm { n d } }$ Yunfei Dai School of Automation Chongqing University Chongqing, China yfdai15 $@$ 163.com ",
+        "bbox": [
+            258,
+            194,
+            408,
+            273
+        ],
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "$3 ^ { \\mathrm { r d } }$ Xin Li School of Automation Chongqing University Chongqing, China lixin971115@163.com ",
+        "bbox": [
+            423,
+            194,
+            575,
+            273
+        ],
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "$4 ^ { \\mathrm { t h } }$ Qing Chen School of Electrical Engineering Chongqing University of Science and Technology Chongqing, China 2021049@cqust.edu.cn ",
+        "bbox": [
+            588,
+            194,
+            921,
+            273
+        ],
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "$5 ^ { \\mathrm { t h } }$ Jiemin Yuan   \nSchool of Electrical Information   \nSouthwest Petroleum University   \nChengdu, China   \njiemyuan@swpu.edu.cn   \n$6 ^ { \\mathrm { { t h } } }$ Zhipeng Lu   \nXinhua News Agency   \nBeijing,China   \nluzhipeng25@hotmail.com ",
+        "bbox": [
+            78,
+            289,
+            297,
+            368
+        ],
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "",
+        "bbox": [
+            517,
+            290,
+            700,
+            353
+        ],
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "Abstract—The tracking problem of the unmanned surface vehicle system is considered in the paper. First, we propose a sliding mode controller (SMC) with nonsingular terminal method to reject the external disturbance. Then, a disturbance observer (DO) is designed to improve the accuracy of the trajectory tracking. Furthermore, the trajectory tracking of the unmanned surface vehicle is realized, then we use Lyapunov stability method to analyze the stability of the tracking error system. Finally, we use simulation to prove the superiority of the proposed method. ",
+        "bbox": [
+            78,
+            419,
+            490,
+            532
+        ],
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "Index Terms—Unmanned surface vehicle, terminal sliding mode, disturbance observer ",
+        "bbox": [
+            76,
+            534,
+            490,
+            558
+        ],
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "I. INTRODUCTION ",
+        "text_level": 1,
+        "bbox": [
+            218,
+            573,
+            348,
+            587
+        ],
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "With the development and utilization of the ocean in recent years, unmanned surface vehicles (USVs) play an increasingly important role. Therefore, many researchers are focusing on the trajectory tracking of USVs. The USV system is a classical nonlinear system with external perturbation and uncertainties. Many control theories can be applied to the nonlinear systems, such as robust PID control, adaptive fault-tolerant control, predictive control, SMC and so on. Considering the above proposed control methods, the SMC can suppress the external perturbation and uncertainty of the system well, and has the advantages of fast response. ",
+        "bbox": [
+            78,
+            593,
+            490,
+            757
+        ],
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "The SMC method includes linear sliding mode (LSM), integral sliding mode (ISM), terminal sliding mode (TSM), etc. [1]. The chatting phenomenon is inevitable in the LSM based control when the switching rate increases. It is not satisfactory when the USV is moving. An ISM controller is ",
+        "bbox": [
+            78,
+            760,
+            490,
+            833
+        ],
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "This work was supported in part by the National Natural Science Foundation of China under grant (No.61991400, No.61991403, No.62273064, No.62250710167, No.61860206008, No.61933012, and No.62203078), in part by the Innovation Support Program for International Students Returning to China under grant (No.cx2022016), and in part by the City-School Partnership Program of Nanchong City under grant (No.SXQHJH025, and No.SXHZ053). ",
+        "bbox": [
+            78,
+            847,
+            488,
+            915
+        ],
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "proposed in [2] for the USV system, in which the precise manoeuvring problem is solved upon using the classical sliding mode control through integral terms. The proposed method improves the steady-state accuracy of trajectory tracking, and implements trajectory tracking with modeling uncertainty and external perturbations. The TSM method is proposed in [3], but there exists a singularity problem, that is, the control input needs to be infinite to ensure the accessibility of the SMC surface. The work [4] introduces a non-singular fast TSM control method with adaptive theory. The proposed method achieves finite-time convergence, and solves the singularity problem. Therefore, TSM control method can be used to solve the trajectory tracking of USV. The application of disturbance observer can improve the accuracy of trajectory tracking subject to the system uncertainty and external disturbances. A comprehensive overview of disturbance-observer-based methods can be seen in [5]. The work [6] studies a original method based on DO, but the selection of parameters has certain constraints. In [7], a general systematic approach that does not demand an accurate dynamic model is proposed. Because of the advantage of feedforward control, the disturbance observer can provide fast convergence rate, and effectively reject the disturbance. The vehicle can track the designed trajectory subject to the external disturbances and slow velocity change in [8]. The design method of a finite-time DO is proposed in [9], and the finite-time convergence rate of the DO is proved in [10]. It is noted that the above disturbance observer is applied to the track trajectory in the USV in [11]. ",
+        "bbox": [
+            508,
+            419,
+            919,
+            839
+        ],
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "This paper deals with the external perturbation of the USVs system, and it is convenient to use the non-singular TSM control method to design controller. The application of disturbance observer ensures better tracking performance than traditional sliding mode controller. ",
+        "bbox": [
+            508,
+            842,
+            919,
+            915
+        ],
+        "page_idx": 0
+    },
+    {
+        "type": "discarded",
+        "text": "Authorized licensed use limited to: TONGJI UNIVERSITY. Downloaded on March 18,2026 at 06:51:24 UTC from IEEE Xplore. Restrictions apply. ",
+        "bbox": [
+            127,
+            962,
+            867,
+            974
+        ],
+        "page_idx": 0
+    },
+    {
+        "type": "discarded",
+        "text": "2023 6th International Symposium on Autonomous Systems (ISAS) | 979-8-3503-1615-5/23/\\$31.00 ©2023 IEEE | DOI: 10.1109/ISAS59543.2023.10164311 ",
+        "bbox": [
+            8,
+            186,
+            37,
+            821
+        ],
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "II. DYNAMIC MODE OF UNMANNED SURFACE VEHICLE ",
+        "text_level": 1,
+        "bbox": [
+            86,
+            70,
+            482,
+            85
+        ],
+        "page_idx": 1
+    },
+    {
+        "type": "text",
+        "text": "Two coordinate systems are commonly used to describe a vehicle’s motion at sea level: inertial coordinate system and vehicle coordinate system. Vehicles generally have six degrees of freedom when moving at sea, which are pitch, roll, heave, pitch, roll and yaw. For the motion problem of surface vehicles, pitch, roll and heave can be ignored, and only the other three degrees of freedom, namely the horizontal motion, can be studied. In this context, the mathematical model of unmanned surface vehicle motion and dynamics can be presented as follows: ",
+        "bbox": [
+            78,
+            89,
+            490,
+            241
+        ],
+        "page_idx": 1
+    },
+    {
+        "type": "equation",
+        "img_path": "images/3a149747d1d1b07b925849fabf7b85f28056163897df0f00ab1f86b7a54f8308.jpg",
+        "text": "$$\n\\left\\{ \\begin{array} { c } { \\dot { \\eta } = J v } \\\\ { M \\dot { v } + C v + D v = \\tau + \\tau _ { w } } \\end{array} \\right.\n$$",
+        "text_format": "latex",
+        "bbox": [
+            161,
+            256,
+            364,
+            292
+        ],
+        "page_idx": 1
+    },
+    {
+        "type": "text",
+        "text": "Namely, ",
+        "bbox": [
+            93,
+            296,
+            151,
+            310
+        ],
+        "page_idx": 1
+    },
+    {
+        "type": "equation",
+        "img_path": "images/bfa376be68b7d8d593265d20ce094814105e4962ee797c9731347d4415313050.jpg",
+        "text": "$$\n\\left[ \\begin{array} { c } { \\dot { x } } \\\\ { \\dot { y } } \\\\ { \\dot { \\psi } } \\end{array} \\right] = \\left[ \\begin{array} { c c c } { \\cos ( \\psi ) } & { - \\sin ( \\psi ) } & { 0 } \\\\ { \\sin ( \\psi ) } & { \\cos ( \\psi ) } & { 0 } \\\\ { 0 } & { 0 } & { 1 } \\end{array} \\right] \\left[ \\begin{array} { c } { u } \\\\ { v } \\\\ { r } \\end{array} \\right] ,\n$$",
+        "text_format": "latex",
+        "bbox": [
+            119,
+            314,
+            415,
+            361
+        ],
+        "page_idx": 1
+    },
+    {
+        "type": "text",
+        "text": "and ",
+        "bbox": [
+            83,
+            364,
+            111,
+            377
+        ],
+        "page_idx": 1
+    },
+    {
+        "type": "equation",
+        "img_path": "images/8dd6fa1aa74cb3654fc625e4d39d89c73c1e03e43b9a2272fd3cda2fe74ec5e4.jpg",
+        "text": "$$\n\\begin{array} { r l } & { \\begin{array} { r } { M = \\left[ \\begin{array} { c c c } { m _ { 1 1 } } & { 0 } & { 0 } \\\\ { 0 } & { m _ { 2 2 } } & { 0 } \\\\ { 0 } & { 0 } & { m _ { 3 3 } } \\end{array} \\right] , } \\end{array} } \\\\ & { \\begin{array} { r } { C + D = \\left[ \\begin{array} { c c c } { D _ { 1 1 } } & { 0 } & { - m _ { 2 2 } v } \\\\ { 0 } & { D _ { 2 2 } } & { m _ { 1 1 } u } \\\\ { m _ { 2 2 } v } & { - m _ { 1 1 } u } & { D _ { 3 3 } } \\end{array} \\right] , } \\end{array} } \\\\ & { \\begin{array} { r } { \\tau + \\tau _ { w } = \\left[ \\begin{array} { c c c } { \\tau _ { u } + \\tau _ { w u } } & & \\\\ { \\tau _ { u v } } & \\\\ { \\tau _ { r } + \\tau _ { w r } } \\end{array} \\right] } \\end{array} } \\end{array}\n$$",
+        "text_format": "latex",
+        "bbox": [
+            133,
+            381,
+            429,
+            530
+        ],
+        "page_idx": 1
+    },
+    {
+        "type": "text",
+        "text": "where $( x , y )$ is the coordinate shipboard coordinate system (CS) in global CS, $\\psi$ is the bow angle of unmanned craft, the angle between the direction of the combined velocity and the axis of the shipboard CS is called the drift angle, and its components are respectively $u$ and $v , r$ is the heading angular velocity, $\\eta$ is the coordinate of the origin shipboard coordinate system in geodetic system, $J$ is the transformation matrix from shipboard CS to geodetic CS, $C$ is parameter matrix with Coriolis and centripetal force, $M$ is the matrix parameter with inertial, $D$ is the parameter matrix with damping, $\\tau _ { u }$ and $\\tau _ { r }$ is the longitudinal thrust and steering torque, respectively; $\\tau _ { w u }$ , $\\tau _ { w v }$ , and $\\tau _ { w r }$ is the disturbance force and torque generated by second-order waves. ",
+        "bbox": [
+            78,
+            534,
+            490,
+            728
+        ],
+        "page_idx": 1
+    },
+    {
+        "type": "text",
+        "text": "For the convenience of controller design,let $T = \\eta ^ { - 1 }$ , the dynamic model of unmanned surface vehicle is transformed into: ",
+        "bbox": [
+            76,
+            729,
+            490,
+            773
+        ],
+        "page_idx": 1
+    },
+    {
+        "type": "equation",
+        "img_path": "images/069e6f1d546f8516cbd3043f8dbfd209ede0d68b181fe9e771418079709b27f1.jpg",
+        "text": "$$\nM T \\ddot { \\eta } + M \\dot { T } \\dot { \\eta } = \\tau + \\tau _ { d }\n$$",
+        "text_format": "latex",
+        "bbox": [
+            184,
+            779,
+            351,
+            799
+        ],
+        "page_idx": 1
+    },
+    {
+        "type": "text",
+        "text": "$T$ will be divided into invariant and variable two parts, $T =$ $T _ { 0 } + T _ { 1 }$ . Let $M T _ { 0 } = M _ { 0 }$ , the model can be converted into: ",
+        "bbox": [
+            76,
+            806,
+            490,
+            835
+        ],
+        "page_idx": 1
+    },
+    {
+        "type": "equation",
+        "img_path": "images/2d976f71521bb42128661149409210ced368db77a4e755caad1670f885052551.jpg",
+        "text": "$$\nM _ { 0 } \\ddot { \\eta } + M \\dot { T } \\dot { \\eta } = \\tau + \\tau _ { d }\n$$",
+        "text_format": "latex",
+        "bbox": [
+            187,
+            840,
+            348,
+            859
+        ],
+        "page_idx": 1
+    },
+    {
+        "type": "text",
+        "text": "where $\\tau _ { d } = - M T _ { 1 } \\ddot { \\eta } - ( C + D ) T \\dot { \\eta } + \\tau _ { w }$ , ${ \\boldsymbol { \\tau } } = \\left[ \\begin{array} { l l l } { \\tau _ { u } } & { 0 } & { \\tau _ { r _ { - } } } \\end{array} \\right] ^ { T }$ is the control input of the USV, ${ \\boldsymbol { \\tau } } _ { d } = { \\left[ \\begin{array} { l l l } { { \\boldsymbol { \\tau } } _ { d 1 } } & { { \\boldsymbol { \\tau } } _ { d 2 } } & { { \\boldsymbol { \\tau } } _ { d 3 } } \\end{array} \\right] } ^ { T }$ is the lumped perturbation of the USV. ",
+        "bbox": [
+            76,
+            866,
+            490,
+            916
+        ],
+        "page_idx": 1
+    },
+    {
+        "type": "text",
+        "text": "The tracking error is defined as: ",
+        "bbox": [
+            524,
+            90,
+            741,
+            104
+        ],
+        "page_idx": 1
+    },
+    {
+        "type": "equation",
+        "img_path": "images/ee7337e60601f63c320b05c9c00270892259ff85822ac575ff13de97b57544c3.jpg",
+        "text": "$$\n\\begin{array} { l } { { e _ { 1 } = \\eta - \\eta _ { d } } } \\\\ { { e _ { 2 } = \\dot { \\eta } - \\dot { \\eta } _ { d } , } } \\end{array}\n$$",
+        "text_format": "latex",
+        "bbox": [
+            650,
+            111,
+            741,
+            143
+        ],
+        "page_idx": 1
+    },
+    {
+        "type": "text",
+        "text": "where $\\boldsymbol { \\eta _ { d } } = \\left[ \\begin{array} { l l l } { x _ { d } } & { y _ { d } } & { \\psi _ { d } } \\end{array} \\right] ^ { T }$ is the designed trajectory. ",
+        "bbox": [
+            508,
+            148,
+            892,
+            167
+        ],
+        "page_idx": 1
+    },
+    {
+        "type": "text",
+        "text": "The dynamic equation of tracking error is ",
+        "bbox": [
+            521,
+            169,
+            808,
+            183
+        ],
+        "page_idx": 1
+    },
+    {
+        "type": "equation",
+        "img_path": "images/b9c2c0c3ee2345ab3ecad06cc4dc2a0e259f3cd5a2be2186c51ce9b6d33ba456.jpg",
+        "text": "$$\n\\begin{array} { r l } & { { \\dot { e } } _ { 1 } = e _ { 2 } , } \\\\ & { { e } _ { 2 } = { \\ddot { \\eta } } - { \\ddot { \\eta } _ { d } } } \\\\ & { \\quad = - M _ { 0 } { } ^ { - 1 } M T { \\dot { \\eta } } - { \\ddot { \\eta } _ { d } } + M _ { 0 } { } ^ { - 1 } ( \\tau + \\tau _ { d } ) } \\end{array}\n$$",
+        "text_format": "latex",
+        "bbox": [
+            568,
+            188,
+            857,
+            246
+        ],
+        "page_idx": 1
+    },
+    {
+        "type": "text",
+        "text": "The terminal sliding surface is ",
+        "bbox": [
+            524,
+            251,
+            732,
+            266
+        ],
+        "page_idx": 1
+    },
+    {
+        "type": "equation",
+        "img_path": "images/acb6014b8bcbcc217bfdef74ea6cbb63b471866c65c77ca12049edcdf99f8e2a.jpg",
+        "text": "$$\n{ \\boldsymbol { S } } = { \\dot { \\boldsymbol { e } } } _ { 1 } + k _ { 1 } { \\boldsymbol { e } } _ { 1 } ^ { \\ f _ { 1 } } + k _ { 2 } { \\boldsymbol { S } } _ { a u }\n$$",
+        "text_format": "latex",
+        "bbox": [
+            607,
+            271,
+            787,
+            290
+        ],
+        "page_idx": 1
+    },
+    {
+        "type": "text",
+        "text": "where $\\begin{array} { r l r } { S } & { { } \\mathrm { ~  ~ { ~ \\ b ~ = ~ \\ b ~ } ~ } } & { \\left[ \\begin{array} { c c c } { S _ { 1 } } & { S _ { 2 } } & { S _ { 3 } } \\end{array} \\right] ^ { T } , } \\end{array}$ $S _ { a u }$ $[ \\begin{array} { c c c } { S _ { a u 1 } } & { S _ { a u 2 } } & { S _ { a u 3 } } \\end{array} ] ^ { T } . \\stackrel {  } { k } _ { 1 } ~ > ~ 0 , k _ { 2 } ~ > ~ 0 , ~ j $ $f _ { 1 } ~ \\geq ~ 1$ are sliding mode surface parameters. $S _ { a u i }$ is as follows, $i = { 1 , 2 , 3 }$ ",
+        "bbox": [
+            504,
+            295,
+            919,
+            361
+        ],
+        "page_idx": 1
+    },
+    {
+        "type": "equation",
+        "img_path": "images/31e452c5691e54797cc3fc985225234f6f8fe162d387c5bd2e071d2785ff59b0.jpg",
+        "text": "$$\nS _ { a u i } = \\left\\{ \\begin{array} { c } { { e _ { 1 i } { } ^ { f _ { 2 } } , \\bar { S } _ { i } = 0 \\mathrm { o r } \\bar { S } _ { i } \\neq 0 , | e _ { 1 i } | \\geq \\varepsilon } } \\\\ { { c _ { 1 } e _ { 1 i } + c _ { 2 } s i g n ( e _ { 1 i } ) e _ { 1 i } { } ^ { 2 } , \\mathrm { o t h e r } } } \\end{array} \\right.\n$$",
+        "text_format": "latex",
+        "bbox": [
+            544,
+            366,
+            841,
+            400
+        ],
+        "page_idx": 1
+    },
+    {
+        "type": "text",
+        "text": "where $\\varepsilon$ is a positive number, $\\bar { S } _ { i } ~ = ~ \\dot { e } _ { 1 i } + k _ { 1 } ( e _ { 1 i } ) ^ { f _ { 1 } } ~ +$ $k _ { 2 } e _ { 1 i } { } ^ { f _ { 2 } } , f _ { 2 } \\ = \\ \\frac { n } { m } , n$ and $m$ both are positive odd numbers, $\\begin{array} { r } { \\frac { 1 } { 2 } < k _ { 2 } < 1 , c _ { 1 } \\overset { \\cdots } { = } ( 2 - k _ { 2 } ) \\varepsilon ^ { k _ { 2 } - 1 } , c _ { 2 } = ( k _ { 2 } - 1 ) \\varepsilon ^ { k _ { 2 } - 2 } . } \\end{array}$ . ",
+        "bbox": [
+            506,
+            405,
+            919,
+            452
+        ],
+        "page_idx": 1
+    },
+    {
+        "type": "text",
+        "text": "The derivative of Equation (7) is ",
+        "bbox": [
+            522,
+            452,
+            746,
+            465
+        ],
+        "page_idx": 1
+    },
+    {
+        "type": "equation",
+        "img_path": "images/a39991cafa35ddc766679a19b25d56e7ea2751e45a241aebf1b48fad7b0c108f.jpg",
+        "text": "$$\n\\dot { S } = \\dot { e } _ { 2 } + k _ { 1 } f _ { 1 } d i a g ( e _ { 1 } ^ { \\ f _ { 1 } - 1 } ) e _ { 2 } + k _ { 2 } \\dot { S } _ { a u }\n$$",
+        "text_format": "latex",
+        "bbox": [
+            562,
+            470,
+            831,
+            489
+        ],
+        "page_idx": 1
+    },
+    {
+        "type": "text",
+        "text": "where $\\dot { S } _ { a u } = \\left[ \\begin{array} { l l l } { \\dot { S } _ { a u 1 } } & { \\dot { S } _ { a u 2 } } & { \\dot { S } _ { a u 3 } } \\end{array} \\right] ^ { T } .$ ",
+        "bbox": [
+            508,
+            496,
+            774,
+            517
+        ],
+        "page_idx": 1
+    },
+    {
+        "type": "equation",
+        "img_path": "images/be32e54f9dc6eed46ccf63b1c42715c4a92e4b12c80ceaba927af93e5be05c72.jpg",
+        "text": "$$\n\\dot { S } _ { a u i } = \\left\\{ \\begin{array} { c } { { f _ { 2 } e _ { 1 i } { } ^ { f _ { 2 } - 1 } e _ { 2 i } , \\bar { S } _ { i } = 0 \\mathrm { o r } \\bar { S } _ { i } \\not = 0 , | e _ { 1 i } | \\geq \\varepsilon } } \\\\ { { c _ { 1 } \\dot { e } _ { 1 i } + 2 c _ { 2 } s i g n ( e _ { 1 i } ) e _ { 2 i } { } ^ { 2 } , \\mathrm { o t h e r } } } \\end{array} \\right.\n$$",
+        "text_format": "latex",
+        "bbox": [
+            517,
+            520,
+            867,
+            556
+        ],
+        "page_idx": 1
+    },
+    {
+        "type": "text",
+        "text": "Remark $1 . \\ c _ { 1 }$ and $c _ { 2 }$ are chosen to ensure that $S _ { a u i }$ and its derivative are continuous. ",
+        "bbox": [
+            508,
+            559,
+            919,
+            588
+        ],
+        "page_idx": 1
+    },
+    {
+        "type": "text",
+        "text": "Assumption 1. The perturbation $\\tau _ { d }$ is a bounded function that satisfies the following conditions: ",
+        "bbox": [
+            506,
+            590,
+            919,
+            619
+        ],
+        "page_idx": 1
+    },
+    {
+        "type": "equation",
+        "img_path": "images/a1c0be946f126c4aca0315f7b8e4f471238bda838575e79e08966cc0fe44b745.jpg",
+        "text": "$$\n\\| \\tau _ { d } \\| \\le R\n$$",
+        "text_format": "latex",
+        "bbox": [
+            663,
+            626,
+            733,
+            643
+        ],
+        "page_idx": 1
+    },
+    {
+        "type": "text",
+        "text": "where $R$ represents the upper limit of the disturbance. ",
+        "bbox": [
+            506,
+            650,
+            872,
+            665
+        ],
+        "page_idx": 1
+    },
+    {
+        "type": "text",
+        "text": "The design controller is ",
+        "bbox": [
+            524,
+            666,
+            686,
+            680
+        ],
+        "page_idx": 1
+    },
+    {
+        "type": "equation",
+        "img_path": "images/5aeb1c1c759812a4e49dc6ffde06fc3fb0b1542627cb18091d2b14ccee679138.jpg",
+        "text": "$$\n\\tau = \\tau _ { e q } + \\tau _ { s w }\n$$",
+        "text_format": "latex",
+        "bbox": [
+            647,
+            689,
+            746,
+            705
+        ],
+        "page_idx": 1
+    },
+    {
+        "type": "text",
+        "text": "where $\\tau _ { e q }$ is the equivalent control rate, $\\tau _ { s w }$ is the switching control rate. ",
+        "bbox": [
+            506,
+            712,
+            919,
+            741
+        ],
+        "page_idx": 1
+    },
+    {
+        "type": "text",
+        "text": "$\\tau _ { e q }$ and $\\tau _ { s w }$ are respectively expressed as: ",
+        "bbox": [
+            522,
+            742,
+            807,
+            757
+        ],
+        "page_idx": 1
+    },
+    {
+        "type": "equation",
+        "img_path": "images/9eb439ad148bc6b8b0d7517e7a8d8c767446697e4ea0621ec9eb4fff1545a178.jpg",
+        "text": "$$\n\\begin{array} { l } { { \\tau _ { e q } ~ = ~ M _ { 0 } T \\dot { \\eta } + M _ { 0 } \\ddot { \\eta } _ { d } } } \\\\ { { \\qquad - k _ { 1 } f _ { 1 } M _ { 0 } d i a g ( e _ { 1 } { } ^ { f _ { 1 } - 1 } ) e _ { 2 } - k _ { 2 } M _ { 0 } \\dot { S } _ { a u } } } \\\\ { { \\tau _ { s w } ~ = ~ - M _ { 0 } ( c _ { 3 } S + c _ { 4 } s i g n ^ { \\rho } ( S ) - c _ { 5 } s i g n ( S ) } } \\end{array}\n$$",
+        "text_format": "latex",
+        "bbox": [
+            555,
+            762,
+            870,
+            820
+        ],
+        "page_idx": 1
+    },
+    {
+        "type": "text",
+        "text": "where $0 < \\rho < 1$ , $c _ { 3 } > 0$ , $c _ { 4 } > 0$ , $c _ { 5 } > R$ . ",
+        "bbox": [
+            511,
+            825,
+            794,
+            840
+        ],
+        "page_idx": 1
+    },
+    {
+        "type": "text",
+        "text": "The following analysis shows the tracking error $e _ { 1 } ( t )$ decreases to zero in a finite time. ",
+        "bbox": [
+            508,
+            842,
+            919,
+            869
+        ],
+        "page_idx": 1
+    },
+    {
+        "type": "text",
+        "text": "Theorem 1: Considering the unmanned surface vehicle model(4), Select a non-singular fast TSM surface (7), SMC is (10),(11), then $e _ { 1 }$ will decrease to zero in finite time. ",
+        "bbox": [
+            506,
+            872,
+            919,
+            916
+        ],
+        "page_idx": 1
+    },
+    {
+        "type": "discarded",
+        "text": "Authorized licensed use limited to: TONGJI UNIVERSITY. Downloaded on March 18,2026 at 06:51:24 UTC from IEEE Xplore. Restrictions apply. ",
+        "bbox": [
+            125,
+            962,
+            869,
+            974
+        ],
+        "page_idx": 1
+    },
+    {
+        "type": "discarded",
+        "text": "III. DESIGN OF NON-SINGULAR FAST TSM CONTROLLER ",
+        "bbox": [
+            509,
+            70,
+            916,
+            85
+        ],
+        "page_idx": 1
+    },
+    {
+        "type": "text",
+        "text": "Proof: The whole proof process is divided into arrival stage and sliding stage. ",
+        "bbox": [
+            76,
+            70,
+            490,
+            101
+        ],
+        "page_idx": 2
+    },
+    {
+        "type": "text",
+        "text": "Arrival stage: Select Lyapunov function as following: ",
+        "bbox": [
+            91,
+            102,
+            455,
+            116
+        ],
+        "page_idx": 2
+    },
+    {
+        "type": "equation",
+        "img_path": "images/ff119f41dec8311b159035938caee8d047711a66ee7206283351324c8165d5ad.jpg",
+        "text": "$$\nV _ { 1 } = \\frac { 1 } { 2 } S ^ { T } S\n$$",
+        "text_format": "latex",
+        "bbox": [
+            223,
+            118,
+            312,
+            148
+        ],
+        "page_idx": 2
+    },
+    {
+        "type": "text",
+        "text": "Differentiating $V _ { 1 } ( t )$ yields that ",
+        "bbox": [
+            78,
+            151,
+            294,
+            166
+        ],
+        "page_idx": 2
+    },
+    {
+        "type": "equation",
+        "img_path": "images/a25b22204ae7dd89748defd206b66b68d73bd37e110aceaf5d99e3160aa428c1.jpg",
+        "text": "$$\n\\begin{array} { l c l } { { \\dot { V } _ { 1 } } } & { { = } } & { { S ^ { T } \\dot { S } } } \\\\ { { } } & { { = } } & { { S ^ { T } ( \\dot { e } _ { 2 } + k _ { 1 } f _ { 1 } d i a g ( e _ { 1 } { } ^ { f _ { 1 } - 1 } ) e _ { 2 } } } \\\\ { { } } & { { } } & { { + k _ { 2 } \\dot { S } _ { a u } ) } } \\\\ { { } } & { { = } } & { { S ^ { T } ( - M _ { 0 } { } ^ { - 1 } M T \\dot { \\eta } - \\ddot { \\eta } _ { d } } } \\\\ { { } } & { { } } & { { + M _ { 0 } { } ^ { - 1 } ( \\tau + \\tau _ { d } ) } } \\\\ { { } } & { { } } & { { + k _ { 1 } f _ { 1 } d i a g ( e _ { 1 } { } ^ { f _ { 1 } - 1 } ) e _ { 2 } + k _ { 2 } \\dot { S } _ { a u } ) } } \\end{array}\n$$",
+        "text_format": "latex",
+        "bbox": [
+            140,
+            169,
+            423,
+            286
+        ],
+        "page_idx": 2
+    },
+    {
+        "type": "text",
+        "text": "Uniting equation (10),(11) into (13), it is seen that ",
+        "bbox": [
+            93,
+            289,
+            437,
+            304
+        ],
+        "page_idx": 2
+    },
+    {
+        "type": "equation",
+        "img_path": "images/0a3bd921968d9ddd7f085d3d0dc9c308ac2d2754dd9f951ea454e7c9a804f10d.jpg",
+        "text": "$$\n\\begin{array} { c } { { \\dot { V } _ { 1 } = S ^ { T } ( - ( c _ { 3 } S + c _ { 4 } s i g n ^ { \\rho } ( S ) } } \\\\ { { - { M _ { 0 } } ^ { - 1 } c _ { 5 } s i g n ( S ) + { M _ { 0 } } ^ { - 1 } \\tau _ { d } ) } } \\end{array}\n$$",
+        "text_format": "latex",
+        "bbox": [
+            151,
+            308,
+            415,
+            348
+        ],
+        "page_idx": 2
+    },
+    {
+        "type": "text",
+        "text": "By combining (9) and (14), it is seen that, ",
+        "bbox": [
+            93,
+            351,
+            382,
+            366
+        ],
+        "page_idx": 2
+    },
+    {
+        "type": "equation",
+        "img_path": "images/9a063b332da194689441f79ead73d69fd33f2f2102b8343053255f33ec0341ef.jpg",
+        "text": "$$\n\\begin{array} { r l } { \\dot { V } _ { 1 } \\leq } & { S ^ { T } ( - ( c _ { 3 } S + c _ { 4 } s i g n ^ { \\rho } ( S ) } \\\\ { \\leq } & { - c _ { 3 } \\| S \\| ^ { 2 } - c _ { 4 } \\| S \\| ^ { \\rho + 1 } } \\\\ { = } & { - 2 c _ { 3 } V _ { 1 } - 2 ^ { \\frac { \\rho + 1 } { 2 } } c _ { 4 } V _ { 1 } ^ { \\frac { \\rho + 1 } { 2 } } } \\end{array}\n$$",
+        "text_format": "latex",
+        "bbox": [
+            169,
+            369,
+            398,
+            430
+        ],
+        "page_idx": 2
+    },
+    {
+        "type": "text",
+        "text": "where $\\textstyle { \\frac { 1 } { 2 } } \\ < \\ { \\frac { \\rho + 1 } { 2 } } \\ < \\ 1$ , in finite time, state $e _ { 1 }$ can reach the SMC surface. ",
+        "bbox": [
+            76,
+            433,
+            490,
+            463
+        ],
+        "page_idx": 2
+    },
+    {
+        "type": "text",
+        "text": "Sliding stage: When the tracking error state is stabilized to the SMC surface, $S \\equiv 0$ and ${ \\dot { S } } \\equiv 0$ . The dynamic equation of tracking error is ",
+        "bbox": [
+            76,
+            464,
+            490,
+            508
+        ],
+        "page_idx": 2
+    },
+    {
+        "type": "equation",
+        "img_path": "images/fc8101ccdcbf005a47d71273058d490cc3322519b84f5decc7bea492eb109a48.jpg",
+        "text": "$$\n\\dot { e } _ { 1 } + k _ { 1 } e _ { 1 } { } ^ { f _ { 1 } } + k _ { 2 } S _ { a u } = 0\n$$",
+        "text_format": "latex",
+        "bbox": [
+            179,
+            512,
+            356,
+            531
+        ],
+        "page_idx": 2
+    },
+    {
+        "type": "text",
+        "text": "There are two possible situations in which the error tracking state approaches zero. In the first case, $| e _ { 1 i } | \\ge \\varepsilon , i = 1 , 2 , 3$ , the tracking error state approaches along the surface of TSM in finite time. In the second case, $| e _ { 1 i } | < \\varepsilon , i = 1 , 2 , 3$ , the tracking error state approaches 0 along the traditional sliding mode surface. Select a relatively small value $\\varepsilon$ to ensure that $| e _ { 1 i } | \\ge \\varepsilon , i = 1 , 2 , 3$ is true, then in the sliding state, the tracking error state will approach 0 along the non-singular fast TSM surface in a finite time. The CS converges to the reference trajectory in a finite time. ",
+        "bbox": [
+            76,
+            536,
+            490,
+            688
+        ],
+        "page_idx": 2
+    },
+    {
+        "type": "text",
+        "text": "IV. DESIGN OF FINITE TIME DO ",
+        "bbox": [
+            169,
+            694,
+            400,
+            708
+        ],
+        "page_idx": 2
+    },
+    {
+        "type": "text",
+        "text": "Assumption 2. The disturbance $\\tau _ { d }$ is differentiable of third order and satisfies ",
+        "bbox": [
+            76,
+            713,
+            490,
+            742
+        ],
+        "page_idx": 2
+    },
+    {
+        "type": "equation",
+        "img_path": "images/441ea3c4ad25b91fa2f0c14d8fed4d98a28344431f07cd00501ced50cdfc82c3.jpg",
+        "text": "$$\n\\tau _ { d } \\leq R\n$$",
+        "text_format": "latex",
+        "bbox": [
+            240,
+            750,
+            295,
+            765
+        ],
+        "page_idx": 2
+    },
+    {
+        "type": "text",
+        "text": "where unknown constant $R < \\infty$ ",
+        "bbox": [
+            78,
+            772,
+            305,
+            786
+        ],
+        "page_idx": 2
+    },
+    {
+        "type": "text",
+        "text": "By [11], finite-time disturbance observer is designed as: ",
+        "bbox": [
+            93,
+            786,
+            472,
+            801
+        ],
+        "page_idx": 2
+    },
+    {
+        "type": "equation",
+        "img_path": "images/25576c52d03b69d68f5c38a764aa8fdcf0d096abbc46bc6592957129652b5f4f.jpg",
+        "text": "$$\n\\begin{array} { r l } & { \\dot { z } _ { 0 } = v _ { 0 } + { M _ { 0 } } ^ { - 1 } \\tau - { M _ { 0 } } ^ { - 1 } { M T } \\dot { \\eta } - \\ddot { \\eta } _ { d } } \\\\ & { v _ { 0 } = - \\lambda _ { 0 } L ^ { \\frac { 1 } { 4 } } s i g n ^ { \\frac { 3 } { 4 } } ( z _ { 0 } - e _ { 2 } ) + z _ { 1 } } \\\\ & { \\dot { z } _ { 1 } = v _ { 1 } } \\\\ & { v _ { 1 } = - \\lambda _ { 1 } L ^ { \\frac { 1 } { 3 } } s i g n ^ { \\frac { 2 } { 3 } } ( z _ { 1 } - v _ { 0 } ) + z _ { 2 } } \\\\ & { \\dot { z } _ { 2 } = v _ { 2 } } \\\\ & { v _ { 2 } = - \\lambda _ { 2 } L ^ { \\frac { 1 } { 2 } } s i g n ^ { \\frac { 1 } { 2 } } ( z _ { 2 } - v _ { 1 } ) + z _ { 3 } } \\\\ & { \\dot { z } _ { 3 } = - \\lambda _ { 3 } L s i g n ( z _ { 3 } - v _ { 2 } ) } \\end{array}\n$$",
+        "text_format": "latex",
+        "bbox": [
+            135,
+            804,
+            398,
+            919
+        ],
+        "page_idx": 2
+    },
+    {
+        "type": "text",
+        "text": "where $L > 0$ is the finite-time disturbance observer coefficient, $z _ { i } = [ z _ { i 1 } , z _ { i 2 } , z _ { i 3 } ] ^ { T } , i = 0 , 1 , 2 , 3$ , z0, z1, z2, z3 are the estimates of $e _ { 2 } , { M _ { 0 } } ^ { - 1 } \\tau _ { d } , { M _ { 0 } } ^ { - 1 } { \\dot { \\tau } _ { d } } , { M _ { 0 } } ^ { - 1 } { \\ddot { \\tau } _ { d } }$ , respectively. ",
+        "bbox": [
+            504,
+            70,
+            919,
+            116
+        ],
+        "page_idx": 2
+    },
+    {
+        "type": "text",
+        "text": "The controller is designed as ",
+        "bbox": [
+            524,
+            117,
+            718,
+            131
+        ],
+        "page_idx": 2
+    },
+    {
+        "type": "equation",
+        "img_path": "images/37cf1eb9affdcb392749b283e7588948dbfffd888cec9038793f81cb2c7d01b6.jpg",
+        "text": "$$\n\\tau = \\tau _ { e q } + \\tau _ { s w 1 }\n$$",
+        "text_format": "latex",
+        "bbox": [
+            643,
+            142,
+            750,
+            159
+        ],
+        "page_idx": 2
+    },
+    {
+        "type": "text",
+        "text": "where ",
+        "bbox": [
+            508,
+            169,
+            549,
+            181
+        ],
+        "page_idx": 2
+    },
+    {
+        "type": "equation",
+        "img_path": "images/e296027a1c88e070c119fa4a352bcbbe5b8802702302889a2e6a001703754990.jpg",
+        "text": "$$\n\\begin{array} { l } { { \\tau _ { e q } ~ = ~ M _ { 0 } T \\dot { \\eta } + M _ { 0 } \\ddot { \\eta } _ { d } } } \\\\ { { \\qquad - k _ { 1 } f _ { 1 } M _ { 0 } d i a g ( e _ { 1 } { } ^ { f _ { 1 } - 1 } ) e _ { 2 } - k _ { 2 } M _ { 0 } \\dot { S } _ { a u } } } \\\\ { { \\tau _ { s w } ~ = ~ - M _ { 0 } ( c _ { 3 } S + c _ { 4 } s i g n ^ { \\rho } ( S ) - M _ { 0 } z _ { 1 } } } \\end{array}\n$$",
+        "text_format": "latex",
+        "bbox": [
+            555,
+            190,
+            870,
+            250
+        ],
+        "page_idx": 2
+    },
+    {
+        "type": "text",
+        "text": "where the reaching law parameter $\\ : 0 < \\rho < 1 , c _ { 3 } > 0 , c _ { 4 } > 0 \\ :$ . ",
+        "bbox": [
+            508,
+            257,
+            918,
+            272
+        ],
+        "page_idx": 2
+    },
+    {
+        "type": "text",
+        "text": "The following analysis shows that $e _ { 1 } ( t )$ decreases to zero in a finite time. ",
+        "bbox": [
+            504,
+            273,
+            919,
+            301
+        ],
+        "page_idx": 2
+    },
+    {
+        "type": "text",
+        "text": "Theorem $_ { 2 } :$ Consider the model of unmanned surface vehicle (4), design a finite-time DO (18), select a surface of non-singular fast TSM (7), sliding mode controller is (19),(20), then $e _ { 1 }$ will decrease to zero in finite time. ",
+        "bbox": [
+            508,
+            304,
+            919,
+            363
+        ],
+        "page_idx": 2
+    },
+    {
+        "type": "text",
+        "text": "Proof: The whole proof process is divided into arrival stage and sliding stage. ",
+        "bbox": [
+            506,
+            364,
+            919,
+            393
+        ],
+        "page_idx": 2
+    },
+    {
+        "type": "text",
+        "text": "Arrival stage: Select Lyapunov function as following: ",
+        "bbox": [
+            522,
+            395,
+            885,
+            410
+        ],
+        "page_idx": 2
+    },
+    {
+        "type": "equation",
+        "img_path": "images/7bfbb44b8b8f09246a558dee0fc90c45c524e6013e9b48d595aa0c314322a895.jpg",
+        "text": "$$\nV _ { 2 } = \\frac { 1 } { 2 } S ^ { T } S\n$$",
+        "text_format": "latex",
+        "bbox": [
+            653,
+            416,
+            741,
+            446
+        ],
+        "page_idx": 2
+    },
+    {
+        "type": "text",
+        "text": "Differentiating $V _ { 2 }$ yields that ",
+        "bbox": [
+            524,
+            453,
+            720,
+            468
+        ],
+        "page_idx": 2
+    },
+    {
+        "type": "equation",
+        "img_path": "images/21af596044221ce485b5f28bcf34430dcce757753fab20edd98c76242f0c2db6.jpg",
+        "text": "$$\n\\begin{array} { r c l } { { \\dot { V } _ { 2 } } } & { { = } } & { { S ^ { T } \\dot { S } } } \\\\ { { } } & { { = } } & { { S ^ { T } ( \\dot { e } _ { 2 } + k _ { 1 } f _ { 1 } d i a g ( { e _ { 1 } } ^ { f _ { 1 } - 1 } ) e _ { 2 } + k _ { 2 } \\dot { S } _ { a u } ) } } \\\\ { { } } & { { = } } & { { S ^ { T } ( - M _ { 0 } { } ^ { - 1 } M T \\dot { \\eta } - \\ddot { \\eta } _ { d } + M _ { 0 } { } ^ { - 1 } ( \\tau + \\tau _ { d } ) } } \\\\ { { } } & { { } } & { { + k _ { 1 } f _ { 1 } d i a g ( { e _ { 1 } } ^ { f _ { 1 } - 1 } ) e _ { 2 } + k _ { 2 } \\dot { S } _ { a u } ) } } \\end{array}\n$$",
+        "text_format": "latex",
+        "bbox": [
+            549,
+            474,
+            875,
+            554
+        ],
+        "page_idx": 2
+    },
+    {
+        "type": "text",
+        "text": "Uniting equation(19),(20) into (22), it is seen that ",
+        "bbox": [
+            522,
+            560,
+            862,
+            577
+        ],
+        "page_idx": 2
+    },
+    {
+        "type": "equation",
+        "img_path": "images/0492eb6fbcca0af6b075ee68657e4c1bb9cb7845c63411e215f16ecdb9065d1a.jpg",
+        "text": "$$\n\\begin{array} { l } { { \\dot { V } _ { 2 } ~ = ~ S ^ { T } ( - ( c _ { 3 } S + c _ { 4 } s i g n ^ { \\rho } ( S ) } } \\\\ { { ~ - z _ { 1 } + M _ { 0 } { } ^ { - 1 } \\tau _ { d } ) } } \\end{array}\n$$",
+        "text_format": "latex",
+        "bbox": [
+            601,
+            582,
+            825,
+            625
+        ],
+        "page_idx": 2
+    },
+    {
+        "type": "text",
+        "text": "The error variables used are as follows ",
+        "bbox": [
+            526,
+            632,
+            787,
+            647
+        ],
+        "page_idx": 2
+    },
+    {
+        "type": "equation",
+        "img_path": "images/80d199b42c54af6f9cbb008e03e1c7fde0b5c8962ec4ed3e41dc1643224ed1e6.jpg",
+        "text": "$$\n\\begin{array} { r l } & { \\theta _ { 0 } = z _ { 0 } - e _ { 2 } } \\\\ & { \\theta _ { 1 } = z _ { 1 } - M _ { 0 } ^ { - 1 } \\tau _ { d } } \\\\ & { \\theta _ { 2 } = z _ { 2 } - M _ { 0 } ^ { - 1 } \\dot { \\tau } _ { d } } \\\\ & { \\theta _ { 3 } = z _ { 3 } - M _ { 0 } ^ { - 1 } \\ddot { \\tau } _ { d } } \\end{array}\n$$",
+        "text_format": "latex",
+        "bbox": [
+            629,
+            652,
+            764,
+            718
+        ],
+        "page_idx": 2
+    },
+    {
+        "type": "text",
+        "text": "Combined with the finite-time DO (18) and (24), the error dynamics of the DO are: ",
+        "bbox": [
+            508,
+            724,
+            919,
+            753
+        ],
+        "page_idx": 2
+    },
+    {
+        "type": "equation",
+        "img_path": "images/2608d6f33e4b86e2e98faf101bded2c779c0c7a5437da729e39b07d911fcce17.jpg",
+        "text": "$$\n\\begin{array} { r l } & { \\dot { \\theta } _ { 0 } = - \\lambda _ { 0 } L ^ { \\frac { 1 } { 4 } } s i g n ^ { \\frac { 3 } { 4 } } ( z _ { 0 } - e _ { 2 } ) + z _ { 1 } - { M _ { 0 } } ^ { - 1 } { \\tau _ { d } } } \\\\ & { \\quad = - \\lambda _ { 0 } L ^ { \\frac { 1 } { 4 } } s i g n ^ { \\frac { 3 } { 4 } } ( \\theta _ { 0 } ) + \\theta _ { 1 } } \\\\ & { \\dot { \\theta } _ { 1 } = - \\lambda _ { 1 } L ^ { \\frac { 1 } { 3 } } s i g n ^ { \\frac { 2 } { 3 } } ( z _ { 1 } - v _ { 0 } ) + z _ { 2 } - { M _ { 0 } } ^ { - 1 } \\dot { \\tau } _ { d } } \\\\ & { \\quad = - \\lambda _ { 1 } L ^ { \\frac { 1 } { 3 } } s i g n ^ { \\frac { 3 } { 3 } } ( \\theta _ { 1 } - \\dot { \\theta } _ { 0 } ) + \\theta _ { 2 } } \\\\ & { \\dot { \\theta } _ { 2 } = - \\lambda _ { 2 } L ^ { \\frac { 1 } { 2 } } s i g n ^ { \\frac { 1 } { 2 } } ( z _ { 2 } - v _ { 1 } ) + z _ { 3 } - { M _ { 0 } } ^ { - 1 } \\dot { \\tau } _ { d } } \\\\ & { \\quad = - \\lambda _ { 2 } L ^ { \\frac { 1 } { 2 } } s i g n ^ { \\frac { 1 } { 2 } } ( \\theta _ { 2 } - \\dot { \\theta } _ { 1 } ) + \\theta _ { 3 } } \\\\ & { \\dot { \\theta } _ { 3 } = z _ { 3 } - M _ { 0 } - \\dot { \\tau } _ { d } ^ { - 1 } } \\\\ & { \\quad = - \\lambda _ { 3 } L s i g n ( \\theta _ { 3 } - \\dot { \\theta } _ { 2 } ) - { M _ { 0 } } ^ { - 1 } \\dot { \\tau } _ { d } } \\end{array}\n$$",
+        "text_format": "latex",
+        "bbox": [
+            555,
+            761,
+            872,
+            920
+        ],
+        "page_idx": 2
+    },
+    {
+        "type": "discarded",
+        "text": "Authorized licensed use limited to: TONGJI UNIVERSITY. Downloaded on March 18,2026 at 06:51:24 UTC from IEEE Xplore. Restrictions apply. ",
+        "bbox": [
+            125,
+            962,
+            869,
+            974
+        ],
+        "page_idx": 2
+    },
+    {
+        "type": "text",
+        "text": "By [11], using the observation error $\\theta _ { 1 } , \\theta _ { 2 } , \\theta _ { 3 } , \\theta _ { 4 }$ can be stabilized in a finite time, as shown below ",
+        "bbox": [
+            76,
+            70,
+            490,
+            101
+        ],
+        "page_idx": 3
+    },
+    {
+        "type": "equation",
+        "img_path": "images/885d5e6c36f4ab5a390b9f0a99f396b48f0b948e577a699a4a2922b67844736e.jpg",
+        "text": "$$\n\\begin{array} { l } { { z _ { 0 } \\equiv e _ { 2 } , z _ { 1 } \\equiv M _ { 0 } { } ^ { - 1 } \\tau _ { d } , } } \\\\ { { z _ { 2 } \\equiv M _ { 0 } { } ^ { - 1 } \\dot { \\tau } _ { d } , z _ { 3 } \\equiv M _ { 0 } { } ^ { - 1 } \\ddot { \\tau } _ { d } , \\forall t \\geq T _ { 1 } } } \\end{array}\n$$",
+        "text_format": "latex",
+        "bbox": [
+            137,
+            107,
+            397,
+            145
+        ],
+        "page_idx": 3
+    },
+    {
+        "type": "text",
+        "text": "where $0 < T _ { 1 } < \\infty$ . Combining (23) and (26), we can get ",
+        "bbox": [
+            78,
+            152,
+            470,
+            167
+        ],
+        "page_idx": 3
+    },
+    {
+        "type": "equation",
+        "img_path": "images/71e1e8980c126d70adbe72f04fbb708612b53feac8647369dfc826ced389c464.jpg",
+        "text": "$$\n\\begin{array} { c } { { \\dot { V } _ { 2 } \\leq S ^ { T } ( - ( c _ { 3 } S + c _ { 4 } s i g n ^ { \\rho } ( S ) } } \\\\ { { \\leq - c _ { 3 } \\| S \\| ^ { 2 } - c _ { 4 } \\| S \\| ^ { \\rho + 1 } } } \\\\ { { = - 2 c _ { 3 } V _ { 2 } - 2 ^ { \\frac { \\rho + 1 } { 2 } } c _ { 4 } V _ { 2 } ^ { \\frac { \\rho + 1 } { 2 } } } } \\end{array}\n$$",
+        "text_format": "latex",
+        "bbox": [
+            176,
+            175,
+            390,
+            238
+        ],
+        "page_idx": 3
+    },
+    {
+        "type": "text",
+        "text": "where $\\textstyle { \\frac { 1 } { 2 } } < { \\frac { \\rho + 1 } { 2 } } < 1$ . The tracking error state can approach the SMC surface in a finite time. ",
+        "bbox": [
+            76,
+            246,
+            490,
+            276
+        ],
+        "page_idx": 3
+    },
+    {
+        "type": "text",
+        "text": "In the sliding stage, the tracking error state will approach zero along the non-singular fast TSM surface. The CS can approach to the reference trajectory in a finite time. The proof is completed. ",
+        "bbox": [
+            76,
+            279,
+            490,
+            338
+        ],
+        "page_idx": 3
+    },
+    {
+        "type": "text",
+        "text": "V. SIMULATION ",
+        "text_level": 1,
+        "bbox": [
+            227,
+            354,
+            341,
+            369
+        ],
+        "page_idx": 3
+    },
+    {
+        "type": "text",
+        "text": "In this section, the proposed control method is verified to demonstrate the USV tracking performance through a comparative simulation, and to indicate the influence of disturbance observer. ",
+        "bbox": [
+            76,
+            378,
+            490,
+            439
+        ],
+        "page_idx": 3
+    },
+    {
+        "type": "text",
+        "text": "A. Non-singular fast TSM control based on finite-time DO ",
+        "text_level": 1,
+        "bbox": [
+            76,
+            455,
+            473,
+            469
+        ],
+        "page_idx": 3
+    },
+    {
+        "type": "text",
+        "text": "The physical parameters are set as $m _ { 1 1 } = m _ { 1 2 } = 2 0 0 0 k g$ , $m _ { 3 3 } = 3 2 0 0 k g \\cdot m$ , $D _ { 1 1 } \\ = \\ D _ { 2 2 } \\ = \\ 1 0 0 N \\cdot s / m$ , $D _ { 3 3 } =$ $1 0 0 N \\cdot s$ . ",
+        "bbox": [
+            76,
+            478,
+            490,
+            521
+        ],
+        "page_idx": 3
+    },
+    {
+        "type": "text",
+        "text": "The designed trajectory $\\eta _ { d } ( t )$ is selected as: ",
+        "bbox": [
+            96,
+            523,
+            392,
+            540
+        ],
+        "page_idx": 3
+    },
+    {
+        "type": "equation",
+        "img_path": "images/ed2a584f37b65308208ed1d808377d6de1855fbb582e8e0698e06b55b5953cf3.jpg",
+        "text": "$$\n\\begin{array} { l } { x _ { d } = 3 \\cos ( 0 . 1 t ) } \\\\ { y _ { d } = 3 \\sin ( 0 . 1 t ) } \\\\ { \\psi _ { d } = \\pi / 3 } \\end{array}\n$$",
+        "text_format": "latex",
+        "bbox": [
+            207,
+            547,
+            325,
+            597
+        ],
+        "page_idx": 3
+    },
+    {
+        "type": "text",
+        "text": "The CS starting point is set as $\\eta ( 0 ) = \\left[ 2 , 1 , \\pi / 4 \\right] ^ { T }$ , $\\dot { \\eta } ( 0 ) =$ $[ 0 , 0 , 0 ] ^ { T }$ , and $\\ddot { \\eta } ( \\bar { 0 } ) ~ = ~ { [ 0 , 0 , 0 ] } ^ { T }$ . The perturbation $\\tau _ { w }$ is set as $\\tau _ { w } = [ 1 + 3 0 \\cos ( 0 . 1 t ) , 3 0 \\cos ( 0 . 1 t ) , 0 . 1 + \\sin ( 0 . 1 t ) ]$ . The parameters of the non-singular fast TSM controller are chosen as follows: $k _ { 1 } ~ = ~ 1$ , $k _ { 2 } ~ = ~ 1$ , $f _ { 1 } = { \\frac { 9 } { 7 } }$ , $f _ { 2 } = { \\frac { 9 } { 7 } }$ , $\\varepsilon \\ = \\ 0 . 1$ . The parameters of the finite-time DO are chosen as follows: $\\lambda _ { 0 } = 2$ , $\\lambda _ { 1 } = 2$ , $\\lambda _ { 2 } = 1$ , $\\lambda _ { 3 } = 1$ , $L = 0 . 0 2$ . Select other parameters as follows: $c _ { 3 } = 0 . 1$ , $c _ { 4 } = 0 . 1$ . ",
+        "bbox": [
+            76,
+            608,
+            491,
+            732
+        ],
+        "page_idx": 3
+    },
+    {
+        "type": "image",
+        "img_path": "images/1abdc8dc0e161f380c29428d66ae63595509224bf4df0700ea7b3c3bf74013b5.jpg",
+        "image_caption": [
+            "Fig. 1. The error of the trajectory. "
+        ],
+        "image_footnote": [],
+        "bbox": [
+            111,
+            755,
+            462,
+            882
+        ],
+        "page_idx": 3
+    },
+    {
+        "type": "image",
+        "img_path": "images/a4783fb0e6e647a840ccb1f1f95be50dd3257201660a452d40bf673d8743e710.jpg",
+        "image_caption": [
+            "Fig. 2. Trajectory tracking of the USV. "
+        ],
+        "image_footnote": [],
+        "bbox": [
+            547,
+            74,
+            892,
+            523
+        ],
+        "page_idx": 3
+    },
+    {
+        "type": "discarded",
+        "text": "Authorized licensed use limited to: TONGJI UNIVERSITY. Downloaded on March 18,2026 at 06:51:24 UTC from IEEE Xplore. Restrictions apply. ",
+        "bbox": [
+            124,
+            962,
+            867,
+            974
+        ],
+        "page_idx": 3
+    },
+    {
+        "type": "image",
+        "img_path": "images/0c27cc5aad391c151a71c8371aa2287d404e08f713ead4653a7e56af0e9d2ad6.jpg",
+        "image_caption": [
+            "Fig. 3. The output of the finite-time DO. "
+        ],
+        "image_footnote": [],
+        "bbox": [
+            117,
+            74,
+            460,
+            517
+        ],
+        "page_idx": 4
+    },
+    {
+        "type": "text",
+        "text": "Fig.1–Fig.3 are the simulation results. Fig. 1 shows that the tracking error can rapidly converge to zero within 10s, and there is no obvious and sharp fluctuation in the convergence process. This proves that the controller designed in this paper can make the unmanned surface vehicle system obtain excellent dynamic and steady performance. Fig. 2 shows that the controller designed in this paper can make the system have a particularly fast tracking speed, in addition, high tracking accuracy and robustness are also obvious. As can be seen from Fig. 3, the DO we designed can also identify external disturbances in a short time with good accuracy. Moreover, the process was completed within a limited time frame. ",
+        "bbox": [
+            78,
+            555,
+            490,
+            736
+        ],
+        "page_idx": 4
+    },
+    {
+        "type": "text",
+        "text": "B. Non-singular fast TSM control ",
+        "text_level": 1,
+        "bbox": [
+            78,
+            746,
+            307,
+            761
+        ],
+        "page_idx": 4
+    },
+    {
+        "type": "text",
+        "text": "The parameter of the non-singular fast TSM controller is consistent with Simulation A, and the finite-time DO is not applied. ",
+        "bbox": [
+            78,
+            765,
+            488,
+            810
+        ],
+        "page_idx": 4
+    },
+    {
+        "type": "text",
+        "text": "Fig.4–Fig.5 are the simulation results. Comparing the Fig.4 with the Fig.1, it shows that there exists error in trajectory tracking of unmanned surface vehicle without compensation mechanism. Comparing the Fig.5 with the Fig.2, it is clear that the tracking performance of the CS is poor without the disturbance observer. Even if the target trajectory is tracked for a short time, it will be separated after a period of time. ",
+        "bbox": [
+            78,
+            810,
+            490,
+            916
+        ],
+        "page_idx": 4
+    },
+    {
+        "type": "text",
+        "text": "A more serious situation appears in the tracking of direction angle. If the perturbation observer designed in this paper is not used, the error of the USV will be quite huge, and it can almost be regarded as unable to complete the tracking task. ",
+        "bbox": [
+            506,
+            70,
+            919,
+            131
+        ],
+        "page_idx": 4
+    },
+    {
+        "type": "image",
+        "img_path": "images/a96ece22c0012dcccc943f707b5c39eceb91d50fd6526ca8047698659d35fd1c.jpg",
+        "image_caption": [
+            "Fig. 4. The error of the trajectory without disturbance observer. "
+        ],
+        "image_footnote": [],
+        "bbox": [
+            545,
+            152,
+            892,
+            273
+        ],
+        "page_idx": 4
+    },
+    {
+        "type": "image",
+        "img_path": "images/3ea74e540ad997a52f01da245f49a50533c6e9006e34c56ca7c86c751fdb889f.jpg",
+        "image_caption": [
+            "(a) Trajectory tracking of $X$ axis without disturbance observer "
+        ],
+        "image_footnote": [],
+        "bbox": [
+            549,
+            347,
+            888,
+            477
+        ],
+        "page_idx": 4
+    },
+    {
+        "type": "image",
+        "img_path": "images/e8988419d37ce186a9fa33d49d30596035b23b2a4a1577daf26242aa75b735c0.jpg",
+        "image_caption": [
+            "(b) Trajectory tracking of $Y$ axis without disturbance observer "
+        ],
+        "image_footnote": [],
+        "bbox": [
+            549,
+            501,
+            888,
+            630
+        ],
+        "page_idx": 4
+    },
+    {
+        "type": "image",
+        "img_path": "images/508210347d6e86a40a9384bf1c8ea39b61d7c50fe9491188a75dc63ecd26f759.jpg",
+        "image_caption": [
+            "Fig. 5. Trajectory tracking of the USV without disturbance observer. "
+        ],
+        "image_footnote": [],
+        "bbox": [
+            549,
+            655,
+            888,
+            797
+        ],
+        "page_idx": 4
+    },
+    {
+        "type": "text",
+        "text": "VI. CONCLUSION ",
+        "text_level": 1,
+        "bbox": [
+            650,
+            837,
+            777,
+            851
+        ],
+        "page_idx": 4
+    },
+    {
+        "type": "text",
+        "text": "In this paper, a control strategy combining non-singular fast TSM control technique and finite-time DO method is designed for unmanned surface vehicle system with external disturbance. The proposed controller can ensure that the unmanned surface vehicle system can track the proposed target trajectory. The simulations show that the unmanned surface vehicle CS can achieve good transient performance and steady-state tracking accuracy under the joint action of the controller and the finite-time DO designed in this paper, while the tracking performance of the system will deteriorate significantly if the observer is not used. This proves the effectiveness of the proposed controller and strategy. ",
+        "bbox": [
+            508,
+            857,
+            919,
+            916
+        ],
+        "page_idx": 4
+    },
+    {
+        "type": "discarded",
+        "text": "Authorized licensed use limited to: TONGJI UNIVERSITY. Downloaded on March 18,2026 at 06:51:24 UTC from IEEE Xplore. Restrictions apply. ",
+        "bbox": [
+            125,
+            962,
+            867,
+            974
+        ],
+        "page_idx": 4
+    },
+    {
+        "type": "text",
+        "text": "",
+        "bbox": [
+            78,
+            70,
+            490,
+            191
+        ],
+        "page_idx": 5
+    },
+    {
+        "type": "text",
+        "text": "REFERENCES ",
+        "text_level": 1,
+        "bbox": [
+            238,
+            202,
+            330,
+            214
+        ],
+        "page_idx": 5
+    },
+    {
+        "type": "text",
+        "text": "[1] S. He, D. Lin, and J. Wang, “Chattering-free adaptive fast convergent terminal sliding mode controllers for position tracking of robotic manipulators,” Proceedings of the Institution of Mechanical Engineers, vol. 230, no. 4, pp. 514–526, 2016.   \n[2] M. Kim, H. Joe, J. Kim, and S-C. Yu, “Integral sliding mode controller for precise manoeuvring of autonomous underwater vehicle in the presence of unknown environmental disturbances,” International Journal of Control, vol. 88, no. 10, pp. 2055–2065, 2015.   \n[3] M. Zhihong, A. P. Paplinski, and H. R. Wu, “A robust MIMO terminal sliding mode control scheme for rigid robotic manipulators,” IEEE transactions on automatic control, vol. 39, no. 12, pp. 2464–2469, 1994.   \n[4] L. Qiao, and W. Zhang, “Trajectory tracking control of AUVs via adaptive fast nonsingular integral terminal sliding mode control,” IEEE Transactions on Industrial Informatics, vol. 16, no. 2, pp. 1248–1258, 2019.   \n[5] W. H. Chen, J. Yang, L. Guo, and S. Li, “Disturbance-observerbased control and related methods–An overview,” IEEE Transactions on industrial electronics, vol. 63, no. 2, pp. 1083–1095, 2015.   \n[6] W. H. Chen, “Disturbance observer based control for nonlinear systems,” IEEE/ASME transactions on mechatronics, vol. 9, no. 4, pp. 706–710, 2004.   \n[7] A. Mohammadi, M. Tavakoli, H. J. Marquez, and F. Hashemzadeh, “Nonlinear disturbance observer design for robotic manipulators,” Control Engineering Practice, vol. 21, no. 3, pp. 253–267, 2013.   \n[8] A. Mohammadi, H. J. Marquez, and M. Tavakoli, “Disturbance observerbased trajectory following control of nonlinear robotic manipulators,” Proceedings of the 23rd CANCAM, pp. 5–9, 2011.   \n[9] A. Levant, “Higher-order sliding modes, differentiation and outputfeedback control,” International journal of Control, vol. 76, no. 9-10, pp. 924–941, 2003.   \n[10] K. Lu, and Y. Xia, “Adaptive attitude tracking control for rigid spacecraft with finite-time convergence,” Automatica, vol. 49, no. 12, pp. 3591– 3599, 2013.   \n[11] X. Yang, J. Yan, C. Hua , and X. Guan, “Trajectory tracking control of autonomous underwater vehicle with unknown parameters and external disturbances,” IEEE Transactions on Systems, Man, and Cybernetics: Systems, vol. 51, no. 2, pp. 1054–1063, 2019. ",
+        "bbox": [
+            83,
+            220,
+            490,
+            640
+        ],
+        "page_idx": 5
+    },
+    {
+        "type": "discarded",
+        "text": "Authorized licensed use limited to: TONGJI UNIVERSITY. Downloaded on March 18,2026 at 06:51:24 UTC from IEEE Xplore. Restrictions apply. ",
+        "bbox": [
+            125,
+            962,
+            867,
+            974
+        ],
+        "page_idx": 5
+    }
+]
