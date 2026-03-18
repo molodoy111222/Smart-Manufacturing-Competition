@@ -1,47 +1,34 @@
 {
   "paper_title": null,
-  "experiment_section_title": "Experiments",
-  "simulation_type": "ballooning multi-armed bandit",
+  "experiment_section_title": "MATLAB numerical simulation",
+  "simulation_type": "Numerical Simulation",
   "environment": {
-    "type": "ballooning multi-armed bandit",
-    "description": "At each round, one new arm arrives and remains available afterwards.",
-    "horizon_list": [
-      1000,
-      5000,
-      10000
-    ],
-    "reward_type": "Bernoulli",
+    "type": "USV (Unmanned Surface Vehicle)",
+    "description": "3-DOF kinematic and dynamic model. Inertial and body coordinate systems. Underactuated system considering modeling errors and external disturbances.",
+    "horizon_list": [],
+    "reward_type": null,
     "parameters": {
-      "lambda_values": [
-        0.5,
-        1.0,
-        2.0
-      ]
+      "m_11": null,
+      "m_22": null,
+      "m_33": null,
+      "d_11": null,
+      "d_22": null,
+      "d_33": null,
+      "tau_u": null,
+      "tau_r": null
     }
   },
-  "distributions": [
-    {
-      "name": "Bernoulli",
-      "parameters": {
-        "mean": "quality"
-      }
-    },
-    {
-      "name": "sub-exponential",
-      "parameters": {
-        "parameter": "lambda",
-        "context": "arrival time of the best arm"
-      }
-    }
-  ],
+  "distributions": [],
   "algorithms": [
-    "BL-MOSS",
-    "MOSS",
-    "UCB"
+    "Fixed-time Disturbance Observer (FTDO)",
+    "Dynamic Surface Control (DSC)",
+    "Sliding Mode Control with hyperbolic tangent reaching law"
   ],
   "metrics": [
-    "total regret",
-    "expected regret"
+    "Position tracking error (x_e, y_e)",
+    "Velocity tracking error (e_u, e_v)",
+    "Convergence time",
+    "Control input smoothness"
   ],
   "repetitions": {
     "arrival_instances": null,
@@ -49,13 +36,15 @@
     "total_runs": null
   },
   "outputs": [
-    "total regret",
-    "expected regret",
-    "regret curves"
+    "Trajectory tracking performance",
+    "Control inputs (tau_u, tau_r)",
+    "Disturbance observation errors"
   ],
   "assumptions": [
-    "Each arm generates Bernoulli rewards with mean equal to its quality",
-    "The regret is measured against the best currently available arm"
+    "Lumped uncertain term Lambda is continuously differentiable and bounded",
+    "Heave, roll and pitch motions are ignored",
+    "USV is underactuated",
+    "External disturbances (wind, wave, current) are lumped into uncertainty"
   ],
-  "notes": "lambda values considered: 0.5, 1.0, 2.0; time horizons T: 1000, 5000, 10000"
+  "notes": "Text provided covers Introduction, Problem Formulation, and Controller Design. Actual simulation parameters and results (Section 4) are not included in the snippet. MATLAB is specified as the simulation tool."
 }

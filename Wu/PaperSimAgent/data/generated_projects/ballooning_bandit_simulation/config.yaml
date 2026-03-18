@@ -1,8 +1,0 @@
-experiment:
-  simulation_type: "ballooning multi-armed bandit"
-  horizon_list: [1000, 5000, 10000]
-  lambda_values: [0.5, 1.0, 2.0]
-  algorithms: ["BL-MOSS", "MOSS", "UCB"]
-  repetitions: 20
-  reward_type: "Bernoulli"
-  output_dir: "./outputs"

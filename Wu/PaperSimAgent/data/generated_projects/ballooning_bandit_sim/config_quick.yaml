@@ -1,7 +1,0 @@
-horizons:
-  - 200
-lambdas:
-  - 0.5
-runs: 5
-seed: 42
-output_dir: outputs
