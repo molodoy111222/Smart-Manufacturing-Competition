@@ -1,6 +1,8 @@
 import random
 from datetime import datetime
+from pathlib import Path
 
+import matplotlib.font_manager as fm
 import matplotlib.pyplot as plt
 import numpy as np
 import pandas as pd
@@ -13,6 +15,35 @@ st.set_page_config(
     layout="wide",
     initial_sidebar_state="expanded",
 )
+
+
+# =========================
+# 解决 matplotlib 中文显示问题
+# =========================
+def setup_chinese_font():
+    candidate_paths = [
+        r"C:\Windows\Fonts\msyh.ttc",      # Microsoft YaHei
+        r"C:\Windows\Fonts\msyhbd.ttc",
+        r"C:\Windows\Fonts\simhei.ttf",    # SimHei
+        r"C:\Windows\Fonts\simsun.ttc",    # SimSun
+    ]
+
+    font_found = False
+    for font_path in candidate_paths:
+        if Path(font_path).exists():
+            fm.fontManager.addfont(font_path)
+            font_prop = fm.FontProperties(fname=font_path)
+            plt.rcParams["font.family"] = font_prop.get_name()
+            font_found = True
+            break
+
+    if not font_found:
+        plt.rcParams["font.sans-serif"] = ["Microsoft YaHei", "SimHei", "SimSun", "DejaVu Sans"]
+
+    plt.rcParams["axes.unicode_minus"] = False
+
+
+setup_chinese_font()
 
 
 # =========================
@@ -33,13 +64,22 @@ if "history_questions" not in st.session_state:
 if "chat_history" not in st.session_state:
     st.session_state.chat_history = {
         "论文阅读与评价": [
-            {"role": "assistant", "content": "欢迎来到论文阅读与评价模块。你可以上传论文摘要、粘贴段落，或让我帮你分析创新性、方法、实验与不足。"}
+            {
+                "role": "assistant",
+                "content": "欢迎来到论文阅读与评价模块。你可以上传论文摘要、粘贴段落，或让我帮你分析创新性、方法、实验与不足。"
+            }
         ],
         "仿真设计": [
-            {"role": "assistant", "content": "欢迎来到仿真设计模块。你可以告诉我机器人类型、任务场景、控制方法，我会帮你设计仿真方案。"}
+            {
+                "role": "assistant",
+                "content": "欢迎来到仿真设计模块。你可以告诉我机器人类型、任务场景、控制方法，我会帮你设计仿真方案。"
+            }
         ],
         "论文撰写": [
-            {"role": "assistant", "content": "欢迎来到论文撰写模块。你可以让我帮你生成摘要、引言、方法、实验设计与润色内容。"}
+            {
+                "role": "assistant",
+                "content": "欢迎来到论文撰写模块。你可以让我帮你生成摘要、引言、方法、实验设计与润色内容。"
+            }
         ],
     }
 
@@ -138,11 +178,9 @@ def set_page(page_name: str):
     st.session_state.page = page_name
 
 
-
 def record_question(question: str):
     if question and question.strip():
         st.session_state.history_questions.append(question.strip())
-
 
 
 def estimate_profile_from_history(history_questions):
@@ -177,7 +215,6 @@ def estimate_profile_from_history(history_questions):
     return dimensions
 
 
-
 def draw_radar_chart(scores: dict):
     labels = list(scores.keys())
     values = list(scores.values())
@@ -186,17 +223,33 @@ def draw_radar_chart(scores: dict):
     values += values[:1]
     angles += angles[:1]
 
-    fig, ax = plt.subplots(figsize=(4.5, 4.5), subplot_kw=dict(polar=True))
-    ax.plot(angles, values, linewidth=2)
-    ax.fill(angles, values, alpha=0.22)
+    # 图整体缩小一点
+    fig, ax = plt.subplots(figsize=(4.2, 3.8), subplot_kw=dict(polar=True))
+    fig.patch.set_facecolor("white")
+
+    ax.plot(angles, values, linewidth=2.4)
+    ax.fill(angles, values, alpha=0.20)
+
+    # 分类文字往外移一点，避免和图挤在一起
     ax.set_xticks(angles[:-1])
     ax.set_xticklabels(labels, fontsize=11)
+    ax.tick_params(axis="x", pad=18)
+
+    # 数值刻度稍微小一点
     ax.set_yticks([20, 40, 60, 80, 100])
     ax.set_yticklabels(["20", "40", "60", "80", "100"], fontsize=9)
-    ax.set_ylim(0, 100)
-    ax.set_title("用户科研能力画像雷达图", pad=24, fontsize=15, fontweight="bold")
-    return fig
 
+    ax.set_ylim(0, 100)
+
+    # 标题和图拉开距离
+    ax.set_title("用户科研能力画像雷达图", pad=22, fontsize=15, fontweight="bold")
+
+    ax.grid(alpha=0.55)
+
+    # 自动留白，防止标题和外圈文字重叠
+    plt.tight_layout(pad=1.2)
+
+    return fig
 
 
 def fake_agent_response(module_name: str, prompt: str) -> str:
@@ -263,7 +316,6 @@ def fake_agent_response(module_name: str, prompt: str) -> str:
 """
 
 
-
 def module_page(module_name: str, description: str, suggestions: list[str]):
     st.button("← 返回主界面", on_click=set_page, args=("home",))
 
@@ -328,7 +380,7 @@ def module_page(module_name: str, description: str, suggestions: list[str]):
         }
         for sample in sample_prompts[module_name]:
             st.code(sample, language="text")
-        st.markdown('</div>', unsafe_allow_html=True)
+        st.markdown("</div>", unsafe_allow_html=True)
 
 
 # =========================
@@ -340,13 +392,13 @@ with st.sidebar:
 
     st.markdown("---")
     st.subheader("导航")
-    if st.button("🏠 主界面", use_container_width=True):
+    if st.button("🏠 主界面", width="stretch"):
         set_page("home")
-    if st.button("📘 论文阅读与评价", use_container_width=True):
+    if st.button("📘 论文阅读与评价", width="stretch"):
         set_page("论文阅读与评价")
-    if st.button("🧪 仿真设计", use_container_width=True):
+    if st.button("🧪 仿真设计", width="stretch"):
         set_page("仿真设计")
-    if st.button("✍️ 论文撰写", use_container_width=True):
+    if st.button("✍️ 论文撰写", width="stretch"):
         set_page("论文撰写")
 
     st.markdown("---")
@@ -354,7 +406,7 @@ with st.sidebar:
     st.metric("累计提问数", len(st.session_state.history_questions))
     st.metric("最近访问", datetime.now().strftime("%Y-%m-%d"))
 
-    if st.button("清空历史提问", use_container_width=True):
+    if st.button("清空历史提问", width="stretch"):
         st.session_state.history_questions = []
         st.success("历史提问已清空")
 
@@ -392,7 +444,7 @@ if st.session_state.page == "home":
             """,
             unsafe_allow_html=True,
         )
-        if st.button("进入论文阅读与评价", key="go_paper", use_container_width=True):
+        if st.button("进入论文阅读与评价", key="go_paper", width="stretch"):
             set_page("论文阅读与评价")
 
     with col2:
@@ -408,7 +460,7 @@ if st.session_state.page == "home":
             """,
             unsafe_allow_html=True,
         )
-        if st.button("进入仿真设计", key="go_sim", use_container_width=True):
+        if st.button("进入仿真设计", key="go_sim", width="stretch"):
             set_page("仿真设计")
 
     with col3:
@@ -424,18 +476,19 @@ if st.session_state.page == "home":
             """,
             unsafe_allow_html=True,
         )
-        if st.button("进入论文撰写", key="go_write", use_container_width=True):
+        if st.button("进入论文撰写", key="go_write", width="stretch"):
             set_page("论文撰写")
 
     st.markdown("<br>", unsafe_allow_html=True)
     st.markdown('<div class="section-title">用户综合评价</div>', unsafe_allow_html=True)
 
-    radar_col, insight_col = st.columns([1.25, 1], gap="large")
+    radar_col, insight_col = st.columns([1.15, 1], gap="large")
     scores = estimate_profile_from_history(st.session_state.history_questions)
 
     with radar_col:
         fig = draw_radar_chart(scores)
-        st.pyplot(fig, use_container_width=False)
+        st.pyplot(fig, width="content")
+        plt.close(fig)
 
     with insight_col:
         st.markdown('<div class="info-card">', unsafe_allow_html=True)
@@ -459,24 +512,24 @@ if st.session_state.page == "home":
         else:
             st.write("暂无历史提问数据。")
 
-        st.markdown('</div>', unsafe_allow_html=True)
+        st.markdown("</div>", unsafe_allow_html=True)
 
     bottom1, bottom2, bottom3 = st.columns(3, gap="large")
     with bottom1:
         st.markdown('<div class="metric-card">', unsafe_allow_html=True)
         st.metric("文献分析活跃度", f"{scores['文献理解']}/100")
         st.caption("基于论文、方法、实验等相关问题估计")
-        st.markdown('</div>', unsafe_allow_html=True)
+        st.markdown("</div>", unsafe_allow_html=True)
     with bottom2:
         st.markdown('<div class="metric-card">', unsafe_allow_html=True)
         st.metric("工程仿真倾向", f"{scores['工程实现']}/100")
         st.caption("基于控制、仿真、机械臂、规划等问题估计")
-        st.markdown('</div>', unsafe_allow_html=True)
+        st.markdown("</div>", unsafe_allow_html=True)
     with bottom3:
         st.markdown('<div class="metric-card">', unsafe_allow_html=True)
         st.metric("学术表达能力", f"{scores['科研表达']}/100")
         st.caption("基于引言、摘要、润色、写作类问题估计")
-        st.markdown('</div>', unsafe_allow_html=True)
+        st.markdown("</div>", unsafe_allow_html=True)
 
     st.markdown("<br>", unsafe_allow_html=True)
     st.caption("说明：当前评分逻辑为演示版，可在后续接入更真实的用户历史数据、向量检索或评分模型。")
