@@ -1,0 +1,6 @@
+name: env
+dependencies:
+  - pip
+  - pip:
+      - matplotlib==3.10.8
+      - streamlit==1.55.0
