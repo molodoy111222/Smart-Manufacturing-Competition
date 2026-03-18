@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 from pathlib import Path
-from typing import Dict, List, Tuple
+from typing import Dict, List
 
 from .settings import load_settings
 from .ingest.load_texts import load_raw_texts
@@ -35,6 +35,8 @@ def _build_one_index(
         return
 
     all_chunks: List[Dict] = []
+    s = load_settings()
+
     for path, text in raw_items:
         cleaned = basic_clean(text)
         if truncate_refs:
@@ -48,10 +50,10 @@ def _build_one_index(
         chunks = make_chunks(
             source=str(rel).replace("\\", "/"),
             text=cleaned,
-            max_chars=load_settings().max_chars,
-            overlap=load_settings().overlap_chars,
-            min_chars=load_settings().min_chars,
-            split_on_headings=load_settings().split_on_headings,
+            max_chars=s.max_chars,
+            overlap=s.overlap_chars,
+            min_chars=s.min_chars,
+            split_on_headings=s.split_on_headings,
         )
 
         for c in chunks:
@@ -85,7 +87,7 @@ def _build_one_index(
     print(f"✅ {label} index build done.")
 
 
-def build_index_pipeline():
+def build_index_pipeline() -> None:
     s = load_settings()
 
     _build_one_index(
@@ -118,13 +120,28 @@ def build_index_pipeline():
         label="style",
     )
 
+    _build_one_index(
+        raw_dir=s.experiments_dir,
+        cleaned_dir=s.experiments_cleaned_dir,
+        chunks_dir=s.experiments_chunks_dir,
+        index_dir=s.experiment_index_dir,
+        emb_model_name=s.emb_model_name,
+        emb_device=s.emb_device,
+        emb_batch_size=s.emb_batch_size,
+        emb_normalize_embeddings=s.emb_normalize_embeddings,
+        emb_use_fp16=s.emb_use_fp16,
+        faiss_use_gpu=s.faiss_use_gpu,
+        truncate_refs=False,
+        label="experiment",
+    )
 
-def generate_report_pipeline():
+
+def generate_report_pipeline() -> None:
     s = load_settings()
     generate_full_report(s)
 
 
-def main():
+def main() -> None:
     build_index_pipeline()
     generate_report_pipeline()
 

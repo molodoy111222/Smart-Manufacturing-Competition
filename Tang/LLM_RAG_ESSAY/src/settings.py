@@ -22,9 +22,17 @@ class Settings:
     example_cleaned_dir: Path
     chunks_dir: Path
     example_chunks_dir: Path
+
+    experiments_dir: Path
+    experiments_cleaned_dir: Path
+    experiments_chunks_dir: Path
+
     index_dir: Path
     style_index_dir: Path
+    experiment_index_dir: Path
+
     outputs_dir: Path
+    derivations_dir: Path
     prompts_dir: Path
     skeleton_path: Path
 
@@ -37,8 +45,11 @@ class Settings:
     # retrieval
     top_k: int
     style_top_k: int
+    experiment_top_k: int
     context_max_chars: int
     style_context_max_chars: int
+    experiment_context_max_chars: int
+    derivation_context_max_chars: int
 
     # skeleton
     skeleton_mode: str
@@ -61,6 +72,7 @@ class Settings:
     max_tokens_summary: int
     max_tokens_skeleton_section: int
     max_tokens_skeleton_summary: int
+    max_tokens_derivation: int
     timeout_s: int
 
 
@@ -92,9 +104,14 @@ def load_settings() -> Settings:
         example_cleaned_dir=root / paths["example_cleaned_dir"],
         chunks_dir=root / paths["chunks_dir"],
         example_chunks_dir=root / paths["example_chunks_dir"],
+        experiments_dir=root / paths["experiments_dir"],
+        experiments_cleaned_dir=root / paths["experiments_cleaned_dir"],
+        experiments_chunks_dir=root / paths["experiments_chunks_dir"],
         index_dir=root / paths["index_dir"],
         style_index_dir=root / paths["style_index_dir"],
+        experiment_index_dir=root / paths["experiment_index_dir"],
         outputs_dir=root / paths["outputs_dir"],
+        derivations_dir=root / paths["derivations_dir"],
         prompts_dir=root / "prompts",
         skeleton_path=root / paths["skeleton_path"],
         max_chars=int(chunking["max_chars"]),
@@ -103,8 +120,11 @@ def load_settings() -> Settings:
         split_on_headings=bool(chunking["split_on_headings"]),
         top_k=int(retrieval["top_k"]),
         style_top_k=int(retrieval.get("style_top_k", 4)),
+        experiment_top_k=int(retrieval.get("experiment_top_k", 8)),
         context_max_chars=int(retrieval["context_max_chars"]),
         style_context_max_chars=int(retrieval.get("style_context_max_chars", 5000)),
+        experiment_context_max_chars=int(retrieval.get("experiment_context_max_chars", 7000)),
+        derivation_context_max_chars=int(retrieval.get("derivation_context_max_chars", 6000)),
         skeleton_mode=str(skeleton.get("mode", "direct")).strip().lower(),
         emb_model_name=str(emb["model_name"]),
         emb_device=str(emb.get("device", "cuda")),
@@ -121,5 +141,6 @@ def load_settings() -> Settings:
         max_tokens_summary=int(llm["max_tokens_summary"]),
         max_tokens_skeleton_section=int(llm.get("max_tokens_skeleton_section", 2200)),
         max_tokens_skeleton_summary=int(llm.get("max_tokens_skeleton_summary", 700)),
+        max_tokens_derivation=int(llm.get("max_tokens_derivation", 3600)),
         timeout_s=int(llm["timeout_s"]),
     )
