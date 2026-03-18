@@ -9,10 +9,16 @@ paths:
   chunks_dir: "data/chunks"
   example_chunks_dir: "data/example_chunks"
 
+  experiments_dir: "data/experiments"
+  experiments_cleaned_dir: "data/experiments_cleaned"
+  experiments_chunks_dir: "data/experiments_chunks"
+
   index_dir: "index"
   style_index_dir: "style_index"
+  experiment_index_dir: "experiment_index"
 
   outputs_dir: "outputs"
+  derivations_dir: "outputs/derivations"
   skeleton_path: "writing_skeleton.md"
 
 chunking:
@@ -24,8 +30,11 @@ chunking:
 retrieval:
   top_k: 10
   style_top_k: 4
+  experiment_top_k: 8
   context_max_chars: 12000
   style_context_max_chars: 5000
+  experiment_context_max_chars: 7000
+  derivation_context_max_chars: 6000
 
 skeleton:
   mode: "from_raw"   # 可选: direct / from_raw
@@ -39,6 +48,7 @@ llm:
   max_tokens_summary: 900
   max_tokens_skeleton_section: 2200
   max_tokens_skeleton_summary: 700
+  max_tokens_derivation: 3600
   timeout_s: 180
 
 embedding:
