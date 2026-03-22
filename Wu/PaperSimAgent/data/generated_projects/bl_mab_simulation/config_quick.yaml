@@ -1,0 +1,11 @@
+horizon: 1000
+num_runs: 10
+algorithms:
+  - UCB1
+  - BL_MOSS
+lambdas:
+  - 0.5
+  - 1.0
+arrival_prob: 0.01
+output_dir: outputs
+verbose: true
