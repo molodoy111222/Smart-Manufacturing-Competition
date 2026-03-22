@@ -1,4 +1,4 @@
-This is XeTeX, Version 3.141592653-2.6-0.999996 (TeX Live 2024) (preloaded format=xelatex 2024.8.23)  13 MAR 2026 17:59
+This is XeTeX, Version 3.141592653-2.6-0.999996 (TeX Live 2024) (preloaded format=xelatex 2024.8.23)  19 MAR 2026 12:21
 entering extended mode
  restricted \write18 enabled.
  file:line:error style messages enabled.
@@ -849,21 +849,37 @@ File: C://Users//ROG//Desktop//new//python_work//paperwork//工业大数据//fig
 File: C://Users//ROG//Desktop//new//python_work//paperwork//工业大数据//figure//页眉.png Graphic file (type bmp)
 <C://Users//ROG//Desktop//new//python_work//paperwork//工业大数据//figure//页眉.png>
  [5]
+File: example-image.pdf Graphic file (type pdf)
+<use example-image.pdf>
+File: example-image-a.pdf Graphic file (type pdf)
+<use example-image-a.pdf>
+File: example-image-b.pdf Graphic file (type pdf)
+<use example-image-b.pdf>
+File: C://Users//ROG//Desktop//new//python_work//paperwork//工业大数据//figure//页眉.png Graphic file (type bmp)
+<C://Users//ROG//Desktop//new//python_work//paperwork//工业大数据//figure//页眉.png>
+ [6]
+File: C://Users//ROG//Desktop//new//python_work//paperwork//工业大数据//figure//页眉.png Graphic file (type bmp)
+<C://Users//ROG//Desktop//new//python_work//paperwork//工业大数据//figure//页眉.png>
+ [7]
 
-LaTeX Warning: Reference `subsec:background' on page 6 undefined on input line 225.
+Package hyperref Warning: Token not allowed in a PDF string (Unicode):
+(hyperref)                removing `math shift' on input line 269.
+
+
+Package hyperref Warning: Token not allowed in a PDF string (Unicode):
+(hyperref)                removing `math shift' on input line 269.
+
+
+Package hyperref Warning: Token not allowed in a PDF string (Unicode):
+(hyperref)                removing `math shift' on input line 279.
+
+
+Package hyperref Warning: Token not allowed in a PDF string (Unicode):
+(hyperref)                removing `math shift' on input line 279.
 
 File: C://Users//ROG//Desktop//new//python_work//paperwork//工业大数据//figure//页眉.png Graphic file (type bmp)
 <C://Users//ROG//Desktop//new//python_work//paperwork//工业大数据//figure//页眉.png>
-[6]
-
-LaTeX Warning: Reference `fig:system_model' on page 7 undefined on input line 242.
-
-File: C://Users//ROG//Desktop//new//python_work//paperwork//工业大数据//figure//页眉.png Graphic file (type bmp)
-<C://Users//ROG//Desktop//new//python_work//paperwork//工业大数据//figure//页眉.png>
-[7]
-File: C://Users//ROG//Desktop//new//python_work//paperwork//工业大数据//figure//页眉.png Graphic file (type bmp)
-<C://Users//ROG//Desktop//new//python_work//paperwork//工业大数据//figure//页眉.png>
- [8]
+[8]
 File: C://Users//ROG//Desktop//new//python_work//paperwork//工业大数据//figure//页眉.png Graphic file (type bmp)
 <C://Users//ROG//Desktop//new//python_work//paperwork//工业大数据//figure//页眉.png>
  [9]
@@ -873,43 +889,69 @@ File: C://Users//ROG//Desktop//new//python_work//paperwork//工业大数据//fig
 File: C://Users//ROG//Desktop//new//python_work//paperwork//工业大数据//figure//页眉.png Graphic file (type bmp)
 <C://Users//ROG//Desktop//new//python_work//paperwork//工业大数据//figure//页眉.png>
  [11]
+
+LaTeX Warning: Reference `fig:framework_overview' on page 12 undefined on input line 363.
+
 File: C://Users//ROG//Desktop//new//python_work//paperwork//工业大数据//figure//页眉.png Graphic file (type bmp)
 <C://Users//ROG//Desktop//new//python_work//paperwork//工业大数据//figure//页眉.png>
- [12]
+[12]
+Overfull \hbox (9.11249pt too wide) in paragraph at lines 381--382
+[]\TU/SimSun(1)/b/n/12 经 验 回 放 池 $\OMS/cmsy/m/n/12 D$\TU/SimSun(1)/m/n/12 ：|  用 于 存 储 智 能 体 与 环 境 交 互 产 生 的 经 验 元 组 $\OT1/cmr/m/n/12 (\OML/cmm/m/it/12 s[]; a[]; r[]; s[]\OT1/cmr/m/n/12 )$\TU/SimSun(1)/m/n/12 。|
+ []
+
 File: C://Users//ROG//Desktop//new//python_work//paperwork//工业大数据//figure//页眉.png Graphic file (type bmp)
 <C://Users//ROG//Desktop//new//python_work//paperwork//工业大数据//figure//页眉.png>
- [13]
+[13]
+Overfull \hbox (27.13852pt too wide) in paragraph at lines 396--397
+[]\TU/SimSun(1)/m/n/12 其 次，| \TU/lmr/m/n/12 Actor \TU/SimSun(1)/m/n/12 网 络 的 更 新 遵 循 确 定 性 策 略 梯 度 定 理。|  其 目 标 是 最 大 化 $\OML/cmm/m/it/12 Q[]\OT1/cmr/m/n/12 (\OML/cmm/m/it/12 s[]; ^^Y[]\OT1/cmr/m/n/12 (\OML/cmm/m/it/12 s[]\OT1/cmr/m/n/12 ))$
+ []
+
 File: C://Users//ROG//Desktop//new//python_work//paperwork//工业大数据//figure//页眉.png Graphic file (type bmp)
 <C://Users//ROG//Desktop//new//python_work//paperwork//工业大数据//figure//页眉.png>
- [14]
+[14]
 File: C://Users//ROG//Desktop//new//python_work//paperwork//工业大数据//figure//页眉.png Graphic file (type bmp)
 <C://Users//ROG//Desktop//new//python_work//paperwork//工业大数据//figure//页眉.png>
  [15]
 File: C://Users//ROG//Desktop//new//python_work//paperwork//工业大数据//figure//页眉.png Graphic file (type bmp)
 <C://Users//ROG//Desktop//new//python_work//paperwork//工业大数据//figure//页眉.png>
  [16]
-
-LaTeX Warning: Reference `fig:system_architecture' on page 17 undefined on input line 439.
-
+Missing character: There is no 。 (U+3002) in font [lmroman12-regular]:mapping=tex-text;!
+Missing character: There is no 。 (U+3002) in font [lmroman12-regular]:mapping=tex-text;!
 File: C://Users//ROG//Desktop//new//python_work//paperwork//工业大数据//figure//页眉.png Graphic file (type bmp)
 <C://Users//ROG//Desktop//new//python_work//paperwork//工业大数据//figure//页眉.png>
 [17]
+Missing character: There is no 。 (U+3002) in font [lmroman12-regular]:mapping=tex-text;!
 File: C://Users//ROG//Desktop//new//python_work//paperwork//工业大数据//figure//页眉.png Graphic file (type bmp)
 <C://Users//ROG//Desktop//new//python_work//paperwork//工业大数据//figure//页眉.png>
- [18]
+[18]
 File: C://Users//ROG//Desktop//new//python_work//paperwork//工业大数据//figure//页眉.png Graphic file (type bmp)
 <C://Users//ROG//Desktop//new//python_work//paperwork//工业大数据//figure//页眉.png>
  [19]
+
+LaTeX Warning: Reference `tab:multimodal_comparison' on page 20 undefined on input line 517.
+
+
+LaTeX Warning: Reference `fig:nav_trajectory' on page 20 undefined on input line 521.
+
 File: C://Users//ROG//Desktop//new//python_work//paperwork//工业大数据//figure//页眉.png Graphic file (type bmp)
 <C://Users//ROG//Desktop//new//python_work//paperwork//工业大数据//figure//页眉.png>
- [20]
+[20]
+
+LaTeX Warning: Reference `tab:nav_performance' on page 21 undefined on input line 523.
+
+File: C://Users//ROG//Desktop//new//python_work//paperwork//工业大数据//figure//页眉.png Graphic file (type bmp)
+<C://Users//ROG//Desktop//new//python_work//paperwork//工业大数据//figure//页眉.png>
+[21]
+
+LaTeX Warning: Reference `tab:sim2real' on page 22 undefined on input line 538.
+
 
 Package caption Warning: Unused \captionsetup[table] on input line 34.
 See the caption package documentation for explanation.
 
 File: C://Users//ROG//Desktop//new//python_work//paperwork//工业大数据//figure//页眉.png Graphic file (type bmp)
 <C://Users//ROG//Desktop//new//python_work//paperwork//工业大数据//figure//页眉.png>
-[21] (./final_essay_full.aux)
+[22] (./final_essay_full.aux)
  ***********
 LaTeX2e <2023-11-01> patch level 1
 L3 programming layer <2022/08/05>
@@ -921,16 +963,19 @@ LaTeX Font Warning: Some font shapes were not available, defaults substituted.
 
 LaTeX Warning: There were undefined references.
 
+
+LaTeX Warning: Label(s) may have changed. Rerun to get cross-references right.
+
 Package rerunfilecheck Info: File `final_essay_full.out' has not changed.
-(rerunfilecheck)             Checksum: 7131604FD19B020F72902314B161F51A;4803.
+(rerunfilecheck)             Checksum: B9F201116768B62979BE4CE19F5C0DEC;5778.
  ) 
 Here is how much of TeX's memory you used:
- 24050 strings out of 474773
- 540955 string characters out of 5761289
- 1945842 words of memory out of 5000000
- 45878 multiletter control sequences out of 15000+600000
- 569748 words of font info for 112 fonts, out of 8000000 for 9000
+ 24116 strings out of 474773
+ 543520 string characters out of 5761289
+ 1942842 words of memory out of 5000000
+ 45943 multiletter control sequences out of 15000+600000
+ 569732 words of font info for 110 fonts, out of 8000000 for 9000
  1348 hyphenation exceptions out of 8191
- 93i,10n,97p,543b,1015s stack positions out of 10000i,1000n,20000p,200000b,200000s
+ 93i,10n,97p,544b,1015s stack positions out of 10000i,1000n,20000p,200000b,200000s
 
-Output written on final_essay_full.pdf (22 pages).
+Output written on final_essay_full.pdf (23 pages).

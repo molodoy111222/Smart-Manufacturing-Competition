@@ -1,0 +1,122 @@
+\section{任务场景与问题形式化}
+本章旨在将前文提出的“无地图复杂动态环境下两阶段任务”这一核心问题进行具体化描述与严格数学形式化。通过明确界定智能体的交互环境、任务目标、决策变量与优化准则，为后续方法设计与实验验证奠定精确的数学模型基础。本章首先详细描述具体的任务场景，随后将问题纳入标准的马尔可夫决策过程（MDP）框架，并具体定义其状态空间、动作空间与奖励函数，最终明确策略的优化目标。
+
+\subsection{具体任务场景描述}
+本文研究的移动机器人需在一个未知、包含动态障碍物的非结构化环境中，于总时长约束内完成一个顺序两阶段综合任务。该任务的具体流程与要求如下：
+
+第一阶段为“顺序导航与目标激活”。环境中存在五个需按预设顺序（A $\rightarrow$ B $\rightarrow$ C $\rightarrow$ D $\rightarrow$ E）激活的目标块。机器人的任务是在无先验地图的情况下，通过实时感知自主导航至每一个目标块附近。成功激活一个目标块需同时满足三个条件：
+\begin{itemize}
+    \item \textbf{距离约束}：机器人与目标块中心的欧氏距离需接近一个预设的理想值 $d_0$，以避免直接碰撞。
+    \item \textbf{朝向约束}：机器人的朝向需大致对准目标块。
+    \item \textbf{顺序与无遮挡约束}：必须按指定顺序激活，且在激活瞬间，机器人与目标块之间不应有障碍物遮挡。
+\end{itemize}
+在此阶段，机器人需同时处理避障、路径规划、顺序追踪与精确位姿调整等多重子目标。
+
+第二阶段为“实时对抗”。当所有五个目标块被成功激活后，一个敌方单位被激活，任务进入对抗阶段。此阶段机器人需在有限的时间与弹药资源约束下，通过运动控制与射击决策与敌方单位进行对抗。核心目标是在保证自身生存（维持血量）的前提下，最大化对敌方造成的伤害。这要求机器人具备接敌、瞄准、规避敌方攻击（或环境障碍）以及高效利用弹药的综合决策能力。
+
+整个任务场景对机器人的环境感知、实时决策与鲁棒控制提出了极高要求，且两阶段的目标存在显著差异，需在统一的决策框架下进行协调。
+
+\subsection{问题形式化为马尔可夫决策过程（MDP）}
+为应用强化学习方法求解上述任务，将其形式化为一个马尔可夫决策过程（MDP）。在本任务中，MDP五元组 $\langle S, A, P, R, \gamma \rangle$ 的具体定义如下：
+\begin{itemize}
+    \item $S$：状态空间，即机器人对环境的观测。
+    \item $A$：动作空间，即机器人可执行的控制指令。
+    \item $P: S \times A \times S \rightarrow [0, 1]$：状态转移函数，由环境动力学决定。
+    \item $R: S \times A \times S \rightarrow \mathbb{R}$：奖励函数，提供行为优劣的即时标量反馈。
+    \item $\gamma \in [0, 1)$：折扣因子，用于权衡当前与未来奖励。
+\end{itemize}
+智能体的策略 $\pi$ 是一个从状态到动作的映射。强化学习的目标是寻找最优策略 $\pi^*$，以最大化累计折扣奖励期望 $J(\pi)$：
+\begin{equation}
+    J(\pi) = \mathbb{E}_{\tau \sim \pi} \left[ \sum_{k=0}^{\infty} \gamma^k r_{t+k} \right],
+\end{equation}
+其中 $\tau$ 表示由策略 $\pi$ 产生的轨迹。
+
+\subsection{状态空间与动作空间定义}
+\subsubsection{状态空间 $S$}
+状态 $s_t$ 是策略网络进行决策的直接依据。为了在无地图条件下实现对复杂动态环境的全面理解，$s_t$ 被设计为多模态传感器信息的融合表示。具体而言，它整合了以下信息：
+\begin{itemize}
+    \item \textbf{本体状态}：包括机器人自身的二维位置 $(x, y)$、朝向角 $o$（或 $o_c$）、线速度、角速度以及剩余血量 $H$（对抗阶段）。
+    \item \textbf{相对目标信息}：导航阶段，包含与当前需激活目标块的相对位置 $(d_x, d_y)$、欧氏距离 $d$ 以及相对方位角。对抗阶段，目标对象切换为敌方单位，包含类似的相对位置、距离及敌方血量等信息。
+    \item \textbf{环境感知信息}：主要包括激光雷达（LiDAR）扫描数据，用于探测周围障碍物的距离与方位；以及视觉传感器（如摄像头）捕获的图像信息，用于提供更丰富的语义与纹理特征。
+    \item \textbf{任务进度信息}：如已激活的目标块数量 $N$、敌方是否激活标志 $A$、剩余时间等。
+\end{itemize}
+状态 $s_t$ 的具体构成与融合方式将在后续感知模块详细阐述，此处仅明确其多源融合的特性，为后续方法章节留出接口。
+
+\subsubsection{动作空间 $A$}
+动作 $a_t$ 定义了机器人在每个决策时刻可执行的控制指令。根据任务需求，动作空间为混合空间，包含连续与离散分量：
+\begin{itemize}
+    \item \textbf{连续运动控制}：包括机器人的线速度 $v$ 和角速度 $\omega$，即 $a_{move} = [v, \omega]^T$。这两个变量均为连续值，直接驱动机器人的底盘运动。
+    \item \textbf{离散射击指令}：仅在对抗阶段且敌方激活后有效，为一个二值变量 $a_{fire} \in \{0, 1\}$，其中 $1$ 代表开火，$0$ 代表不开火。
+\end{itemize}
+因此，完整动作可表示为 $a_t = [a_{move}, a_{fire}]^T$。在导航阶段，$a_{fire}$ 项无效或被忽略。
+
+\subsection{奖励函数形式化}
+奖励函数 $R$ 是MDP的核心，它将复杂、多阶段的任务目标编码为可供策略优化的标量信号。为避免稀疏奖励带来的学习困难，本文为两个阶段分别设计了密集奖励函数。
+
+\subsubsection{导航阶段奖励函数}
+在顺序导航与目标激活阶段，即时奖励 $r_{nav}$ 设计如下：
+\begin{equation}
+\label{eq:reward_nav}
+    r_{nav} = -\lambda_1 \left| d - d_0 \right| - \lambda_2 \left| \arctan\left(\frac{d_y}{d_x}\right) - o \right| - \lambda_3 r_c + \lambda_4 r_0 \cdot \mathbb{I}_{activate} - \lambda_5 r_t.
+\end{equation}
+其中各项的物理意义及设计动机如下：
+\begin{itemize}
+    \item $-\lambda_1 |d - d_0|$：\textbf{距离惩罚项}。鼓励机器人接近当前目标块，但需保持一个理想距离 $d_0$，防止因过度逼近而发生碰撞。$d = \sqrt{d_x^2 + d_y^2}$ 为机器人与目标块的欧氏距离。
+    \item $-\lambda_2 |\arctan(d_y/d_x) - o|$：\textbf{角度惩罚项}。鼓励机器人调整自身朝向 $o$，使其对准目标方向 $\arctan(d_y/d_x)$，以满足激活时的朝向要求。
+    \item $-\lambda_3 r_c$：\textbf{碰撞惩罚项}。$r_c$ 用于抑制不安全行为，其定义为：
+    \begin{equation}
+        r_c = \begin{cases}
+            r_{colli}, & \text{if } d_{dis} < d_{safe} \\
+            0, & \text{otherwise}
+        \end{cases}
+    \end{equation}
+    其中 $d_{dis}$ 为机器人与最近障碍物的距离，$d_{safe}$ 为预设的安全距离阈值。当机器人过于靠近障碍物时，触发惩罚 $r_{colli}$，以鼓励避障。
+    \item $\lambda_4 r_0 \cdot \mathbb{I}_{activate}$：\textbf{激活奖励项}。$\mathbb{I}_{activate}$ 为指示函数，当机器人成功激活一个目标块时取值为1，否则为0。此项提供一次性显著正奖励 $r_0$，明确强化完成主要子目标的行为。
+    \item $-\lambda_5 r_t$：\textbf{时间惩罚项}。每个时间步施加一个小的常数惩罚 $r_t$，旨在鼓励高效导航，避免机器人在环境中停滞或进行无意义的绕行。
+\end{itemize}
+$\lambda_1$ 至 $\lambda_5$ 为各分项的非负权重系数，用于平衡不同子目标的重要性。
+
+\subsubsection{对抗阶段奖励函数}
+当任务进入实时对抗阶段后，奖励函数切换为 $r_{combat}$，其设计聚焦于接敌、瞄准、生存与伤害输出：
+\begin{equation}
+\label{eq:reward_combat}
+    r_{combat} = -\lambda_6 \left| d - d_{con} \right| - \lambda_7 \left| \arctan\left(\frac{d_y}{d_x}\right) - o_c \right| - \lambda_8 r_c - \lambda_9 r_t + \lambda_{10} \Delta D + \lambda_{11} \Delta H.
+\end{equation}
+其中，$d$, $d_x$, $d_y$ 的计算对象变为敌方单位。各项含义如下：
+\begin{itemize}
+    \item $-\lambda_6 |d - d_{con}|$：\textbf{接敌距离惩罚}。鼓励机器人保持在与敌方距离为 $d_{con}$ 的最佳射击位置，而非无限接近或远离。
+    \item $-\lambda_7 |\arctan(d_y/d_x) - o_c|$：\textbf{瞄准角度惩罚}。鼓励机器人将枪口（当前朝向 $o_c$）对准敌方，以提高潜在命中率。
+    \item $-\lambda_8 r_c$ 与 $-\lambda_9 r_t$：\textbf{避障与时间惩罚}。含义同导航阶段，持续鼓励安全与高效行为。
+    \item $\lambda_{10} \Delta D$：\textbf{伤害奖励}。$\Delta D$ 表示本时间步对敌方造成的伤害增量。直接奖励有效攻击行为。
+    \item $\lambda_{11} \Delta H$：\textbf{血量保持奖励}。$\Delta H$ 表示本时间步我方血量的变化（通常为负值或零）。此项鼓励机器人规避伤害，维持生存能力。
+\end{itemize}
+通过 $\lambda_6$ 至 $\lambda_{11}$ 权重的调节，奖励函数能够同时引导机器人进行有效的战术机动与火力输出。
+
+\subsection{优化目标}
+在给定上述MDP框架与奖励函数设计后，策略 $\pi$ 的优化目标即公式化地定义为最大化累计折扣奖励期望 $J(\pi)$，如公式(1)所示。通过端到端的强化学习训练，策略将学会直接根据多模态状态 $s_t$ 输出最优动作 $a_t$，以隐式地协调两阶段任务中所有子目标，最终实现任务的整体成功。
+
+\subsection{关键机制说明：射击判定逻辑}
+在对抗阶段，射击指令 $a_{fire}$ 的生成并非直接由策略网络输出一个二值动作，而是引入了一个双重判定机制以提高决策的可靠性与弹药利用率。该机制形式化描述如下：
+
+首先，策略网络输出一个经过Sigmoid激活的值 $\sigma \in (0, 1)$，代表网络“认为”应当射击的概率。将其二值化得到神经网络决策：
+\begin{equation}
+    a_{fire}^{nn} = \begin{cases}
+        1, & \text{if } \sigma > 0.5 \\
+        0, & \text{otherwise}
+    \end{cases}.
+\end{equation}
+
+其次，引入一个基于感知数据的几何校验判据。利用激光雷达正前方测距值 $l_{laser}$ 与计算得到的敌我距离 $d$ 进行一致性比较：
+\begin{equation}
+    a_{fire}^{geo} = \begin{cases}
+        1, & \text{if } |l_{laser} - d| < \delta \\
+        0, & \text{otherwise}
+    \end{cases},
+\end{equation}
+其中 $\delta$ 为容许的误差阈值。该判据基于一个合理假设：当枪口准确对准敌方时，激光雷达正前方射线应大致指向敌方，故其测距值 $l_{laser}$ 应近似等于敌我距离 $d$。
+
+最终的射击动作由两者逻辑与（AND）决定：
+\begin{equation}
+    a_{fire} = a_{fire}^{nn} \cdot a_{fire}^{geo}.
+\end{equation}
+这意味着，仅当策略网络决定射击 \textbf{且} 几何校验表明枪口已对准目标时，才会实际执行射击。此机制形式化地实现了“高层决策与低层感知校验”的结合，旨在过滤掉盲目射击指令，从而提高命中率与资源利用效率。
