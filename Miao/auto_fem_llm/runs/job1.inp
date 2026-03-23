@@ -23,8 +23,15 @@ Auto-generated FEM input: Uniaxial tensile test on steel specimen
 *CLOAD
 2, 1, 1000.0
 
+*NODE PRINT, NSET=NALL
+U
+
+*EL PRINT, ELSET=EALL
+S, E
+
 *NODE FILE
 U
+
 *EL FILE
 S, E
 *END STEP

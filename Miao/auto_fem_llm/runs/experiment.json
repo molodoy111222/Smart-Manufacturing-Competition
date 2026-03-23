@@ -25,8 +25,8 @@
   "assumptions": [
     "Material is linear elastic",
     "Cross-sectional area is constant along length",
-    "Load is applied as point force at right end",
-    "Left end is fully fixed"
+    "Left end is fully fixed",
+    "Load is applied as a point force at the right end"
   ],
   "missing_fields": []
 }

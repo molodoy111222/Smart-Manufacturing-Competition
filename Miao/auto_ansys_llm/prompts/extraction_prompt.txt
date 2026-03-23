@@ -1,0 +1,40 @@
+Extract ANSYS simulation parameters from the following experiment description.
+
+Required output schema:
+{
+  "title": "...",
+  "problem_type": "...",
+  "geometry": {
+    "length": 0.0,
+    "area": 0.0
+  },
+  "material": {
+    "name": "...",
+    "elastic_modulus": 0.0,
+    "poisson_ratio": 0.0,
+    "density": null
+  },
+  "boundary_conditions": [
+    {
+      "type": "fixed or displacement",
+      "node": 1,
+      "value": 0.0
+    }
+  ],
+  "load": {
+    "type": "force or displacement",
+    "value": 0.0
+  },
+  "assumptions": [],
+  "missing_fields": []
+}
+
+Extraction notes:
+- Convert all values to SI units.
+- Current target model is a simple axial bar in ANSYS.
+- If the text gives diameter or radius instead of area, do not calculate area unless the text clearly provides enough information and the assumption is explicitly listed.
+- If information is missing, put the field name into missing_fields.
+- Output JSON only, no markdown, no explanation.
+
+Experiment text:
+{{TEXT}}

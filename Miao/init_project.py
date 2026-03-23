@@ -1,6 +1,6 @@
 from pathlib import Path
 
-project_name = "auto_fem_llm"
+project_name = "auto_ansys_llm"
 
 dirs = [
     "prompts",
@@ -13,7 +13,6 @@ dirs = [
     "postprocess",
     "examples",
     "runs",
-    "templates",
 ]
 
 files = [
@@ -22,25 +21,30 @@ files = [
     ".env",
     "main.py",
     "config.py",
-    "prompts/extraction_prompt.txt",
     "prompts/system_prompt.txt",
+    "prompts/extraction_prompt.txt",
     "schemas/experiment_schema.py",
     "llm/client.py",
     "llm/extractor.py",
     "parsers/text_loader.py",
     "validators/experiment_validator.py",
-    "generators/inp_generator.py",
-    "generators/mesh_generator.py",
-    "solvers/calculix_runner.py",
-    "postprocess/result_reader.py",
+    "generators/mechanical_script_generator.py",
+    "solvers/ansys_mechanical_runner.py",
+    "postprocess/ansys_result_reader.py",
+    "postprocess/visualizer.py",
     "examples/sample_experiment.txt",
-    "examples/sample_output.json",
     "runs/.gitkeep",
-    "templates/calculix_static_template.inp",
+    "schemas/__init__.py",
+    "llm/__init__.py",
+    "parsers/__init__.py",
+    "validators/__init__.py",
+    "generators/__init__.py",
+    "solvers/__init__.py",
+    "postprocess/__init__.py",
 ]
 
 base = Path(project_name)
-base.mkdir(exist_ok=True)
+base.mkdir(parents=True, exist_ok=True)
 
 for d in dirs:
     (base / d).mkdir(parents=True, exist_ok=True)

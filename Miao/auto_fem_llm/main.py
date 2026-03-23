@@ -7,7 +7,7 @@ from llm.extractor import ExperimentExtractor
 from validators.experiment_validator import validate_experiment
 from generators.inp_generator import generate_inp
 from solvers.calculix_runner import run_calculix
-from postprocess.result_reader import summarize_result
+from postprocess.result_reader import summarize_result, parse_dat_results
 
 
 def ensure_run_dir() -> Path:
@@ -50,9 +50,13 @@ def main():
     print("5) Running CalculiX...")
     run_calculix(str(inp_path))
 
-    print("6) Reading results...")
+    print("6) Reading file existence summary...")
     summary = summarize_result(str(run_dir), "job1")
     print(json.dumps(summary, indent=2, ensure_ascii=False))
+
+    print("7) Parsing DAT results...")
+    parsed = parse_dat_results(str(run_dir), "job1")
+    print(json.dumps(parsed, indent=2, ensure_ascii=False))
 
 
 if __name__ == "__main__":

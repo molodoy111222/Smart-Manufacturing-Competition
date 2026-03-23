@@ -59,10 +59,21 @@ def generate_inp(exp: ExperimentData, out_path: str) -> str:
         raise ValueError(f"Unsupported load type: {exp.load.type}")
 
     lines.append("")
+    lines.append("*NODE PRINT, NSET=NALL")
+    lines.append("U")
+
+    lines.append("")
+    lines.append("*EL PRINT, ELSET=EALL")
+    lines.append("S, E")
+
+    lines.append("")
     lines.append("*NODE FILE")
     lines.append("U")
+
+    lines.append("")
     lines.append("*EL FILE")
     lines.append("S, E")
+
     lines.append("*END STEP")
 
     text = "\n".join(lines)
