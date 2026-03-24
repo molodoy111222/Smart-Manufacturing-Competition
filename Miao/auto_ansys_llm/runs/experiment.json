@@ -1,0 +1,32 @@
+{
+  "title": "Uniaxial tensile test on steel specimen",
+  "problem_type": "uniaxial tensile bar test",
+  "geometry": {
+    "length": 0.1,
+    "area": 2e-05
+  },
+  "material": {
+    "name": "steel",
+    "elastic_modulus": 210000000000.0,
+    "poisson_ratio": 0.3,
+    "density": null
+  },
+  "boundary_conditions": [
+    {
+      "type": "fixed",
+      "node": 1,
+      "value": 0.0
+    }
+  ],
+  "load": {
+    "type": "force",
+    "value": 1000.0
+  },
+  "assumptions": [
+    "Material is linear elastic",
+    "Cross-sectional area is constant along length",
+    "Load is applied axially at the right end",
+    "Left end is fully fixed"
+  ],
+  "missing_fields": []
+}

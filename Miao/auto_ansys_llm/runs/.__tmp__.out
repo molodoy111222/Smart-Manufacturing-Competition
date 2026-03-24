@@ -1,0 +1,215 @@
+ Beta activation of the GRPC server.
+
+ ANSYS LICENSE MANAGER ERROR:
+ Invalid (inconsistent) license key.
+  The license key and data for the feature do not match.
+  This usually happens when a license file has been altered.
+ Feature:       ansys
+ License path:  D:\ANSYS\ANSYS Inc\Shared Files\Licensing\license_files\ansyslmd.lic;
+ FlexNet Licensing error:-8,523
+
+
+ ANSYS LICENSE MANAGER ERROR:
+ Invalid (inconsistent) license key.
+  The license key and data for the feature do not match.
+  This usually happens when a license file has been altered.
+ Feature:       mech_2
+ License path:  D:\ANSYS\ANSYS Inc\Shared Files\Licensing\license_files\ansyslmd.lic;
+ FlexNet Licensing error:-8,523
+
+
+ ANSYS LICENSE MANAGER ERROR:
+ Invalid (inconsistent) license key.
+  The license key and data for the feature do not match.
+  This usually happens when a license file has been altered.
+ Feature:       mech_1
+ License path:  D:\ANSYS\ANSYS Inc\Shared Files\Licensing\license_files\ansyslmd.lic;
+ FlexNet Licensing error:-8,523
+
+
+ ANSYS LICENSE MANAGER ERROR:
+ Invalid (inconsistent) license key.
+  The license key and data for the feature do not match.
+  This usually happens when a license file has been altered.
+ Feature:       meba
+ License path:  D:\ANSYS\ANSYS Inc\Shared Files\Licensing\license_files\ansyslmd.lic;
+ FlexNet Licensing error:-8,523
+
+
+ ANSYS LICENSE MANAGER ERROR:
+ Invalid (inconsistent) license key.
+  The license key and data for the feature do not match.
+  This usually happens when a license file has been altered.
+ Feature:       preppost
+ License path:  D:\ANSYS\ANSYS Inc\Shared Files\Licensing\license_files\ansyslmd.lic;
+ FlexNet Licensing error:-8,523
+
+
+ ANSYS LICENSE MANAGER ERROR:
+ Invalid (inconsistent) license key.
+  The license key and data for the feature do not match.
+  This usually happens when a license file has been altered.
+ Feature:       ane3fl
+ License path:  D:\ANSYS\ANSYS Inc\Shared Files\Licensing\license_files\ansyslmd.lic;
+ FlexNet Licensing error:-8,523
+
+
+ ANSYS LICENSE MANAGER ERROR:
+ Invalid (inconsistent) license key.
+  The license key and data for the feature do not match.
+  This usually happens when a license file has been altered.
+ Feature:       ane3
+ License path:  D:\ANSYS\ANSYS Inc\Shared Files\Licensing\license_files\ansyslmd.lic;
+ FlexNet Licensing error:-8,523
+
+
+ ANSYS LICENSE MANAGER ERROR:
+ Invalid (inconsistent) license key.
+  The license key and data for the feature do not match.
+  This usually happens when a license file has been altered.
+ Feature:       ancfx
+ License path:  D:\ANSYS\ANSYS Inc\Shared Files\Licensing\license_files\ansyslmd.lic;
+ FlexNet Licensing error:-8,523
+
+
+ ANSYS LICENSE MANAGER ERROR:
+ Invalid (inconsistent) license key.
+  The license key and data for the feature do not match.
+  This usually happens when a license file has been altered.
+ Feature:       struct
+ License path:  D:\ANSYS\ANSYS Inc\Shared Files\Licensing\license_files\ansyslmd.lic;
+ FlexNet Licensing error:-8,523
+
+
+ ANSYS LICENSE MANAGER ERROR:
+ Invalid (inconsistent) license key.
+  The license key and data for the feature do not match.
+  This usually happens when a license file has been altered.
+ Feature:       prf
+ License path:  D:\ANSYS\ANSYS Inc\Shared Files\Licensing\license_files\ansyslmd.lic;
+ FlexNet Licensing error:-8,523
+
+
+ ANSYS LICENSE MANAGER ERROR:
+ Invalid (inconsistent) license key.
+  The license key and data for the feature do not match.
+  This usually happens when a license file has been altered.
+ Feature:       prfnls
+ License path:  D:\ANSYS\ANSYS Inc\Shared Files\Licensing\license_files\ansyslmd.lic;
+ FlexNet Licensing error:-8,523
+
+
+ ANSYS LICENSE MANAGER ERROR:
+ Invalid (inconsistent) license key.
+  The license key and data for the feature do not match.
+  This usually happens when a license file has been altered.
+ Feature:       emag
+ License path:  D:\ANSYS\ANSYS Inc\Shared Files\Licensing\license_files\ansyslmd.lic;
+ FlexNet Licensing error:-8,523
+
+
+ ANSYS LICENSE MANAGER ERROR:
+ Invalid (inconsistent) license key.
+  The license key and data for the feature do not match.
+  This usually happens when a license file has been altered.
+ Feature:       dynapp
+ License path:  D:\ANSYS\ANSYS Inc\Shared Files\Licensing\license_files\ansyslmd.lic;
+ FlexNet Licensing error:-8,523
+
+
+ ANSYS LICENSE MANAGER ERROR:
+ Invalid (inconsistent) license key.
+  The license key and data for the feature do not match.
+  This usually happens when a license file has been altered.
+ Feature:       mpba
+ License path:  D:\ANSYS\ANSYS Inc\Shared Files\Licensing\license_files\ansyslmd.lic;
+ FlexNet Licensing error:-8,523
+
+
+ ANSYS LICENSE MANAGER ERROR:
+ Invalid (inconsistent) license key.
+  The license key and data for the feature do not match.
+  This usually happens when a license file has been altered.
+ Feature:       stba
+ License path:  D:\ANSYS\ANSYS Inc\Shared Files\Licensing\license_files\ansyslmd.lic;
+ FlexNet Licensing error:-8,523
+
+ *** ERROR - ANSYS license not available.
+
++--------------------- M A P D L   S T A T I S T I C S ------------------------+
+
+Release: 2024 R1            Build: 24.1       Update: UP20231106   Platform: WINDOWS x64 
+Date Run: 03/23/2026   Time: 22:16     Process ID: 212352
+Operating System: Windows 11  (Build: 26200)
+
+Processor Model: 13th Gen Intel(R) Core(TM) i9-13900HX
+
+Compiler: Intel(R) Fortran Compiler Classic Version 2021.9  (Build: 20230302)
+          Intel(R) C/C++ Compiler Classic Version 2021.9  (Build: 20230302)
+          Intel(R) Math Kernel Library Version 2020.0.0 Product Build 20191125
+          BLAS Library supplied by Intel(R) MKL
+
+Number of machines requested            :    1
+Total number of cores available         :   32
+Number of physical cores available      :   24
+Number of processes requested           :    2
+Number of threads per process requested :    1
+Total number of cores requested         :    2 (Distributed Memory Parallel)               
+MPI Type: INTELMPI
+MPI Version: Intel(R) MPI Library 2021.10 for Windows* OS
+
+
+GPU Acceleration: Not Requested
+
+Job Name: file0
+
+  Core                Machine Name   Working Directory
+ -----------------------------------------------------
+     0             LAPTOP-16RD6H1D   C:\Code\Smart-Manufacturing-Competition\Miao\auto_ansys_llm\runs
+     1             LAPTOP-16RD6H1D   C:\Code\Smart-Manufacturing-Competition\Miao\auto_ansys_llm\runs
+ 
+ 
+
+Total CPU time for main thread                    :        2.7 seconds
+Total CPU time summed for all threads             :        0.8 seconds
+
+Elapsed time spent obtaining a license            :        0.0 seconds
+Elapsed time spent pre-processing model (/PREP7)  :        0.0 seconds
+Elapsed time spent solution - preprocessing       :        0.0 seconds
+Elapsed time spent computing solution             :        0.0 seconds
+Elapsed time spent solution - postprocessing      :        0.0 seconds
+Elapsed time spent post-processing model (/POST1) :        0.0 seconds
+ 
+
+Sum of disk space used on all processes           :        0.0 MB
+
+Sum of memory used on all processes               :        4.0 MB
+Sum of memory allocated on all processes          :        0.0 MB
+Physical memory available                         :         16 GB
+Total amount of I/O written to disk               :        0.0 GB
+Total amount of I/O read from disk                :        0.0 GB
+
++------------------ E N D   M A P D L   S T A T I S T I C S -------------------+
+
+
+ *-----------------------------------------------------------------------------*
+ |                                                                             |
+ |                               RUN COMPLETED                                 |
+ |                                                                             |
+ |-----------------------------------------------------------------------------|
+ |                                                                             |
+ |  Ansys MAPDL 2024 R1         Build 24.1         UP20231106    WINDOWS x64   |
+ |                                                                             |
+ |-----------------------------------------------------------------------------|
+ |                                                                             |
+ |  Database Requested(-db)     1024 MB     Scratch Memory Requested      0 MB |
+ |  Max Database Used(Master)      1 MB     Max Scratch Used(Master)      1 MB |
+ |  Max Database Used(Workers)     1 MB     Max Scratch Used(Workers)     1 MB |
+ |  Sum Database Used(All)         2 MB     Sum Scratch Used(All)         2 MB |
+ |                                                                             |
+ |-----------------------------------------------------------------------------|
+ |                                                                             |
+ |        CP Time      (sec) =          0.766       Time  =  22:16:54          |
+ |        Elapsed Time (sec) =         19.000       Date  =  03/23/2026        |
+ |                                                                             |
+ *-----------------------------------------------------------------------------*
