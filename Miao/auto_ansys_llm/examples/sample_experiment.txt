@@ -1,7 +1,9 @@
-A uniaxial tensile test was performed on a steel specimen.
+A 3D tensile simulation specimen is modeled as a rectangular steel block.
 
-The gauge length of the specimen was 100 mm, and the cross-sectional area was 20 mm^2.
+The specimen length is 100 mm, width is 20 mm, and height is 10 mm.
+A suitable element size is 5 mm.
 
-The material was assumed to be linear elastic with a Young's modulus of 210 GPa and Poisson's ratio of 0.30.
+The material is linear elastic steel with Young's modulus 210 GPa and Poisson's ratio 0.30.
 
-The left end of the specimen was fixed. A tensile force of 1000 N was applied at the right end.
+The face at x = 0 is fully fixed in UX, UY, and UZ.
+A tensile force of 1000 N is applied on the opposite face at x = 100 mm along the X direction.

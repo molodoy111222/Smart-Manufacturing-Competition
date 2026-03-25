@@ -82,6 +82,13 @@ def run_ansys_mapdl(script_path: str, run_dir: str) -> dict:
             "uy": uy,
             "uz": uz,
         })
+        nodal_df["umag"] = (nodal_df["ux"]**2 + nodal_df["uy"]**2 + nodal_df["uz"]**2) ** 0.5
+
+        try:
+            seqv = mapdl.post_processing.nodal_eqv_stress()
+            nodal_df["seqv"] = seqv
+        except Exception:
+            nodal_df["seqv"] = None
 
         nodal_csv = run_path / "nodal_results.csv"
         nodal_df.to_csv(nodal_csv, index=False)

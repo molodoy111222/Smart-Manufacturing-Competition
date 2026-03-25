@@ -1,186 +1,250 @@
  Beta activation of the GRPC server.
 
- ANSYS LICENSE MANAGER ERROR:
- Invalid (inconsistent) license key.
-  The license key and data for the feature do not match.
-  This usually happens when a license file has been altered.
- Feature:       ansys
- License path:  D:\ANSYS\ANSYS Inc\Shared Files\Licensing\license_files\ansyslmd.lic;
- FlexNet Licensing error:-8,523
+ Ansys Mechanical Enterprise                       
 
 
- ANSYS LICENSE MANAGER ERROR:
- Invalid (inconsistent) license key.
-  The license key and data for the feature do not match.
-  This usually happens when a license file has been altered.
- Feature:       mech_2
- License path:  D:\ANSYS\ANSYS Inc\Shared Files\Licensing\license_files\ansyslmd.lic;
- FlexNet Licensing error:-8,523
+ *------------------------------------------------------------------*
+ |                                                                  |
+ |   W E L C O M E   T O   T H E   A N S Y S (R)  P R O G R A M     |
+ |                                                                  |
+ *------------------------------------------------------------------*
 
 
- ANSYS LICENSE MANAGER ERROR:
- Invalid (inconsistent) license key.
-  The license key and data for the feature do not match.
-  This usually happens when a license file has been altered.
- Feature:       mech_1
- License path:  D:\ANSYS\ANSYS Inc\Shared Files\Licensing\license_files\ansyslmd.lic;
- FlexNet Licensing error:-8,523
 
 
- ANSYS LICENSE MANAGER ERROR:
- Invalid (inconsistent) license key.
-  The license key and data for the feature do not match.
-  This usually happens when a license file has been altered.
- Feature:       meba
- License path:  D:\ANSYS\ANSYS Inc\Shared Files\Licensing\license_files\ansyslmd.lic;
- FlexNet Licensing error:-8,523
+ ***************************************************************
+ *         ANSYS MAPDL 2024 R1          LEGAL NOTICES          *
+ ***************************************************************
+ *                                                             *
+ * Copyright 1971-2024 Ansys, Inc.  All rights reserved.       *
+ * Unauthorized use, distribution or duplication is            *
+ * prohibited.                                                 *
+ *                                                             *
+ * Ansys is a registered trademark of Ansys, Inc. or its       *
+ * subsidiaries in the United States or other countries.       *
+ * See the Ansys, Inc. online documentation or the Ansys, Inc. *
+ * documentation CD or online help for the complete Legal      *
+ * Notice.                                                     *
+ *                                                             *
+ ***************************************************************
+ *                                                             *
+ * THIS ANSYS SOFTWARE PRODUCT AND PROGRAM DOCUMENTATION       *
+ * INCLUDE TRADE SECRETS AND CONFIDENTIAL AND PROPRIETARY      *
+ * PRODUCTS OF ANSYS, INC., ITS SUBSIDIARIES, OR LICENSORS.    *
+ * The software products and documentation are furnished by    *
+ * Ansys, Inc. or its subsidiaries under a software license    *
+ * agreement that contains provisions concerning               *
+ * non-disclosure, copying, length and nature of use,          *
+ * compliance with exporting laws, warranties, disclaimers,    *
+ * limitations of liability, and remedies, and other           *
+ * provisions.  The software products and documentation may be *
+ * used, disclosed, transferred, or copied only in accordance  *
+ * with the terms and conditions of that software license      *
+ * agreement.                                                  *
+ *                                                             *
+ * Ansys, Inc. is a UL registered                              *
+ * ISO 9001:2015 company.                                      *
+ *                                                             *
+ ***************************************************************
+ *                                                             *
+ * This product is subject to U.S. laws governing export and   *
+ * re-export.                                                  *
+ *                                                             *
+ * For U.S. Government users, except as specifically granted   *
+ * by the Ansys, Inc. software license agreement, the use,     *
+ * duplication, or disclosure by the United States Government  *
+ * is subject to restrictions stated in the Ansys, Inc.        *
+ * software license agreement and FAR 12.212 (for non-DOD      *
+ * licenses).                                                  *
+ *                                                             *
+ ***************************************************************
+
+ 2024 R1 
+     
+ Point Releases and Patches installed:   
+     
+ Ansys, Inc. License Manager 2024 R1 
+ Viewer 2024 R1  
+ Discovery 2024 R1   
+ SpaceClaim 2024 R1  
+ Icepak (includes CFD-Post) 2024 R1  
+ Fluids 2024 R1  
+ Ansys Dynamic Reporting 2024 R1 
+ CFD-Post only 2024 R1   
+ CFX (includes CFD-Post) 2024 R1 
+ Chemkin 2024 R1 
+ EnSight 2024 R1 
+ FENSAP-ICE 2024 R1  
+ Fluent (includes CFD-Post) 2024 R1  
+ Polyflow (includes CFD-Post) 2024 R1
+ Forte (includes EnSight) 2024 R1
+ ICEM CFD 2024 R1
+ TurboGrid 2024 R1   
+ ACIS Geometry Interface 2024 R1 
+ AutoCAD Geometry Interface 2024 R1  
+ Catia, Version 4 Geometry Interface 2024 R1 
+ Catia, Version 5 Geometry Interface 2024 R1 
+ Catia, Version 6 Geometry Interface 2024 R1 
+ Creo Elements/Direct Modeling Geometry Interface 2024 R1
+ Creo Parametric Geometry Interface 2024 R1  
+ Inventor Geometry Interface 2024 R1 
+ JTOpen Geometry Interface 2024 R1   
+ NX Geometry Interface 2024 R1   
+ Parasolid Geometry Interface  2024 R1   
+ Solid Edge Geometry Interface 2024 R1   
+ SOLIDWORKS Geometry Interface 2024 R1   
+ Speos 2024 R1   
+ Speos HPC 2024 R1   
+ optiSLang 2024 R1   
+ Remote Solve Manager Standalone Services 2024 R1
+ Additive 2024 R1
+ Aqwa 2024 R1
+ Autodyn 2024 R1 
+ Customization Files for User Programmable Features 2024 R1  
+ LS-DYNA 2024 R1 
+ Material Calibration App 2024 R1
+ Mechanical Products 2024 R1 
+ Motion 2024 R1  
+ Sherlock 2024 R1
+ Sound - SAS 2024 R1 
 
 
- ANSYS LICENSE MANAGER ERROR:
- Invalid (inconsistent) license key.
-  The license key and data for the feature do not match.
-  This usually happens when a license file has been altered.
- Feature:       preppost
- License path:  D:\ANSYS\ANSYS Inc\Shared Files\Licensing\license_files\ansyslmd.lic;
- FlexNet Licensing error:-8,523
+          *****  MAPDL COMMAND LINE ARGUMENTS  *****
+  INITIAL JOBNAME              = file                                                                                                                                                                                                                                                    
+  BATCH MODE REQUESTED (-b)    = LIST
+  INPUT FILE COPY MODE (-c)    = COPY
+       1 PARALLEL PROCESSES REQUESTED WITH SINGLE THREAD PER PROCESS
+    TOTAL OF     1 CORES REQUESTED
+  INPUT FILE NAME              = C:\Code\Smart-Manufacturing-Competition\Miao\auto_ansys_llm\runs\.__tmp__.inp
+  OUTPUT FILE NAME             = C:\Code\Smart-Manufacturing-Competition\Miao\auto_ansys_llm\runs\mapdl_console.txt
+
+ PARAMETER STATUS-           (   1 PARAMETERS DEFINED)
+
+ NAME                              VALUE                        TYPE
+ PORT                              50052.0000                    SCALAR
+
+ RELEASE= 2024 R1              BUILD= 24.1      UP20231106   VERSION=WINDOWS x64 
+ CURRENT JOBNAME=file  13:57:44  MAR 25, 2026 CP=      0.141
+
+     1  FINISH 
+
+ RUN SETUP PROCEDURE FROM FILE= D:\ANSYS\ANSYS Inc\v241\ANSYS\apdl\start.ans
+ Start GRPC Server
+
+ ##############################
+ ### START GRPC SERVER      ###
+ ##############################
+
+ Server Executable   : MapdlGrpc.Server
+ Server listening on : 0.0.0.0:50052
+
+ /OUTPUT FILE= anstmp
+
+ /OUTPUT FILE= anstmp
+
+ /OUTPUT FILE=         
+   *****MAPDL VERIFICATION RUN ONLY*****
+     DO NOT USE RESULTS FOR PRODUCTION
 
 
- ANSYS LICENSE MANAGER ERROR:
- Invalid (inconsistent) license key.
-  The license key and data for the feature do not match.
-  This usually happens when a license file has been altered.
- Feature:       ane3fl
- License path:  D:\ANSYS\ANSYS Inc\Shared Files\Licensing\license_files\ansyslmd.lic;
- FlexNet Licensing error:-8,523
+          ***** TIME-HISTORY POSTPROCESSOR (POST26) *****
+
+ ALL POST26 SPECIFICATIONS ARE RESET TO INITIAL DEFAULTS
+
+ *** NOTE ***                            CP =       0.000   TIME= 00:00:00
+ Geometry is not available.  Issue RESUME to restore database.           
+
+ *** NOTE ***                            CP =       0.000   TIME= 00:00:00
+ Unable to open default results file                                     
+  Use FILE command to open a results file.                               
+
+ *** WARNING ***                         CP =       0.000   TIME= 00:00:00
+ The geometry is not available.  Issue the RESUME command to restore the 
+ database.  The NUMVAR command is ignored.                               
 
 
- ANSYS LICENSE MANAGER ERROR:
- Invalid (inconsistent) license key.
-  The license key and data for the feature do not match.
-  This usually happens when a license file has been altered.
- Feature:       ane3
- License path:  D:\ANSYS\ANSYS Inc\Shared Files\Licensing\license_files\ansyslmd.lic;
- FlexNet Licensing error:-8,523
+ ***** ROUTINE COMPLETED *****  CP =         0.000
 
 
- ANSYS LICENSE MANAGER ERROR:
- Invalid (inconsistent) license key.
-  The license key and data for the feature do not match.
-  This usually happens when a license file has been altered.
- Feature:       ancfx
- License path:  D:\ANSYS\ANSYS Inc\Shared Files\Licensing\license_files\ansyslmd.lic;
- FlexNet Licensing error:-8,523
+
+ /OUTPUT FILE=         
+
+ /OUTPUT FILE=         
+
+ *** WARNING ***                         CP =       0.000   TIME= 00:00:00
+ Altering the abort level key is not recommended.                        
 
 
- ANSYS LICENSE MANAGER ERROR:
- Invalid (inconsistent) license key.
-  The license key and data for the feature do not match.
-  This usually happens when a license file has been altered.
- Feature:       struct
- License path:  D:\ANSYS\ANSYS Inc\Shared Files\Licensing\license_files\ansyslmd.lic;
- FlexNet Licensing error:-8,523
+ NUMBER OF DISPLAYED ERRORS ALLOWED PER COMMAND=                200
+ NUMBER OF ERRORS ALLOWED PER COMMAND BEFORE ANSYS ABORT=     10000
+ ABORT LEVEL KEY= -1
+ ALL ERRORS WRITTEN TO                                                                                                                                                                                                                                                                     
+ DO NOT TERMINATE /INPUT UPON FIRST ERROR
+
+ /OUTPUT FILE=         
+
+ /OUTPUT FILE=         
+
+ /OUTPUT FILE=         
+
+ /OUTPUT FILE=         
+
+ /INPUT FILE=    LINE=       0
+
+ /OUTPUT FILE=         
+
+ EXIT THE MAPDL POST1 DATABASE PROCESSOR
 
 
- ANSYS LICENSE MANAGER ERROR:
- Invalid (inconsistent) license key.
-  The license key and data for the feature do not match.
-  This usually happens when a license file has been altered.
- Feature:       prf
- License path:  D:\ANSYS\ANSYS Inc\Shared Files\Licensing\license_files\ansyslmd.lic;
- FlexNet Licensing error:-8,523
+ ***** ROUTINE COMPLETED *****  CP =         0.000
 
 
- ANSYS LICENSE MANAGER ERROR:
- Invalid (inconsistent) license key.
-  The license key and data for the feature do not match.
-  This usually happens when a license file has been altered.
- Feature:       prfnls
- License path:  D:\ANSYS\ANSYS Inc\Shared Files\Licensing\license_files\ansyslmd.lic;
- FlexNet Licensing error:-8,523
+
+ /OUTPUT FILE=         
+
+ /OUTPUT FILE=         
+
+ VECTOR GET OPERATION  _MYVGET_  VECTOR LENGTH=     315
+ NAME= NODE         0  NLIS      
+
+ VECTOR GET OPERATION  _MYVGET_  VECTOR LENGTH=     315
+ NAME= NODE         0  U     X   
+
+ VECTOR GET OPERATION  _MYVGET_  VECTOR LENGTH=     315
+ NAME= NODE         0  NSEL      
+
+ VECTOR GET OPERATION  _MYVGET_  VECTOR LENGTH=     315
+ NAME= NODE         0  U     Y   
+
+ VECTOR GET OPERATION  _MYVGET_  VECTOR LENGTH=     315
+ NAME= NODE         0  NSEL      
+
+ VECTOR GET OPERATION  _MYVGET_  VECTOR LENGTH=     315
+ NAME= NODE         0  U     Z   
+
+ VECTOR GET OPERATION  _MYVAttempting to use an MPI routine after finalizing MPICH
+      
+
+ VECTOR GET OPERATION  _MYVGET_  VECTOR LENGTH=     315
+ NAME= NODE         0  S     EQV 
+
+ VECTOR GET OPERATION  _MYVGET_  VECTOR LENGTH=     315
+ NAME= NODE         0  NSEL      
+
+ /OUTPUT FILE=         
+
+ /OUTPUT FILE=         
+
+ EXIT MAPDL WHILE IN SERVER MODE
+
+ SAVE ALL MODEL, SOLUTION AND POST DATA
+
+ ALL CURRENT MAPDL DATA WRITTEN TO FILE NAME= 
+  FOR POSSIBLE RESUME FROM THIS POINT
 
 
- ANSYS LICENSE MANAGER ERROR:
- Invalid (inconsistent) license key.
-  The license key and data for the feature do not match.
-  This usually happens when a license file has been altered.
- Feature:       emag
- License path:  D:\ANSYS\ANSYS Inc\Shared Files\Licensing\license_files\ansyslmd.lic;
- FlexNet Licensing error:-8,523
-
-
- ANSYS LICENSE MANAGER ERROR:
- Invalid (inconsistent) license key.
-  The license key and data for the feature do not match.
-  This usually happens when a license file has been altered.
- Feature:       dynapp
- License path:  D:\ANSYS\ANSYS Inc\Shared Files\Licensing\license_files\ansyslmd.lic;
- FlexNet Licensing error:-8,523
-
-
- ANSYS LICENSE MANAGER ERROR:
- Invalid (inconsistent) license key.
-  The license key and data for the feature do not match.
-  This usually happens when a license file has been altered.
- Feature:       mpba
- License path:  D:\ANSYS\ANSYS Inc\Shared Files\Licensing\license_files\ansyslmd.lic;
- FlexNet Licensing error:-8,523
-
-
- ANSYS LICENSE MANAGER ERROR:
- Invalid (inconsistent) license key.
-  The license key and data for the feature do not match.
-  This usually happens when a license file has been altered.
- Feature:       stba
- License path:  D:\ANSYS\ANSYS Inc\Shared Files\Licensing\license_files\ansyslmd.lic;
- FlexNet Licensing error:-8,523
-
- *** ERROR - ANSYS license not available.
-
-+--------------------- M A P D L   S T A T I S T I C S ------------------------+
-
-Release: 2024 R1            Build: 24.1       Update: UP20231106   Platform: WINDOWS x64 
-Date Run: 03/24/2026   Time: 16:54     Process ID: 242668
-Operating System: Windows 11  (Build: 26200)
-
-Processor Model: 13th Gen Intel(R) Core(TM) i9-13900HX
-
-Compiler: Intel(R) Fortran Compiler Classic Version 2021.9  (Build: 20230302)
-          Intel(R) C/C++ Compiler Classic Version 2021.9  (Build: 20230302)
-          Intel(R) Math Kernel Library Version 2020.0.0 Product Build 20191125
-          BLAS Library supplied by Intel(R) MKL
-
-Number of machines requested            :    1
-Total number of cores available         :   32
-Number of physical cores available      :   24
-Number of processes requested           :    1
-Number of threads per process requested :    1
-Total number of cores requested         :    1 (Shared Memory Parallel)                    
-
-GPU Acceleration: Not Requested
-
-Job Name: file
-Working Directory: 
-
-Total CPU time for main thread                    :        0.8 seconds
-Total CPU time summed for all threads             :        0.5 seconds
-
-Elapsed time spent obtaining a license            :        0.0 seconds
-Elapsed time spent pre-processing model (/PREP7)  :        0.0 seconds
-Elapsed time spent solution - preprocessing       :        0.0 seconds
-Elapsed time spent computing solution             :        0.0 seconds
-Elapsed time spent solution - postprocessing      :        0.0 seconds
-Elapsed time spent post-processing model (/POST1) :        0.0 seconds
- 
-
-Sum of disk space used on all processes           :        0.0 MB
-
-Sum of memory used on all processes               :        2.0 MB
-Sum of memory allocated on all processes          :        0.0 MB
-Physical memory available                         :         16 GB
-Total amount of I/O written to disk               :        0.0 GB
-Total amount of I/O read from disk                :        0.0 GB
-
-+------------------ E N D   M A P D L   S T A T I S T I C S -------------------+
+ NUMBER OF WARNING MESSAGES ENCOUNTERED=          2
+ NUMBER OF ERROR   MESSAGES ENCOUNTERED=          0
 
 
  *-----------------------------------------------------------------------------*
@@ -193,14 +257,14 @@ Total amount of I/O read from disk                :        0.0 GB
  |                                                                             |
  |-----------------------------------------------------------------------------|
  |                                                                             |
- |  Database Requested(-db)     1024 MB     Scratch Memory Requested      0 MB |
- |  Max Database Used(Master)      1 MB     Max Scratch Used(Master)      1 MB |
+ |  Database Requested(-db)     1024 MB     Scratch Memory Requested   1024 MB |
+ |  Max Database Used(Master)      1 MB     Max Scratch Used(Master)     38 MB |
  |  Max Database Used(Workers)     0 MB     Max Scratch Used(Workers)     0 MB |
- |  Sum Database Used(All)         1 MB     Sum Scratch Used(All)         1 MB |
+ |  Sum Database Used(All)         1 MB     Sum Scratch Used(All)        38 MB |
  |                                                                             |
  |-----------------------------------------------------------------------------|
  |                                                                             |
- |        CP Time      (sec) =          0.516       Time  =  16:54:17          |
- |        Elapsed Time (sec) =         15.000       Date  =  03/24/2026        |
+ |        CP Time      (sec) =          0.859       Time  =  13:57:46          |
+ |        Elapsed Time (sec) =          4.000       Date  =  03/25/2026        |
  |                                                                             |
  *-----------------------------------------------------------------------------*

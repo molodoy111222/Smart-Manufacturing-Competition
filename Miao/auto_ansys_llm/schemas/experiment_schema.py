@@ -11,17 +11,21 @@ class Material(BaseModel):
 
 class Geometry(BaseModel):
     length: float = Field(..., description="Specimen length in meters")
-    area: float = Field(..., description="Cross-sectional area in square meters")
+    width: float = Field(..., description="Specimen width in meters")
+    height: float = Field(..., description="Specimen height in meters")
+    element_size: Optional[float] = Field(None, description="Mesh element size in meters")
 
 
 class BoundaryCondition(BaseModel):
-    type: str = Field(..., description="fixed or displacement")
-    node: int
-    value: float = Field(..., description="Boundary value in meters")
+    face: str = Field(..., description="x_min, x_max, y_min, y_max, z_min, z_max")
+    dofs: List[str] = Field(..., description="List of constrained DOFs, e.g. ['UX','UY','UZ']")
+    value: float = Field(..., description="Boundary value")
 
 
 class Load(BaseModel):
     type: str = Field(..., description="force or displacement")
+    face: str = Field(..., description="x_min, x_max, y_min, y_max, z_min, z_max")
+    direction: str = Field(..., description="FX,FY,FZ or UX,UY,UZ")
     value: float = Field(..., description="Force in N or displacement in m")
 
 

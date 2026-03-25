@@ -9,11 +9,14 @@ from generators.mechanical_script_generator import generate_mapdl_macro
 from solvers.ansys_mechanical_runner import run_ansys_mapdl
 from postprocess.ansys_result_reader import (
     read_ansys_summary,
-    build_mvp_result_package,
+    build_3d_result_package,
 )
 from postprocess.visualizer import (
-    plot_deformed_bar,
-    plot_displacement_curve,
+    plot_3d_deformed_cloud,
+    plot_displacement_magnitude_cloud,
+    plot_stress_distribution,
+    plot_strain_distribution,
+    plot_ux_profile,
 )
 
 
@@ -62,20 +65,26 @@ def main():
     ansys_summary = read_ansys_summary(str(run_dir))
     print(json.dumps(ansys_summary, indent=2, ensure_ascii=False))
 
-    print("7) Building parsed MVP results...")
-    parsed_results = build_mvp_result_package(
+    print("7) Building parsed 3D results...")
+    parsed_results = build_3d_result_package(
         str(run_dir),
         elastic_modulus=exp.material.elastic_modulus,
     )
     print(json.dumps(parsed_results, indent=2, ensure_ascii=False))
 
-    print("8) Generating visualizations...")
-    fig1 = plot_deformed_bar(str(run_dir), scale=100.0)
-    fig2 = plot_displacement_curve(str(run_dir))
+    print("8) Generating 3D visualizations...")
+    fig1 = plot_3d_deformed_cloud(str(run_dir), scale=50.0)
+    fig2 = plot_displacement_magnitude_cloud(str(run_dir))
+    fig3 = plot_ux_profile(str(run_dir))
+    fig4 = plot_strain_distribution(str(run_dir))
+    fig5 = plot_stress_distribution(str(run_dir))
 
     print("Generated figures:")
     print(fig1)
     print(fig2)
+    print(fig3)
+    print(fig4)
+    print(fig5)
 
     print("Done.")
 

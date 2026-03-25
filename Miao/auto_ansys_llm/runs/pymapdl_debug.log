@@ -187,3 +187,147 @@ DEBUG - GRPC_127.0.0.1:50052 -  mapdl_grpc - _multi_connect - Connection attempt
 DEBUG - GRPC_127.0.0.1:50052 -  mapdl_grpc - connectivity_callback - Channel connectivity changed to: ChannelConnectivity.CONNECTING
 DEBUG - GRPC_127.0.0.1:50052 -  mapdl_grpc - connectivity_callback - Channel connectivity changed to: ChannelConnectivity.TRANSIENT_FAILURE
 DEBUG - GRPC_127.0.0.1:50052 -  mapdl_grpc - _multi_connect - Connection attempt 2
+
+===============================================================================
+       NEW SESSION - 03/25/2026, 13:57:40
+===============================================================================
+LEVEL - INSTANCE NAME - MODULE - FUNCTION - MESSAGE
+DEBUG - pymapdl_global -  launcher - get_start_instance - 'PYMAPDL_START_INSTANCE' is unset, and there is no supplied value. Using default, which is 'True'.
+DEBUG - pymapdl_global -  launcher - get_start_instance_arg - Using 'start_instance' equal to True
+DEBUG - pymapdl_global -  launcher - get_ip - No IP address was supplied. Using the default IP address: 127.0.0.1
+DEBUG - pymapdl_global -  launcher - get_port - Using default port: 50052
+DEBUG - pymapdl_global -  launcher - get_port - Using default port 50052
+DEBUG - pymapdl_global -  launcher - get_run_location - Using run location at C:\Code\Smart-Manufacturing-Competition\Miao\auto_ansys_llm\runs
+DEBUG - pymapdl_global -  launcher - check_lock_file - Checking for lock file
+DEBUG - pymapdl_global -  launcher - remove_err_files - Removing temporary error file: C:\Code\Smart-Manufacturing-Competition\Miao\auto_ansys_llm\runs\file.err
+DEBUG - pymapdl_global -  launcher - check_mode - Using mode grpc
+DEBUG - pymapdl_global -  launcher - launch_mapdl - Using additional switches .
+DEBUG - pymapdl_global -  launcher - generate_start_parameters - Using start parameters {'additional_switches': '', 'exec_file': 'D:\\ANSYS\\ANSYS Inc\\v241\\ansys\\bin\\winx64\\ANSYS241.exe', 'ip': '127.0.0.1', 'jobname': 'file', 'launch_on_hpc': False, 'nproc': 1, 'override': True, 'port': 50052, 'print_com': False, 'ram': None, 'run_location': 'C:\\Code\\Smart-Manufacturing-Competition\\Miao\\auto_ansys_llm\\runs', 'start_instance': True, 'start_timeout': 120, 'transport_mode': None, 'uds_dir': None, 'uds_id': None, 'certs_dir': None, 'timeout': 120, 'launched': True}
+DEBUG - pymapdl_global -  launcher - launch_mapdl - Starting MAPDL
+DEBUG - pymapdl_global -  launcher - generate_mapdl_launch_command - Generated command: D:\ANSYS\ANSYS Inc\v241\ansys\bin\winx64\ANSYS241.exe -j file -np 1 -b -i .__tmp__.inp -o C:\Code\Smart-Manufacturing-Competition\Miao\auto_ansys_llm\runs\mapdl_console.txt -port 50052 -grpc
+INFO - pymapdl_global -  launcher - launch_grpc - 
+============
+============
+Running an MAPDL instance
+Location:
+C:\Code\Smart-Manufacturing-Competition\Miao\auto_ansys_llm\runs
+Command:
+D:\ANSYS\ANSYS Inc\v241\ansys\bin\winx64\ANSYS241.exe -j file -np 1 -b -i .__tmp__.inp -o C:\Code\Smart-Manufacturing-Competition\Miao\auto_ansys_llm\runs\mapdl_console.txt -port 50052 -grpc
+Env vars:
+{'ALLUSERSPROFILE': 'C:\\ProgramData', 'ANSYS241_DIR': 'D:\\ANSYS\\ANSYS Inc\\v241\\ANSYS', 'ANSYSLIC_DIR': 'D:\\ANSYS\\Shared Files\\licensing', 'ANSYSLMD_LICENSE_FILE': '1055@localhost', 'APPCODE_VM_OPTIONS': 'D:\\Win\\Win\\jetbra\\vmoptions\\appcode.vmoptions', 'APPDATA': 'C:\\Users\\lenovo\\AppData\\Roaming', 'AWP_LOCALE241': 'zh', 'AWP_ROOT241': 'D:\\ANSYS\\ANSYS Inc\\v241', 'CADOE_LIBDIR241': 'D:\\ANSYS\\ANSYS Inc\\v241\\CommonFiles\\Language\\zh', 'CHROME_CRASHPAD_PIPE_NAME': '\\\\.\\pipe\\crashpad_19600_YCRNOQADZIGELSIB', 'CLION_VM_OPTIONS': 'D:\\Win\\Win\\jetbra\\vmoptions\\clion.vmoptions', 'COMMONPROGRAMFILES': 'C:\\Program Files\\Common Files', 'COMMONPROGRAMFILES(X86)': 'C:\\Program Files (x86)\\Common Files', 'COMMONPROGRAMW6432': 'C:\\Program Files\\Common Files', 'COMPUTERNAME': 'LAPTOP-16RD6H1D', 'COMSPEC': 'C:\\WINDOWS\\system32\\cmd.exe', 'CONDA_DEFAULT_ENV': 'env', 'CONDA_EXE': 'C:\\Users\\lenovo\\anaconda3\\Scripts\\conda.exe', 'CONDA_PREFIX': 'C:\\Users\\lenovo\\anaconda3\\envs\\env', 'CONDA_PREFIX_1': 'C:\\Users\\lenovo\\anaconda3', 'CONDA_PROMPT_MODIFIER': '(env) ', 'CONDA_PYTHON_EXE': 'C:\\Users\\lenovo\\anaconda3\\python.exe', 'CONDA_SHLVL': '2', 'CUDA_PATH': 'C:\\Program Files\\NVIDIA GPU Computing Toolkit\\CUDA\\v11.8', 'CUDA_PATH_V11_8': 'C:\\Program Files\\NVIDIA GPU Computing Toolkit\\CUDA\\v11.8', 'CUDA_PATH_V12_8': 'D:\\CUDA', 'DATAGRIP_VM_OPTIONS': 'D:\\Win\\Win\\jetbra\\vmoptions\\datagrip.vmoptions', 'DATASPELL_VM_OPTIONS': 'D:\\Win\\Win\\jetbra\\vmoptions\\dataspell.vmoptions', 'DEVECOSTUDIO_VM_OPTIONS': 'D:\\Win\\Win\\jetbra\\vmoptions\\devecostudio.vmoptions', 'DRIVERDATA': 'C:\\Windows\\System32\\Drivers\\DriverData', 'EFC_31368_1262719628': '1', 'EFC_31368_1592913036': '1', 'EFC_31368_2283032206': '1', 'EFC_31368_2775293581': '1', 'EFC_31368_3789132940': '1', 'FPS_BROWSER_APP_PROFILE_STRING': 'Internet Explorer', 'FPS_BROWSER_USER_PROFILE_STRING': 'Default', 'GATEWAY_VM_OPTIONS': 'D:\\Win\\Win\\jetbra\\vmoptions\\gateway.vmoptions', 'GOLAND_VM_OPTIONS': 'D:\\Win\\Win\\jetbra\\vmoptions\\goland.vmoptions', 'HOMEDRIVE': 'C:', 'HOMEPATH': '\\Users\\lenovo', 'ICEMCFD_ROOT241': 'D:\\ANSYS\\ANSYS Inc\\v241\\icemcfd', 'ICEMCFD_ROOT242': 'D:\\ANSYS\\ANSYS Inc\\v242\\icemcfd', 'ICEMCFD_SYSDIR': 'win64_amd', 'IDEA_VM_OPTIONS': 'D:\\Win\\Win\\jetbra\\vmoptions\\idea.vmoptions', 'IGAME': 'E:\\iGame\\', 'IGCCSVC_DB': 'AQAAANCMnd8BFdERjHoAwE/Cl+sBAAAAqvmPHmHHcU+zvmrQ+1Fb1AQAAAACAAAAAAAQZgAAAAEAACAAAABcIBIkJfGLpqgcwOv2sx9RMBOU+DsguQdlH9RPd2T+jQAAAAAOgAAAAAIAACAAAABrB90IRDVjqyYDAs8Ee0ViPdAQXexNADbxTewyGtXCaWAAAADMXRmLQ+tLtpDTb4kxM+DVc+pxaz9PaJl0VLsd+8BvjWxSJusMj11nPqL2RpCzKuRbtuqTJhVWELUPEgLQRicKLciRV03Qpkq/65jUymlmrZu3wuc9p9ao7VPxmuPPF9tAAAAAAnZmuV3OL6hOc4Uxmj4T0+T9+dBOCv0934dnANHiMR4qas1GhTSEKBa2HVZLj8lRkH31jhyCLnKoDGUuPmvDlQ==', 'JETBRAINSCLIENT_VM_OPTIONS': 'D:\\Win\\Win\\jetbra\\vmoptions\\jetbrainsclient.vmoptions', 'JETBRAINS_CLIENT_VM_OPTIONS': 'D:\\Win\\Win\\jetbra\\vmoptions\\jetbrains_client.vmoptions', 'LOCALAPPDATA': 'C:\\Users\\lenovo\\AppData\\Local', 'LOGONSERVER': '\\\\LAPTOP-16RD6H1D', 'LSTC_LICENSE': 'Ansys', 'MGLS_LICENSE_FILE': 'D:\\win64\\LICENSE.TXT', 'NUMBER_OF_PROCESSORS': '32', 'NVTOOLSEXT_PATH': 'C:\\Program Files\\NVIDIA Corporation\\NvToolsExt\\', 'OMP_NUM_THREADS': '32', 'ONEDRIVE': 'C:\\Users\\lenovo\\OneDrive', 'ONEDRIVECONSUMER': 'C:\\Users\\lenovo\\OneDrive', 'OPENNI2_INCLUDE64': 'D:\\openni\\Include\\', 'OPENNI2_LIB64': 'D:\\openni\\Lib\\', 'OPENNI2_REDIST64': 'D:\\openni\\Redist\\', 'OS': 'Windows_NT', 'PATH': 'C:\\Users\\lenovo\\anaconda3\\envs\\env;C:\\Users\\lenovo\\anaconda3\\envs\\env\\Library\\mingw-w64\\bin;C:\\Users\\lenovo\\anaconda3\\envs\\env\\Library\\usr\\bin;C:\\Users\\lenovo\\anaconda3\\envs\\env\\Library\\bin;C:\\Users\\lenovo\\anaconda3\\envs\\env\\Scripts;C:\\Users\\lenovo\\anaconda3\\envs\\env\\bin;C:\\Users\\lenovo\\anaconda3\\condabin;D:\\Microsoft VS Code;C:\\Program Files (x86)\\NVIDIA Corporation\\PhysX\\Common;C:\\Program Files\\NVIDIA GPU Computing Toolkit\\CUDA\\v11.8\\bin;C:\\Program Files\\NVIDIA GPU Computing Toolkit\\CUDA\\v11.8\\libnvvp;D:\\CUDA\\bin;D:\\CUDA\\libnvvp;C:\\Windows\\system32;C:\\Windows;C:\\Windows\\System32\\Wbem;C:\\Windows\\System32\\WindowsPowerShell\\v1.0;C:\\Windows\\System32\\OpenSSH;C:\\Program Files (x86)\\Windows Kits\\10\\Windows Performance Toolkit;D:\\texlive\\2024\\bin\\windows;D:\\110\\Tools\\Binn;D:\\110\\DTS\\Binn;D:\\110\\Tools\\Binn\\ManagementStudio;C:\\Program Files\\dotnet;C:\\Program Files (x86)\\Windows Kits\\8.1\\Windows Performance Toolkit;C:\\Program Files (x86)\\QuickTime\\QTSystem;C:\\Program Files\\NVIDIA Corporation\\NVIDIA app\\NvDLISR;C:\\Program Files\\NVIDIA Corporation\\Nsight Compute 2022.3.0;C:\\Users\\lenovo\\anaconda3;C:\\Users\\lenovo\\anaconda3\\Scripts;C:\\Users\\lenovo\\anaconda3\\Library\\bin;C:\\Program Files\\NVIDIA GPU Computing Toolkit\\CUDA;C:\\Program Files\\NVIDIA GPU Computing Toolkit\\CUDA\\v11.8\\lib\\x64;C:\\WINDOWS\\system32;C:\\WINDOWS;C:\\WINDOWS\\System32\\Wbem;C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0;C:\\WINDOWS\\System32\\OpenSSH;D:\\Matlab\\runtime\\win64;D:\\Matlab\\bin;C:\\Program Files\\Microsoft SQL Server\\Client SDK\\ODBC\\170\\Tools\\Binn;D:\\150\\Tools\\Binn;C:\\Program Files\\Microsoft SQL Server\\150\\Tools\\Binn;C:\\Program Files\\Microsoft SQL Server\\150\\DTS\\Binn;C:\\Program Files\\Docker\\Docker\\resources\\bin;C:\\Program Files (x86)\\CODESYS\\APInstaller;C:\\Program Files\\Git\\cmd;C:\\Users\\lenovo\\AppData\\Local\\Microsoft\\WindowsApps;E:\\LenovoSoftstore\\Install\\QQliuxidating\\QQGameTempest\\Hall.57808;D:\\Microsoft VS Code\\bin;C:\\Users\\lenovo\\.dotnet\\tools;.;D:\\win64;D:\\TD\\bin;C:\\Users\\lenovo\\AppData\\Roaming\\Programs\\Zero Install;%USERPROFILE%\\AppData\\Local\\Microsoft\\WindowsApps;c:\\Users\\lenovo\\.vscode\\extensions\\ms-python.debugpy-2025.18.0-win32-x64\\bundled\\scripts\\noConfigScripts', 'PATHEXT': '.COM;.EXE;.BAT;.CMD;.VBS;.VBE;.JS;.JSE;.WSF;.WSH;.MSC;.CPL', 'PHPSTORM_VM_OPTIONS': 'D:\\Win\\Win\\jetbra\\vmoptions\\phpstorm.vmoptions', 'PROCESSOR_ARCHITECTURE': 'AMD64', 'PROCESSOR_IDENTIFIER': 'Intel64 Family 6 Model 183 Stepping 1, GenuineIntel', 'PROCESSOR_LEVEL': '6', 'PROCESSOR_REVISION': 'b701', 'PROGRAMDATA': 'C:\\ProgramData', 'PROGRAMFILES': 'C:\\Program Files', 'PROGRAMFILES(X86)': 'C:\\Program Files (x86)', 'PROGRAMW6432': 'C:\\Program Files', 'PSMODULEPATH': 'C:\\Users\\lenovo\\Documents\\WindowsPowerShell\\Modules;C:\\Program Files\\WindowsPowerShell\\Modules;C:\\WINDOWS\\system32\\WindowsPowerShell\\v1.0\\Modules;D:\\110\\Tools\\PowerShell\\Modules\\;D:\\150\\Tools\\PowerShell\\Modules\\', 'PUBLIC': 'C:\\Users\\Public', 'PYCHARM_VM_OPTIONS': 'D:\\Win\\Win\\jetbra\\vmoptions\\pycharm.vmoptions', 'P_SCHEMA': 'D:\\ANSYS\\ANSYS Inc\\v241\\AISOL\\CADIntegration\\Parasolid\\PSchema', 'QT_DPI_ADJUSTMENT_POLICY': 'AdjustDpi', 'RIDER_VM_OPTIONS': 'D:\\Win\\Win\\jetbra\\vmoptions\\rider.vmoptions', 'RUBYMINE_VM_OPTIONS': 'D:\\Win\\Win\\jetbra\\vmoptions\\rubymine.vmoptions', 'SESSIONNAME': 'Console', 'SOS_DEBUG_EXE': 'D:\\ANSYS\\ANSYS Inc\\v241\\optiSLang\\sos\\sos_console.exe', 'SOS_EXE': 'D:\\ANSYS\\ANSYS Inc\\v241\\optiSLang\\sos\\sos.exe', 'SOS_INSTALL_DIR': 'D:\\ANSYS\\ANSYS Inc\\v241\\optiSLang\\sos', 'SSL_CERT_DIR': 'C:\\Users\\lenovo\\anaconda3\\envs\\env\\Library\\ssl\\certs', 'SSL_CERT_FILE': 'C:\\Users\\lenovo\\anaconda3\\envs\\env\\Library\\ssl\\cacert.pem', 'STUDIO_VM_OPTIONS': 'D:\\Win\\Win\\jetbra\\vmoptions\\studio.vmoptions', 'SYSTEMDRIVE': 'C:', 'SYSTEMROOT': 'C:\\WINDOWS', 'TEMP': 'C:\\Users\\lenovo\\AppData\\Local\\Temp', 'TMP': 'C:\\Users\\lenovo\\AppData\\Local\\Temp', 'USERDOMAIN': 'LAPTOP-16RD6H1D', 'USERDOMAIN_ROAMINGPROFILE': 'LAPTOP-16RD6H1D', 'USERNAME': 'lenovo', 'USERPROFILE': 'C:\\Users\\lenovo', 'VSCODE_PYTHON_AUTOACTIVATE_GUARD': '1', 'WEBIDE_VM_OPTIONS': 'D:\\Win\\Win\\jetbra\\vmoptions\\webide.vmoptions', 'WEBSTORM_VM_OPTIONS': 'D:\\Win\\Win\\jetbra\\vmoptions\\webstorm.vmoptions', 'WINDIR': 'C:\\WINDOWS', 'XWECHAT_MM_CRASHPAD_PIPE': '\\\\.\\pipe\\crashpad_3696_MYEZADAGAHCVKXUM', 'ZES_ENABLE_SYSMAN': '1', 'TERM_PROGRAM': 'vscode', 'TERM_PROGRAM_VERSION': '1.112.0', 'LANG': 'zh_CN.UTF-8', 'COLORTERM': 'truecolor', 'GIT_ASKPASS': 'c:\\Users\\lenovo\\AppData\\Roaming\\Code\\User\\globalStorage\\vscode.git\\askpass\\493597c785d4c5cb\\askpass.sh', 'VSCODE_GIT_ASKPASS_NODE': 'D:\\Microsoft VS Code\\Code.exe', 'VSCODE_GIT_ASKPASS_EXTRA_ARGS': '', 'VSCODE_GIT_ASKPASS_MAIN': 'c:\\Users\\lenovo\\AppData\\Roaming\\Code\\User\\globalStorage\\vscode.git\\askpass\\493597c785d4c5cb\\askpass-main.js', 'VSCODE_GIT_IPC_HANDLE': '\\\\.\\pipe\\vscode-git-21a496aa74-sock', 'PYDEVD_DISABLE_FILE_VALIDATION': '1', 'VSCODE_DEBUGPY_ADAPTER_ENDPOINTS': 'c:\\Users\\lenovo\\.vscode\\extensions\\ms-python.debugpy-2025.18.0-win32-x64\\.noConfigDebugAdapterEndpoints\\endpoint-bf0812971f072f11.txt', 'BUNDLED_DEBUGPY_PATH': 'c:\\Users\\lenovo\\.vscode\\extensions\\ms-python.debugpy-2025.18.0-win32-x64\\bundled\\libs\\debugpy', 'PYTHONSTARTUP': 'c:\\Users\\lenovo\\AppData\\Roaming\\Code\\User\\workspaceStorage\\b485bccd28cdde6138a0e720dff3e33f\\ms-python.python\\pythonrc.py', 'PYTHON_BASIC_REPL': '1', 'VSCODE_INJECTION': '1', '_CONDA_EXE': 'C:\\Users\\lenovo\\anaconda3\\Scripts\\conda.exe', '_CONDA_ROOT': 'C:\\Users\\lenovo\\anaconda3', '__CONDA_OPENSSL_CERT_DIR_SET': '1', '__CONDA_OPENSSL_CERT_FILE_SET': '1', 'DEEPSEEK_API_KEY': 'sk-48034dbab4184afb85f9c9d6655d2d26', 'DEEPSEEK_BASE_URL': 'https://api.deepseek.com', 'DEEPSEEK_MODEL': 'deepseek-chat', 'RUNS_DIR': 'runs', 'ANSYS_BACKEND': 'mapdl', 'ANSYS_MAPDL_EXEC': 'D:\\ANSYS\\ANSYS Inc\\v241\\ansys\\bin\\winx64\\ANSYS241.exe', 'ANS_CMD_NODIAG': 'TRUE'}
+============
+============
+DEBUG - pymapdl_global -  launcher - launch_grpc - Writing temporary input file: .__tmp__.inp with 'FINISH' command.
+DEBUG - pymapdl_global -  launcher - launch_grpc - MAPDL starting in background.
+DEBUG - pymapdl_global -  launcher - check_mapdl_launch - Generating queue object for stdout
+DEBUG - pymapdl_global -  launcher - _create_queue_for_std - No STDOUT. Not checking MAPDL this way.
+DEBUG - pymapdl_global -  launcher - check_mapdl_launch - Checking process is alive
+DEBUG - pymapdl_global -  launcher - check_mapdl_launch - Checking file error is created
+DEBUG - pymapdl_global -  launcher - _check_file_error_created - MAPDL session successfully started (Error file found)
+DEBUG - GRPC_127.0.0.1:50052 -  mapdl_core - __init__ - Logging set to DEBUG
+INFO - GRPC_127.0.0.1:50052 -  mapdl_grpc - _configure_transport - Using WNUA transport on 127.0.0.1:50052
+DEBUG - GRPC_127.0.0.1:50052 -  mapdl_grpc - __init__ - Creating channel to 127.0.0.1:50052
+DEBUG - GRPC_127.0.0.1:50052 -  mapdl_grpc - _create_channel - Opening channel at 127.0.0.1:50052
+DEBUG - pymapdl_global -  launcher - _create_queue_for_std - No STDOUT. Not checking MAPDL this way.
+DEBUG - pymapdl_global -  launcher - _create_queue_for_std - No STDOUT. Not checking MAPDL this way.
+DEBUG - GRPC_127.0.0.1:50052 -  mapdl_grpc - connectivity_callback - Channel connectivity changed to: ChannelConnectivity.IDLE
+DEBUG - GRPC_127.0.0.1:50052 -  mapdl_grpc - _multi_connect - Connection attempt 1
+DEBUG - GRPC_127.0.0.1:50052 -  mapdl_grpc - connectivity_callback - Channel connectivity changed to: ChannelConnectivity.CONNECTING
+DEBUG - GRPC_127.0.0.1:50052 -  mapdl_grpc - connectivity_callback - Channel connectivity changed to: ChannelConnectivity.READY
+DEBUG - GRPC_127.0.0.1:50052 -  mapdl_grpc - _connect - Established connection to MAPDL gRPC
+DEBUG - GRPC_127.0.0.1:50052 -  mapdl_grpc - _multi_connect - Connected
+DEBUG - GRPC_127.0.0.1:50052 -  mapdl_grpc - _connect_to_mapdl - Connection established
+DEBUG - GRPC_127.0.0.1:50052 -  mesh_grpc - __init__ - Attached MAPDL object to MapdlMesh.
+DEBUG - GRPC_127.0.0.1:50052 -  mesh_grpc - _reset_cache - Resetting cache
+DEBUG - GRPC_127.0.0.1:50052 -  mapdl_core - __enter__ - Caching routine Begin level
+DEBUG - GRPC_127.0.0.1:50052 -  mapdl_core - __exit__ - Restoring routine 'Begin level'
+DEBUG - GRPC_127.0.0.1:50052 -  mesh_grpc - _reset_cache - Resetting cache
+DEBUG - GRPC_127.0.0.1:50052 -  mapdl_core - run - Running (verbose: False, mute=True): 'FINISH'
+DEBUG - GRPC_127.0.0.1:50052 -  mapdl_core - __enter__ - Caching routine Begin level
+DEBUG - GRPC_127.0.0.1:50052 -  mesh_grpc - _reset_cache - Resetting cache
+DEBUG - GRPC_127.0.0.1:50052 -  mapdl_core - run - Running (verbose: False, mute=True): '/POST26'
+DEBUG - GRPC_127.0.0.1:50052 -  mesh_grpc - _reset_cache - Resetting cache
+DEBUG - GRPC_127.0.0.1:50052 -  mapdl_core - run - Running (verbose: False, mute=True): 'NUMVAR,200'
+DEBUG - GRPC_127.0.0.1:50052 -  mapdl_core - __exit__ - Restoring routine 'Begin level'
+DEBUG - GRPC_127.0.0.1:50052 -  mesh_grpc - _reset_cache - Resetting cache
+DEBUG - GRPC_127.0.0.1:50052 -  mapdl_core - run - Running (verbose: False, mute=True): 'FINISH'
+DEBUG - GRPC_127.0.0.1:50052 -  mesh_grpc - _reset_cache - Resetting cache
+DEBUG - GRPC_127.0.0.1:50052 -  mapdl_core - run - Running (verbose: False, mute=False): '/INQUIRE,,DIRECTORY,,'
+INFO - GRPC_127.0.0.1:50052 -  mapdl_core - run - PARAMETER  = C:\Code\Smart-Manufacturing-Competition\Miao\auto_ansys_llm\runs
+DEBUG - GRPC_127.0.0.1:50052 -  mapdl_core - _check_mapdl_os - MAPDL is running on windows OS.
+DEBUG - GRPC_127.0.0.1:50052 -  mesh_grpc - _reset_cache - Resetting cache
+DEBUG - GRPC_127.0.0.1:50052 -  mapdl_core - run - Running (verbose: False, mute=False): '/SHOW,PNG,,,'
+INFO - GRPC_127.0.0.1:50052 -  mapdl_core - run - /SHOW SWITCH PLOTS TO  PNG         - RASTER MODE.
+DEBUG - GRPC_127.0.0.1:50052 -  mapdl_grpc - _set_no_abort - Setting to no abort
+DEBUG - GRPC_127.0.0.1:50052 -  mesh_grpc - _reset_cache - Resetting cache
+DEBUG - GRPC_127.0.0.1:50052 -  mapdl_core - run - Running (verbose: False, mute=True): '/NERR,,,-1'
+DEBUG - GRPC_127.0.0.1:50052 -  mesh_grpc - _reset_cache - Resetting cache
+DEBUG - GRPC_127.0.0.1:50052 -  mapdl_core - run - Running (verbose: False, mute=False): '/INQUIRE,,DIRECTORY,,'
+INFO - GRPC_127.0.0.1:50052 -  mapdl_core - run - PARAMETER  = C:\Code\Smart-Manufacturing-Competition\Miao\auto_ansys_llm\runs
+DEBUG - GRPC_127.0.0.1:50052 -  mapdl_grpc - _cache_pids - Caching PIDs
+DEBUG - GRPC_127.0.0.1:50052 -  mesh_grpc - _reset_cache - Resetting cache
+DEBUG - GRPC_127.0.0.1:50052 -  mapdl_core - run - Running (verbose: False, mute=False): '/INQUIRE,,DIRECTORY,,'
+INFO - GRPC_127.0.0.1:50052 -  mapdl_core - run - PARAMETER  = C:\Code\Smart-Manufacturing-Competition\Miao\auto_ansys_llm\runs
+DEBUG - GRPC_127.0.0.1:50052 -  mapdl_grpc - _cache_pids - Recaching PIDs: [15464, 21904, 36180, 5764, 36756, 34948]
+INFO - GRPC_127.0.0.1:50052 -  mapdl_grpc - __init__ - Connected to MAPDL server running at localhost on 127.0.0.1:50052 on windows OS
+DEBUG - GRPC_127.0.0.1:50052 -  mapdl_grpc - input - Using python working directory as 'dir_' value.
+DEBUG - GRPC_127.0.0.1:50052 -  mapdl_grpc - _get_time_step_stream - The time_step argument is set to: 500
+DEBUG - GRPC_127.0.0.1:50052 -  mesh_grpc - _reset_cache - Resetting cache
+DEBUG - GRPC_127.0.0.1:50052 -  mapdl_core - run - Running (verbose: False, mute=False): '/INQUIRE,,DIRECTORY,,'
+INFO - GRPC_127.0.0.1:50052 -  mapdl_core - run - PARAMETER  = C:\Code\Smart-Manufacturing-Competition\Miao\auto_ansys_llm\runs
+DEBUG - GRPC_127.0.0.1:50052 -  mesh_grpc - _reset_cache - Resetting cache
+DEBUG - GRPC_127.0.0.1:50052 -  mapdl_core - run - Running (verbose: False, mute=False): '/POST1'
+INFO - GRPC_127.0.0.1:50052 -  mapdl_core - run - *****MAPDL VERIFICATION RUN ONLY*****
+     DO NOT USE RESULTS FOR PRODUCTION
+
+          ***** MAPDL RESULTS INTERPRETATION (POST1) *****
+
+
+ USE LAST SUBSTEP ON RESULT FILE  FOR LOAD CASE 0 
+
+ SET COMMAND GOT LOAD STEP=     1  SUBSTEP=     1  CUMULATIVE ITERATION=     1
+   TIME/FREQUENCY=  1.0000    
+ TITLE=
+DEBUG - GRPC_127.0.0.1:50052 -  mesh_grpc - _reset_cache - Resetting cache
+DEBUG - GRPC_127.0.0.1:50052 -  mapdl_core - run - Running (verbose: False, mute=False): 'SET,LAST,,,,,,,'
+INFO - GRPC_127.0.0.1:50052 -  mapdl_core - run - USE LAST SUBSTEP ON RESULT FILE  FOR LOAD CASE 0 
+
+ SET COMMAND GOT LOAD STEP=     1  SUBSTEP=     1  CUMULATIVE ITERATION=     1
+   TIME/FREQUENCY=  1.0000    
+ TITLE=
+DEBUG - GRPC_127.0.0.1:50052 -  mesh_grpc - _update_cache_nnum - Updating nodes cache
+DEBUG - pymapdl_global -  misc - wrapper - Thread started with name: Threaded `_update_cache_nnum` function
+DEBUG - pymapdl_global -  misc - wrapper - Thread started with name: Threaded `_update_node_coord` function
+DEBUG - GRPC_127.0.0.1:50052 -  mapdl_grpc - exit - Exiting MAPLD gRPC instance 127.0.0.1:50052 on 'C:\Code\Smart-Manufacturing-Competition\Miao\auto_ansys_llm\runs'.
+DEBUG - GRPC_127.0.0.1:50052 -  mapdl_grpc - _cache_pids - Caching PIDs
+DEBUG - GRPC_127.0.0.1:50052 -  mesh_grpc - _reset_cache - Resetting cache
+DEBUG - GRPC_127.0.0.1:50052 -  mapdl_core - run - Running (verbose: False, mute=False): '/INQUIRE,,DIRECTORY,,'
+INFO - GRPC_127.0.0.1:50052 -  mapdl_core - run - PARAMETER  = C:\Code\Smart-Manufacturing-Competition\Miao\auto_ansys_llm\runs
+DEBUG - GRPC_127.0.0.1:50052 -  mapdl_grpc - _cache_pids - Recaching PIDs: [15464, 21904, 36180, 5764, 36756, 34948]
+DEBUG - GRPC_127.0.0.1:50052 -  mesh_grpc - _reset_cache - Resetting cache
+DEBUG - GRPC_127.0.0.1:50052 -  mapdl_core - run - Running (verbose: False, mute=False): 'FINISH'
+INFO - GRPC_127.0.0.1:50052 -  mapdl_core - run - EXIT THE MAPDL POST1 DATABASE PROCESSOR
+
+
+ ***** ROUTINE COMPLETED *****  CP =         0.000
+DEBUG - GRPC_127.0.0.1:50052 -  mapdl_grpc - _ctrl - Issuing CtrlRequest "EXIT" with option "".
+DEBUG - GRPC_127.0.0.1:50052 -  mapdl_grpc - connectivity_callback - Channel connectivity changed to: ChannelConnectivity.IDLE
+DEBUG - GRPC_127.0.0.1:50052 -  mapdl_grpc - connectivity_callback - Channel connectivity changed to: ChannelConnectivity.CONNECTING
+DEBUG - GRPC_127.0.0.1:50052 -  mapdl_grpc - connectivity_callback - Channel connectivity changed to: ChannelConnectivity.TRANSIENT_FAILURE
+DEBUG - GRPC_127.0.0.1:50052 -  mapdl_grpc - _close_process - Closing processes
+DEBUG - GRPC_127.0.0.1:50052 -  mapdl_grpc - _kill_process - Killing process using subprocess.Popen.terminate
+DEBUG - GRPC_127.0.0.1:50052 -  mapdl_grpc - _kill_child_process - Killing MAPDL process: 34948
+DEBUG - GRPC_127.0.0.1:50052 -  mapdl_grpc - _kill_child_process - Process 34948 killed properly.
+DEBUG - GRPC_127.0.0.1:50052 -  mapdl_grpc - _kill_child_process - Killing MAPDL process: 36756
+DEBUG - GRPC_127.0.0.1:50052 -  mapdl_grpc - _kill_child_process - Process 36756 killed properly.
+DEBUG - GRPC_127.0.0.1:50052 -  mapdl_grpc - _kill_child_process - Killing MAPDL process: 5764
+DEBUG - GRPC_127.0.0.1:50052 -  mapdl_grpc - _kill_child_process - Process 5764 killed properly.
+DEBUG - GRPC_127.0.0.1:50052 -  mapdl_grpc - _kill_child_process - Killing MAPDL process: 36180
+DEBUG - GRPC_127.0.0.1:50052 -  mapdl_grpc - _kill_child_process - Process 36180 killed properly.
+DEBUG - GRPC_127.0.0.1:50052 -  mapdl_grpc - _kill_child_process - Killing MAPDL process: 21904
+DEBUG - GRPC_127.0.0.1:50052 -  mapdl_grpc - _kill_child_process - Process 21904 killed properly.
+DEBUG - GRPC_127.0.0.1:50052 -  mapdl_grpc - _kill_child_process - Killing MAPDL process: 15464
+DEBUG - GRPC_127.0.0.1:50052 -  mapdl_grpc - _kill_child_process - Process 15464 killed properly.
+DEBUG - GRPC_127.0.0.1:50052 -  mapdl_grpc - is_alive - MAPDL instance is not alive because the channel is not 'IDLE' o 'READY'.
+DEBUG - GRPC_127.0.0.1:50052 -  mapdl_grpc - _close_process - All MAPDL processes exited
+DEBUG - GRPC_127.0.0.1:50052 -  mapdl_grpc - _remove_lock_file - Removing lock file after exit.

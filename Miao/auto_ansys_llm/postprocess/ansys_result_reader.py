@@ -17,32 +17,55 @@ def read_nodal_results(run_dir: str) -> pd.DataFrame:
     return pd.read_csv(path)
 
 
-def build_mvp_result_package(run_dir: str, elastic_modulus: float) -> dict:
-    nodal_df = read_nodal_results(run_dir)
+def build_3d_result_package(run_dir: str, elastic_modulus: float) -> dict:
+    df = read_nodal_results(run_dir)
 
-    if nodal_df.empty:
+    if df.empty:
         raise ValueError("Nodal result table is empty.")
 
-    x_min = float(nodal_df["x"].min())
-    x_max = float(nodal_df["x"].max())
+    df = df.sort_values(["x", "y", "z"]).reset_index(drop=True)
+
+    x_min = float(df["x"].min())
+    x_max = float(df["x"].max())
     length = x_max - x_min
 
-    right_node = nodal_df.loc[nodal_df["x"].idxmax()]
-    u_end = float(right_node["ux"])
+    if length <= 0:
+        raise ValueError("Computed model length is invalid.")
 
-    strain = u_end / length if length != 0 else 0.0
-    stress = elastic_modulus * strain
+    left_face = df[df["x"] == x_min]
+    right_face = df[df["x"] == x_max]
+
+    left_mean_ux = float(left_face["ux"].mean())
+    right_mean_ux = float(right_face["ux"].mean())
+
+    axial_strain = (right_mean_ux - left_mean_ux) / length
+    axial_stress = elastic_modulus * axial_strain
 
     result = {
         "length": length,
-        "end_displacement": u_end,
-        "axial_strain_mvp": strain,
-        "axial_stress_mvp": stress,
-        "max_abs_displacement": float(nodal_df["ux"].abs().max()),
-        "node_count": int(len(nodal_df)),
+        "left_face_mean_ux": left_mean_ux,
+        "right_face_mean_ux": right_mean_ux,
+        "axial_strain_mvp": axial_strain,
+        "axial_stress_mvp": axial_stress,
+        "max_displacement_magnitude": float(df["umag"].max()),
+        "node_count": int(len(df)),
     }
 
     result_path = Path(run_dir) / "parsed_results.json"
     result_path.write_text(json.dumps(result, indent=2), encoding="utf-8")
+
+    # 生成沿 x 方向的平均分布
+    profile = df.groupby("x", as_index=False).agg({
+        "ux": "mean",
+        "uy": "mean",
+        "uz": "mean",
+        "umag": "mean",
+        "seqv": "mean",
+    })
+    profile["strain_mvp"] = axial_strain
+    profile["stress_mvp"] = axial_stress
+
+    profile_path = Path(run_dir) / "x_profile_results.csv"
+    profile.to_csv(profile_path, index=False)
 
     return result

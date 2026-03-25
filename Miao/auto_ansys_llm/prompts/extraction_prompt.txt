@@ -1,4 +1,4 @@
-Extract ANSYS simulation parameters from the following experiment description.
+Extract 3D ANSYS simulation parameters from the following experiment description.
 
 Required output schema:
 {
@@ -6,7 +6,9 @@ Required output schema:
   "problem_type": "...",
   "geometry": {
     "length": 0.0,
-    "area": 0.0
+    "width": 0.0,
+    "height": 0.0,
+    "element_size": 0.0
   },
   "material": {
     "name": "...",
@@ -16,13 +18,15 @@ Required output schema:
   },
   "boundary_conditions": [
     {
-      "type": "fixed or displacement",
-      "node": 1,
+      "face": "x_min",
+      "dofs": ["UX", "UY", "UZ"],
       "value": 0.0
     }
   ],
   "load": {
-    "type": "force or displacement",
+    "type": "force",
+    "face": "x_max",
+    "direction": "FX",
     "value": 0.0
   },
   "assumptions": [],
@@ -31,9 +35,7 @@ Required output schema:
 
 Extraction notes:
 - Convert all values to SI units.
-- Current target model is a simple axial bar in ANSYS.
-- If the text gives diameter or radius instead of area, do not calculate area unless the text clearly provides enough information and the assumption is explicitly listed.
-- If information is missing, put the field name into missing_fields.
+- Current target model is a 3D rectangular solid in ANSYS MAPDL.
 - Output JSON only, no markdown, no explanation.
 
 Experiment text:
