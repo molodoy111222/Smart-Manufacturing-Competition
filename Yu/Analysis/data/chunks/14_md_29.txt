@@ -1,3 +1,0 @@
-lot of the average $R P D$ value.
-
-For the improvement strategy, PFSPNet_NEH can get better results than PFSPNet_LS1-3 on all scales in a shorter time. Besides, the VAR values of the PFSPNet_NEH are smaller than PFSPNet_LS1-3 on all scales. That is, the PFSPNet_NEH has better robustness than PFSPNet_LS1-3. The statistical results in the Table VI also show that the PFSPNet_NEH is significantly better than PFSPNet_LS1-3. Thus, it is concluded that improvement strategy has a positive impact on improving performance of the PFSPNet_NEH.

@@ -1,9 +1,0 @@
-es that the agent does not select any unrequired SFPs and is therefore not wasting production capacity for required SFPs.
-
-We define the mask as a vector $\begin{array} { r c l } { { { \bf { m } } _ { a } ( t ) } } & { { = } } & { { [ { m _ { a , 0 } ( t ) } } } \end{array}$ , $m _ { a , 1 } ( t ) , \hdots , m _ { a , 7 } ( t ) ]$ , where each element is defined as
-
-$$
-m _ { a , \tau } ( t ) = \left\{ { \begin{array} { l l } { 1 , } & { { \mathrm { i f } } \nu _ { \tau , e n d } ( t ) > 0 } \\ { 0 } \end{array} } \right.
-$$
-
-The values for the mask are computed immediately before each decision point of the agent. For undesirable actions, the probability that the agent will choose that action is set to 0.

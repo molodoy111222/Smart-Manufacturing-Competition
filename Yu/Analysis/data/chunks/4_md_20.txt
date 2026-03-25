@@ -1,5 +1,0 @@
-ollows, where $C _ { \mathrm { m a x } } ^ { * }$ is the best $C _ { \mathrm { m a x } }$ obtained by all compared algorithms and $C _ { \mathrm { m a x } } ^ { \mathrm { a l g } }$ is the $C _ { \mathrm { m a x } }$ obtained by algorithm alg:
-
-$$
-\mathrm { R P D } \ : = \ : \left( C _ { \operatorname* { m a x } } ^ { \mathrm { a l g } } - C _ { \operatorname* { m a x } } ^ { * } \right) / C _ { \operatorname* { m a x } } ^ { * } \times 1 0 0 \% .
-$$

@@ -1,7 +1,0 @@
-rformance and strong generalization abilities when dealing with unseen environments and uncertainties, which can closely resemble real-world conditions.
-
-TABLE VI RESULTS OF ABLATION STUDY
-
-<table><tr><td>Instance</td><td>Proposed method (GAT)</td><td>Proposed method replacing GAT with GCN</td></tr><tr><td>30×20</td><td>2628</td><td>2740</td></tr><tr><td>50×20</td><td>3547</td><td>3703</td></tr></table>
-
-We conclude with the reasons why the proposed method can achieve promising results. First, the design of the states and the reward can help the subsequent GAT learn good feature representations. The agent can benefit from these to make a good decision about taking action. Second, the proposed method uses a graph representation that comprises different arcs and nodes to formulate the JSSP problem. Finally, we use the GAT attention mechanism to enable the model to pay attention to informative neighbors while ignoring the irrelevant ones.

@@ -1,5 +1,0 @@
-# E. REAL-TIME MONITORING OF EXECUTING THE SCHEDULING PLAN ON SPFP
-
-Assuming the user selects Mode 1 of operation, the optimized scheduled plan can be executed while monitoring the real-time status of the machines through the user dashboard, as illustrated in Fig. 19. Here, four instances are recorded to show the machines, operation, and job number during random moments in the production process. Fig. 19(a) shows that after 5 units of time, the milling machines (M1, M8, M15) began executing jobs 5, 4 and 6 respectively, while the mixing machine M16 started to mix job number 1.
-
-As time passes, more and more operations are executed as in Figs. 19(b) and (c). Finally, Fig. 19(d) clearly shows that after 81 units of time, the production process is already finished, and all machines are idle as the minimized makespan was 75-time units in this mode of operation. This module aims to clarify the status of each machine at any time during the production process or even after the end of the production process, in this case all machines are idle.

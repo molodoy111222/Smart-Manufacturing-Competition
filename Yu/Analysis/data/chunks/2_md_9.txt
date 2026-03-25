@@ -1,4 +1,0 @@
-\underset { ( s , a ) } { \mathbb { E } } \left\{ \operatorname* { m i n } \left( \begin{array} { c } { { \mathrm { c l i p } ( r ( \theta ) , 1 - \epsilon , 1 + \epsilon ) \cdot A ^ { \pi _ { \theta _ { k } } } ( s , a ) , } } \\ { { r ( \theta ) \cdot A ^ { \pi _ { \theta _ { k } } } ( s , a ) } } \end{array} \right) \right\} _ { \begin{array} { c } { { \begin{array} { c } { { \begin{array} { r l } { \end{array} } } \end{array} } } \end{array} } } } \end{array} \right.
-$$
-
-where $\begin{array} { r } { r \left( \theta \right) = \frac { \pi _ { \theta } \left( a \vert s \right) } { \pi _ { \theta _ { k } } \left( a \vert s \right) } } \end{array}$ and $\epsilon \in ( 0 , 1 )$ . The clip function is used to constrain the similarity between $\pi _ { \boldsymbol { \theta } _ { k } }$ and $\pi _ { \theta }$ .

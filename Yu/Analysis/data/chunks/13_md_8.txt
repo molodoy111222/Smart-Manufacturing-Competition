@@ -1,7 +1,0 @@
-# 3.3 DAN-Mamba Integration
-
-The DAN-Mamba framework integrates the structured local feature extraction of DAN with Mamba's global temporal modeling capacity. The architecture follows a two-stage pipeline:
-
-• Feature Extraction: DAN processes the composite state vector $S _ { t }$ to produce refined embeddings $H _ { t }$ that encode local spatial dependencies. • Temporal Modeling: Mamba ingests $H _ { t }$ and propagates it through its state-space layers to capture global scheduling dynamics, producing a context-aware representation $G _ { t }$ used by the policy network.
-
-This synergy enables the agent to make globally informed scheduling decisions while retaining local constraint fidelity.

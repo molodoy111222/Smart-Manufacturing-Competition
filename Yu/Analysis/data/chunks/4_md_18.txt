@@ -1,3 +1,0 @@
-# D. Knowledge-Guided Training Process
-
-Algorithm 1 shows the training process of the KRL. After initializing the parameters of the policy network, $N$ instances with $\pi ^ { * }$ are generated randomly. These N instances are adopted to train the network for $G$ iterations, and then other $N$ new instances will be generated for training in the next steps. In each iteration, improved policy-based RL and knowledge-guided improvement strategy are introduced and the parameters are optimized by ADAM [28] optimization algorithm. Once the training is complete, the trained policy network can be utilized for iterative end-to-end generation.

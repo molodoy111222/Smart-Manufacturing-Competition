@@ -1,8 +1,0 @@
-# 4.2.3 Creation and Evaluation of Respective Production Scenarios
-
-The third step involves the actual evaluation of the decision results, in which scenarios are simulated, evaluated and compared to each other. Based on the collection of changes and deviations in 4.2.2, problems that occur in a given production can be aggregated into a new scenario (adapted scenario). In addition to the initial scenario and the adapted one, a third scenario is built, which contains the same changes but uses a different order release method (comparative scenario). For this purpose and in the considered scenario, Conwip 50, scheduled order release (SOR) based on backward scheduling and workload control (WC) (see section 3.1.1) have shown the best results and are consequently chosen, whereby for each parameter the best-performing method is selected.
-
-If there is a deviation in the agent’s performance in the second scenario, detailed individual evaluations are necessary to identify the main impact. To carry this out, further scenarios are generated that consider each change or disruption individually. For the individual scenarios, the orders are released once by the agent and once by the best comparative method. There are then two scenarios (agent and comparative method) for each change and deviation. To minimize the effort involved, the individual scenarios are not generated upfront, but only on demand using the decision hierarchy in Figure 4. Critical deviations are assessed according to each key figure, which are detailed in the next section.
-
-![](images/d74a36e3d1e68ee3f4416a5f4a1a288395288796765b79b548dd2364ea35d238.jpg)
-Figure 4: Overview of the decision hierarchy.

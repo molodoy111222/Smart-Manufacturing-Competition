@@ -1,6 +1,0 @@
-# A. Problem description
-
-HFSP can be described as follows: $N$ jobs are processed on $M$ machines, each job needs to go through $S$ stages, each stage has at least one processing machine, and at least one stage has at least two processing machines, and the job can be processed on any machine in the stage. As shown in Fig. 1.
-
-![](images/6448fd9628b4ebdbdae7d7379bb8208c3c1904bb11bca2232e75772ae666d0e3.jpg)
-Fig. 1. Hybrid flow-shop scheduling model.

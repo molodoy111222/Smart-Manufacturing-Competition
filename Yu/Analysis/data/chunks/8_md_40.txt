@@ -1,3 +1,0 @@
-# a: MUTATION PROCESS
-
-The mutation process has a small probability in GA because the higher probability, the higher possibility to damage the good chromosomes and generate less quality solutions. The mutation process is performed on two stages: machine selection part mutation and operation sequence part mutation.

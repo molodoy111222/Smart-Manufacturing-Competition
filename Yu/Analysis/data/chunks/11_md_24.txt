@@ -1,7 +1,0 @@
-factory scheduling are provided in the Supplementary Material (see Section S-VII).
-
-![](images/0387f76a2c93bcac5fb8f7da9b795a1a3e6a337a0cab19f8e90e5ab2e3b54ac5.jpg)
-Fig. 1. Workflow of the proposed methodology for EDHHFSP.
-
-![](images/e07ad6aa6a046bed4214051e765ade313f2fcc016fd7e2534cdbb840a8f81b9a.jpg)
-Fig. 2. Illustration of arc types in the scheduling model: (a) Conjunctive arcs: representing fixed sequential dependencies between operations, (b) disjunctive arcs between operations and machines: highlighting alternative paths for operation-to-machine assignments, (c) disjunctive arcs between jobs and factories: showing flexible allocation options for assigning jobs to factories.

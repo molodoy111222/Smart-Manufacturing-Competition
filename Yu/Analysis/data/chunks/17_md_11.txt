@@ -1,6 +1,0 @@
-# IV. METHOD
-
-This section introduces the proposed method in detail. In this article, solving the FJSP is considered as a sequential decision-making process, which iteratively takes a scheduling action to assign an operation to a compatible machine at each state, until all the operations are scheduled. The workflow of the proposed method is shown in Fig. 3. In each iteration, the scheduling state is first transformed into a heterogeneous graph structure (see Section IV-B). Then, an HGNN with a two-stage embedding process is applied to the heterogeneous graph to extract the feature embeddings of the operations and machines (see Section IV-C), which are consumed by the decision-making network to generate the action probability distribution, from which a scheduling action is sampled (see Section IV-D). In the following subsection, the MDP formulation of the above process is first presented.
-
-![](images/bf70a3cf3be8fcb24371861a169d7e548614fbc5a797e5395fe4f8e873529ced.jpg)
-Fig. 3. Workflow of the proposed method.

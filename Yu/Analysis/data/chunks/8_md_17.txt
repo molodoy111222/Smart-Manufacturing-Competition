@@ -1,3 +1,0 @@
-# 3) OPTIMIZATION MODULE
-
-The optimization module employs AI algorithms to solve the scheduling problem. It utilizes data from the input data module and the machines’ health state data from the equipment availability model within the digital twin module. The output of the employed algorithm is then fed into the simulation model in the digital twin module to depict the operational status of each machine. In this paper, two advanced optimization techniques have been developed to optimize the job scheduling problems: enhanced genetic algorithm and grey wolf optimizer.

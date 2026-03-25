@@ -1,9 +1,0 @@
-ation metric, which should be minimized:
-
-$$
-\operatorname* { m i n }  T _ { \mathrm { a v g } } = \frac { \sum _ { i \in \mathcal { I } _ { D } } ( C _ { i } - d _ { i } ) } { | \mathcal { I } _ { D } | } ,
-$$
-
-where $\mathcal { I } _ { D }$ is the set of all delayed jobs whose complete time $C _ { i }$ is later than its due date $d _ { i }$ . Therefore, it is possible that $| \mathcal { I } _ { D } | < 2 0 0 0 )$ and all jobs in $\mathcal { I } _ { D }$ satisfy $C _ { i } { - } d _ { i } > 0$ . Note that if no job is delayed (i.e., $| \mathcal { I } _ { D } | = 0 )$ ), we simply set $T _ { \mathrm { a v g } } = 0$ .
-
-avgWe can see that the simulation is controlled by two parameters, i.e. the tightness factor $c$ and the utilization level $u$ . In the experiments, we will evaluate our method under different combinations of $c$ and $u$ , which reflect different scenarios of the manufacturing environment.

@@ -1,7 +1,0 @@
-# 3) MACHINE CLASS
-
-The machine class encompasses various attributes, some of which the same as those of the sensor and queue classes (such as name, description, and position). Additionally, it includes attributes specific to machine functionality:
-
-• Type: Specifies the operation conducted by the machine.
-• Processing Time: Indicates the duration required to complete an operation.
-• Sensor: Identifies the name and type of sensor connected to the machine, facilitating data acquisition and monitoring.

@@ -1,9 +1,0 @@
-# Algorithm 4 Procedure of SA Composite Dispatching Rule 2
-
-$$
-\begin{array} { l } { \overline { { T _ { c u r } ^ { r } } } = \frac { \sum _ { k = 1 } ^ { m } C T _ { k } ^ { r } ( t ) } { m } } \\ { U C _ { j o b } ^ { r } ( t ) \gets \{ i \ : | { \cal { O } } P _ { i } ( t ) < n _ { i } \} } \\ { t a r d _ { j o b } ^ { r } ( t ) \gets \{ i \ : | { \cal { O } } P _ { i } ( t ) < n _ { i } \& \& D _ { i } < T _ { c u r } ^ { r }  \} } \end{array}
-$$
-
-$$
-J _ { i } = a r g m i n _ { i \in U C _ { j o b } ^ { r } ( t ) } \sum _ { j = O P _ { i } ( t ) + 1 } ^ { n _ { i } } \bar { t } _ { r , i , j , k }
-$$

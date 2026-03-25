@@ -1,6 +1,0 @@
-# 3) CROSSOVER AND MUTATION
-
-We used the well-known Job Order Crossover and Swap Mutation as operators to create neighbor individuals. Figure 3 illustrates the essential principle of the operators. Job Order Crossover involves combining two parent individuals: First, a random selection of SFP types from the first parent is transferred positionally to the offspring individual (see blue markings). Then, the free positions of the offspring are filled up with the remaining SFP types from the second parent in the order of the second parent (see red markings). [37] The Swap Mutation only changes the structure of a single individual by interchanging two random genes in their position (see green markings) [38].
-
-![](images/24b7df02f894ca5dcb02513d9985f71ba75d14aea5f66f515e949bdf7e40dcb1.jpg)
-FIGURE 3. Simplified representation of Job Order Crossover and Swap Mutation.

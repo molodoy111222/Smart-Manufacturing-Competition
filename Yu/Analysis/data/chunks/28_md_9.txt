@@ -1,3 +1,0 @@
-# 2) ROUTE CHANGING (RC)
-
-In case of a machine failure, this technique [37] redirect affected jobs to alternative machines to maintain job processing. Each job operation has a primary machine and multiple alternatives. During a primary machine breakdown, jobs are rerouted to available alternative machines within the existing subset. Careful selection of the alternative machine is crucial for optimal rerouting. Therefore, it uses a cost calculation to choose the alternative machine with the lowest cost. The cost considers processing times, and expected completion time of downstream operations.

@@ -1,8 +1,0 @@
-# 3.1 Dual Attention Network (DAN)
-
-The Dual Attention Network (DAN) [14] decomposes the complex dependencies in FJSP into two specialized attention modules:
-
-• Operation Message Attention: Captures intra-job precedence constraints and dynamic operation priorities by modeling temporal relationships among operations within the same job.
-• Machine Message Attention: Encodes inter-machine competition by evaluating current workloads, capabilities, and availability. This module helps to dynamically assess each machine's suitability for upcoming operations.
-
-Together, these modules provide a rich, structured feature representation that reflects both job-specific and resourcespecific scheduling constraints. By decomposing the original complex problem into two simpler graphs-one for operations and one for machines-this approach effectively reduces the state space and improves computational efficiency, making it a more intuitive and scalable solution to the FJSP.

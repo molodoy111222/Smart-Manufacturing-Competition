@@ -1,9 +1,0 @@
-Gijk) else if gapSizeIsInsufficient $G _ { i j , k } , t _ { i j , k } )$ then if $G _ { i j , k } \ge ( 1 - \psi ) t _ { i j , k }$ then ShiftCurrentOperationToGap $( G _ { i j , k } )$ RightShiftIntersectingOperations $( G _ { i j , k } )$ else OperationCannotBeShifted() end if end if end if end foreach
-end if
-Step 19: OutputFinalSchedule()
-
-TABLE 3. Example process dataset ( [24].
-
-<table><tr><td>Job</td><td>Operation</td><td>M1</td><td>M2</td><td>M3</td><td>M4</td><td>M5</td><td>M6</td></tr><tr><td>0</td><td>0</td><td>2</td><td>3</td><td>4</td><td>0</td><td>0</td><td>0</td></tr><tr><td>0</td><td>1</td><td>0</td><td>3</td><td>0</td><td>2</td><td>4</td><td>0</td></tr><tr><td>0</td><td>2</td><td>1</td><td>4</td><td>5</td><td>0</td><td>0</td><td>0</td></tr><tr><td>1</td><td>0</td><td>3</td><td>0</td><td>5</td><td>0</td><td>2</td><td>0</td></tr><tr><td>1</td><td>1</td><td>4</td><td>3</td><td>0</td><td>0</td><td>6</td><td>0</td></tr><tr><td></td><td>2</td><td>0</td><td>0</td><td>4</td><td>0</td><td>7</td><td>11</td></tr><tr><td>D</td><td>0</td><td>5</td><td>6</td><td>0</td><td>0</td><td>0</td><td>0</td></tr><tr><td></td><td>1</td><td>0</td><td>4</td><td>0</td><td>3</td><td>5</td><td>0</td></tr><tr><td></td><td>2</td><td>0</td><td>0</td><td>8</td><td>0</td><td>9</td><td>12</td></tr><tr><td></td><td>0</td><td>9</td><td>0</td><td>7</td><td>9</td><td>0</td><td>0</td></tr><tr><td></td><td>1</td><td>0</td><td>6</td><td>0</td><td>4</td><td>0</td><td>5</td></tr><tr><td>3</td><td>2</td><td>1</td><td>0</td><td>3</td><td>0</td><td>0</td><td>3</td></tr></table>
-
-time. These distributions effectively simulate breakdown scenarios that closely resemble real-world situations commonly observed in practical breakdown events.

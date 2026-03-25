@@ -1,9 +1,0 @@
-n $^ { \mathrm { r 2 } }$ are randomly generated between 0 and 1.
-
-$\mathrm { X } _ { \mathfrak { a } } , \mathrm { X } _ { \mathfrak { b } } .$ , and $X _ { \delta }$ are position of alpha, beta, and delta wolfs. These positions are calculated according to equations (3) and (4). The objective is to minimize the upper bound of REs (Fig. 4), which are expressed by equation (7).
-
-$$
-R E \left( \% \right) = \frac { | d e s i r e d - p r e d i c t e d | } { p r e d i c t e d } * 1 0 0
-$$
-
-Where “desired” is the makespan value of the validation sample and “predicted” is the makespan value obtained by the DNN.

@@ -1,7 +1,0 @@
-# Algorithm 2: Sampling Strategy for Offspring Generation
-
-Input: The updated 3-D probability matrix $P M _ { g }$ , population size $N P$ ; Output: The offspring population. 1 for index $= 1$ , 2, · · · , NP do 2 for $j = 1 , 2 , \cdots , n$ do 3 The factory with $\operatorname* { m a x } _ { f } P M ( j , j , f )$ is selected; 4 end 5 for $f = 1 , 2 , \cdots , F \bullet$ do 6 Record the number of jobs in factory $f$ as $n _ { f }$ ; 7 for $i n d e x _ { f } = 1 , 2 , \cdots , n _ { f }$ do 8 Choose a job via roulette wheel selection strategy; 9 Remove the chosen job; 10 Normalize the processing priority value of the remaining jobs; 11 end 12 end 13 end
-
-![](images/455167321cd0e5b81fab6518c8a925f7367ff684fe9ddd01efba6b0ea215be67.jpg)
-
-![](images/2cd73f8c257936e5f8aeef556a2d1a5a57e68ded7628d2c8c5179ab299e83c1e.jpg)

@@ -1,3 +1,0 @@
-# 5) MACHINE SELECTION PART MUTATION
-
-The machine selection part mutation can be performed as shown in Fig. 10. We have two jobs, the first one consists of three operations while the second one consists of two operations. If the mutation will be performed on the shadow allele in the figure referring to index number five in the alternate machine set which is machine number three, then the shortest time in the alternate machine set is selected (in this case machine number two which has index number three). Again, using the index in the alternate machine set guarantees the feasibility of the solutions after mutation.

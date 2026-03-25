@@ -1,3 +1,0 @@
-# IV. METHODOLOGY
-
-This section introduces the proposed method in detail. We first present the MDP formulation for the DJSP scheduling process. Then, we introduce the two DRL algorithms to train high-quality dispatching policies for the MDP model. The overall framework of our method is illustrated in Figure 1.

@@ -1,3 +1,0 @@
-# 3.1 Literature Review on Order Release Methods and Categorization
-
-For many years, order release methods have taken a major role in PPC literature due to continuous improvements and newly developed methods using advancements of mathematical techniques as well as computing resources. A set of classical approaches combined with heuristics and AI-based methods are differentiated.

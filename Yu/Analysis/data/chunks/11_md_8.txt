@@ -1,4 +1,0 @@
-within a unified framework.
-3) Extension of Song et al.’s heterogeneous graph structure [13] to a multi-factory setting, enabling an integrated representation of factory, operation, and machine information, while optimizing graph density to ensure scalable and efficient learning.
-
-These contributions collectively advance the capabilities of DRL in addressing the complexities of the EDHHFSP, offering a robust solution to the scheduling challenges posed by modern manufacturing environments. The remainder of this paper is organized as follows. Section II presents a review of closely related literature. Section III introduces and defines the EDHHFSP. Section IV outlines the proposed DRL approach. Section V reports the experimental results and analysis. Finally, Section VI concludes with directions for further research.

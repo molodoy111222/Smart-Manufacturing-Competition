@@ -1,5 +1,0 @@
-# C. LIGHTWEIGHT OF GRAPH GATED CHANNEL TRANSFORMATION
-
-It has been demonstrated in the literature [32] that in reinforcement learning, excessively heavy network structures can lead to early overestimation, resulting in a decline in network performance. Additionally, deep networks are also prone to overfitting. On the other hand, overly lightweight networks may not be able to capture broader and deeper feature representations. Therefore, a trade-off between the two is necessary to obtain a more reasonable network structure. Generally, the number of parameters in a network is directly proportional to its complexity. The Global Context Embedding module contains a learnable parameter $\alpha$ , with a complexity of $O ( C )$ . The Gating Adaptation module contains two scientific parameters, $\beta$ and $\gamma$ , with a complexity of $O ( C )$ . Although fully connected layers can also achieve global information embedding, their complexity is $O ( C ^ { 2 } )$ , significantly increasing the complexity and computational cost of the algorithm.
-
-Here is the pseudocode for the entire model, as shown in Algorithm 1.

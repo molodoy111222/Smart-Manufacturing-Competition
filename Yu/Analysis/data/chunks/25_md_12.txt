@@ -1,8 +1,0 @@
-# D. Comparison With Hyper-Heuristics
-
-For a more comprehensive analysis, PPO is compared against two hyper-heuristics: Genetic Programming (GP) and GA-based Hyper Heuristic (GAHH). Beyond the comparison of objective function values, to emphasize the real-time performance of the proposed scheduling method, the computation times are also recorded. The dispatch rule CRSPT serves as the standard for assessing time.Both hyper-heuristic models are trained using the DEAP framework. The comparative results of the three methods concerning $A T _ { a v g }$ are presented in Figure 3. PPO demonstrates superior overall performance compared to GP and GAHH. Specifically, PPO yields better values in $74 \%$ of the cases, while GP and GAHH account for $1 5 \%$ and $1 1 \%$ , respectively. In terms of computation times, both
-
-![](images/2db8e34d455b19415223d55c97f23d761cba2db887e28e277c629e20a49defc7.jpg)
-Fig. 3. Comparison results between PPO and Hyper-Heuristics
-
-CRSPT and PPO exhibit an average runtime of approximately 0.1s. Conversely, due to the necessity for retraining, GAHH and GP have computation times of around 12s and 23s, respectively. These experimental findings underscore the effectiveness of the proposed smart approach in addressing real-time dynamic scheduling problems.

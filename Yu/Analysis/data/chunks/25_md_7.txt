@@ -1,9 +1,0 @@
-s calculated as $7 { \times } 4 { + } 2 { = } 3 0$ .
-
-3) reward function
-
-the tardiness $T _ { i }$ of job $J _ { i }$ serves as a form of sparse reward, and it is only obtained when a job experiences a delay. To address this, the slack time is employed as a reward proxy instead of tardiness. The parameter $\beta$ represents the degree of reward scaling, which is used to enhance the convergence time and overall performance.
-
-$$
-R ( t ) = \sum _ { i \in J o b _ { s y s t e m } ( t ) } \bigl ( \mathsf { S T } _ { i } ( t + 1 ) - \mathsf { S T } _ { i } ^ { \circ } ( t ) \bigr ) \cdot \beta
-$$

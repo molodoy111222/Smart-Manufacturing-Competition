@@ -1,3 +1,0 @@
-# 2) QUEUE CLASS
-
-The queue class is defined by several attributes. These include name, description, position (used for dashboard localization), type (which specifies whether it serves as a container for raw materials or as a carrier from one machine to another), and two additional attributes, ‘from’ and ‘to’, which determine the machines connected by this queue.

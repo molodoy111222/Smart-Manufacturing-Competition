@@ -1,6 +1,0 @@
-# A. RL for FJSP
-
-To apply RL, it is necessary to model FJSP as a sequential decision-making process. In this paper, the TSMDP is formulated based on the TS action. Fig.2 illustrates this process corresponding to a feasible solution in Fattahi9. At time step $t _ { 0 }$ , there is a set of pending operations $\{ O _ { 1 1 } , O _ { 2 1 } , O _ { 3 1 } \}$ , called the operation action space. The agent considers the current state and selects operation $O _ { 1 1 }$ to execute. $O _ { 1 1 }$ can be assigned to machines $\{ M _ { 1 } , M _ { 2 } \}$ , constituting the machine action space. At this point, the agent takes a machine action, scheduling $O _ { 1 1 }$ on machine $M _ { 1 }$ . Until all operations are completed, resulting in an action trajectory for this episode, i.e. $\tau \ = \ ( S , O _ { 1 1 } , M _ { 1 } , \ldots , O _ { 2 2 } , M _ { 1 } , \ldots , O _ { 3 3 } , M _ { 2 } , E )$ . Then a scheduling environment is established, which encompasses states, actions, and rewards.
-
-![](images/b6601f39c7a26b8f9f2e6449dd3c1773f9f96c8ef6afba1e22387b0c3278fa2c.jpg)
-Fig. 2. Two-stage MDP for FJSP

@@ -1,4 +1,0 @@
-{ i , j } \geq E T _ { i , ( j - 1 ) } } } \\ { { \displaystyle \sum _ { k = 1 } ^ { A _ { i , j } } x _ { i , j , k } = 1 } } \\ { { A _ { i , j } \neq \emptyset } } \end{array}
-$$
-
-Where $S T _ { i , j , k }$ represents the start time of operation $O _ { i , j }$ processing on machine $M _ { k }$ , and $E T _ { i , j , k }$ represents the end time of operation $O _ { i , j }$ on machine $M _ { k } \mathrm { ~ . ~ } A _ { i , j }$ is an optional machine set for operation $O _ { i , j }$ .

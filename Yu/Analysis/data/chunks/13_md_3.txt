@@ -1,8 +1,0 @@
-# 2.1 Flexible Job Shop Scheduling Problem and Disjunctive Graph Representation
-
-A Flexible Job Shop Scheduling Problem (FJSP) instance consists of $\mathbf { n }$ jobs and m machines, forming a scheduling space denoted as $n \times m$ . Let J denote the set of jobs and M denote the set of machines. The $\mathrm { j }$ -th operation of job i is represented as $O _ { i , j }$ . Each job comprises a sequence of operations, and each operation $O _ { i , j }$ can be processed by a subset of machines $M _ { i , j } = \{ M _ { i 1 } , M _ { i 2 } , . . . \}$ . The scheduling process starts at $T = 0$ , and at any given time $t$ , multiple machines may be available to process $O _ { i , j }$ . However, only one machine is ultimately assigned. The overarching objective is to minimize the makespan of the entire job set.
-
-To represent this scheduling complexity, we employ a disjunctive graph model $G = ( { \mathcal { O } } , { \mathcal { C } } , { \mathcal { D } } )$ . Here, $\mathcal { O }$ denotes the set of nodes, including a start node $S$ , an end node $T$ and operation nodes. The edge set $\mathcal { C }$ captures conjunctive (i.e., precedence) constraints among operations within each job, while $\mathcal { D }$ models disjunctive constraints representing alternative machine assignments. Once a machine is assigned to $O _ { i , j }$ , only the relevant disjunctive edges are retained and oriented to form a Directed Acyclic Graph (DAG), representing a feasible scheduling sequence.
-
-![](images/e4d97bb8c1959fda48e0d15051f5ee621d66892c5d0729038e44e0732a8f0bfd.jpg)
-Fig. 2: FJSP Disjunctive Graph.

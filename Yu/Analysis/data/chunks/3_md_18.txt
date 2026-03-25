@@ -1,3 +1,0 @@
-timization efficiency.
-
-The computational times further bolster the case for our method’s efficacy. For instance, in the MK02 benchmark, our method reduces computation time by approximately $15 \%$ compared to DRL. Moreover, in more complex instances such as MK09, our method shows a remarkable $21 \%$ decrease in computational time when benchmarked against HA, underscoring not only its efficiency but also its scalability. Such quantitative assessments elucidate the superior performance of the our method, cementing its status as a robust and effective approach for complex job shop scheduling, particularly in dynamically changing production environments.

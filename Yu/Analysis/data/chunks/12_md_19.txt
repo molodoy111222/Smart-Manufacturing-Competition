@@ -1,9 +1,0 @@
-SFP types, so that a safety margin in terms of time is maintained.
-
-To account for setup effort, we use $q _ { \tau , \tau ^ { \prime } } ( t )$ as we did in (13). The total reward of this alternative approach using reward shaping is thus given by:
-
-$$
-r _ { 2 } ( t ) = r _ { \nu / t } + r _ { m g n } - \alpha _ { s e } q _ { \tau , \tau ^ { \prime } } ( t )
-$$
-
-Both approaches, $r _ { 1 }$ and $r _ { 2 }$ , will be compared in the experiments.

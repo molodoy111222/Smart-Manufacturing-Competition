@@ -1,7 +1,0 @@
-# C. DEFINITION OF REWARDS
-
-In multi-agent reinforcement learning, there are joint rewards and individual rewards for each agent. While joint rewards can help multiple agents achieve shared objectives, they may suffer from misleading signals from other agents, degrading overall performance [46]. Thus, distinct reward schemes are implemented for DA and SA. The DA aims to allocate jobs to minimize total delay, with rewards directly related to delay metrics. When the DA enters state $S _ { t }$ , SA Composite Dispatching Rule 1 schedules all factories, and the total tardiness $\mathrm { T t ( t ) }$ is calculated. The DA’s reward is determined as shown in (15).
-
-$$
-r _ { D A } = - \left( T t \left( t + 1 \right) - T t \left( t \right) \right)
-$$

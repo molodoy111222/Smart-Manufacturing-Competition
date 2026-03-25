@@ -1,3 +1,0 @@
-# 1) INPUT DATA MODULE
-
-The input data module is designed to collect data regarding the factory and all its assets. It involves a list of jobs and operations, production objectives and constraints, and the equipment data. Additionally, it handles scheduling problem data, where the production plan is defined as a series of jobs and operations, encompassing production resources, objectives, and constraints.

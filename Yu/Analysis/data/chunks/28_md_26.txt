@@ -1,3 +1,0 @@
-# 3) RCSGR ALGORITHM PSEUDOCODE
-
-Initially, the algorithm determines the interval of time during which a breakdown occurs. Subsequently, a binary branching approach is employed to pinpoint affected operations. For each affected operation, a route change algorithm is invoked for rescheduling. Following this, the shifted gap reduction technique is applied to detect and eliminate any existing gaps, further optimizing the solution.

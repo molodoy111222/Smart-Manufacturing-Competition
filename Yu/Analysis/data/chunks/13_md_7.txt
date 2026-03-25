@@ -1,8 +1,0 @@
-# 3.2 Mamba Model
-
-Mamba is a state-of-the-art sequence modeling architecture that leverages selective state-space modeling to capture long-range dependencies with linear time complexity. Unlike traditional transformer models that suffer from quadratic computational overhead, Mamba implements an efficient hardware-aware mechanism based on recursive sequence scanning [5]. Its key advantages include:
-
-• Linear scalability: Sequence modeling operations scale linearly with input length.
-• Constant-time inference: Mamba supports autoregressive decoding without caching, enabling fast decisionmaking.
-
-• Long-context capability: It retains critical information across extended sequences, which is crucial for scheduling long job chains.

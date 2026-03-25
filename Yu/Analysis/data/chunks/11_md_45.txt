@@ -1,6 +1,0 @@
-i } \right) = \displaystyle \frac { \pi _ { \omega ^ { i } } ( a _ { t } | s _ { t } ) } { \pi _ { \omega ^ { i } } o l d ( a _ { t } | s _ { t } ) } , i \in \{ 1 , 2 \} } } \\ { { { } } } \\ { { L ^ { V F } \left( \phi \right) = \displaystyle \left( \upsilon _ { \phi } \left( s _ { t } \right) - \upsilon _ { t } \hat { A } _ { t } \right) ^ { 2 } } } \\ { { { } } } \\ { { L ^ { S } \left( \omega ^ { i } \right) = \displaystyle \sum _ { t = 0 } ^ { T } S ( \pi _ { \omega ^ { i } } ( a _ { t } | s _ { t } ) ) , i \in \{ 1 , 2 \} } } \end{array}
-$$
-
-where $c _ { p } , c _ { \nu }$ , and $c _ { e }$ are policy loss coefficient, value function loss coefficient, and entropy loss coefficient, respectively. clip and $\epsilon$ are clipping function and clipping ratio, respectively.
-
-The network structure is depicted in Fig. 4. Algorithm 1 outlines the complete training procedure. The training continues for $I T$ iterations. Importantly, to maintain sample diversity and mitigate overfitting, the DRL agent processes batches of $B$ instances in parallel during training, with instances being replaced every 20 iterations (Lines 4-17). Moreover, to enhance the convergence of the algorithm, the policy is evaluated on a separate set of validation instances every ten iterations (Lines 23-25).

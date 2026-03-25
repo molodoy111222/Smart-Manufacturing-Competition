@@ -1,7 +1,0 @@
-i _ { 1 : t - 1 } , X ; \theta )$ of selecting candidate operation $o _ { j h }$ . The conditional probability $p \theta$ is computed by a deep neural network (DNN) with parameter $\theta$ . The probability of obtaining a solution $\pi$ can be estimated by the probability chain rule
-
-$$
-p \left( \pi | X ; \theta \right) = \prod _ { t = 1 } ^ { m } p _ { \theta } \left( \pi _ { t } | \pi _ { 1 : t - 1 } , X ; \theta \right) .
-$$
-
-Essentially, the role of the DGERD transformer is to construct a functional mapping from operation characteristics to a process order.

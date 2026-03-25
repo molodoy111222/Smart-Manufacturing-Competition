@@ -1,9 +1,0 @@
-# VI. CONCLUSION AND FUTURE WORK
-
-This study demonstrates the transformative potential of Digital Twin technology in addressing the Job Shop Scheduling Problem within smart manufacturing. By leveraging a robust DT framework and employing a knowledge graph to represent the manufacturing assets, the proposed approach effectively minimizes makespan and optimizes energy consumption across different modes of operation. The integration of both genetic algorithm and grey wolf optimization algorithm for initial optimization and a subsequent algorithm for detailed energy calculations ensures a comprehensive analysis that informs decision-makers via an intuitive dashboard.
-
-The successful validation through a case study in a poultry feed industrial factory underscores the efficacy and precision of the framework. This innovative solution not only enhances scheduling efficiency but also contributes to sustainable manufacturing practices by balancing operational time and energy usage, thereby offering a significant enhancement in the field of industrial optimization. However, the proposed method has certain limitations. First, the system requires continuous sufficient data to maintain an acceptable level of accuracy in the DT.
-
-Second, during the production process, the machines could have an anomaly behavior that could lead to machines failure. Consequently, the system needs to detect these cases to reduce the gap between the optimized scheduling plan and the actual production circumstances in the manufacturing planet. So, the future direction of this work is to add an anomaly detection algorithm to detect cases of both the machines anomaly behavior and machines failure. Furthermore, a job redistribution algorithm needs to be applied to determine operations that have not been completed yet and redistribute them among the remaining effective machines.
-
-#

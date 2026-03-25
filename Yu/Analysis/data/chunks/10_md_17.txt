@@ -1,3 +1,0 @@
-nstance, the initial scheduling makespan $H _ { \mathrm { m a x } } ( s _ { 0 } )$ remains constant throughout the process. Therefore, according to the formula above, the cumulative reward $G$ is inversely related to the objective $C _ { \mathrm { m a x } }$ . This design effectively guides the agent to learn in alignment with the set objectives.
-
-5) Policy: Policies are generally classified into two categories: deterministic and stochastic. Deterministic policies directly map each state to a specific action, without any exploration. In contrast, based on the current scheduling state $s$ , we adopt a stochastic policy $\pi ( a | s )$ to determine the operation to πbe processed, allowing for exploration and better adaptability.

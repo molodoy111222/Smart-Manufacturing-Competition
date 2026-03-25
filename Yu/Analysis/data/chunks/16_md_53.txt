@@ -1,3 +1,0 @@
-# ACKNOWLEDGMENT
-
-Author Contribution: Felix Grumbach: Conceptualization, methodology, software, validation, formal analysis, investigation, data curation, writing (original draft), writing (review and editing), visualization, and project administration. Nour Eldin Alaa Badr: Investigation (related work analysis), data curation, writing [original draft (literature review)], and writing [review and editing]. Pascal Reusch: Resources, funding acquisition, project administration, and supervision. Sebastian Trojahn: Supervision.

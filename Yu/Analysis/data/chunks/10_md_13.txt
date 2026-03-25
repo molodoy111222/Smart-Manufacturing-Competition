@@ -1,4 +1,0 @@
-depicted in Fig. 1(c) and (d), at decision point $t$ , actions $a \ = \ O _ { 3 2 }$ are incorporated into the disjunctive graph, thus defining the description of the subsequent state.
-
-![](images/1020c7ea6c234a948915421886971084c580aadd2de88d4fa812259158351b44.jpg)
-Fig. 2. Scheduling architecture for the large-scale fuzzy JSSP.

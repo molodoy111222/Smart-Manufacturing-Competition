@@ -1,7 +1,0 @@
-ty. This provides additional possibilities of finding better solutions since, in general, current DRL algorithms can only converge to suboptimal policies. In particular, the sampling strategy solves $N _ { s }$ copies of a given instance to obtain $N _ { s }$ solutions, from which it picks the best one as in [40]. Note that for neural policies, the additional overhead of sampling is often small since graphical processing unit (GPU) is able to sample solutions in parallel.
-
-![](images/3d4f0c93f6f1391833d35a0f1a42aeedaf861739ac2227289cd95c952a4910b6.jpg)
-Fig. 6. Network architecture.
-
-![](images/df54fd86b7e73238114afa44eb8d5df02792312b28a180b46237759bf816b4fd.jpg)
-17 return;

@@ -1,9 +1,0 @@
-# A Two-Stage Approach Based on Actor-Critic Network for Flexible Job Shop Scheduling Problem
-
-1st Yi Feng School of Control Science and Engineering) Dalian University of Technology Dalian, China fengyi@dlut.edu.cn
-
-$2 ^ { \mathrm { n d } }$ Licong Zhang\* School of Control Science and Engineering Dalian University of Technology Dalian, China zlc1014@mail.dlut.edu.cn
-
-Abstract—This article presents a two-stage (TS) reinforcement learning framework based on the Actor-Critic network to address the flexible job shop scheduling problem (FJSP). The framework adopts a TS action space approach for machine selection and incorporates an interval insertion method for operation sequencing. It initially transforms the TS action selection, {operation, machine}, into a TS Markov Decision Process. It then establishes the scheduling environment for FJSP, which includes states, actions, and the definition of rewards combined with the sorting method. Then, Proximal Policy Optimization is employed to train two Actor networks, one for jobs and another for machines, each conducted by its respective Critic network. The feasibility of the method is validated on benchmark instances, and the trained model demonstrates scalability over different scales and adaptability to dynamic events introduced by uncertain processing times.
-
-Index Terms—Flexible job shop scheduling problem, Deep reinforcement learning, Proximal Policy Optimization

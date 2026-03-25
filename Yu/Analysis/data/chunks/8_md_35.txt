@@ -1,6 +1,0 @@
-equence for all operations. The value within the gene corresponds to the index of the job, considering the precedence rule of the operations, ensuring that operations are sequenced appropriately within the jobs.
-
-![](images/8ebc59fb7e989bab635225928098e4adeab4389d726291b2bd2da4ec4769f6cb.jpg)
-FIGURE 8. Machine selection part crossover, (a) Two-point crossover (b) Uniform crossover.
-
-Using such chromosome representation ensures that each chromosome is feasible solution.

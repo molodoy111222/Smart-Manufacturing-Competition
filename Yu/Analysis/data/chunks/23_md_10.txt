@@ -1,8 +1,0 @@
-# E. Using AI to analyze DES results
-
-The last identified coupling between DES and AI is the analysis of simulation results by AI methods (Fig. 6). This DES-AI approach can be useful when data of the manufacturing system is missing or the quality of the data is insufficient for the use of AI methods. In these cases, a DES model of the manufacturing system and its simulation can deliver data for AI methods like clustering or anomaly detection. The difference to forms C and D is, among other things, that in this approach only an evaluation and prediction of the data is made to support a decision-making process. The AI methods do not change any parameters in the DES and the AI is not used in the real manufacturing system.
-
-![](images/d6ee6c03206c3cbdcb4cdfd0896f0c0016d12393dc063030ad777e333b264741.jpg)
-Fig. 6. AI algorithms can be used to analyze the results of DES and identify trends and patterns in the data.
-
-The results of the literature search revealed one publication for this DES-AI approach in the health care field. Nevertheless, the results can be applied to manufacturing problems, since the forecasting problem is a classical manufacturing planning problem. The authors use different ML algorithms (e.g., RF) to estimate the number of treated patients and the patient waiting time and to analyze the cost of health care resources [38].

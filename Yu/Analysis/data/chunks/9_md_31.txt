@@ -1,3 +1,0 @@
-erations for all jobs, while $N _ { t a r d } ^ { r }$ indicates the number of operations expected to be delayed for all jobs.
-
-7) The actual tardiness rate $T a r d _ { a } ^ { r } ( t )$ is calculated based on jobs that fail to meet their deadlines, thereby categorizing them as actual tardy jobs. Similar to the expected tardiness rate, it is the ratio of the number of actual delayed operations to the remaining operations, as described in Algorithm 2.

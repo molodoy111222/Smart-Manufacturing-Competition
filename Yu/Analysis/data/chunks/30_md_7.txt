@@ -1,3 +1,0 @@
-l's convergence speed, stability, and performance.
-
-Fig. 3 shows an example of a hyper-parameters vector. The first three boxes indicate the number of the three hidden layers respectively. These latter are between one neuron and eighty neurons. The fourth and fifth boxes respectively display the activation function for the hidden layers and output layer. 1 indicates a sigmoid function, while 2 indicates a tanh function. Finally, in boxes six and seven, you will find the percentages indicating the momentum and learning rate.

@@ -1,7 +1,0 @@
-# b: LOCAL SELECTION
-
-The local selection process is similar to the global selection process except that when finishing distributing each job, the time array is reset to zero before distributing the next job. Using both global selection and local selection ensures diversity of the solutions.
-
-Crossover Process:
-
-The crossover process is performed on two stages: machine selection part crossover and operation sequence part crossover.

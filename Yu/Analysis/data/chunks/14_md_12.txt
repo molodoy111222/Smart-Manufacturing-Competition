@@ -1,3 +1,0 @@
-alculate $p ( \pi _ { i } | \pi _ { < i } , s ) =$ softmaa $\widehat { \mathbf { \Omega } } ( \widetilde { \mathbf { \textit { u } } } _ { i } )$ . If the job $j$ (πi π<i, s) =has been arranged, softmathen set $\widetilde { u } _ { i } ^ { \ j } = \ - \infty$ j. Finally, $\pi _ { i }$ is determined by roulette;
-
-Step 5: Let $\textit { i } = i + 1$ . Repeat steps $1 { \sim } 5$ until a complete i = i + 1processing sequence $~ \pi ~ = ( \pi _ { 1 } , ~ \pi _ { 2 } , \cdot \cdot \cdot , \pi _ { n } )$ is generated.

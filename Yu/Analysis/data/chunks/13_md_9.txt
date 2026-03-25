@@ -1,5 +1,0 @@
-# 3.4 Reinforcement Leaming and Training Procedure
-
-We employ an actor-critic framework trained via Proximal Policy Optimization with Clipping (PPO-Clip) [15]. The actor network $\pi _ { \theta }$ stochastically samples actions $\mathbf { a } _ { t } \sim \pi _ { \theta } ( \cdot \mathbf { \mu } |$ $s _ { t } \big .$ ), while the critic network $v _ { \phi }$ estimates the state value $\upsilon _ { \phi } ( s _ { t } )$ based on the learned global features $h _ { G } ^ { ( L ) }$ Generalized Advantage Estimation (GAE) is employed to reduce variance during policy updates. The full training procedure is detailed in Algorithm 1.
-
-This integration of structured attention and efficient sequence modeling enables our method to learn robust policies that generalize well across varying scheduling scenarios.

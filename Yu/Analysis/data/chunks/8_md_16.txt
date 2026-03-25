@@ -1,3 +1,0 @@
-# 2) DIGITAL TWIN MODULE
-
-The digital twin module is the digital representation of the actual physical system. It receives data from the input data module and the scheduling plan from the AI optimization module. It also incorporates data about the machines’ health state from the physical system module to determine which machines are ready to work. The DT module has two outputs: the first is the feedback to the optimization module with the machines states and the second output is stored in a database and sent to the user dashboard.

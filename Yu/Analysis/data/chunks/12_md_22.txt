@@ -1,3 +1,0 @@
-s to choose those that minimize idle times. In the last task, the penalty of setup effort is added to the reward function, resulting again in the original reward function (15). For reducing the training time, we use a parallel algorithm that leverages the computing resources of multiple CPUs on a machine.
-
-It is theoretically possible that the initial buffer allocation is so poor that mean $( D ) < 1 0 0 s$ will never be reached. In this case, this condition would have to be relaxed. However, from the practical experience of domain experts, it is known that this case rarely occurs.

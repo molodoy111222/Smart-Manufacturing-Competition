@@ -1,9 +1,0 @@
-# V. COMPUTATIONAL STUDY
-
-In this section, the proposed scheduling framework is evaluated and discussed within numerical experiments. Since it is an applied research project and our industrial partner required equally weighted objectives that do not prioritize one metric, MS and TT have equal weights in our investigation. Thus, all experiments were performed for objective weights $w _ { 1 } =$ 0.5 (MS) and $w _ { 2 } = 0 . 5$ (TT). Self-generated benchmark data and real-world data from our partner have been used in the experiments. The following questions were answered:
-
-1) How runtime intensive is an exact method? (see Section V-A)
-2) How can suitable test data be generated and what is the structure of the real-world data? (see Section V-A)
-3) How successful is a DRL agent in learning a policy? (see Section V-B)
-4) How good are the results of the framework compared to traditional methods? (see Section V-C)
-5) Which runtime effects can arise with parallelization and what are the conclusions for a reactive use of the framework? (see Section V-D)

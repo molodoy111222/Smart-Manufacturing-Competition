@@ -1,3 +1,0 @@
-art for J15s4 case.
-
-According to the experimental results, the trend of each factor level is shown in Figure 5, and the larger RV values of the four factors indicate that the algorithm is more effective, so the optimal combination of parameters for the IMA algorithm is $N = 8 0$ , ${ P c } { = } 0 . 7 5$ , $P m { = } 0 . 1 0$ and $G = 1 0$ .

@@ -1,5 +1,0 @@
-# EVALUATION CONCEPT FOR ORDER RELEASE BASED ON SIMULATION AND REINFORCEMENT LEARNING AGAINST CHANGES TO THE PRODUCTION CONFIGURATION
-
-Tim Jankea , Michael Riesenera , Seth Schmitza , Judith Fulterera , Hendrik Eisbeina
-
-a Laboratory for Machine Tools and Production Engineering (WZL), RWTH Aachen University, Germany {t.janke,m.riesener,s.schmitz,j.fulterer,h.eisbein}@wzl.rwth-aachen.de

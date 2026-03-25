@@ -1,8 +1,0 @@
-# G. NSAGA flowchart
-
-According to the above design, the flowchart of NSAGA is shown in Fig. 8.
-
-![](images/10192729b22a29ffbd507be54b9d2d3e025c996b66f75dc8514716f364da2d99.jpg)
-Fig. 8. NSAGA flowchart.
-
-In order to verify the feasibility and effectiveness of NSAGA for solving HFSP, simulation tests were performed with shop scheduling instances of different scale. The algorithm parameters were set as follows: the population size was 50, the maximum crossover probability and the minimum crossover probability were 0.9 and 0.6, respectively, the maximum mutation probability and the minimum mutation probability were 0.3 and 0.1, respectively, the maximum detention iterations and the maximum iteration number were 100 and 300, respectively. Genetic algorithm (GA) parameters are different from NSGA parameters: the crossover probability and the mutation probability were 0.8 and 0.2, respectively.

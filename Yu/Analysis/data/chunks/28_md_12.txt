@@ -1,8 +1,0 @@
-# C. RESEARCH GAP
-
-During requirements elicitation, we discovered that the most challenging aspect on the shop floor is the breakdown of machines, especially in complex manufacturing setups where a job must pass through multiple machines for completion. This situation often leads to chaos, yet the current literature fails to adequately address this real-world scenario. Despite the longstanding popularity of DJSSPs, no algorithm can guarantee optimal solutions for all test problems, particularly for larger instances. Therefore, there is a need to analyze the difficulties associated with DFJSSPs and devise improved algorithms capable of effectively solving them. Moreover, existing studies on the DFJSSP reveal certain areas where further research is needed, particularly concerning machine breakdowns:
-
-![](images/1475b426acbebe96d8f4c7bc018a2dbbe1a9429385bfe6520935d9d610a0e92a.jpg)
-FIGURE 2. Master Production Schedule (MPS) generation process.
-
-• A multi-strategy combining RS, RC, and SGR has not been developed and experimented with. • Most of the researchers performed experimentation on benchmark datasets for industrial processes available online. These datasets are based on hypothetical processes generated with randomization for jobs, operations, machines, and their expected processing times. Real industrial datasets have not been experimented with mostly. • No one has integrated the DFJSSP techniques with an IoT-enabled Shop Floor Digitization Framework to deal with Dynamic real-time events more effectively.

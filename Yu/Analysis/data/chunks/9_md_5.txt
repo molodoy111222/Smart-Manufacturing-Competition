@@ -1,3 +1,0 @@
-# A. DISTRIBUTED FLEXIBLE JOB SHOP SCHEDULING PROBLEM
-
-Implementing distributed production allows for better resource utilization through the coordination of various workshops and machines, leading to shorter production cycles, enhanced overall production efficiency, and fewer delivery delays [17]. To boost production efficiency, elevate

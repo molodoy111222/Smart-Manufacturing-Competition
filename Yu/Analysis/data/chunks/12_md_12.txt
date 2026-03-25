@@ -1,3 +1,0 @@
-# B. MDP DEFINITION
-
-Crucial for the successful application of RL to solve this optimization problem is an adequate formulation of the MDP. For ease of understanding, we explain and specify the MDP using the concrete problem instance at Miele. The household appliance production consists of a PAS where $| { \overset { \circ } { \tau } } | = 8$ different SFP types can be produced. After being produced, these are stored in a buffer with a static capacity of $b _ { m a x } = 2 9 0 0$ . Four final assembly stations pick SFPs out of the buffer to produce the final products. The planning period is a week with five working days. The MDP is described in the following.

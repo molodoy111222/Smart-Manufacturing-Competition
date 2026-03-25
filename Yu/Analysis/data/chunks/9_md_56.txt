@@ -1,7 +1,0 @@
-# Algorithm 6 Procedure of SA Composite Dispatching Rule 4
-
-<table><tr><td>UCjob</td></tr><tr><td>∑=1CT(t) m</td></tr><tr><td>,(t)←{i|OPi(t)&lt;ni}</td></tr><tr><td>Ji ←b randomly choose from UCjob (t)</td></tr><tr><td>j= OPi(t)+1</td></tr><tr><td></td></tr><tr><td>Mk = argminkeMr,i,j(max(Ci,j-1,CTk (t),Ai))</td></tr></table>
-
-expected tardiness of jobs in tard to their completion rate and choose the next operation of the job with the smallest ratio. The process is described in Algorithm 7.
-
-SA Composite Dispatching Rule 6: Select the job with the largest expected delay from $U C _ { j o b } ^ { r } \left( t \right)$ and assign its next operation to the earliest available machine. The calculation process is shown in Algorithm 8.

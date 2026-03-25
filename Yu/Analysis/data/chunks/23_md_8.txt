@@ -1,8 +1,0 @@
-# C. Using AI to optimize DES models
-
-The third identified coupling of DES-AI is an approach where the AI methods act outside DES models and run through different scenarios, changing the process parameters (c.f. Fig. 4) e.g., to minimize a cost function. Here, a simulation run is performed completely, and no process parameters are changed during the simulation run.
-
-![](images/1f517d2c7cdf5b8ce18d57810abd513cb7451ff2ae6aef1ff03b9023f027defe.jpg)
-Fig. 4. AI is used to improve the efficiency and accuracy of DES by identifying patterns in data and adjusting DES parameters accordingly.
-
-This approach was mostly used for scheduling problems. For example, minimizing the lead time on a complex job shop problem using a genetic algorithm was applied by [32]. Other authors used this approach to optimize the material flow of a complex supply chain with an evolutionary algorithm [34]. The authors pointed out, that it was important to use several decision points in the supply chain network that could be manipulated by the algorithm. From this, it can be deduced that a suitable conceptual model must be created at the beginning of the simulation study to utilize the potentials of DES and AI. In addition to the heuristic and genetic algorithms, an artificial neural network (NN) was also used in one case.

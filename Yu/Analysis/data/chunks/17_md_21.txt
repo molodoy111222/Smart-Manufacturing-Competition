@@ -1,9 +1,0 @@
-tures $\mu _ { i j }$ and $\nu _ { k }$ of operation and machine nodes are only used in the first layer, while raw features $\lambda _ { i j k }$ of O–M arcs are used in all the $L$ layers.
-
-After the $L$ layers of the HGNN, mean pooling is applied to the obtained operation embedding set and machine embedding set separately. The resulting two $d$ -dimensional vectors are, then, concatenated as the embedding $h _ { t } \in \mathbb { R } ^ { 2 d }$ of the heterogeneous graph state $\mathcal { H } _ { t }$ as follows:
-
-$$
-h _ { t } = \left[ \frac { 1 } { | \mathscr { O } | } \sum _ { O _ { i j } \in \mathcal { O } } \mu _ { i j } ^ { \prime ( L ) } \parallel \frac { 1 } { | \mathscr { M } | } \sum _ { M _ { k } \in \mathcal { M } } \nu _ { k } ^ { \prime ( L ) } \right] .
-$$
-
-Through the above process, a varying-size heterogeneous graph can be transformed into a fixed-dimensional embedding. Let $\theta$ be the collection of all the HGNN parameters.

@@ -1,3 +1,0 @@
-# 4 Experimental
-
-In this research, the classic MK1-10 benchmark cases were utilized for testing, encompassing various scales of flexible scheduling problems. All job processes in these cases were associated with specific processing times. We employed the MK01, MK05, and MK10 instances for training a multi-agent scheduling framework, while the remaining cases were reserved for testing purposes. All experiments were conducted on a device equipped with a 36-core $3 . 0 0 \mathrm { G H z }$ Intel Core i9 CPU and an NVIDIA RTX A6000 GPU.

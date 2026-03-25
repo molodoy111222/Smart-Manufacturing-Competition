@@ -13,6 +13,7 @@ import json
 import os
 import re
 import shutil
+from collections import defaultdict
 from pathlib import Path
 from typing import Dict, List, Sequence, Tuple
 
@@ -295,6 +296,42 @@ def _build_style_query(section_title: str, section_brief: str) -> str:
     return f"{section_title}\n{brief}\n中文学术综述写法 段落组织 比较评述 观点提炼".strip()
 
 
+def _select_diverse_hits(
+    hits: Sequence[Dict],
+    *,
+    max_total: int,
+    max_per_source: int,
+) -> List[Dict]:
+    """
+    优先保留高分结果，同时限制同一来源论文占满上下文。
+    """
+    selected: List[Dict] = []
+    source_counts = defaultdict(int)
+    seen_chunks = set()
+
+    for hit in hits:
+        chunk_id = hit.get("chunk_id")
+        source = str(hit.get("source") or "")
+        dedupe_key = chunk_id or (
+            source,
+            hit.get("start_char"),
+            hit.get("end_char"),
+        )
+        if dedupe_key in seen_chunks:
+            continue
+        if source_counts[source] >= max_per_source:
+            continue
+
+        selected.append(hit)
+        seen_chunks.add(dedupe_key)
+        source_counts[source] += 1
+
+        if len(selected) >= max_total:
+            break
+
+    return selected
+
+
 def summarize_previous(s: Settings, client: MiniMaxClient, section_text: str) -> str:
     prompt = (s.prompts_dir / "summary_prompt.txt").read_text(encoding="utf-8")
     return _call_llm(
@@ -380,7 +417,12 @@ def generate_one_section(
         emb_model=s.emb_model,
         emb_dimensions=s.emb_dimensions,
         emb_batch_size=s.emb_batch_size,
-        top_k=s.top_k,
+        top_k=max(s.top_k * 3, s.top_k),
+    )
+    evidence_hits = _select_diverse_hits(
+        evidence_hits,
+        max_total=s.top_k,
+        max_per_source=2,
     )
     if evidence_hits:
         evidence_context, reference_records = format_context(
@@ -399,7 +441,12 @@ def generate_one_section(
         emb_model=s.emb_model,
         emb_dimensions=s.emb_dimensions,
         emb_batch_size=s.emb_batch_size,
-        top_k=s.style_top_k,
+        top_k=max(s.style_top_k * 2, s.style_top_k),
+    )
+    style_hits = _select_diverse_hits(
+        style_hits,
+        max_total=s.style_top_k,
+        max_per_source=1,
     )
     if style_hits:
         style_context, _ = format_context(

@@ -1,8 +1,0 @@
-# F. Local Intensification
-
-To further enhance the quality of solutions, a local intensification is designed and carried out on nondominated individuals at the end of each generation. The main method of local intensification is described in Algorithm 4.
-
-For each nondominated individual, the factories with the maximum and minimum completion time are first selected, denoted as critical factory $f _ { c }$ and the easiest factory $f _ { e }$ , respectively. Next, a job assigned to $f _ { c }$ is chosen randomly, which is then inserted into all possible positions in $f _ { e }$ . After that, the biased decoding strategy is conducted on each insertion and the best one is kept as a neighbor. Finally, a total of $N P$ best individuals are selected from the union of the current population and neighbors.
-
-![](images/a78337cc21ff1ebe8f4b1bb8a194e22bdd34f3dd7eac4f07e1c925a9287d0b54.jpg)
-Fig. 4. Framework of 3D-EDA/RL for FDHFSP-OTD.
