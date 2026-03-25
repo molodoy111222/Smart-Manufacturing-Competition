@@ -32,8 +32,8 @@ def build_3d_result_package(run_dir: str, elastic_modulus: float) -> dict:
     if length <= 0:
         raise ValueError("Computed model length is invalid.")
 
-    left_face = df[df["x"] == x_min]
-    right_face = df[df["x"] == x_max]
+    left_face = df[np_isclose(df["x"], x_min)]
+    right_face = df[np_isclose(df["x"], x_max)]
 
     left_mean_ux = float(left_face["ux"].mean())
     right_mean_ux = float(right_face["ux"].mean())
@@ -54,14 +54,19 @@ def build_3d_result_package(run_dir: str, elastic_modulus: float) -> dict:
     result_path = Path(run_dir) / "parsed_results.json"
     result_path.write_text(json.dumps(result, indent=2), encoding="utf-8")
 
-    # 生成沿 x 方向的平均分布
-    profile = df.groupby("x", as_index=False).agg({
-        "ux": "mean",
-        "uy": "mean",
-        "uz": "mean",
-        "umag": "mean",
-        "seqv": "mean",
-    })
+    profile = (
+        df.groupby(df["x"].round(6), as_index=False)
+        .agg({
+            "ux": "mean",
+            "uy": "mean",
+            "uz": "mean",
+            "umag": "mean",
+            "seqv": "mean",
+            "x": "mean",
+        })
+        .sort_values("x")
+        .reset_index(drop=True)
+    )
     profile["strain_mvp"] = axial_strain
     profile["stress_mvp"] = axial_stress
 
@@ -69,3 +74,7 @@ def build_3d_result_package(run_dir: str, elastic_modulus: float) -> dict:
     profile.to_csv(profile_path, index=False)
 
     return result
+
+
+def np_isclose(series, value, atol=1e-8):
+    return (series - value).abs() <= atol

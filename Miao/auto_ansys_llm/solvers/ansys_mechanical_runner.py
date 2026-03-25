@@ -22,6 +22,7 @@ def run_ansys_mapdl(script_path: str, run_dir: str) -> dict:
 
     debug_log = (run_path / "pymapdl_debug.log").resolve()
     mapdl_output = (run_path / "mapdl_console.txt").resolve()
+    macro_run_log = (run_path / "job1_input_output.txt").resolve()
 
     LOG.setLevel("DEBUG")
     LOG.log_to_file(str(debug_log))
@@ -61,7 +62,22 @@ def run_ansys_mapdl(script_path: str, run_dir: str) -> dict:
 
     try:
         print(f"Running macro: {script_file}")
-        mapdl.input(str(script_file))
+
+        # 关键：把 job1.mac 的实际执行输出保存下来
+        macro_text = mapdl.input(str(script_file))
+        macro_run_log.write_text(str(macro_text), encoding="utf-8")
+        print(f"Saved MAPDL macro execution log to: {macro_run_log}")
+
+        rst_path = run_path / "job1.rst"
+        if not rst_path.exists():
+            raise RuntimeError(
+                "ANSYS solve did not produce job1.rst.\n"
+                f"Please inspect:\n"
+                f"- {macro_run_log}\n"
+                f"- {mapdl_output}\n"
+                f"- {debug_log}\n"
+                f"- generated macro: {script_file}"
+            )
 
         mapdl.post1()
         mapdl.set("LAST")
@@ -82,7 +98,7 @@ def run_ansys_mapdl(script_path: str, run_dir: str) -> dict:
             "uy": uy,
             "uz": uz,
         })
-        nodal_df["umag"] = (nodal_df["ux"]**2 + nodal_df["uy"]**2 + nodal_df["uz"]**2) ** 0.5
+        nodal_df["umag"] = (nodal_df["ux"] ** 2 + nodal_df["uy"] ** 2 + nodal_df["uz"] ** 2) ** 0.5
 
         try:
             seqv = mapdl.post_processing.nodal_eqv_stress()
@@ -96,6 +112,7 @@ def run_ansys_mapdl(script_path: str, run_dir: str) -> dict:
         summary = {
             "status": "success",
             "macro_file": str(script_file),
+            "macro_run_log": str(macro_run_log),
             "nodal_results_csv": str(nodal_csv),
             "node_count": int(len(nodal_df)),
         }

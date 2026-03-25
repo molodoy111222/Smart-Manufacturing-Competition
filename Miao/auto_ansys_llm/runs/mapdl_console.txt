@@ -124,7 +124,7 @@
  PORT                              50052.0000                    SCALAR
 
  RELEASE= 2024 R1              BUILD= 24.1      UP20231106   VERSION=WINDOWS x64 
- CURRENT JOBNAME=file  13:57:44  MAR 25, 2026 CP=      0.141
+ CURRENT JOBNAME=file  17:06:24  MAR 25, 2026 CP=      0.125
 
      1  FINISH 
 
@@ -193,42 +193,38 @@
 
  /OUTPUT FILE=         
 
- EXIT THE MAPDL POST1 DATABASE PROCESSOR
-
-
- ***** ROUTINE COMPLETED *****  CP =         0.000
-
-
-
  /OUTPUT FILE=         
 
  /OUTPUT FILE=         
 
- VECTOR GET OPERATION  _MYVGET_  VECTOR LENGTH=     315
+ VECTOR GET OPERATION  _MYVGET_  VECTOR LENGTH=   19404
  NAME= NODE         0  NLIS      
 
- VECTOR GET OPERATION  _MYVGET_  VECTOR LENGTH=     315
+ VECTOR GET OPERATION  _MYVGET_  VECTOR LENGTH=   19404
  NAME= NODE         0  U     X   
 
- VECTOR GET OPERATION  _MYVGET_  VECTOR LENGTH=     315
+ VECTOR GET OPERATION  _MYVGET_  VECTOR LENGTH=   19404
  NAME= NODE         0  NSEL      
 
- VECTOR GET OPERATION  _MYVGET_  VECTOR LENGTH=     315
+ VECTOR GET OPERATION  _MYVGET_  VECTOR LENGTH=   19404
  NAME= NODE         0  U     Y   
 
- VECTOR GET OPERATION  _MYVGET_  VECTOR LENGTH=     315
+ VECTOR GET OPERATION  _MYVGET_  VECTOR LENGTH=   19404
  NAME= NODE         0  NSEL      
 
- VECTOR GET OPERATION  _MYVGET_  VECTOR LENGTH=     315
+ VECTOR GET OPERATION  _MYVGET_  VECTOR LENGTH=   19404
  NAME= NODE         0  U     Z   
 
- VECTOR GET OPERATION  _MYVAttempting to use an MPI routine after finalizing MPICH
-      
+ VECTOR GET OPERATION  _MYVGET_  VECTOR LENGTH=   19404
+ NAME= NODE         0  NSEL      
 
- VECTOR GET OPERATION  _MYVGET_  VECTOR LENGTH=     315
+ VECTOR GET OPERATION  _MYVGET_  VECTOR LENGTH=   19404
  NAME= NODE         0  S     EQV 
 
- VECTOR GET OPERATION  _MYVGET_  VECTOR LENGTH=     315
+ *** WARNING ***                         CP =       0.000   TIME= 00:00:00
+ Some entities requested in the *VGET were undefined.                    
+
+ VECTOR GET OPERATION  _MYVGET_  VECTOR LENGTH=   19404
  NAME= NODE         0  NSEL      
 
  /OUTPUT FILE=         
@@ -243,7 +239,7 @@
   FOR POSSIBLE RESUME FROM THIS POINT
 
 
- NUMBER OF WARNING MESSAGES ENCOUNTERED=          2
+ NUMBER OF WARNING MESSAGES ENCOUNTERED=          5
  NUMBER OF ERROR   MESSAGES ENCOUNTERED=          0
 
 
@@ -258,13 +254,14 @@
  |-----------------------------------------------------------------------------|
  |                                                                             |
  |  Database Requested(-db)     1024 MB     Scratch Memory Requested   1024 MB |
- |  Max Database Used(Master)      1 MB     Max Scratch Used(Master)     38 MB |
- |  Max Database Used(Workers)     0 MB     Max Scratch Used(Workers)     0 MB |
- |  Sum Database Used(All)         1 MB     Sum Scratch Used(All)        38 MB |
+ |  Max Database Used(Master)     47 MB     Max Scratch Used(Master)    449 MB |
+ |  Max Database Used(WoAttempting to use an MPI routine after finalizing MPICH
+
+ |  Sum Database Used(All)        47 MB     Sum Scratch Used(All)       449 MB |
  |                                                                             |
  |-----------------------------------------------------------------------------|
  |                                                                             |
- |        CP Time      (sec) =          0.859       Time  =  13:57:46          |
- |        Elapsed Time (sec) =          4.000       Date  =  03/25/2026        |
+ |        CP Time      (sec) =          6.469       Time  =  17:06:31          |
+ |        Elapsed Time (sec) =         10.000       Date  =  03/25/2026        |
  |                                                                             |
  *-----------------------------------------------------------------------------*

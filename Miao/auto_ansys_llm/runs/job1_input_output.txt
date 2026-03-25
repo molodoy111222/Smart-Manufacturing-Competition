@@ -1,0 +1,224 @@
+
+ /INPUT FILE=    LINE=       0
+
+ CLEAR MAPDL DATABASE AND RESTART
+
+ Ansys Mechanical Enterprise                       
+
+ CURRENT JOBNAME REDEFINED AS job1
+   *****MAPDL VERIFICATION RUN ONLY*****
+     DO NOT USE RESULTS FOR PRODUCTION
+
+          ***** MAPDL ANALYSIS DEFINITION (PREP7) *****
+
+ ELEMENT TYPE          1 IS SOLID187     3-D 10-NODE STRUCTURAL SOLID
+  KEYOPT( 1- 6)=        0      0      0        0      0      0
+  KEYOPT( 7-12)=        0      0      0        0      0      0
+  KEYOPT(13-18)=        0      0      0        0      0      0
+
+ CURRENT NODAL DOF SET IS  UX    UY    UZ  
+  THREE-DIMENSIONAL MODEL
+
+ MATERIAL          1     EX   =  0.2100000E+12  
+
+ MATERIAL          1     PRXY =  0.3000000      
+
+ ACTIVE COORDINATE SYSTEM SET TO          0  (CARTESIAN)  
+
+ CREATE WORKING PLANE WITH LOCATIONS 
+     0.00000    ,    0.00000    ,    0.00000    
+     0.00000    ,    1.00000    ,    0.00000    
+     0.00000    ,    0.00000    ,    1.00000    
+
+ CREATE A CYLINDRICAL VOLUME WITH
+ INNER RADIUS         =      0.000000000    
+ OUTER RADIUS         =     0.1000000000E-01
+ STARTING THETA ANGLE =      0.000000000    
+ ENDING   THETA ANGLE =      360.0000000    
+ END Z-DISTANCES FROM        0.000000000     TO     0.1000000000    
+
+      OUTPUT VOLUME =     1
+
+ SELECT ALL ENTITIES OF TYPE= ALL  AND BELOW
+
+ DEFAULT ELEMENT DIVISIONS PER LINE BASED ON ELEMENT SIZE =  0.500E-02
+
+ RESET SMART SIZING PARAMETERS
+      SIZE LEVEL                                      =      2
+      SMART SIZING SCALE               FACTOR         =  0.25000    
+      AREA INTERNAL EXPANSION          FACTOR         =   1.0000    
+      AREA INTERNAL TRANSITION CONTROL FACTOR         =   2.0000    
+      SPANNED ANGLE PER ELEMENT (LOW  ORDER ELEMENTS) =     10
+      SPANNED ANGLE PER ELEMENT (HIGH ORDER ELEMENTS) =     15
+      GROWTH RATIO FOR PROXIMITY CHECK                =   1.5000    
+      MAXIMUM NUMBER OF ITERATIONS                    =      4
+      SURFACE PROXIMITY REFINEMENT IS                     OFF 
+      SMALL HOLE COARSENING IS                            OFF 
+
+ GENERATE NODES AND ELEMENTS   IN  ALL  SELECTED VOLUMES  
+
+ NUMBER OF VOLUMES MESHED   =         1
+ MAXIMUM NODE NUMBER        =     19404
+ MAXIMUM ELEMENT NUMBER     =     12934
+
+ ------------------------------------------------------------------------------
+            <<<<<<          SHAPE TESTING SUMMARY           >>>>>>
+            <<<<<<       FOR NEW OR MODIFIED ELEMENTS       >>>>>>
+ ------------------------------------------------------------------------------
+                    --------------------------------------
+                    |  Element count     12934 SOLID187  |
+                    --------------------------------------
+
+  Test                Number tested  Warning count  Error count    Warn+Err %
+  ----                -------------  -------------  -----------    ----------
+  Aspect Ratio              12934              0             0         0.00 %
+  Maximum Angle             12934              1             0         0.01 %
+  Jacobian Ratio            12934              0             0         0.00 %
+
+  Any                       12934              1             0         0.01 %
+ ------------------------------------------------------------------------------
+
+ *** WARNING ***                         CP =       0.000   TIME= 00:00:00
+ Shape testing revealed that 1 of the 12934 new or modified elements     
+ violate shape warning limits.  To review test results, please see the   
+ output file or issue the CHECK command.                                 
+
+ SELECT ALL ENTITIES OF TYPE= ALL  AND BELOW
+
+ SELECT       FOR ITEM=LOC  COMPONENT=X     BETWEEN  0.0000     AND   0.0000    
+   KABS=  0.  TOLERANCE= 0.100000E-05
+
+        189  NODES (OF      19404  DEFINED) SELECTED BY  NSEL  COMMAND.
+
+ SPECIFIED CONSTRAINT UX   FOR SELECTED NODES            1 TO       19404 BY           1
+ REAL=  0.00000000       IMAG=  0.00000000    
+
+ SPECIFIED CONSTRAINT UY   FOR SELECTED NODES            1 TO       19404 BY           1
+ REAL=  0.00000000       IMAG=  0.00000000    
+
+ SPECIFIED CONSTRAINT UZ   FOR SELECTED NODES            1 TO       19404 BY           1
+ REAL=  0.00000000       IMAG=  0.00000000    
+
+ SELECT ALL ENTITIES OF TYPE= ALL  AND BELOW
+
+
+ ***** ROUTINE COMPLETED *****  CP =         0.000
+
+
+
+ *****  MAPDL SOLUTION ROUTINE  *****
+
+
+ PERFORM A STATIC ANALYSIS
+  THIS WILL BE A NEW ANALYSIS
+
+ SELECT ALL ENTITIES OF TYPE= ALL  AND BELOW
+
+ SELECT       FOR ITEM=LOC  COMPONENT=X     BETWEEN 0.10000     AND  0.10000    
+   KABS=  0.  TOLERANCE= 0.500000E-03
+
+        193  NODES (OF      19404  DEFINED) SELECTED BY  NSEL  COMMAND.
+
+ *GET  NCOUNT    FROM  NODE  ITEM=COUN       VALUE=  193.000000     
+
+ *IF  ncount                            ( =   193.000     )  LE  
+      0                                 ( =   0.00000     )  THEN    
+
+ *ELSE
+
+ PARAMETER FPER =     5.181347150    
+
+ SPECIFIED NODAL LOAD FX   FOR SELECTED NODES         1 TO    19404 BY        1
+  REAL=  5.18134715       IMAG=  0.00000000    
+
+ *ENDIF
+
+ SELECT ALL ENTITIES OF TYPE= ALL  AND BELOW
+
+ *****  MAPDL SOLVE    COMMAND  *****
+
+ *** NOTE ***                            CP =       0.000   TIME= 00:00:00
+ There is no title defined for this analysis.                            
+
+ *** WARNING ***                         CP =       0.000   TIME= 00:00:00
+ Previous testing revealed that 1 of the 12934 selected elements violate 
+ shape warning limits.  To review warning messages, please see the       
+ output or error file, or issue the CHECK command.                       
+
+ *** NOTE ***                            CP =       0.000   TIME= 00:00:00
+ The model data was checked and warning messages were found.             
+  Please review output or errors file ( ) for these warning messages.    
+
+ *** SELECTION OF ELEMENT TECHNOLOGIES FOR APPLICABLE ELEMENTS ***
+                ---GIVE SUGGESTIONS ONLY---
+
+ ELEMENT TYPE         1 IS SOLID187. IT IS NOT ASSOCIATED WITH FULLY INCOMPRESSIBLE
+ HYPERELASTIC MATERIALS. NO SUGGESTION IS AVAILABLE.
+
+
+   *****MAPDL VERIFICATION RUN ONLY*****
+     DO NOT USE RESULTS FOR PRODUCTION
+
+                       S O L U T I O N   O P T I O N S
+
+   PROBLEM DIMENSIONALITY. . . . . . . . . . . . .3-D                  
+   DEGREES OF FREEDOM. . . . . . UX   UY   UZ  
+   ANALYSIS TYPE . . . . . . . . . . . . . . . . .STATIC (STEADY-STATE)
+   GLOBALLY ASSEMBLED MATRIX . . . . . . . . . . .SYMMETRIC  
+
+ *** NOTE ***                            CP =       0.000   TIME= 00:00:00
+ Present time 0 is less than or equal to the previous time.  Time will   
+ default to 1.                                                           
+
+ *** NOTE ***                            CP =       0.000   TIME= 00:00:00
+ The conditions for direct assembly have been met.  No .emat or .erot    
+ files will be produced.                                                 
+
+                      L O A D   S T E P   O P T I O N S
+
+   LOAD STEP NUMBER. . . . . . . . . . . . . . . .     1
+   TIME AT END OF THE LOAD STEP. . . . . . . . . .  1.0000    
+   NUMBER OF SUBSTEPS. . . . . . . . . . . . . . .     1
+   STEP CHANGE BOUNDARY CONDITIONS . . . . . . . .    NO
+   PRINT OUTPUT CONTROLS . . . . . . . . . . . . .NO PRINTOUT
+   DATABASE OUTPUT CONTROLS. . . . . . . . . . . .ALL DATA WRITTEN
+                                                  FOR THE LAST SUBSTEP
+
+
+
+ Range of element maximum matrix coefficients in global coordinates
+ Maximum = 3.977285045E+09 at element 0.                                 
+ Minimum = 198184490 at element 0.                                       
+
+   *** ELEMENT MATRIX FORMULATION TIMES
+     TYPE    NUMBER   ENAME      TOTAL CP  AVE CP
+
+        1     12934  SOLID187      0.000   0.000000
+ Time at end of element matrix formulation CP = 0.                       
+
+ SPARSE MATRIX DIRECT SOLVER.
+  Number of equations =       57645,    Maximum wavefront =      0
+  Memory available (MB) =    0.0    ,  Memory required (MB) =    0.0    
+
+ Sparse solver maximum pivot= 0 at node 0 .                              
+ Sparse solver minimum pivot= 0 at node 0 .                              
+ Sparse solver minimum pivot in absolute value= 0 at node 0 .            
+
+   *** ELEMENT RESULT CALCULATION TIMES
+     TYPE    NUMBER   ENAME      TOTAL CP  AVE CP
+
+        1     12934  SOLID187      0.000   0.000000
+
+   *** NODAL LOAD CALCULATION TIMES
+     TYPE    NUMBER   ENAME      TOTAL CP  AVE CP
+
+        1     12934  SOLID187      0.000   0.000000
+ *** LOAD STEP     1   SUBSTEP     1  COMPLETED.    CUM ITER =      1
+ *** TIME =   1.00000         TIME INC =   1.00000      NEW TRIANG MATRIX
+
+ FINISH SOLUTION PROCESSING
+
+
+ ***** ROUTINE COMPLETED *****  CP =         0.000
+
+

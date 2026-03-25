@@ -10,9 +10,12 @@ class Material(BaseModel):
 
 
 class Geometry(BaseModel):
-    length: float = Field(..., description="Specimen length in meters")
-    width: float = Field(..., description="Specimen width in meters")
-    height: float = Field(..., description="Specimen height in meters")
+    length: Optional[float] = Field(None, description="Length in meters")
+    width: Optional[float] = Field(None, description="Width in meters")
+    height: Optional[float] = Field(None, description="Height in meters")
+    radius: Optional[float] = Field(None, description="Radius in meters")
+    thickness: Optional[float] = Field(None, description="Thickness in meters")
+    hole_radius: Optional[float] = Field(None, description="Hole radius in meters")
     element_size: Optional[float] = Field(None, description="Mesh element size in meters")
 
 
@@ -31,6 +34,7 @@ class Load(BaseModel):
 
 class ExperimentData(BaseModel):
     title: str
+    specimen_type: str
     problem_type: str
     geometry: Geometry
     material: Material

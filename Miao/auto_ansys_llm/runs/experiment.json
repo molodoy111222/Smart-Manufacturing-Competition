@@ -1,10 +1,14 @@
 {
-  "title": "3D tensile simulation of rectangular steel block",
-  "problem_type": "3D rectangular solid tensile specimen",
+  "title": "3D tensile simulation of cylindrical steel rod",
+  "specimen_type": "cylinder",
+  "problem_type": "tensile test",
   "geometry": {
     "length": 0.1,
-    "width": 0.02,
-    "height": 0.01,
+    "width": null,
+    "height": null,
+    "radius": 0.01,
+    "thickness": null,
+    "hole_radius": null,
     "element_size": 0.005
   },
   "material": {
@@ -31,11 +35,10 @@
     "value": 1000.0
   },
   "assumptions": [
-    "Linear elastic material behavior",
-    "Uniform force distribution on x_max face",
-    "Small deformation analysis",
-    "Static loading conditions",
-    "Homogeneous material properties"
+    "Material is linear elastic",
+    "Specimen is perfectly cylindrical",
+    "Load is uniformly distributed on the face at x = 100 mm",
+    "Boundary condition is perfectly fixed at x = 0"
   ],
   "missing_fields": []
 }

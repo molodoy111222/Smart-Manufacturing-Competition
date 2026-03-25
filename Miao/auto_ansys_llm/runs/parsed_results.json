@@ -1,9 +1,9 @@
 {
   "length": 0.1,
   "left_face_mean_ux": 0.0,
-  "right_face_mean_ux": 2.438992947338435e-06,
-  "axial_strain_mvp": 2.438992947338435e-05,
-  "axial_stress_mvp": 5121885.1894107135,
-  "max_displacement_magnitude": 2.6589015077699937e-06,
-  "node_count": 315
+  "right_face_mean_ux": 1.5200085184298561e-06,
+  "axial_strain_mvp": 1.5200085184298561e-05,
+  "axial_stress_mvp": 3192017.888702698,
+  "max_displacement_magnitude": 1.6408958247404727e-06,
+  "node_count": 19404
 }

@@ -8,15 +8,14 @@ class ValidationError(Exception):
 def validate_experiment(exp: ExperimentData) -> None:
     errors = []
 
-    if exp.geometry.length <= 0:
-        errors.append("Geometry length must be greater than 0.")
-    if exp.geometry.width <= 0:
-        errors.append("Geometry width must be greater than 0.")
-    if exp.geometry.height <= 0:
-        errors.append("Geometry height must be greater than 0.")
+    valid_specimen_types = {"block", "cylinder", "plate_with_hole"}
+    valid_faces = {"x_min", "x_max", "y_min", "y_max", "z_min", "z_max"}
+    valid_dofs = {"UX", "UY", "UZ"}
+    valid_force_dirs = {"FX", "FY", "FZ"}
+    valid_disp_dirs = {"UX", "UY", "UZ"}
 
-    if exp.geometry.element_size is not None and exp.geometry.element_size <= 0:
-        errors.append("Element size must be greater than 0.")
+    if exp.specimen_type not in valid_specimen_types:
+        errors.append(f"Unsupported specimen_type: {exp.specimen_type}")
 
     if exp.material.elastic_modulus <= 0:
         errors.append("Elastic modulus must be greater than 0.")
@@ -24,10 +23,32 @@ def validate_experiment(exp: ExperimentData) -> None:
     if not (0.0 <= exp.material.poisson_ratio < 0.5):
         errors.append("Poisson ratio must be in the range [0, 0.5).")
 
-    valid_faces = {"x_min", "x_max", "y_min", "y_max", "z_min", "z_max"}
-    valid_dofs = {"UX", "UY", "UZ"}
-    valid_force_dirs = {"FX", "FY", "FZ"}
-    valid_disp_dirs = {"UX", "UY", "UZ"}
+    if exp.geometry.element_size is not None and exp.geometry.element_size <= 0:
+        errors.append("Element size must be greater than 0.")
+
+    if exp.specimen_type == "block":
+        if not exp.geometry.length or exp.geometry.length <= 0:
+            errors.append("Block requires positive geometry.length")
+        if not exp.geometry.width or exp.geometry.width <= 0:
+            errors.append("Block requires positive geometry.width")
+        if not exp.geometry.height or exp.geometry.height <= 0:
+            errors.append("Block requires positive geometry.height")
+
+    elif exp.specimen_type == "cylinder":
+        if not exp.geometry.length or exp.geometry.length <= 0:
+            errors.append("Cylinder requires positive geometry.length")
+        if not exp.geometry.radius or exp.geometry.radius <= 0:
+            errors.append("Cylinder requires positive geometry.radius")
+
+    elif exp.specimen_type == "plate_with_hole":
+        if not exp.geometry.length or exp.geometry.length <= 0:
+            errors.append("Plate with hole requires positive geometry.length")
+        if not exp.geometry.width or exp.geometry.width <= 0:
+            errors.append("Plate with hole requires positive geometry.width")
+        if not exp.geometry.thickness or exp.geometry.thickness <= 0:
+            errors.append("Plate with hole requires positive geometry.thickness")
+        if not exp.geometry.hole_radius or exp.geometry.hole_radius <= 0:
+            errors.append("Plate with hole requires positive geometry.hole_radius")
 
     if len(exp.boundary_conditions) == 0:
         errors.append("At least one boundary condition is required.")

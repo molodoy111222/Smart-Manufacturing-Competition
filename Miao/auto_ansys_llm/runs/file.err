@@ -1,4 +1,4 @@
-/COM,ANSYS RELEASE 2024 R1           BUILD 24.1      UP20231106       13:57:43
+/COM,ANSYS RELEASE 2024 R1           BUILD 24.1      UP20231106       17:06:22
 
  *** WARNING ***                         CP =       0.000   TIME= 00:00:00
  The geometry is not available.  Issue the RESUME command to restore the 
@@ -6,3 +6,16 @@
 
  *** WARNING ***                         CP =       0.000   TIME= 00:00:00
  Altering the abort level key is not recommended.                        
+
+ *** WARNING ***                         CP =       0.000   TIME= 00:00:00
+ Shape testing revealed that 1 of the 12934 new or modified elements     
+ violate shape warning limits.  To review test results, please see the   
+ output file or issue the CHECK command.                                 
+
+ *** WARNING ***                         CP =       0.000   TIME= 00:00:00
+ Previous testing revealed that 1 of the 12934 selected elements violate 
+ shape warning limits.  To review warning messages, please see the       
+ output or error file, or issue the CHECK command.                       
+
+ *** WARNING ***                         CP =       0.000   TIME= 00:00:00
+ Some entities requested in the *VGET were undefined.                    

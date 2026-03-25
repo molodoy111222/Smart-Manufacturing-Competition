@@ -1,6 +1,6 @@
-A 3D tensile simulation specimen is modeled as a rectangular steel block.
+A 3D tensile simulation specimen is modeled as a cylindrical steel rod.
 
-The specimen length is 100 mm, width is 20 mm, and height is 10 mm.
+The specimen length is 100 mm and the radius is 10 mm.
 A suitable element size is 5 mm.
 
 The material is linear elastic steel with Young's modulus 210 GPa and Poisson's ratio 0.30.

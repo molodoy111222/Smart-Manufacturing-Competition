@@ -9,4 +9,4 @@ DEEPSEEK_MODEL = os.getenv("DEEPSEEK_MODEL", "deepseek-chat")
 
 RUNS_DIR = os.getenv("RUNS_DIR", "runs")
 ANSYS_BACKEND = os.getenv("ANSYS_BACKEND", "mapdl")
-ANSYS_MAPDL_EXEC = os.getenv("ANSYS_MAPDL_EXEC", "").strip()
+ANSYS_MAPDL_EXEC = os.getenv("ANSYS_MAPDL_EXEC", "").strip().strip('"').strip("'")
