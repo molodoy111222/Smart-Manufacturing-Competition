@@ -1,4 +1,4 @@
-﻿from pathlib import Path
+from pathlib import Path
 
 
 def check_run_result(project_dir: str, run_result: dict) -> dict:
@@ -7,19 +7,23 @@ def check_run_result(project_dir: str, run_result: dict) -> dict:
     """
     project_path = Path(project_dir)
 
-    expected_outputs = [
-        "results.csv",
-        "output.csv",
-        "figure.png",
-        "regret_curves.png",
-        "plot.png",
-    ]
+    output_suffixes = {".csv", ".png", ".jpg", ".jpeg", ".pdf", ".html"}
+    output_dirs = {"outputs", "results"}
 
     found_outputs = []
-    for pattern in expected_outputs:
-        found_outputs.extend(project_path.rglob(pattern))
+    for path in project_path.rglob("*"):
+        if not path.is_file():
+            continue
 
-    found_output_paths = [str(p) for p in found_outputs]
+        if path.suffix.lower() in output_suffixes:
+            found_outputs.append(path)
+            continue
+
+        if any(part.lower() in output_dirs for part in path.parts):
+            found_outputs.append(path)
+
+    # 去重并保持可读顺序
+    found_output_paths = sorted({str(p) for p in found_outputs})
 
     return {
         "run_success": bool(run_result.get("success", False)),

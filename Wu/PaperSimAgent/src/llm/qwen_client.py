@@ -1,31 +1,27 @@
-﻿from openai import OpenAI
+from openai import OpenAI
 import httpx
 from tenacity import retry, wait_fixed, stop_after_attempt
 
-# ===== 临时强制写死，排查用 =====
-FORCED_DASHSCOPE_API_KEY = "sk-1cb28c7a97c74210b9422c6f98874442"
-FORCED_QWEN_MODEL = "qwen3.5-plus"
-FORCED_QWEN_BASE_URL = "https://dashscope.aliyuncs.com/compatible-mode/v1"
+from src.settings import DASHSCOPE_API_KEY, QWEN_BASE_URL, QWEN_MODEL, DEBUG
 
 
 class QwenClient:
     def __init__(self):
-        api_key = FORCED_DASHSCOPE_API_KEY.strip()
-        model = FORCED_QWEN_MODEL.strip()
-        base_url = FORCED_QWEN_BASE_URL.strip()
+        api_key = DASHSCOPE_API_KEY.strip()
+        model = QWEN_MODEL.strip()
+        base_url = QWEN_BASE_URL.strip()
 
         if not api_key:
-            raise ValueError("FORCED_DASHSCOPE_API_KEY is empty.")
+            raise ValueError(
+                "DASHSCOPE_API_KEY is empty. Set it in .env or in the environment."
+            )
 
-        print("QwenClient using forced API key:", bool(api_key))
-        print("Forced API key length:", len(api_key))
-        print("Model:", model)
-        print("Base URL:", base_url)
+        if DEBUG:
+            print("QwenClient configured:", bool(api_key), model, base_url)
 
-        # 客户端初始化时，增加超时时间
         http_client = httpx.Client(
             trust_env=False,
-            timeout=httpx.Timeout(180.0),  # 设置超时时间为180秒
+            timeout=httpx.Timeout(180.0),
         )
 
         self.client = OpenAI(
@@ -35,7 +31,7 @@ class QwenClient:
         )
         self.model = model
 
-    @retry(wait=wait_fixed(5), stop=stop_after_attempt(3))  # 重试机制，最多重试3次
+    @retry(wait=wait_fixed(5), stop=stop_after_attempt(3))
     def chat(self, system_prompt: str, user_prompt: str, temperature: float = 0.2) -> str:
         messages = [
             {"role": "system", "content": system_prompt},
@@ -43,7 +39,6 @@ class QwenClient:
         ]
 
         try:
-            # 调用模型接口生成回答
             completion = self.client.chat.completions.create(
                 model=self.model,
                 messages=messages,
@@ -53,8 +48,10 @@ class QwenClient:
             )
             return completion.choices[0].message.content
         except httpx.ReadTimeout as e:
-            print(f"Error: {e}. Retrying...")
+            if DEBUG:
+                print(f"Read timeout: {e}. Retrying...")
             raise
         except Exception as e:
-            print(f"Request failed with error: {e}")
+            if DEBUG:
+                print(f"Request failed with error: {e}")
             raise

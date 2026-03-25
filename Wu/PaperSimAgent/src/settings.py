@@ -1,4 +1,4 @@
-﻿import os
+import os
 from pathlib import Path
 from dotenv import dotenv_values
 
@@ -10,6 +10,10 @@ ENV_PATH = BASE_DIR / ".env"
 
 # 直接读取 .env 文件内容，不依赖终端环境注入
 env_values = dotenv_values(ENV_PATH)
+env_values = {
+    str(key).lstrip("\ufeff"): value
+    for key, value in env_values.items()
+}
 
 
 def _get_config(key: str, default: str = "") -> str:
@@ -21,6 +25,11 @@ def _get_config(key: str, default: str = "") -> str:
     if value is None or str(value).strip() == "":
         value = os.getenv(key, default)
     return str(value).strip()
+
+
+def _get_bool_config(key: str, default: bool = False) -> bool:
+    raw = _get_config(key, "1" if default else "0").lower()
+    return raw in {"1", "true", "yes", "on"}
 
 
 # =========================
@@ -47,6 +56,7 @@ QWEN_BASE_URL = _get_config(
     "QWEN_BASE_URL",
     "https://dashscope.aliyuncs.com/compatible-mode/v1"
 )
+DEBUG = _get_bool_config("PAPER_SIM_AGENT_DEBUG", False)
 
 
 # =========================
@@ -65,15 +75,12 @@ for path in [
     path.mkdir(parents=True, exist_ok=True)
 
 
-# =========================
-# 调试输出
-# =========================
-print("BASE_DIR =", BASE_DIR)
-print("ENV_PATH =", ENV_PATH)
-print("ENV exists =", ENV_PATH.exists())
-print("PROMPTS_DIR =", PROMPTS_DIR)
-print("SPECS_DIR =", SPECS_DIR)
-print("DASHSCOPE_API_KEY loaded =", bool(DASHSCOPE_API_KEY))
-print("DASHSCOPE_API_KEY length =", len(DASHSCOPE_API_KEY) if DASHSCOPE_API_KEY else 0)
-print("QWEN_MODEL =", QWEN_MODEL)
-print("QWEN_BASE_URL =", QWEN_BASE_URL)
+if DEBUG:
+    print("BASE_DIR =", BASE_DIR)
+    print("ENV_PATH =", ENV_PATH)
+    print("ENV exists =", ENV_PATH.exists())
+    print("PROMPTS_DIR =", PROMPTS_DIR)
+    print("SPECS_DIR =", SPECS_DIR)
+    print("DASHSCOPE_API_KEY loaded =", bool(DASHSCOPE_API_KEY))
+    print("QWEN_MODEL =", QWEN_MODEL)
+    print("QWEN_BASE_URL =", QWEN_BASE_URL)

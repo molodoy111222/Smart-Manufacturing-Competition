@@ -1,0 +1,17 @@
+experiment:
+  name: "USV_Full_Simulation"
+  horizon: 1000
+  repetitions: 50
+  map_size: 500
+  obstacle_count: 32
+  algorithms:
+    - "NSGVF"
+    - "MGVF"
+  parameters:
+    lambda_values: [0.1, 0.3, 0.5, 0.7, 0.9]
+    speed: 1.0
+  seed: 42
+output:
+  directory: "outputs"
+  save_csv: true
+  save_plots: true

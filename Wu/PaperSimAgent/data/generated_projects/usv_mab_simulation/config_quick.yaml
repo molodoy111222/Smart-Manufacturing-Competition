@@ -1,0 +1,18 @@
+# Quick Configuration for Rapid Verification
+# Scaled down for running within minutes on personal computers
+
+environment:
+  area_size: 500  # meters
+  obstacle_count: 32
+
+experiment:
+  # Small horizon for quick run
+  horizon_list: [100]
+  # Few repetitions
+  repetitions: 5
+  # Limited parameter combinations
+  lambda_list: [0.1, 0.5]
+  
+output:
+  directory: outputs
+  verbose: true

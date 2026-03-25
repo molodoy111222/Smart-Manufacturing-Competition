@@ -1,34 +1,33 @@
 {
   "paper_title": null,
-  "experiment_section_title": "MATLAB numerical simulation",
-  "simulation_type": "Numerical Simulation",
+  "experiment_section_title": "V. SIMULATION",
+  "simulation_type": "MATLAB Simulation",
   "environment": {
-    "type": "USV (Unmanned Surface Vehicle)",
-    "description": "3-DOF kinematic and dynamic model. Inertial and body coordinate systems. Underactuated system considering modeling errors and external disturbances.",
+    "type": "Marine Environment",
+    "description": "Complex marine environment with unstructured unknown obstacles",
     "horizon_list": [],
-    "reward_type": null,
+    "reward_type": "Weighted sum of obstacle distance, heading angle change, and path length to target",
     "parameters": {
-      "m_11": null,
-      "m_22": null,
-      "m_33": null,
-      "d_11": null,
-      "d_22": null,
-      "d_33": null,
-      "tau_u": null,
-      "tau_r": null
+      "map_size": "500 m x 500 m",
+      "obstacle_count": 32,
+      "obstacle_generation": "Randomly generated positions, sizes, and shapes",
+      "lidar_sampling": "5 degree intervals over 100 degrees range (21 groups)"
     }
   },
   "distributions": [],
   "algorithms": [
-    "Fixed-time Disturbance Observer (FTDO)",
-    "Dynamic Surface Control (DSC)",
-    "Sliding Mode Control with hyperbolic tangent reaching law"
+    "Null-Space Guidance Vector Field (NSGVF)",
+    "Modified Guidance Vector Field (MGVF)",
+    "Soft Actor-Critic (SAC)",
+    "Average Consensus Theory",
+    "Glasius Bio-inspired Neural Network (GBNN)"
   ],
   "metrics": [
-    "Position tracking error (x_e, y_e)",
-    "Velocity tracking error (e_u, e_v)",
-    "Convergence time",
-    "Control input smoothness"
+    "Obstacle distance reward",
+    "Heading angle change reward",
+    "Path length to target reward",
+    "Estimated Time of Arrival (ETA)",
+    "Simultaneous arrival constraint"
   ],
   "repetitions": {
     "arrival_instances": null,
@@ -36,15 +35,22 @@
     "total_runs": null
   },
   "outputs": [
-    "Trajectory tracking performance",
-    "Control inputs (tau_u, tau_r)",
-    "Disturbance observation errors"
+    "Discrete waypoints",
+    "USV path",
+    "Trained neural network model",
+    "Local path planning results",
+    "Experimental results and analysis"
   ],
   "assumptions": [
-    "Lumped uncertain term Lambda is continuously differentiable and bounded",
-    "Heave, roll and pitch motions are ignored",
-    "USV is underactuated",
-    "External disturbances (wind, wave, current) are lumped into uncertainty"
+    "USV has obtained a global path from start to target in known sea",
+    "USV follows straight line segments globally",
+    "Distributed framework utilized",
+    "Each USV plans its own path based on environment information",
+    "Each USV avoids other USVs as obstacles",
+    "No communication delay between USVs",
+    "USVs share positions in real-time",
+    "All USVs start sailing at moment t = 0",
+    "1-order dynamic model used for USV state"
   ],
-  "notes": "Text provided covers Introduction, Problem Formulation, and Controller Design. Actual simulation parameters and results (Section 4) are not included in the snippet. MATLAB is specified as the simulation tool."
+  "notes": "Text truncates at Section V.A during SAC training description. Specific training iterations and result metrics values are not provided in the input text."
 }

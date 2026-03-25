@@ -1,0 +1,18 @@
+# Full Configuration for Paper-Ready Results
+# Closer to original experimental scale
+
+environment:
+  area_size: 500  # meters
+  obstacle_count: 32
+
+experiment:
+  # Larger horizons for convergence analysis
+  horizon_list: [500, 1000]
+  # More repetitions for statistical significance
+  repetitions: 30
+  # Comprehensive parameter sweep
+  lambda_list: [0.1, 0.3, 0.5, 0.7, 0.9]
+  
+output:
+  directory: outputs
+  verbose: true

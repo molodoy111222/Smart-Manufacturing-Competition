@@ -1,2 +1,4 @@
-﻿openai
+openai
+httpx
 python-dotenv
+tenacity
