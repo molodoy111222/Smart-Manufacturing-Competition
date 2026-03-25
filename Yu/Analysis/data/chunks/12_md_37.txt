@@ -1,0 +1,11 @@
+# V. CONCLUSION AND FUTURE RESEARCH
+
+In this paper, we addressed a scheduling problem occurring in one of Miele’s household appliance productions: a two-stage PFSSP with a finite buffer, sequence-dependent setup efforts, and work shifts. The objective is to minimize the idle times and setup efforts in lexicographic order. For this purpose, the problem was formulated as a Markov decision process and then solved with RL. We developed an RL approach that integrates domain knowledge through reward shaping, action masking and curriculum learning.
+
+Experiments on realistic data show the superiority of our approach over a state-of-the-art GA. They also demonstrated that incorporating domain knowledge is critical to successful planning on complex data sets. In addition, we investigated adjusting the setup effort weighting parameter to ensure minimization of idle time and setup effort in a lexicographic order. Moreover, we developed a software architecture to connect the DES to the Ray RLlib framework. Our work thus provides a successful example of the applicability of RL in real-world production planning.
+
+In the future, we plan to further develop the system for realworld use, addressing three aspects in particular: robustness, explainability, and universality.
+
+In real-world production, sporadic disturbances (e.g. because of machine failures) are unavoidable. Therefore, our approach has to be extended so that the agent can generate sequences that avoid idle times and keep setup efforts as minimal as possible despite occurring disturbances. The approach should make it possible to integrate historical data on disturbances such as machine failures in order to make the plans only as robust as necessary so that the actual optimization goals are not unnecessarily underprioritized.
+
+Furthermore, the agent’s decisions are to be made transparent so that production planners working with this system can understand and evaluate the decisions. And finally, an agent is to be developed that can perform well over a variety of different problem instances with varying complexities in a zero-shot or few-shot learning manner. Such an universal agent would save training time, since current

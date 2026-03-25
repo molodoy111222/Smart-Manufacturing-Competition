@@ -1,26 +1,8 @@
-# Proof.
+machine utilization. These evaluations provide insight into how well the learned scheduling policy generalizes to unseen instances and identify stages where the agent’s performance plateaus or improves.
 
-The result of solving inequality (46) is shown below:
+![](images/c91c8c119d3fe93fb18951443338a42c30e30b2a06e69aa13457c1e530b375a1.jpg)
+Figure 1: DRL Algorithm and DES.
 
-$$
-0 \leq V _ { i } ( t ) \leq { \frac { c _ { i 1 } } { \mu _ { i } } } + \left( V _ { i c } ( t ) - { \frac { c _ { i 1 } } { \mu _ { i } } } \right) e ^ { - \mu _ { i } t }
-$$
+Towards the later stages of training, as the agent progressively refines its policy, key observations include a noticeable improvement in scheduling efficiency, demonstrated by reduced makespan and increased machine utilization. The agent learns to prioritize jobs and operations in a manner that aligns with the optimization objectives, showcasing the capability of DRL approaches to navigate the complexities and constraints of JSSP. However, continuous monitoring and adjustments are still required to address any overfitting to the training instances and ensure that the agent maintains robust performance across a wide range of job shop configurations.
 
-From the inequality, $V _ { i } ( t )$ is uniformly and ultimately bounded,the signals $s _ { i 1 } , s _ { i 2 }$ ， $\xi _ { i 1 }$ and $\xi _ { i 2 }$ in the system are uniformly and ultimately bounded by the Lyapunov function. Combining the Lyapunov function (38) with the inequality (47) yields
-
-$$
-0 \leq \| s _ { i 1 } \| \leq \sqrt { \frac { 2 C _ { i 1 } } { \mu _ { i } } + 2 \left( V _ { i } ( t ) - \frac { C _ { i 1 } } { \mu _ { i } } \right) e ^ { - \mu _ { i } t } }
-$$
-
-For any $\begin{array} { r } { \theta _ { s i 1 } \geq \sqrt { \frac { 2 C _ { i 1 } } { \mu _ { i } } } , \theta _ { \xi i 1 } \geq \sqrt { 2 C _ { i 1 } / l _ { i } } , l _ { i } = \lambda _ { \operatorname* { m i n } } ( L _ { i 1 } ) - } \end{array}$ $\frac { a _ { i d } } { 2 } ;$ there exists aconstant $T _ { s i 1 }$ for all the $t > T _ { s i 1 }$ ， such that $\| s _ { i 1 } \| \leq \theta _ { s i 1 } , \| \xi _ { 1 } \| \leq \theta _ { \xi i 1 } \circ$
-
-To prove that $z _ { i 1 }$ is bounded, it is also necessary to show that $\pi _ { i 1 }$ is bounded,by a Lyapunov function chosen with respect to the signal compensated by the filtering error as follows:
-
-$$
-V _ { i \pi } = \frac { 1 } { 2 } { \sum _ { i = 1 } ^ { n } \pi _ { i 1 } ^ { T } \pi _ { i 1 } }
-$$
-
-Derivation of both sides of the above equation with respect to time is obtained:
-
-$$
-\begin{array} { r l } & { \tilde { V } _ { i n } = \displaystyle \sum _ { i = 1 } ^ { n } \pi _ { i } ^ { \mathrm { T } } \bar { \pi } _ { i } \bar { \pi } _ { i } } \\ & { = \displaystyle \sum _ { i = 1 } ^ { n } \pi _ { i } ^ { \mathrm { T } } \Big ( - K _ { i n } \pi _ { i 1 } + \alpha _ { i i } R ( \psi _ { i j } ) ( \bar { \pi } _ { i 1 } - \alpha _ { i \ell } ) \Big ) } \\ & { \le \displaystyle \sum _ { i = 1 } ^ { n } \left\{ \begin{array} { r l } { - \pi _ { 1 } ^ { \mathrm { T } } K _ { i n } \pi _ { i 1 } + \alpha _ { i i } R ( \psi _ { i j } ) ( \bar { \pi } _ { i 1 } - \alpha _ { i \ell
+We use fixed hyperparameters for training, setting the learning rate to 0.001, with a discount factor γ of 0.99 to ensure the agent values future rewards. For exploration, $\varepsilon$ starts at 1.0 and is decayed exponentially to a minimum of 0.01 over the first 5, 000 iterations, balancing the initial broad exploration with later-stage exploitation. The replay buffer size is set to 10, 000 to ensure a diverse range of experiences is available for the agent, aiding in the prevention of rapid forgetting and promoting stability in learning updates. The batch size for sampling from the replay memory is configured at 64, the target network update frequency is established at 100 steps.

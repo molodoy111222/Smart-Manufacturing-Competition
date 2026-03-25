@@ -1,0 +1,14 @@
+ly related to MT and is effective in guiding the agent learning, it may still not give a precise estimation on the tardiness increment and have some gap to MT. DRL-RULE is faster than DRL-PPO, since its action space is fixed and much smaller. The training time of GP is also much faster than DRL-PES, but is slower than DRL-PPO and DRL-RULE. In terms of inference speed, all the four methods are very efficient and can well satisfy the requirement of real-time decision making in dynamic environments.
+
+![](images/61cd992d51d97cf96eb7cd07edd47ccbe18e528c817c044e6f7d9bf9441c35a2.jpg)
+Fig. 2: The training curve of DRL-PPO.
+
+![](images/3f13b7b6c9d2d81d60103b3792e9dc222f40fcd407952a6e1448efe29ef05325.jpg)
+Fig. 3: The training curve of DRL-PES.
+
+![](images/1289734aada2f50c79f7eb42a8df6934bae7a59782a8830668ec37e77cd64afa.jpg)
+Fig. 4: State refresh efficiency.
+
+TABLE III: Mean and standard deviation of the performance measure.
+
+<table><tr><td rowspan="2">Scenario DRL-PPO</td><td rowspan="2">DRL-PES</td><td colspan="5"></td></tr><tr><td></td><td>DRL-RULE</td><td>GP</td><td>DR1</td><td>DR2</td></tr><tr><td>(4,80%)</td><td>71.74 ± 37.84</td><td>99.3 ± 26.53</td><td>161.74 ± 42.88</td><td>109.68 ± 36.48</td><td>120.82 ± 79.1 (COVERT)</td><td>128.97 ± 77.25 (CR)</td></tr><tr><td>(4,85%)</td><td>150.65 ± 77.66</td><td>147.5 ± 74.61</td><td>247.4 ± 89.5</td><td>192.35 ± 74.94</td><td>236.44 ± 96.34 (COVERT)</td><td>240.75 ± 117.95(CR)</td></tr><tr><td>(4,90%)</td><td>381.46 ± 182.81</td><td>296.29 ± 161.24</td><td>464.93 ± 171.79</td><td>423.62 ± 191.75</td><td>458.47 ± 193.66 (COVERT)</td><td>546.33 ± 164.51 (MOD)</td></tr><tr><td>(4,95%)</td><td>912.99 ± 363.02</td><td>746.47 ± 336.87</td><td>913.16 ± 327.55</td><td>998.64 ± 438.07</td><td>906.74 ± 334.29 (COVERT)</td><td>981.67 ± 265.32 (MOD)</td></tr><tr><td>(5,80%)</td><td>38.42 ± 15.48</td><td>81.43 ± 11.92</td><td>247.52 ± 26.08</td><td>63.13 ± 21.1</td><td>51.12 ± 41.84 (CR)</td><td>67.5± 58.25 (COVERT)</td></tr><tr><td>(5.85%)</td><td>75.2 ± 50.85</td><td>106.38 ± 52.36</td><td>257.61 ± 28.35</td><td>109.98 ± 58.86</td><td>135.0 ± 95.17 (CR)</td><td>152.51 ± 115.08 (COVERT)</td></tr><tr><td>(5.90%)</td><td>231.85 ± 150.93<

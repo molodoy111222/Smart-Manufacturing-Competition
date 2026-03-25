@@ -1,43 +1,5 @@
-# Lemma $2 ^ { [ 6 ] }$ Consider the following scalar system:
+# 2.3 Integrated Studies
 
-$$
-{ \dot { x } } = - { \frac { m c } { n a } } \bigg ( { \frac { 1 } { b } } x ^ { \frac { m - n } { m } } + b x ^ { \frac { m + n } { m } } \bigg )
-$$
+The integration of DRL with DES models has seen an encouraging trend in recent years across various domains of optimization problems. The fusion of DRL’s adaptive learning capabilities with the dynamic representation power of DES offers a potent combination for tackling complex decision-making problems by addressing the challenge of real-world uncertainties and reducing the need for extensive real-life trials, thus making the DRL agent training process more efficient and cost-effective (Belsare, Badilla, and Dehghanimohammadabadi 2022). Notable studies have demonstrated this synergy in industrial scheduling problems by utilizing the potential of DRL to learn optimal policies from the rich DES environments mirroring the complexity and variability of real-world systems. (Zhang and Dietterich 1995) present the pioneering application of RL for production scheduling, illustrating their capability to swiftly generate highquality solutions with the aim of future advancements minimizing domain-specific engineering requirements, thereby paving the way for cost-effective scheduling solutions.
 
-where, $a , \ b , \ c$ is positive constant, $n > 0$ is even, $m > n$ is odd. Then, the equilibrium point of the above scalar system is finite time stable and the convergence time is
-
-$$
-T _ { f } = \frac { a } { c } \tan ^ { - 1 } \left( b x ^ { \frac { n } { m } } ( 0 ) \right) < \frac { a \pi } { 2 c }
-$$
-
-The first major work of this section is given next, which is the design of a disturbance observer to estimate the composite disturbance $\tau _ { i w }$ of the system. Firstly, the following auxiliary error vector is introduced:
-
-$$
-e _ { i 0 } = z _ { i } - v _ { i }
-$$
-
-where, $\mathbf { z } _ { \mathrm { i } } = [ z _ { i 1 } , z _ { 2 i } , z _ { 3 i } ] ^ { T }$ is an auxiliary variable the specific dynamics are designed as follows:
-
-$$
-\begin{array} { c } { { M _ { i } \dot { z } _ { i } = - D _ { i } v _ { i } - C _ { i } v _ { i } + \tau _ { i s } } } \\ { { - { \displaystyle \frac { m c } { n a b } } M e _ { i 0 } ^ { \frac { m - n } { m } } - { \displaystyle \frac { m c b } { n a } } M _ { i } e _ { i 0 } ^ { \frac { m + n } { m } } + v _ { i z } } } \end{array}
-$$
-
-where $a , \ b , \ c$ is a positive definite design parameter, $n > 0$ is even, $m > n$ is $\mathrm { o d d } , v _ { i z } = \left[ v _ { i z , 1 } , v _ { i z , 2 } , v _ { i z , 3 } \right] ^ { T }$ is the variable to be designed. Combining (1) and (10) is given as:
-
-$$
-M _ { i } \dot { e } _ { i 0 } = - \frac { m c } { n a b } M _ { i } e _ { i 0 } ^ { \frac { m - n } { m } } - \frac { m c b } { n a } M _ { i } e _ { i 0 } ^ { \frac { m + n } { m } } + v _ { i z } - \tau _ { i w }
-$$
-
-Define sliding mode variable:
-
-$$
-\varOmega _ { i } = M _ { i } \dot { e } _ { i 0 } + \frac { m c } { n a b } M _ { i } e _ { i 0 } ^ { \frac { m - n } { m } } + \frac { m c b } { n a } M _ { i } e _ { i 0 } ^ { \frac { m + n } { m } }
-$$
-
-The derivation of this is given as:
-
-$$
-\dot { \varOmega } _ { i } = \dot { v } _ { i z } - \dot { \tau } _ { i w }
-$$
-
-Therefore $\dot { v } _ { i z
+Subsequent studies have explored the integration of DRL with DES and other technological advancements to address specific scheduling problems. (Waschneck et al. 2018) propose the use of DQN agents for the autonomous optimization of multiple production targets within a semiconductor production scheduling framework. Utilizing a MATLAB factory simulation as a DES tool, this study highlights the versatility of DRL by comparing its performance against standard PDR heuristics and showcasing efficiency improvements across various industrial settings. (Han and Yang 2020) introduce a tailored DRL approach that employs disjunctive graph dispatching alongside CNNs to address the limitations of traditional solution methods in complex production environments. The proposed approach, which includes the use of the dueling double DQN with prioritized replay, demonstrates its efficacy through static computational experiments on several JSSP instances, showing superior performance especially in dynamic environments with variable processing times. (Lang et al. 2020) demonstrat

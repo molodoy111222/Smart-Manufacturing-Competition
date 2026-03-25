@@ -1,0 +1,12 @@
+essentially those with a clear mathematical model. In contrast, reinforcement learning involves agents continuously interacting with an environment and its dynamic changes, which are challenging to fully model, to learn strategies. Therefore, the experimental performance of OR-Tools is superior to that of reinforcement learning algorithms.
+
+From different perspectives of scheduling methods, the DRL method clearly outperforms the priority scheduling rule methods, demonstrating the advantages of adaptive approaches. From the perspective of different exploration strategies, the effect of random exploration strategy is significantly better than the greedy strategy. The greedy strategy only focuses on immediate benefits, making it prone to local optima and lacking exploration capability. From the perspective of different models, our model performs better than the models in the literature [18], further proving the necessity of introducing attention mechanisms in complex scheduling environments. The experimental results in Table 1 are the averages of 100 instances, and the average values are easily influenced by outliers. Therefore, box plots are used to visualize the distribution of the 100 test instances, as shown in Figure 6.
+
+From the perspective of the median in Figure 6, it can be seen that the deep reinforcement learning model has a significant advantage. The agent using the random search strategy and norm normalization model has a lower makespan. In terms of the length of the boxes, our model in the 1510 and
+
+![](images/0c034057e5f4a9a5c8873fe1998c824c28fab856836a28b2097ae3ba1d57e399.jpg)
+FIGURE 5. The training process of algorithms in different datasets: The horizontal axis represents the number of iterations, and the vertical axis represents the average makespan. The lines in the graph correspond to the average values within the window step, while the shaded area represents the variance of the $\pmb { 9 5 \% }$ confidence interval.
+
+TABLE 1. Comparison of makespan for various methods: After training, the average of the 100 test results is provided. The optimal results are highlighted in red. The percentages indicate the distance from the best solution.
+
+<tabl

@@ -1,0 +1,9 @@
+# Algorithm 2 Schedule Generation With Trained PPO Agent
+
+1: Input Trained PPO agent $\pi ^ { * }$ , Environment env, $S ^ { * } = \emptyset$
+2: $s _ { t }$ , $\begin{array} { r } { m _ { a } = e n \nu } \end{array}$ .reset()
+3: while not done do
+4: sample $a _ { t }$ from $\pi ^ { * } ( s _ { t } )$ using action mask $m _ { a }$
+5: append $a _ { t }$ to $S ^ { * }$
+6: $s _ { t }$ , $m _ { a }$ , done = env.step $\left( \boldsymbol { a } _ { t } \right)$
+7: end while

@@ -1,40 +1,8 @@
-# 3 Controller design
+# 3.2 Mamba Model
 
-This section outlines the design of a disturbance observer for estimating the unknown, time-variant external disturbances described by (1) and (2). Following this, we propose a quantitative trajectory tracking controller for the vehicle, which addresses the control objectives outlined in Section 2.
+Mamba is a state-of-the-art sequence modeling architecture that leverages selective state-space modeling to capture long-range dependencies with linear time complexity. Unlike traditional transformer models that suffer from quadratic computational overhead, Mamba implements an efficient hardware-aware mechanism based on recursive sequence scanning [5]. Its key advantages include:
 
-Design the disturbance observer in the following manner:
+• Linear scalability: Sequence modeling operations scale linearly with input length.
+• Constant-time inference: Mamba supports autoregressive decoding without caching, enabling fast decisionmaking.
 
-$$
-\begin{array} { r l } & { \hat { \delta } = \beta + K _ { 0 } M v , } \\ & { \dot { \beta } = - K _ { 0 } \beta - K _ { 0 } [ - D ( v ) v - C ( v ) v } \\ & { \quad \quad + q ( \tau ) + K _ { 0 } M v ] , } \end{array}
-$$
-
-where $\hat { \boldsymbol { \delta } } = [ \hat { \delta } _ { 1 } , \hat { \delta } _ { 2 } , \hat { \delta } _ { 3 } ] ^ { T }$ represents the disturbance estimate, $K _ { 0 }$ is a 3-dimensional positive definite matrix, and $\beta$ is a 3- dimensional auxiliary vector used in the intermediate steps.
-
-Let $\tilde { \delta } \ = \ [ \tilde { \delta } _ { 1 } , \tilde { \delta } _ { 2 } , \tilde { \tilde { \delta } } _ { 3 } ] ^ { T }$ denote the estimation error of the disturbance vector $\delta$ , defined as
-
-$$
-\tilde { \delta } = \delta - \hat { \delta } .
-$$
-
-By combining (2), (11), and (12), we derive
-
-$$
-\begin{array} { r l r } { \dot { \hat { \delta } } = \dot { \beta } + K _ { 0 } M v } \\ { \ } & { = - K _ { 0 } \beta - K _ { 0 } [ - D ( v ) v - C ( v ) v + q ( \tau ) + K _ { 0 } M v ] } \\ { \quad } & { \ + K _ { 0 } [ q ( \tau ) + \delta - D ( v ) v - C ( v ) v ] } \\ { \ } & { = - K _ { 0 } \beta - K _ { 0 } [ K _ { 0 } M v - \delta ] } \\ { \ } & { = K _ { 0 } [ \delta - ( \beta + K _ { 0 } M v ) ] } \\ { \ } & { = K _ { 0 } ( \delta - \hat { \delta } ) . } & { ( 1 ^ { \mathcal { L } } } \end{array}
-$$
-
-Then, the derivative of (13) is
-
-$$
-\dot { \tilde { \delta } } = \dot { \delta } - \dot { \hat { \delta } } = \dot { \delta } - { \cal K } _ { 0 } ( \delta - \hat { \delta } ) = \dot { \delta } - { \cal K } _ { 0 } \tilde { \delta } .
-$$
-
-Consider the candidate Lyapunov function given by:
-
-$$
-V _ { e } = { \frac { 1 } { 2 } } \tilde { \delta } ^ { T } \tilde { \delta } .
-$$
-
-From (15), we get
-
-$$
-\dot { V } _ { e } = \tilde { \delta } ^ { T } ( - K _ {
+• Long-context capability: It retains critical information across extended sequences, which is crucial for scheduling long job chains.

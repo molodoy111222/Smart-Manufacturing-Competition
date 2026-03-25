@@ -1,0 +1,120 @@
+# Grey Wolf Optimization-Based Deep Neural Network for a Flexible Job Shop Scheduling Problem
+
+Bachir Mihoubi\* , Mehdi Gaham\* , Ahmed Kouider\* \*Division Productique et Robotique, Center for Development of Advanced Technologies (CDTA), Baba Hassen, Algerie {bmihoubi, mgaham, akouider}@cdta.dz
+
+Abstract—Deep neural networks (DNNs) are a robust and versatile machine learning technique that offers a wide range of applications across various domains. They constitute effective and approximate models that can replace realistic models. However, designing, training, and refining the model poses a significant challenge to achieve the desired outcome. To address this challenge, metaheuristics are employed for DNN structure optimization to improve their accuracy and efficiency. The present work proposes a Grey Wolf Optimization (GWO) technique to find an optimal or near-optimal DNN configuration to approximate a realistic FJSSP by considering makespan as a scheduling objective function. Different DNN hyperparameters are adjusted according to the accuracy of the solutions, including the number of neurons in each hidden layer, activation functions for both hidden and output layers, and learning rate and momentum. For analyzing and evaluating DNN performances, an investigation is carried out considering the minimization of the maximum value of Relative Errors (REs). These latter are calculated between the DNNpredicted makespan values and their real corresponding values of the data validation set. The results obtained during the application of DNN to a case study representing a Flexible Job Shop Scheduling Problem (FJSSP) demonstrate the effectiveness and high precision of the model. The case study results confirm that the model can effectively handle FJSSP.
+
+Keywords-- Deep learning; deep neural network; flexible job shop scheduling; grey wolf optimization; scheduling and dispatching rules; metaheuristics
+
+# I. INTRODUCTION
+
+Computational Intelligence (CI), also known as soft computing, is a subset of artificial intelligence, which refers to the ability of computer systems to learn from data, adapt to new situations, and solve complex problems. It handles imprecision, uncertainty, partial truth, and approximations to provide usable solutions for complex computational problems [1] [2]. CI involves the use of various artificial intelligence techniques such as neural networks, machine learning, genetic algorithms, and swarm intelligence techniques to create intelligent systems that can simulate human-like decisionmaking processes. Deep Learning (DL) is a machine learning technique that involves training a Deep Neural Network (DNN) to perform complex tasks. The term "deep" in DNN refers to the depth of the network, meaning that it has multiple hidden layers between the input and output layers [3]. Each layer of the network processes information at a higher level of abstraction than the previous layer, thereby enabling the network to learn more complex data representations. The use of DL has been demonstrated to be useful in a diverse range of fields, including but not limited to pattern recognition, computer vision, spacecraft engineering, finance, entertainment, biomedical and medical applications, decision-making, production planning, and scheduling.
+
+Production scheduling is the process of planning and creating a production schedule for a manufacturing plant or factory. It involves planning manufacturing operations in the short term to maximize efficiency. In practice, most manufacturing systems face dynamic situations with repetitive disturbances, such as machine breakdowns and rush orders. Therefore, Dynamic Flexible Job Shop Scheduling (DFJSSP) is one of the most challenging manufacturing scheduling problems. An NP-hard problem is not easy to model or optimize. DFJSSP requires the assignment of a set of jobs on a set of machines, where each job may have multiple operations that can be processed on different machines. It is crucial to quickly find optimal or near-optimal solutions to this scheduling issue. DL can be effectively used to tackle DFJSSP by training a DNN on historical scheduling data, which can help predict the best schedules and improve production processes. The DNN can learn complex patterns and relationships within the data, which enables it to make informed decisions and adapt to different job shop configurations. Moreover, it can be used as a surrogate model, also known as a meta-model or response surface model, to approximate the scheduling objective function or constraints, which can enable faster convergence to optimal solutions of dynamic flexible job shop scheduling combinatorial problems. In this context, several studies have been conducted, including [4], in which the authors propose deep reinforcement learning by selecting a simple job priority rule at each scheduling step for DFJSSP. The proposed method shows strong generalizability and can be applied to different-sized DFJSSPs. In [5], the authors proposed a graph neural network and a deep reinforcement learning method to learn high-quality PDRs end-to-end, addressing well-known FJSSPs. Experiments have demonstrated that the proposed approach surpasses traditional PDRs in terms of performance and is computationally efficient.
+
+However, achieving better performance in addressing different optimization problems heavily relies on optimizing the structure and hyperparameters of a DNN, and researchers have been dedicated to this area of study for over two decades [6]. Owing to the complexity of DNN training, optimizing their structure and hyper-parameters through metaheuristic algorithms has become a highly sought-after solution [7] [8]. Nevertheless, further research is needed to explore the potential of using metaheuristic algorithms to optimize DNN structures [7]. In addition, there is a lack of research addressing the problem in the context of FJSSP. In this context, in [9], the authors proposed an end-toend deep reinforcement learning scheduling framework for FJSPP that considers makespan. A policy gradient algorithm is applied to optimize weights as hyper-parameters of a recurrent neural network. The experimental results indicate that this method outperforms the classic dispatching rules when one model trains on all test instances. In [10], authors propose a two-stage DL framework to generate fast and accurate approximations for FJSSP. Several hyper-parameters of a confidenceaware DNN are tuned using a grid search technic. Computational results show that the proposed approach can generate feasible FJSSP solutions with quality significantly better quality than other approaches used in practice.
+
+The present study make the use of a Grey Wolf Optimization technique (GWO) for tuning DNN hyper-parameters to find an optimal or near-optimal DNN configuration to approximate a realistic FJSSP considering makespan as the scheduling objective function. The proposed optimization process is characterized by investigating different hyperparameters, including the number of neurons in each hidden layer, activation functions for both hidden and output layers, and learning rate and momentum. By effectively adjusting the hyper-parameters based on the accuracy of solutions, the DNN model can be enhanced to deliver exceptional outcomes when assessed against validation data. Using metrics such as MAPE and RE is vital for assessing a model’s accuracy. Accordingly, the optimization objective is to minimize the maximum value of REs calculated between the desired makespan outputs of the validation dataset and the predicted makespan outputs obtained by the DNN. For practical purposes, we have chosen a case study that uses different realistic constraints of the FJSSP.
+
+The rest of the article is organized as follows. After presenting the case study in section 2, The DNN model construction is described in Section 3. In Section 4, the GWO algorithm is presented. The experimental setup and obtained results are presented in Section 5, the conclusion and future work are drawn in Section 6, and references are provided.
+
+# II. THE CASE STUDY
+
+The targeted cell (Fig. 1) is an Assembly System (AS). It is developed and assembled at university of Valenciennes (France). It is composed of six workstations (machines): load/unload robotic workstation (R1); three assembly robots (R2, R3, R4); an automated inspection workstation (M5); two optional robotic workstations (R6, R7), not used in this study. Shuttles ensure the transport of jobs between different workstations through a unidirectional conveyor (Fig. 1).
+
+The set of machines performs seven possible ranges of letter-shaped jobs labeled 'B', 'E', 'L', 'T', 'A', 'I', and 'P', respectively. Each job range possesses its distinct sequence of fundamental assembly operations, namely load/unload plates, axis-comp mounting, r-comp mounting, I-comp mounting, L comp mounting, screw-comp mounting, and inspection operation. Three types of products are proposed to clients: ‘BELT’, ‘AIP’, and ‘LATE’.
+
+![](images/ce6aee738e2e17e03a25da8cb13c30fb1729cec3006a94806cb6df733d423196.jpg)
+Fig. 1. Schema of the AIP-PRIMECA AS.
+
+The scheduling problem related to the studied cell is an FJSSP, considering the makespan minimization criterion, with Classical constraints: (1) Each machine can perform only one operation at a time; (2) Each operation cannot be interrupted during processing; (3) an operation cannot be performed until its last operations are completed; (4) An operation of a job can be performed by one or more machines; and Realistic constraints: (1) nonnegligible transport time between machines; (2) the number and capacity of transport resources are finite; (3) the finite capacity of the machine queue.
+
+According to previous authors’ work, dispatching rules (DR) and jobs' entrance sequences in the production system (JES) are used as scheduling policies to handle the mentioned FJSSP. When selecting a machine for job processing, five different job-DR and four different machine-DR are considered [11].
+
+# III. DNN FORMULATION
+
+The proposed DNN comprises an input layer, three hidden layers, and one output layer, which represents the makespan value (Fig. 2). The input layer is composed of 38 neurons statistically representing scheduling policies (machines DRs, jobs DRs, JES).
+
+We focus in this study on the following hyperparameters:
+
+The number of neurons in each hidden layer varies between 1 and 80 neurons. Two activation functions, sigmoid (equation (1)) and hyperbolic tangent (tanh) (equation (2)), are used in this study to activate neurons in the hidden layers and output neuron. These latter introduce non-linearity into the network, allowing it to learn complex patterns and make more sophisticated predictions. The sigmoid function maps the input to a range between 0 and 1. However, the tanh squashes the input to a range between -1 and 1.
+
+![](images/13a82be8fd48e14128eddaf8907ae737038b9961a2eaeb833db913f93d1f91a4.jpg)
+Fig. 3. DNN schema for DFJSSP, related to the studied AS, with data input preprocessing step (Five input neurons for each job type. Three input neurons for machines DR’s (38 input neurons in the total) and one output neuron for the makespan value).
+
+![](images/2132d3dd8cceb17726d84eb3c1972cb42f10cf5edaf8d9546e9fb65d5af1e307.jpg)
+Fig. 2. Example of hyper-parameters vector: (top) boxes from 1 to 7 (down) the interval where each decision variable belongs.
+
+$$
+\begin{array} { l } { s i g m o i d ( x ) = \displaystyle \frac { 1 } { 1 + e ^ { - \lambda x } } } \\ { t a n h ( x ) = \displaystyle \frac { e ^ { x } - e ^ { - x } } { e ^ { x } + e ^ { - x } } } \end{array}
+$$
+
+Where $\mathbf { X }$ is a weighted sum of precedent neurons and $\gimel$ is a slope of the sigmoid function.
+
+• It is crucial to experiment with various combinations of learning rate and momentum values to determine optimal DNN hyper-parameters. These values significantly affect the model's convergence speed, stability, and performance.
+
+Fig. 3 shows an example of a hyper-parameters vector. The first three boxes indicate the number of the three hidden layers respectively. These latter are between one neuron and eighty neurons. The fourth and fifth boxes respectively display the activation function for the hidden layers and output layer. 1 indicates a sigmoid function, while 2 indicates a tanh function. Finally, in boxes six and seven, you will find the percentages indicating the momentum and learning rate.
+
+# IV. GWO ALGORITHM
+
+GWO is a swarm intelligence technique inspired by the social hierarchy and hunting behavior of grey wolf packs [12]. Pack members are divided into four groups based on the role of the wolf, which helps advance the hunting process. The four groups are alpha (α), beta (β), delta (δ), and omega (ω), where alpha represents the best hunting solution, with beta and delta representing the second and third-best solutions, respectively. The remaining solutions are assumed omega. The division of the population into four groups is done to comply with the dominant hierarchy of grey wolves in nature [13]. The hunting process of grey wolves consists of tracking, chasing, approaching, pursuing, encircling, harassing and attacking the prey until it stops moving. GWO is considered a relatively new optimization technique in the field of metaheuristic algorithms [6].
+
+To mathematically model the GWO algorithm, the approach involves the consideration of two points within an n-dimensional space. Following this, the location of one point is updated based on the location of the other. To simulate this, a proposed equation has been formulated.
+
+![](images/eef559b508b44bed0e03bf41ccf854eb6ac00bd110a62ed42fc33ed92eefd65d.jpg)
+Fig. 4. Flow chart of GWO algorithm
+
+$$
+\begin{array} { c } { { X ( t + 1 ) = X ( t ) - A . D } } \\ { { { } } } \\ { { D = C . X _ { p } ( t ) - X ( t ) } } \end{array}
+$$
+
+Where $X ( t )$ and $X ( t + 1 )$ are the current and the next location of wolf. A is a coefficient matrix and $\mathrm { D }$ is a vector that depends on the location of the prey $( X _ { p } ( t ) )$ . These latter are calculated as follow:
+
+$$
+\begin{array} { c } { A = \ 2 a . r _ { 1 } - a \ \mathrm { ~ ( 5 ) } } \\ { \ } \\ { C = \ 2 . r _ { 2 } \ \mathrm { ~ ( 6 ) } } \end{array}
+$$
+
+Where a is a vector where its values are linearly decreased from 2 to 0 during the run. r1 an $^ { \mathrm { r 2 } }$ are randomly generated between 0 and 1.
+
+$\mathrm { X } _ { \mathfrak { a } } , \mathrm { X } _ { \mathfrak { b } } .$ , and $X _ { \delta }$ are position of alpha, beta, and delta wolfs. These positions are calculated according to equations (3) and (4). The objective is to minimize the upper bound of REs (Fig. 4), which are expressed by equation (7).
+
+$$
+R E \left( \% \right) = \frac { | d e s i r e d - p r e d i c t e d | } { p r e d i c t e d } * 1 0 0
+$$
+
+Where “desired” is the makespan value of the validation sample and “predicted” is the makespan value obtained by the DNN.
+
+# V. TEST RESULTS
+
+In this section, the results of experiments are presented by using the proposed DNN-based GWO approach on a personal computer with an i5-7500 CPU $@$ 3.41GHz and 8 GB of RAM.
+
+In a previous work by the author [14], a successful development and validation of the AS' Discrete Event Simulation (DES) model was conducted. Subsequently, the DES model was used to generate one thousand (1000) instances by randomizing scheduling policies as simulation inputs, which determined the value of makespan as the simulation output. It was assumed that:
+
+. Ten shuttles are available for transportation.
+. One job is authorized in the machines' queue. A production campaign includes at least 3 jobs for AIP and up to 110 jobs for 10 BELT $+ 1 0 \mathrm { \ A I P } + 1 0$ LATE. The scheduling problem pertains to the three machines: R2, R3, and R4. The machine rules are randomly generated between 1 and M, where M is equal to 4. The job rules are randomly generated between 1 and R, where R is equal to 5.
+
+The data has been segregated into two distinct datasets, containing 800 and 200 instances respectively, for the purpose of DNN training and performance validation.
+
+The GWO algorithm has been executed with ten wolf packs generated for 20 iterations, with 60 evaluations considered. This approach has been adopted to ensure optimal performance and accuracy in our analysis.
+
+The TABLE I summarizes the optimal configuration for the DNN. It highlights the best possible combination of hyper-parameters identified.
+
+Fig. 5 displays the regression plot of REs’s upper bound. After 494 evaluations, the algorithm reaches the best value of $9 . 6 3 \%$ , indicating that all RE values are below this threshold.
+
+Fig. 6 displays the Relative Error (RE) histogram and RE box plot for all 200 samples in the test dataset. The results indicate that the DNN model has a good approximation error of $2 . 5 7 \%$ . Specifically, $8 6 . 5 \%$ of test elements have a less than $5 \%$ approximation error, while the remaining $1 3 . 5 \%$ do not exceed the upper bound of $9 . 6 3 \%$ .
+
+TABLE I. THE BEST DNN HYPERPARAMETERS CONFIGURATION.
+
+<table><tr><td rowspan=1 colspan=2>DNN hyper-parameters</td></tr><tr><td rowspan=1 colspan=1>Hiddenlayers</td><td rowspan=1 colspan=1>[50,65,29]</td></tr><tr><td rowspan=1 colspan=1>Activation function (hidden layers)</td><td rowspan=1 colspan=1>Sigmoid</td></tr><tr><td rowspan=1 colspan=1>Activation function (output layer)</td><td rowspan=1 colspan=1>Sigmoid</td></tr><tr><td rowspan=1 colspan=1>Learning rate</td><td rowspan=1 colspan=1>0.16</td></tr><tr><td rowspan=1 colspan=1>Momentum</td><td rowspan=1 colspan=1>0.46</td></tr></table>
+
+![](images/2902eb5fea0be4aea043dda92d484b7031e0ee0855552abcf2249512d5251418.jpg)
+Fig. 5. Regression plot of Max REs (%).
+
+![](images/c6d162d7ffd2375321eee7dc3a9279526a0697c47fe467b3285f2299d8ef3483.jpg)
+Fig. 6. Box plot and histogram of Max REs best solution
+
+# VI. CONCLUSION
+
+This paper proposes a DL-based Flexible Job Shop Scheduling model, which includes a data prediction model based on DNN. A GWO technique was used to determine an optimal configuration for a DNN, as much as possible, capable of approximating a realistic FJSSP while making the use of makespan as the scheduling objective function. The optimization process entails exploring various DNN hyper-parameters, including the number of neurons in each hidden layer, activation functions for both hidden and output layers, and learning rate and momentum. By hyper-parameters adjusting, the proposed method aims to create an effective and powerful DNN for dynamic FJSSP situations. The results obtained are a testament to the efficiency and high accuracy of the DNN model. The study case results confirm that the model can handle FJSSP effectively. Future work of our study mainly concerns the use of the proposed DNN as a surrogate model within the optimization process, such as metaheuristics, to find optimal or nearoptimal solutions and compare them with other approaches' results. Moreover, we plan to utilize our proposed model in multi-objective optimization, which necessitates a separate DNN model for each scheduling objective.
+
+#

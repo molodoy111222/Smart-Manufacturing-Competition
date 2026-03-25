@@ -1,0 +1,7 @@
+is ensures that the final reward is given a high priority. The $I R$ is calculated after each step and is used for short-term conditioning by improving important key figures such as mean throughput rate or mean slack time remaining (see Appendix A).
+
+$$
+F R = ( f i t _ { l a b e l } - f i t _ { a c h i e v e d } ) \times 2 0 s ^ { 2 }
+$$
+
+The DRL model was implemented in the Stable-Baselines3 framework (see [45]), which provides a standardized programming interface to implement DRL algorithms with PyTorch. Here, we implemented a proximal policy optimization (PPO) algorithm, which is a well-known and performant policy gradient algorithm with actor-critic DNN [46], that has often been used for various cases and benchmarks in recent literature. With some exceptions, such as the network architecture, the learning rate or the discount factor, we used the standard hyperparameters of the Stable-Baselines3 PPO implementation (see Appendix B). The training process and DRL injection to the memetic algorithm are described in Section V.

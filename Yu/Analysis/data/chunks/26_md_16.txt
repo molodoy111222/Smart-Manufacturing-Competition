@@ -1,0 +1,10 @@
+ally valid.
+
+Considering a system with both machine outages and input conveyor outages provides similar results (refer to Figure 3). In this case the RL-agent achieves a mean throughput of 73.73 parts per hour with a $90 \%$ confidence interval of [73.52, 73.96].
+
+The NJF heuristic achieves in average 73.1 parts per hour with a $90 \%$ confidence interval of [72.91, 73.41]. Again the RL-agent reaches a slightly higher mean throughput over 100 validation runs while the confidence intervals are close but do not overlap.
+
+There have been made further evaluation runs with different settings, e.g. an higher amount of work centers, a varying number of machines per work center or using a double gripper. In all theses cases the RL based policy performs comparably well. This supports the properness of the presented RL approach even in more complex settings.
+
+![](images/f9fec9c98027676c66f388519dfbb1db27216a8c72ef606bb9a224630dd141cf.jpg)
+Figure 3: Throughput of an RL-agent controlled gantry robot versus a NJF controlled system serving 3 work centers with input conveyor outages and machine outages.

@@ -1,9 +1,15 @@
-# Nonparametric Modeling of High-Speed USV Under Wind Disturbance Based on GWO-GPR
+# Reinforcement Learning for Two-Stage Permutation Flow Shop Scheduling—A Real-World Application in Household Appliance Production
 
-Huiqiang Man1,2 , Jiucai $\mathrm { J i n } ^ { 2 ^ { * } }$ , Deqing Liu2 ,Sumin Guo1
-1. College of Ocean Science and Engineering, Shandong University of Science and Technology, Qingdao Shandong 266590, P. R. China E-mail: mhq727816@163.com
-2. Laboratory of Marine Physics and Remote Sensing, First Institute of Oceanography, Ministry of Natural Resources, Qingdao Shandong 266590, P. R. China E-mail: jinjiucai@fio.org.cn
+ARTHUR MÜLLER 1, FELIX GRUMBACH 2, AND FIONA KATTENSTROTH3
 
-Abstract: The motion prediction of unmanned surface vehicles (USVs) is crucial to ensuring the safety of their maritime operations. This paper proposes a nonparametric modeling method for high-speed USVs based on Gaussian Process Regression optimized by the Grey Wolf Optimization algorithm (GWO-GPR). Firstly, a nonparametric model is constructed using GPR to account for USV navigation motion under wind disturbance. Secondly, the GWO algorithm is applied to optimize the hyperparameters of the GPR model. Finally, a comparative simulation is conducted to assess the performance of the optimized and non-optimized models. The results demonstrate that the optimized model outperforms the original model in all evaluation metrics, validating the feasibility of the proposed method.
+1Fraunhofer IOSB-INA, 32657 Lemgo, Germany
+2Center for Applied Data Science (CfADS), Bielefeld University of Applied Sciences, 33619 Gütersloh, Germany
+3Miele & Cie.KG, 33332 Gütersloh, Germany
 
-Key Words: Unmanned Surface Vehicle, Nonparametric modeling, GWO-GPR,Wind disturbance
+Corresponding author: Arthur Müller (arthur.mueller $@$ iosb-ina.fraunhofer.de)
+
+This work was supported by the Ministry of Economic Affairs, Industry, Climate Action and Energy of the State of North Rhine-Westphalia, Germany, ‘‘SUPPORT’’ Project 005-2111-0026.
+
+ABSTRACT Solving production scheduling problems is a difficult and indispensable task for manufacturers with a push-oriented planning approach. In this study, we tackle a novel production scheduling problem from a household appliance production at the company Miele & Cie. KG, namely a two-stage permutation flow shop scheduling problem (PFSSP) with a finite buffer and sequence-dependent setup efforts. The objective is to minimize idle times and setup efforts in lexicographic order. In extensive and realistic data, the identification of exact solutions is not possible due to the combinatorial complexity. Therefore, we developed a reinforcement learning (RL) approach based on the Proximal Policy Optimization (PPO) algorithm that integrates domain knowledge through reward shaping, action masking, and curriculum learning to solve this PFSSP. Benchmarking of our approach with a state-of-the-art genetic algorithm (GA) showed significant superiority. Our work thus provides a successful example of the applicability of RL in real-world production planning, demonstrating not only its practical utility but also showing the technical and methodological integration of the agent with a discrete event simulation (DES). We also conducted experiments to investigate the impact of individual algorithmic elements and a hyperparameter of the reward function on the overall solution.
+
+INDEX TERMS Reinforcement learning, production scheduling, permutation flow shop scheduling problem.

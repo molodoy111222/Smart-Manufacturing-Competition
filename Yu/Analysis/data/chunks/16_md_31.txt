@@ -1,0 +1,12 @@
+# F. DRL IMPLEMENTATION
+
+The DRL agent is injected into the simulation model and improves the genome during the decoding process. First, the DRL agent is responsible to improve sequencing decisions by dynamically sorting wait queues in front of each station according to an appropriate dispatching rule. Second, assignment decisions are improved by assigning tasks to another station or another worker. A dual-discrete action space was implemented for this purpose. It consists of two subsets $A S _ { 1 } , A S _ { 2 }$ from which one action is selected. $A S _ { 1 }$ provides a set of selectable dispatching rules such as Slack Time Rule (STR). $A S _ { 2 }$ offers actions to change task assignments after the dispatching rule has been applied. For example, the agent then recognizes, that two jobs with an early due date are competing for processing, the task with the second highest priority is shifted to another station to resolve the bottleneck (station flip $S F$ ). With a worker flip (WF ), the task with the highest priority is shifted to another worker who has the capability to process the task. As a third option, the assignment is not changed (no flip $N F$ ). The state space was specified to be as generic as possible by applying wait queue metrics such as work in progress (WIP) and throughput rates from the law of [44] (see Appendix A).
+
+$$
+\begin{array} { l } { A S _ { 1 } = \{ S P T , L P T , M T W R , S T R \} } \\ { A S _ { 2 } = \{ S F , W F , N F \} } \end{array}
+$$
+
+The reward is divided into an intermediate reward $I R$ and a final reward $F R$ at the episode end. The final reward is calculated according to the overall multicriteria objective value achieved by the agent $\ddot { \mu } t _ { a c h i e \nu e d }$ , which is subtracted from the sample label $\hbar t _ { l a b e l }$ and multiplied by a large number considering the number of episode steps $s$ . This ensures that the final reward is given a high priority. The $I R$ is calculated after each step and is used for short-term conditioning by improving important key figures such as mean throughput rate or mean slack time remaining (see Appendix A).
+
+$$
+F R = ( f i t _ { l a b e l } - f i t _ { a c

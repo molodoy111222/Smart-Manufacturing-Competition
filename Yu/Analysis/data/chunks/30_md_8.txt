@@ -1,0 +1,22 @@
+# IV. GWO ALGORITHM
+
+GWO is a swarm intelligence technique inspired by the social hierarchy and hunting behavior of grey wolf packs [12]. Pack members are divided into four groups based on the role of the wolf, which helps advance the hunting process. The four groups are alpha (α), beta (β), delta (δ), and omega (ω), where alpha represents the best hunting solution, with beta and delta representing the second and third-best solutions, respectively. The remaining solutions are assumed omega. The division of the population into four groups is done to comply with the dominant hierarchy of grey wolves in nature [13]. The hunting process of grey wolves consists of tracking, chasing, approaching, pursuing, encircling, harassing and attacking the prey until it stops moving. GWO is considered a relatively new optimization technique in the field of metaheuristic algorithms [6].
+
+To mathematically model the GWO algorithm, the approach involves the consideration of two points within an n-dimensional space. Following this, the location of one point is updated based on the location of the other. To simulate this, a proposed equation has been formulated.
+
+![](images/eef559b508b44bed0e03bf41ccf854eb6ac00bd110a62ed42fc33ed92eefd65d.jpg)
+Fig. 4. Flow chart of GWO algorithm
+
+$$
+\begin{array} { c } { { X ( t + 1 ) = X ( t ) - A . D } } \\ { { { } } } \\ { { D = C . X _ { p } ( t ) - X ( t ) } } \end{array}
+$$
+
+Where $X ( t )$ and $X ( t + 1 )$ are the current and the next location of wolf. A is a coefficient matrix and $\mathrm { D }$ is a vector that depends on the location of the prey $( X _ { p } ( t ) )$ . These latter are calculated as follow:
+
+$$
+\begin{array} { c } { A = \ 2 a . r _ { 1 } - a \ \mathrm { ~ ( 5 ) } } \\ { \ } \\ { C = \ 2 . r _ { 2 } \ \mathrm { ~ ( 6 ) } } \end{array}
+$$
+
+Where a is a vector where its values are linearly decreased from 2 to 0 during the run. r1 an $^ { \mathrm { r 2 } }$ are randomly generated between 0 and 1.
+
+$\mathrm { X } _ { \mathfrak { a } } , \mathrm { X } _ { \mathfrak { b } } .$ , and $X _ { \delta }$ are position of alpha, beta, and delta wolfs. These positions are calculated according to equations (3) and (4). The objective is to

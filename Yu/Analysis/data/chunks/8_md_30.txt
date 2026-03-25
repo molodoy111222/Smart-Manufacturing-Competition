@@ -1,0 +1,20 @@
+sign; slightly higher computational overhead.</td><td></td><td></td><td>Simpler implementation with lower computational requirements but less efficient in scaling.</td></tr></table>
+
+1) All jobs and their constituent operations are released simultaneously at time 0.
+2) All machines are assumed to be in a healthy and available state for operation at time 0.
+3) Each operation is assigned to only one machine from a set of available machines.
+4) At any given time, each machine can process only one operation.
+5) Simultaneous processing of an operation on multiple machines is prohibited.
+6) Operation processing times may vary across different machines.
+7) No interruptions are permitted during the processing of an operation.
+8) Transfer time between machines and machine setup time are disregarded during operations.
+9) Operations within a single job follow a predefined sequence, which remains unchanged during execution.
+0) There are no precedence rules or preferences between jobs.
+
+These assumptions serve as foundational principles for developing and solving the FJSSP, providing a clear framework for problem formulation and solution derivation. To illustrate the mathematical model, the notations employed are initially listed in Table 4.
+
+The fitness function of the scheduling problem aims to minimize the makespan (max completion time $M a x _ { 1 \leq j \leq n } \left( C T _ { j } \right)$ of all jobs, as represented in equation (1), while adhering to constraints (2) through (4). Equation (2) signifies the constraint ensuring that each operation is assigned to only one machine from the available set of machines. Constraint (3) stipulates that at any given time t, a machine cannot undertake more than one operation. Constraint (4) enforces the precedence rule governing the sequence of operations within each individual job.
+
+TABLE 4. Notations used in the mathematical model.
+
+<table><tr><td>Notation</td><td>Description</td></tr><tr><td>n</td><td>Number of jobs</td></tr><tr><td>m</td><td>Number of machines</td></tr><tr><td>l</td><td>Number of operations in a single job</td></tr><tr><td>Jj</td><td>the jth job where1≤j≤n</td></tr><tr><td>Oji</td><td>The ith operation of the J

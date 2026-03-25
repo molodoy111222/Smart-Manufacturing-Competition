@@ -1,0 +1,9 @@
+# A. Experiments Setup
+
+In this study, the initial condition assumes the existence of 10 jobs within the job shop floor. New jobs arrive randomly, and their arrival times follow a Poisson distribution. A total of 27 distinct production environments are established based on various parameter combinations $( E _ { n e w } , m , n _ { n e w } )$ . The data is randomly generated based on the parameter settings elaborated in Table I. The scheduling agent is initially trained in a smaller-scale scenario featuring (20,8,20) . Subsequently, the trained model is evaluated in larger-scale datasets. The simulation environment is developed with Simpy, while the PPO algorithm is implemented using PyTorch.
+
+After 5000 episodes of training ， the $T _ { a v g }$ value determined by PPO converges to 67.32, while the range for other dispatch rules falls within [84.8, 130.52]. This indicates that the scheduling agent has learned better policy through training.
+
+TABLE I PRODUCTION CONFIGURATION
+
+<table><tr><td>Parameter</td><td>Value</td></tr><tr><td>number of initial jobs (ninit)</td><td>10</td></tr><tr><td>number of machines (m)</td><td>{8,10,15}</td></tr><tr><td>number of operations of a job (op_nb)</td><td>Randint[1,m]</td></tr><tr><td>number of newly arrived jobs (nnew)</td><td>{20,50,100}</td></tr><tr><td>parameter of new job arrivals (Enew)</td><td>{20,30,40}</td></tr><tr><td>processing time of an operation (PTij)</td><td>U[10,50]</td></tr><tr><td>due date tightness factor (fi)</td><td>{1,1.2,1.5}</td></tr></table>

@@ -1,0 +1,3 @@
+# IV. TEST RESULTS
+
+In this section, we present our computational findings, rigorously evaluating the effectiveness of the proposed framework. The evaluation includes a thorough analysis of performance metrics across various randomly generated instances, eight publicly available fuzzy JSSP benchmarks from the literature [48], and the fuzzy DMU and Taillard datasets, both derived from transformations of classic datasets.

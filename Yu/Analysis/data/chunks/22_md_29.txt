@@ -1,0 +1,5 @@
+# VI. CONCLUSIONS AND FUTURE WORK
+
+In this paper, we propose an end-to-end DRL based method to learn dispatching policies for DJSP. We propose a MDP model specialized for DJSPs, which only uses information from valid jobs to represent each state, and is equipped with a state refreshing mechanism to improve the simulation efficiency. We propose two algorithms to train the DRL agent to directly select a valid job at each state. The first algorithm is based on the widely used gradient-based algorithm PPO, for which we design a dense reward function to guide the agent learning under long decision sequences, by estimating the possible tardiness increment caused by taking an action. The second algorithm employs the gradient-free strategy PES, and directly uses the objective value as reward signal. Experiments show that the two DRL algorithms significantly outperform state-of-the-art GP based method. In the future, we will design more effective feature extraction schemes, and will also extend our method to more complex problems such as DFJSP.
+
+#

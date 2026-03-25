@@ -1,0 +1,3 @@
+tics, such as GA and MASC, need to search again, which is very time-consuming. This indicates that $K R L$ has greater advantages over meta-heuristics in terms of solving speed.
+
+In summary, the outstanding performance of KRL can be attributed to the structure of the policy network, the improved policy-based RL, and the knowledge-based improvement strategy. These techniques allow for the extraction of implicit characteristics of PFSP, integration of knowledge from training and local search, and iterative end-to-end generation of solutions. As a result, the KRL can be regarded as a competitive optimization framework for solving PFSP.

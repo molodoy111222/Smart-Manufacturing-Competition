@@ -1,1 +1,13 @@
-It includes properties such as mass, moment of inertia, friction coefficients, and other characteristics of the system. $Y \left( \upsilon , \dot { \upsilon } \right) \in \Re ^ { n \times p }$ is the dynamic regressor matrix. The variable $\operatorname { \prime p } ^ { \phantom { \prime } }$ signifies the number of parameters in the dynamics of USVs.
+# A. JSSP Disjunctive Graph Feature Extraction
+
+Grover and Leskovec [25] proposed the node2vec algorithm for learning continuous representations of the nodes in a network. This algorithm framework can be applied effectively to multilabel classification and link prediction. We improve the node2vec algorithm to extract the disjunctive graph features. A feature extraction network independent of the scheduling model is trained. Its optimization objective is not directly related to the minimize the $C _ { \mathrm { m a x } }$ objective but is related to extract the operation features into vectors and reduce information loss.
+
+Given a disjunctive graph $G = ( V , \ C \cup D )$ , the goal is to transform the nodes $V$ into the $d _ { \mathrm { e m b } }$ -dimensional feature representations $\mathbb { R } ^ { d _ { \mathrm { { c m b } } } }$ through a mapping function $f : V  \mathbb { R } ^ { d _ { \mathrm { e m b } } }$ . Let $u \in V$ be one node corresponding to the operation $o _ { i h }$ . Define $N _ { C } ( u ) \in V$ as the network neighborhood of node $u$ , which is connected by a conjunctive arc and corresponds to the next operation of $o _ { i h }$ . Define $N _ { C } ( u ) \in V$ as the other type of network neighborhoods of node $u$ , corresponding to the operations processed by the same machines as $o _ { j h }$ . The objective of disjunctive graph feature extraction is to maximize the log-probability of correctly predicting the two types of neighbor nodes
+
+$$
+\operatorname* { m a x } _ { f } \sum _ { u \in V } \log \left[ P r \left( N _ { C } ( u ) | f ( u ) \right) \times P r \left( N _ { D } ( u ) | f ( u ) \right) \right] .
+$$
+
+The first step of disjunctive graph embedding is to randomly generate some walk-tracks from each source node $u$ . A walk-track example $\stackrel { \prime } { \boldsymbol { O } } 3 1$ as the source node $u$ ) is shown in Fig. 3, and we can transform it into a clear sequence form $\left\{ o _ { 3 1 } , \ o _ { 2 3 } , \ o _ { 1 2 } , \ o _ { 1 3 } , \ o _ { 3 3 } , \ * \right\}$ .
+
+Node2vec suggests that a biased random-walk strategy, which explores graphs in the breadth-first or depth-first sampling fashion, can extract the f

@@ -1,0 +1,17 @@
+d>0.48</td><td>0.15</td><td>0.73</td><td>0.11</td><td>1</td><td>0</td></tr><tr><td>J45s3</td><td>0.41</td><td>0.16</td><td>0.77</td><td>0</td><td>1</td><td>0</td></tr><tr><td>J45s4</td><td>0.55</td><td>0.25</td><td>0.56</td><td>0.08</td><td>1</td><td>0</td></tr><tr><td>J45s5</td><td>0.53</td><td>0.23</td><td>0.66</td><td>0.34</td><td>1</td><td>0</td></tr><tr><td>J45s6</td><td>0.70</td><td>0.30</td><td>0.67</td><td>0.10</td><td>1</td><td>0</td></tr></table>
+
+![](images/df005485f52d63b1eaae0215d5a09693d0c986a732306389992383dd5484179d.jpg)
+FIGURE 6. The boxplot of IGD indicator.
+
+![](images/7b82980c7e49e728eae85fb8af634441b4de7454f35b105d882f7aa42d832060.jpg)
+C(IMA,INSGA-II) C(INSGA-II,IMA) C(IMA,SPEA-II) C(SPEA-II,IMA)C(IMA,MOEA/D) C(MOEA/D,IMA) FIGURE 7. The boxplot of C-metric indicator.
+
+$G$ . In this paper, Taguchi experimental design method is used to study the impact of key parameters on IMA. The factor level of each parameter is shown in Table 4. According to the $L _ { 1 6 } ( 4 ^ { 4 } )$ orthogonal table, IMA uses each combination parameter in the orthogonal table to run 20 times independently. For fair comparison, the limit on the number of algorithm iterations is removed, and the running time of each algorithm is set to be no more than $5 \mathrm { { m i n } }$ . The average value of the dominant indicator $\Omega$ of 8 randomly selected cases represents the response variable (RV), as shown in Table 5, where $\Omega$ refers to the probability that the non-dominated solution set of an algorithm is OPF at the same time. The greater the RV value, the better the performance of the parameter combination.
+
+![](images/feef8512f6f5bcfd637c1dbdca61c210e8abce97ddcf1ef9d19d382b54e7ba39.jpg)
+FIGURE 8. Gantt Chart without right shift energy saving operator for J15s4 Case.
+
+![](images/124eee3e96a944c23a1e2b5417cfb854e0719be434a3b0f7cddf890987d5ab2d.jpg)
+FIGURE 9. Gantt Chart for J15s4 case.
+
+According to the experimental results, the trend of each factor level is shown in Figure 5, and the larger RV values of the four factors indicate that the algorithm is more effective, so the optimal combination of parameters for the IMA algorithm is $N = 8 0$ , ${ P c } { = } 0

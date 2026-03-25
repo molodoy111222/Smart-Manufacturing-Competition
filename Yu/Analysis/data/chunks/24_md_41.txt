@@ -1,0 +1,13 @@
+>0.000.00</td><td></td></tr></table>
+
+TABLE VII HV AND GD VALUES OF 3D-EDA/RL, NSGA-II, MOEA/D, BCMA AND DCMA ON INSTANCES WITH DIFFERENT $f$
+
+<table><tr><td>Metrics f</td><td>3D-EDA/RL</td><td></td><td>NSGA-II</td><td>MOEA/D</td><td>BCMA</td><td>DCMA</td></tr><tr><td rowspan="3">HV</td><td>3</td><td>0.94</td><td>0.81</td><td>0.77</td><td>0.65</td><td>0.61</td></tr><tr><td>4</td><td>0.95</td><td>0.84</td><td>0.78</td><td>0.66</td><td>0.61</td></tr><tr><td>5</td><td>0.95</td><td>0.88</td><td>0.82</td><td>0.69</td><td>0.63</td></tr><tr><td rowspan="3">GD</td><td>3</td><td>0.10</td><td>0.23</td><td>0.17</td><td>0.30</td><td>0.33</td></tr><tr><td>4</td><td>0.09</td><td>0.21</td><td>0.15</td><td>0.30</td><td>0.32</td></tr><tr><td>5</td><td>0.08</td><td>0.17</td><td>0.12</td><td>0.28</td><td>0.31</td></tr></table>
+
+Then, the HV and GD values are used to evaluate the performance of each algorithm. For each instance, the objective values are normalized with the largest value and the lowest value obtained by all the algorithms as higher bounds and lower bounds, respectively. Fig. 7(b) illustrates the boxplots of two evaluation indicators on all instances, which suggests that 3D-EDA/RL results in higher HV and lower GD on all scales of instances.
+
+Furthermore, the performance of the algorithms from the perspective of the dispersion of factories and the scale of orders are shown in Tables VII and VIII. It is obvious that 3D-EDA/RL has a much better performance than the other four algorithms, regardless of the dispersion of the factories and the scales of the orders.
+
+The Pareto set approximations obtained by five algorithms on an instance with three factories, 50 jobs, and four stages are illustrated in Fig. 8(a), while nondominated solutions on instance with five factories, 30 jobs, and four stages are shown in Fig. 8(b). It can be observed that the distribution of Pareto set approximations achieved by 3D-EDA/RL are more even than the other ones, which proves the ability of 3D-EDA/RL in shortening the processing time, reducing total energy consumption and maintaining the customer satisfaction.
+
+Comparing with the existing algorithms mentioned above, the superiority of the

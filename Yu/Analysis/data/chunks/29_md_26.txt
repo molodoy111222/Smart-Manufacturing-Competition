@@ -1,0 +1,13 @@
+# A. EXPERIMENTAL RESULTS ON DIFFERENT DATASETS
+
+Generated datasets refer to consistently sized and wellstructured datasets obtained through specific programs. They mainly include six datasets: 1005, 1510, 2005, 2010, 3010, and 4010. Generated datasets can be flexibly adjusted in size according to the author’s requirements, allowing for more flexible evaluation of the model’s performance to adapt to different testing scenarios. On the other hand, classic datasets consist of datasets of different scales that are more closely related to real-world scheduling problems, focusing more on testing the model’s generalization ability. The classic datasets mainly include the mk dataset and the la dataset. The mk dataset [33] includes ten instances, while the la dataset [34] is divided into rdata, edata, and vdata, with each group containing 40 instances.
+
+In the experiments, we selected Floating Input Floating Output (FIFO), most operations remaining (MOR), shortest processing time (SPT), most work remaining (MWKR), OR-Tools (Operations Research Tools), and methods from the literature [18] as comparative experiments. FIFO, MOR, SPT, and MWKR are priority scheduling strategies. OR-Tools is an open-source toolkit developed by Google for efficiently solving mathematical optimization problems. The methods from the literature [18] are based on reinforcement learning.
+
+In addition to comparing different types of scheduling strategies in the experiments, various sampling strategy methods employed by agents in reinforcement learning were also compared. Sampling strategies refer to the selection of actions based on the probability distribution output by the Actor network. That is, during the training process of the agent, the policy determines the probability distribution of each possible action, and then an action is chosen based on these probabilities for exploration. The exploration strategies are categorized into greedy strategies and stochastic strategies, with the calculation method for the greedy strategy outlined as Equation 10.
+
+$$
+a ^ { * } = \arg \operatorname* { m a x } _ { a } \mathcal { Q } \left( s , a \right)
+$$
+
+where $a ^ { * }$ represents the optimal action sele

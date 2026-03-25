@@ -1,23 +1,7 @@
-# 2.2 Preliminary knowledge
+# B. Solution methodologies
 
-Lemma 1 [12] For any real number $\vartheta _ { I } > 0 , \vartheta _ { 2 } > 0 , 0 <$ $\gamma < 1$ , assuming that there is a positive definite function $V \left( x \right)$ satisfied $\dot { V } ( x ) + \vartheta _ { I } V ( x ) + \vartheta _ { 2 } V ^ { \gamma } ( x ) \leq 0$ , then the stable time can be estimated by T ≤ 1ϑ (1 γ) $\begin{array} { r } { T \le \frac { I } { \vartheta _ { I } ( I - \gamma ) } \ln \frac { \vartheta _ { I } V ^ { 1 - \gamma } ( x ) + \vartheta _ { 2 } } { \vartheta _ { 2 } } } \end{array}$ .
+Several exact and approximate methods have been developed in literature to solve the job shop scheduling problem involving transportation resources.A genetic algorithm-based heuristic approach was developed in [12] to find the best schedule for machines and mobile robots while minimizingthe makespan. Lin et al. developedan evolutionary approach by using a priority-based genetic algorithm to schedule AGVs while minimizing makespan and the number of AGVs used [13]. An efficient neighboring system was developed by Deroussi et al. and the resulting scheduling problem wassolved using three different metaheuristics: iterated local search, simulated annealing, and a hybrid of the two [14]. Such heuristics and meta-heuristics approaches were used to solve complex optimization problems as they require fewer computational resources compared to exact methods. However, they cannot guarantee an optimal solution as they can get trapped in local optima. Additionally,assessing solution quality poses a challenge due to the lack of a systematic approach to improvement.While such methods provide a practical way to solve optimization problems with minimal computational resources, their effectiveness depends on factors such as the complexity of the problem and finding the right balance between solution accuracy and the computational resources expended.
 
-Lemma 2 [13] The error performance function can be expressed in the following form:
+For small-scale problems,the branch-and-bound method provides optimal solutions and has been used to solve classical optimization problems. To tackle larger problems, [15]employed the branch-and-bound method through disjunctive programming. Brucker et al. formulated a cyclic job shop problem with transportation robots and solved it using the branch-and-bound method [16]. Similarly, the branch-and-cut approach was applied in [8,9] to solve the ILP problem.In [17],the scheduling and routing of multiple AGVs in job shops was achieved by using a Lagrangian relaxation method. Further,a sub-gradient algorithm was developed to update the iteration in the search process.
 
-$$
-F = \{ ( t , e _ { i } ) | - \delta _ { \operatorname* { m i n } } \varpi _ { i } ( t ) < e _ { i } ( t ) < \delta _ { \operatorname* { m a x } } \varpi _ { i } ( t ) \}
-$$
-
-where, $i = ( 1 , 2 , 3 )$ , $x _ { 1 }$ is the trajectory tracking error, $\lambda _ { 1 }$ is one of the auxiliary vectors of auxiliary system.
-
-$$
-x _ { 1 } = \eta - \eta _ { d } - \lambda _ { 1 }
-$$
-
-The expression of conventional performance function is:
-
-$$
-\varpi ( t ) = ( \varpi _ { 0 } - \varpi _ { \infty } ) e ^ { - k _ { i } t } + \varpi _ { \infty }
-$$
-
-In this way, the corresponding constraints on the transient and steady-state performance of trajectory tracking errors can be simultaneously achieved.
+In recent times, machine learning approaches are gaining popularity in solving optimization problems.In [18,19],a deep reinforcement learning a

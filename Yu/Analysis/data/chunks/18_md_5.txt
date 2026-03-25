@@ -1,0 +1,31 @@
+# B. Mathematical model
+
+In this paper, the optimization objective is to minimize the makespan, which is the latest completion time of the machine.
+
+$$
+C _ { \mathrm { m a x } } = \mathrm { m a x } \left\{ T _ { e n d } ^ { k } \right\} , k = 1 , 2 , \cdots , M
+$$
+
+where $C _ { m a x }$ is the makespan. $T _ { e n d } ^ { k }$ is the end time of the last job processed on machine $k$ .
+
+The following constraints exist for HFSP in general:
+
+$$
+\sum _ { k = 1 } ^ { M } X _ { i , k } = 1 , i = 1 , 2 , \cdots , N
+$$
+
+$$
+F T _ { i , k } - F T _ { i - 1 , k } \ge T _ { i , k } , i = 2 , 3 , \cdots , N ; k = 1 , 2 , \cdots , M
+$$
+
+$$
+F _ { i , j } \le B _ { i , j + 1 } , i = 1 , 2 , \cdots , N ; j = 1 , 2 , \cdots , S - 1
+$$
+
+$$
+F _ { i , j } - B _ { i , j } \ge 0 , i = 1 , 2 , \cdots , N ; j = 1 , 2 , \cdots , S
+$$
+
+processing job $i$ on machine $k$ . $F _ { i , j }$ is the time when job $i$ on stage $j$ ends processing. $B _ { i , j }$ is the time when job $i$ on stage $j$ starts processing. $D _ { i , j }$ is the time required for job $i$ on stage $j$ processing. $T _ { s t a r t } ^ { k }$ is the time when the first job on machine $k$ starts processing.
+
+Equation (1) indicates that each job can only be processed on one machine at the same time. Equation (2) indicates that a machine can only process one job at a time. Equation (3) indicates that the next stage cannot proceed until the current stage is completed. Equation (4) indicates that each stage cannot be interrupted after starting processing. Equation (5) indicates that the completion time of the job in the same stage is equal to the sum of the start time and processing time. Equation (6) indicates that each machine can be started at 0 time, and the machine start time is the first job processing start time.

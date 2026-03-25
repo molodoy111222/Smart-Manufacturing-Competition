@@ -1,0 +1,13 @@
+PSM</td></tr><tr><td rowspan=1 colspan=1>Random In-dex UniformCrossover</td><td rowspan=1 colspan=1>RIUC</td><td rowspan=1 colspan=1>InverseMu-tate</td><td rowspan=1 colspan=1>IM</td></tr><tr><td></td><td></td><td></td><td rowspan=1 colspan=1></td></tr></table>
+
+FileFormat: selection_crossover_mutation.csv, Example:T_SC_SM.csv
+
+![](images/67a677cb69cbc6da76e85920b6583647f674acb95746422dc89bbedb6a988dc6.jpg)
+FIGURE 13. Combined results of all experiments.
+
+![](images/b2161c345829c425ab7561dfb120665f9a1275ed0c3a8d58d0fa1b1e051d7214.jpg)
+FIGURE 14. Experiment with best makespan value.
+
+TABLE 6. Dataset dynamics.
+
+<table><tr><td rowspan=1 colspan=1>SerialNumber</td><td rowspan=1 colspan=1>Dataset(Reference)</td><td rowspan=1 colspan=1>Jobs</td><td rowspan=1 colspan=1>Machines</td><td rowspan=1 colspan=1>Operations</td><td rowspan=1 colspan=1>FlexibilityLevel</td></tr><tr><td rowspan=1 colspan=1>Ex1</td><td rowspan=1 colspan=1>[41]</td><td rowspan=1 colspan=1>3</td><td rowspan=1 colspan=1>3</td><td rowspan=1 colspan=1>8</td><td rowspan=1 colspan=1>Partial</td></tr><tr><td rowspan=1 colspan=1>Ex2</td><td rowspan=1 colspan=1>[42]</td><td rowspan=1 colspan=1>3</td><td rowspan=1 colspan=1>4</td><td rowspan=1 colspan=1>8</td><td rowspan=1 colspan=1>Total</td></tr><tr><td rowspan=1 colspan=1>Ex3</td><td rowspan=1 colspan=1>[24]</td><td rowspan=1 colspan=1>4</td><td rowspan=1 colspan=1>6</td><td rowspan=1 colspan=1>12</td><td rowspan=1 colspan=1>Partial</td></tr><tr><td rowspan=1 colspan=1>Ex4</td><td rowspan=1 colspan=1>[43]</td><td rowspan=1 colspan=1>10</td><td rowspan=1 colspan=1>7</td><td rowspan=1 colspan=1>29</td><td rowspan=1 colspan=1>Total</td></tr><tr><td rowspan=1 colspan=1>Ex5</td><td rowspan=1 colspan=1>[36]</td><td rowspan=1 colspan=1>6</td><td rowspan=1 colspan=1>6</td><td rowspan=1 colspan=1>36</td><td rowspan=1 colspan=1>Partial</td></tr><tr><td rowspan=1 colspan=1>Ex6</td><td rowspan=1 colspan=1>[44]</td><td rowspan=1 colspan=1>10</td><td rowspan=1 colspan=1>20</td><td rowspan=1 colspan=1>50</td><td rowspan=1 colspan=1>Combination</td></tr><tr><td rowspan=1 colspan=1>Ex7</td><td rowspan=1 colspan=1>[45] mk1</td><td rowspan=1 colspan=1>10</td><td rowspan=1

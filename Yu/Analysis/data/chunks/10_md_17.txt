@@ -1,5 +1,3 @@
-# V. CONCLUSION
+nstance, the initial scheduling makespan $H _ { \mathrm { m a x } } ( s _ { 0 } )$ remains constant throughout the process. Therefore, according to the formula above, the cumulative reward $G$ is inversely related to the objective $C _ { \mathrm { m a x } }$ . This design effectively guides the agent to learn in alignment with the set objectives.
 
-This study presents a cooperative control framework for surface-underwater heterogeneous systems composed of an USV and an AUV under unknown environmental disturbances. By ITSMC with a disturbance observer, a robust cooperative control strategy is proposed to address the challenges of finitetime convergence, steady-state precision, and disturbance rejection. The ITSMC-based controller ensures rapid trajectory tracking and improved steady-state performance, while the disturbance observer effectively estimates and compensates for environmental disturbances, thereby enhancing system robustness. Numerical simulations validate the proposed method, demonstrating its capability to achieve finite-time convergence and maintain high control accuracy even under external disturbances.
-
-#
+5) Policy: Policies are generally classified into two categories: deterministic and stochastic. Deterministic policies directly map each state to a specific action, without any exploration. In contrast, based on the current scheduling state $s$ , we adopt a stochastic policy $\pi ( a | s )$ to determine the operation to πbe processed, allowing for exploration and better adaptability.

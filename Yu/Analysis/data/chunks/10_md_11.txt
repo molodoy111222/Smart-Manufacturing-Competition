@@ -1,19 +1,17 @@
-u } \right) \nu _ { u } + J \left( \psi _ { u } \right) \dot { \nu } _ { u } .
-$$
+# B. Operations on TFN
 
-Substituting (2) into (23) yields:
+There are three operations on the set of fuzzy numbers: addition, comparison, and maxima. For two TFNs, $\tilde { s } = ( s _ { 1 } , s _ { 2 } , s _ { 3 } )$ and $\tilde { t } = ( t _ { 1 } , t _ { 2 } , t _ { 3 } )$ .
 
-$$
-\begin{array} { r l } & { \ddot { \eta } _ { u } = \dot { J } ( \psi _ { u } ) \nu _ { u } + J ( \psi _ { u } ) M _ { u } ^ { - 1 } \Big ( \tau _ { u } + d _ { u } } \\ & { \qquad - C _ { u } ( \nu _ { u } ) \nu _ { u } - D _ { u } ( \nu _ { u } ) \nu _ { u } \Big ) } \\ & { \qquad = \dot { J } ( \psi _ { u } ) \nu _ { u } - J ( \psi _ { u } ) M _ { u } ^ { - 1 } \Big ( C _ { u } ( \nu _ { u } ) \nu _ { u } } \\ & { \qquad + D _ { u } ( \nu _ { u } ) \nu _ { u } \Big ) + J ( \psi _ { u } ) M _ { u } ^ { - 1 } ( \tau _ { u } + d _ { u } ) } \\ & { \qquad = \Gamma _ { u } + J ( \psi _ { u } ) M _ { u } ^ { - 1 } ( \tau _ { u } + d _ { u } ) . } \end{array}
-$$
-
-Substituting (14) and (16) into (17) yields:
+1) Addition: The addition operation of fuzzy numbers is defined as follows:
 
 $$
-\begin{array} { l } { \displaystyle \tau _ { u } = M _ { u } J ^ { - 1 } ( \psi _ { u } ) \bigg ( \ddot { \eta } _ { d u } - \Gamma _ { u } - \alpha _ { u } \dot { e } _ { u } - \beta _ { u } \dot { e } _ { I u } } \\ { \displaystyle \qquad + \frac { - 2 k _ { 1 u } } { 1 + e _ { u } ^ { - c _ { 1 u } ( | s _ { u } | - 1 ) } } | s _ { u } | ^ { \lambda _ { 1 u } } \mathrm { s i g n } ( s _ { u } ) } \\ { \displaystyle \qquad + \frac { - 2 k _ { 2 u } e _ { u } ^ { - c _ { 2 u } ( | s _ { u } | - 1 ) } } { 1 + e _ { u } ^ { - c _ { 2 u } ( | s _ { u } | - 1 ) } } | s _ { u } | ^ { \lambda _ { 2 u } } \mathrm { s i g n } ( s _ { u } ) \bigg ) - \hat { d } _ { u } . } \end{array}
+\tilde { s } + \tilde { t } = ( s _ { 1 } + t _ { 1 } , s _ { 2 } + t _ { 2 } , s _ { 3 } + t _ { 3 } ) .
 $$
 
-Subsequently, based on (24) and (25), $\dot { s } _ { u }$ can be represented as:
+2) Comparison: According to the ranking criterion proposed by Sakawa and Mori [39], the comparison of two fuzzy numbers is conducted based on the following rules.
 
-$$
-\begin{array} { r l } & { \hat { \xi } _ { u _ { 1 } } = \Gamma _ { u _ { 2 } } + J ( \psi _ { u _ { 3 } } ) \hat { \mathcal { A } } _ { u _ { 1 } } ^ { u _ { 1 } } \overline { { \gamma } } _ { u _ { 2 } } + \alpha _ { u _ { 3 } } + \beta _ { u _ { 4 } } \alpha _ { u _ { 5 } } + \beta _ { u _ { 6 } } \delta _ { u _ { 7 } u _ { 6 } } } \\ & { \quad = \Gamma _ { u _ { 4 } } + J ( \psi _ { u _ { 3 } } ) \hat { \mathcal { A } } _ { u _ { 1 } } ^ { u _ { 1 } } \overline { { \gamma } } _ { u _ { 2 } } ^ { u _ { 2 } } \left( \overline { { \psi } } _ { u _ { 3 } } \overline { { \gamma }
+a) $\begin{array} { r } { f _ { 1 } ( \tilde { x } ) ~ = ~ \frac { x _ { 1 } + 2 x _ { 2 } + x _ { 3 } } { 4 } } \end{array}$ , If $f _ { 1 } ( \tilde { s } ) ~ > ~ f _ { 1 } ( \tilde { t } )$ , then $\tilde { s } > \tilde { t } ,$ conversely $\tilde { s } < \tilde { t }$ .
+b) $f _ { 2 } ( \tilde { x } ) = x _ { 2 }$ <, When $f _ { 1 } ( \tilde { s } ) = f _ { 1 } ( \tilde { t } )$ , if $f _ { 2 } ( { \tilde { s } } ) > f _ { 2 } ( { \tilde { t } } )$ , then $\tilde { s } > \tilde { t }$ , conversely $\tilde { s } < \tilde { t }$ .
+c) $f _ { 3 } ( \tilde { x } ) = s _ { 3 } - s _ { 1 }$ , When $f _ { 2 } ( \tilde { s } ) = f _ { 2 } ( \tilde { t } )$ , if $f _ { 3 } ( \tilde { s } ) > f _ { 3 } ( \tilde { t } )$ , then $\tilde { s } > \tilde { t }$ , conversely $\widetilde s < \widetilde t$ .
+
+3) Maximum Operation: The approximate maximum operation for two TFNs is defined as follows: if $\tilde { s } > \tilde { t } .$ , then $\tilde { s } \vee \tilde { t } = \tilde { s }$ ; otherwise, $\tilde { s } \vee \tilde { t } = \tilde { t }$ .

@@ -1,25 +1,6 @@
-) } \\ &  \leq - 2 ^  \frac  \end{array}
-$$
+# 4.2 Methodology for Agent Monitoring
 
-where@=min{kukr1,kiy1}，@=min{ku2,kr2,kiγ2}, $\gamma _ { 1 } = m _ { _ { 1 1 , i } } ^ { - 1 } u _ { _ { e i } } ( d _ { u i } - \hat { d } _ { u i } ) + m _ { _ { 3 3 , i } } ^ { - 1 } r _ { e i } ( d _ { r i } - \hat { d } _ { r i } )$ ．To verify that the aggregate disturbance $\pmb { \tau } _ { i l u m p }$ can be accurately observed, define $\pmb { Z } _ { i } = \pmb { \tau } _ { i l u m p } - \hat { \pmb { \tau } } _ { i l u m p }$ ， the observer error system can be expressed as
+One disadvantage of learning-based approaches is that the strategy learned cannot be formalized, or only with great effort, which means that the decision-making process remains non-transparent [34]. In the event of deviations in the agent's performance, assessing causes is difficult. One possible cause is a discrepancy between the initial training environment and the current application. As real productions are subject to dynamic changes these deviations must be continuously monitored to assess whether the agent needs to be re-trained. The methodology comprises an evaluation system that quantifies the quality of the decision outcome of an RL agent and derives rules to assess whether retraining is necessary. It is based on existing models (see section 3.2) and resolves the identified shortcoming by evaluating key figures regarding production and logistics as well as methodically relevant key figures on the application of RL algorithms. The four steps of the methodology including a continuous control loop is shown in Figure 3.
 
-$$
-\begin{array} { r l r } & { \displaystyle \left\{ \dot { \Xi } _ { i } = \kappa _ { i 1 } ( s i g ^ { 1 / 2 } ( \Xi _ { i } ) + \mu s i g ^ { 3 / 2 } ( \Xi _ { i } ) ) + { \cal Z } _ { i } \right. } \\ & { \displaystyle \left. \left\{ \dot { \pmb { Z } } _ { i } = \dot { \hat { \tau } } _ { i l u m p } - \kappa _ { i 2 } ( 2 \mu \Xi _ { i } + \cfrac { 3 } { 2 } \mu ^ { 2 } s i g ^ { 2 } ( \Xi _ { i } ) + s i g ( \Xi _ { i } ) ) \right. \right. } \end{array}
-$$
-
-According to the proof process of the fixed-time disturbance observer in reference[10], $\pmb { Z } _ { i }$ converges to zero after a fixed time, meaning that $d _ { u i } \equiv \hat { d } _ { u i } , \ d _ { r i } \equiv \hat { d } _ { r i }$
-
-By applying Lemma 1, the error $u _ { e i } , \ r _ { e i } , \psi _ { e i }$ of (16) will converge in a fixed time.
-
-Theorem 2: The tracking rrors $x _ { e i } , y _ { e i } , \tilde { \beta } _ { i }$ and $e _ { \theta i }$ of (6),(8) and (9) converge to a small neighborhood around zero within a fixed time by choosing the designed parameters appropriately.
-
-Proof: Define the following Lyapunov function
-
-$$
-V _ { 2 } = \frac { 1 } { 2 } x _ { e i } ^ { 2 } + \frac { 1 } { 2 } y _ { e i } ^ { 2 } + \frac { 1 } { 2 } \tilde { x } _ { e i } ^ { 2 } + \frac { 1 } { 2 } \tilde { y } _ { e i } ^ { 2 } + \frac { 1 } { 2 } \tilde { \beta } _ { i } ^ { 2 } + \frac { 1 } { 2 } e _ { \theta } ^ { \tau } P e _ { \theta }
-$$
-
-The differentiation of(19) is given as follows
-
-$$
-\begin{array} { r l } & { \gamma _ { \xi _ { - } } ^ { \xi _ { - } } - \gamma _ { k _ { 1 } } | x _ { \xi _ { + } } ^ { \xi _ { + } , \xi _ { - } } - k _ { \xi _ { - } } | \k
+![](images/7b248a405f73f4f0cdc9107caf12effb5b096ebeb838d4bc9cb84bcce2210da7.jpg)
+Figure 3: Methodology to evaluate the quality of order release decisions.

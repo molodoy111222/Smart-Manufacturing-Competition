@@ -1,11 +1,11 @@
-860bcbe4112c76b2ead6f29efeca69b4d5b326c8285b326ffd8b911.jpg)
-Figure 6 shows that the USV's actual velocities converge to the commanded velocities set by the adaptive kinematic controller.
-Fig. 6. Control velocities
+# A. Model Training and Hyperparameter Determination
 
-Also, the estimation of the ocean currents governed by the proposed estimation law (21) are illustrated in Fig.7. Moreover, the time responses of control inputs efforts produced by the proposed controller (24) are shown in Fig. 8.
+The training sets were generated randomly and contained JSSP instances of different sizes. In practice, to improve the training efficiency and optimize the model along a more accurate gradient, we packaged multiple problem instances, whose sizes were the same, into a training batch and made them interact with the model together. After training on a batch of instances for several epochs, the model continued training on another one with different instances size until the convergence of $C _ { \mathrm { m a x } }$ was observed in an independent validation instance.
 
-![](images/e70e1a37e0c73719a4fe7f9809c62e9d210ab8d3941c4f17a5e9662bbf3894b8.jpg)
-Fig. 7. The estimation result of the ocean currents
+Determining appropriate hyperparameters is very important for DRL models. Considering that the search space of hyperparameters is huge and it is very challenging to find the optimal hyperparameters, we used a random search to optimize the hyperparameters. We perform a series of hyperparameter tuning tests and observe the performances of these hyperparameters on instance ta41. The top 5 results are shown in Table I. The hyperparameters in group No. 1 were used for subsequent experiments.
 
-![](images/1ef05fa95ed6d9400978fff32f7d1af292ef37d5979c8a661731b40114a7dbb6.jpg)
-Fig. 8. Curves of the adaptive control input efforts.
+Among the hyperparameters, $p$ and $q$ , which guide the graph embedding, affect the performance the most. We tested the combinations $( p , q ) \in \{ ( 0 . 5 , 1 )$ , (1, 0.5), (1, 1), (2, 1),(1, 2),(1, 4), (2, 4)}, and all except (2, 4) made the model converge, but the solution quality $C _ { \mathrm { m a x } }$ , the smaller the better) differed greatly, as shown in Fig. 6(a). According to the experimental results, the combinations (1, 0.5), (0.5, 1), and (1, 4) do not lead to disjunctive embeddings of reliable quality and make the scheduling performance unstable. The combination $( 2 , 1 )$ yields the best results and is the most stable. A possible explanation for this result is that a reasonable strategy that encourages moderate exploration (return parameter $p = 2$ ) and attaches importance to both the breadth and depth of searching (in–out parameter $q = 1$ ) obtains high-quality embeddings steadily when parsing disjunctive graphs.
+
+TABLE I TOP FIVE, RESULTS IN HYPERPARAMETER TUNING
+
+<table><tr><td>No.</td><td>1</td><td>2</td><td>3</td><td>4</td><td>5</td></

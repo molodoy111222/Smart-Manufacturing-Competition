@@ -1,27 +1,3 @@
-) + w e _ { y s } } \\ { \dot { e } _ { y s } = - v ( t ) + u _ { r } \mathrm { s i n } ( e _ { \theta s } ) - v _ { r } \mathrm { c o s } ( e _ { \theta s } ) - w e _ { x s } } \\ { \dot { e } _ { \theta s } = w _ { r } - w } \end{array} \right.
-$$
+of post-press workshops. The study investigates two conflicting objectives: minimizing color change costs and minimizing makespan, in a parallel high-fidelity printing press scheduling environment. To achieve these goals, a job sequence optimization approach is proposed, incorporating a moving interpolation algorithm and a color sequence mapping algorithm to minimize ink replacement frequency. Using an iterative greedy algorithm, jobs with similar color sequences are grouped and scheduled efficiently. Experiments demonstrate the approach’s feasibility, effectiveness, and ability to converge on minimum completion time, making it a practical solution for improving scheduling efficiency and reducing production costs in printing shops.
 
-Based on the error system, the kinematic controller is given as
-
-$$
-\eta _ { K s } = \left[ \begin{array} { c } { u _ { k s } } \\ { v _ { k s } } \\ { w _ { k s } } \end{array} \right] \left[ \begin{array} { c } { u _ { r } \cos ( e _ { \theta s } ) - v _ { r } \sin ( e _ { \theta s } ) + k _ { x s } e _ { x s } } \\ { u _ { r } \sin ( e _ { \theta s } ) - v _ { r } \cos ( e _ { \theta s } ) + k _ { y s } e _ { \theta s } } \\ { w _ { r } + k _ { y s } k _ { \theta s } \sin ( e _ { \theta s } ) } \end{array} \right]
-$$
-
-where $u _ { k } , v _ { k } , \omega _ { k }$ are the expected longitudinal, lateral, and angular velocities of the USV, respectively, $k _ { x } s , k _ { y } s , k _ { \theta s }$ are positive adjustable parameters. An integral sliding mode control law is designed for the inner loop controller, The integral slide mold surface is designed as
-
-$$
-s _ { s } = e _ { v s } + k _ { 1 s } \int _ { 0 } ^ { t } \mathrm { f a l } ( e _ { \epsilon } ) d _ { \epsilon }
-$$
-
-where $e _ { v s } = v _ { K s } - v _ { s }$ denotes the velocity error of USV, the sliding mode controller is given as
-
-$$
-\tau _ { s } = \frac { 1 } { b _ { 0 } } ( v _ { v } - d _ { v } + k _ { 1 s } \mathrm { f a l } ( e ) + k _ { 2 s } s _ { s } + k _ { 3 s } \mathrm { s i g n } ( s _ { s } ) )
-$$
-
-C. ESO design and stability analysis for UAV
-
-A simplified UAV dynamics model is built as (9), containing an external gust disturbance term. A position loop ESO is designed to compensate for the perturbations with the following tracking error system
-
-$$
-\left\{ \begin{array} { l l } { \ddot { e } _ { x a } = - \frac { U _ { 1 } } { m _ { a } } ( \cos ( \varphi ) \mathrm { s i n } ( \theta ) \mathrm { c o s } ( \psi ) + \mathrm { s i n } ( \varphi ) \mathrm { s i n } ( \psi ) ) } \\ { \qquad + \ddot { x } _ { d a } + \frac { d _ { x } } { m _ { a } } } \\ { \ddot { e } _ { y a } = - \frac { U _ { 1 } } { m _ { a } } ( \cos ( \varphi ) \mat
+However, there is still a lack in research that also investigates energy consumption and use an accurate DT model that employing knowledge graph to visualize and keep monitoring the assets.

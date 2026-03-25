@@ -1,0 +1,54 @@
+<think>
+用户要求我作为学术写作助手，将给定的"研究背景与文献综述"章节压缩为"前文摘要"，供后续章节保持术语、逻辑和行文一致性。
+
+让我仔细阅读原文，提取关键信息：
+
+**核心概念/术语：**
+1. 离散生产系统仿真
+2. 智能优化技术
+3. 生产调度问题类型：单机/多机调度、JSSP（作业车间调度问题）、FJSSP（柔性作业车间调度问题）、OSSP（开放车间调度问题）
+4. DHFSSP（动态混合柔性作业车间调度问题）
+5. NP-Hard问题
+6. 析取图方法
+7. DES（离散事件仿真）
+8. 数字孪生（DT）
+9. 元启发式算法
+10. 进化计算（遗传算法、粒子群优化、模拟退火）
+11. DRL（深度强化学习）
+
+**关键变量/框架：**
+- 问题类型与建模框架维度
+- 优化目标设定维度
+- 求解技术方法维度
+- 工序约束与机器分配的双重决策
+- 时间效率指标（最小化最大完工时间、总延迟时间）
+- 能耗优化
+
+**重要判断/研究发现：**
+- JSSP因双重决策复杂性被形式化为NP-Hard问题
+
+
+- DHFSSP更贴近真实离散制造环境
+- 优化目标从单一向多目标协同演进
+- DRL与DES耦合研究处于早期阶段
+- 求解技术沿两条主要路径：元启发式/进化计算 vs DRL
+
+**研究空白：**
+- 对实际制造环境动态性的捕捉能力有限
+- 缺乏系统性方法整合
+- DES与AI技术耦合潜力尚未充分探索
+
+现在需要组织这些要素形成连贯的摘要框架。调度问题的复杂性源于其多维度约束，而现有方法在整合不同技术路径方面存在明显不足。后续研究应关注如何有效融合仿真技术与智能算法，以提升对动态制造环境的适应能力。 The research framework integrates three interconnected dimensions: problem characteristics combined with modeling approaches, optimization objectives defined through multi-objective analysis, and solution techniques spanning both classical optimization methods and intelligent approaches. Key findings reveal that job shop scheduling presents NP-hard computational complexity, with dynamic hybrid flexible job shop problems offering greater alignment to practical manufacturing scenarios. The optimization paradigm has shifted from single to coordinated multi-objective frameworks. Solution strategies follow two primary trajectories—metaheuristics and evolutionary computation on one path, deep reinforcement learning on another—with the latter leveraging discrete event simulation integration to enable agents to acquire resource allocation and task sequencing capabilities. Current research gaps center on three key areas: insufficient capture of dynamic manufacturing environment characteristics, absence of unified frameworks for organic integration of scheduling decision components, and underdeveloped potential for coupling discrete event simulation with artificial intelligence technologies.
+</think>
+
+**前文摘要**
+
+本节从问题类型与建模框架、优化目标设定、求解技术方法三个维度梳理了离散生产系统仿真与智能优化技术结合的研究现状。
+
+**问题类型与建模框架**：生产调度问题按复杂度递进可划分为单机/多机调度、JSSP、FJSSP及OSSP等类型。JSSP因工序约束与机器分配的双重决策复杂性被形式化为NP-Hard问题；DHFSSP引入作业到达时间的不可预测性，更贴近真实离散制造环境。析取图方法可有效刻画工序约束与机器约束，DES则用于构建动态环境模型。
+
+**优化目标**：优化目标设定经历了从单一目标向多目标协同的演进。早期主要关注时间维度效率指标；近年来能耗优化逐渐纳入目标体系，二者之间存在内在张力。DT技术为多目标调度研究提供了新的分析框架。
+
+**求解技术**：沿两条主要路径展开：元启发式与进化计算路径（如遗传算法、粒子群优化、模拟退火），以及DRL路径，后者通过构建DES系统使智能体学习资源分配与任务排序策略。DRL与DES的耦合研究仍处于早期阶段。
+
+**研究空白**：现有研究对实际制造环境动态性的捕捉能力有限；缺乏将调度决策各环节有机整合的系统框架；DES与AI技术耦合的潜力尚未充分探索。这些空白为后续研究提供了明确方向。

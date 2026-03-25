@@ -1,53 +1,11 @@
-# C. Controller design
+# A. Policy Network of PFSP
 
-To streamline the controller design process, the kinematics formula pertaining to the USV is reformulated as follows:
+Combing the characteristics of PFSP to design the policy network can make the agent learn the structural characteristics of the problem more efficiently. Specifically, because each job $i$ needs to be processed on $m$ machines in turn and the $p _ { i j }$ , $\textit { j } = \ 1 , 2 , \ldots , m$ of job $i$ can be treated as the =sequence data, we adopt RNN to model the processing time. Moreover, we want to generate a better solution by considering the information of the best solution $\pi ^ { * }$ explored so far. Thus, we select $\pi ^ { * }$ as input data of the policy network to provide guidance for the agent.
 
-$$
-\dot { p } = R z
-$$
+The policy network can be divided into the encoding part and the decoding part. Fig. 3 illustrates the structure of the policy network. The symbol marked as “Concat” in Fig. 3 indicates the concatenation of vectors and the symbol marked as “Select” indicates the selection of information from permutation $\pi ^ { * } =$ $\left\{ \pi _ { 1 } ^ { * } , \pi _ { 2 } ^ { * } , \ldots , \pi _ { n } ^ { * } \right\}$ or the processing time of $\pi _ { i - 1 }$ . Moreover, $d _ { i } ^ { * }$ represents the value of the RNN hidden layer at the step $i$ .
 
-$$
-\begin{array} { r } { R = \left[ \begin{array} { l l } { \cos ( \psi ) } & { - \sin ( \psi ) } \\ { \sin ( \psi ) } & { \cos ( \psi ) } \end{array} \right] , p = \left[ x , y \right] ^ { T } , } \end{array}
-$$
+In the encoding part, the processing time $p _ { i j }$ of $n$ jobs on $m$ machines can be embedded as a vector $P ^ { * }$ . We first input the processing time $p _ { i j }$ of job $i$ into the embedding layer and RNN layer. The $p _ { i j }$ , $j ~ = ~ 1 , 2 , \dots , m$ of job $i$ on $m$ machines will =be processed as a fixed dimensional vector $h _ { i m }$ . Then, we input $h _ { i m }$ , $i = 1 , 2 , \cdots n$ into the convolution layer and get the output vector $P ^ { * }$ .
 
-$$
-z = \left[ u , \nu \right] ^ { T } .
-$$
+The decoding part is designed to generate the processing sequence $\pi = \{ \pi _ { 1 } , \pi _ { 2 } , . . . , \pi _ { n } \}$ . The inputs of the decoding =part include the vector $P ^ { * }$ , the processing times of each job, and the permutation $\pi ^ { * } = \left\{ \pi _ { 1 } ^ { * } , \pi _ { 2 } ^ { * } , \ldots , \pi _ { n } ^ { * } \right\}$ , which represents the =knowledge accumulated during the training process.
 
-Step 1: define the error function as:
-
-$$
-p _ { e } = \left[ p _ { e 1 } , p _ { e 2 } \right] ^ { T } = R ^ { T } ( p - p _ { 0 } )
-$$
-
-To ensure stability in the position error, the virtual input for formula (15) is chosen as $\beta = \left[ \beta _ { 1 } , \beta _ { 2 } \right] ^ { T }$ ， subsequently allowing the establishment of the kinematics control law $\beta$ as follows:
-
-$$
-\beta = - K _ { 1 } p _ { e } + R ^ { T } R _ { 0 } z _ { 0 }
-$$
-
-Where, ${ \cal K } _ { 1 } \in { \cal R } ^ { 2 \times 2 }$ is a diagonal matrix. ${ z } _ { 0 } = \big [ u _ { 0 } , \nu _ { 0 } \big ] ^ { T }$ .
-
-Step 2: define the heading error as:
-
-$$
-\psi _ { e } = \psi - \psi _ { a }
-$$
-
-Where $\psi _ { a }$ is the LOS guidance law, which is expressed as:
-
-$$
-\begin{array} { r l } & { \psi _ { a } = \psi _ { 0 } - f } \\ & { \quad = \psi _ { 0 } - ( a \tan ( \nu / u _ { 0 } ) - a \tan ( p _ { e 2 } / \Delta ) ) } \end{array}
-$$
-
-$\Delta$ indicates forward-looking distance. To enhance the system's tracking capabilities and mitigate the chattering associated with sliding mode control, one should consider refining the control strategy. The heading error is not directly defined by the expected heading angle $\psi _ { 0 }$ , but the LOS guidance law is designed.
-
-In order to stabilize the heading angle error, $\beta _ { 3 }$ is taken as the virtual angular velocity control law:
-
-$$
-\beta _ { 3 } = - k _ { 2 } \psi _ { e } + r _ { 0 } + \dot { f }
-$$
-
-Where $k _ { 2 }$ is a positive constant.
-
-Provided that the speed attains convergence to the prescribed virtual speed control law, and similarly, the angular velocity converges to the designated virtual angular velocity control law, both these virtual control laws jointly guarantee the convergence of pose error, thus
+When generating $\pi _ { 1 }$ , we first input $\pi ^ { * }$ into the embed

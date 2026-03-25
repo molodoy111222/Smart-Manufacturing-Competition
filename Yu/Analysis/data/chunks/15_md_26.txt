@@ -1,0 +1,14 @@
+# B. Experimental Results and Analysis
+
+Facing the complexity of real-world production, a strategy that is popular with many dispatchers is to follow one of several heuristic dispatching rules (as given in Table II) to determine the scheduling order. Therefore, we begin by comparing the DGERD transformer with 16 heuristic dispatching rules (including combination rules [17]). The indicator of the comparison is $C _ { \mathrm { m a x } }$ , and the experimental results for the DGERD transformer are averaged over 30 repeated experiments. The results are given in Table III (where the best results are given in bold).
+
+TABLE II HEURISTIC DISPATCHING RULES
+
+<table><tr><td>Rule</td><td>Content</td></tr><tr><td>SPT</td><td>Select the job with the shortest processing time</td></tr><tr><td>LPT</td><td>Select the job with the longest processing time</td></tr><tr><td>SRM</td><td>Select the job with the shortest remaining machining time</td></tr><tr><td>SRPT</td><td>Select the job with the shortest remaining processing time</td></tr><tr><td>SSO</td><td>Select the job with the shortest processing time of subsequent operation</td></tr><tr><td>LSO</td><td>Select the job with the longest processing time of subsequent operation</td></tr><tr><td>TWK</td><td>Select the job with the minimum total working time</td></tr><tr><td>TWKR</td><td>Select the job with the minimum total working time remaining</td></tr></table>
+
+![](images/dea71f80473a2bf3d7179298ace7b3d9820b0132617be959ec46febddd0167ce.jpg)
+Fig. 7. Comparison of the experimental results using the DGERD transformer, tabu search, and OR-Tools under time limits.
+
+The results show that, in most of the instances, the DGERD transformer is superior to all of the heuristic dispatching rules (except in the smallest-scale instances ta01 and ta02). Comparing with the best rule in each instance, the average performance improvement of the DGERD transformer is $2 . 6 9 \%$ .
+
+To test the performance of the DGERD transformer further, we compared it with a meta-heuristic algorithm [tabu search (TS) [32]] and Google OR-Tools. TS has been used widely in the JSSP, but it takes many iterations to converge when solving a large-scale scheduling prob

@@ -1,0 +1,352 @@
+# A Reinforcement-Learning-Based 3-D Estimation of Distribution Algorithm for Fuzzy Distributed Hybrid Flow-Shop Scheduling Considering On-Time-Delivery
+
+Libao Deng , Member, IEEE, Yuanzhu Di, and Ling Wang , Member, IEEE
+
+Abstract—With the increasing level of mass-customization and globalization of competition, environmentally friendly production scheduling for distributed manufacturing considering customer satisfaction has received growing attention. Meanwhile, uncertain scheduling is becoming a force to be considered within intelligent manufacturing industries. However, little research has been found that surveyed the uncertain distributed scheduling considering both energy consumption and customer satisfaction. In this article, the fuzzy distributed hybrid flow-shop scheduling problem considering on-time delivery (FDHFSP-OTD) is addressed, and a 3-D estimation of distribution algorithm (EDA) with reinforcement learning (RL) is proposed to minimize the makespan and total energy consumption while maximizing delivery accuracy. First, two heuristics and a random method are designed and used cooperatively for initialization. Next, an EDA with a 3-D probability matrix is innovated to generate offspring. Then, a biased decoding method based on $\varrho$ -learning is proposed to adjust the direction of evolution self-adaptively. Moreover, a local intensification strategy is employed for further enhancement of elite solutions. The effect of major parameters is analyzed and the best combination of values is determined through extensive experiments. The numerical results prove the effectiveness of each specially designed strategy and method, and the comparisons with existing algorithms demonstrate the high-potential of the 3D-EDA/RL in solving the FDHFSP-OTD.
+
+Index Terms—Distributed hybrid flow shop scheduling problem, estimation of distribution algorithm (EDA), fuzzy scheduling, on-time delivery, $\varrho$ -learning.
+
+Manuscript received 1 August 2023; revised 17 October 2023; accepted 19 November 2023. Date of publication 21 December 2023; date of current version 17 January 2024. This work was supported in part by the National Natural Science Foundation of China under Grant 62176075; in part by the National Key Research and Development Program of China under Grant 2022YFB3304002; and in part by the Natural Science Foundation of Shandong Province, China, under Grant ZR2021MF063. This article was recommended by Associate Editor X. Liu. (Corresponding authors: Libao Deng; Ling Wang.)
+
+Libao Deng and Yuanzhu Di are with the School of Information Science and Engineering, Harbin Institute of Technology, Weihai 264209, China (e-mail: denglibao_paper $@ 1 6 3 . \mathrm { c o m }$ ).
+
+Ling Wang is with the Department of Automation, Tsinghua University, Beijing 100084, China (e-mail: wangling $@$ tsinghua.edu.cn).
+
+Color versions of one or more figures in this article are available at https://doi.org/10.1109/TCYB.2023.3336656. Digital Object Identifier 10.1109/TCYB.2023.3336656
+
+# I. INTRODUCTION
+
+W ITH the persistent trend of mass-customization and thegrowth in the variety of products, a growing number of manufacturing companies have focused on improving customer satisfaction [1]. For decades, the tardiness criterion has been used to measure the customer satisfaction [2]. However, in real-world situations, not only tardiness but also earliness have an influence on service quality. Extra warehousing cost and unexpected deterioration of the product take place when the order is completed ahead of the schedule, while a delayed delivery may lead to weak customer retention and brand reputation [3]. Thus, the accuracy of delivery plays a fundamental role in competitive markets.
+
+To improve the delivery accuracy, many studies have focused on scheduling problems with earliness and tardiness penalties, also known as just-in-time (JIT) production. Most of the early studies on JIT production paid attention to single-machine scheduling [4], [5], [6]. As the manufacturing process scales up, the job-shop scheduling problem (JSP) with earliness and tardiness costs has emerged [7], [8], [9]. However, most recent attention has focused on JIT production in the flow-shop. In [10], a total of five objectives, including earliness and tardiness penalties, in a steelmaking casing system are optimized. Tardiness in hybrid flowshop manufacturing systems is addressed in [11] and [12] has focused on distributed flowshop group scheduling problems (DFGSPs).
+
+As the most energy-consuming and $\mathrm { C O } _ { 2 }$ emission entity, over $70 \%$ of power plants in China are coal-fired [13]. Recently, a growing number of manufacturers have realized the effectiveness of energy-efficient scheduling for reducing carbon emissions [14]. Meanwhile, distributed manufacturing has been applied widely in various fields, including automotive, steel-making and chemical processing [15]. During the past few decades, various evolutionary algorithms, such as the iterated greedy algorithm [16], Jaya algorithm [17], and memetic algorithm [18], have been proposed to solve distributed shop scheduling problems (DSSPs) with different constraints. In addition, DSSPs under various environments have been studied, such as distributed parallel machine scheduling problems [19], DFGSPs [20], distributed heterogeneous hybrid flowshop scheduling problems (FSP) [21], distributed no-wait FSP [22], and distributed hybrid differentiation FSP [23].
+
+Moreover, with the characteristics of distributed flow-shop and parallel machines, the distributed hybrid flowshop scheduling problem (DHFSP) has recently emerged as a practical production model recently. Both Jiang et al. [24] and Li et al. [25] scheduled the energy-aware DHFSP with multiprocessor tasks with multiobjective evolutionary algorithms.
+
+Uncertainties always exist in real-life manufacturing. Solutions to uncertain scheduling problems can offer decisionmakers deeper insight into the production as compared to those of deterministic scheduling problems. As a common uncertain scheduling problem, the fuzzy flexible job-shop scheduling problem (FFJSP) has drawn considerable attention. In most of the existing research, the processing time is regarded as a triangular fuzzy number [26], [27]. In addition, the customer satisfaction with the FFJSP is considered in some research [28], [29]. Recently, the type-2 fuzzy logic system has been used to represent processing time [30], [31]. Furthermore, other categories of scheduling problems with fuzzy elements have recently been studied, such as flow-shop group scheduling [32] and DHFSP [33], [34]. Cai et al. [33] investigated the fuzzy distributed two-stage hybrid flowshop scheduling problem with setup time regarding the total agreement index and makespan as optimization objectives. The $Q$ -learning method is used in [34] to minimize makespan. However, there has been little discussion about the fuzzy DHFSP considering both customer satisfaction and energy consumption, of which the representation of customer satisfaction with fuzzy processing time needs to be settled, apart from subproblems such as factory assignment, machine selection and job sequencing. Thus, effective algorithms need to be developed in order to solve such a challenging problem.
+
+By estimating the probability distribution of the fittest individuals and sampling the induced model, the estimation of distribution algorithm (EDA) completes the evolution from one generation to the next one [35]. The utilization of the probability distribution is able to break through the special value restriction of JSPs; thus, the algorithm can capture the essence of better scheduling plans. In the past few decades, EDAs have been extensively used in diverse scheduling problems, including FSPs [36], FJSPs [37] and distributed assembly permutation FSPs [38]. As an aspect of machine learning, reinforcement learning (RL) has attracted considerable attention. Recently, some techniques from RL have been used to solve scheduling problems [39], [40], [41], [42]. $Q$ -learning is employed in [43] to select an appropriate lowlevel heuristic for solving energy-efficient distributed blocking FSPs. RL is used for parameter selection in [30]. A parameter adaptation strategy based on $Q$ -learning is used in [27]. Wang and Wang [44] proposed an RL-based policy agent to refine the solutions by selecting an appropriate improvement operator. Overall, the combination of RL and EAs has offered a promising method for solving scheduling problems. Therefore, this study attempts to contribute to this growing area of research by embedding RL technology into the EDA.
+
+The major objective of this study is to investigate the scheduling methods based on RL for fuzzy DHFSPs considering delivery accuracy. To minimize both fuzzy makespan and total energy consumption, while maximizing the delivery accuracy, a 3-D EDA based on reinforcement learning (3D-EDA/RL) is proposed. The delivery accuracy is calculated via fuzzy relative entropy (FRE), and the lower bounds of all objectives are combined as the reference point. Two heuristics are designed for hybrid initialization, and a 3-D probability matrix and a self-adaptive biased decoding method based on $Q$ -learning are proposed. Additionally, a local intensification strategy is designed for further enhancement. Finally, extensive comparisons and tests are carried out to verify the performance of the proposed 3D-EDA/RL in solving fuzzy distributed hybrid flow-shop scheduling problem considering on-time delivery (FDHFSP-OTD).
+
+The remainder of this article is divided into four parts. Section II describes FDHFSP-OTD in detail and provides the calculation of the reference point. The mathematical model and the proposed 3D-EDA/RL is introduced in Section III. The numerical results and discussion are shown in Section IV. Finally, the conclusion gives a brief summary and critique of the findings in Section V.
+
+# II. FUZZY DISTRIBUTED HYBRID FLOW-SHOP SCHEDULING PROBLEM CONSIDERING ON-TIME DELIVERY
+
+# A. Fuzzy Set
+
+Fuzzy set is a mathematical model of vague quantitative data, also known as an extension and gross oversimplification of classical sets [45]. Generally, a fuzzy set $\bar { \tilde { A } }$ can be represented mathematically as $\tilde { A } \ = \{ ( x , \mu _ { \tilde { A } } ) | x \in U \}$ , where $\mu _ { \tilde { A } } ( x )$ is the degree of membership of $x$ in $\tilde { A }$ . Triangular fuzzy numbers (TFN) are widely used to represent uncertain or incomplete information in decision-making and expert systems [46], represented by a triplet $\tilde { A } = ( a _ { 1 } , \tilde { a } _ { 2 } , a _ { 3 } )$ , where $a _ { 1 }$ and $a _ { 3 }$ denote the minimal and maximal value of x, $a _ { 2 }$ is the most likely value of $x$ .
+
+Let $\tilde { A } = \stackrel { \cdot } { ( { a _ { 1 } } , { a _ { 2 } } , { a _ { 3 } } ) }$ and $\tilde { B } = ( b _ { 1 } , b _ { 2 } , b _ { 3 } )$ be two TFNs. According to $\tilde { A } \pm \tilde { B } = ( a _ { 1 } \pm b _ { 1 } , a _ { 2 } \pm b _ { 2 } , a _ { 3 } \pm b _ { 3 } )$ , the sum and difference of them are also TFNs. Besides, the relationship between $\tilde { A }$ and $\tilde { B }$ can be considered as $\tilde { A } > \tilde { B }$ if either of the following three conditions is met, where $c _ { 1 } ( \tilde { A } ) = ( a _ { 1 } + 2 \times$ $a _ { 2 } + a _ { 3 } ) / 4$ , $c _ { 2 } ( \tilde { A } ) = a _ { 2 }$ and $c _ { 3 } ( \tilde { A } ) = a _ { 3 } - a _ { 1 }$ .
+
+1) Condition 1: $c _ { 1 } ( { \tilde { A } } ) > c _ { 1 } ( { \tilde { B } } )$ .
+2) Condition 2: $c _ { 1 } ( { \tilde { A } } ) = c _ { 1 } ( { \tilde { B } } )$ and $c _ { 2 } ( \tilde { A } ) > c _ { 2 } ( \tilde { B } )$ .
+3) Condition 3: $c _ { 1 } ( \tilde { A } ) = c _ { 1 } ( \tilde { B } )$ and $c _ { 2 } ( \tilde { A } ) \ = \ c _ { 2 } ( \tilde { B } )$ and $c _ { 3 } ( \tilde { A } ) > c _ { 3 } ( \tilde { B } )$ .
+
+In this article, the fuzzy processing time is represented as TFN. With the basis above, the relationship between fuzzy makespan obtained by different scheduling plans can be determined through comparison.
+
+# B. Fuzzy Relative Entropy
+
+Suppose $\begin{array} { r l r } { \tilde { X } } & { { } = } & { \{ \mu _ { 1 } ( X ) , \ldots , \mu _ { n } ( X ) \} } \end{array}$ and $\begin{array} { r l } { \tilde { Y } } & { { } = } \end{array}$ $\{ \mu _ { 1 } ( Y ) , \ldots , \mu _ { n } ( Y ) \}$ are two $n$ -dimensional fuzzy sets, where $\mu _ { i } ( X )$ and $\mu _ { i } ( Y )$ are the ith membership values of fuzzy sets $\tilde { X }$ and $\tilde { Y }$ , respectively. The similarity relationship between $\tilde { X }$ and $\tilde { Y }$ can be measured by the FRE coefficient, which can be calculated as follows.
+
+First, the information entropies of $\tilde { X }$ and $\tilde { Y }$ , denoted by $I ( X )$ and $I ( Y )$ , are calculated as
+
+$$
+I ( \cdot ) = - N \sum _ { i = 1 } ^ { n } \mu _ { i } ( \cdot ) \ln \mu _ { i } ( \cdot ) + [ 1 - \mu _ { i } ( \cdot ) ] \ln [ 1 - \mu _ { i } ( \cdot ) ]
+$$
+
+where $N = 1 / ( n \ln 2 )$ denotes the normalization factor.
+
+Next, the partial entropy can be calculated as $I _ { Y } ( X ) \ =$ $\begin{array} { r } { - \sum _ { i = 1 } ^ { n } \mu _ { i } ( Y ) \ln \mu _ { i } ( X ) + [ 1 - \mu _ { i } ( Y ) ] \ln { [ 1 - \mu _ { i } ( X ) ] } } \end{array}$ and $\begin{array} { r } { I _ { X } ( Y ) = - \sum _ { i = 1 } ^ { n } \mu _ { i } ( X ) \ln \mu _ { i } ( Y ) + [ 1 - \mu _ { i } ( X ) ] \ln [ 1 - \mu _ { i } ( Y ) ] } \end{array}$ Then, the FRE between $\tilde { X }$ and $\tilde { Y }$ can be calculated as $I ( X , Y ) =$ $I _ { Y } ( X ) + I _ { X } ( Y )$ . Finally, the FRE coefficient between $\tilde { X }$ and $\tilde { Y }$ is calculated as
+
+$$
+I _ { e } ( X , Y ) = \frac { 1 } { N } \frac { I ( X ) + I ( Y ) } { I ( X , Y ) }
+$$
+
+where $0 \le I _ { e } ( X , Y ) = I _ { e } ( Y , X ) \le 1$ . The value of $I _ { e } ( X , Y )$ is equal to 1 if and only if $\tilde { X }$ is the same as $\tilde { Y }$ .
+
+As a result, the larger the value of $I _ { e }$ is, the higher similarity exists between $\tilde { X }$ and $\tilde { Y }$ .
+
+# C. Problem Description
+
+The notation used for problem description and algorithm introduction in this article is represented as follows.
+
+<table><tr><td>Notation</td><td>Description</td></tr><tr><td>F</td><td>Number of factories.</td></tr><tr><td>f</td><td>Index of factories,f∈{1,2,..,F}.</td></tr><tr><td>n</td><td>Number of jobs.</td></tr><tr><td>j</td><td>Index of jobs,j ∈{1,2,.,n}.</td></tr><tr><td>S</td><td>Number of stages.</td></tr><tr><td>k</td><td>Index of stages,k ∈{1,2,..·,s}.</td></tr><tr><td>mf,k</td><td>Number of machines for stage k in factory f.</td></tr><tr><td>i</td><td>Index of machines,i∈{1,2,.,mf,k}.</td></tr><tr><td>Pj</td><td>Fuzzy processing time of job j at stage k, P2</td></tr><tr><td>EPf,k,i</td><td>Energy consumption of machine i per unit time at stage k in factory f in processing mode.</td></tr><tr><td>EI</td><td>Energy consumption per unit time in idle mode.</td></tr><tr><td>D</td><td>Fuzzy due date,D= (D1,D²,D).</td></tr><tr><td></td><td>ECPf,k,i Fuzzy energy consumption of machine iin processing mode at</td></tr><tr><td>ECIf,k,i</td><td>stage k in factory f. Fuzzy energy consumption of machine i in idle mode at stage</td></tr><tr><td>Sjk</td><td>k in factory f. Fuzzy begin time of processing job j at stage k.</td></tr><tr><td>Cj，k</td><td>Fuzzy completion time of processing job j at stage k.</td></tr><tr><td>MS TEC</td><td>Fuzzy makespan.</td></tr><tr><td>Ad</td><td>Fuzzy total energy consumption.</td></tr><tr><td>xj,f</td><td>Delivery accuracy. Binary variable whose value equals to 1 when job j is assigned</td></tr><tr><td></td><td>to factory f or O otherwise.</td></tr><tr><td>Yj,f,k,i</td><td>Binary variable whose value equals to 1 when job j is assigned to machine iat stage k in factory f or O otherwise.</td></tr><tr><td></td><td>Binary variable whose value equals to1 when job j is processe</td></tr><tr><td>Zj,j&#x27;,f,k,i</td><td>before j&#x27;on machineiat stage k in factory forO otherwise.</td></tr></table>
+
+Generally, DHFSP means a group of $n$ jobs, each of which possesses $s$ stages, have to be completed by a set of machines, which distribute in $F$ different factories. Each job needs to be allotted to one of the factories before processing. As a result, DHFSP can be considered to consist of three subproblems, including factory allocation for each job, machine assignment in each factory, and processing sequence on each machine.
+
+![](images/15a5bb0375b74287b44fe53dd9b0cf7bc2939006e2efb8993a7a144165c03bba.jpg)
+Fig. 1. Fuzzy completion time and fuzzy due date.
+
+On account of the machine wear and the different situation of jobs in real-life manufacturing, the actual processing time may float around the reference value provided by the nameplate. Thus, the processing time can be described by a mathematical model of vague quantitative, namely, fuzzy processing time. Due to the fuzzy processing time, the makespan and total energy consumption cannot be represented as fixed numbers. Therefore, in fuzzy DHFSP, both the makespan and total energy consumption are TFNs, denoted as $\widetilde { M S }$ and $\widetilde { T E C }$ , respectively.
+
+According to the minimum value of makespan, the delivery time provided by costumers, and the maximum earliness allowed by product or storage, a schedule with the latest start time of processing can be obtained, which is capable of minimizing the occupation of machines while maximizing the delivery accuracy. However, in most of the real-life circumstances, both the due dates given by the costumers and the maximum earliness allowed are time horizons rather than exact dates. As a result, due dates can also be represented as TFNs. In this article, the delivery accuracy is calculated on the base of FRE coefficient between fuzzy makespan $\widetilde { M S }$ and fuzzy due date $\widetilde { D }$ . Since both $\widetilde { M S }$ and $\widetilde { T E C }$ are minimal optimization objectives, while a larger value of $I _ { e } ( M S , D )$ means better delivery, the value of $A _ { d }$ is calculated as $A _ { d } = $ $1 - I _ { e } ( M S , D )$ .
+
+For example, the $\widetilde { M S }$ and $\widetilde { D }$ of an instance are shown in Fig. 1. Each fuzzy set is sampled ten times with equal intervals in time domain, which are represented as red and yellow stars. Thus, the $x$ coordinate of the first sampled node of the fuzzy due date, shown as the far left red star, can be calculated as $( 1 3 5 - 1 2 0 / 1 1 ) + 1 2 0 = 1 2 1 . 3 6$ , while its $y$ coordinate is calculated as $( 1 / 1 3 0 - 1 2 0 ) \times ( 1 2 1 . 3 6 - 1 2 0 ) = 0 . 1 3 6$ . Thus, the $\mu _ { i } ( \cdot )$ value of the certain node is 0.136. Similarly, the $\mu _ { i } ( \cdot )$ value of its neighbor can be calculated as $( 1 / 1 3 0 - 1 2 0 ) \ \times$ $( 1 2 1 . 3 6 - 1 2 0 ) \times 2 = 0 . 2 7 2$ . Therefore, the FRE coefficient between these two fuzzy sets can be calculated as $I _ { e } ( M S , D ) =$ 0.9367. Then, the delivery accuracy is calculated as $A _ { d } \ =$ $1 - I _ { e } ( M S , D ) = 0 . 0 6 3 3$ .
+
+The mixed integer linear programming model for FDHFSP-OTD minimizing $\widetilde { M S } , \widetilde { T E C }$ , and $A _ { d }$ is formulated as follows:
+
+$$
+\begin{array} { r l r } {  { \operatorname* { m i n } \ \big ( \widetilde { M S } , \widetilde { T E C } , A _ { d } \big ) } } \\ & { } & { \mathrm { S u b j e c t ~ t o : ~ } \displaystyle \sum _ { f = 1 } ^ { F } x _ { j , f } = 1 \ \forall j } \\ & { } & { \displaystyle \sum _ { i = 1 } ^ { m _ { f , k } } y _ { j , f , k , i } = 1 \ \forall f , j , k } \\ & { } & { \widetilde { S } _ { j , 1 } \geq 0 \ \forall j } \end{array}
+$$
+
+$$
+\begin{array} { r l } & { \mathbb { E } _ { x } = - \frac { \lambda _ { 1 } } { \lambda _ { 2 } } + \frac { \lambda _ { 2 } } { \lambda _ { 3 } } \sum _ { j = 1 } ^ { N } \mu _ { j } } \\ & { \hat { \lambda } _ { 1 } = \lambda _ { 3 } \sum _ { i = 1 } ^ { N } \mu _ { i } } \\ & { + ( \lambda _ { 1 } ^ { 2 } - \lambda _ { 2 } ^ { 2 } ) \mu _ { i } } \\ & { + ( \lambda _ { 2 } ^ { 2 } - \lambda _ { 3 } ^ { 2 } ) \mu _ { j } } \\ & { \hat { \lambda } _ { 2 } = \lambda _ { 3 } ^ { 2 } + \frac { \lambda _ { 1 } } { \lambda _ { 3 } } \sum _ { j = 1 } ^ { N } 2 \lambda _ { 2 } + \lambda _ { 3 } ^ { 2 } - \lambda _ { 3 } ^ { 2 } } \\ & { \hat { \lambda } _ { 3 } ^ { 2 } \mu _ { j } + \lambda _ { 4 } ^ { 2 } \mu _ { j } + \lambda _ { 5 } ^ { 2 } - \lambda _ { 5 } ^ { 2 } } \\ & { \hat { \lambda } _ { 5 } ^ { 2 } - \lambda _ { 6 } ^ { 2 } \mu _ { j } + \lambda _ { 6 } ^ { 2 } \mu _ { j } } \\ & { + \frac { \lambda _ { 1 } } { \lambda _ { 2 } } \sum _ { j = 1 } ^ { N } 2 \mu _ { j } \nabla \mu _ { j } + \lambda _ { 6 } ^ { 2 } \mu _ { j } } \\ & { \hat { \lambda } _ { 6 } ^ { 2 } \mu _ { j } + \frac { \lambda _ { 1 } } { \lambda _ { 3 } } \sum _ { j = 1 } ^ { N } 2 \mu _ { j } } \\ & { \hat { \lambda } _ { 7 } ^ { 2 } \mu _ { j } } \\ & { \hat { \lambda } _ { 8 } ^ { 2 } \mu _ { j } } \\ & { + \frac { \lambda _ { 1 } } { \lambda _ { 2 } } \sum _ { j = 1 } ^ { N } 2 \mu _ { j } \hat { \lambda } _ { 2 } \hat { \lambda } _ { 3 } ^ { 2 } } \\ &   \end{array}
+$$
+
+where (4) demonstrates the three optimization objectives of this article, (11) ensures that each job can only be allotted to one factory, (5) assures that each job can only be processed by one machine for each stage, (6) limits the starting time of each job is later than time 0, (7) and (8) provide the description of fuzzy completion time and guarantee that the processing sequence of each job should follow its natural order, (9)–(11) ensure that the largest number of jobs being processed by each machine is one, (12) describes the calculation of fuzzy makespan, while the fuzzy total energy consumption is calculated via (13)–(15).
+
+# D. Lower Bounds
+
+Reference points are widely used in the calculation of evaluation metrics of multiobjective optimization algorithms, such as generational distance (GD), inverted generational distance (IGD), convergence metric, and hypervolume (HV). The presetting method of reference points plays a significant role in algorithm design. In this article, lower bounds of three objectives are combined and used as the reference point.
+
+According to the calculation of global makespan lower bounds on HFSP proposed in [47] and the mathematical proof of the connection between the lower bounds on DHFSP and HFSP presented in [44], the global fuzzy makespan lower bounds of FDHFSP,can be calculated as $\widetilde { L B } _ { M S } = ( \bar { L B } _ { M S } ^ { 1 } , \bar { L B _ { M S } ^ { 2 } } , \bar { L B _ { M S } ^ { 3 } } )$ $\widetilde { L B } _ { M S } = \operatorname* { m a x } \{ \widetilde { L B } ( 0 ) , \operatorname* { m a x } _ { k } \widetilde { L B } ( k ) \}$ $\widetilde { L B } ( 0 )$ is the longest total fuzzy processing time of each job. Besides, $\widetilde { L B } ( k )$ denotes the local fuzzy makespan lower bound of each stage $k$ , which is obtained via
+
+$$
+\widetilde { L B } ( k ) = \frac { 1 } { M ( k ) } \left[ \sum _ { y = 1 } ^ { M ( k ) } \widetilde { L S A } ( y , k ) + \sum _ { j = 1 } ^ { n } \widetilde { P } _ { j , k } + \sum _ { y = 1 } ^ { M ( k ) } \widetilde { R S A } ( y , k ) \right]
+$$
+
+where $M ( k )$ is the total number of available machines at stage $k$ in all factories. For each stage $k$ $, \widetilde { L S A } ( y , k )$ is the yth element in $\widetilde { L S A } ( k )$ , which denotes the $\widetilde { L S } ( j , k )$ values sorting in ascending order. $\widetilde { L S } ( j , k )$ is the sum of fuzzy processing times for job $j$ from stage 1 up through stage $( \dot { k } - 1 ) . \widetilde { R S A } ( y , k )$ is defined in the same manner and $\widetilde { R S } ( j , k )$ means the sum of fuzzy processing times for job $j$ starting from stage $( k + 1 )$ .
+
+The global lower bounds of $T E C$ , indicated as $\widetilde { T E C } \ =$ $( L B _ { T E C } ^ { 1 } , L B _ { T E C } ^ { 2 } , L B _ { T E C } ^ { 3 } )$ can be obtained by assigning each job to the certain machine with minimal energy consumption all over the factories for each stage while no energy consumption during the standby mode is taken into consideration.
+
+Ideally, the end product is delivered accurately and thus the lower bound of delivery accuracy is set as 0. Therefore, the reference point of FDHFSP can be represented as $[ L B _ { M S } ^ { 3 } , L B _ { T E C } ^ { 3 } , \dot { 0 } ]$
+
+# III. 3D-EDA/RL FOR FDHFSP-OTD
+
+The classical EDAs refer to stochastic optimization methods in which the evolutionary direction of the population is guided by constructing and analyzing probabilistic models of promising candidate solutions [48]. The 3-D probability matrix is capable of making an explicit connection between the traditional EDA and FDHFSP, while the inclusion of RL can dynamically adjust the direction of evolution dynamically. In this section, four vital components in the design of 3D-EDA/RL, including hybrid initialization, a 3-D probability matrix, RL-based biased decoding and local intensification, are presented in detail.
+
+# A. Solution Representation
+
+According to the description of FDHFSP-OTD, its solution should cover the allocation of factory for each job, the processing sequence of jobs in each factory, and the machine selection for each stage of each job. In this article, the permutation encoding method is adopted to represent the allocation of factory for each job and the processing sequence of jobs in each factory, while the machine selection is obtained during decoding operation, which is proposed in Section III-E. The solution of FDHFSP-OTD can be represented as $\left\{ { { n } _ { 1 } } , . ~ . ~ . ~ , { { n } _ { F } } , \pi _ { 1 } , . ~ . ~ . ~ , \pi _ { F } \right\}$ , where $n _ { f } , f \in$ $\{ 1 , 2 , \ldots , F \}$ denotes the number of jobs allocated to factory $f$ , while $\pi _ { f } , f \in \{ 1 , 2 , \ldots , F \}$ represents the processing sequence of jobs in factory $f$ .
+
+For example, a feasible solution of an instance with three factories and nine jobs can be represented as a set of numbers: $\textbf { 2 4 3 9 1 3 6 4 8 2 7 5 }$ , from which can be seen that job 9 and job 1 are processed in factory 1 sequentially, while job 3, job 6, job 4, and job 8 are assigned to factory 2 sequentially, and the first job processed in factory 3 is job 2, followed by job 7 and job 5.
+
+![](images/34de70c41ec2d365aaf139aa85d1ee6a99c1a3896403aeae846ddccc46aa4cd6.jpg)
+Fig. 2. Structure of 3-D probability matrix. (a) Whole 3-D version. (b) 2-D version of a certain factory.
+
+# B. Hybrid Initialization
+
+In the past few decades, the Nawaz–Enscore–Ham (NEH) heuristic proposed in [49] has been proven to be effective for solving FSPs, and its variants have been frequently used for solving DFSPs and DHFSPs recently [16], [17], [43], [44]. Therefore, the NEH heuristic is used as the basis of the two proposed initialization methods.
+
+A NEH heuristic with biased optimization (NEHBO) is designed to produce initial solutions with lower $\widetilde { M S }$ and $\widetilde { T E C }$ . First, insert each job in the initial job sequence, which is randomly generated, into all positions in all factories. Then, the $\widetilde { M S }$ and $\widetilde { T E C }$ of each insertion are calculated according to the biased decoding method. Finally, the insertion with the lowest $\widetilde { M S }$ and $\widetilde { T E C }$ is selected. Another NEH heuristic based on lower bounds (NEHLBs) aims at balancing the production pressure among different factories. For each job, the current lower bounds of each factory are calculated, and the certain one with the smallest value is chosen. Then, a possible position in a certain factory is randomly selected for the job.
+
+The whole population is divided into three equal parts, which are generated through NEHBO, NEHLB and random methods, respectively. The proposed hybrid initialization method is expected to balance the diversity and quality of the initial population.
+
+# C. Three-Dimensional Probability Matrix
+
+EDA has been used for solving different kinds of job-shop scheduling problems in the past few years [36], [37], [38]. However, the machine assignment and job sequence are usually represented by different multiple probability matrices, which easily cause loss of useful information related to better performed solutions. Therefore, a 3-D probability matrix is designed to describe the information supported by the solutions in this article.
+
+The structure of the proposed 3-D probability matrix is illustrated in Fig. 2 (a), in which both $x \cdot$ -axis and $y .$ -axis represent the jobs, while the $z$ -axis denotes the factories. Therefore, the $x y$ -plane is a square with a side length of $n$ , as shown in Fig. 2(b). Positions $( x _ { 0 } , y _ { 0 } , z _ { 0 } )$ in the 3-D probability matrix with $x _ { 0 } , y _ { 0 } \ \in \ \{ 1 , 2 , \ldots , n \} , x _ { 0 } \ \neq \ y _ { 0 }$ and $z _ { 0 } ~ \in ~ \{ 1 , 2 , \dotsc , F \}$ represent the priority of different jobs in the same factory, while positions $( x _ { 0 } , x _ { 0 } , z _ { 0 } )$ denote the probability of factory allocation of each job. To be specific, $P M ( 1 , 1 , z _ { 0 } )$ is the probability of job 1 being assigned to factory $z _ { 0 }$ , $P M ( 1 , 2 , z _ { 0 } )$ denotes the probability that both jobs 1 and 2 are assigned to factory $z _ { 0 }$ while job 1 is processed before job 2 at stage 1.
+
+Algorithm 1: Update Strategy of 3-D Probability Matrix
+
+<table><tr><td>Input: The set of non-dominated solutions E(g) of generation g； Output: The updated 3D probability matrix of the current</td></tr><tr><td>generation PMg. 1 fore=1,2,.,NE(NE is the size of E(g)) do</td><td></td></tr><tr><td>2</td><td>forf=1,2,.,Fdo</td></tr><tr><td>3</td><td>for jf=1,2,..,nf (nf is the number of jobs</td></tr><tr><td>4</td><td>assigned to factoryf) do</td></tr><tr><td>5</td><td>8(jf,jf,f) = 1; for jf=1,2,...,nf，jf≠ jf do</td></tr><tr><td>6</td><td>if job jf isprocessed before job jf then</td></tr><tr><td>7</td><td></td></tr><tr><td></td><td>8(f,jf,f)= 1；;</td></tr><tr><td>8 9</td><td>end</td></tr><tr><td>10</td><td>end end</td></tr><tr><td>11</td><td>end</td></tr><tr><td>12 end</td><td></td></tr><tr><td>13</td><td>Update the 3D population matrix PMg according to Eq.(18);</td></tr></table>
+
+In this article, the 3-D probability matrix $P M$ is updated according to the nondominated solutions in each generation, the main steps are represented in Algorithm 1. The initial value of $P M _ { 0 } ( x _ { j } , y _ { j ^ { \prime } } , f )$ in 3-D probability matrix is defined as (17), where $j , j ^ { \prime } \in \{ 1 , 2 , \ldots , N \}$ and $f \in \{ 1 , 2 , \ldots , F \}$
+
+$$
+P M _ { 0 } ( x _ { j } , y _ { j ^ { \prime } } , f ) = { \left\{ \begin{array} { l l } { 0 . 5 , { \mathrm { ~ i f ~ } } j \neq j ^ { \prime } } \\ { 1 , { \mathrm { ~ i f ~ } } j = j ^ { \prime } . } \end{array} \right. }
+$$
+
+A 3-D incremental matrix $\Theta _ { e }$ is obtained according to each elite individual $p o p _ { e }$ in $E ( g )$ , $e \in { 1 , 2 , \dots , N _ { E } }$ . The value of $\Theta _ { e } ( x _ { j } , y _ { j ^ { \prime } } , f )$ , where $j , j ^ { \prime } \in \{ 1 , 2 , \dots , n _ { F } \}$ and $j _ { 1 } \neq j _ { 2 }$ , is set as 1 if job $j$ is processed before $j ^ { \prime }$ in factory $f$ , and 0 otherwise, while the value of $\Theta _ { e } ( x _ { j } , y _ { j } , f )$ is set as 1 if job $j$ is allocated to factory $f$ .
+
+Then, the 3-D probability matrix is updated and normalized via (19) and (18), respectively
+
+$$
+\begin{array} { c } { P M _ { g } = \beta \times \frac { \sum _ { e = 1 } ^ { N _ { E } } \Theta _ { e } } { N _ { E } } + ( 1 - \beta ) \times P M _ { g - 1 } } \\ { P M _ { g } ( x , y , z ) = \left\{ \begin{array} { l l } { \frac { P M _ { g } ( x , y , z ) } { \sum _ { z = 1 } ^ { K } P M ( x , y , z ) } , \mathrm { ~ i f ~ } x = y } \\ { \frac { P M _ { g } ( x , y , z ) } { \sum _ { x = 1 } ^ { n } \sum _ { y = 1 } ^ { n } P M ( x , y , z ) } , \mathrm { ~ i f ~ } x \not = y . } \end{array} \right. } \end{array}
+$$
+
+# $D$ . Offspring Generation
+
+After the 3-D probability matrix is updated, offspring are generated by sampling from $P M$ according to roulette wheel selection. The main method is represented in Algorithm 2.
+
+The two main steps of the sampling operation are selecting the factory for each job, and sorting jobs in each factory. Specifically, an example is used to illustrate the main steps of offspring generation, which is shown in Fig. 3. When selecting the factory for each job $j .$ , the one with $\operatorname* { m a x } _ { f } P M ( j , j , f )$ is chosen. Then, the roulette wheel selection strategy is used to sequence jobs allocated to the same factory according to the value of $P M ( j , j ^ { \prime } , f )$ .
+
+# Algorithm 2: Sampling Strategy for Offspring Generation
+
+Input: The updated 3-D probability matrix $P M _ { g }$ , population size $N P$ ; Output: The offspring population. 1 for index $= 1$ , 2, · · · , NP do 2 for $j = 1 , 2 , \cdots , n$ do 3 The factory with $\operatorname* { m a x } _ { f } P M ( j , j , f )$ is selected; 4 end 5 for $f = 1 , 2 , \cdots , F \bullet$ do 6 Record the number of jobs in factory $f$ as $n _ { f }$ ; 7 for $i n d e x _ { f } = 1 , 2 , \cdots , n _ { f }$ do 8 Choose a job via roulette wheel selection strategy; 9 Remove the chosen job; 10 Normalize the processing priority value of the remaining jobs; 11 end 12 end 13 end
+
+![](images/455167321cd0e5b81fab6518c8a925f7367ff684fe9ddd01efba6b0ea215be67.jpg)
+
+![](images/2cd73f8c257936e5f8aeef556a2d1a5a57e68ded7628d2c8c5179ab299e83c1e.jpg)
+
+# Normalization of processing priority.
+
+1+0.8 =0.6 (1 +0.8)+ (0+0.6)+ (0.2 + 0.4)
+$P _ { 4 } = \frac { 0 + 0 . 6 } { ( 1 + 0 . 8 ) + ( 0 + 0 . 6 ) + ( 0 . 2 + 0 . 4 ) } = 0 . 2$ 0+0.6 2 0.2 +0.4
+$P _ { s } = \frac { 0 . 2 + 0 . 4 } { ( 1 + 0 . 8 ) + ( 0 + 0 . 6 ) + ( 0 . 2 + 0 . 4 ) } = 0 . 2 $
+
+# Job 2 is chosen via Roulette wheel selection method
+
+Algorithm 3: Basic Biased Decoding
+
+<table><tr><td rowspan=4 colspan=1>job2job4job5</td><td></td><td></td><td></td></tr><tr><td rowspan=1 colspan=1>0.4</td><td rowspan=1 colspan=1>1</td><td rowspan=1 colspan=1>0.8</td></tr><tr><td rowspan=1 colspan=1>0</td><td rowspan=1 colspan=1>艾0.09</td><td rowspan=1 colspan=1>0.6</td></tr><tr><td rowspan=1 colspan=1>0.2</td><td rowspan=1 colspan=1>0.4</td><td rowspan=1 colspan=1>0.23</td></tr></table>
+
+![](images/dc6b3ab32a451761c65198358c259a4a3d249971ba67f3114463de684616c187.jpg)
+Fig. 3. Main steps of offsprings generating.
+
+# E. RL-Based Biased Decoding
+
+Given the factory assignment and job sequence, the decoding operation is needed to obtain the complete schedule, thus the quality of solution highly depends on the design of decoding strategies. In this article, an importance vector $\mathbf { W } =$ $[ w _ { 1 } , w _ { 2 } ]$ , where $w _ { 1 } + w _ { 2 } = 1$ , is used in the decoding strategy to balance the optimization of $\widetilde { M S }$ and $\widetilde { T E C }$ .
+
+Input: A feasible solution $\{ N _ { 1 } , \ldots , N _ { F }$ , $\overline { { \Pi _ { 1 } , \ldots , \Pi _ { F } } } \}$ , the importance vector $[ w _ { 1 } , w _ { 2 } ]$ ; Output: A complete schedule of the solution. 1 for $\bar { f } = 1 , 2 , \cdots , F$ do 2 Record the number of jobs assigned to factory $f$ as $n _ { f }$ ; 3 for $k = 1 , 2 , \cdots , s$ do 4 for $j _ { f } = 1 , 2 , \cdots , n _ { f }$ do 5 Assign job $j _ { f }$ to the last of all available machines; 6 Calculate the fuzzy completion time and fuzzy energy consumption of each machine; 7 if rand $\leq w _ { 1 }$ then 8 The certain machine with the minimum completion time is selected; 9 else 10 The certain machine with the minimum energy consumption is selected; 11 end 12 end 13 Rerank the jobs according to their completion time of stage $k$ ; 14 end 15 end
+
+1) Basic Biased Decoding: The main method of the basic biased decoding strategy is described in Algorithm 3. For each stage, the job is first assigned to the last position of every available machine. Next, the value of fuzzy completion time and fuzzy energy consumption are calculated. Then, the certain machine with the minimum completion time or the minimum energy consumption is chosen via roulette wheel selection mechanism according to the value of w.
+
+2) Self-Adaptive Strategy Based on RL: The value of $w _ { 1 }$ and $w _ { 2 }$ has a great influence on the evolutionary direction, thus impacting the quality of solutions. An importance vector with fixed value may guide the population toward a monotonous evolutionary direction, hence the algorithm is more likely to be trapped in the local optimum. Therefore, an importance vector with the ability of adjusting numeric value according to the status of the evolutionary process is expected. In order to address the issues above, a self-adaptive strategy based on RL is designed for importance vectors.
+
+Model: In RL, the agent selects an action $A _ { g }$ based on the current state $S _ { g }$ in generation $g$ first. Then, the importance vector updates according to the chosen action and is utilized in the next generation $g + 1$ . Next, the state changes into $S _ { g + 1 }$ after evolving over generation $g + 1$ , a reward $R _ { g }$ is calculated according to changes of evolutionary state and given to the agent. Finally, the $Q$ -table is updated as $Q ( S _ { g } , A _ { g } ) =$ $Q ( S _ { g } , A _ { g } ) + \alpha \times [ R _ { g } + \gamma \cdot \operatorname * { m a x } _ { a } Q ( S _ { g + 1 } , a ) - Q ( S _ { g } , A _ { g } ) ] .$ , where $\alpha$ and $\gamma$ denote learning rate and discount factor, respectively [50].
+
+State: In this article, the evolutionary rates of $\widetilde { M S }$ and $\widetilde { T E C }$ , denoted as $\Delta _ { M S }$ and $\Delta _ { T E C }$ , along with the HV indicator, are employed to represent the state. The evolutionary rate $\Delta _ { o b j }$ reflects the numerical change of the objective between two adjacent generations, which can be calculated as
+
+$$
+\Delta _ { o b j } = \frac { \sum _ { p = 1 } ^ { N P } o b j _ { p } ^ { 3 } ( g ) - \sum _ { p = 1 } ^ { N P } o b j _ { p } ^ { 3 } ( g - 1 ) } { \sum _ { p = 1 } ^ { N P } o b j _ { p } ^ { 3 } ( g - 1 ) }
+$$
+
+Algorithm 4: Local Intensification
+
+<table><tr><td>non-dominated sorting; fore=1,2,.,NE do</td><td>Input: The current population Pop,population size NP; Output: A new population PopNew. Select all the non-dominated solutions from Pop through</td></tr><tr><td>3 4 5 6</td><td>Select the factory fc with the maximum completion time; Select the factory fe with the minimum completion time; Randomly select a job jc from factory fc and remove it; Insert job jc into all possible positions in factory fe;</td></tr><tr><td>7 8 9 10</td><td>for each insertion do Calculate the value of objectives via biased decoding mechanism; end Select the best one as a neighbour;</td></tr></table>
+
+where $o b j _ { p } ^ { 3 } ( g )$ denotes $M S _ { p } ^ { 3 }$ or $T E C _ { p } ^ { 3 }$ of the pth individual in generation $g$ , while $\underline { { o b j _ { p } ^ { 3 } ( g - 1 ) } }$ is obtained from generation $( g - 1 )$ . Since both $\widetilde { M S }$ and $\widetilde { T E C }$ are minimal objectives, $\Delta _ { M S }$ and $\Delta { } _ { T E C }$ are expected to be positive numbers.
+
+By comparing $\operatorname { H V } ( g )$ and $\mathrm { H V } ( g \textrm { -- } 1 )$ , $\Delta _ { M S }$ and $\Delta _ { T E C }$ $\operatorname* { m i n } ( \Delta _ { M S } , \Delta _ { T E C } )$ and 0, a total of eight different combinations can be achieved, including the following.
+
+1) $\mathrm { H V } ( g ) \leq \mathrm { H V } ( g - 1 )$ , $\Delta _ { M S } \leq \Delta _ { T E C }$ , $\Delta _ { M S } < 0$ .
+2) $\mathrm { H V } ( g ) \leq \mathrm { H V } ( g - 1 )$ , $0 \leq \Delta _ { M S } \leq \Delta _ { T E C } .$ .
+3) $\mathrm { H V } ( g ) \leq \mathrm { H V } ( g - 1 )$ , $\Delta _ { M S } > \Delta _ { T E C }$ , 	TEC < 0.
+4) $\mathrm { H V } ( g ) \leq \mathrm { H V } ( g - 1 )$ , $\Delta _ { M S } > \Delta _ { T E C } \geq 0$ .
+5) $\mathrm { H V } ( g ) > \mathrm { H V } ( g - 1 )$ , $\Delta _ { M S } \leq \Delta _ { T E C }$ , $\Delta _ { M S } < 0$ .
+6) $\mathrm { H V } ( g ) > \mathrm { H V } ( g - 1 )$ , $0 \leq \Delta _ { M S } \leq \Delta _ { T E C }$ .
+7) $\mathrm { H V } ( g ) > \mathrm { H V } ( g - 1 )$ , $\Delta _ { M S } > \Delta _ { T E C }$ , $\Delta _ { T E C } < 0$ .
+8) $\mathrm { H V } ( g ) > \mathrm { H V } ( g - 1 )$ , $\Delta _ { M S } > \Delta _ { T E C } \geq 0$ .
+
+The above comparing results are regarded as states of $Q \mathrm { . }$ - learning.
+
+Action: Four actions are designed for importance vector $\mathbf { W } =$ $[ w _ { 1 } , w _ { 2 } ] .$ , including: 1) increase the value of $w _ { 1 } ; 2 )$ ) increase the value of $w _ { 2 } ; 3 )$ ) keep both $w _ { 1 }$ and $w _ { 2 }$ unchanged; and 4) regenerate w as [0.5, 0.5].
+
+Reward: Taking the characteristics of multiobjective optimization problem into consideration, the reward is set as 5 if $\mathrm { H V } ( g ) > \mathrm { H V } ( g - 1 )$ and 0 otherwise.
+
+# F. Local Intensification
+
+To further enhance the quality of solutions, a local intensification is designed and carried out on nondominated individuals at the end of each generation. The main method of local intensification is described in Algorithm 4.
+
+For each nondominated individual, the factories with the maximum and minimum completion time are first selected, denoted as critical factory $f _ { c }$ and the easiest factory $f _ { e }$ , respectively. Next, a job assigned to $f _ { c }$ is chosen randomly, which is then inserted into all possible positions in $f _ { e }$ . After that, the biased decoding strategy is conducted on each insertion and the best one is kept as a neighbor. Finally, a total of $N P$ best individuals are selected from the union of the current population and neighbors.
+
+![](images/a78337cc21ff1ebe8f4b1bb8a194e22bdd34f3dd7eac4f07e1c925a9287d0b54.jpg)
+Fig. 4. Framework of 3D-EDA/RL for FDHFSP-OTD.
+
+# G. Framework of 3D-EDA/RL
+
+The framework of 3D-EDA/RL is illustrated in Fig. 4. A 3-D probability matrix is employed in the EDA to take full advantage of the scheduling information carried by elite solutions, and a self-adaptive biased decoding mechanism is designed to adjust the direction of evolution on the basis of the exploration and learning abilities of RL. Moreover, problemspecific strategies, including hybrid initialization, updating of the probability matrix, and local intensification, are implemented in a cooperative method. The performance of such a properly designed algorithm in solving FDHFSP-OTD is highly expected.
+
+# H. Computational Complexity Analysis
+
+According to Fig. 4, the main steps of each generation in the proposed 3D-EDA/RL consist of updating the probability matrix, generating offspring, RL-based biased decoding method and local intensification, which are considered to analyze the computational complexity.
+
+As shown in Algorithm 1, the computational complexity of probability matrix updating is $O ( N _ { E } \times F \times n _ { f } ^ { 2 } )$ , where $N _ { E }$ denotes the number of nondominated solutions, $F$ is the number of factories, and $n _ { f }$ represents the job assigned to factory $f$ . According to Algorithm 2, the sampling strategy of offspring generation mainly consists of selecting a factory for each job, and decide the job sequence in each factory. The computational complexity of factory selecting is $O ( N P \times$ $n$ ), while job sequencing has a computational complexity of $O ( F \times n _ { f } )$ , where $N P$ denotes the population size and $n$ is the number of jobs. Since the number of jobs assigned to each factory $n _ { f }$ is smaller than total number of jobs $n$ , and the population size in this article is set much larger than factory number in this article, the computational complexity of the offspring generation can be recorded as $O ( N P \times n )$ . As shown in Algorithm 3, the computational complexity of RLbased biased decoding method is $O ( F \times s \times n _ { f } )$ , in which $s$ is the number of stages. Similarly, according to Algorithm 4, the computational complexity of local intensification can be calculated as $O ( N _ { E } \times n _ { i } \times F \times s \times n _ { f } )$ , where $n _ { i }$ is the number of jobs in factory $f _ { e }$ , and $f _ { e } < n$ since each factory has at least one job. Therefore, the overall computational complexity of the proposed LTCSO/D is $O ( N _ { E } \times n _ { i } \times F \times s \times n _ { f } )$ ).
+
+# IV. NUMERICAL RESULTS AND COMPARISONS
+
+# A. Experimental Settings
+
+In order to test the performance of 3D-EDA/RL on solving FDHFSP-OTD, the following instances are generated and used. In this article, the scale of an instance is controlled by $F$ , $n$ , and $m$ . In order to generate practical instances, $F$ is chosen from {3, 4, 5}, $n$ is from {30, 50, 80} and $s$ is from {3, 4, 5}. For each combination of $F$ , $n$ and $s , \ 1 0$ test instances are generated. Thus, a total of $3 \times 3 \times 3 \times 1 0 = 2 7 0$ instances with 27 different scales are used. Furthermore, the fuzzification as follows is utilized to generate fuzzy processing time. For each TFN, $P _ { j , k } ^ { 2 }$ is evenly sampled from instances provided Then the numerical range of P1j,k a in [44] and [24], which are designed for energy-aware DHFSP. nd P3 can be obtained as (21) and (22). The number of $m _ { f , k }$ is randomly taken from $\{ 1 , 2 , 3 , 4 , 5 \}$ , while the power consumption of the processing mode is randomly sampled from $\{ 5 , 6 , 7 , 8 , 9 , 1 0 \}$ and the power consumption of the idle mode is set as 1
+
+$$
+\begin{array} { r l } & { P _ { j , k } ^ { 1 } \in \left\{ \begin{array} { l l } { \bigg ( 0 , \frac { P _ { j , k } ^ { 2 } } { 2 } \bigg ) , } & { \mathrm { i f ~ } P _ { j , k } ^ { 2 } \leq 1 2 } \\ { \bigg ( P _ { j , k } ^ { 2 } - 6 , P _ { j , k } ^ { 2 } \bigg ) , } & { \mathrm { o t h e r w i s e } } \end{array} \right. } \\ & { P _ { j , k } ^ { 3 } \in \left\{ \begin{array} { l l } { \bigg ( P _ { j , k } ^ { 2 } , \frac { 3 } { 2 } P _ { j , k } ^ { 2 } \bigg ) , } & { \mathrm { i f ~ } P _ { j , k } ^ { 2 } \leq 1 2 } \\ { \bigg ( P _ { j , k } ^ { 2 } , P _ { j , k } ^ { 2 } + 6 \bigg ) , \mathrm { o t h e r w i s e } . } \end{array} \right. } \end{array}
+$$
+
+All the compared algorithms are set to stop when the maximum running time is up to $( 0 . 1 \times F \times n \times m )$ seconds. All algorithms are implemented through MATLAB2021b and conducted on the same computer with 12th Gen Intel Core i7-12700K, 3.61 GHz, 32-GB RAM, and Windows $1 0 ~ \mathrm { O S }$ . In order to evaluate the performance of each algorithm, three commonly used metrics, including HV [51], $C$ metric (CM) [52] and GD [53], are utilized. When calculating HV and GD, all solutions are first normalized, with the combination of the minimum value of each objective as the lower bound, and the combination of the maximum value of each objective as the upper bound.
+
+# B. Parameter Setting
+
+Four important parameters are included in the proposed 3-D-EDA/RL: 1) weight factor in updating the probability matrix $( \beta ) ; 2 )$ learning rate in $Q$ -learning $( \alpha ) ; 3 )$ deteriorating factor in $Q$ -learning $( \gamma )$ ; and 4) probability of exploration in $\epsilon$ -greedy selection strategy $( \epsilon )$ . The design of experiments (DOE) [54] is employed to investigate the effects of these parameters on 3D-EDA/RL and determine the most effective combination.
+
+TABLE I ORTHOGONAL ARRAYS AND HVS
+
+<table><tr><td rowspan="3">Experiment Number</td><td colspan="4">Factor Level</td><td rowspan="3">HV</td></tr><tr><td>β</td><td>α</td><td>Y</td><td>E</td></tr><tr><td>1</td><td>1</td><td>1</td><td>1</td><td>1</td><td>0.8549</td></tr><tr><td>2</td><td>1</td><td>2</td><td>2</td><td>2</td><td>0.8523</td></tr><tr><td>3</td><td>1</td><td>3</td><td>3</td><td>3</td><td>0.8553</td></tr><tr><td>4</td><td>1</td><td>4</td><td>4</td><td>4</td><td>0.8535</td></tr><tr><td>5</td><td>2</td><td>1</td><td>2</td><td>3</td><td>0.8523</td></tr><tr><td>6</td><td>2</td><td>2</td><td>1</td><td>4</td><td>0.8546</td></tr><tr><td>7</td><td>2</td><td>3</td><td>4</td><td>1</td><td>0.8537</td></tr><tr><td>8</td><td>2</td><td>4</td><td>3</td><td>2</td><td>0.8547</td></tr><tr><td>9</td><td>3</td><td>1</td><td>3</td><td>4</td><td>0.8573</td></tr><tr><td>10</td><td>3</td><td>2</td><td>4</td><td>3</td><td>0.8532</td></tr><tr><td>11</td><td>3</td><td>3</td><td>1</td><td>2</td><td>0.8538</td></tr><tr><td>12</td><td>3</td><td>4</td><td>2</td><td>1</td><td>0.8553</td></tr><tr><td>13</td><td>4</td><td>1</td><td>4</td><td>2</td><td>0.8594</td></tr><tr><td>14</td><td>4</td><td>2</td><td>3</td><td>1</td><td>0.8588</td></tr><tr><td>15</td><td>4</td><td>3</td><td>2</td><td>4</td><td>0.8590</td></tr><tr><td>16</td><td>4</td><td>4</td><td>1</td><td>3</td><td>0.8600</td></tr></table>
+
+TABLE II AVERAGE HVS AND THE RANK OF PARAMETERS
+
+<table><tr><td>Level</td><td>β</td><td>α</td><td>Y</td><td>E</td></tr><tr><td>1</td><td>0.8540</td><td>0.8560</td><td>0.8558</td><td>0.8557</td></tr><tr><td>2</td><td>0.8538</td><td>0.8547</td><td>0.8547</td><td>0.8551</td></tr><tr><td>3</td><td>0.8549</td><td>0.8554</td><td>0.8565</td><td>0.8552</td></tr><tr><td>4</td><td>0.8593</td><td>0.8559</td><td>0.8549</td><td>0.8561</td></tr><tr><td>Delta</td><td>0.0055</td><td>0.0013</td><td>0.0018</td><td>0.0010</td></tr><tr><td>Rank</td><td>1</td><td>3</td><td>2</td><td>4</td></tr></table>
+
+Four levels are set for each parameter, more precisely, $\beta ~ \in ~ \{ 0 . 7 , 0 . 7 5 , 0 . 8 , 0 . 8 5 \}$ , $\alpha ~ \in ~ \{ 0 . 1 , 0 . 1 5 , 0 . 2 , 0 . 2 5 \}$ , $\gamma \in$ {0.8, 0.85, 0.9, 0.95}, and $\epsilon \in \{ 0 . 8 , 0 . 8 5 , 0 . 9 , 0 . 9 5 \}$ . Therefore, according to the orthogonal array $L _ { 1 6 } ( 4 ^ { 4 } )$ , 16 different parameter combinations of $( \beta , \alpha , \gamma , \epsilon )$ are tested on a total of 27 instances, which consists of every combination of $F , n .$ , and $s$ . For each instance, 3D-EDA/RL with each combination runs ten times independently, and Table I provides the average value of HV.
+
+For each level of each parameter, the average HV is calculated and the certain level with the largest HV value is chosen. The average HVs and the rank of the parameters are shown in Table II, in which Delta denotes the difference between the largest and the smallest HVs of each parameter, and a larger Delta means a more significant effect of a certain parameter has on the algorithm. Meanwhile, the trends of factor levels trend are illustrated in Fig. 5.
+
+It is obvious that $\beta$ has the greatest influence on the performance of 3D-EDA/RL, followed by $\gamma$ , $\alpha$ and $\epsilon . ~ \beta$ denotes the proportion that $P M$ learns from the elite individuals when updating, therefore a small value of $\beta$ may lead to a loss of information. $\gamma$ determines the importance of future rewards, and a small value of it causes more consideration about the immediate reward, which may result in local optimal solutions. $\alpha$ is the learning rate in $Q$ -learning, and the $Q$ -table will updates slowly with a low value of learning rate; therefore more iterations are needed. $\epsilon$ is used to balance exploration and exploitation when choosing an action for the current state according to $Q$ -values. A low $\epsilon$ means that the agent has more chances to explore during the exploitation and needs more time to find the optimal solution. Considering to the results of the DOE given in Table II, the values of the parameters are set as $\beta = 0 . 8 5$ , $\alpha = 0 . 1$ , $\gamma = 0 . 9$ , and $\epsilon = 0 . 9 5$ .
+
+![](images/548f3b0805ff14ebab430e3050780b8005007ea7f7e2c23257b3f90e3363abbd.jpg)
+Fig. 5. Trends of factor levels.
+
+![](images/d144731f62a681e62838b23515c6363720e806b360579195c09a7f0bf213dd86.jpg)
+Fig. 6. Boxplots of $C$ Metric of 3D-EDA/RL, 3D-EDA/RL-Ran, 3D-EDAnRL and 3D-EDA/RL-nLI.
+
+# C. Effect of Algorithm Designs
+
+To investigate the effectiveness of the problem-specific operations in 3D-EDA/RL, including hybrid initialization, RLbased biased decoding and local intensification, the proposed algorithm is compared to its variants 3D-EDA/RL-Ran, 3D-EDA-nRL and 3D-EDA/RL-nLI, respectively. For each instance, each algorithm runs 10 times independently, which provides ten groups of $C M$ values. The $p$ -value of the sign test with a $9 5 \%$ confidence level is calculated via the signtest function according to ten groups of $C M$ values on each instance, and then averaged for each scale, in purpose to analyze the differences between the two compared algorithms.
+
+The initial population in 3D-EDA/RL-Ran is all generated randomly without heuristic methods. The first-in-first-out decoding rule is used in 3D-EDA-nRL instead of the RLbased biased decoding method, while the local intensification part is absent in 3D-EDA/RL-nLI. The boxplots of CM values obtained by 3D-EDA/RL and its variants are shown in Fig. 6, from which it can be seen that 3D-EDA/RL outperforms 3D-EDA/RL-Ran, 3D-EDA-nRL and 3D-EDA/RL-nLI. Therefore, it can be concluded that the hybrid initialization considerably enhances the quality of the initial population. The RL-based biased decoding method can efficiently support 3D-EDA/RL by adjusting the importance vector, while the proposed local intensification operator has a significant influence on enhancing the performance of 3D-EDA/RL.
+
+<table><tr><td>TABLE III CM VALUES OF 3D-EDA/RL AND ITS VARIANTS ON INSTANCES WITH DIFFERENT f G = C(3D-EDA/RL,3D-EDA/RL-RAN), = C(3D-EDA/RL-RAN,3D-EDA/RL), 8 = C(3D-EDA/RL,3D-EDA-NRL), = C(3D-EDA-NRL,3D-EDA/RL),</td></tr></table>
+
+TABLE IV CM VALUES OF 3D-EDA/RL AND ITS VARIANTS ON INSTANCES WITH DIFFERENT n AND s
+
+<table><tr><td>f</td><td>C1</td><td>C</td><td>p</td><td>C</td><td>%</td><td>p</td><td>C3</td><td>%</td><td>p</td></tr><tr><td>3</td><td>0.63</td><td>0.17</td><td>0.02</td><td>0.67</td><td>0.12</td><td>0.00</td><td>0.92</td><td>0.03</td><td>0.00</td></tr><tr><td>4</td><td>0.54</td><td>0.23</td><td>0.02</td><td>0.64</td><td>0.15</td><td>0.02</td><td>0.95</td><td>0.02</td><td>0.00</td></tr><tr><td>5</td><td>0.64</td><td>0.19</td><td>0.00</td><td>0.68</td><td>0.15</td><td>0.02</td><td>0.96</td><td>0.02</td><td>0.00</td></tr></table>
+
+<table><tr><td>ns</td><td></td><td>C1</td><td>C</td><td>p</td><td>C</td><td>C</td><td>p</td><td>C3</td><td>C</td><td>p</td></tr><tr><td rowspan="3">305</td><td>4</td><td>0.54</td><td>0.25</td><td>0.02</td><td>0.56</td><td>0.22</td><td>0.02</td><td>0.92</td><td>0.03</td><td>0.00</td></tr><tr><td></td><td>0.53</td><td>0.27</td><td>0.02</td><td>0.55</td><td>0.29</td><td>0.00</td><td>0.88</td><td>0.05</td><td>0.00</td></tr><tr><td>6</td><td>0.57</td><td>0.23</td><td>0.02</td><td>0.56</td><td>0.24</td><td>0.00</td><td>0.93</td><td>0.02</td><td>0.00</td></tr><tr><td rowspan="3">505</td><td>4</td><td>0.60</td><td>0.18</td><td>0.02</td><td>0.63</td><td>0.12</td><td>0.02</td><td>0.96</td><td>0.01</td><td>0.00</td></tr><tr><td></td><td>0.58</td><td>0.20</td><td>0.02</td><td>0.67</td><td>0.13</td><td>0.00</td><td>0.93</td><td>0.03</td><td>0.00</td></tr><tr><td>6</td><td>0.61</td><td>0.18</td><td>0.00</td><td>0.70</td><td>0.11</td><td>0.02</td><td>0.96</td><td>0.01</td><td>0.00</td></tr><tr><td rowspan="3">805</td><td>4</td><td>0.62</td><td>0.15</td><td>0.00</td><td>0.72</td><td>0.07</td><td>0.02</td><td>0.98</td><td>0.00</td><td>0.00</td></tr><tr><td></td><td>0.64</td><td>0.16</td><td>0.00</td><td>0.77</td><td>0.04</td><td>0.02</td><td>0.93</td><td>0.02</td><td>0.00</td></tr><tr><td></td><td>60.70</td><td>0.14</td><td>0.02</td><td>0.81</td><td>0.04</td><td>0.02</td><td>0.98</td><td>0.01</td><td>0.00</td></tr></table>
+
+The average CM values of the instances with the same value $f$ are shown in Table III, while the effectiveness of each strategy is verified from the perspective of jobs and states in Table IV. It is obvious that despite different numbers of distributed factories and different scales of orders, $C ( 3 \mathrm { D } \mathrm { - }$ EDA/RL, 3D-EDA-nRL), C(3D-EDA/RL, 3D-EDA/RL-nLI) and C(3D-EDA/RL, 3D-EDA/RL-nLI) are larger than $C ( 3 \mathrm { D } \mathrm { - }$ EDA/RL-Ran, 3D-EDA/RL), C(3D-EDA-nRL, 3D-EDA/RL), and C(3D-EDA/RL-nLI, 3D-EDA/RL), which suggests that most of the nondominated solutions obtained by 3D-EDA/RL are better than those provided by its variants. Moreover, the $p$ -values are all smaller than 0.05, which proves that all the strategies can significantly improve the ability of the algorithm for scheduling FDHFSP with different scales of orders and different distributions.
+
+# D. Comparisons to Other Algorithms
+
+To the best of our knowledge, there is currently no research on FDHFSP-OTD. Therefore, two state-of-the-art algorithms, i.e., the DCMA [23] and BCMA [18], and two classical multiobjective optimization algorithms, including the NSGA-II [55] and MOEA/D [56], are used for comparison. DCMA
+
+![](images/463738b18d07ef825403a57f44b7f0aafacca12422489b6c6c9a01c90cb7f6ee.jpg)
+Fig. 7. Comparisons Results Between 3D-EDA/RL and NSGA-II, MOEA/D, BCMA, DCMA. (a) Boxplots of CM. (b) Boxplots of HV and GD.
+
+TABLE V CM VALUES OF 3D-EDA/RL AND NSGA-II, MOEA/D,
+$C _ { 4 } = C ( 3 \mathrm { D - E D A } / \mathrm { R L } , \mathrm { N S G A - I I } )$ BCMA AND DCMA ON INSTANCES WITH DIFFERENT , $C _ { \varDelta } ^ { \prime } = C ( \mathrm { N S G A  – I I } , \mathrm { 3 D – E D A } / \mathrm { R L } )$ $f$ ,
+$C _ { 5 } = C ( 3 \mathrm { D } { \cdot } \mathrm { E D A } / \mathrm { R L } , \mathrm { M O E A } / \mathrm { D } )$ , $C _ { 5 } ^ { \prime } = C$ (MOEA/D,3D-EDA/RL), $C _ { 6 } = C ( 3 \mathrm { D } { \cdot } \mathrm { E D A } / \mathrm { R L } , \mathrm { B C M A } )$ , $C _ { 6 } ^ { \mathrm { \gamma } } = C ( \mathrm { B C M A } , 3 \mathrm { D - E D A } / \mathrm { R L } ) ,$ C7 = C(3D-EDA/RL,DCMA), C7 = C(DCMA,3D-EDA/RL)
+
+<table><tr><td></td><td>fC</td><td>C</td><td>p</td><td>C5</td><td>C</td><td>p</td><td>C6</td><td>C</td><td>p</td><td>C7</td><td>C</td><td>p</td></tr><tr><td>3</td><td>0.69</td><td>0.08</td><td>0.02</td><td>0.77</td><td>0.04</td><td>0.00</td><td>0.75</td><td>0.01</td><td>0.00</td><td>0.98</td><td>0.00</td><td>0.00</td></tr><tr><td>4</td><td>0.72</td><td>0.09</td><td>0.00</td><td>0.81</td><td>0.05</td><td>0.00</td><td>0.78</td><td>0.01</td><td>0.00</td><td>0.98</td><td>0.00 0.00</td><td></td></tr><tr><td>5</td><td>0.68</td><td>0.13</td><td>0.02</td><td>0.80</td><td>0.05</td><td>0.00</td><td>0.82</td><td>0.02</td><td>0.00</td><td>0.99</td><td>0.00</td><td>0.00</td></tr></table>
+
+was proposed in 2022 for DHDFSP, while BCMA was proposed in 2021 for DHFSP, both of which are designed for similar problems and thus can be implemented to solve FDHFSP-OTD with minor adjustments. Parameters in all algorithms are set as suggested in the corresponding references.
+
+First, the $C$ metric is calculated and analyzed to evaluate the performances of all the algorithms, and a nonparametric test is carried out to determine whether significant differences exist between different algorithms, in which the confidence level is set as $9 5 \%$ . Fig. 7(a) provides the boxplots of all $C M$ values. It is noticeable that $C ( 3 \mathrm { D - E D A / R L }$ , NSGA-II), $C ( 3 \mathrm { D - E D A / R L }$ , MOEA/D), C(3D-EDA/RL, BCMA), and $C ( 3 \mathrm { D - E D A / R L }$ , DCMA) are much larger than $C ( \mathrm { N S G A } { - } \mathrm { I I }$ , 3D-EDA/RL), $C ( \mathrm { M O E A / D }$ , 3D-EDA/RL), C(BCMA, 3D-EDA/RL), and $C \mathrm { { ( D C M A } }$ , 3D-EDA/RL), which indicates that the the quality of nondominated solutions obtained by 3D-EDA/RL are higher than those of the other algorithms.
+
+Next, the ability of all algorithms for scheduling the FDHFSP with different dispersion and scales of orders is analyzed. The average CM values of the instances with the same value $f$ are shown in Table $\mathrm { v }$ and Table VI provides the average CM values of algorithms on instances of different order sizes. Obviously, 3D-EDA/RL achieves higher $C M$ value while the $p$ values are all lower than 0.05 at the same time. The results demonstrate that 3D-EDA/RL performs better when solving FDHFSP-OTD no matter the dispersion and size of order, especially on large-scaled instances.
+
+TABLE VI CM VALUES OF 3D-EDA/RL AND NSGA-II, MOEA/D, BCMA AND DCMA ON INSTANCES WITH DIFFERENT n AND s
+
+<table><tr><td>ns</td><td></td><td>C4</td><td>C</td><td></td><td>C5</td><td>C</td><td>p</td><td>C6</td><td>%</td><td>p</td><td>C7</td><td>C</td><td></td></tr><tr><td rowspan="3"></td><td></td><td></td><td></td><td>p 0.17 0.00</td><td>0.75</td><td>0.07</td><td>0.00</td><td>0.79</td><td></td><td>0.00 0.02</td><td>0.98</td><td>0.000.00</td><td>p</td></tr><tr><td></td><td>40.63 30 5 0.56</td><td>0.20 0.02</td><td></td><td>0.68</td><td>0.09</td><td>0.00</td><td>0.68</td><td>0.05</td><td>0.00</td><td>0.95</td><td>0.00</td><td>0.00</td></tr><tr><td>6 0.61</td><td></td><td>0.19</td><td></td><td>0.67</td><td>0.10</td><td>0.00</td><td>0.79</td><td>0.02</td><td>0.00</td><td>0.99</td><td>0.00</td><td></td></tr><tr><td rowspan="4"></td><td></td><td></td><td></td><td>0.02</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td>0.00</td></tr><tr><td></td><td>40.74</td><td>0.07</td><td>0.00</td><td>0.83</td><td>0.02</td><td>0.00</td><td>0.83</td><td>0.01</td><td>0.00</td><td>0.99</td><td>0.00</td><td>0.00</td></tr><tr><td>505 0.64</td><td></td><td>0.09</td><td>0.00</td><td>0.75</td><td>0.05</td><td>0.00</td><td>0.72</td><td>0.01</td><td>0.00</td><td>0.98</td><td>0.00 0.00</td><td></td></tr><tr><td>60.73</td><td></td><td>0.07</td><td>0.00</td><td>0.79</td><td>0.05</td><td>0.00</td><td>0.87</td><td>0.01</td><td>0.00</td><td>0.99</td><td>0.00</td><td>0.00</td></tr><tr><td rowspan="2"></td><td>40.81</td><td></td><td>0.02</td><td>0.02</td><td>0.90</td><td>0.01</td><td>0.00</td><td>0.85</td><td>0.00</td><td>0.00</td><td>0.99</td><td>0.00 0.00</td><td></td></tr><tr><td>80 5 0.72</td><td></td><td>0.04 0.02</td><td></td><td>0.85</td><td>0.02</td><td>0.00</td><td>0.66</td><td>0.00</td><td>0.00</td><td>0.96</td><td>0.000.00</td><td></td></tr><tr><td></td><td>6 0.83</td><td></td><td>0.02</td><td>0.02</td><td>0.90</td><td>0.01</td><td>0.00</td><td>0.86</td><td>0.00</td><td>0.00</td><td>0.99</td><td>0.000.00</td><td></td></tr></table>
+
+TABLE VII HV AND GD VALUES OF 3D-EDA/RL, NSGA-II, MOEA/D, BCMA AND DCMA ON INSTANCES WITH DIFFERENT $f$
+
+<table><tr><td>Metrics f</td><td>3D-EDA/RL</td><td></td><td>NSGA-II</td><td>MOEA/D</td><td>BCMA</td><td>DCMA</td></tr><tr><td rowspan="3">HV</td><td>3</td><td>0.94</td><td>0.81</td><td>0.77</td><td>0.65</td><td>0.61</td></tr><tr><td>4</td><td>0.95</td><td>0.84</td><td>0.78</td><td>0.66</td><td>0.61</td></tr><tr><td>5</td><td>0.95</td><td>0.88</td><td>0.82</td><td>0.69</td><td>0.63</td></tr><tr><td rowspan="3">GD</td><td>3</td><td>0.10</td><td>0.23</td><td>0.17</td><td>0.30</td><td>0.33</td></tr><tr><td>4</td><td>0.09</td><td>0.21</td><td>0.15</td><td>0.30</td><td>0.32</td></tr><tr><td>5</td><td>0.08</td><td>0.17</td><td>0.12</td><td>0.28</td><td>0.31</td></tr></table>
+
+Then, the HV and GD values are used to evaluate the performance of each algorithm. For each instance, the objective values are normalized with the largest value and the lowest value obtained by all the algorithms as higher bounds and lower bounds, respectively. Fig. 7(b) illustrates the boxplots of two evaluation indicators on all instances, which suggests that 3D-EDA/RL results in higher HV and lower GD on all scales of instances.
+
+Furthermore, the performance of the algorithms from the perspective of the dispersion of factories and the scale of orders are shown in Tables VII and VIII. It is obvious that 3D-EDA/RL has a much better performance than the other four algorithms, regardless of the dispersion of the factories and the scales of the orders.
+
+The Pareto set approximations obtained by five algorithms on an instance with three factories, 50 jobs, and four stages are illustrated in Fig. 8(a), while nondominated solutions on instance with five factories, 30 jobs, and four stages are shown in Fig. 8(b). It can be observed that the distribution of Pareto set approximations achieved by 3D-EDA/RL are more even than the other ones, which proves the ability of 3D-EDA/RL in shortening the processing time, reducing total energy consumption and maintaining the customer satisfaction.
+
+Comparing with the existing algorithms mentioned above, the superiority of the proposed 3D-EDA/RL is significant and steady, which is mainly due to the following features and novelties. First, two heuristics based on the NEH are used to generate the initial population, which enhances the quality and diversity of the population. Next, a 3-D probability matrix is designed to describe the elite solutions without losing too much useful information, while the other four algorithms handle the machine assignment and job sequencing separately. Then, the RL-based decoding method can efficiently adjust the importance vector to maintain a balance between the evolution of different objectives. Finally, the local intensification is able to obtain better solutions around the nondominated solutions, which further improves the performance of the proposed algorithm. Therefore, the results and analysis above lead to the conclusion that 3D-EDA/RL provides solutions with shorter makespan, higher delivery accuracy, and lower energy consumption for FDHFSP-OTD.
+
+TABLE VIII HV AND GD VALUES OF 3D-EDA/RL, NSGA-II, MOEA/D, BCMA AND DCMA ON INSTANCES WITH DIFFERENT n AND s
+
+<table><tr><td>Metrics</td><td>n S</td><td>3D-EDA/RL</td><td>NSGA-II</td><td>MOEA/D</td><td>BCMA DCMA</td></tr><tr><td rowspan="9">HV</td><td></td><td>4</td><td>0.94</td><td>0.84</td><td>0.78 0.65</td></tr><tr><td>305</td><td>0.93</td><td>0.87</td><td>0.82</td><td>0.63 0.66 0.58</td></tr><tr><td>6</td><td>0.92</td><td>0.89</td><td>0.84</td><td>0.67 0.64</td></tr><tr><td></td><td>4 0.95</td><td>0.84</td><td>0.79</td><td>0.68 0.63</td></tr><tr><td>505</td><td>0.95</td><td>0.84</td><td>0.78</td><td>0.66 0.58</td></tr><tr><td>6</td><td>0.95</td><td>0.87</td><td>0.82</td><td>0.68 0.62</td></tr><tr><td>4</td><td>0.96</td><td>0.82</td><td>0.76</td><td>0.69 0.63</td></tr><tr><td>80</td><td>0.96</td><td>0.80</td><td>0.74</td><td>0.63 0.57</td></tr><tr><td>6</td><td>0.96</td><td>0.85</td><td>0.80</td><td>0.69 0.64</td></tr><tr><td rowspan="8">GD</td><td></td><td>0.11</td><td></td><td></td><td>0.31</td></tr><tr><td>4 305</td><td></td><td>0.22</td><td>0.16</td><td>0.30</td></tr><tr><td>6</td><td>0.11</td><td>0.20</td><td>0.14</td><td>0.30 0.35</td></tr><tr><td>4</td><td>0.11</td><td>0.19</td><td>0.14</td><td>0.31 0.31</td></tr><tr><td>5</td><td>0.08</td><td>0.20</td><td>0.15 0.29</td><td>0.29</td></tr><tr><td>50</td><td>0.09</td><td>0.21</td><td>0.15 0.28</td><td>0.34</td></tr><tr><td>6</td><td>0.08</td><td>0.19</td><td>0.12</td><td>0.30 0.32</td></tr><tr><td>4</td><td>0.08</td><td>0.20</td><td>0.15</td><td>0.29 0.30</td></tr><tr><td>805 6</td><td></td><td>0.09 0.07</td><td>0.24 0.18</td><td>0.17 0.30 0.12 0.28</td><td>0.35 0.31</td></tr></table>
+
+![](images/7ebd65637a66c789ae2173c0250d86f4fc020a29d6947902a7d54fae1bed247c.jpg)
+Fig. 8. Distribution of nondominated solutions obtained by 3D-EDA/RL, NSGA-II, MOEA/D, BCMA and DCMA. (a) Instance with 3 factories, 50 jobs and 4 stages. (b) Instance with 5 factories, 30 jobs and 4 stages.
+
+addition, objectives with higher complexity and more practical significance can be considered in the proposed algorithm, including different due dates for each job, time-of-use electricity costs, and transportation costs. However, when facing other kinds of manufacturing methods, such as no-idle or no-wait scheduling problems, scheduling problems with lot streaming or heterogeneous factories, the mathematical model proposed in this article is no longer suitable and needs modification. Furthermore, it is worth developing the integration of traditional evolutionary algorithms with machine learning techniques and applying them to solve practical engineering issues.
+
+# V. CONCLUSION AND FUTURE WORK
+
+This article aims to solve the fuzzy distributed hybrid flow-shop scheduling problem, regarding the makespan, total energy consumption, and delivery accuracy as optimization objectives, by designing a 3-D EDA based on RL. The effects of important parameters on the proposed algorithm are analyzed, and the effects of each problem-specific strategy are verified through experiments and tests. Comprehensive comparisons and analysis demonstrate that the 3D-EDA/RL is able to achieve superior performance on all the instances, especially on large-scale instances. Therefore, it can be concluded that the cooperation of well-designed strategies and the EDA is effective for solving scheduling problems with high complexity, while the embedding of RL can further enhance the ability to search for better solutions.
+
+In the future, the 3D-EDA/RL can be expanded to address distributed scheduling problems with constraints such as type-2 fuzzy processing time, sequence-dependent setup time, and limited buffers, by adding corresponding constraints. In
+
+#

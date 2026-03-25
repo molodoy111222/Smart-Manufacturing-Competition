@@ -1,4 +1,9 @@
-oth $T _ { O , 1 }$ and $T _ { O , 2 }$ , thus strengthenκı, , , ,ing the finite-time convergence effect. Therefore, in terms of the convergence speed, a smaller $\ell _ { \iota , O }$ and a larger √ $\kappa _ { \iota , O , 2 }$ are preferable. Since $\operatorname { t a n h } ( 1 ) ~ \approx ~ 0 . 7 6 1 5$ and $\sqrt { 2 } \approx 1 . 4 1 4 2$ , . .the upper bounds of the convergence time can be further simplified as $T _ { O , 1 } \leq 1 . 8 5 7 1 \times [ V ( \bar { 0 } ) ] ^ { ( 1 - \ell _ { 2 , O } ) / 2 } / \left[ { K _ { \iota , O , 2 } \left( 1 - \ell _ { \iota , O } \right) } \right]$ and $T _ { O , 2 } \leq 1 . 4 1 4 2 \left[ V \left( T _ { O , 1 } \right) \right] ^ { 1 / 2 } / \left[ \kappa _ { \iota , O , 2 } \left( 1 + \bar { \ell _ { \iota , O } } \right) \iota \right]$ .
+# A. Experimental Settings
 
-![](images/2b9594bcba9e0ad1cd079228d90de21cc9732db46ae4bd67c136d97ea8030483.jpg)
-Fig. 1. The overall structure diagram.
+Extensive experiments are conducted on the PFSPNet_NEH for solving the PFSP to verify the efficiency and effectiveness. The PFSPNet is implemented by python 3.7, and the improvement strategy is implemented by MATLAB 2018b. The experiments are run on Intel Core i7 CPU / 2.8GHz PC and a single GPU (Nvidia Tesla 2080Ti).
+
+During the training process of the PFSPNet, each epoch randomly generates 38400 instances, where the number of jobs $n$ is 50 and the number of machines $m$ is a random integer between [2, 20]. The processing times are random numbers with uniform distribution between 0 and 1. The model is trained offline for 200 hours. To test the algorithm, 24000 instances are randomly generated, where $m \in \{ 5 , 6 , 7 , 1 0 , 1 5 , 2 0 \}$ and $n \in \{ 5 0 , 1 0 0 , 1 5 0 , 2 0 0 \}$ m 5, 6, 7, 10, 15, 2. Thus, there are 24 scales of $n \times m$ n 50, 100, 150, 200 n mFor each scale, it randomly generates 1000 instances with the processing times uniformly distributed between 0 and 1. In addition, the Taillard benchmarks [55] for the PFSP are used to test the algorithm. The relative percentage deviation $( R P D )$ is used as the evaluation metric of the algorithm, as shown in equation (15), where $C _ { m a x } ^ { * }$ is the best $C _ { m a x }$ obtained by Cma all compared algorithms and $C _ { \mathrm { m a x } } ^ { a l g }$ is the $C _ { m a x }$ obtained by algorithm .
+
+$$
+R P D = \left( C _ { \operatorname* { m a x } } ^ { a l g } - C _ { \operatorname* { m a x } } ^ { * } \right) / C _ { \operatorname* { m a x } } ^ { * } \times 1 0 0
+$$

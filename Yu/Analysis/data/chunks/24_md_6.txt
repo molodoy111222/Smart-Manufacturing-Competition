@@ -1,0 +1,11 @@
+# A. Fuzzy Set
+
+Fuzzy set is a mathematical model of vague quantitative data, also known as an extension and gross oversimplification of classical sets [45]. Generally, a fuzzy set $\bar { \tilde { A } }$ can be represented mathematically as $\tilde { A } \ = \{ ( x , \mu _ { \tilde { A } } ) | x \in U \}$ , where $\mu _ { \tilde { A } } ( x )$ is the degree of membership of $x$ in $\tilde { A }$ . Triangular fuzzy numbers (TFN) are widely used to represent uncertain or incomplete information in decision-making and expert systems [46], represented by a triplet $\tilde { A } = ( a _ { 1 } , \tilde { a } _ { 2 } , a _ { 3 } )$ , where $a _ { 1 }$ and $a _ { 3 }$ denote the minimal and maximal value of x, $a _ { 2 }$ is the most likely value of $x$ .
+
+Let $\tilde { A } = \stackrel { \cdot } { ( { a _ { 1 } } , { a _ { 2 } } , { a _ { 3 } } ) }$ and $\tilde { B } = ( b _ { 1 } , b _ { 2 } , b _ { 3 } )$ be two TFNs. According to $\tilde { A } \pm \tilde { B } = ( a _ { 1 } \pm b _ { 1 } , a _ { 2 } \pm b _ { 2 } , a _ { 3 } \pm b _ { 3 } )$ , the sum and difference of them are also TFNs. Besides, the relationship between $\tilde { A }$ and $\tilde { B }$ can be considered as $\tilde { A } > \tilde { B }$ if either of the following three conditions is met, where $c _ { 1 } ( \tilde { A } ) = ( a _ { 1 } + 2 \times$ $a _ { 2 } + a _ { 3 } ) / 4$ , $c _ { 2 } ( \tilde { A } ) = a _ { 2 }$ and $c _ { 3 } ( \tilde { A } ) = a _ { 3 } - a _ { 1 }$ .
+
+1) Condition 1: $c _ { 1 } ( { \tilde { A } } ) > c _ { 1 } ( { \tilde { B } } )$ .
+2) Condition 2: $c _ { 1 } ( { \tilde { A } } ) = c _ { 1 } ( { \tilde { B } } )$ and $c _ { 2 } ( \tilde { A } ) > c _ { 2 } ( \tilde { B } )$ .
+3) Condition 3: $c _ { 1 } ( \tilde { A } ) = c _ { 1 } ( \tilde { B } )$ and $c _ { 2 } ( \tilde { A } ) \ = \ c _ { 2 } ( \tilde { B } )$ and $c _ { 3 } ( \tilde { A } ) > c _ { 3 } ( \tilde { B } )$ .
+
+In this article, the fuzzy processing time is represented as TFN. With the basis above, the relationship between fuzzy makespan obtained by different scheduling plans can be determined through comparison.

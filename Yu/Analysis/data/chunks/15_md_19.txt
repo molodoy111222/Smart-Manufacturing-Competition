@@ -1,31 +1,13 @@
-# B. Dynamic controller
-
-The objective of this section is to evaluate in real time the external disturbances and the parametric uncertainties of the system in order to compensate them. The designed controller generates a control torque input $\tau$ able to conduct the actual vehicle with real-time velocity $\upsilon$ to converge to the virtual velocity $\upsilon _ { c }$ already developed by the outer loop, To ensure the velocity tracking error converges to zero, it is regulated as follows: $e _ { \upsilon } ( t ) = \upsilon _ { c } ( t ) - \upsilon ( t )$
-
-The appropriate control input $\tau$ is given as follows:
+on the length of the input sequence. Because the number of operations in the factory varies from time to time, it is impractical to use a fixed-length vocabulary for the output sequence. Therefore, we employ a pointer layer at the end of the decoder and use it to output variablelength solutions. The pointer network layer is also based on a self-attention mechanism, but it only computes the compatibility $u _ { i } ^ { \mathcal { C } }$ of the query with partial keys. Following Bello et al. [15] and Kool et al. [16], we scale the result within $[ - A , A ]$ using tanh
 
 $$
-\tau = M \dot { \upsilon } _ { c } + C \big ( \upsilon \big ) \upsilon _ { c } + D \big ( \upsilon \big ) \upsilon + K _ { p } e _ { \upsilon } - \hat { \tau } _ { d }
+\begin{array} { r } { u _ { i } ^ { \mathcal { C } } = \left\{ \begin{array} { l l } { A \cdot \left( \frac { \mathcal { C } _ { t } ^ { T } k _ { i } } { \sqrt { d _ { k } } } \right) , } & { \mathrm { i f } o _ { i } \in \ O _ { C } } \\ { - \infty , } & { \mathrm { e l s e } } \end{array} \right. . } \end{array}
 $$
 
-Where $K _ { p } > 0$ is a diagonal positive definite matrix,
-
-Using the property 4, the Eq. (23) can be written as follows:
+Here, $k _ { i }$ is the feature vector of an operation that is obtained from the last decoder layer. In the pointer layer, a pointer mask is used to guarantee the feasibility of solutions. Only the operations in the candidate set $O _ { C }$ are exposed, and the others are masked by setting their compatibility value to $- \infty$ . The $u _ { i } ^ { \mathcal { C } }$ can be seen as unnormalized log-probabilities (logits) and can be used as pointers to the input elements. A Softmax is calculated to estimate the final output probability
 
 $$
-\tau = Y ( \nu , \upsilon _ { c } , \dot { \upsilon } _ { c } ) \ \hat { \Theta } + K e _ { \upsilon } - \ \hat { \tau } _ { d }
+p _ { i } = p _ { \theta } \left( \pi _ { t } = o _ { i } \vert \pi _ { 1 : t - 1 } , X ; \theta \right) = \frac { e ^ { u _ { i } ^ { c } } } { \sum _ { j = 1 } ^ { n } e ^ { u _ { j } ^ { c } } } .
 $$
 
-Where $\hat { \Theta } \in \mathfrak { R } ^ { 9 \times 1 }$ represents the estimated vector of the parameter uncertainties of the USV, and is given by:
-
-$$
-\Theta = \left[ m _ { 1 1 } \quad m _ { 2 2 } \quad m _ { 2 3 } \quad m _ { 3 3 } \quad d _ { 1 1 } \quad d _ { 2 2 } \quad d _ { 2 3 } \quad d _ { 3 2 } \quad d _ { 3 3 } \right] ^ { T }
-$$
-
-$Y \left( \nu , \nu _ { { c } } , \dot { \nu } _ { { c } } \right) \in \mathfrak { R } ^ { 3 \times 9 }$ is the dynamic regressor matrix. The terms of the regressor matrix are calculated as following : $Y _ { i \textit { j } } = \frac { \partial Y _ { i } } { \partial \theta _ { \boldsymbol { J } } }$
-
-$$
-Y _ { i } = \sum _ { j = 1 } ^ { 3 } \textit { \textbf { m } } _ { i j } \cdot \frac { \partial \textit { \textbf { \textit { v } } _ { c \textit { j } } } } { \partial t } + \sum _ { j = 1 } ^ { 3 } \textit { \textbf { c } } _ { i j } \cdot \textit { \textbf { \textit { v } } _ { c \textit { j } } } + \sum _ { j = 1 } ^ { 3 } \textit { \textbf { d } } _ { i j } . \textit { \textbf { \textit { v } } _ { c \textit { j } } }
-$$
-
-The dynamic behavior of the closed loop system is giv
+In the offline learning phase, the agent selects actions (feasible operations) by sampling according to probability $p _ { i }$ , thus ensuring the diversity of experiences. In the online optimization phase, the action with the highest $p _ { i }$ is selected and the corresponding operation is added to the solution sequence, thus ensuring the quality of the solution.

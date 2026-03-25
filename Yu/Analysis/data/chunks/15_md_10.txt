@@ -1,31 +1,7 @@
-duced by actuators or control mechanisms.
-
-$\begin{array} { r l } { \boldsymbol { \tau } _ { d } = \left[ \boldsymbol { d } _ { \boldsymbol { u } } ^ { } \quad \boldsymbol { d } _ { \boldsymbol { \nu } } ^ { } \quad \boldsymbol { d } _ { \boldsymbol { r } } ^ { } \right] ^ { T } \in \Re ^ { n \times 1 } } \end{array}$ is the vector that characterizes external disturbance forces and moments within the same coordinate system.
-
-The dynamic model of the fully actuated USV fulfills the following properties:
-
-Property 1: The inertia matrix is described as symmetric, positive-definite, and non-singular.
-
-Furthermore, it satisfies the following inequality.
+i _ { 1 : t - 1 } , X ; \theta )$ of selecting candidate operation $o _ { j h }$ . The conditional probability $p \theta$ is computed by a deep neural network (DNN) with parameter $\theta$ . The probability of obtaining a solution $\pi$ can be estimated by the probability chain rule
 
 $$
-m _ { \operatorname* { m i n } } \left\| \zeta \right\| ^ { 2 } \leq \zeta ^ { T } M \zeta \leq m _ { \operatorname* { m a x } } \left\| \zeta \right\| ^ { 2 } ; \forall \xi \in \mathfrak { R } ^ { n \times 1 }
+p \left( \pi | X ; \theta \right) = \prod _ { t = 1 } ^ { m } p _ { \theta } \left( \pi _ { t } | \pi _ { 1 : t - 1 } , X ; \theta \right) .
 $$
 
-Where mmin and mmax are known positive scalar constants.
-
-Property 2: $\dot { M } - 2 C ( \upsilon )$ is antisymmetric and fulfills the subsequent equation:
-
-$$
-X ^ { T } \left( { \dot { M } } \ - 2 C ( \upsilon ) \right) X = 0 ; \ \forall X \in \ \mathfrak { R } ^ { n \times 1 }
-$$
-
-Property 3: The hydrodynamic damping matrix $D ( \upsilon )$ is asymmetrical and strictly positive.
-
-Property 4: In order to create a robust adaptive control scheme to modeling errors, it is essential to express the dynamics of the system in a linear manner, using the dynamic formulation of the regressor as presented in the following equation:
-
-$$
-M \dot { \boldsymbol { \upsilon } } + C \big ( \boldsymbol { \upsilon } \big ) \boldsymbol { \upsilon } + D \big ( \boldsymbol { \upsilon } \big ) \boldsymbol { \upsilon } = \boldsymbol { Y } \big ( \boldsymbol { \upsilon } , \dot { \boldsymbol { \upsilon } } \big ) \Theta
-$$
-
-Where $\Theta \in \Re ^ { p \times 1 }$ represents the vector of uncertain parameters associated with a system. It includes properties such as mass, moment of inertia, friction coefficients, and other characteristics of the system. $Y \left( \upsilon , \dot { \upsilon } \right) \in \Re ^ { n \times p }$ is the dynamic regressor matrix. The variable $\operatorname { \prime p } ^ { \phantom { \prime } }$ signi
+Essentially, the role of the DGERD transformer is to construct a functional mapping from operation characteristics to a process order.

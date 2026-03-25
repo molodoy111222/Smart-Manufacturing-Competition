@@ -1,0 +1,22 @@
+# B. OPTIMIZATION OF FJSSP USING ENHANCED GENETIC ALGORITHM
+
+One of the optimization algorithms utilized in this study is based on a genetic algorithm. An effective GA for the flexible job-shop scheduling problem was developed, as detailed in [69], and has been used as a foundation for this work. In this paper, the conventional GA has been enhanced to maximize the utility of machines in each production line of the factory.
+
+The algorithm is an enhanced genetic based algorithm such that each chromosome is a feasible solution. If all the solutions in the initial population in a GA are feasible solutions, it can significantly improve the performance of the algorithm in the following ways:
+
+1) Faster Convergence
+• By starting with a population of feasible solutions, the algorithm avoids the need to search for feasible solutions in the initial steps. This allows the GA to focus solely on improving the quality of solutions instead of spending resources discarding or repairing infeasible ones.
+• As a result, the convergence toward the optimal or near-optimal solution is faster.
+2) Reduced Computational Overhead
+• In many problems, evaluating and repairing infeasible solutions (e.g., constraint violations) can be computationally expensive.
+• Ensuring an entirely feasible initial population eliminates the need for such repairs or constraint-checking mechanisms at the beginning, reducing computational cost.
+3) Improved Search Efficiency
+• A feasible population ensures that the search space explored by the GA is limited to regions where solutions are valid.
+4) Better Quality Offspring
+• Crossover and mutation operators are more likely to produce feasible offspring when the parent solutions are feasible.
+• Without the need to handle infeasibility, the selection, crossover, and mutation operations focus entirely on improving fitness values.
+5) Avoidance of Premature Convergence Due to Infeasibility
+• If the initial population contains too many infeasible solutions, the GA may prematurely converge to suboptimal solutions that are feasible.
+• Starting with only feasible solutions reduces this risk, ensuring a more robust search process.
+
+In the enhanced GA, the employed chromo

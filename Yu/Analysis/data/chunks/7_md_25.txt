@@ -1,12 +1,12 @@
-$K _ { i 1 } =$ diag ([0.8,0.8,0.8]), $K _ { i 2 } = d i a g ( [ 6 0 , 6 0 , 6 0 ] )$ ， $L _ { i 1 } =$ $d i a g ( [ 0 . 6 , 0 . 6 , 0 . 6 ] )$ ， $L _ { i 2 } = d i a g ( [ 1 . 2 , 1 . 2 , 1 . 2 ] )$
+# 5 CONCLUSION AND FUTURE WORK
 
-![](images/b4917301e88f1df381842814d86f26746beb2489a605cf64048b3cec5008b9ba.jpg)
-Fig.1.Information flow among the leader and the followers
+This paper delves into the effectiveness of DRL in optimizing the JSSP through a custom-built DES. Through experimentation and analysis, our findings confirm that the DRL agent possesses the capacity to learn and adapt within various job shop settings, leading to notable improvements in KPIs. Such outcomes highlight DRL’s potential as an innovative substitute for traditional PDRs, especially in navigating the complexities presented by dynamic JSSP environments. This investigation enhances the wider comprehension of DRL’s utility in combinatorial optimization tasks. Practically, applying DRL in conjunction with DES to address JSSP presents significant implications for sectors that benefit from adaptable and dynamic scheduling approaches.
 
-![](images/93a734da2b840d0cd1107dee196a9fd9490ac7ce7a7a7c220b80813c16ca9374.jpg)
-Fig.2.Disturbances and their estimation
+The experimental results present a strong indication of DRL’s capability to refine complex scheduling processes. By capitalizing on DRL’s inherent ability to derive insights from interactions within a DES, the
 
-![](images/92c5363e22020c98eb03d39c2062dc860fceaadabc4578fd51bfc335eb6fcea5.jpg)
-Fig.3. The formation trajectory
+![](images/91e87f19b0708f277d6909c3e772af8186f0680311b207a786329bc0e5a368a4.jpg)
+Figure 2: Evolution of Makespan.
 
-Fig.2. shows the estimation results of unknown environmental disturbances. Fig. 3 shows the motion trajectory of the formation system, from which the controller proposed in this paper can be seen. Under the action of the controller, the MSVs can form a formation to follow the circular trajectory motion of the virtual leader and mainly maintain the de-sired relative position to realize the formation tracking control.
+DRL agent managed to exhibit enhancements in certain KPIs. Nevertheless, while the advantages seem promising, this approach encounters several hurdles. A notable challenge is the extensive computational resources and time necessary for the DRL agent’s training, which escalates with the complexity of the scheduling environment. Additionally, the efficacy of the scheduling solution is substantially influenced by the design of the reward function, state representation, and the DRL model’s structure. Another vital issue is ensuring that the agent generalizes well across varied job shop setups without overfitting to particular cases, requiring meticulous adjustment and validation.
+
+In summary, exploring DRL as a solution to the JSSP offers invaluable perspectives on the potential of AI-driven methodologies to redefine conventional scheduling practices. The adaptability, learning capability, and the possibility to discover innovative scheduling strategies underscore DRL as a formidable tool in scheduling optimization. However, overcoming the challenges associated with training intric

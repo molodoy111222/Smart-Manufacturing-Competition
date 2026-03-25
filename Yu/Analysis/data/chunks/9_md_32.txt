@@ -1,15 +1,11 @@
-ergence rate.
+# B. DEFINITION OF ACTION SPACE
 
-Remark 4: To realize the desired control performance in the simulations, firstly, parameters $p _ { 1 } , \ p _ { 2 }$ and $p _ { 3 }$ should be carefully selected to avoid the singularity issue. The gains $\mu _ { 1 , i } , \mu _ { 2 , i } , \mu _ { 3 , i }$ and $\mu _ { 4 , i }$ are selected to guarantee the convergence speed of formation errors. Specifically, larger values of $\mu _ { 1 , i } , \mu _ { 2 , i } , \mu _ { 3 , i }$ and $\mu _ { 4 , i }$ can improve the convergence rates but may also amplify the amplitudes of control input signals. For the DFxTEO and FxTISMDO, appropriate selections of $\Gamma _ { i }$ and $\kappa _ { d o , i }$ are critical to balancing estimation accuracy and mitigating chattering phenomena. Additionally, since the control performance depends on all parameters collectively, a systematic tuning approach is essential rather than adjusting parameters individually.
+The definition of actions is crucial in DRL, as it directly affects the performance of the DQN. The action of the DA involves selecting a job from the pool of unassigned jobs and allocating it to an appropriate factory. The priority of unassigned jobs is based on their delivery time and processing time, and specific job processing time are considered to assess processing capability and guide selection. From these considerations, six composite dispatching rules have been formulated to establish the DA’s action space:
 
-![](images/df2eac119df9fa5d21a1e3242a1bdff94ec235a1bce76e6ac823a5db84b8e929.jpg)
-FIGURE 8. Velocity estimates of the DFxTEOs.
+DA Assigning Rule 1: Select the job with the earliest due date and assign it to the factory with the lowest total processing time.
 
-![](images/05d96d9a4d7bd95aa981b3d5281af750c5e6e966f5f89de6ea93ce747fe6fe6a.jpg)
-FIGURE 9. The FxTNTSM surfaces under the control law $\tau _ { j }$ .
+DA Assigning Rule 2: Select the job with the earliest due date and assign it to the factory that currently has the fewest jobs.
 
-![](images/3b9e400af89052e640196894c2eca48b47344a6b5b63c74fa4eeb13453c40b9d.jpg)
-FIGURE 10. Compound disturbance estimation errors of four follower ASVs.
+TABLE 6. The Mean value of tardiness by DQN and compared rules when DDT $\mathbf { \eta } = \mathbf { 0 . 5 }$
 
-![](images/18ae644625c9a78aa90e615566a9e0248b6e74fa8e1b62a55d35edb0c1d33943.jpg)
-FIGURE 11. Control inputs of four follower ASVs.
+<table><tr><td rowspan=1 colspan=1>Eave</td><td rowspan=1 colspan=1>m</td><td rowspan=1 colspan=1>f</td><td rowspan=1 colspan=1>Nadd</td><td rowspan=1 colspan=1>DQN</td><td rowspan=1 colspan=1>Rule1</td><td rowspan=1 colspan=1>Rule2</td><td rowspan=1 colspan=1>Rule3</td><td rowspan=1 colspan=1>Rule4</td><td rowspan=1 colspan=1>Rule5</td><td rowspan=1 colspan=1>Random</td></tr><tr><td rowspan=15 colspan=1>50</td><td rowspan=3 colspan=1>10</td><td rowspan=1 colspan=1>3</td><td rowspan=1 colspan=1>50</td><td rowspan=1 colspan=1>6009.504</td><td rowspan=1 colspan=1>6367.047</td><td rowspan=1 colspan=1>6181.675</td><td rowspan=1 colspan=1>6538.158</td><td rowspan=1 colspan=1>8789.809</td><td rowspan=1 colspan=1>6475.939</td><td rowspan=1 colspan=1>16188.79</td></tr><tr><td rowspan=1 colspan=1>4</td><td rowspan=1 colspan=1>100</td><td rowspan=1 colspan=1>21030.7</td><td rowspan=1 colspan=1>23209.51</td><td rowspan=1 colspan=1>21449.07</td><td rowspan=1 colspan=1>21371.58</td><td rowspan=1 colspan=1>29784.2</td><td rowspan=1 colspan=1>21374.6</td><td rowspan=1 colspan=1>50733.1</td></tr><tr><td rowspan=1 colspan=1>5</td><td rowspan=1 colspan=1>200</td><td rowspan=1 colspan=1>70669.26</td><td rowspan=1 colspan=1>70282.01</td><td rowspan=1 colspan=1>71733.62</

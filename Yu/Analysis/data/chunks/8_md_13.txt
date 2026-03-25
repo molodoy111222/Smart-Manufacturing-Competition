@@ -1,26 +1,9 @@
-( \cos ( \varphi ) \mathrm { s i n } ( \theta ) \mathrm { c o s } ( \psi ) + \mathrm { s i n } ( \varphi ) \mathrm { s i n } ( \psi ) ) } \\ { \qquad + \ddot { x } _ { d a } + \frac { d _ { x } } { m _ { a } } } \\ { \ddot { e } _ { y a } = - \frac { U _ { 1 } } { m _ { a } } ( \cos ( \varphi ) \mathrm { s i n } ( \theta ) \mathrm { s i n } ( \psi ) - \mathrm { s i n } ( \varphi ) \mathrm { c o s } ( \psi ) ) } \\ { \qquad + \ddot { y } _ { d a } + \frac { d _ { y } } { m _ { a } } } \end{array} \right.
-$$
+# B. MAIN CONTRIBUTION
 
-Let $u _ { f 1 } , u _ { f 2 }$ be virtual control inputs for $\mathbf { X }$ -axis and y-axis, respectively, the system state expression can be obtained as
+This paper introduces a resilient DT framework leveraging knowledge graph concepts to visually represent an industrial factory, depicting components as interconnected nodes and edges. Key contributions include:
 
-$$
-\left\{ \begin{array} { l l } { \ddot { x } _ { a } = u _ { f 1 } + d _ { x } } \\ { \ddot { y } _ { a } = u _ { f 2 } + d _ { y } } \end{array} \right.
-$$
+1) Integration of a DT with the Job Shop Scheduling (JSS) system within a knowledge graph formalism, enhancing understanding of factory operational dynamics.
+2) Proposal of an optimized scheduling plan derived from a Genetic algorithm and a Grey Wolf algorithm, focusing on achieving optimal makespan and minimizing energy consumption. The job shop scheduling problem is addressed using an enhanced genetic algorithm to minimize makespan, and energy consumption is optimized to provide a comprehensive view of the system.
+3) Development of a knowledge graph simplifying the visualization of factory assets and their relationships which in turn leads to aiding in decision-making.
 
-Considering that the $\mathbf { X }$ and $\mathsf { y }$ directions are symmetric, the same steps are taken in designing the ESO and only the $\mathbf { X }$ - axis is considered and the extended system is obtained as
-
-$$
-\left\{ \begin{array} { l l } { \dot { x } _ { 1 } = u _ { f 1 } + d _ { x } - b _ { 0 } u _ { x } } \\ { \dot { d } _ { x } = h } \end{array} \right.
-$$
-
-where $x _ { 1 a } ~ = ~ { \dot { x } } _ { a }$ , $h$ represents the derivative of the wind disturbance in the $\mathbf { X }$ -direction, the NESO is designed as
-
-$$
-\left\{ \begin{array} { l } { \dot { z _ { 1 } } = u _ { f 1 } + z _ { 2 } - L _ { 1 } \left| \hat { e } _ { x 1 } \right| ^ { \frac { 1 } { 2 } } \mathrm { s i g n } ( \hat { e } _ { x 1 } ) } \\ { \dot { z _ { 2 } } = - \frac { L _ { 2 } } { 2 } \mathrm { t a n h } ( \beta \hat { e } _ { x 1 } ) } \end{array} \right.
-$$
-
-where $z _ { 1 } , z _ { 2 }$ are the estimates of $x _ { 1 }$ and $d _ { x }$ , $\hat { e } _ { x 1 } = z _ { 1 } - x _ { 1 }$ denotes the estimate error, $L _ { 1 } , L _ { 2 }$ are adaptive gains, $L _ { 1 }$ is expressed as
-
-$$
-\dot { L } _ { 1 } = \left\{ \begin{array} { l l } { \omega _ { 1 } \sqrt { \frac { l _ { 1 } } { 2 } } \mathrm { s i g n } ( | \hat { e } _ { x 1 } | - \eta ) , } & { L _ { x 1 } > L _ { x m } } \\ { \mu , } & { L _ { x 1 } \leq L _ { x m } } \end{array} \right.
-$$
+4) A case study on a smart poultry feed plant (SPFP) is analyzed to demonstrate the effectiveness of the proposed framework.

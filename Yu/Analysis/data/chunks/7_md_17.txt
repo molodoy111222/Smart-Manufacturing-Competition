@@ -1,19 +1,3 @@
-\dot { s } _ { i 1 } = s _ { i 1 } ^ { T } ( - \sum _ { j \in N _ { i } } a _ { i j } R \big ( \psi _ { j } \big ) v _ { j } + a _ { i d } R ( \psi _ { i } ) s _ { i 2 } } } \\ { ~ + a _ { i d } R ( \psi _ { i } ) \alpha _ { i c } - a _ { i 0 } \dot { \eta } _ { d } + L _ { i 1 } \xi _ { i 1 } + K _ { i 1 } \dot { \pi } _ { i 1 } ) }  \\ { { \displaystyle ~ = s _ { i 1 } ^ { T } ( a _ { i d } R ( \psi _ { i } ) s _ { i 2 } - K _ { i 1 } z _ { i 1 } + K _ { i 1 } \pi _ { i 1 } ^ { \prime } ) } } \\ { ~ = a _ { i d } R ( \psi _ { i } ) s _ { i 1 } ^ { T } s _ { i 2 } - s _ { i 1 } ^ { T } K _ { i 1 } s _ { i 1 } } \end{array}
-$$
+For each step, the algorithm opts between exploring the environment via random actions—facilitated by an ε-greedy policy—and exploiting the knowledge acquired so far to choose actions based on the max Q-value as predicted by the Q-network. After executing the selected action, the outcome (reward and next state) is observed and stored as a transition in the replay buffer. The algorithm periodically samples from this buffer to break the correlation between consecutive training samples, which helps in stabilizing the learning process. A key distinction of DDQN is evident in its strategy for updating the Q-values. It decouples the action selection from the evaluation stage during the computation of the target Q-value. Specifically, the action that maximizes the Q-value for the next state is selected using the current Q-network, but its value is evaluated using the Target network. The algorithm implements periodic updates to the Target network by copying the weights from the current Q-network, ensuring the target values are stable yet gradually adapt to the learned values. The algorithm proceeds iteratively improving the policy until a specified performance threshold is reached or the maximum number of episodes is exhausted (see Algorithm 1) .
 
-According to (34) (35) and Young's inequality, the second term in (37) is as follows:
-
-$$
-\begin{array} { r l } & { s _ { i 2 } ^ { T } M \dot { s } _ { i 2 } = s _ { i 2 } ^ { T } ( - K _ { i 2 } s _ { i 2 } - \hat { \tau } _ { i w } ( t ) - a _ { i d } R ^ { T } ( \psi _ { i } ) s _ { i 1 } + \tau _ { i w } ) } \\ & { \quad \quad = - s _ { i 2 } ^ { T } K _ { i 2 } s _ { i 2 } - a _ { i d } R ^ { T } ( \psi _ { i } ) s _ { i 2 } ^ { T } s _ { i 1 } } \\ & { \quad \quad \quad + s _ { i 2 } ^ { T } \big ( \tau _ { i w } - \hat { \tau } _ { i w } ( t ) \big ) } \\ & { \quad \quad \quad \leq - s _ { i 2 } ^ { T } K _ { i 2 } s _ { i 2 } - a _ { i d } R ^ { T } ( \psi _ { i } ) s _ { i 2 } ^ { T } s _ { i 1 } + \displaystyle \frac { 1 } { 2 } s _ { i 2 } ^ { T } s _ { i 2 } } \\ & { \quad \quad \quad \quad + \displaystyle \frac { 1 } { 2 } \big ( \tau _ { i w } - \hat { \tau } _ { i w } ( t ) \big ) ^ { T } \big ( \tau _ { i w } - \hat { \tau } _ { i w } ( t ) \big ) } \end{array}
-$$
-
-Based on (27) and Young's inequality, the third term in (37) is as follows:
-
-$$
-\begin{array} { r l } & { \xi _ { i 1 } ^ { T } \xi \cdot \underline { { \cdot } } _ { i 1 } = \xi _ { i 1 } ^ { T } ( - L _ { i 1 } \xi _ { i 1 } + a _ { i d } R ( \psi _ { i } ) \xi _ { i 2 } ) } \\ & { \qquad \leq - \xi _ { i 1 } ^ { T } L _ { i 1 } \xi _ { i 1 } + \displaystyle \frac { a _ { i d } } { 2 } \xi _ { i 1 } ^ { T } \xi _ { i 1 } + \frac { a _ { i d } } { 2 } \xi _ { i 2 } ^ { T } \xi _ { i 2 } } \end{array}
-$$
-
-The fourth item of the ditto is as follows:
-
-$$
-\begin{a
+Overall, our methodology involves a cycle of RL where the DRL agent iteratively interacts with the DES environment, mirroring manufacturing processes to optimize JSSP. Through this cycle, the agent learns optimal scheduling strategies by making decisions, receiving feedback in the form of rewards, and updating its policy to maximize efficiency and productivity in a simulated real-world setting (Figure 1).

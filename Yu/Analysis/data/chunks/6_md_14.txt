@@ -1,17 +1,1 @@
-# 5Stability Analysis
-
-Theorem 1: The tracking errors $\boldsymbol { u } _ { e i }$ and $r _ { e i }$ of (11) converge to a small neighborhood around zero within a fixed time by choosing the designed parameters appropriately.
-
-Proof: Define the following Lyapunov function
-
-$$
-V _ { 1 } = \frac { 1 } { 2 } u _ { e i } ^ { 2 } + \frac { 1 } { 2 } r _ { e i } ^ { 2 } + \frac { 1 } { 2 } \psi _ { e i } ^ { 2 }
-$$
-
-The derivative of (16) is given as follows
-
-$$
-\begin{array} { r l } & { \dot { V _ { 1 } } = u _ { e i } ( - k _ { u 1 } s i g ^ { \alpha _ { \alpha } } ( u _ { e i } ) - k _ { u 2 } s i g ^ { \alpha _ { \nu } } ( u _ { e i } ) + m _ { u 1 , u } ^ { - 1 } ( d _ { u i } - \hat { d } _ { u i } ) ) } \\ & { + r _ { e i } ( - k _ { r 1 } s i g ^ { \alpha _ { \nu } } ( r _ { e i } ) - k _ { r 2 } s i g ^ { \alpha _ { \nu } } ( r _ { e i } ) + m _ { s 3 , i } ^ { - 1 } ( d _ { r _ { i } } - \hat { d } _ { r i } ) ) } \\ & { + \psi _ { e i } ( - k _ { \nu 1 } s i g ^ { \alpha _ { \nu } } ( \psi _ { e i } ) - k _ { \nu 2 } s i g ^ { \alpha _ { \nu } } ( \psi _ { e i } ) ) } \\ & { \leq - \omega _ { 1 } \bigl ( | u _ { e i } | _ { \quad + } ^ { | \alpha _ { \nu } | ^ { \alpha _ { e 1 } + 1 } } + | r _ { e i } | _ { \quad + } ^ { | \alpha _ { \nu } | ^ { \alpha _ { e 1 } + 1 } } + \left| \psi _ { e i } \right| _ { \quad + } ^ { | \alpha _ { \nu } | ^ { \alpha _ { e 1 } + 1 } } \bigr ) - \omega _ { 2 } \bigl ( \left| u _ { e i } \right| _ { \quad + } ^ { | \alpha _ { r } | ^ { \alpha _ { r } + 1 } } + \left| r _ { e i } \right| _ { \quad + } ^ { | \alpha _ { r } | ^ { \alpha _ { e 1 } + 1 } } \bigr ( 1 7 } \\ & { + \left| \psi _ { e i } \right| _ { \quad + } ^ { | \alpha _ { r } | ^ { \alpha _ { r } + 1 } } \bigr ) + m _ { 1 1 } ^ { - 1 } u _ { e i } \bigl ( d _ { u i } - \hat { d } _ { u i } \bigr ) + m _ { 3 3 } ^ { - 1 } r _ { e i } ( d _ { n i } - \hat { d } _ { n i } ) } \\ &  \leq - 2 ^  \frac  \end{array}
-$$
-
-where@=min{kukr1,kiy1}，@=min{ku2,kr2,kiγ2}, $\gamma _ { 1 } = m _ { _ { 1 1 , i } } ^ { - 1 } u _ { _ { e i } } ( d _ { u i } - \hat { d } _ { u i } ) + m _ { _ { 3 3 , i } } ^ { - 1 } r _ { e i } ( d _ { r i } - \hat { d } _ { r i } )$ ．To verify that t
+vironment, whereas machine and order status renew every time step: General information comprises the current episode and simulation time. The machine status includes availability, remaining processing time of queue and current order. The order status stores the allocated and downstream machines as well as processing times and due dates. Dependent action space is selected here, where jobs are directly chosen to be released or not released at each time step [14] instead of approximating durations as [33]. An order pool is introduced, initially filled with pending orders and prioritized by the due date, where each action has an index corresponding to the index of an order. In addition, a "no-op" action is introduced, representing the possibility of not releasing an order. The reward function focuses on maximizing adherence to delivery dates by using the difference between the remaining time until the due date and the remaining process time [14].

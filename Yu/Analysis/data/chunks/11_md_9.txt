@@ -1,28 +1,5 @@
-# III. DESIGN OF DISTRIBUTED CONTAINMENT CONTROL SYSTEM FOR MULTIPLE USVS
+# A. Conventional Methods for HFSP and Its Variants
 
-A. Design of Distributed containment Virtual Control Law
+Conventional approaches to the HFSP can be broadly categorized into exact and approximate methods. Typical exact methods include branch and bound [23], integer programming [24], and branch and cut [25], all of which provide theoretical guarantees for achieving optimal solutions. However, due to the NP-hard nature of HFSPs, these methods often become computationally intractable as problem size increases, resulting in impractical computation times [26]. To address this, various approximation methods, such as heuristics and metaheuristics, have been developed to tackle increasingly complex scheduling challenges. Heuristics, which are based on expert knowledge, do not guarantee optimal solutions but are notably faster than exact methods. PDR serves as a representative heuristic method [27], and Kahraman et al. [28] developed a parallel greedy heuristic for HFSP. Metaheuristics, another widely used approximation approach, include trajectory-based and population-based methods. Trajectory-based methods start with a set of solutions and explore the solution space’s neighborhood until stopping criteria are met, but they often focus more on exploitation rather than exploration. Examples include genetic algorithm [29], ant colony optimization [30], and particle swarm optimization [31]. In contrast, populationbased methods start with a single solution, iteratively refining it towards optimality, but they can struggle with escaping local optima [32].
 
-![](images/b9b0496a63229090f444d65ad33892eb53bc8773c6b162c84e438f2970b9fe85.jpg)
-Fig. 1. The Diagram of Multi-USVs Containment Control Guided by Multivirtual Leaders
-
-In this section, the cooperative containment position error is initially defined. Subsequently, a distributed virtual control law is devised in accordance with the cooperative containment error, thereby enabling the follower vehicles to track the corresponding desired target point and ultimately fulfill the objective of containment control. Definition of the Cooperative containment Position Error:
-
-$$
-e _ { c i 1 } = \bar { \pmb { R } } _ { i } ^ { T } \left( \psi _ { i } \right) \left[ \sum _ { j = 1 } ^ { M } a _ { i j } \left( \bar { \eta } _ { i } - \bar { \eta } _ { j } \right) + \sum _ { l = M + 1 } ^ { N } a _ { i l } \left( \bar { \eta } _ { i } - \bar { \eta } _ { l } \right) \right]
-$$
-
-where $e _ { c i 1 }$ represents the cooperative containment position error of the $i$ -th follower vehicle in the body - fixed coordinate system, which consists of two parts: the position error with the adjacent follower vehicles and the position error with the virtual leader ships.
-
-Taking the derivative of $e _ { c i 1 }$ with respect to time, we get:
-
-$$
-\begin{array} { c } { { \displaystyle { { \dot { e } } } _ { c i 1 } = - S ( r _ { i } ) { e } _ { c i 1 } + \sum _ { j = 1 } ^ { N } a _ { i j } \left[ { u } _ { i } \right] } } \\ { { - { \bar { \pmb { R } } } _ { i } ^ { T } ( \psi _ { i } ) \left( \sum _ { j = 1 } ^ { M } a _ { i j } { \bar { \eta } } _ { j } + \sum _ { l = M + 1 } ^ { N } a _ { i l } { \bar { \eta } } _ { l } \right) } } \end{array}
-$$
-
-Since virtual control laws cannot be designed in the v - direction to stabilize $e _ { c _ { 1 } }$ , an auxiliary variable $\sigma$ is introduced to solve the under - actuated problem at the kinematic level. After introducing $\sigma$ , the coordinated position error is re - defined as:
-
-$$
-e _ { c i 2 } = e _ { c i 1 } + \left[ \sigma \right]
-$$
-
-Similarly, the derivative of $e _ { c i 2 }$ with respect to time is o
+In addressing the extended challenges of HFSP, our focus is on energy-aware strategies and distributed scheduling. These energy-saving strategies primarily involve three techniques: shutting down machines during idle periods [33], implementing speed scaling [8], and selecting low-power machines [5]. Mouzon et al. [33] highlighted significant energy savings by powering off non-bottleneck machines during idle times, and Dai et al. [34] further reduced energy consumption (EC) in HFSP with unrelated parallel machines by employing this strategy. Meng et al. [35] investigated an energy-conscious HFSP using an on/off strategy, while Wang et al. [36] explored HFSP with machine eligib

@@ -1,44 +1,7 @@
-\hat { \delta } ) = \dot { \delta } - { \cal K } _ { 0 } \tilde { \delta } .
-$$
+# 3.3 DAN-Mamba Integration
 
-Consider the candidate Lyapunov function given by:
+The DAN-Mamba framework integrates the structured local feature extraction of DAN with Mamba's global temporal modeling capacity. The architecture follows a two-stage pipeline:
 
-$$
-V _ { e } = { \frac { 1 } { 2 } } \tilde { \delta } ^ { T } \tilde { \delta } .
-$$
+• Feature Extraction: DAN processes the composite state vector $S _ { t }$ to produce refined embeddings $H _ { t }$ that encode local spatial dependencies. • Temporal Modeling: Mamba ingests $H _ { t }$ and propagates it through its state-space layers to capture global scheduling dynamics, producing a context-aware representation $G _ { t }$ used by the policy network.
 
-From (15), we get
-
-$$
-\dot { V } _ { e } = \tilde { \delta } ^ { T } ( - K _ { 0 } \tilde { \delta } + \dot { \delta } ) = - \tilde { \delta } ^ { T } K _ { 0 } \tilde { \delta } + \tilde { \delta } ^ { T } \dot { \delta } .
-$$
-
-Based on the subsequent complete square inequality:
-
-$$
-\tilde { \delta } ^ { T } \dot { \delta } \leq \varepsilon _ { 1 } \tilde { \delta } ^ { T } \tilde { \delta } + \frac { 1 } { 4 \varepsilon _ { 1 } } \dot { \delta } ^ { T } \dot { \delta } ,
-$$
-
-where $\varepsilon _ { 1 } > 0$ , (17) can be expressed as
-
-$$
-\begin{array} { r l } & { \dot { V } _ { e } \leq - \lambda _ { m i n } ( K _ { 0 } ) \tilde { \delta } ^ { T } \tilde { \delta } + \varepsilon _ { 1 } \tilde { \delta } ^ { T } \tilde { \delta } + \frac { 1 } { 4 \varepsilon _ { 1 } } \dot { \delta } ^ { T } \dot { \delta } } \\ & { \qquad \leq - 2 [ \lambda _ { m i n } ( K _ { 0 } ) - \varepsilon _ { 1 } ] V _ { e } + \frac { C _ { z } ^ { 2 } } { 4 \varepsilon _ { 1 } } } \\ & { \qquad \leq - \gamma V _ { e } + c , } \end{array}
-$$
-
-where
-
-$$
-\begin{array} { l } { { \displaystyle c = \frac { C _ { z } ^ { 2 } } { 4 \varepsilon _ { 1 } } , } } \\ { { \gamma = 2 [ \lambda _ { m i n } ( K _ { 0 } ) - \varepsilon _ { 1 } ] , } } \\ { { \varepsilon _ { 1 } < \lambda _ { m i n } ( K _ { 0 } ) , } } \end{array}
-$$
-
-and in the formulas above, $\lambda _ { m i n } ( \cdot )$ denotes the smallest eigenvalue. The following theorem is then presented.
-
-Theorem $I$ : The disturbance observer described by equations (11) and (12) ensures that the error in disturbance estimation $\ddot { \delta }$ exponentially converges to a region $\Omega _ { \delta }$ .
-
-Proof: By solving (19), we obtain
-
-$$
-0 \leq V _ { e } ( t ) \leq \frac { c } { \gamma } + [ V _ { e } ( 0 ) - \frac { c } { \gamma } ] e ^ { - \gamma t } .
-$$
-
-From equation (23), it is evident that $V _ { e }$ will exponentially converge to a region $\Omega _ { Q }$ around the origin and ultimately be bounded. The radiu
+This synergy enables the agent to make globally informed scheduling decisions while retaining local constraint fidelity.

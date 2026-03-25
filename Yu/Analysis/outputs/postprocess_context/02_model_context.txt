@@ -1,0 +1,166 @@
+[Ref1]
+source=7.md
+title=B. Formation controller design
+chunk_id=7_md_12
+span=(19702,20605)
+score=0.4449
+text:
+# B. Formation controller design
+
+An auxiliary dynamic system is applied to deal with the problem of actuator saturation constraints. The auxiliary dynamic system is designed as:
+
+$$
+\begin{array} { r } { \left\{ \dot { \xi } _ { i 1 } = - L _ { i 1 } \xi _ { i 1 } + a _ { i d } R ( \psi _ { i } ) \xi _ { i 2 } \right. } \\ { \left. \dot { \xi } _ { i 2 } = - L _ { i 2 } \xi _ { i 2 } + M _ { i } ^ { - 1 } \Delta \tau _ { i } \right. \qquad } \end{array}
+$$
+
+where $a _ { i d } = d _ { i } + a _ { i 0 }$ ， $\begin{array} { r } { d _ { i } = \sum _ { j \in N _ { i } } a _ { i j } } \end{array}$ ， $\varDelta \tau _ { i } = \tau _ { i } - \tau _ { i c }$ is the difference between the actual control input and the theoretical control input, $L _ { i 1 } , L _ { i 2 } \in \mathbb { R } ^ { 3 }$ is a positive definite diagonal matrix, $\xi _ { i 1 } , \xi _ { i 2 }$ is the auxiliary state vector.
+
+---
+[Ref2]
+source=11.md
+title=C. The control objective
+chunk_id=11_md_8
+span=(13170,13898)
+score=0.4255
+text:
+# C. The control objective
+
+Based on the above - mentioned preliminary knowledge, the control objective of this chapter is for all followers in the formation system to enter the convex hull area formed by the virtual leaders as shown in Figure 1 within a fixed time, that is:
+
+$$
+\operatorname* { l i m } _ { t  T _ { i 1 } } \| \bar { \eta } _ { i } - \sum _ { f = M + 1 } ^ { N } a _ { f } \bar { \eta } _ { f } ( \psi _ { f } ) \| \leq \sigma _ { f }
+$$
+
+where $\sigma _ { f }$ represents a very small positive number; $\begin{array} { r l } { i } & { { } = } \end{array}$ $1 , \cdots , M$ , $f = M + 1 , \cdots , N ;$ ; $T _ { i 1 }$ is the upper bound of the fixed - time convergence; af ≥ 0 and satisfies Nf=M+1 af = 1.
+
+---
+[Ref3]
+source=13.md
+title=2 Problem formulation
+chunk_id=13_md_3
+span=(5131,7331)
+score=0.4234
+text:
+# 2 Problem formulation
+
+Let $\eta = [ x , y , \psi ] ^ { T }$ denote the position of the USVs in the Earth-fixed coordinate frame $( O X _ { o } Y _ { o } )$ [14], where $( x , y )$ represents the position and $\psi \in [ 0 , 2 \pi ]$ is the yaw angle. The velocity vector $\boldsymbol { v } = [ u , v , r ] ^ { T }$ is expressed in the body-fixed frame $( A X Y )$ , where $( u , v )$ represents the linear velocity, and $r$ represents the angular velocity. Therefore, the mathematical model of the USVs can be formulated as follows.
+
+$$
+\begin{array} { c } { { \dot { \eta } = R ( \psi ) v , } } \\ { { M \dot { v } = - C ( v ) v - D ( v ) v + q ( \tau ) + \delta . } } \end{array}
+$$
+
+where $q ( \tau ) = [ q _ { 1 } ( \tau _ { 1 } ) , q _ { 2 } ( \tau _ { 2 } ) , q _ { 3 } ( \tau _ { 3 } ) ] ^ { T }$ is the quantized control input vector with ${ \boldsymbol { \tau } } = [ \tau _ { 1 } , \tau _ { 2 } , \tau _ { 3 } ] ^ { \mathrm { { T } } }$ the control input vector to be designed, ${ \boldsymbol { \delta } } ( t ) = [ \delta _ { 1 } ( t ) , \delta _ { 2 } ( t ) , \delta _ { 3 } ( t ) ] ^ { T }$ represents the external disturbances.
+
+And $R ( \psi )$ represents the rotation matrix which is defined as
+
+$$
+\begin{array} { r } { R ( \psi ) = \left[ \begin{array} { c c c } { c o s ( \psi ) } & { - s i n ( \psi ) } & { 0 } \\ { s i n ( \psi ) } & { c o s ( \psi ) } & { 0 } \\ { 0 } & { 0 } & { 1 } \end{array} \right] , } \end{array}
+$$
+
+with the property $R ^ { - 1 } ( \psi ) = R ^ { T } ( \psi )$ . Here, $M$ represents the inertia matrix, $C ( \upsilon )$ represents the antisymmetric matrix, and $D ( v )$ is the damping matrix. These matrices are defined in the context as indicated
+
+$$
+C ( v ) = \left[ \begin{array} { c c c } { { 0 } } & { { 0 } } & { { c _ { 1 3 } ( v ) } } \\ { { 0 } } & { { 0 } } & { { c _ { 2 3 } ( v ) } } \\ { { - c _ { 1 3 } ( v ) } } & { { - c _ { 2 3 } ( v ) } } & { { 0 } } \end{array} \right] ,
+$$
+
+$$
+D ( v ) = \left[ \begin{array} { c c c } { d _ { 1 1 } ( v ) } & { 0 } & { 0 } \\ { 0 } & { d _ { 2 2 } ( v ) } & { d _ { 2 3 } ( v ) } \\ { 0 } & { d _ { 3 2 } ( v ) } & { d _ { 3 3 } ( v ) } \end{array} \right] .
+$$
+
+In (4)-(5)
+
+$$
+\begin{array} {
+
+---
+[Ref4]
+source=9.md
+title=I. INTRODUCTION
+chunk_id=9_md_4
+span=(7487,9573)
+score=0.4105
+text:
+al time-varying formation control layer develops a DTFC law for each ASV by incorporating the DFxTEO and an $\mathrm { F x T }$ integral sliding mode disturbance observer (FxTISMDO) into the FxTNTSM technique, where the FxTISMDO is designed to estimate the compound disturbances lumped by uncertain dynamics and unknown environment disturbances within a fixed settling time. The main contributions are listed as follows:
+
+1) Based on HCM, the complex DTFC problem is decomposed into two simple sub-problems in the distributed estimation layer and the local time-varying formation control layer. The proposed control mechanism provides a general analytical framework for similar research on multi ASVs formation control design.
+2) The FxT sliding mode surfaces in [34], [36], and [37] are designed as piecewise functions to avoid the singularity issue, which makes the control law structurally complex. Compared to [34], [36], and [37], a simplestructured FxNTSM surface is presented. The designed FxNTSM surface not only ensures that the system state converges to the origin of the sliding mode phase within a fixed settling time, but also avoids a piecewise structure, thereby reducing the computational burden of the system and making it easier to implement.
+
+Notations: $\mathbb { R } ^ { n }$ is the n-dimensional real space. Denote a vector $\mathbf { \Psi } \mathbf { x } ~ = ~ [ x _ { 1 } , \dots , x _ { n } ] ^ { T }$ , $\| { \pmb x } \|$ is Euclidean norm, $\operatorname { d i a g } ( x )$ is a diagonal matrix, $| \boldsymbol { x } | ^ { \alpha } = [ | x _ { 1 } | ^ { \alpha } , \dots , | x _ { n } | ^ { \alpha } ] ^ { \mathrm { T } }$ , $\mathrm { s i g } ^ { \alpha } ( x ) =$ $[ \mathsf { s g n } ( x _ { 1 } ) | x _ { 1 } | ^ { \alpha }$ , . . . , $\mathrm { s g n } ( x _ { n } ) | x _ { n } | ^ { \alpha } , ] ^ { \mathrm { T } }$ . $\lambda _ { \mathrm { m i n } } ( \cdot )$ represents the minimum eigenvalue of a matrix. $\textbf { \textit { A } } \otimes \textbf { \textit { B } }$ denotes the Kronecker product of matrix $\pmb { A }$ and matrix $\pmb { B }$ .
+
+---
+[Ref5]
+source=11.md
+title=III. DESIGN OF DISTRIBUTED CONTAINMENT CONTROL SYSTEM FOR MULTIPLE USVS
+chunk_id=11_md_11
+span=(17698,18221)
+score=0.4078
+text:
+{ 2 \times 1 } } \end{array}$ is the virtual control law, and $K _ { c i } \in \mathbb { R } ^ { 2 \times 2 } ( i = 1 , 2 )$ is the diagonal matrix. Combining equations (16) and (17), when $u _ { i } - \alpha _ { u i }  0$ and $r _ { i } - \alpha _ { r i }  0$ , the following equation holds true.
+
+$$
+\dot { \pmb { e } } _ { c i 2 } = - \pmb { S } ( r _ { i } ) \pmb { e } _ { c i 2 } - \pmb { K } _ { c 1 } s i g ^ { w 1 } ( \pmb { e } _ { c i 2 } ) - \pmb { K } _ { c 2 } s i g ^ { r 1 } ( \pmb { e } _ { c i 2 } )
+$$
+
+---
+[Ref6]
+source=14.md
+title=A. Stability Analysis
+chunk_id=14_md_39
+span=(68044,69070)
+score=0.4072
+text:
+the critic NN weight error $\tilde { W } _ { C }$ , and the actor NN weight error ${ \tilde { W } } _ { A }$ are sufficiently small.
+
+For the whole control framework, consider the following Lyapunov function:
+
+$$
+V = V _ { V F } + V _ { D } .
+$$
+
+Its time-derivative along (11) and (57) satisfies
+
+$$
+\begin{array} { r l } { \dot { V } \le } & { - \kappa _ { A } e _ { A } ^ { 2 } - \frac { 2 B _ { \psi _ { V F } } } { \pi } e _ { C } ^ { 2 } - \kappa _ { B } \psi _ { V F , A , D } ^ { 2 } - X ^ { \mathrm { T } } \sigma _ { X } X } \\ & { - \sigma _ { \hat { \Delta } } \| \hat { \Delta } \| ^ { 2 } - \tilde { W } _ { C } ^ { \mathrm { T } } \sigma _ { \tilde { W } _ { C } , C } \tilde { W } _ { C } - \mathrm { t r } \left\{ \tilde { W } _ { A } ^ { \mathrm { T } } \sigma _ { \tilde { W } _ { A } , A } \tilde { W } _ { A } \right\} } \\ & { + \delta _ { 5 } + \delta _ { C } + \delta _ { A } + 0 . 2 8 7 5 \epsilon . } \end{array}
+$$
+
+Consequently, the results in (60) establish Theorem 1. This completes the proof.
+
+---
+[Ref7]
+source=9.md
+title=V. CONCLUSION
+chunk_id=9_md_33
+span=(60022,61249)
+score=0.4070
+text:
+# V. CONCLUSION
+
+This paper proposes a distributed FxTNTSM time-varying formation control law for ASVs subject to model parameter uncertainties and unknown ocean environment disturbances based on HCM, where the DFxTEO is constructed to estimate the state information of the leader within a fixed settling time and the FxTISMDO is designed to estimate the compound disturbances. The DTFC law for multiple ASVs is developed by incorporating the DFxTEO and the FxTISMDO into the FxTNTSM technique. Theoretical analysis indicates that the proposed formation control law enables the multiple ASVs move in the desired formation shape, and the formation error can converge to zero within a fixed settling time. Moreover, our developed control scheme can be extended to the robust distributed formation control of a class of multipleinput-multiple-output systems with uncertain dynamics and unknown disturbances, such as mobile robots and underwater vehicles. It should be noted that the fixed settling time of the system is limited by the selected parameters and the actuation ability of the ASVs. Besides, future research will consider the predefined-time formation control problem of underactuated ASVs under directed topologies.
+
+#
+
+---
+[Ref8]
+source=9.md
+title=C. DESIGN OF THE DISTRIBUTED FIXED-TIME SLIDING MODE FORMATION CONTROL LAW
+chunk_id=9_md_28
+span=(51198,52832)
+score=0.4043
+text:
+ntegrating (37) from $\begin{array} { r c l } { t } & { = } & { T _ { x , 1 , i } } \end{array}$ to $\begin{array} { r l r } { t } & { { } = } & { T _ { x , i } } \end{array}$ with $V _ { e x , i } ( e _ { x , i } ( T _ { x , i } ) ) = 0$ , we have
+
+$$
+T _ { x , i } \leq \frac { 2 p _ { 2 } } { \hbar _ { 2 , i } ( p _ { 2 } - p _ { 1 } ) } + T _ { x 1 , i }
+$$
+
+where $\hbar _ { 2 , i } = \mu _ { 1 , i } ^ { \frac { 1 } { p _ { 2 } } } 2 ^ { \frac { p _ { 1 } + p _ { 2 } } { 2 p _ { 2 } } }$
+
+For $e _ { x , i } ~ \leq ~ 1$ , $V _ { e x , i }$ converges to zero within $T _ { x , i } ~ \leq$ $\displaystyle \frac { 2 p _ { 2 } } { \hbar _ { 2 , i } ( p _ { 2 } - p _ { 1 } ) }$ .
+
+Thus, it is concluded that $e _ { x , i }$ converges to zero within $\begin{array} { r } { T _ { x , i } \leq \frac { 2 p _ { 2 } } { \hbar { 2 } , i \left( p _ { 2 } - p _ { 1 } \right) } + \frac { 2 p _ { 2 } } { \hbar _ { 1 , i } \left( p _ { 3 } - p _ { 2 } \right) } } \end{array}$ .
+
+Similarly, it is concluded that $e _ { y , i }$ and $e _ { z , i }$ also converge to zero within $T _ { e , i } = T _ { x , i }$ .
+
+The above analysis can be summarized as the following theorem.
+
+Theorem 3: For the multiple ASVs described by (3) subject to model uncertainties and unknown ocean environment disturbances under Assumptions 1-3, if the distributed FxTNTSM time-varying formation control law (30) is designed based on the DFxTEO (6)-(7), the FxTISMDO (18) and the FxTNTSM surface (28), then the multiple ASVs can move in the desired formation pattern, and the formation error vector (23) can converge to the origin within a fixed settling time.

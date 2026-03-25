@@ -1,0 +1,18 @@
+simulation:
+  seed: 42
+  num_jobs: 50
+  num_machines: 5
+  horizon: 500
+  repetitions: 5
+  
+parameters:
+  lambda_weights: [0.3, 0.5, 0.7]
+  arrival_rate_base: 0.8
+  
+algorithms:
+  - "Greedy_SPT"
+  - "Meta_Heuristic_Lite"
+
+output:
+  save_dir: "outputs"
+  verbose: true

@@ -1,0 +1,6 @@
+# D. Improved NSGAII Process Based on New Decoding Mechanism
+
+The improved NSGAII has been improved in population diversity, jumping out of local optimal solution and convergence speed. The flow chart of the improved algorithm is shown in Fig.1.
+
+![](images/a67434fc3990b58175857f2cca02b8ebf38d7631bb88f1ab4f8eebc8ef8c5dba.jpg)
+Fig. 1. Improved NSGAII flow chart based on new decoding mechanism

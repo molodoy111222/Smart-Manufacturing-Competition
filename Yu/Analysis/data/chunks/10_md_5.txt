@@ -1,18 +1,5 @@
-cess the state of the USV. Define the tracking errors for the USV and AUV respectively as follows:
+he robustness and global optimization potential for scheduling problems [19]. The proposed solution offers a flexible, scalable approach to managing computational complexity and real-time decision-making in scheduling, with significant implications for production scheduling optimization.
 
-$$
-e _ { u } = \eta _ { u } - \eta _ { d u } = { \left[ \begin{array} { l } { x _ { u } - x _ { d u } } \\ { y _ { u } - y _ { d u } } \\ { \psi _ { u } - \psi _ { d u } } \end{array} \right] }
-$$
+Furthermore, Zamfirache et al. [20] combined metaheuristic algorithms and RL to achieve efficient adaptive control in dynamic systems, addressing uncertainties during the learning process. Calinescu and Enachescu [21] developed a high-precision, low-power amplifier using dynamic element matching (DEM) and digital control for integrated circuit design. Jiang et al. [22] introduced a pheromone-based traffic management model that optimizes vehicle rerouting and traffic light control to reduce congestion. These approaches highlight the potential of adaptive control and optimization techniques in addressing dynamic scheduling challenges in manufacturing and transportation systems.
 
-$$
-e _ { a } = \eta _ { a } - \eta _ { d a } = \left[ \begin{array} { c } { { x _ { a } - x _ { d a } } } \\ { { y _ { a } - y _ { d a } } } \\ { { \psi _ { a } - \psi _ { d a } } } \\ { { z _ { a } - z _ { d a } } } \end{array} \right]
-$$
-
-where $\eta _ { d u }$ is the reference trajectory of USV, and $\eta _ { d a } = \eta _ { u }$ is the reference trajectory of AUV. Since the USV has three degrees of freedom, it is assumed that the depth information of the USV is zero. For the AUV, the depth information $z _ { d a }$ can be set by the operator.
-
-Assumption $^ { l }$ [8]: The external environmental disturbances $d _ { u }$ and $d _ { a }$ affecting USV and AUV are unknown and timevarying yet bounded. Moreover, their first-order derivatives are also bounded.
-
-Assumption 2 [9]: The desired trajectory $\eta _ { d }$ of USV and AUV are smoothly differentiable and bounded, with bounded first-order $\dot { \eta } _ { d }$ and second-order ${ \ddot { \eta } } _ { d }$
-
-![](images/6735a8c60743e2308bd7a8d0ffc23301326881013e962919fe8c87477f2eb8f7.jpg)
-Fig. 1. Cooperative trajectory tracking of USV-AUV.
+The design of the state space constitutes a pivotal aspect of RL models, exerting a direct influence on the algorithm’s performance ceiling. Some studies employ manually crafted representations of system states. For instance, Park et al. [23] utilize six common indicators extracted from disjunctive graphs to represent states during scheduling processes. Lin et al. [24] establish an intelligent factory framework integrating information from edge devices into the state set. Luo et al. [25] devise seven state features, with two considering due dates, to characterize the production environment. Other research either directly or indirectly utilizes all problem information to describe states. For instance, Han and Yang [26] regard the scheduling process of disjunctive graphs as a multistage sequential decision-making problem and employ deep convolutional neural networks (CNNs) to approximate state–action values. Manufacturing states are represented as multichannel images and fed into the network. Wang et al. [27] design the state to incorporate information such as job processing status, designated processing machines, and processing times. Ultimately, they define it as three matrices: the job processing status

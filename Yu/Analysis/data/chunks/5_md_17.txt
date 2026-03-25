@@ -1,13 +1,21 @@
-# 4 Simulation results and discussions
+al meanings of Eqn.(23) under different combinations of the binary variables are analyzed in Table I.
 
-This study conducted simulation experiments using the supply ship mentioned in [16] as the experimental subject. Table 1 lists the model parameters and design parameters. Other simulation parameters are given as the following Table 2.
+TABLE I CONSTRAINT ANALYSIS FOR EQN. (23)
 
-Table 1: Model Parameters
+<table><tr><td rowspan=1 colspan=1>Case</td><td rowspan=1 colspan=1>Z1221</td><td rowspan=1 colspan=1>Z1222</td><td rowspan=1 colspan=1>Eqn. (23)</td><td rowspan=1 colspan=1>Valid or notfor Ex.1</td></tr><tr><td rowspan=1 colspan=1>1</td><td rowspan=1 colspan=1>0</td><td rowspan=1 colspan=1>0</td><td rowspan=1 colspan=1>0-0≤0</td><td rowspan=1 colspan=1>Yes</td></tr><tr><td rowspan=1 colspan=1>2</td><td rowspan=1 colspan=1>0</td><td rowspan=1 colspan=1>1</td><td rowspan=1 colspan=1>0-1≤0</td><td rowspan=1 colspan=1>Yes</td></tr><tr><td rowspan=1 colspan=1>3</td><td rowspan=1 colspan=1>1</td><td rowspan=1 colspan=1>0</td><td rowspan=1 colspan=1>1-0≤0</td><td rowspan=1 colspan=1>No</td></tr><tr><td rowspan=1 colspan=1>4</td><td rowspan=1 colspan=1>1</td><td rowspan=1 colspan=1>1</td><td rowspan=1 colspan=1>1-1≤0</td><td rowspan=1 colspan=1>Yes</td></tr></table>
 
-<table><tr><td rowspan=1 colspan=1>symbol</td><td rowspan=1 colspan=1>value</td><td rowspan=1 colspan=1>symbol</td><td rowspan=1 colspan=1>value</td></tr><tr><td rowspan=1 colspan=1>M11</td><td rowspan=1 colspan=1>5.3122 × 106</td><td rowspan=1 colspan=1>C32</td><td rowspan=1 colspan=1>8.2831r</td></tr><tr><td rowspan=1 colspan=1>M22</td><td rowspan=1 colspan=1>8.2831× 106</td><td rowspan=1 colspan=1>D11</td><td rowspan=1 colspan=1>5.0242×104</td></tr><tr><td rowspan=1 colspan=1>M33</td><td rowspan=1 colspan=1>3.7454×109</td><td rowspan=1 colspan=1>D22</td><td rowspan=1 colspan=1>2.7229×105</td></tr><tr><td rowspan=1 colspan=1>C13</td><td rowspan=1 colspan=1>-8.2831v</td><td rowspan=1 colspan=1>D23</td><td rowspan=1 colspan=1>4.3933×106</td></tr><tr><td rowspan=1 colspan=1>C23</td><td rowspan=1 colspan=1>5.3122u</td><td rowspan=1 colspan=1>D32</td><td rowspan=1 colspan=1>-4.3933×106</td></tr><tr><td rowspan=1 colspan=1>C31</td><td rowspan=1 colspan=1>8.2831r</td><td rowspan=1 colspan=1>D33</td><td rowspan=1 colspan=1>4.1894×108</td></tr></table>
+From the analysis of the small example with one robot, Eqn.(23) is valid in all cases except Case 3.However, when generalizing Eqn. (23) for problems with more robots,only Case 4 is required because if operation $o _ { i j }$ is transported before $o _ { i ^ { \prime } j ^ { \prime } }$ , then it is also before the transportation of any subsequent operations on part $i ^ { \prime }$ The other cases may not be required if there are multiple robots.
 
-The control objective is to track the desired trajectory, $\begin{array} { r l r } { x _ { d } } & { { } = } & { 5 0 + 6 t } \end{array}$ , $\begin{array} { r c l } { y _ { d } } & { = } & { 3 5 0 \sin ( 0 . 0 2 t ) } \end{array}$ , $\begin{array} { r l } { \psi _ { d } } & { { } = } \end{array}$ arctan $( 7 \cos ( 0 . 0 2 t ) / 6 )$ , $\eta _ { d } ( 0 ) = [ 1 0 m , 0 m , \pi / 4 ]$ , $v _ { d } ( 0 ) =$ $[ 0 , 0 , 0 ] m / s$ . To demonstrate the advantages of the developed INDO, this paper compares it with control algorithms based on NDO, where all parameters remain unchanged except for the design of disturbance observers. To test the effectiveness of the proposed FTPPCAF scheme, trajectory tracking experiments were conducted in two sets of UED simulation cases.
+Eqn. (23) is converted to a generic form as given below,
 
-Table 2: Controller Parameters
+if $z _ { i j i ^ { \prime } j ^ { \prime } } = 1$ then $z _ { i j i ^ { \prime } l } = 1$
 
-<table><tr><td rowspan=1 c
+$$
+\forall i , i ^ { \prime } \in N , i \neq i ^ { \prime } , j = 1 , . . , n _ { i } , j ^ { \prime } = 1 , . . , n _ { i ^ { \prime } } , l > j ^ { \prime } .
+$$
+
+The physical meanings of Eqn.(24) under different combinations of the binary variables are analyzed in Table $\mathrm { I I }$
+
+TABLE II. CONSTRAINT ANALYSIS FOR EQN. (24)
+
+<table><tr><td rowspan=1 colspan=1>Case</td><td rowspan=1 colspan=1>Z1222</td><td rowspan=1 colspan=1>Z1122</td><td rowspan=1 colspan=1>Eqn. (24)</td><td rowspan=1 colspan=1>Valid or notfor Ex.1</td></tr><tr><td rowspan=1 colspan=1>1</td><t

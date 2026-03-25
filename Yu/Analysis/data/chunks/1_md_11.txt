@@ -1,18 +1,7 @@
-s i g n ^ { \frac { 1 } { 2 } } ( z _ { 2 } - v _ { 1 } ) + z _ { 3 } - { M _ { 0 } } ^ { - 1 } \dot { \tau } _ { d } } \\ & { \quad = - \lambda _ { 2 } L ^ { \frac { 1 } { 2 } } s i g n ^ { \frac { 1 } { 2 } } ( \theta _ { 2 } - \dot { \theta } _ { 1 } ) + \theta _ { 3 } } \\ & { \dot { \theta } _ { 3 } = z _ { 3 } - M _ { 0 } - \dot { \tau } _ { d } ^ { - 1 } } \\ & { \quad = - \lambda _ { 3 } L s i g n ( \theta _ { 3 } - \dot { \theta } _ { 2 } ) - { M _ { 0 } } ^ { - 1 } \dot { \tau } _ { d } } \end{array}
-$$
+# A. ENCODING AND DECODING
 
-By [11], using the observation error $\theta _ { 1 } , \theta _ { 2 } , \theta _ { 3 } , \theta _ { 4 }$ can be stabilized in a finite time, as shown below
+In this paper, considering that the start time of each operation on subsequent stage in the HFSP is greatly influenced by the job order in the preceding stage, the encoding method similar to that of literature [18] is adopted, i.e., the encoding method combining the jobs sequence code at the first stage and the machines allocation code of all operations. According to the encoding method, each individual consists of a vector of length $( 1 + K ) \times N$ , where the first $N$ components in the vector indicate the jobs processing order at the first stage and the second $K \times N$ components indicate machines allocation at all stages. The advantage of this encoding approach is that no additional machine assignment rules need to be designed, so it can effectively avoid the adverse impact of heuristic rules with preferences on multi-objective problems, and the legitimacy of individuals can always be guaranteed in crossover and mutation operators. The decoding method in this paper is as follows: determine the jobs sequence and machines at the first stage according to the individual, and arrange the jobs at other stages on the appropriate machine as early as possible according to the first arrival first allocation scheme.
 
-$$
-\begin{array} { l } { { z _ { 0 } \equiv e _ { 2 } , z _ { 1 } \equiv M _ { 0 } { } ^ { - 1 } \tau _ { d } , } } \\ { { z _ { 2 } \equiv M _ { 0 } { } ^ { - 1 } \dot { \tau } _ { d } , z _ { 3 } \equiv M _ { 0 } { } ^ { - 1 } \ddot { \tau } _ { d } , \forall t \geq T _ { 1 } } } \end{array}
-$$
+To better understand the problem, take HFSP with 4 jobs and 3 stages, and the number of machines in each stage is 2, 1, and 2 respectively as an example. Table 1 shows the processing times of each operation, Table 2 shows the transportation times between machines, and Table 3 lists the sequence dependent setup times between jobs on all machines. Taking individual $\{ 1 , 2 , 4 , 3 \mid 1 , 2 , 1 , 2 \mid 3 , 3 , 3 , 3 \mid 4 , 4 , 5 , 4 \}$ as an example, 4 jobs are machined at the first stage in the order 1-2-4-3. In the first stage, jobs 1 and 4 are machined on machine 1 in sequence, jobs 2 and 3 are machined on machine 2 in sequence, and in the second and third stages the machining sequence is determined according to the release time of the jobs and machine assignments. In this paper, we assume that $e ^ { w a i t } = 1$ , $e ^ { t p } = 1 . 5$ , $e ^ { m a c h i n e } = 3$ and $e ^ { s e t u p } = 1 . 2$ .
 
-where $0 < T _ { 1 } < \infty$ . Combining (23) and (26), we can get
-
-$$
-\begin{array} { c } { { \dot { V } _ { 2 } \leq S ^ { T } ( - ( c _ { 3 } S + c _ { 4 } s i g n ^ { \rho } ( S ) } } \\ { { \leq - c _ { 3 } \| S \| ^ { 2 } - c _ { 4 } \| S \| ^ { \rho + 1 } } } \\ { { = - 2 c _ { 3 } V _ { 2 } - 2 ^ { \frac { \rho + 1 } { 2 } } c _ { 4 } V _ { 2 } ^ { \frac { \rho + 1 } { 2 } } } } \end{array}
-$$
-
-where $\textstyle { \frac { 1 } { 2 } } < { \frac { \rho + 1 } { 2 } } < 1$ . The tracking error state can approach the SMC surface in a finite time.
-
-In the sliding stage, the tracking error state will approach zero along the non-singular fast TSM surface. The CS can approach to the reference trajectory in a finite time. The proof is completed.
+TABLE 1.

@@ -1,0 +1,5 @@
+# 4) FACTORY CLASS
+
+The factory class serves to embody an instance of a simulated factory. In addition to name and description attributes, it encompasses other essential attributes:
+
+Graph: This attribute stores the factory data in the form of a knowledge graph model, facilitating comprehensive representation and analysis. Machine, sensor, queue: These attributes denote the assets integrated within the factory, providing a comprehensive overview of its composition and functionality.

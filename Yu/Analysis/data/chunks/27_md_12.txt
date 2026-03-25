@@ -1,0 +1,16 @@
+# D. Graph Attention Networks
+
+In a GNN architecture, the goal is to learn the node embeddings that can help subsequent tasks. GNN uses a messagepassing scheme to iteratively update the node representation, in which the update of each node is based on the aggregation of messages from nearby nodes. Previous studies [35], [36] have used GNN variants, the graph convolution network (GCN), and the graph recurrent network, to deal with scheduling problems. These methods give equal weights to their neighboring nodes, but different nodes should receive different weights. For example, the operation that should be processed on the same machine (machine-sharing constraint) is more important than its previous operation (procedure constraint).
+
+It is difficult to predetermine the node weights manually, so this work proposes to use attention to learn the weights during model training. Therefore, we propose to use GATs to learn graph embeddings, as GATs can automatically learn the importance of different nodes by applying the attention mechanism.
+
+The entire embedding process can be defined as the following steps. First, the attention coefficient $e _ { i j }$ between node $i$ and node $j$ is obtained based on the following equation:
+
+$$
+e _ { i j } = \mathrm { L e a k y R e L U } ( f _ { \theta } \left( | \mathbf { W } x _ { i } | | \mathbf { W } x _ { j } \right] ) ) .
+$$
+
+$\operatorname { I n } { ( 3 ) } , x _ { i }$ and $x _ { j }$ represent the node features of node $i$ and node $j$ , respectively. In addition, $\mathbf { W }$ is a linear transformation, and $| |$ represents the concatenation operator. Subsequently, the concatenation of $\mathbf { W } x _ { i }$ and ${ \bf W } x _ { j }$ becomes the input of a single-layer feed-forward neural network (FNN) $f _ { \theta }$ , where $\theta$ is the weight of FNN and the activation function is LeakyReLU [37], which allows a small, nonzero gradient when the input is less than zero. Finally, the coefficients are normalized across its neighbors through Softmax function as listed in (4), in which $\mathcal { N } ( i )$ denotes the neighbors of node $i$
+
+$$
+\alpha _ { i j } = \frac { \exp ( { e _ { i j } } ) } { \sum _ { q \in \m

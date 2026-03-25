@@ -1,19 +1,13 @@
-# B. Path-Following Error System
+# A. Encoding Network of PFSPNet
 
-To enable path following of ASVs, the reference path is defined as $\bar { \eta _ { D } } = \left[ x _ { D } ( s ) , \bar { y _ { D } ( s ) } \right] ^ { \mathrm { T } }$ , where $s$ represents the arc η ,length of the path. Accordingly, the along-track error $e _ { A }$ and the cross-track error $e _ { C }$ are expressed in the path reference frame as
+The encoding network is divided into three parts. In the part I, RNN is adopted to model the processing time $p _ { i j }$ of job $i$ on pij iall machines, which can be converted into a fixed dimensional vector $\mathbf { \nabla } p _ { i }$ . In the part II, the number of machines $m$ is integrated into the vector $p _ { i }$ through the fully connected layer, and the fixed dimensional vector $\tilde { p } _ { i }$ is output. In the part III, $\tilde { p } _ { i }$ is fed into the convolution layer to improve the expression ability of the network, and the final output $\stackrel {  } { \pmb { p } } = [ \stackrel { \smile } { \pmb { p } } _ { 1 } , \stackrel { \smile } { \pmb { p } } _ { 2 } , \dotsc , \stackrel { \smile } { \pmb { p } } _ { n } ]$ is obtained. = ,Fig. 2 illustrates the encoding network.
 
-$$
-\left[ \begin{array} { l } { e _ { A } } \\ { e _ { C } } \end{array} \right] = \left[ \begin{array} { l l } { \cos \psi _ { D } } & { \ \sin \psi _ { D } } \\ { - \sin \psi _ { D } } & { \ \cos \psi _ { D } } \end{array} \right] \left[ \begin{array} { l } { x _ { E } } \\ { y _ { E } } \end{array} \right] ,
-$$
+In the part I, the modelling process for $p _ { i j }$ is described as follows, where $W _ { B }$ , $h _ { i j }$ , $h _ { \mathrm { 0 } }$ are $\mathrm { k \Omega }$ -dimensional vectors, $h _ { 0 }$ $U$ $W$ $^ { b }$ and $W _ { B }$ are the network parameters, and $f ( )$ is , , , ()the mapping from RNN input to hidden layer output. The main steps of the part I are shown as follows.
 
-where $\psi _ { D } = \arctan 2 \left[ \mathrm { d } y _ { D } ( s ) / \mathrm { d } s , \mathrm { d } x _ { D } ( s ) / \mathrm { d } s \right]$ , and $x _ { E } = x - x _ { D }$ and $y _ { E } = y - y _ { D }$ .
+Step 1: Input $p _ { i j }$ to the embedding layer and then obtain the poutput $y _ { i j } = W _ { B } p _ { i j }$ ;
 
-Differentiating (3) and substituting from (1) yields the path-following error system of the form
+Step 2: Input $\mathbf { \nabla } _ { \mathbf { \boldsymbol { y } } _ { i 1 } }$ =and $h _ { 0 }$ pijto the RNN and then obtain the hidden layer output $h _ { i 1 } = \ f ( y _ { i 1 } , h _ { 0 } ; U , W , b )$ . Let $p _ { 1 } = h _ { 1 m } ;$
 
-$$
-\begin{array} { r l } & { \dot { \boldsymbol { e } } _ { A } = U \cos \left( \psi - \psi _ { D } + \beta \right) - \left[ \zeta \left( s \right) - \xi \left( s \right) \boldsymbol { e } _ { C } \right] \dot { s } } \\ & { \dot { \boldsymbol { e } } _ { C } = U \sin \left( \psi - \psi _ { D } + \beta \right) - \xi \left( s \right) \boldsymbol { e } _ { A } \dot { s } , } \end{array}
-$$
+=Step 3: Input $\boldsymbol { y } _ { i j }$ and $h _ { i , j - 1 }$ $j ~ = ~ 2$ $3 \cdots , m$ into RNN , , j = 2, 3 , min turn, and then obtain the hidden layer output $h _ { i j } = f ( y _ { i j } , h _ { i , j - 1 } ; U , W , b )$ $j = 2$ $3 \cdots , m$ Let $p _ { i } = h _ { i m }$ .
 
-where $\begin{array} { r l r l r l } { U } & { { } } & { \ } & { { } = } & { } & { { } \ \sqrt { u ^ { 2 } + \nu ^ { 2 } } } \end{array}$ is the ASV speed, β= arctan $( \nu , u )$ is the sideslip angle, $\begin{array} { r l r l } { \zeta \left( s \right) } & { { } = } & { } \end{array}$ $\sqrt { ( \mathrm { d } y _ { D } ( s ) / \mathrm { d } s ) ^ { 2 } + ( \mathrm { d } x _ { D } ( s ) / \mathrm { d } s ) ^ { 2 } }$ ζis the arc length differential, and $\xi ( s ) = \mathtt { d }$ ˚arctan 2 $\mathbf { \sigma } _ { : } \left[ \mathrm { d } y _ { D } ( s ) / \mathrm { d } s , \mathrm { d } x _ { D } ( s ) / \mathrm { d } s \right] \mathbf { \boldsymbol { \mathscr { s } } } / \mathrm { d } s$ is the rate ξ / ,of change of the path’s curvature.
-
-Now, this work provides a standard
+=In the part II, the number of machines $m$ and the vector $p _ { i }$ are integrated by the fully connected layer. The details are described as follows. $\smash { \widetilde { W } } _ { B }$ and $\tilde { h } _ { i }$ are $d$ -dimensional vectors, $\widetilde { W } _ { B } \widetilde { W }$ and $\ti

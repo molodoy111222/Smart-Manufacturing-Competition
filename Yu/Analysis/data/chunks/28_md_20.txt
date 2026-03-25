@@ -1,0 +1,16 @@
+# C. PHASE 2: EVENT-DRIVEN RESCHEDULING BASED ON IOT FEEDBACK
+
+Phase 2 works on a DFJSSP which is subject to the following assumptions:
+
+1) Each machine is capable of processing a single operation during any specific interval.
+2) Tasks for each job must adhere to a predetermined order.
+3) Each operation is exclusively processed on a single machine.
+4) Technological constraints and processing times are predefined and constant.
+5) Each machine has adequate capacity to process all assigned operations.
+6) The setup time and transport time for any operation are fixed, regardless of the schedule, and are integrated into the respective processing duration.
+
+We have designed a new rescheduling methodology which combines three strategies and responds to real-time dynamic feedback about disruptions from IoT devices. In the context of our approach tasks that are completed prior to a breakdown event are categorized as ‘‘completed’’ and do not require consideration during reactive scheduling or rescheduling. Tasks necessitating relocation owing to an interruption are classified as ‘‘affected.’’ The determination of affected tasks is based on the inter-task precedence relationships. If the reassignment of a task, prompted by a breakdown, has no effect on its subsequent task, the following task is not classified as affected. This is done with the help of binary tree used in Affected Operation Rescheduling (AOR) [36]. Reactive schedules comprise the affected tasks, which commence from an adjusted starting time specific to each machine. These starting times are computed considering the completion time of the tasks that have been executed. RS combined with RC is applied to reschedule those affected operations based on a defined cost of rescheduling. At the end SGR is applied finally to make the solution more robust and stable.
+
+TABLE 2. Notations for proposed RCSGR technique.
+
+<table><tr><td>Symbol</td><td>Description</td></tr><tr><td>k</td><td>Machine index (k=1,2,3...,m)</td></tr><tr><td>i</td><td>Job index (i=1,2,3...,n)</td></tr><tr><td>j</td><td>Operation index (j=1,2,3...,1)</td></tr><tr><td>Oi,j</td><td>Operation sequence for operation j of job i</td></tr><tr><td>Mk</td><t

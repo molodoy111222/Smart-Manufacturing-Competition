@@ -1,21 +1,15 @@
-3 }$ , $\alpha _ { a } = 1$ , $\beta _ { a } = 2$ , $c _ { 1 a } = 1 . 2$ $c _ { 2 a } = 1 . 4$ , $\lambda _ { 1 a } = 1 . 0 2$ , $\lambda _ { 2 a } = 0 . 9 , K _ { a 0 } = \mathrm { d i a g } \{ 2 , 2 , 2 , 2 \}$ . The initial state of USV-AUV are as follows: $\eta _ { u } ( 0 ) \ =$ $[ 0 . 5 , 0 . 5 , \pi / 5 ] ^ { T }$ , $\nu _ { u } ( 0 ) = [ 0 , 0 , 0 ] ^ { T }$ , $\eta _ { a } ( 0 ) = [ 1 , 1 , \pi / 3 , 0 ] ^ { T }$ , $\nu _ { a } ( 0 ) = [ 0 , 0 , 0 , 0 ] ^ { T }$ , $\hat { d } _ { u } ( 0 ) \bar { = } [ 0 , \bar { 0 } , 0 ] ^ { T }$ , $\hat { d } _ { a } ( 0 ) = [ 0 , 0 , 0 , 0 ] ^ { T }$ . The simulation results are shown in Figs. 2–8.
+the fuzzy start time for executing this operation on the required machine. Next, through fuzzy computation, we update the direction of disjunctive arcs on the machine and calculate the operation’s completion time. This results in a new disjunctive graph, which serves as the state for the next time step, $s _ { t + 1 }$ , as illustrated in Fig. 1(c) and (d).
 
-Figs. 2-3 show the cooperative trajectories for USV-AUV system in 2D plane and 3D space. The figure distinctly indicates that proposed control methods successfully drive the USV-AUV system to complete the formation cooperative task. The tracking errors of the USV and AUV across proposed method are contrasted in Fig. 4 and Fig. 6, respectively. under unknown disturbances, USV-AUV under ITSM control have great trajectory tracking performance and strong robustness. The control inputs of the USV and AUV across proposed method are contrasted in Fig. 5 and Fig. 7, respectively. the control inputs are smooth with slow variation and without obvious chattering.
+4) Reward: The reward function is essential in guiding the neural network to effectively process the acquired state features, influencing the agent’s ability to learn the desired policy and directly affecting the algorithm’s convergence speed and final performance. For the fuzzy JSSP, where the goal is to minimize the maximum fuzzy completion time, we design the reward at each step to establish a closer connection with the scheduling problem’s objective. The reward is defined as follows:
 
-![](images/0de09577c6cfc9547456ef137cd5002f9529a520785d2db4f202ce93424b5899.jpg)
-Fig. 2. Trajectory tracking of USV-AUV in 2D plane.
+$$
+\begin{array} { c c } { { R \left( a _ { t } , s _ { t } , s _ { t + 1 } \right) = H _ { \mathrm { m a x } } \left( s _ { t } \right) - H _ { \mathrm { m a x } } \left( s _ { t + 1 } \right) } } & { { \mathrm { ( f ~ } } } \\ { { { } } } & { { { } } } \\ { { G _ { t } = R _ { t + 1 } + \gamma R _ { t + 2 } + \gamma ^ { 2 } R _ { t + 3 } + \cdot \cdot \cdot = \displaystyle \sum _ { k = 0 } ^ { \infty } \gamma ^ { k } R _ { k + t + 1 } } } & { { \mathrm { ( f ~ } } } \\ { { { } } } & { { { } } } \end{array}
+$$
 
-![](images/407cc9e7dd2636fc82af186ac1021e4cb5e9e0a194bd074fd69eea7222a0c556.jpg)
-Fig. 5. Control inputs of USV.
+where $H _ { \operatorname* { m a x } } ( s _ { t } )$ denotes the completion time of the partial schedule at state $s _ { t }$ . In RL, the calculation formula for cumulative rewards is shown in (10). Here, we set the discount factor $\gamma$ to 1, and the cumulative reward $G$ over all decision steps is γcomputed as follows:
 
-![](images/edd2fd5e4bf7aa9aaf11dcdd1285cf22e1f4001f4499b4c37db9239bf9c26fdb.jpg)
-Fig. 3. Trajectory tracking of USV-AUV in 3D space.
+$$
+G = \sum _ { t = 0 } ^ { | O | } R \left( a _ { t } , s _ { t } \right) = H _ { \operatorname* { m a x } } \left( s _ { 0 } \right) - C _ { \operatorname* { m a x } } .
+$$
 
-![](images/7f76e0d681246eb636270c1d640f769188a96dc4d8eba308b156de501d0c978b.jpg)
-Fig. 6. Tracking errors of AUV.
-
-![](images/18152a2b0fb867b8be626adea4c882746cac1dcca6c7265c98af0b3808f1a0e9.jpg)
-Fig. 4. Tracking errors of USV.
-
-![](images/0e4efa9d670d10c96a035bd5cd4b4e812bfcbca03eea5279b838df30a8ff9ba7.jpg)
-Fig. 7. Control inputs of AUV.
+For our fuzzy JSSP instance, the initial scheduling makespan $H _ { \mathrm { m a x } } ( s _ { 0 } )$ remains constant throughout the process. Therefore, according to the formula above, the cumulative reward $G$ is inversely related to the objective $C _ { \mathrm { m a x } }$ . This design effectively guides the agen

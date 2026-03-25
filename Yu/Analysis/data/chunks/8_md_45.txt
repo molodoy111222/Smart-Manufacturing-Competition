@@ -1,0 +1,16 @@
+# a: ENCIRCLING PREY (EXPLORATION AND EXPLOITATION)
+
+Wolves surround and encircle prey during hunting. This process is modeled in GWO to update the positions of wolves with respect to the best solutions found so far (alpha, beta, and delta wolves). Mathematically, the encircling behavior is modeled by first calculating the distance between the current wolf and the best wolves (alpha, beta, delta) using the following equations:
+
+$$
+\begin{array} { r } { D _ { \alpha } = \left| C _ { 1 } \times X _ { \alpha } - X _ { ( t ) } \right| } \\ { D _ { \beta } = \left| C _ { 2 } \times X _ { \beta } - X _ { ( t ) } \right| } \\ { D _ { \delta } = \left| C _ { 3 } \times X _ { \delta } - X _ { ( t ) } \right| } \end{array}
+$$
+
+where $D _ { \alpha } , D _ { \beta }$ , and $D _ { \delta }$ are the distances between the current wolf and the best three solutions. $C _ { 1 }$ , $C _ { 2 }$ , and $C _ { 3 }$ are random coefficients calculated using $C = 2 r _ { 1 }$ . Where $r _ { 1 }$ is a random vector either be 0 or 1. $X _ { \alpha }$ , $X _ { \beta }$ , and $X _ { \delta }$ are the machine assignments for alpha, beta, and delta wolves, respectively.
+
+Algorithm 1: Grey Wolf Optimization
+FIGURE 13. The Pseudo code for proposed GWO.
+
+<table><tr><td>Initializevariables Initialize wolves for each iteration: for each Wolf: calculate makespan: initialize:machine_available_time,job_available_time for each operation in each job: check precedence constraint</td></tr><tr><td>calculate:start time,end time update machine and job availability makespan=max of job_available_time end for end for</td></tr><tr><td>sort wolves by fitness (lower is better) update Alpha,Beta,Delta wolves</td></tr><tr><td>for each wolf: for each job: for each operation: calculate coefficients A and C</td></tr></table>
+
+$X _ { ( t ) }$ is the machine assignment for the wolf in the current iteration.

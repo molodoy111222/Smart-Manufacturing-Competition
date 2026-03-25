@@ -1,0 +1,119 @@
+# Job Shop Scheduling Problem Using Proximal Policy Optimization
+
+Ziqing Wang1 , Wenzhu Liao1,\* 1 Department of Engineering Management, Chongqing University, Chongqing 400044, China (liaowz@cqu.edu.cn)
+
+Abstract - Job shop scheduling in dynamic environments has been a challenging problem in manufacturing system. Meanwhile, in the backdrop of Industry 4.0, developing smart scheduling systems capable of real-time decision-making and rapid responsiveness holds significant relevance.
+
+Hence, this paper delves into the realm of dynamic job shop scheduling, where job arrivals occur randomly. It introduces a real-time smart scheduling framework grounded in deep reinforcement learning. The scheduling agent is trained through proximal policy optimization, while the environment is built upon discrete event simulation. Additionally, a structured approach is devised, encompassing independent states, actions, and rewards for decision-making. To enhance convergence performance, reward scaling techniques are implemented. Extensive numerical experiments are conducted across various production configurations. The results demonstrate that the PPO-based approach can outperform dispatch rules and two hyper-heuristics in most untrained scenarios within a comparable computational time frame. This validates the effectiveness, scalability, and generalization capability of the proposed method.
+
+Keywords - Job shop scheduling, Markov decision process, deep reinforcement learning, proximal policy optimization
+
+# I. INTRODUCTION
+
+The Job Shop Scheduling Problem (JSP) is a highly significant subfield within production scheduling, finding applications across various domains, such as semiconductor manufacturing and automotive assembly. There exists extensive research pertaining to static JSP. However, real-world manufacturing systems are inherently marked by uncertainty and stochastic events, such as machine breakdown and new job insertions. Therefore, the research on methods for dynamic job shop scheduling is highly practical and significant.
+
+Concurrently, the advent of Industry 4.0, propelled by information and intelligent technology, has yield a paradigm shift in the realm of industrial processes[1]. Manufacturing systems are progressively evolving towards smart, thereby introducing novel complexities to the domain of scheduling. Smart scheduling methodologies are required to possess the capacity for autonomous learning and real-time adaptability[2]. Furthermore, they should exhibit self-correction capabilities to effectively cope with the dynamic nature of manufacturing systems and random disruptions[3]. Therefore, this paper undertakes the study of smart scheduling methods within the context of dynamic JSP (DJSP) under random job arrivals.
+
+Traditional methods for dynamic job shop scheduling mainly include dispatch rules and meta-heuristic algorithms. Dispatch rules allow for real-time responses to dynamic events, but the decision-making is relatively short-sighted and single. Rescheduling based on metaheuristic algorithms is also a common method to yield high-quality solutions. However, it is time-consuming for frequent changes necessitating extensive re-computation. In the pursuit of achieving smart scheduling, these traditional approaches grapple with the trade-off between efficiency and quality and are deficient in self-learning and adaptive capabilities. Reinforcement learning is an artificial intelligence method that can solve sequential decision problems in dynamic environment. Therefore, recent years have witnessed an emergence of research focused on integrating RL into the domain of DJSP.
+
+Initial research primarily employed conventional RL algorithms like Q-learning[4] to address static JSP, which highlighted the viability of RL-based agents for making scheduling decisions. Subsequent studies have explored the combination of RL with other methodologies to enhance overall performance[5]. Additionally, It can also be employed to search for suitable parameters for other algorithms, such as using double-Q learning for nondominated sorting genetic algorithm-III[6]. In comparison to RL methods, the introduction of neural networks in deep reinforcement learning (DRL) enhances its ability to handle more complex state approximations. Consequently, the number of production scheduling studies that adopt DRL for direct end-to-end decision-making has been steadily on the rise.
+
+In the realm of job shop scheduling problems, research can be logically classified into two main categories for developing DRL frameworks: those that are graph-based and those that are simulation-based. JSP problems can be effectively expressed using disjunctive graphs, and state information can be extracted through the utilization of graph neural networks. Building upon this, some researchers have made corresponding enhancements in network structure and scheduling frameworks, enabling their applicability for solving flexible JSP problems[7, 8]. Although they briefly evaluated scheduling performance in dynamic scenarios in the experiments, the overall research framework remains centered on a static environment.
+
+To assess the performance of DRL agents in a more realistic manufacturing workshop environment, several studies have been conducted in digital shops connected with actual shop where verification experiments involved testing dynamic events[9, 10]. Another cost-effective approach for building an interactive simulation environment is discrete event simulation (DES). This approach enhances the efficiency and flexibility of the training process for scheduling agents, making it convenient to evaluate their performance under various production configurations[11]. Kuhnle, et al. [12] had conducted simulation experiments to analyze the robustness of various RL designs, leading to the development of an adaptive job shop control system. Some researchers have also attempted to construct multiple agents to solve more complex JSP problems[13]. Furthermore, Liu, et al. [14] utilized the double deep Qnetwork to create a real-time scheduling approach suitable for continuous job arrivals.
+
+In conclusion, further research is required to explore the application of DRL to scenarios involving DJSP with random job arrivals. Although some research has already combined DRL and DES, there is limited research exploring random job arrival scenarios and analyzing the model's generalization capabilities. This paper addresses these gaps by discussing a PPO-based approach for DJSP with random job arrivals, aiming to complement existing research. Our focus is on assessing the model's scalability and generalization across diverse production environments. The details about the development and implementation of DRL within a dynamic scheduling DES system are provided. Additionally, the impact of reward scaling on training quality is investigated in this paper, which is a critical hyperparameter in DRL that has been overlooked in previous literature.
+
+# II. METHODOLOGY
+
+# A. Problem Description
+
+This paper is primarily focused on addressing the challenges posed by DJSP. Initially, the workshop contains $n _ { i n i t }$ jobs $\left\{ J _ { 1 } \cdots J _ { n _ { i n i t } } \right\}$ and $m$ machines $\{ M _ { 1 } \cdots M _ { m } \}$ . Each $\mathrm { j o b } J _ { i }$ is composed of $n _ { i }$ operations $\left\{ O P _ { i 1 } \cdots O P _ { i n _ { i } } \right\}$ that are processed sequentially on the machines. In this dynamic workshop with $n _ { n e w }$ jobs arrival randomly, the processing and sequencing information for each job $J _ { i }$ can only be determined after reaching system. $P T _ { i j }$ represents the processing time for the operation $O P _ { i j }$ . The due date tightness factor denoted as $f _ { i }$ serves as an indicator of the urgency of a particular job. Each job comes with an arrival time $A _ { i }$ , so the due date $D _ { i }$ can be randomly generated based on $P T _ { i j }$ and $f _ { i }$ .
+
+$$
+D _ { i } = A _ { i } + f _ { i } \cdot \sum _ { j = 1 } ^ { n _ { i } } P T _ { i j }
+$$
+
+Let $C _ { i }$ denote as the completion time of job $J _ { i }$ , and $T _ { i }$ represent the corresponding tardiness. Consequently, the optimization objective $T _ { a v g }$ can be computed as
+
+$$
+\begin{array} { c } { T _ { i } = \displaystyle \operatorname* { m a x } _ { a \times } ( C _ { i } - D _ { i } , 0 ) } \\ { T _ { a v g } = \displaystyle \sum _ { i = 1 } \frac { T _ { i } } { n _ { i n i t } + n _ { n e w } } } \end{array}
+$$
+
+Training in DRL is fundamentally an interactive process between an intelligent agent and its environment. As such, the design of a smart scheduling framework centers around three critical elements: the environment, the agent, and the Markov Decision Process (MDP) model. The MDP, with its defined states, actions, and rewards, serves as a comprehensive descriptor of the intricate learning process.
+
+The initial step involves establishing an interoperable environment using DES. The environment comprises several components: Source, Queue, Machine and Sink, with Jobs flow serving as the entities. It allows the scheduling agent to receive real-time updates on the current state of the job shop during the training process and provide timely feedback on scheduling decisions.
+
+# B. Scheduling Agent
+
+The following MDP model design is founded on[15]. 1) action space
+
+Due to the continuously changing number of jobs within the system, the decision space is also changing. Meanwhile, the output of the neural network layers remains constant. To avoid this conflict, this paper employs dispatch rules as the action space, including SPT, LPT, FIFO, LOR, LWR, MS, EDD, CR, STOP, LWRSPT, and CRSPT.
+
+2) state space
+
+The information presented below pertains to variables at decision point ????, defining two sets: $J o b _ { s y s t e m }$ , which consists of jobs remaining in the system, and $J o b _ { q u e u e }$ , representing jobs awaiting scheduling. The following relevant details for each jo $\ u _ { \ u } > J _ { i } \in J o b _ { q u e u e }$ are provided.
+
+a) $R O P _ { i }$ : the remaining operation number for job $J _ { i }$
+b) $N P T _ { i }$ : the processing time required for the next operation of job $J _ { i }$
+c) $T T D _ { i }$ : the remaining time for job $J _ { i }$ until the due date $D _ { i }$ $R P T _ { i }$ : the remaining processing time for job $J _ { i }$ $S T _ { i }$ : the slack time for job $J _ { i }$ $N T Q _ { i }$ : the number of jobs in the current waiting queue for the machine where $\mathrm { j o b } J _ { i }$ is scheduled to be processed next.
+g) $W T Q _ { i }$ : the total processing time of all jobs in the current waiting queue for the machine where job $J _ { i }$ is scheduled to be processed next.
+
+The above features constitute a set with a length corresponding to the size of $J o b _ { q u e u e }$ . To create a stable state input, four common statistical measures, namely maximum, minimum, mean, and variance, are selected to represent the feature information. Consequently, in addition to the counts of jobs in $J o b _ { s y s t e m }$ and $J o b _ { q u e u e }$ . the input dimension of the neural network layers is calculated as $7 { \times } 4 { + } 2 { = } 3 0$ .
+
+3) reward function
+
+the tardiness $T _ { i }$ of job $J _ { i }$ serves as a form of sparse reward, and it is only obtained when a job experiences a delay. To address this, the slack time is employed as a reward proxy instead of tardiness. The parameter $\beta$ represents the degree of reward scaling, which is used to enhance the convergence time and overall performance.
+
+$$
+R ( t ) = \sum _ { i \in J o b _ { s y s t e m } ( t ) } \bigl ( \mathsf { S T } _ { i } ( t + 1 ) - \mathsf { S T } _ { i } ^ { \circ } ( t ) \bigr ) \cdot \beta
+$$
+
+# C. Scheduling Framework by DRL
+
+When a 'Machine' becomes idle with multiple jobs waiting in its respective 'Queue', a scheduling event is triggered. At each decision point $t$ , the environment records the machine index requiring a decision and the jobrelated information in the queue. This state $s _ { t }$ is transmitted to the schedule agent. Subsequently, an action $a _ { t }$ is output based on current policy $\pi _ { o l d }$ which maps to a specific dispatch rule, thereby instructing the machine to select the job for the upcoming processing step. When the next decision point $t + 1$ is encountered, the environment updates information concerning the reward $r _ { t }$ , and feed back to the agent in conjunction with the next state $s _ { t + 1 }$ .This encourages the schedule agent to learn a policy that maximizes rewards, ultimately leading to the minimization of mean tardiness $T _ { a v g }$ .
+
+DRL algorithms come in various forms, and this paper opts for Proximal Policy Optimization (PPO) as the core algorithm for the schedule agent. In PPO, there are two neural networks: actor network which is responsible for making stochastic action selections and outputs action probability $p ( a _ { t } )$ , and critic network, used to approximate the state value function $V ( s _ { t } )$ . Based on the interaction process described before, each step yields a segment of trajectory information $( s _ { t } , a _ { t } , r _ { t } , V ( s _ { t } ) , p ( a _ { t } ) )$ , which is retained in the storage $M _ { o l d }$ . These trajectories are used to update parameters through backpropagation. The schedule agent continues to interact with the environment after selfupdating until the rewards converge.
+
+![](images/ae4d0196934b6681888834a9f7418b222e37296e32c72826de3ec7951af326bd.jpg)
+Fig. 1. The impact of reward scale factor on training process
+
+# III. RESULTS
+
+# A. Experiments Setup
+
+In this study, the initial condition assumes the existence of 10 jobs within the job shop floor. New jobs arrive randomly, and their arrival times follow a Poisson distribution. A total of 27 distinct production environments are established based on various parameter combinations $( E _ { n e w } , m , n _ { n e w } )$ . The data is randomly generated based on the parameter settings elaborated in Table I. The scheduling agent is initially trained in a smaller-scale scenario featuring (20,8,20) . Subsequently, the trained model is evaluated in larger-scale datasets. The simulation environment is developed with Simpy, while the PPO algorithm is implemented using PyTorch.
+
+After 5000 episodes of training ， the $T _ { a v g }$ value determined by PPO converges to 67.32, while the range for other dispatch rules falls within [84.8, 130.52]. This indicates that the scheduling agent has learned better policy through training.
+
+TABLE I PRODUCTION CONFIGURATION
+
+<table><tr><td>Parameter</td><td>Value</td></tr><tr><td>number of initial jobs (ninit)</td><td>10</td></tr><tr><td>number of machines (m)</td><td>{8,10,15}</td></tr><tr><td>number of operations of a job (op_nb)</td><td>Randint[1,m]</td></tr><tr><td>number of newly arrived jobs (nnew)</td><td>{20,50,100}</td></tr><tr><td>parameter of new job arrivals (Enew)</td><td>{20,30,40}</td></tr><tr><td>processing time of an operation (PTij)</td><td>U[10,50]</td></tr><tr><td>due date tightness factor (fi)</td><td>{1,1.2,1.5}</td></tr></table>
+
+# B. Reward Scale Analysis
+
+As rewards directly influence the policy learning, five cases with $\beta \in \left\{ 0 . 0 0 1 , 0 . 0 0 5 , 0 . 0 1 , 0 . 0 5 , 0 . 1 \right\}$ values have been conducted to explore the impact of reward scaling on training. Each case undergoes training iterations spanning 5000 episodes. As illustrated in Figure 1, it becomes evident that for $\beta \in \left\{ 0 . 0 0 5 , 0 . 0 1 , 0 . 0 5 \right\}$ , the final training performances exhibit minimal variations, and the convergence trends become apparent at approximately 3000 episodes. However, when $\beta = 0 . 1$ or $\beta = 0 . 0 0 1$ , the training outcomes are significantly inferior, with the average tardiness at convergence notably higher compared to $\beta = 0 . 0 5$ . It can be discerned that reward scaling can effectively optimize performance within a specific range. Deviating from this range, with either excessively low or high $\beta$ values, adversely impacts both convergence speed and final performance.
+
+![](images/900e7d0661b7f025f75262f2b51ff2bb7dc5f4e4cb438e08d23c39e82727df42.jpg)
+Fig. 2. Comparison results between PPO and dispatch rules
+
+# C. Comparison With Dispatch Rules
+
+In 27 different test scenarios, a comparison is conducted between the trained scheduling agent and the dispatch rules employed within the action space. The metric defined as $A T _ { a v g }$ represents the average value of $T _ { a v g }$ cross all scenarios. As illustrated in Figure 2, certain outcomes indicate that PPO outperforms the dispatch rules with an average improvement of $2 0 . 3 \%$ . It demonstrates that PPO can maintain certain performance even without the need for retraining.
+
+# D. Comparison With Hyper-Heuristics
+
+For a more comprehensive analysis, PPO is compared against two hyper-heuristics: Genetic Programming (GP) and GA-based Hyper Heuristic (GAHH). Beyond the comparison of objective function values, to emphasize the real-time performance of the proposed scheduling method, the computation times are also recorded. The dispatch rule CRSPT serves as the standard for assessing time.Both hyper-heuristic models are trained using the DEAP framework. The comparative results of the three methods concerning $A T _ { a v g }$ are presented in Figure 3. PPO demonstrates superior overall performance compared to GP and GAHH. Specifically, PPO yields better values in $74 \%$ of the cases, while GP and GAHH account for $1 5 \%$ and $1 1 \%$ , respectively. In terms of computation times, both
+
+![](images/2db8e34d455b19415223d55c97f23d761cba2db887e28e277c629e20a49defc7.jpg)
+Fig. 3. Comparison results between PPO and Hyper-Heuristics
+
+CRSPT and PPO exhibit an average runtime of approximately 0.1s. Conversely, due to the necessity for retraining, GAHH and GP have computation times of around 12s and 23s, respectively. These experimental findings underscore the effectiveness of the proposed smart approach in addressing real-time dynamic scheduling problems.
+
+# IV. CONCLUSION
+
+To address the DJSP problem that incorporates random job arrivals, this paper presents a real-time smart scheduling method realized by DRL. The schedule agent can autonomously learn through interactions with the job shop environment, leading to intelligent decision-making. This environment is constructed using discrete event simulation, and it's noteworthy that the design of the MDP model remains independent of the problem's scale. Experiments findings consistently demonstrate the superiority of the PPO-based scheduling agent over conventional dispatch rules and two other hyper-heuristic approaches particularly, when adapting to unforeseen scenarios. It effectively fulfills the prerequisites for smart scheduling design, enabling the attainment of high-quality solutions and responsiveness.
+
+In future research, there are three primary directions: delving into multi-objective scheduling problems that account for energy consumption and cost; leveraging multi-agent reinforcement learning to handle a broader range of constraints and complex scenarios; enhance the algorithm's performance by combining with other techniques.
+
+#

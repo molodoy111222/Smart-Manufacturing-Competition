@@ -1,27 +1,6 @@
-# B. Near-Optimal Feedback Control
+/td></tr><tr><td>150×15</td><td>7.8204</td><td>4.1204</td><td>2.3398</td><td>1.4041</td><td>0.9106</td><td>0.6280</td><td>0.5041</td><td>0.4472</td><td>0.4479</td><td>0.4635</td><td>0.4946</td></tr><tr><td>150×20</td><td>9.4261</td><td>5.2452</td><td>3.1342</td><td>1.9660</td><td>1.2495</td><td>0.8332</td><td>0.6181</td><td>0.5217</td><td>0.4509</td><td>0.4609</td><td>0.5010</td></tr><tr><td>200×5</td><td>1.1372</td><td>0.1172</td><td>0.0232</td><td>0.0179</td><td>0.0170</td><td>0.0165</td><td>0.0175</td><td>0.0187</td><td>0.0201</td><td>0.0176</td><td>0.0194</td></tr><tr><td>200×6</td><td>1.8018</td><td>0.2905</td><td>0.0636</td><td>0.0365</td><td>0.0331</td><td>0.0324</td><td>0.0328</td><td>0.0387</td><td>0.0372</td><td>0.0400</td><td>0.0392</td></tr><tr><td>200×7</td><td>2.5177</td><td>0.5558</td><td>0.1420</td><td>0.0855</td><td>0.0685</td><td>0.0659</td><td>0.0682</td><td>0.0646</td><td>0.0679</td><td>0.0663</td><td>0.0673</td></tr><tr><td>200×10</td><td>4.4381</td><td>1.6103</td><td>0.6218</td><td>0.3463</td><td>0.2654</td><td>0.2167</td><td>0.2143</td><td>0.2120</td><td>0.2208</td><td>0.2206</td><td>0.2195</td></tr><tr><td>200×15</td><td>7.0027</td><td>3.4534</td><td>1.8454</td><td>1.0510</td><td>0.6925</td><td>0.5053</td><td>0.3929</td><td>0.3609</td><td>0.3343</td><td>0.3403</td><td>0.3762</td></tr><tr><td>200×20</td><td>9.0735</td><td>4.7638</td><td>2.7209</td><td>1.6457</td><td>1.0222</td><td>0.6782</td><td>0.4864</td><td>0.4111</td><td>0.3844</td><td>0.3948</td><td>0.4458</td></tr><tr><td>AVG</td><td>5.6668</td><td>2.9299</td><td>1.6367</td><td>1.0177</td><td>0.6831</td><td>0.4983</td><td>0.4017</td><td>0.3556</td><td>0.3326</td><td>0.3323</td><td>0.3474</td></tr></table>
 
-Given the advantages of sliding mode control, including its simple structure and ease of implementation, as well as its ability to achieve effective convergence of the yaw angle tracking error $\psi _ { E }$ and angular velocity tracking error $r _ { E }$ ψwithout relying on analytical derivative computations or introducing filters, this paper introduces the following sliding mode manifold:
+![](images/e5dc88ef2961f07e30b45cf112c99f7f8efee4d0065a1b24d20d0b586a221bcd.jpg)
+Fig. 6. The boxplot of the average $R P D$ value obtained by PFSPNet_NEH under different $_ \alpha$ values.
 
-$$
-S = r _ { E } + \kappa _ { S } \psi _ { E } ,
-$$
-
-where $\kappa _ { S } \in \mathcal { R } _ { > 0 }$ is a sliding mode manifold parameter. Notice κ >from (20) that the achievement of $\vert S \vert \le \varepsilon _ { S }$ with $\varepsilon _ { S }$ of a small ε εconstant guarantees the convergence of the yaw angle error $\psi _ { E }$ and the yaw angular velocity error $r _ { E }$ to a small residual ψset.
-
-By defining an augmented state $X = [ S , u _ { E } ] ^ { \mathrm { T } }$ and using (19) and (20), we get
-
-$$
-\dot { X } = F + G \tau _ { E } + \Delta ,
-$$
-
-where $\boldsymbol { F } = [ F _ { r , E } + \kappa _ { S } r _ { E } , F _ { u , E } ] ^ { \mathrm { T } }$ , $G = \mathrm { d i a g } ( 1 / m _ { r } , 1 / m _ { u } )$ , $\tau _ { E } =$ $[ \tau _ { r , E } , \tau _ { u , E } ] ^ { \mathrm { T } }$ ,, and $\Delta = [ \tau _ { u , d } , \tau _ { r , d } ] ^ { \mathrm { T } }$ .
-
-, , τ , τ , , τ ,Given the nominal system of (21), i.e., $\dot { X } = F + G \tau _ { E }$ , the infinite horizon value function is constructed as
-
-$$
-\begin{array} { r l } & { J ( X ) = \displaystyle \int _ { t } ^ { \infty } \left[ \hat { \Delta } ^ { \mathrm { T } } ( \varsigma ) P \hat { \Delta } ( \varsigma ) + { X } ^ { \mathrm { T } } ( \varsigma ) Q X ( \varsigma ) \right. } \\ & { \qquad \left. + \tau _ { E } ^ { \mathrm { T } } ( \varsigma ) R \tau _ { E } ( \varsigma ) \right] d \varsigma , } \end{array}
-$$
-
-$P \in \mathcal { R } _ { > 0 } ^ { 2 \times 2 } , \ Q \in \mathcal { R } _ { > 0 } ^ { 2 \times 2 }$ , and $R \in \mathcal { R } _ { > 0 } ^ { 2 \times 2 }$
-
-> , > >Now, it is necessary to seek the optimal control action $\tau _ { E } ^ { * }$ that minimizes the cost function (22). Technically, $\tau _ { E } ^ { * }$ is τregarded as a
+The average $R P D$ value obtained by the PFSPNet_NEH with different $\alpha$ for each scale of problems is shown in Table III. The αboxplot is shown in Fig. 6. According to the investigation, we choose 0.9 as the best setting value for $\alpha$ .

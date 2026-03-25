@@ -1,0 +1,167 @@
+### Retrieval Round 1
+[Ref1]
+source=23.md
+title=II. RESEARCH METHOD
+chunk_id=23_md_3
+span=(5146,6833)
+score=0.4983
+text:
+# II. RESEARCH METHOD
+
+To identify existing couplings of DES-AI in the manufacturing domain, a systematic literature review was conducted to the standards of PRISMA [14]. The following paragraph describes the procedure using the STARLITE criteria [15].
+
+The sampling strategy of the review was selective. The included types of studies were journals and conference proceedings. The following term to search in the electronic databases IEEE Xplore, Scopus, and Science Direct was used: ((artificial AND intelligence)
+
+OR ai) AND (((discrete OR event) AND simulation) OR des) AND planning AND (production OR manufacturing OR assembly). The search term was applied to title, abstract, and keywords to find relevant publications. All publications up to March 2023 have been considered.
+
+A total of 254 entries were identified in the selected databases. In addition, 13 papers were included in the systematic selection process that had been found in a previous search using Google Scholar. These contributions are not available in the selected databases. The complete procedure is shown in Fig. 1.
+
+![](images/60423bebc18ac14e55ab8e7aee4974cc0e5020e0c9dc5f91f65f82db6deda9e3.jpg)
+Fig. 1. Overview of the literature search and selection according to the PRISMA method.
+
+One more source was extracted from the publications found. Finally, 23 studies were qualitatively analyzed and categorized, particularly with regard to the problems considered and the method combinations realized. The analysis was based on a broader understanding of AI. For example, meta-heuristics and evolutionary computations were also considered if they were defined as AI by the authors of the selected publications.
+
+---
+[Ref2]
+source=7.md
+title=1 INTRODUCTION
+chunk_id=7_md_2
+span=(3361,5561)
+score=0.4843
+text:
+tions research (OR) and computer science literature. Traditional methods such as heuristic approaches, mathematical programming and meta-heuristic methods have been used to solve this problem. However, as the landscape of real-world operations becomes increasingly dynamic and susceptible to uncertainties, these traditional methods experience limitations in addressing the challenges presented by the dynamic optimization of the JSSP. In essence, this requirement necessitates a novel perspective that can harness the power of cutting-edge technologies (Manne 1960). Recently, significant progress in artificial intelligence and machine learning (ML), particularly in reinforcement learning (RL) has delivered promising outcomes in various combinatorial optimization problems.
+
+Real-world combinatorial optimization problems, including the JSSP, are characterized by vast state spaces that render the problem computationally challenging. To tackle the intricate complexities of JSSP, we present a Deep Reinforcement Learning (DRL)-based approach to dynamically adjust scheduling in response to evolving conditions. We also developed a discrete event simulation (DES) that closely mirrors the dynamics of a job shop scheduling setting. Our research objective is to enhance adaptive scheduling and operational flexibility. Such improvements hold the promise of not only reducing costs and inefficiencies but also significantly increasing the responsiveness and robustness of manufacturing operations.
+
+The primary research questions addressed in this study are: To what extent can a DRL agent learn adaptive scheduling strategies through trial-and-error interactions with the DES of JSSP? Does DES representation enable the exploration of various JSSP scenarios, creating a rich training environment for the DRL agent? This paper makes several scientific contributions to the field of sequential decision-making and simulation modeling. Firstly, we introduce an approach that integrates DRL with DES for the JSSP. This contribution is significant for advancing our understanding of dynamic scheduling processes and offering a transformative solution to JSSP instances. Secondly, we develop a specializ
+
+---
+[Ref3]
+source=7.md
+title=2.4 Literature Review Summary
+chunk_id=7_md_10
+span=(16621,18334)
+score=0.4809
+text:
+# 2.4 Literature Review Summary
+
+Despite these successes, existing research efforts reveal gaps. One common limitation is the difficulty in accurately reflecting the dynamics of real-world manufacturing environments in the optimization process. Moreover, many studies focus on isolated aspects of the scheduling problem, such as sequencing or timing, without a comprehensive approach that captures the entire spectrum of operational decisions, including machine allocation and job prioritization. Additionally, there’s a notable scarcity in research that addresses the dynamic nature of manufacturing systems.
+
+Our research aims to bridge these gaps by proposing an approach that leverages DRL with a DES for JSSP. By creating a DES environment that represents the dynamics and complexities of real-world manufacturing processes, the DRL agent is trained to identify and adapt to patterns, leading to more robust and adaptive scheduling solutions. Unlike existing studies, our approach encapsulate both assignment and sequencing decisions, providing a holistic optimization strategy that can dynamically adjust to changes and disruptions. The hypothesis underpinning this research is that the combination of DRL and DES holds the potential to improve the efficiency of JSSP. This improvement comes from the DRL agent’s ability to learn complex, nuanced strategies for resource allocation and task prioritization that are beyond the scope of traditional heuristics. Moreover, the DES provides a safe and scalable environment for the agent to explore a wide range of scheduling scenarios, including those involving uncertainties and operational changes, thereby enhancing the adaptiveness of scheduling solutions.
+
+---
+[Ref4]
+source=16.md
+title=E. RESEARCH GAP
+chunk_id=16_md_16
+span=(21106,23306)
+score=0.4736
+text:
+# E. RESEARCH GAP
+
+Based on the literature reviewed, a research gap can be identified: There is a lack of holistic mathematical models and approaches to generate schedules, that fully provide the introduced requirements [36], [40], [41]. Several recent studies have already examined and modeled partial aspects, but not combined them. Most authors used population-based or hybrid methods, which may indicate the good suitability of this class of algorithms. However, DRL-based approaches are still primarily restricted to simple environments. Further work is required to investigate the applicability of DRL, especially in the context of DRC-FJSSP and how to reliably generate schedules in this way. It should also be emphasized, that DES models and the evaluation with real-world data have been rarely utilized. Especially, due to the highly complex reality, modern process simulation tools allow more open and simple modeling compared to pure mathematical models. We consider it very relevant to separate a simulation from the optimization procedure as much as possible to allow for customizing and extensions. Moreover, we could only identify Defersha and Rooyani [21], who optimized the computing time through parallel computing. Computational efficiency is an important requirement for a time-sensitive reactive deployment with fast re-scheduling. Table 1 classifies the studies investigated and shows a clear gap in this context.
+
+TABLE 2. Composed MILP notation.
+
+<table><tr><td>Notation</td><td>Description</td></tr><tr><td>I</td><td>Set of all job indices</td></tr><tr><td>Ti</td><td>Set of all tasks indices of a job i</td></tr><tr><td>X</td><td>Set of all setup and processing operations (see Eq.1)</td></tr><tr><td>K</td><td>Set of all station indices</td></tr><tr><td>W</td><td>Set of all worker indices</td></tr><tr><td>L</td><td>Matrix over all operation combinations (L = X × X)</td></tr><tr><td>Lk</td><td>Matrix over all operation combinations,that can be processes on station k</td></tr><tr><td>Ti,j</td><td>Release time (raw material arrival time) of a task (i,j).This just refers to the processing operation. Setup operations can</td></tr><tr><td>fi,i&#x27;</td><td>start earlier
+
+---
+[Ref5]
+source=8.md
+title=I. INTRODUCTION
+chunk_id=8_md_7
+span=(12078,12574)
+score=0.4725
+text:
+. These new frameworks have the potential to reshape traditional production paradigms. Recent research endeavors have delved into scheduling theory using DT technology. For instance, authors in [46] conducted a literature review on scheduling in smart manufacturing, categorizing their work into three main topics: scheduling, DT enabling technology, and zero-defect manufacturing models. They then explored the intersections between each pair of these topics and the intersection of all three.
+
+### Retrieval Round 2
+[Ref1]
+source=23.md
+title=I. INTRODUCTION
+chunk_id=23_md_2
+span=(3479,5146)
+score=0.5021
+text:
+ES-AI, where the search was limited to ML methods. A review of optimization applications using DES in assembly systems was conducted by [11]. Their research shows that only about $1 5 \%$ of the 52 assembly planning approaches reviewed use AI techniques in assembly DES modeling. Despite the limitations in terms of scope, both studies provide insights into the potential benefits of using AI techniques, such as improving accuracy, efficiency, or utilization of DES models.
+
+Since it is still a young research field, the potential of DES-AI and its application areas have not yet been sufficiently explored. Both for practical purposes and for further research, it is important to assess the current status with the help of a systematic literature review. The paper aims to answer the following research question: How can DES and AI be linked for simulation-based manufacturing planning and which problems can be solved with the respective coupling approaches? In the research project AKzentE4.0, the results are to be used to combine preliminary work from the field of manufacturing simulation (cf. [12,13]) with AI methods to advance the design of human-centered manufacturing systems.
+
+The paper is structured as follows. Section 2 presents the research method of the literature review of the state of the art of DES-AI approaches in the field of manufacturing. Section 3 contains a qualitative analysis of the reviewed contributions. The derived problems, application areas and solution approaches are systemized in section 4, to support the decision process for an application. The conclusion in section 5 also discusses limitations and future research needs.
+
+---
+[Ref2]
+source=23.md
+title=II. RESEARCH METHOD
+chunk_id=23_md_3
+span=(5146,6833)
+score=0.4955
+text:
+# II. RESEARCH METHOD
+
+To identify existing couplings of DES-AI in the manufacturing domain, a systematic literature review was conducted to the standards of PRISMA [14]. The following paragraph describes the procedure using the STARLITE criteria [15].
+
+The sampling strategy of the review was selective. The included types of studies were journals and conference proceedings. The following term to search in the electronic databases IEEE Xplore, Scopus, and Science Direct was used: ((artificial AND intelligence)
+
+OR ai) AND (((discrete OR event) AND simulation) OR des) AND planning AND (production OR manufacturing OR assembly). The search term was applied to title, abstract, and keywords to find relevant publications. All publications up to March 2023 have been considered.
+
+A total of 254 entries were identified in the selected databases. In addition, 13 papers were included in the systematic selection process that had been found in a previous search using Google Scholar. These contributions are not available in the selected databases. The complete procedure is shown in Fig. 1.
+
+![](images/60423bebc18ac14e55ab8e7aee4974cc0e5020e0c9dc5f91f65f82db6deda9e3.jpg)
+Fig. 1. Overview of the literature search and selection according to the PRISMA method.
+
+One more source was extracted from the publications found. Finally, 23 studies were qualitatively analyzed and categorized, particularly with regard to the problems considered and the method combinations realized. The analysis was based on a broader understanding of AI. For example, meta-heuristics and evolutionary computations were also considered if they were defined as AI by the authors of the selected publications.
+
+---
+[Ref3]
+source=23.md
+title=Linking Discrete-event Simulation with Artificial Intelligence: A Literature-based Analysis of Existing Approaches in the Context of Manufacturing Planning and Control
+chunk_id=23_md_0
+span=(0,1579)
+score=0.4801
+text:
+# Linking Discrete-event Simulation with Artificial Intelligence: A Literature-based Analysis of Existing Approaches in the Context of Manufacturing Planning and Control
+
+M. Kranz1 , V. Nitsch1 , S. Mütze-Niewöhner1 1 Institute of Industrial Engineering and Ergonomics, RWTH Aachen University, Aachen, Germany m.kranz@iaw.rwth-aachen.de
+
+Abstract - Although discrete-event simulation (DES) can successfully support the clarification of various issues in manufacturing, it is also subject to some limitations in practical applications. With the help of artificial intelligence (AI) some of these limitations may be overcome. The aim of this paper is to give a systematic overview of method combinations of DES and AI implemented in the context of manufacturing planning and control. For this purpose, a systematic literature review was conducted. The evaluation shows that there are five different approaches to combine DES and AI methods. On the one hand, DES can be used to test or train AI systems. On the other hand, AI is used to control, optimize, and analyze DES models of manufacturing systems. These combinations have been used, for example, to solve planning, decision-making, and assignment problems. The approaches found were analyzed and systematized in terms of the decision problems considered, the type of combination and the AI methods used. The results provide a basis for deciding which approaches can be applied best to a planning problem in the context of manufacturing.
+
+Keywords - Discrete-event Simulation, Artificial Intelligence, Manufacturing Planning
+
+---
+[Ref4]
+source=6.md
+title=EVALUATION CONCEPT FOR ORDER RELEASE BASED ON SIMULATION AND REINFORCEMENT LEARNING AGAINST CHANGES TO THE PRODUCTION CONFIGURATION
+chunk_id=6_md_0
+span=(0,390)
+score=0.4726
+text:
+# EVALUATION CONCEPT FOR ORDER RELEASE BASED ON SIMULATION AND REINFORCEMENT LEARNING AGAINST CHANGES TO THE PRODUCTION CONFIGURATION
+
+Tim Jankea , Michael Riesenera , Seth Schmitza , Judith Fulterera , Hendrik Eisbeina
+
+a Laboratory for Machine Tools and Production Engineering (WZL), RWTH Aachen University, Germany {t.janke,m.riesener,s.schmitz,j.fulterer,h.eisbein}@wzl.rwth-aachen.de
+
+---
+[Ref5]
+source=8.md
+title=I. INTRODUCTION
+chunk_id=8_md_4
+span=(6378,8578)
+score=0.4662
+text:
+n a manner akin to human perception, providing a comprehensive 360-degree view of the system. Additionally, knowledge graphs afford greater flexibility in effecting changes within the system. The authors in [30] introduced an architecture for a DT network founded on a knowledge graph, which embodies entity attributes. Conversely, the authors in [31] proposed an architecture enhanced with Knowledge Graphs, outlining potential application fields.
+
+Scheduling stands out as a paramount tool in the manufacturing process, exerting a substantial influence on production efficiency. Its primary objective is to optimize the utilization of available resources, minimize costs, and uphold predetermined deadlines within specified time frames, all while navigating a series of constraints. In [32], the authors view the scheduling process as an optimization problem. Their approach aims to ascertain the optimal sequence of operations, with the optimization problem encompassing various factors such as inventories, workforce, raw materials, and machinery, among others, all treated as constraints. In accordance with [33], the production scheduling problem can be categorized into several variants, including the single/multimachine scheduling problem, flexible job shop scheduling problem (FJSSP), open shop scheduling problem (OSSP), and job shop scheduling problem (JSSP). Among these, the JSSP stands out as the most intricate, and it has been formally established as an NP-Hard problem within manufacturing. Nevertheless, it finds extensive application across diverse industrial sectors [34], [35].
+
+With the advent of the Industry 4.0 revolution in 2011, the concept of cyber-physical systems expanded to encompass the production process, giving rise to the notion of cyber-physical production systems within the realm of smart manufacturing [36], [37]. These systems represent optimized and integrated processes that leverage recent technological advancements such as big data algorithms [38]. As industries embraced Industry 4.0 technologies, the emergence of Industry 5.0 aimed to ensure the sustainability of production and services [39]. While Industry 4.0 focused on integrating data with aut
+
+---
+[Ref6]
+source=8.md
+title=I. INTRODUCTION
+chunk_id=8_md_7
+span=(12078,12574)
+score=0.4564
+text:
+. These new frameworks have the potential to reshape traditional production paradigms. Recent research endeavors have delved into scheduling theory using DT technology. For instance, authors in [46] conducted a literature review on scheduling in smart manufacturing, categorizing their work into three main topics: scheduling, DT enabling technology, and zero-defect manufacturing models. They then explored the intersections between each pair of these topics and the intersection of all three.

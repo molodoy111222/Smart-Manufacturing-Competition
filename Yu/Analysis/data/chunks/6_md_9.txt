@@ -1,22 +1,5 @@
-# 3.2Fixed-Time Cooperative Guidance Law
+# 3.1.1 Classic Approaches and Heuristics
 
-For the ith USV， the path following error can be expressed as
+A distinction is made between a total of four basic order release mechanisms, three of which can be regarded as real procedures and one contains the immediate order release directly after the order has been created [21, 22]. The other procedures are scheduled order release, load-limited order release and inventoryregulating order release. The scheduled order release (SOR) determines specific release dates per order at which they are released into production regardless of the utilization or inventory, e.g. backward scheduling [21, 23]. The release time can be determined in various ways, e.g. through given intervals, based on order or production information [24]. The second mechanism is load-limited order release or workload control (WC), which releases orders based on the current utilization of the shop floor without considering specific due date information [23]. Orders in this category can be divided into two dimensions: First, the aggregation of workstations determining the utilization value e.g. overall production, specific workstations or a bottleneck machine and second, the border used e.g. upper or lower limit [22]. The last mechanism comprises inventory-regulating order release methods, releasing orders when the number of orders in production that are either in the queue or being processed falls below or exceeds a predefined limit [21].
 
-$$
-\begin{array} { r } { \left[ \begin{array} { l } { x _ { e i } } \\ { y _ { e i } } \end{array} \right] = \left[ \begin{array} { l l } { \cos \gamma _ { d i } } & { - \sin \gamma _ { d i } } \\ { \sin \gamma _ { d i } } & { \cos \gamma _ { d i } } \end{array} \right] ^ { T } \left[ \begin{array} { l } { x _ { i } - x _ { d i } ( \theta _ { i } ) } \\ { y _ { i } - y _ { d i } ( \theta _ { i } ) } \end{array} \right] } \end{array}
-$$
-
-where $\gamma _ { d i } = \mathrm { a t a n } 2 ( y _ { d i } ^ { ' } , x _ { d i } ^ { ' } ) \quad . \quad x _ { d i } ^ { \prime } = \hat { \sigma } x _ { d i } ( \theta _ { i } ) / \hat { \sigma } \theta _ { i } ~ , y _ { d i } ^ { ' } =$ $\partial y _ { _ { d i } } ( \theta _ { i } ) / \partial \theta _ { i }$
-
-The derivative of(5) is given as follows
-
-$$
-\begin{array} { r } { \left\{ \dot { x } _ { e i } = U _ { i } \cos ( \psi _ { i } + \beta _ { i } - \gamma _ { d i } ) + \dot { \gamma } _ { d i } y _ { e i } - u _ { d i } ^ { * } \dot { \theta } _ { i } \right. } \\ { \dot { y } _ { e i } = U _ { i } \sin ( \psi _ { i } + \beta _ { i } - \gamma _ { d i } ) - \dot { \gamma } _ { d i } x _ { e i } , } \\ { \left\{ \dot { \psi } _ { w i } = r _ { i } + \dot { \beta } _ { i } \right. \qquad } \end{array}
-$$
-
-where $u _ { d i } ^ { * } = \sqrt { x _ { d i } ^ { ' 2 } + y _ { d i } ^ { ' 2 } }$
-
-The fixed-time guidance law for ith USV is given by the following expression
-
-$$
-\begin{array} { r } { \left\{ \boldsymbol { u } _ { d i } = - k _ { i 1 } s i g ^ { \varepsilon _ { 1 } } ( \boldsymbol { x } _ { e i } ) - k _ { i 2 } s i g ^ { \varepsilon _ { 2 } } ( \boldsymbol { x } _ { e i } ) + u _ { d i } ^ { * } \nu _ { i s } \right. } \\ { \left. + 2 U _ { i } \sin ^ { 2 } ( \frac { \psi _ { i } - \psi _ { d i } } { 2 } ) + U _ { i } \sin ( \psi _ { i } - \psi _ { d i } ) \hat { \beta } _ { i } \right. } \\ { \left\{ \psi _ { d i } = \gamma _ { d i } - \arctan ( \frac { k _ { p } \hat { \gamma } _ { e i } } { \Delta } + \tan \hat { \beta } _ { i } ) \right. \qquad } \\ { \left. r _ { d i } = \dot { \psi } _ { d i } - k _ { i \n
+The proposed classification already includes methods, commonly referred to as heuristics, which try to find general rules rather than considering a specific state of production. Examples used in praxis are WC regarding the bottleneck machine and constant work in process (Conwip), an inventory-regulating method often indicating the referred inventory level behind, e.g. “Conwip $5 0 ^ { \circ }$ for 50 orders in process [21].

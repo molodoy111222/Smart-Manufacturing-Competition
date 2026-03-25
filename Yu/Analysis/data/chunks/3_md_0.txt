@@ -1,17 +1,7 @@
-# Cooperative path planning for USVs assembly task
+# Dynamic Hybrid Flow Shop Scheduling in Multi-Agent Manufacturing Systems via Federated Transfer Learning
 
-Pen Yao
-College of Engineering
-Ocean University of China
-Qingdao, China
-yp@ouc.edu.cn Yating Lou
-College of Engineering
-Ocean University of China Qingdao, China
-lyt1234@stu.ouc.edu.cn Keqiao Wu
-College of Engineering
-Ocean University of China Qingdao, China
-wukeqiao@stu.ouc.edu.cn
+Peiyun Ran1 , Botao Jiang2, Shuhai Wang3\*, Xiong $\mathrm { L i ^ { 4 } }$ , Lin Qin5 1. School of Cyber Science and Technology of Beihang Univerisity. Beijing, China E-mail: rpy233@buaa.edu.cn 2. China Satellite Network Application Co., Ltd E-mail: 616122353 @qq.com 3. School of Information Science and Technology of Shijiazhuang Tiedao Univerisity. Hebei Province. China E-mail: wsh36302@126.com 4. Zhongke Zidong Information Technology Co., Ltd. Beijing, China E-mail: lixiong@people-ai.cn 5. Beijing Starter Technology Co. , Ltd. E-mail: ql qkl@126.com
 
-Abstract—In recent years, with the gradual increase of human exploration and development of marine resources, unmanned surface vessel (USV) has shown great application prospects. In this paper, a distributed cooperative path planning method for USVs assembly task is proposed. First, a guidance vector field is constructed for local path planning based on the global path to guide USVs to avoid obstacles, and a reinforcement learning strategy is introduced for adaptive coefficient adjustment of the vector field. Then, the speed of each USV is regulated using the average consensus theory to satisfy the constraint of simultaneous arrival. Finally, simulation experiments are conducted to verify the feasibility and effectiveness of the proposed approach.
+Abstract: In this paper, we introduce an innovative hybrid flexible flow shop scheduling strategy based on deep reinforcement learning, specifically designed for multi-agent manufacturing systems with dynamically arriving jobs, to address the complex challenges of discrete manufacturing in the context of Industry 4.0. This strategy adeptly integrates deep reinforcement learning with federated learning techniques, addressing privacy concerns in smart manufacturing while significantly enhancing scheduling efficiency and equipment stability. We developed an advanced manufacturing equipment decision module that holistically considers the workshop environment and equipment operational status, thereby achieving real-time optimization of continuous actions, which greatly boosts manufacturing efficiency. To tackle the challenge of equipment adaptation to varying scheduling tasks, a federated knowledge transfer module was introduced, markedly improving the adaptability of equipment in dynamic scheduling environments. Validation experiments using classic MK examples demonstrate that our proposed scheduling strategy significantly improves operational efficiency, proving its practicality as an effective solution for multi-agent manufacturing systems.
 
-Index Terms—guidance vector field, path planning, deep reinforcement learning.
+Key Words: Flexible Job-shop Scheduling Problem, Deep Reinforcement Learning, Multi-agent Manufacturing Systems, Transfer Learning

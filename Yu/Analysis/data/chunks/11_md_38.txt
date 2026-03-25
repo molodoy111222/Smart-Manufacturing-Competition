@@ -1,0 +1,12 @@
+28), yielding the normalized coefficients $\alpha _ { j , k , f }$ and $\alpha _ { f , f }$ .
+
+$$
+\begin{array} { r } { \alpha _ { j , k , f } = \frac { \exp { ( e _ { j , k , f } ) } } { \sum _ { u \in \mathcal { N } _ { p } } \exp { ( e _ { j , k , f } ) } } . } \\ { \alpha _ { f , f } = \frac { \exp { ( e _ { f , f } ) } } { \sum _ { u \in \mathcal { N } _ { p } } \exp { ( e _ { f , f } ) } } . } \end{array}
+$$
+
+Finally, the factory embedding $\nu _ { f } ^ { \prime }$ is calculated by aggregating its own features and those of neighboring operations.
+
+2) Machine Node Embedding: Similar to factory nodes, machine nodes are characterized by a single connection type that generally involves multiple neighboring operations nodes linked by processing relationships. In actual scheduling processes, operations nearing their start times hold higher scheduling priority than those scheduled for later times. Therefore, we apply a machine node embedding approach analogous to the factory node embedding. The raw feature vector of each $O _ { j , k } { \in } \mathcal { N } _ { f , k , i } ^ { t }$ is enhanced by integrating its primary attributes , , ,with those of the corresponding $( O , M )$ arc as $\begin{array} { r l } { \mu _ { j , f , k , i } } & { { } = } \end{array}$ $\left[ \mu _ { j , k } | | \lambda _ { j , f , k , i } \right] \in \mathbb { R } ^ { 9 }$ , µ , , ,. Next, two separate linear transformations $\bar { \mathbf { W } } ^ { M } \in \mathbb { R } ^ { \mathbf { d } \times 4 }$ and $\mathbf { W } ^ { O } \in \mathbb { R } ^ { \mathbf { d } \times 9 }$ are employed for machine nodes and operation nodes, respectively. For a machine $M _ { f , k , i }$ , the attention coefficients $e _ { j , f , k , i }$ , ,, which denotes the importance of , , ,each neighboring operation $O _ { j , k } { \in } \mathcal { N } _ { f , k , i } ^ { t }$ , can be computed as:
+
+$$
+\begin{array} { r } { \boldsymbol { e } _ { j , f , \boldsymbol { k } , i } = \mathrm { L e a k y R e L U } \left( \mathrm { a } ^ { \mathrm { T } } \left[ \mathbf { W } ^ { \boldsymbol { M } } \boldsymbol { \varpi } _ { f , \boldsymbol { k } , i } | | \mathbf { W } ^ { \boldsymbol { o } } \lambda _ { j , f

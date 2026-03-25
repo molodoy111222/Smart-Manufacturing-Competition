@@ -1,0 +1,24 @@
+# C. Decision-Making Module
+
+We design the decision-making network based on actor–critic RL which maintains the size-agnostic property of attention models. Two MLPs are used as the actor and critic, whose parameters are denoted by $\theta$ and $\phi$ , respectively. The actor-network aims to generate a stochastic policy $\pi _ { \theta } ( a _ { t } | s _ { t } )$ in two steps: it first produces a scalar $\mu ( a _ { t } | s _ { t } )$ for each $a _ { t } \in \mathcal { A } ( t )$ and uses the softmax function to output the desired distribution, see Fig. 4. We concatenate all information related to $a _ { t } = ( O _ { i j } , M _ { k } )$ (including the extracted features of $O _ { i j }$ and $M _ { k }$ , the global features, and the compatible operation–machine pair features) in a single vector which is subsequently fed into ${ \mathrm { M L P } } _ { \theta }$ to yield
+
+$$
+\begin{array} { r } { \mu ( { a } _ { t } | s _ { t } ) = \mathbf { M } \mathbf { L } \mathbf { P } _ { \theta } \Big [ h _ { O _ { i j } } ^ { ( L ) } \Big \| h _ { M _ { k } } ^ { ( L ) } \Big \| h _ { G } ^ { ( L ) } \Big \| h _ { ( O _ { i j } , M _ { k } ) } \Big ] . } \end{array}
+$$
+
+Then, the probability of choosing action $a _ { t }$ is given by
+
+$$
+\pi _ { \boldsymbol { \theta } } ( a _ { t } \mid s _ { t } ) = \frac { \exp ( \mu ( a _ { t } | s _ { t } ) ) } { \sum _ { b _ { t } \in \mathcal { A } ( t ) } \exp ( \mu ( b _ { t } | s _ { t } ) ) } .
+$$
+
+1: Input: DANIEL with initial parameters $\overline { { \Theta = \{ \omega , \theta , \phi \} } }$
+behavior actor network $\theta _ { \mathrm { o l d } }$ , pre-sampled training data ${ \mathcal E } _ { \mathrm { t r } }$
+and fixed validation data ${ \mathcal E } _ { \mathrm { v a l } }$ ;
+2: for $n _ { \mathrm { e p } } = 1 , 2 , \ldots , N _ { \mathrm { e p } }$ do
+3: $\theta _ { \mathrm { o l d } }  \theta$
+4: for $i = 1 , 2 , \dots , | \mathcal { E } _ { \mathrm { t r } } |$ do
+5: for $t = 0 , 1 , \ldots , T$ do
+6: Sample $a _ { i , t }$ using $\pi _ { \theta _ { \mathrm { o l d } } } ( \cdot \mid s _ { i , t } )$ ;
+7: Receive the reward $r _ { i , t }$ and the new state $s _ { i , t + 1 }$ ;
+8: Collect the transition $( s _ { i

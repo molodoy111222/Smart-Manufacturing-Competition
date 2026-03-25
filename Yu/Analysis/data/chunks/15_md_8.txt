@@ -1,18 +1,6 @@
-athfrak { R } ^ { 3 \times 3 }$ and the hydrodynamic added mass $M _ { \mathit { A } } ; \mathit { C } ( \nu ) \in \Re ^ { 3 \times 3 }$ is the matrix representing Coriolis and centripetal forces, which can be divided into two components $C _ { _ { R B } } ( \upsilon )$ and $C _ { A } \left( \upsilon \right)$ ; $D ( \upsilon ) \in \mathfrak { R } ^ { 3 \times 3 }$ is the damping matrix, obtained by adding the contribution of both linear damping forces $D _ { \phantom { } _ { L } }$ and the nonlinear forces $D _ { \scriptscriptstyle { N L } }$ . The general form and expressions of these matrices are given as follows:
+a time. Constraint in (4) provides that a job is processed only once by the same machine.
 
-$$
-\begin{array} { r l } { M = M _ { _ { R B } } + M _ { _ { A } } = \left[ \begin{array} { c c c } { m _ { _ { 1 1 } } } & { 0 } & { 0 } \\ { 0 } & { m _ { _ { 2 2 } } } & { m _ { _ { 2 3 } } } \\ { 0 } & { m _ { _ { 2 3 } } } & { m _ { _ { 3 3 } } } \end{array} \right] ; } & { { } } \\ { C ( \nu ) = C _ { _ { R B } } ( \nu ) + C _ { _ { A } } ( \nu ) = \left[ \begin{array} { c c c } { 0 } & { 0 } & { c _ { _ { 1 3 } } ( \nu ) } \\ { 0 } & { 0 } & { c _ { _ { 2 3 } } ( \nu ) } \\ { - c _ { _ { 1 3 } } ( \nu ) } & { - c _ { _ { 2 3 } } ( \nu ) } & { 0 } \end{array} \right] } & { { } } \end{array}
-$$
+A disjunctive graph is a generalized graph some of whose arcs are disjunctive. Balas [30] transformed disjunctive graphs into machine scheduling problems. The JSSP can be modeled as a disjunctive graph $G = ( V , \ C \cup D )$ , as shown in Fig. 1, where $V$ is a set of nodes that each represents an operation. Additionally, there are two special nodes: a source 0 and a sink \*. $C$ and $D$ represent conjunctive arcs and disjunctive arcs, respectively. A conjunctive arc is directed, connects two successive operations in a job, and reflects the precedence constraint. A disjunctive arc is undirected, and two operations connected by a disjunction arc can be processed by the same machine. In Fig. 1, operations that can be processed by the same machine are identified by the same color. The procedure of solving the JSSP can be regarded as transforming a disjunctive graph into a directed subgraph by removing redundant arcs and determining the directions of disjunctive arcs.
 
-$$
-c _ { 1 3 } \left( \upsilon \right) = - m _ { 2 2 } \nu - m _ { 2 3 } r \qquad \mathrm { a n d } \qquad c _ { 2 3 } \left( \upsilon \right) = m _ { 1 1 } u
-$$
-
-$$
-D \left( \upsilon \right) = D _ { \cal L } + D _ { \scriptscriptstyle { N L } } \left( \upsilon \right) = \left[ \begin{array} { c c c } { { d _ { 1 1 } \left( u \right) } } & { { 0 } } & { { 0 \nonumber } } \\ { { 0 } } & { { d _ { 2 2 } \left( \upsilon , r \right) d _ { 2 3 } \left( \upsilon , r \right) } } \\ { { 0 } } & { { d _ { 3 2 } \left( \upsilon , r \right) d _ { 3 3 } \left( \upsilon , r \right) \nonumber } } \end{array} \right]
-$$
-
-In (8) - (10):
-
-$$
-\begin{array} { r l r } & { m _ { 2 2 } = m - { Y _ { \nu } } \ ; \ m _ { 2 3 } = m . \ x _ { G } - { Y _ { \cdot } } \ ; \ m _ { 3 2 } = m . \ x _ { G } - N _ { \nu } ; \quad m _ { 3 3 } = I _ { z } - N _ { \nu } } \\ & { \ d _ { 1 1 } \left( u \right) = - { ( X _ { u } + X _ { | u | \nu } \left| \nu \right| ) } \ ; \qquad \ d _ {
+![](images/ff6ec7bb34d7813abc4eb61c5eb337af13e412dc8bdc21fd0e7e09503fa3f88d.jpg)
+Fig. 2. DGERD transformer architecture.

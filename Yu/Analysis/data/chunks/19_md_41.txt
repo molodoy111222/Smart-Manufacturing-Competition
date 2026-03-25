@@ -1,0 +1,24 @@
+# VI. APPENDIX
+
+Here, details for the three types of feature vectors in the state $s _ { t }$ $\mathit { \Pi } _ { t }$ is omitted below) are provided.
+
+1) Features of Operations: Four static attributes and six dynamic properties are recorded for each $O _ { i j } \in \mathcal { O } _ { u }$ .
+
+1) Minimum processing time among all machines.
+2) Average processing time among all machines.
+3) Span of processing time among all machines.
+4) Proportion of machines that $O _ { i j }$ can be processed on.
+5) Scheduling Tag: the value is 0 if $O _ { i j }$ is unscheduled otherwise 1.
+6) Estimated Lower Bound of the Completion Time: $\underline { { C } } ( O _ { i j } )$ defined in the text.
+7) Job Remaining Number of Operations: the number of unscheduled operations in $J _ { i }$ .
+8) Job Remaining Workload: the sum of average processing time of unscheduled operations in $J _ { i }$ .
+9) Waiting Time: the time from the ready time until $T _ { s }$ (0 for $O _ { i j }$ that is not ready yet).
+0) Remaining Processing Time: the time from $T _ { s }$ until the completion time (0 for unscheduled $O _ { i j }$ ).
+
+2) Features of Machines: Each machine $M _ { k } \in \mathcal { M } _ { u }$ owns a feature vector with eight elements and the first two are static.
+
+1) Minimum processing time among all operations. 2) Average processing time of operations that $M _ { k }$ can process. 3) Number of unscheduled operations that $M _ { k }$ can process. 4) Number of candidates that $M _ { k }$ can process. 5) Free Time: the moment when $M _ { k }$ is free. 6) Waiting Time: the time from the free time until $T _ { s }$ (0 for working $M _ { k }$ ). 7) Working Tag: the value is 0 if $M _ { k }$ is free otherwise 1. 8) Remaining Processing Time: the time from $T _ { s }$ until the free time (0 for free $M _ { k }$ ). 3) Features of Compatible Operation–Machine Pairs: When a compatible pair $( O _ { i j } , M _ { k } )$ is considered, we record eight features for it and the first two are static.
+
+1) Processing time $p _ { i j } ^ { k }$ .
+2) Ratio of $p _ { i j } ^ { k }$ to the maximum processing time of $O _ { i j }$ .
+3) Ratio of $p _ { i j } ^ { k }$ to the maximum processing time of ca

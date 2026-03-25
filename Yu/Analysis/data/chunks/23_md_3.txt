@@ -1,0 +1,14 @@
+# II. RESEARCH METHOD
+
+To identify existing couplings of DES-AI in the manufacturing domain, a systematic literature review was conducted to the standards of PRISMA [14]. The following paragraph describes the procedure using the STARLITE criteria [15].
+
+The sampling strategy of the review was selective. The included types of studies were journals and conference proceedings. The following term to search in the electronic databases IEEE Xplore, Scopus, and Science Direct was used: ((artificial AND intelligence)
+
+OR ai) AND (((discrete OR event) AND simulation) OR des) AND planning AND (production OR manufacturing OR assembly). The search term was applied to title, abstract, and keywords to find relevant publications. All publications up to March 2023 have been considered.
+
+A total of 254 entries were identified in the selected databases. In addition, 13 papers were included in the systematic selection process that had been found in a previous search using Google Scholar. These contributions are not available in the selected databases. The complete procedure is shown in Fig. 1.
+
+![](images/60423bebc18ac14e55ab8e7aee4974cc0e5020e0c9dc5f91f65f82db6deda9e3.jpg)
+Fig. 1. Overview of the literature search and selection according to the PRISMA method.
+
+One more source was extracted from the publications found. Finally, 23 studies were qualitatively analyzed and categorized, particularly with regard to the problems considered and the method combinations realized. The analysis was based on a broader understanding of AI. For example, meta-heuristics and evolutionary computations were also considered if they were defined as AI by the authors of the selected publications.

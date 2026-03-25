@@ -1,26 +1,5 @@
-} & { + \tau _ { E } ^ { \mathrm { T } } R \tau _ { E } . } \end{array}
-$$
+d><td>0.0060</td></tr><tr><td>200×7</td><td>0.0385</td><td>0.0087</td><td>0.0431</td><td>0.0094</td><td>0.5863</td><td>0.1385</td><td>0.6535</td><td>0.1412</td><td>1.0894</td><td>0.3142</td><td>0.0412</td><td>0.0097</td></tr><tr><td>200×10</td><td>0.1288</td><td>0.0383</td><td>0.1410</td><td>0.0470</td><td>1.0534</td><td>0.2706</td><td>1.1635</td><td>0.2677</td><td>1.9659</td><td>0.5639</td><td>0.1252</td><td>0.0379</td></tr><tr><td>200×15</td><td>0.2878</td><td>0.1033</td><td>0.2805</td><td>0.1033</td><td>1.8855</td><td>0.3950</td><td>1.9592</td><td>0.3804</td><td>3.5649</td><td>0.8154</td><td>0.1993</td><td>0.0714</td></tr><tr><td>200×20</td><td>0.3632</td><td>0.1480</td><td>0.3511</td><td>0.1285</td><td>2.4772</td><td>0.4398</td><td>2.5585</td><td>0.3799</td><td>4.7352</td><td>0.8785</td><td>0.2128</td><td>0.0874</td></tr><tr><td>AVG</td><td>0.2657</td><td>0.1690</td><td>0.2671</td><td>0.1681</td><td>1.6857</td><td>0.6811</td><td>1.6915</td><td>0.6423</td><td>2.8500</td><td>1.1731</td><td>0.2053</td><td>0.1353</td></tr></table>
 
-To improve the efficiency of online learning and achieve finite-time convergence of the critic NN, this paper introduces a novel target function given by
+TABLE V THE COMPUTATION TIME OF ONE INSTANCE IN EACH SCALE (MS)
 
-$$
-e _ { T , C } = { \frac { \kappa _ { C , 1 } } { 2 } } \varepsilon _ { C } ^ { 2 } + { \frac { \kappa _ { C , 2 } } { ( \ell _ { C } + 1 ) } } | \varepsilon _ { C } | ^ { \ell _ { C } + 1 } ,
-$$
-
-where $\kappa _ { C , 1 } \in \mathcal { R } _ { > 0 } , \ \kappa _ { C , 2 } \in \mathcal { R } _ { > 0 }$ , and $0 < \ell _ { C } < 1$ .
-
-κ , > , κ , > < \` <By using the normalized gradient descent approach [32] and the target function (30), we design the training policy for the critic NN as
-
-$$
-\dot { \hat { W } } _ { C } = - \frac { \kappa _ { C , 1 } \varepsilon _ { C } + \kappa _ { C , 2 } \mathrm { s i g } ^ { \ell _ { C } } \left( \varepsilon _ { C } \right) } { 1 + \| \frac { \partial \varepsilon _ { C } } { \partial \hat { W } _ { C } } \| ^ { 2 } } \frac { \partial \varepsilon _ { C } } { \partial \hat { W } _ { C } } ,
-$$
-
-where $\begin{array} { r } { \frac { \partial \varepsilon _ { C } } { \partial \hat { W } _ { C } } = \frac { \partial S _ { C } } { \partial X _ { \ast } ^ { \mathrm { T } } } \left( F + G \tau _ { E } + \hat { \Delta } \right) } \end{array}$
-
-∂ C ∂ τFor a same admissible control action $\tau _ { E }$ , by using the critic τNN (27), we can rewrite the HJB equation (24) as
-
-$$
-\begin{array} { r l } { H \left( X , \tau _ { E } , \frac { \partial J } { \partial X } \right) = } & { W _ { C } ^ { * T } \frac { \partial S _ { C } } { \partial X ^ { \mathrm { T } } } \left( F + G \tau _ { E } + \Delta \right) + \hat { \Delta } ^ { \mathrm { T } } P \hat { \Delta } } \\ & { + X ^ { \mathrm { T } } Q X + \tau _ { E } ^ { \mathrm { T } } R \tau _ { E } + e _ { H J B } , } \end{array}
-$$
-
-where $e _ { H J B } ~ = ~ \partial e _ { N , C } / \partial X ^ { \mathrm { T } } \left( F + G \tau _ { E } + \Delta \right) + { \cal W } _ { C } ^ { * T } \partial S _ { C } / \partial X ^ { \mathrm { T } } \tilde { \Delta }$ with $\tilde { \Delta } = \hat { \Delta } - \Delta$ ∂ , /∂ τ ∂ /∂is the reconstruction error resulting from
+<table><tr><td>n×m</td><td>LPT_NEH</td><td>Rand_NEH</td><td>PFSPNet_LS1</td><td>PFSPNet_LS2</td><td>PFSPNet_LS3</td><td>PFSPNet_NEH</td></tr><tr><td>50×5</td><td>1.4146</td><td>1.3882</td><td>1.9348</td><td>1.9978</td><td>2.3579</td><td>1.5920</td></tr><tr><td>50×6</td><td>1.4310</td><td>1.4162</td><td>2.0320</td><td>2.0432</td><td>2.4736</td><td>1.6853</td></tr><tr><td>50×7</td><td>1.4536</td><td>1.4342</td><td>2.0622</td><td>2.1231</td><td>2.5263</td><td>1.7200</td></tr><tr><td>50×10</td><td>1.5351</td><td>1.5154</td><td>2.2262</td><td>2.4509</td><td>2.8302</td><td>1.8470</td></tr><tr><td>50×15</td><td>1.7394</td><td>1.7353</td><td>2.7392</td><td>3.1962</td><td>3.5247</td><td>2.0298</td></tr><tr><td>50×20</td><td>1.8549</td><td>1.8536</td><td>3.2532</td><td>3.8873</td><td>4.2073</td><td>2.4073</td></tr><tr><td>100×5</td><td>4.2331</td><td>4.2337</td><td>5.0937</td><td>5.8524</td><td>5.8934</td><td>4.7374</td></tr><tr><td>100×6</td><td>4.3599</td><td>4.3182</td><td>5.0604</td><td>5.9109</td><td>6.7859</td><td>4.8643</td></tr><tr><td>100×7</td><td>4.4853</td><td>4.4959</

@@ -1,0 +1,8 @@
+# B. Using AI to create DES models
+
+The developing of DES models, especially the developing of complex systems, must be time efficient to be useful for manufacturing planning. AI methods can therefore support the modeling task, as shown in Fig. 3. In this case, the AI method uses manufacturing related data (and optionally user-defined parameters) to create a model in the DES.
+
+![](images/539ca42e4feb05c404d36aa915332cf8d75ab8fa2dc3348aba4e57a9f6dba190.jpg)
+Fig. 3. AI is used to model the behavior of systems in DES.
+
+The applications show that AI can provide support in metamodeling by deriving logics from the production data of a complex process. These logics are transferred to an abstracted model and implemented in the DES [28]. In addition, this approach was used to identify an optimal production layout by using the AI method to generate suggested layouts based on quantitative targets as well as qualitative targets [29]. For example, the C4.5 algorithm was used in this approach.

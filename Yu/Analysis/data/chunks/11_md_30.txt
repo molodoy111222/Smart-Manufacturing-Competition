@@ -1,0 +1,11 @@
+time and $\begin{array} { r } { \left| M _ { f , k , i } \right| \leq \sum _ { f \in F } l _ { f , k } } \end{array}$ , it follows that $\begin{array} { r } { | A _ { t } | \le n \cdot \sum _ { f \in F } l _ { f , k } } \end{array}$ . Notably, , , , ,after the initial operation of a job is assigned to a factory, all subsequent operations of that job must be assigned to the same factory. Consequently, for non-initial operations of each job, the action set $A _ { t }$ will be smaller.
+
+3) State Transition: Each decision step $t$ is triggered by the completion of an operation by a machine. If multiple machines complete their operations simultaneously, the agent must make multiple scheduling decisions. After each decision, the step advances from $t$ to $t + 1$ . The environment then transitions to a new state $s _ { t + 1 }$ based on the previous state $s _ { t }$ and the action $a _ { t }$ selected by the agent. Notably, in the initial state $s _ { 0 }$ , where all jobs and machines are available, the agent initially schedules $\sum _ { f \in F } \sum _ { k \in K } l _ { f , k }$ operations until no further $( O , M )$ or $( J , F )$ pairs are available.
+
+4) Reward Function: The reward function integrates both the action space and the state representation, guiding the optimization of the strategy [13], [69]. The reward function is defined as Eq. (24), where $w _ { 1 }$ and $w _ { 2 }$ are weights, ensuring that the magnitudes of the first and second terms are comparable. When the discount factor $\gamma = 1$ , the cumulative reward is
+
+calculated as
+
+$$
+\begin{array} { c c } { { r \left( s _ { t } , a _ { t } , s _ { t + 1 } \right) = w _ { 1 } ( C _ { m a x } \left( s _ { t } \right) - C _ { m a x } \left( s _ { t + 1 } \right) ) + w _ { 2 } ( T E C \left( s _ { t } \right) } } \\ { { \displaystyle - T E C \left( s _ { t + 1 } \right) ) } } & { { ( 2 } } \\ { { \displaystyle G = \sum _ { t = 0 } ^ { | O | } r \left( s _ { t } , a _ { t } , s _ { t + 1 } \right) = w _ { 1 } \left( C _ { m a x } \left( s _ { 0 } \right) - C _ { m a x } \right) } } \\ { { \displaystyle + w _ { 2 } \left( T E C \left( s _ { 0 } \right) - T E C \right) . } } & { { ( 2 } } \end{array}
+$

@@ -1,0 +1,10 @@
+# Algorithm 1: Genetic Algorithm
+
+FIGURE 10. Machine selection part mutation.
+FIGURE 11. The Pseudo code for GA.
+
+<table><tr><td>Initialize variables Initial population: global selection,local selection,random selection F=array of feasible solutions calculate makespan foreach iteration: F_best=min ofF tournament selection machine selection two-point crossover TPX</td></tr></table>
+
+be repeated as much as the number of operations in the job. So, mutation can be performed if we exchange two positions belonging to different jobs.
+
+The Pseudo code for GA algorithm is presented in Fig. 11.

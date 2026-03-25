@@ -1,0 +1,12 @@
+# D. Decision-Making Process
+
+In the decision-making process at step $t$ , $\pi _ { \omega ^ { 1 } } ( a _ { t } | s _ { t } )$ and $\pi _ { \omega ^ { 2 } } ( a _ { t } | s _ { t } )$ πω are designed to evaluate and score the two types πωof candidate actions. The factory node embedding $\nu _ { f } ^ { \prime }$ is concatenated with the operation node embedding $\mu _ { j , k } ^ { \prime }$ to form a ,vector representing the job-factory pair. Similarly, the machine node embedding 0Lf k i i s concatenated with the operation node embedding $\mu _ { j , k } ^ { \prime }$ \$ , ,to represent the operation-machine pair. These ,concatenated vectors are then input into two MLPs to calculate the priority $P r \left( a _ { t } \mid s _ { t } \right)$ of each action, as shown in Eq. (37),
+
+$$
+\begin{array} { r } { \operatorname* { P r } \left( a _ { t } | s _ { t } \right) = \left\{ \begin{array} { l l } { \mathrm { M L P } _ { \omega ^ { 1 } } \left[ \mu _ { j , k } ^ { \prime L } \| \nu _ { f } ^ { \prime L } \| h _ { t } ^ { D } \right] , } & { a _ { t } \in \left( J _ { j } , F _ { f } \right) } \\ { } & { } \\ { \mathrm { M L P } _ { \omega ^ { 2 } } \left[ \mu _ { j , k } ^ { \prime L } \| \varpi _ { f , k , i } ^ { \prime L } \| h _ { t } ^ { D } \right] , } & { a _ { t } \in \left( O _ { j , k } , M _ { f , k , i } \right) } \end{array} \right. } \end{array}
+$$
+
+where $\mathrm { M L P } _ { \omega ^ { 1 } }$ and $\mathrm { M L P } _ { \omega ^ { 2 } }$ are structured with two hidden ωlayers, each containing $d _ { \omega ^ { i } }$ neurons and employing the tanh ωactivation function. Further, the softmax function is employed to calculate the probability of selecting each $a _ { t }$ , thereby guiding the action sampling process during training, as depicted in Eq. (39).
+
+$$
+\begin{array} { r } { \pi _ { \omega ^ { i } } ( a _ { t } | s _ { t } ) = \frac { \exp ( \operatorname* { P r } ( a _ { t } | s _ { t } ) ) } { \sum _ { a _ { t } ^ { \prime } \in A _ { t } } \exp ( \operatorname* { P r } ( a _ { t } ^ { \prime } | s _ { t } ) ) } , \quad i \in \{ 1 , 2 \} } \\ { a _ { t }  \mathrm { a r g m a x } _ { \forall a _ { t } ^ { \prime } \in A _ { t } } \pi _ { \ome

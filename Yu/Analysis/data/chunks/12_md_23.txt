@@ -1,0 +1,3 @@
+# D. GENETIC ALGORITHM (GA)
+
+In order to benchmark the performance of the RL agent in a representative way, a suitable metaheuristic algorithm was employed. Here, we utilized a Non-dominated Sorting GA (NSGA-II), which is a widely used multi-objective GA in the current scheduling literature as well as in many realworld applications [34], [35]. The GA was implemented in the Python framework pymoo, which provides a set of modern, suitably preconfigured metaheuristics for multiobjective optimization [36]. Appropriate and modified GA operators were used for fair comparability and are described in the following subsections.

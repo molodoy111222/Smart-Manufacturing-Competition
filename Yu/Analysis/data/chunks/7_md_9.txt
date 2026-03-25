@@ -1,32 +1,3 @@
-c { m c } { n a b } M _ { i } e _ { i 0 } ^ { \frac { m - n } { m } } + \frac { m c b } { n a } M _ { i } e _ { i 0 } ^ { \frac { m + n } { m } }
-$$
+roach, which includes the use of the dueling double DQN with prioritized replay, demonstrates its efficacy through static computational experiments on several JSSP instances, showing superior performance especially in dynamic environments with variable processing times. (Lang et al. 2020) demonstrates the efficacy of DQN in deriving high-quality, real-time scheduling solutions for a flexible job shop with integrated process planning, underscoring DQN’s low training requirements and its agents’ capacity to generalize solutions to new problems.
 
-The derivation of this is given as:
-
-$$
-\dot { \varOmega } _ { i } = \dot { v } _ { i z } - \dot { \tau } _ { i w }
-$$
-
-Therefore $\dot { v } _ { i z }$ can be designed as follows:
-
-$$
-\begin{array} { r } { \dot { v } _ { i z } = - ( \mathsf { r } k _ { i o } ( t ) \mathsf { \lrcorner } + \mathsf { r } \eta _ { i o } \mathsf { \lrcorner } ) \operatorname { s g n } ( \varOmega _ { i } ) } \end{array}
-$$
-
-where $\eta _ { i 0 } = \left[ \eta _ { i 0 , 1 } , \eta _ { i 0 , 2 } , \eta _ { i 0 , 3 } \right] ^ { T } , k _ { i 0 } = \left[ k _ { i 0 , 1 } , k _ { i 0 , 2 } , k _ { i 0 , 3 } \right] ^ { T }$ ， $\eta _ { i 0 , n }$ is the smaller positive number, $k _ { i 0 , n }$ is the time-varying gain to be designed. According to (17) and (18), it can be obtained that:
-
-$$
-\dot { \Omega } _ { i } = - \left( \eta _ { i 0 , n } + k _ { i 0 , n } ( t ) \right) s g n ( \varOmega _ { i } ) - \dot { \tau } _ { i w , n } , n = 1 , 2 , 3
-$$
-
-It is worth noting that a sufficient condition for generating a sliding mode motion in finite time is that the $k _ { i 0 , n } ( t ) >$ $\left| \dot { \tau } _ { i w , n } \right|$ . To improve the utility of adaptive laws, according to Lemma 1, the gain parameters are given by the double-layer adaptive law:
-
-$$
-\dot { k } _ { i 0 , n } ( t ) = - \big [ R _ { i 0 , n } + r _ { i 0 , n } ( t ) \big ] s g n \big ( \delta _ { i 0 , n } \big ) , n = 1 , 2 , 3
-$$
-
-$$
-\begin{array} { r } { \dot { \gamma } _ { i 0 , n } ( t ) = \Big \{ \gamma _ { i 0 , n } \big | \delta _ { i 0 , n } ( t ) \big | , i f \big | \delta _ { i 0 , n } ( t ) \big | > A _ { i 0 , n } } \\ { 0 , o t h e r w i s e } \end{array}
-$$
-
-where $\varDelta _ { i 0 , n }$ and $\gamma _ { i 0 , n }$ are parameters to be designed, $R _ { i 0 , n }$ is a fixed number of normal. Obviously, the first layer of the adaptive law (20) directly determines the amplitude of the switching signal $k _ { i 0 , n }$ in (18).The variation of $k _ { i 0 , n }$ is also influenced by the adaptive parameters $\gamma _ { i 0 , n }$ of the second layer.
+In a recent review, (Panzer and Bender 2022) assess DRL’s performance across various domains including process control and maintenance. This study acknowledges DRL’s ability to surpass conventional algorithms by managing uncertainties more adeptly, though it also calls for further research to enhance the practical application and optimization of DRL in production systems. (Hammami et al. 2022) address JSSP with real-time job arrivals using Proximal Policy Optimization Actor-Critic and Graph Neural Networks (GNNs). This study highlights the continuous adaptability and potential for efficiency gains through realtime algorithmic adjustments, albeit noting the extended training required for optimal policy convergence. (Devanga, Badilla, and Dehghanimohammadabadi 2022) illustrate the effective combination of DRL and DES to address complex scheduling problems within industrial settings, utilizing Simio DES software and Python. Their methodology underscores the potential of embedding AI-driven operations in simulation environments, thereby advancing decision-making capabilities.

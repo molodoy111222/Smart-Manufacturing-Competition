@@ -1,0 +1,3 @@
+# c: ATTACKING THE PREY (CONVERGENCE)
+
+As the wolves get closer to the prey, the $A$ coefficients gradually decrease (because a decreases with each iteration). This means the wolves’ movements become more refined, converging towards the best solutions (schedules) found by alpha, beta, and delta. This gradual reduction helps the algorithm transition from exploration (searching the space broadly) to exploitation (focusing on refining the best solutions).

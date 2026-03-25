@@ -1,0 +1,10 @@
+# 4) OPERATION SEQUENCE PART CROSSOVER
+
+The operation sequence part crossover is different from the machine selection part because we need to preserve the precedence of each operation over the other following operations. Suppose we have five jobs; each job consists of three operations. The steps for performing operation sequence crossover can be summarized as follow:
+
+1) randomly select two different jobs and refer to them as job set J (here in this explanation job 2 and job 5). Then select two different parents P1 and P2 as shown in Fig. 9.
+2) Mark alleles in P1 and P2 that belong to J, that means six alleles in each parent (three for each job).
+3) preserve the gene location and content of each marked allele in P1 and delete marked alleles in P2.
+4) fill the unmarked alleles in P1 with the remaining alleles in P2 in the same order they appear in P2.
+
+As in machine selection part crossover the resulting chromosomes solutions are all feasible.

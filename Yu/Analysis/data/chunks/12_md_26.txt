@@ -1,0 +1,13 @@
+# 2) INITIALIZATION
+
+Due to the limited capacity of the central buffer, it was not possible to generate feasible individuals for the base population by randomly permuting the SFP sequence. As a result, the number of viable sequences for processing the SFP on the PAS is restricted and must be determined with consideration of this bottleneck. For this purpose, let the matrix $M$ be the starting point for generating a feasible individual. Each row corresponds to a specific FAS, where the columns (from left to right) determine the predefined sequence based on $r _ { i , j }$ (see Table 2). As also depicted in Figure 2, the individual is generated as follows:
+
+1) For a diversity of possible sequences, $M$ undergoes a line-wise shuffling using a randomly generated permutation matrix $P \colon M \gets M \times P$
+2) $M$ is column-wise flattened to create a valid sequence for the PAS, where the buffer capacity cannot be exceeded. However, the setup effort is still high when using this vector.
+
+3) From left to right: Remove all types from the sequence, which are initially available in the buffer and therefore not required to be processed on the PAS.
+
+4) The sequence is clustered according to a randomly selected group size $n$ , grouping identical SFP types and reducing setup efforts. The clustering starts with the first element of the sequence, followed by moving the next $n - 1$ elements of the same type in front of the current element. Afterwards, the next element in the sequence is selected and the process is repeated.
+
+![](images/104fe7a9b51bdd450f880453089efb5a38a3a86350f9b2071b03ecd0a6136241.jpg)
+FIGURE 2. An exemplary creation of an individual (SFP sequence) for the base population, taking into account the bottleneck of the central buffer and the clustering of identical SFP types to minimize PAS setup efforts.

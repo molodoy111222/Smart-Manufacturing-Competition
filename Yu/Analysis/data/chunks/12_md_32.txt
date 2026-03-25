@@ -1,0 +1,9 @@
+Value</td></tr><tr><td>lambda</td><td>0.95</td></tr><tr><td>clip_param</td><td>0.1</td></tr><tr><td>lr</td><td>1.7 × 10-4</td></tr><tr><td>gamma</td><td>0.95</td></tr><tr><td>train_batch_size</td><td>1024</td></tr><tr><td>sgd_minibatch_size</td><td>32</td></tr><tr><td>num_sgd_iter</td><td>15</td></tr><tr><td>fcnet_hiddens</td><td>[256,256]</td></tr><tr><td>fcnet_activation</td><td>relu</td></tr></table>
+
+TABLE 5. Performance of RL and GA.
+
+<table><tr><td colspan="3">RL</td><td colspan="2">NSGA2</td></tr><tr><td>week</td><td>Nfail</td><td>SE</td><td>Nfail</td><td>SE</td></tr><tr><td>1</td><td>0</td><td>227.7</td><td>8</td><td>956.5</td></tr><tr><td>2</td><td>0</td><td>144.0</td><td>0</td><td>197.3</td></tr><tr><td>3</td><td>0</td><td>140.1</td><td>1</td><td>221.1</td></tr><tr><td>4</td><td>0</td><td>127.0</td><td>6</td><td>204.0</td></tr><tr><td>5</td><td>0</td><td>140.0</td><td>4</td><td>132.2</td></tr></table>
+
+Furthermore, the average setup efforts in weeks 1-4 are in some cases significantly smaller with RL than with the successful trials with GA. For example, with RL at week 3 the setup effort is on average $3 6 . 6 \%$ smaller compared to GA, at week 1 even by $7 6 . 1 \%$ . Likewise, the variance of the setup efforts for weeks 1-4 is smaller with RL, as can be seen from the boxplots. At week 5, no successful solution could be learned with GA 4 times. The remaining 6 trials, on the other hand, show an average of $5 . 6 \%$ smaller setup effort compared to the RL results.
+
+Overall, it can be concluded that our proposed RL approach leads much more robustly to successful solutions with on average less setup effort compared to state-of-the-art metaheuristics.

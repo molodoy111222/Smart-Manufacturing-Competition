@@ -1,0 +1,7 @@
+# V. CONCLUSION AND FUTURE WORK
+
+This article aims to solve the fuzzy distributed hybrid flow-shop scheduling problem, regarding the makespan, total energy consumption, and delivery accuracy as optimization objectives, by designing a 3-D EDA based on RL. The effects of important parameters on the proposed algorithm are analyzed, and the effects of each problem-specific strategy are verified through experiments and tests. Comprehensive comparisons and analysis demonstrate that the 3D-EDA/RL is able to achieve superior performance on all the instances, especially on large-scale instances. Therefore, it can be concluded that the cooperation of well-designed strategies and the EDA is effective for solving scheduling problems with high complexity, while the embedding of RL can further enhance the ability to search for better solutions.
+
+In the future, the 3D-EDA/RL can be expanded to address distributed scheduling problems with constraints such as type-2 fuzzy processing time, sequence-dependent setup time, and limited buffers, by adding corresponding constraints. In
+
+#

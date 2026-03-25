@@ -1,19 +1,11 @@
-ht) ^ { 2 } } \tilde { W } _ { C } + \frac { \kappa _ { C , 2 } } { 2 } \frac { \delta _ { 3 } ^ { 2 } } { \left( 1 + \| \frac { \partial \varepsilon _ { C } } { \partial \tilde { W } _ { c } } \| ^ { 2 } \right) ^ { 2 } } } \\ & { + \kappa _ { C , 2 } \frac { \delta _ { 3 } ^ { 2 } } { 1 + \| \frac { \partial \varepsilon _ { C } } { \partial \tilde { W } _ { c } } \| ^ { 2 } } . } \end{array}
-$$
+# E. Performance on the Benchmark
 
-Thus, (45) satisfies
+In this section, we compare PFSPNet_NEH, Gupta [12], CDS [11], NEH [8] and NEHFF [19] by using the Tarillard benchmarks [55]. The average RPD value and variance of RPD of each algorithm for each scale of problems are shown in Table IX.
 
-$$
-\begin{array} { r l } { \Dot { V } _ { D } \leq } & { - X ^ { \mathrm { T } } \sigma _ { X } X - \sigma _ { \hat { \Delta } } \| \hat { \boldsymbol { \Delta } } \| ^ { 2 } - \tilde { W } _ { C } ^ { \mathrm { T } } \sigma _ { \tilde { W } _ { C } , C } \tilde { W } _ { C } } \\ & { - \operatorname { t r } \left\{ \tilde { W } _ { A } ^ { \mathrm { T } } \sigma _ { \tilde { W } _ { A } } \tilde { W } _ { A } \right\} - \operatorname { t r } \left[ \kappa _ { A , 2 } \frac { \tilde { W } _ { A } ^ { \mathrm { T } } S _ { A } } { 1 + \| S _ { A } \| ^ { 2 } } \mathrm { s i g } ^ { \ell _ { A } } \right. } \\ & { \times \left. \left( \tilde { W } _ { A } ^ { \mathrm { T } } S _ { A } + 0 . 5 R ^ { - 1 } G \frac { \partial S _ { C } ^ { \mathrm { T } } } { \partial X } \tilde { W } _ { C } + e _ { N , C , A } \right) ^ { \mathrm { T } } \right] + \delta _ { 5 } + \delta _ { C } . } \end{array}
-$$
+Compared with CDS and Gupta, PFSPNet can output better results on all scales. As for NEH and NEHFF, PFSPNet_NEH produces smaller or equal RPD than NEH and NEHFF on 9 and 8 of 11 instances. The VAR values of the PFSPNet_NEH are still smaller than Gupta, CDS and NEH. Thus, PFSPNet_NEH can still perform better than the compared algorithms on the Tarillard benchmarks.
 
-where
+In brief, the satisfactory performance of the PFSPNet_NEH owes to the DRL-based end-to-end model to generate feasible schedule efficiently and the improvement strategy to refine the schedule effectively. So, the PFSPNet_NEH is a competitive algorithm for solving the PFSP.
 
-$$
-\begin{array} { r l } & { \sigma _ { \tilde { W } _ { c } , C } = \sigma _ { \tilde { W } _ { C } } - \sigma _ { C } \frac { \frac { \partial \varepsilon _ { C } } { \partial \tilde { W } _ { c } } \left( \frac { \partial \varepsilon _ { C } } { \partial \tilde { W } _ { c } } \right) ^ { \mathrm { T } } } { \left( 1 + \| \frac { \partial \varepsilon _ { C } } { \partial \tilde { W } _ { c } } \| ^ { 2 } \right) ^ { 2 } } , } \\ & { \sigma _ { C } = \left\{ \begin{array} { l l } { 0 . 5 , } & { \mathrm { i f ~ } | \tilde { W } _ { C } ^ { \Gamma } \frac { \partial \varepsilon _ { C } } { \partial \tilde { W } _ { C } } - e _ { H J B } | \leq 1 } \\ { 0 . 5 + \frac { K _ { C , 2 } } { 2 } , } & { \mathrm { o t h e r w i s e } , } \end{array} \right. } \end{array}
-$$
+TABLE IX THE AVERAGE RPD VALUE AND VARIANCE OF RPD VALUE OF EACH ALGORITHM ON THE TAILLARD BENCHMARK
 
-and
-
-$$
-\delta _ { C } = \left\{ \begin{array} { l l } { \kappa _ { C , 2 } \disp
+<table><tr><td rowspan="2">n×m</td><td colspan="2">Gupta</td><td colspan="2">CDS</td><td colspan="2">NEH</td><td colspan="2">NEHFF</td><td colspan="2">PFSPNetNEH</td></tr><tr><td>MEAN</td><td>VAR</td><td>MEAN</td><td>VAR</td><td>MEAN</td><td>VAR</td><td>MEAN</td><td>VAR</td><td>MEAN</td><td>VAR</td></tr><tr><td>20×5</td><td>10.4142</td><td>27.4856</td><td>6.6236</td><td>16.8176</td><td>0.9660</td><td>0.7979</td><td>0.0405</td><td>0.0107</td><td>0.0405</td><td>0.0107</td></tr><tr><td>20×10</td><td>19.0466</td><td>63.8708</td><td>8.9017</td><td>15.9417</td><td>0.3808</td><td>0.3774</td><td>0.4896</td><td>0.9642</td><td>0.3830</td><td>0.7954</td></tr><tr><td>20×20</td><td>18.6698</td><td>8.2228</td><td>7.5275</td><td>3.0759</td><td>0.4101</td><td>0.3847</td><td>0.0847</td><td>0.0717</td><td>0.3225</td><td>0.1940</td></tr><tr><td>50×5</td><td>11.8721</td><td>38.8558</td><td>6.6467</td><td>3.9932</td><td>0.2523</td><td>0.1124</td><td>0.0787</td><td>0.0304</td><td>0.1884</td><td>0.0779</td></tr><tr><td>50×10</td><td>16.7139</td><td>13.0688</td><td>9.5408</td><td>7.1932</td><td>0.5335</td><td>0.3828</td><td>0.6882</td><td>0.5523</td><td>0.5480</td><td>0.5814</td></tr><tr><

@@ -1,0 +1,3 @@
+# A．Problem Statement
+
+Within thissection, we aim to present a comprehensive formulation of the permutation no idle flow shop-scheduling problem. As a nonlinear mixed-integer programming model. This model incorporates two distinct objectivefunctions, eachservingasa bi-objective optimization criterion. The first objective function pertains to the minimization of total tardiness,while the second objective function focuses on reducing the overall energy consumptionrate.Byaddressingbothobjectives simultaneously,we can effectively optimize the system's performance and efficiency.

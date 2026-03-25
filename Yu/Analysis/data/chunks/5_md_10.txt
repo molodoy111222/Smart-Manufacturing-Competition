@@ -1,26 +1,41 @@
-# 3.2 Controller design
-
-Step 1: To transform the constraint problem related to the trajectory tracking position error $x _ { 1 }$ into a bounded problem concerning the new error variable $H _ { 1 }$ , it is essential to define the upper and lower bounds for the PPF as follows:
-
-$$
-\left\{ \begin{array} { l } { \Omega _ { 1 } \left( t \right) = + \hbar _ { \operatorname* { m a x } } \varpi _ { i } \left( t \right) } \\ { \Omega _ { 2 } \left( t \right) = - \hbar _ { \operatorname* { m i n } } \varpi _ { i } \left( t \right) } \end{array} \right.
+= 1 , \mathrm { { t h e n } } z _ { i j i ^ { \prime } j ^ { \prime } } + z _ { i ^ { \prime } j ^ { \prime } i j } = 1 , } \end{array}
 $$
 
-Then, a suitable nonlinear error conversion function is designed as follows:
-
 $$
-H _ { 1 } = f \left( x _ { 1 } , \Omega _ { 1 } , \Omega _ { 2 } \right) = \frac { x _ { 1 } } { \left( \Omega _ { 1 } - x _ { 1 } \right) \left( x _ { 2 } + \Omega _ { 2 } \right) }
+r \in R , \forall i , i ^ { \prime } \in N , j = 1 , . . . , n _ { i } , j ^ { \prime } = 1 , . . . , n _ { i ^ { \prime } } .
 $$
 
-In this context, $H _ { 1 }$ represents the updated error variable following the application of the error conversion function. Equation (14) fulfills the following three conditions:
-
-• $H _ { 1 } \ = \ f ( x _ { 1 } , \Omega _ { 1 } , \Omega _ { 2 } )$ is a strictly monotonically decreasing function of time $t$ .
-· $e = 0$ if and only if $H _ { 1 } = 0$ .
-• When the trajectory tracking error is closer to the upper and lower bound of the PPF (13), the error variable undergoes a transformation such that, after conversion, it tends to approach infinity.
-
-Lemma 3 [15] A logarithmic performance function has been utilized to constrain the system tracking error variable within the PPF. However, the complexity arises from the requirement to utilize the corresponding logarithmic inverse function in the error conversion process, potentially causing computational challenges and the singularity problem in the designed control law.
-
-The derivative of formula (14) can be obtained:
+Eqn.(6) is linearized and replaced by the following equations,
 
 $$
-\begin{array} { r } { \dot { x } _ { 1 } \left( \Omega _ { 1 } - x _ { 1 } \right) \left( x _ { 1 } + \Omega _ { 2 } \right) - \hphantom { x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x } } \\ { \dot { H } _ { 1 } = \frac { x _ { 1 } } { \hphantom { x x x x x x x x x x x x x x x x } + \left( \Omega _ { 1 } - x _ { 1 } \right) ^ { 2 } \left( x _ { 1 } + \Omega _ { 2
+\begin{array} { r l } & { z _ { i j i ^ { \prime } j ^ { \prime } } + z _ { i ^ { \prime } j ^ { \prime } i j } \geq x _ { i j r } + x _ { i ^ { \prime } j ^ { \prime } r } - 1 ; } \\ & { z _ { i j i ^ { \prime } j ^ { \prime } } + z _ { i ^ { \prime } j ^ { \prime } i j } \leq x _ { i j r } - x _ { i ^ { \prime } j ^ { \prime } r } + 1 ; } \\ & { \forall r \in R , i , i ^ { \prime } \in N , j = 1 , . . . , n _ { i } , j ^ { \prime } = 1 , . . . , n _ { i ^ { \prime } } . } \end{array}
+$$
+
+c) Part processing time and precedence constraints
+
+It is assumed that the operation sequence of a part is fixed. For part $i _ { ; }$ ，operation $j$ cannot begin until it is delivered to the machine by a mobile robot after completing operation $j { - } 1$ ，
+
+$$
+s _ { i j } ^ { p } \geq s _ { i j } ^ { t } + t _ { i ( j - 1 ) i j } , \forall i \in N , j = 2 , . . . , n _ { i } ,
+$$
+
+where ${ S } _ { i j } ^ { t }$ and $s _ { i j } ^ { p }$ are integral decision variables for starting time of transportation and starting time of processing of $o _ { i j }$
+
+In addition, part $i$ has to be retrieved from the loading area by the mobile robot before it starts the first operation,
+
+$$
+s _ { i 1 } ^ { p } \geq s _ { i 1 } ^ { t } + t _ { 0 i } , \forall i \in N ,
+$$
+
+where $t _ { 0 i }$ is the time taken to transport part $i$ from the loading area.
+
+d) Operation sequence constraints
+
+If $o _ { i j }$ is processed on machine $m$ before $o _ { i j }$ , then $o _ { i ^ { \prime } j ^ { \prime } }$ cannot be processed till the current operation $o _ { i j }$ on the machine is completed,
+
+$$
+\mathrm { ~ f ~ } y _ { i j i ^ { \prime } j ^ { \prime } } = 1 , \mathrm { t h e n } s _ { i ^ { \prime } j ^ { \prime } } ^ { p } \geq s _ { i j } ^ { p } + p _ { i j } ,
+$$
+
+$$
+\forall m \in M , o _ { i j } , o _ { i ^ { \prime } j ^ { \prime } } \in O _ { m } ^

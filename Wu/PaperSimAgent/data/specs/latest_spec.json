@@ -1,34 +1,44 @@
 {
   "paper_title": null,
-  "experiment_section_title": "MATLAB numerical simulation",
-  "simulation_type": "Numerical Simulation",
+  "experiment_section_title": "2 Hypotheses and Mathematical Modeling",
+  "simulation_type": "离散事件仿真 (Discrete Event Simulation)",
   "environment": {
-    "type": "USV (Unmanned Surface Vehicle)",
-    "description": "3-DOF kinematic and dynamic model. Inertial and body coordinate systems. Underactuated system considering modeling errors and external disturbances.",
+    "type": "动态混合柔性作业车间 (Dynamic Hybrid Flexible Job Shop)",
+    "description": "离散生产系统，包含多个加工阶段，每个阶段配备一台或多台机器，机器具有不同速度等级，作业遵循预定义工艺路线，作业到达时间具有不确定性",
     "horizon_list": [],
-    "reward_type": null,
+    "reward_type": "加权多目标优化函数 (Weighted Multi-objective Optimization Function)",
     "parameters": {
-      "m_11": null,
-      "m_22": null,
-      "m_33": null,
-      "d_11": null,
-      "d_22": null,
-      "d_33": null,
-      "tau_u": null,
-      "tau_r": null
+      "jobs": "J = {1, 2, ..., n}",
+      "machines": "M = {1, 2, ..., m}",
+      "speed_levels": "S = {1, 2, ..., s}",
+      "operations": "O_j = {o_{j,1}, ..., o_{j,k_j}}",
+      "arrival_time": "r_j (随机变量)",
+      "processing_time": "p_{j,m,s}",
+      "energy_consumption_rate": "e_{j,m,s}",
+      "due_date": "d_j",
+      "machine_availability": "A_m(t)"
     }
   },
-  "distributions": [],
+  "distributions": [
+    {
+      "name": "非平稳随机过程 (Non-stationary Stochastic Process)",
+      "parameters": {
+        "variable": "作业到达时间 r_j",
+        "characteristic": "统计特性随生产阶段与系统负载动态演化"
+      }
+    }
+  ],
   "algorithms": [
-    "Fixed-time Disturbance Observer (FTDO)",
-    "Dynamic Surface Control (DSC)",
-    "Sliding Mode Control with hyperbolic tangent reaching law"
+    "元启发式算法 (Meta-heuristic Algorithms)",
+    "深度强化学习 (Deep Reinforcement Learning)",
+    "遗传算法 (Genetic Algorithm)",
+    "粒子群优化 (Particle Swarm Optimization)",
+    "模拟退火 (Simulated Annealing)"
   ],
   "metrics": [
-    "Position tracking error (x_e, y_e)",
-    "Velocity tracking error (e_u, e_v)",
-    "Convergence time",
-    "Control input smoothness"
+    "总延迟时间 (Total Tardiness)",
+    "系统总能耗 (Total Energy Consumption)",
+    "加权聚合目标函数 (Weighted Aggregated Objective Function)"
   ],
   "repetitions": {
     "arrival_instances": null,
@@ -36,15 +46,17 @@
     "total_runs": null
   },
   "outputs": [
-    "Trajectory tracking performance",
-    "Control inputs (tau_u, tau_r)",
-    "Disturbance observation errors"
+    "机器分配决策 (x_{j,m,s})",
+    "作业排序决策",
+    "工序开始/完工时间 (S_{j,o}, C_{j,o})",
+    "目标函数值 (F)"
   ],
   "assumptions": [
-    "Lumped uncertain term Lambda is continuously differentiable and bounded",
-    "Heave, roll and pitch motions are ignored",
-    "USV is underactuated",
-    "External disturbances (wind, wave, current) are lumped into uncertainty"
+    "H1: 作业到达时间服从非平稳随机过程，统计特性随生产阶段与系统负载动态演化",
+    "H2: 时间效率优化目标与能耗优化目标之间存在可量化的帕累托前沿",
+    "H3: 机器分配决策与作业排序决策之间存在显著的耦合效应",
+    "H4: 离散事件仿真系统能够有效捕捉真实制造环境的动态性特征，并可作为训练智能优化算法的可信环境",
+    "H5: 调度决策的鲁棒性与时间效率目标之间存在可协调的权衡空间"
   ],
-  "notes": "Text provided covers Introduction, Problem Formulation, and Controller Design. Actual simulation parameters and results (Section 4) are not included in the snippet. MATLAB is specified as the simulation tool."
+  "notes": "本文本主要为研究假设与数学建模部分，未包含具体实验结果执行细节（如重复次数、随机种子等）。问题类型为动态混合柔性作业车间调度问题 (DHFSSP)。算法列表为文中提及的现有研究路径及潜在求解方法，非本片段明确指定的唯一执行算法。"
 }

@@ -1,15 +1,3 @@
-# 3.1Fixed-Time Disturbance Observer
+# 3.1 Literature Review on Order Release Methods and Categorization
 
-A fixed-time disturbance observer is given
-
-$$
-\begin{array} { r l r } {  { M _ { i } \dot { \hat { \boldsymbol { \nu } } } _ { i } = \pmb { \tau } _ { h i } - \pmb { C } _ { i } ( \hat { \pmb { \nu } } _ { i } ) \hat { \nu } _ { i } - \pmb { D } _ { i } ( \hat { \pmb { \nu } } _ { i } ) \hat { \pmb { \nu } } _ { i } + \kappa _ { i 1 } ( s i g ^ { 1 / 2 } ( \Xi _ { i } ) } } \\ & { } & { + \mu s i g ^ { 3 / 2 } ( \Xi _ { i } ) ) + \hat { \pmb { \tau } } _ { i l u m p } } \end{array}
-$$
-
-where $\boldsymbol { \tau } _ { h i } = \left[ \tau _ { h u i } , 0 , \tau _ { h r i } \right] ^ { T }$ isthe desired control input, $\pmb { \tau } _ { i l u m p } = \left[ d _ { u i } , d _ { \nu i } , d _ { r i } \right] ^ { T } = \pmb { d } _ { w i } + \pmb { \tau } _ { i } - \pmb { \tau } _ { h i }$ represents the aggregate disturbance, $\hat { \pmb { \tau } } _ { \boldsymbol { i l u m p } }$ is the estimated value of $\pmb { \tau } _ { i l u m p }$ , and the update laws for $\pmb { \Xi } _ { i }$ and $\hat { \pmb { \tau } } _ { i l u m p }$ are designed as follows
-
-$$
-\left\{ \begin{array} { l l } { \Xi _ { i } = M _ { i } \pmb { \nu } _ { i } - M _ { i } \hat { \pmb { \nu } } _ { i } } \\ { \dot { \hat { \tau } } _ { i l u m p } = \kappa _ { i 2 } ( 2 \mu \Xi _ { i } + \displaystyle \frac { 3 } { 2 } \mu ^ { 2 } s i g ^ { 2 } ( \Xi _ { i } ) + s i g ( \Xi _ { i } ) ) } \end{array} \right.
-$$
-
-where $\mu \ , \ \kappa _ { i 2 }$ is a positive constant.
+For many years, order release methods have taken a major role in PPC literature due to continuous improvements and newly developed methods using advancements of mathematical techniques as well as computing resources. A set of classical approaches combined with heuristics and AI-based methods are differentiated.

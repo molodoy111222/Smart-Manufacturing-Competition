@@ -1,0 +1,23 @@
+oss values with increased training steps, indicating effective learning strategies in various situations.
+
+![](images/1b91c4ae6a4d4d4826cb9bf1f2e9f3033817f80f53b5865938d8abf43ca80c5d.jpg)
+FIGURE 6. Reward values obtained by the DQN at the DA training step. X-axis: number of training steps, Y-axis: reward value.
+
+![](images/ebc7e39bb562156d93ba8fe425759e6d4e1ebf5c0541d251b6148ff4fae09981.jpg)
+FIGURE 7. Mean reward values obtained by the DQN at the SA training step. X-axis: number of training steps, Y-axis: reward value.
+
+![](images/5e46da59ad47bbcd73ebd5be8e33abe37f806576b2c1f42d4c00608949cd7517.jpg)
+FIGURE 8. Mean reward values obtained by the DQN at the SA training step. X-axis: number of training steps, Y-axis: reward value.
+
+TABLE 9. The neural network training parameters.
+
+<table><tr><td>Parameters</td><td>Values</td></tr><tr><td>Distribute agent</td><td></td></tr><tr><td>Number of training episodes LDA</td><td>60</td></tr><tr><td>Threshold probability εDA</td><td>(0.5,0.1)</td></tr><tr><td>Learning rate lr</td><td>0.0001</td></tr><tr><td>Replay buffer sizeNDA</td><td>1000</td></tr><tr><td>Discount factor y</td><td>0.9</td></tr><tr><td>Batch size of samples</td><td>128</td></tr><tr><td>Q network update step size</td><td>60</td></tr><tr><td>Sequence agent</td><td></td></tr><tr><td>Number of training episodes LsA</td><td>20</td></tr><tr><td>Threshold probability εsA</td><td>(0.3,0.02)</td></tr><tr><td>Learning rate lr</td><td>0.0001</td></tr><tr><td>Replay buffer sizeNsA</td><td>1000</td></tr><tr><td>Discount factor Y</td><td>0.9</td></tr><tr><td>Batch size of samples</td><td>128</td></tr><tr><td>Q network update step size</td><td>60</td></tr></table>
+
+![](images/68fe5005e0e4668075eb06593102652f7e5af133912a3dd7f176adaf59369c47.jpg)
+FIGURE 9. Winning rate of the composite dispatching rules under $\pmb { \mathrm { D } } \pmb { \mathrm { D } } \pmb { \mathrm { I } } \pmb { = } \pmb { 0 . 5 }$ .
+
+![](images/680a46b6c731225c231c375bbf1ac9f74ef9a88bdabaee2111c6d32546ca4cba.jpg)
+FIGURE 10. Winning rate of the composite dispatching rules under $\mathbf { D D T } { = } 1$ .
+
+![](images/d36b6939c2593256ea688ade0d0bdf0d7fea6304903d18181838f070226ef041.jpg)
+FIGURE 11. Box

@@ -1,0 +1,181 @@
+### Retrieval Round 1
+[Ref1]
+source=8.md
+title=I. INTRODUCTION
+chunk_id=8_md_4
+span=(6378,8578)
+score=0.6684
+text:
+n a manner akin to human perception, providing a comprehensive 360-degree view of the system. Additionally, knowledge graphs afford greater flexibility in effecting changes within the system. The authors in [30] introduced an architecture for a DT network founded on a knowledge graph, which embodies entity attributes. Conversely, the authors in [31] proposed an architecture enhanced with Knowledge Graphs, outlining potential application fields.
+
+Scheduling stands out as a paramount tool in the manufacturing process, exerting a substantial influence on production efficiency. Its primary objective is to optimize the utilization of available resources, minimize costs, and uphold predetermined deadlines within specified time frames, all while navigating a series of constraints. In [32], the authors view the scheduling process as an optimization problem. Their approach aims to ascertain the optimal sequence of operations, with the optimization problem encompassing various factors such as inventories, workforce, raw materials, and machinery, among others, all treated as constraints. In accordance with [33], the production scheduling problem can be categorized into several variants, including the single/multimachine scheduling problem, flexible job shop scheduling problem (FJSSP), open shop scheduling problem (OSSP), and job shop scheduling problem (JSSP). Among these, the JSSP stands out as the most intricate, and it has been formally established as an NP-Hard problem within manufacturing. Nevertheless, it finds extensive application across diverse industrial sectors [34], [35].
+
+With the advent of the Industry 4.0 revolution in 2011, the concept of cyber-physical systems expanded to encompass the production process, giving rise to the notion of cyber-physical production systems within the realm of smart manufacturing [36], [37]. These systems represent optimized and integrated processes that leverage recent technological advancements such as big data algorithms [38]. As industries embraced Industry 4.0 technologies, the emergence of Industry 5.0 aimed to ensure the sustainability of production and services [39]. While Industry 4.0 focused on integrating data with aut
+
+---
+[Ref2]
+source=3.md
+title=2 Problem Formulation
+chunk_id=3_md_6
+span=(11217,13417)
+score=0.6666
+text:
+# 2 Problem Formulation
+
+This study focuses on the DHFSSP, a scenario characterized by significant randomness and uncertainty in job arrival times. These jobs must be efficiently processed in a complex production system comprising multiple stages. Each stage is equipped with one or more machines, and the jobs are required to pass through these stages in sequence. The core challenge of this problem lies in the unpredictability of job arrival times, which not only aligns more closely with the real operational environment of discrete manufacturing but also poses new challenges to traditional production scheduling. In our study of DHFSSP, the primary objective of scheduling is to minimize the total completion time, that is, the total duration from the commencement of processing the first job to the completion of the last job. By achieving this objective, we can enhance the operational efficiency and output of the entire production system and effectively respond to the evolving job demands and production environments. Essentially, this objective seeks to achieve higher production throughput and more efficient resource allocation. To accomplish this goal, timely decision-making in the scheduling process is imperative to ensure that newly arrived jobs are appropriately assigned to suitable machines. During this process, the scheduling system must comprehensively consider each job’s processing time, equipment requirements, and the availability and current status of machines at each stage. Given the uncertainty of job arrival times, the required scheduling system must exhibit high adaptability and flexibility to promptly and effectively address various contingencies, including job sequence reorganization and machine reallocation. This paper uses a series of mathematical symbols to describe the variables of the problem (as shown in Table 1) and constructs a mathematical model to express these relationships and constraints, as presented below.
+
+Table 1: Symbols and Descriptions for Scheduling Problem
+
+<table><tr><td rowspan=1 colspan=1>Symbol</td><td rowspan=1 colspan=1>Description</td></tr><tr><td rowspan=1 colspan=1>J</td><td rowspan=1 colspan=1>set of jobs,{J1,J2,..,Jn}
+
+---
+[Ref3]
+source=7.md
+title=1 INTRODUCTION
+chunk_id=7_md_2
+span=(3361,5561)
+score=0.6351
+text:
+tions research (OR) and computer science literature. Traditional methods such as heuristic approaches, mathematical programming and meta-heuristic methods have been used to solve this problem. However, as the landscape of real-world operations becomes increasingly dynamic and susceptible to uncertainties, these traditional methods experience limitations in addressing the challenges presented by the dynamic optimization of the JSSP. In essence, this requirement necessitates a novel perspective that can harness the power of cutting-edge technologies (Manne 1960). Recently, significant progress in artificial intelligence and machine learning (ML), particularly in reinforcement learning (RL) has delivered promising outcomes in various combinatorial optimization problems.
+
+Real-world combinatorial optimization problems, including the JSSP, are characterized by vast state spaces that render the problem computationally challenging. To tackle the intricate complexities of JSSP, we present a Deep Reinforcement Learning (DRL)-based approach to dynamically adjust scheduling in response to evolving conditions. We also developed a discrete event simulation (DES) that closely mirrors the dynamics of a job shop scheduling setting. Our research objective is to enhance adaptive scheduling and operational flexibility. Such improvements hold the promise of not only reducing costs and inefficiencies but also significantly increasing the responsiveness and robustness of manufacturing operations.
+
+The primary research questions addressed in this study are: To what extent can a DRL agent learn adaptive scheduling strategies through trial-and-error interactions with the DES of JSSP? Does DES representation enable the exploration of various JSSP scenarios, creating a rich training environment for the DRL agent? This paper makes several scientific contributions to the field of sequential decision-making and simulation modeling. Firstly, we introduce an approach that integrates DRL with DES for the JSSP. This contribution is significant for advancing our understanding of dynamic scheduling processes and offering a transformative solution to JSSP instances. Secondly, we develop a specializ
+
+### Retrieval Round 2
+[Ref1]
+source=3.md
+title=2 Problem Formulation
+chunk_id=3_md_6
+span=(11217,13417)
+score=0.5251
+text:
+# 2 Problem Formulation
+
+This study focuses on the DHFSSP, a scenario characterized by significant randomness and uncertainty in job arrival times. These jobs must be efficiently processed in a complex production system comprising multiple stages. Each stage is equipped with one or more machines, and the jobs are required to pass through these stages in sequence. The core challenge of this problem lies in the unpredictability of job arrival times, which not only aligns more closely with the real operational environment of discrete manufacturing but also poses new challenges to traditional production scheduling. In our study of DHFSSP, the primary objective of scheduling is to minimize the total completion time, that is, the total duration from the commencement of processing the first job to the completion of the last job. By achieving this objective, we can enhance the operational efficiency and output of the entire production system and effectively respond to the evolving job demands and production environments. Essentially, this objective seeks to achieve higher production throughput and more efficient resource allocation. To accomplish this goal, timely decision-making in the scheduling process is imperative to ensure that newly arrived jobs are appropriately assigned to suitable machines. During this process, the scheduling system must comprehensively consider each job’s processing time, equipment requirements, and the availability and current status of machines at each stage. Given the uncertainty of job arrival times, the required scheduling system must exhibit high adaptability and flexibility to promptly and effectively address various contingencies, including job sequence reorganization and machine reallocation. This paper uses a series of mathematical symbols to describe the variables of the problem (as shown in Table 1) and constructs a mathematical model to express these relationships and constraints, as presented below.
+
+Table 1: Symbols and Descriptions for Scheduling Problem
+
+<table><tr><td rowspan=1 colspan=1>Symbol</td><td rowspan=1 colspan=1>Description</td></tr><tr><td rowspan=1 colspan=1>J</td><td rowspan=1 colspan=1>set of jobs,{J1,J2,..,Jn}
+
+---
+[Ref2]
+source=21.md
+title=Model parameter:
+chunk_id=21_md_9
+span=(12743,13603)
+score=0.5157
+text:
+} } \mathbf { u } _ { \mathrm { j m } } = ~ 1 } \\ & { \sum _ { \mathrm { s = 1 } } ^ { \mathrm { S } } \mathbf { v } _ { \mathrm { o m s } } = 1 } \end{array}
+$$
+
+In the formulated model，objective function (1) minimizes the weighted sum of the normalized total tardiness and energy consumption rate. Constraint set (2) calculates the total tardiness. Constraint set (3) calculates the total energy consumption. Eq. (4） states that job j should immediately follow another job on machine m if it is placed on this machine. The feasibility of the sequence is maintained by Constraints 5 and 6 which produce a sequence of jobs. Constraint (7) determines the machine speed level assigned to each operation and guarantees that exactly one speed mode is selected for each job on a machine.Constraint 8 represents the binary constraints for the decision Variables.
+
+---
+[Ref3]
+source=21.md
+title=B．Model Assumptions
+chunk_id=21_md_7
+span=(10142,10843)
+score=0.5068
+text:
+# B．Model Assumptions
+
+This study is based on the following assumptions:
+
+If a job visit a machine, it should continue working till
+finishing all operations.
+All jobs operations follow the same sequence.
+Machines serve only one job at the time
+Each machine work at three processing modes such as slow, normal, and fast.
+The processing mode alteration leads to changing
+processing time and energy consumption at each mode. C．Model formulation Notation:
+J index set of the jobs $( \mathrm { ~ j = l } , 2 , . . . , \mathrm { J } )$
+$\mathbf { M }$ index set of machine type ( $\mathrm { m } = 1 , 2 , . . . \mathrm { M } )$
+S Index of speed mode $( \mathsf { s } { = } 1 , 2 , . . . . \mathsf { S } )$
+
+---
+[Ref4]
+source=9.md
+title=III. DYNAMIC DISTRIBUTED FLEXIBLE JOB SHOP SCHEDULING PROBLEM
+chunk_id=9_md_25
+span=(43802,46002)
+score=0.5064
+text:
+8</td><td rowspan=1 colspan=1>0.367/0.481</td><td rowspan=1 colspan=1>0.969/1.943</td><td rowspan=1 colspan=1>0.272/0.441</td><td rowspan=1 colspan=1>0.330/0.515</td><td rowspan=1 colspan=1>3.408/6.837</td><td rowspan=1 colspan=1>0.465/0.608</td></tr></table>
+
+A mathematical model is established to define the problem, with parameters and decision variables detailed in Table 4.
+
+The DFJSP mathematical model is formulated under the following constraints.
+
+$$
+M i n i m i z e \sum _ { i = 1 } ^ { n } \operatorname* { m a x } { ( C _ { i } - D _ { i } , 0 ) }
+$$
+
+$$
+\begin{array} { l } { \displaystyle \sum _ { r = 1 } ^ { f } Z _ { r , i } = 1 , \forall i \in I } \\ { \displaystyle \sum _ { r = 1 } ^ { f } X _ { r , i , j , k } = Z _ { r , i } , \forall i \in I , j \in O _ { i } , r \in F } \\ { \displaystyle \left( S _ { r , i , 0 } - A _ { i } \right) Z _ { r , i } \geq 0 , \forall i \in I } \end{array}
+$$
+
+![](images/dcdf782c526655ebe00866e1cd714efbd0fd148b2cfba42fd7bc0284cedb92e6.jpg)
+FIGURE 3. The structure of the SA.
+
+$$
+\begin{array} { r l } & { \left( S _ { r , i , j + 1 } - t _ { r , i , j , k } - S _ { r , i , j } \right) Z _ { r , i } X _ { r , i , j , k } \geq 0 } \\ & { \left( S _ { r , i , j } - t _ { r , h , g , k } - S _ { r , h , g } \right) Z _ { r , i } Z _ { r , h } X _ { r , i , j , k } X _ { r , h , g , k } } \\ & { + \left( S _ { r , h , g } - t _ { r , h , i , j } - S _ { r , i , j } \right) Z _ { i , r } Z _ { h , r } X _ { r , i , j , k } X _ { r , h , g , k } } \\ & { \left( 1 + Y _ { i , j , h , g } \right) \geq 0 , \forall i , j , h , g } \\ & { C _ { i } = m a x \left\{ C _ { 1 , i , n i } Z _ { i , 1 } , C _ { 2 , i , n i } Z _ { i , 2 } , \ldots , C _ { r , i , n i } Z _ { i , r } \right\} } \\ & { S _ { r , i , j } , t _ { r , h , i , j } \geq 0 } \end{array}
+$$
+
+Equation (1) is the objective, which is to minimize the total tardiness. Equation (2) specifies that each job must be assigned to exactly one factory. Constraint (3) ensures that each job’s processes must be executed within its assigned factory. Constraint (4) stipulates that processing of a job can commence only after its arrival. Constraint (5) mandates that jobs must be pr
+
+### Retrieval Round 3
+[Ref1]
+source=16.md
+title=E. RESEARCH GAP
+chunk_id=16_md_16
+span=(21106,23306)
+score=0.4969
+text:
+# E. RESEARCH GAP
+
+Based on the literature reviewed, a research gap can be identified: There is a lack of holistic mathematical models and approaches to generate schedules, that fully provide the introduced requirements [36], [40], [41]. Several recent studies have already examined and modeled partial aspects, but not combined them. Most authors used population-based or hybrid methods, which may indicate the good suitability of this class of algorithms. However, DRL-based approaches are still primarily restricted to simple environments. Further work is required to investigate the applicability of DRL, especially in the context of DRC-FJSSP and how to reliably generate schedules in this way. It should also be emphasized, that DES models and the evaluation with real-world data have been rarely utilized. Especially, due to the highly complex reality, modern process simulation tools allow more open and simple modeling compared to pure mathematical models. We consider it very relevant to separate a simulation from the optimization procedure as much as possible to allow for customizing and extensions. Moreover, we could only identify Defersha and Rooyani [21], who optimized the computing time through parallel computing. Computational efficiency is an important requirement for a time-sensitive reactive deployment with fast re-scheduling. Table 1 classifies the studies investigated and shows a clear gap in this context.
+
+TABLE 2. Composed MILP notation.
+
+<table><tr><td>Notation</td><td>Description</td></tr><tr><td>I</td><td>Set of all job indices</td></tr><tr><td>Ti</td><td>Set of all tasks indices of a job i</td></tr><tr><td>X</td><td>Set of all setup and processing operations (see Eq.1)</td></tr><tr><td>K</td><td>Set of all station indices</td></tr><tr><td>W</td><td>Set of all worker indices</td></tr><tr><td>L</td><td>Matrix over all operation combinations (L = X × X)</td></tr><tr><td>Lk</td><td>Matrix over all operation combinations,that can be processes on station k</td></tr><tr><td>Ti,j</td><td>Release time (raw material arrival time) of a task (i,j).This just refers to the processing operation. Setup operations can</td></tr><tr><td>fi,i&#x27;</td><td>start earlier
+
+---
+[Ref2]
+source=3.md
+title=2 Problem Formulation
+chunk_id=3_md_6
+span=(11217,13417)
+score=0.4781
+text:
+# 2 Problem Formulation
+
+This study focuses on the DHFSSP, a scenario characterized by significant randomness and uncertainty in job arrival times. These jobs must be efficiently processed in a complex production system comprising multiple stages. Each stage is equipped with one or more machines, and the jobs are required to pass through these stages in sequence. The core challenge of this problem lies in the unpredictability of job arrival times, which not only aligns more closely with the real operational environment of discrete manufacturing but also poses new challenges to traditional production scheduling. In our study of DHFSSP, the primary objective of scheduling is to minimize the total completion time, that is, the total duration from the commencement of processing the first job to the completion of the last job. By achieving this objective, we can enhance the operational efficiency and output of the entire production system and effectively respond to the evolving job demands and production environments. Essentially, this objective seeks to achieve higher production throughput and more efficient resource allocation. To accomplish this goal, timely decision-making in the scheduling process is imperative to ensure that newly arrived jobs are appropriately assigned to suitable machines. During this process, the scheduling system must comprehensively consider each job’s processing time, equipment requirements, and the availability and current status of machines at each stage. Given the uncertainty of job arrival times, the required scheduling system must exhibit high adaptability and flexibility to promptly and effectively address various contingencies, including job sequence reorganization and machine reallocation. This paper uses a series of mathematical symbols to describe the variables of the problem (as shown in Table 1) and constructs a mathematical model to express these relationships and constraints, as presented below.
+
+Table 1: Symbols and Descriptions for Scheduling Problem
+
+<table><tr><td rowspan=1 colspan=1>Symbol</td><td rowspan=1 colspan=1>Description</td></tr><tr><td rowspan=1 colspan=1>J</td><td rowspan=1 colspan=1>set of jobs,{J1,J2,..,Jn}
+
+---
+[Ref3]
+source=23.md
+title=II. RESEARCH METHOD
+chunk_id=23_md_3
+span=(5146,6833)
+score=0.4718
+text:
+# II. RESEARCH METHOD
+
+To identify existing couplings of DES-AI in the manufacturing domain, a systematic literature review was conducted to the standards of PRISMA [14]. The following paragraph describes the procedure using the STARLITE criteria [15].
+
+The sampling strategy of the review was selective. The included types of studies were journals and conference proceedings. The following term to search in the electronic databases IEEE Xplore, Scopus, and Science Direct was used: ((artificial AND intelligence)
+
+OR ai) AND (((discrete OR event) AND simulation) OR des) AND planning AND (production OR manufacturing OR assembly). The search term was applied to title, abstract, and keywords to find relevant publications. All publications up to March 2023 have been considered.
+
+A total of 254 entries were identified in the selected databases. In addition, 13 papers were included in the systematic selection process that had been found in a previous search using Google Scholar. These contributions are not available in the selected databases. The complete procedure is shown in Fig. 1.
+
+![](images/60423bebc18ac14e55ab8e7aee4974cc0e5020e0c9dc5f91f65f82db6deda9e3.jpg)
+Fig. 1. Overview of the literature search and selection according to the PRISMA method.
+
+One more source was extracted from the publications found. Finally, 23 studies were qualitatively analyzed and categorized, particularly with regard to the problems considered and the method combinations realized. The analysis was based on a broader understanding of AI. For example, meta-heuristics and evolutionary computations were also considered if they were defined as AI by the authors of the selected publications.

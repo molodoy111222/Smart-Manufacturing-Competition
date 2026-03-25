@@ -1,26 +1,11 @@
-# Cooperative control for an air-water-ground system with an UAV, an USV and an UGV
+# Knowledge Graph-Enhanced Digital Twin Framework for Optimized Job Shop Scheduling in Smart Manufacturing
 
-$1 ^ { \mathrm { s t } }$ Shaopeng Sun School of Electrical and Information Engineering Tianjin University Tianjin, China sunshaopeng@tju.edu.cn
+NEHAL TAREK 1, ABEER D. ALGARNI2, NANCY A. EL-HEFNAWY3, HATEM ABDEL-KADER1, AND AMIRA ABDELATEY1
 
-$2 ^ { \mathrm { n d } }$ Ziqi Qin
-School of Electrical and
-Information Engineering
-Tianjin University
-Tianjin, China
-qinziqi1 $. 1 4 3 @$ tju.edu.cn
-$3 ^ { \mathrm { r d } }$ Peng Li
-School of Electrical and
-Information Engineering
-Tianjin University
-Tianjin, China
-lipeng $2 0 1 7 @$ tju.edu.cn
+1Information Systems Department, Faculty of Computers and Information, Menoufia University, Shebeen El-Kom 32626, Egypt 2Department of Information Technology, College of Computer and Information Sciences, Princess Nourah bint Abdulrahman University, P.O. Box 84428, Riyadh 11671, Saudi Arabia 3Information Systems Department, Faculty of Computers and Informatics, Tanta University, Tanta 31527, Egypt
 
-$4 ^ { \mathrm { t h } }$ Hongjiu Yang School of Electrical and Information Engineering Tianjin University Tianjin, China yanghongjiu@tju.edu.cn
+Corresponding author: Nehal Tarek (nehaltarek@ci.menofia.edu.eg)
 
-Abstract—With the continuous progress of science and technology and the increasing complexity of the global security situation, traditional inspection methods struggle to meet the needs of modern society. Consequently, an air-water-ground inspection system that integrates multiple platforms has emerged as a research hotspot. In this paper, a cooperative air-water-ground control system consisting of an unmanned aerial vehicle (UAV), an unmanned ground vehicle (UGV), and an unmanned surface vessel (USV) is proposed. Sliding mode controllers (SMC) are designed to track the selected trajectories for the UGV and USV, respectively. The UAV acts as a communication relay to track the positional midpoints of the UGV and USV in real time. The UAV acts as a communication relay, tracking the positional midpoints of the UGV and USV in real time. To accurately estimate and compensate for unknown wind disturbances and ensure system robustness, an extended state observer (ESO) is introduced to estimate the state of the UAV and achieve positional disturbance rejection control using an integral terminal sliding mode controller. Simulation results demonstrate that the proposed controller can achieve high-precision position control with robustness and disturbance rejection performance.
+This work was supported by Princess Nourah bint Abdulrahman University Researchers Supporting Project through Princess Nourah bint Abdulrahman University, Riyadh, Saudi Arabia, under Grant PNURSP2025R51.
 
-Index Terms—Air-water-ground system, integral terminal sliding mode control, extended state observer.
-
-outdoor environments, stabilized position control is essential for quadrotors under wind disturbance [9].
-
-In this paper, backstepping
+ABSTRACT The emergence of Digital Twin (DT) technology over the past decade has introduced a transformative perspective to various research areas, notably the Job Shop Scheduling Problem (JSSP) in smart manufacturing. This paper proposes a novel algorithm to address the JSSP in industrial contexts, operating under different modes to minimize makespan and calculate energy consumption. The approach is grounded in a DT framework that leverages a knowledge graph to represent the assets of the manufacturing system. Two algorithms are designed to balance the time required to complete a list of jobs with the energy consumed by the machines in the factory, all while considering the delivery deadline of the final product. The first algorithm is a genetic algorithm (GA) that minimizes the makespan required to complete the job list for each mode of operation followed by a grey wolf optimization algorithm (GWO) to verify and enhance the results of the GA. The second algorithm uses the results of the first algorithm to calculate the running time and energy consumption for each machine in each production line, considering that the production lines of the factory vary in capacity and power, then computes the total energy consumption and presents the results to the decision maker via a dashboard. The dashboard displ

@@ -100,6 +100,7 @@ def start_driver_fresh(headless=False, temp_profile_parent: Path = None):
     """
     每次运行创建一个全新的临时 Chrome profile，
     从而强制用户重新登录，不复用历史 cookie。
+    本次运行结束后该 profile 会被删除。
     """
     if temp_profile_parent is None:
         temp_profile_parent = Path("./tmp_profiles").resolve()
@@ -181,6 +182,29 @@ def requests_session_from_driver(driver) -> requests.Session:
 
 
 # =========================================================
+# 3.5) 同一次运行内：等待用户重新登录
+# =========================================================
+def wait_for_user_login(driver, reason: str = ""):
+    print("\n" + "=" * 80)
+    print("需要等待你在当前浏览器中完成 IEEE 登录")
+    if reason:
+        print("原因：", reason)
+    print("请在刚打开的 Chrome 窗口中完成 IEEE / 机构登录。")
+    print("不要关闭这个浏览器窗口。")
+    print("登录完成后，回到终端按回车，脚本会在本次运行内继续。")
+    print("=" * 80)
+
+    try:
+        driver.get(cfg.IEEE_HOME_URL)
+        time.sleep(2)
+    except Exception as e:
+        print(f"⚠️ 打开 IEEE 首页失败，但仍可手动在当前浏览器中完成登录: {e}")
+
+    input(">>> 登录完成后按回车继续 ... ")
+    time.sleep(2)
+
+
+# =========================================================
 # 4) IEEE 查询修正
 # =========================================================
 def sanitize_ieee_query(q: str) -> str:
@@ -197,9 +221,9 @@ def sanitize_ieee_query(q: str) -> str:
 
 
 # =========================================================
-# 5) IEEE REST Search
+# 5) IEEE REST Search（加入自动重试）
 # =========================================================
-def ieee_rest_search(session, query, rows=25, page=1):
+def ieee_rest_search(session, query, rows=25, page=1, max_retries=6, backoff_base=2.0):
     url = "https://ieeexplore.ieee.org/rest/search"
 
     query_clean = sanitize_ieee_query(str(query))
@@ -222,21 +246,57 @@ def ieee_rest_search(session, query, rows=25, page=1):
         "X-Requested-With": "XMLHttpRequest",
     }
 
-    r = session.post(url, headers=headers, json=payload, timeout=30)
+    last_err = None
 
-    if r.status_code != 200:
-        print("❌ status:", r.status_code)
-        print("---- response head (800 chars) ----")
-        print((r.text or "")[:800])
-        print("---- query(before) ----")
-        print(str(query)[:1000])
-        print("---- query(after sanitize) ----")
-        print(query_clean[:1000])
-        print("---- payload ----")
-        print(payload)
-        r.raise_for_status()
+    for attempt in range(1, max_retries + 1):
+        try:
+            r = session.post(url, headers=headers, json=payload, timeout=30)
 
-    return r.json()
+            if r.status_code == 200:
+                return r.json()
+
+            transient_codes = {429, 500, 502, 503, 504}
+
+            print(
+                f"❌ REST search failed | page={page} | "
+                f"attempt={attempt}/{max_retries} | status={r.status_code}"
+            )
+            print("---- response head (800 chars) ----")
+            print((r.text or "")[:800])
+
+            if r.status_code in transient_codes and attempt < max_retries:
+                sleep_s = backoff_base * attempt
+                print(f"⏳ IEEE 临时不可用，等待 {sleep_s:.1f}s 后重试 page {page} ...")
+                time.sleep(sleep_s)
+                continue
+
+            print("---- query(before) ----")
+            print(str(query)[:1000])
+            print("---- query(after sanitize) ----")
+            print(query_clean[:1000])
+            print("---- payload ----")
+            print(payload)
+            r.raise_for_status()
+
+        except requests.exceptions.RequestException as e:
+            last_err = e
+            print(
+                f"❌ REST search exception | page={page} | "
+                f"attempt={attempt}/{max_retries} | error={e}"
+            )
+
+            if attempt < max_retries:
+                sleep_s = backoff_base * attempt
+                print(f"⏳ 等待 {sleep_s:.1f}s 后重试 page {page} ...")
+                time.sleep(sleep_s)
+                continue
+
+            raise
+
+    if last_err is not None:
+        raise last_err
+
+    raise RuntimeError(f"REST search failed unexpectedly at page={page}")
 
 
 # =========================================================
@@ -253,10 +313,10 @@ def join_authors(authors_field):
     for a in authors_field:
         if isinstance(a, dict):
             names.append(
-                a.get("preferredName") or
-                a.get("fullName") or
-                a.get("name") or
-                ""
+                a.get("preferredName")
+                or a.get("fullName")
+                or a.get("name")
+                or ""
             )
 
     return ", ".join([n for n in names if n])
@@ -314,12 +374,21 @@ def normalize_record(rec: dict):
 
 
 # =========================================================
-# 7) 分页抓取 + 年份过滤
+# 7) 分页抓取 + 年份过滤（加入容错）
 # =========================================================
-def fetch_filtered_n(session, query, target_n=100, rows_per_page=25, sleep_s=0.8,
-                     start_year=2019, end_year=2025):
+def fetch_filtered_n(
+    session,
+    query,
+    target_n=100,
+    rows_per_page=25,
+    sleep_s=0.8,
+    start_year=2019,
+    end_year=2025,
+):
     """
     最终返回 target_n 条（过滤后也要凑够）
+    对 IEEE REST 临时 502/503/504/429 自动重试；
+    如果某页最终仍失败，则保留当前已抓到的数据并退出，不让整个程序直接崩掉。
     """
     collected = []
     page = 1
@@ -327,7 +396,19 @@ def fetch_filtered_n(session, query, target_n=100, rows_per_page=25, sleep_s=0.8
     seen = set()
 
     while len(collected) < target_n:
-        data = ieee_rest_search(session, query, rows=rows_per_page, page=page)
+        try:
+            data = ieee_rest_search(
+                session=session,
+                query=query,
+                rows=rows_per_page,
+                page=page,
+                max_retries=6,
+                backoff_base=2.0,
+            )
+        except Exception as e:
+            print(f"\n⚠️ page {page} 连续重试后仍失败：{e}")
+            print("⚠️ 不再让程序整体崩掉，保留当前已抓到的数据并提前结束检索。")
+            break
 
         if total is None:
             total = data.get("totalRecords")
@@ -363,6 +444,7 @@ def fetch_filtered_n(session, query, target_n=100, rows_per_page=25, sleep_s=0.8
         if total and page > (total // rows_per_page + 5):
             break
 
+    print(f"\n✅ 检索结束：共收集 {len(collected)} 条过滤后记录")
     return pd.DataFrame(collected)
 
 
@@ -447,32 +529,70 @@ def download_pdf_via_requests(driver, stamp_url: str, arnumber: str, title: str,
     s = requests_session_from_driver(driver)
     pdf_url = stamp_to_getpdf(stamp_url)
 
-    r = s.get(pdf_url, stream=True, timeout=60, allow_redirects=True)
-    ct = (r.headers.get("Content-Type") or "").lower()
-
-    if r.status_code != 200 or "application/pdf" not in ct:
-        head = r.text[:400] if "text" in ct or ct == "" else str(r.headers)
-        raise RuntimeError(
-            f"没拿到PDF: status={r.status_code}, content-type={ct}\n{head}"
-        )
-
     fname = f"{arnumber}_{sanitize_filename(title)}.pdf"
     out = out_dir / fname
+    part = out_dir / f"{fname}.part"
 
-    with open(out, "wb") as f:
-        for chunk in r.iter_content(chunk_size=1024 * 256):
-            if chunk:
-                f.write(chunk)
+    if part.exists():
+        try:
+            part.unlink()
+        except Exception:
+            pass
 
-    return str(out)
+    try:
+        r = s.get(pdf_url, stream=True, timeout=60, allow_redirects=True)
+        ct = (r.headers.get("Content-Type") or "").lower()
+
+        if r.status_code != 200 or "application/pdf" not in ct:
+            head = r.text[:400] if "text" in ct or ct == "" else str(r.headers)
+            raise RuntimeError(
+                f"没拿到PDF: status={r.status_code}, content-type={ct}\n{head}"
+            )
+
+        with open(part, "wb") as f:
+            for chunk in r.iter_content(chunk_size=1024 * 256):
+                if chunk:
+                    f.write(chunk)
+
+        if (not part.exists()) or part.stat().st_size == 0:
+            raise RuntimeError("下载结果为空文件，视为失败")
+
+        part.replace(out)
+        return str(out)
+
+    except Exception:
+        if part.exists():
+            try:
+                part.unlink()
+            except Exception:
+                pass
+        raise
 
 
 def download_pdfs_from_csv(driver, csv_path: Path, out_dir: Path):
     df = pd.read_csv(csv_path, encoding="utf-8-sig")
     n = len(df)
 
+    if n == 0:
+        print("⚠️ metadata 为空，跳过 PDF 下载。")
+        return
+
+    print("\n" + "=" * 80)
+    print("即将开始 PDF 下载。")
+    print("脚本会先等待你在当前 Chrome 中完成一次 IEEE 登录。")
+    print("如果中途某篇下载失败，脚本会在本次运行内再次等待你登录，然后重试当前论文。")
+    print("=" * 80)
+
+    wait_for_user_login(
+        driver,
+        reason="开始 PDF 下载前，先确认登录状态。"
+    )
+
     ok = 0
-    for i in range(min(n, len(df))):
+    skipped = 0
+    failed = 0
+
+    for i in range(n):
         row = df.iloc[i]
         stamp_url = row["pdfLink"]
         arnumber = str(row["arnumber"])
@@ -480,18 +600,40 @@ def download_pdfs_from_csv(driver, csv_path: Path, out_dir: Path):
 
         target = list(out_dir.glob(f"{arnumber}_*.pdf"))
         if target:
+            skipped += 1
             print(f"⏭️  已存在，跳过 {arnumber}")
             continue
 
-        try:
-            path = download_pdf_via_requests(driver, stamp_url, arnumber, title, out_dir)
-            ok += 1
-            print(f"✅ 下载成功 {arnumber} -> {path}")
-            time.sleep(1.0)
-        except Exception as e:
-            print(f"❌ 下载失败 {arnumber}: {e}")
+        max_attempts = 2
+        attempt = 1
 
-    print(f"\n完成：成功 {ok} 篇，输出目录：{out_dir.resolve()}")
+        while attempt <= max_attempts:
+            try:
+                path = download_pdf_via_requests(driver, stamp_url, arnumber, title, out_dir)
+                ok += 1
+                print(f"✅ 下载成功 {arnumber} -> {path}")
+                time.sleep(1.0)
+                break
+
+            except Exception as e:
+                print(f"❌ 下载失败 {arnumber} | 第 {attempt}/{max_attempts} 次尝试")
+                print("   错误信息：", e)
+
+                if attempt >= max_attempts:
+                    failed += 1
+                    print(f"⚠️  {arnumber} 已在本次运行内重新登录后重试过，仍失败，跳过。")
+                    break
+
+                wait_for_user_login(
+                    driver,
+                    reason=f"论文 {arnumber} 下载失败。请重新登录后继续，脚本将自动重试当前论文。"
+                )
+                attempt += 1
+
+    print("\n" + "=" * 80)
+    print(f"完成：成功 {ok} 篇，已存在跳过 {skipped} 篇，失败 {failed} 篇")
+    print(f"输出目录：{out_dir.resolve()}")
+    print("=" * 80)
 
 
 # =========================================================
@@ -529,7 +671,8 @@ def main():
         time.sleep(3)
 
         print("\n✅ Chrome 已用【临时 profile】启动：", temp_profile_dir)
-        print("👉 本次运行必须手动完成登录；脚本结束后该登录态不会保留。")
+        print("👉 本次运行里，脚本会在需要时等待你登录；不用退出脚本再重跑。")
+        print("👉 脚本结束后，该临时登录态不会保留。")
 
         session = build_session_from_driver(driver)
         print("✅ session ready, cookies:", len(driver.get_cookies()))
@@ -558,7 +701,6 @@ def main():
         ]
         show_cols = [c for c in show_cols if c in df100.columns]
 
-        # ⚠️ 这里保留你的关键逻辑：排序后只取前100条
         df100 = df100[show_cols].head(cfg.TOP_N_AFTER_SORT).reset_index(drop=True)
 
         print("\n✅ df100 rows:", len(df100))

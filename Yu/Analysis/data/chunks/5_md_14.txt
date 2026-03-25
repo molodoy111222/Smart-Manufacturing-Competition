@@ -1,4 +1,11 @@
-- q _ { 2 } \lambda _ { 2 } - \hat { \omega } + M \dot { v } _ { d } } } \end{array}
+# C. Objective function
+
+The objective is to minimize the weighted sum of the tardiness.Tardiness is how late a part is completed beyond its due date.Completion of a part before the due date has no rewards,but lateness incurs penalties.Tardiness is determined by the completion time of the last operation. The objective function is presented below,
+
+$$
+\sum _ { i \in N } w _ { i } \operatorname* { m a x } ( ( s _ { i n _ { i } } ^ { t } + p _ { i n _ { i } } ) - d _ { i } , 0 ) ,
 $$
 
-Lemma 4 The previously designed $_ { D O }$ serves the purpose of estimating and compensating for disturbances. However, the presence of $_ { D O }$ errors can impact the control effectiveness. Hence, the adaptive law in formula (28) is incorporated to estimate the upper bound of disturbance observation. The inclusion of the hyperbolic tangent function aims to mitigate chattering and enhance control accuracy.
+where $w _ { i }$ is the weight of part $i$ based on the priority and $d _ { i }$ is the due date of part $i .$ This piecewise-linear function is linearized by using the special ordered set techniques via three continuous variables and three binary variables.
+
+The job shop scheduling problem formulated above with Eqs. (1), (3)-(5),(7)-(10),(12)-(13),(15),and (18)-(20) is a MILP problem. Most decision variables are binary (e.g., $h , x ,$ $y _ { ; }$ and $z$ ),and a feware integral (e.g., $s ^ { p }$ and $s ^ { t }$ ).There are also continuous variables (special ordered set related variables). The powerful MILP method of branch and cut will be used to solve this scheduling problem.

@@ -1,0 +1,3 @@
+# 4) EPISODE LENGTH
+
+An episode ends when the buffer covers the demand for SFPs for the remaining planning period, but at the latest at $s _ { m a x }$ . However, if the capacity of the buffer is reached due to misplanning (see (10)) and at the same time the FAS cannot produce any more due to the lack of the required SFPs in the buffer, the episode is ended prematurely.

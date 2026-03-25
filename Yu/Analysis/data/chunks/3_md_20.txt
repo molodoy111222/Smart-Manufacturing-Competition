@@ -1,13 +1,5 @@
-# VI. CONCLUSION
+# Acknowledgment
 
-This paper addresses path planning in the multi-USV assembly task. Firstly, the NSGVF local path planning method is proposed and then combined with the SAC algorithm in deep reinforcement learning. The local planning method adjusts its obstacle avoidance coefficients by using the point cloud data returned from the lidar so that the USVs can avoid unknown obstacles and navigate in the specified direction. Secondly, the average consensus theory is used to adjust the navigational velocity of each USV to meet the constraint of simultaneous arrival. Finally, the experimental results show that the NSGVF local planning method can make the USVs avoid unknown obstacles on the global path smoothly and generate feasible local paths; the average consensus theory can adjust the navigational speed of the USVs, and finally make the estimated arrival time of the USVs be equal to achieve the USV assembly task.
-
-![](images/83910b5aee20be65bd82e5c414f2ab75bfa84be416d87fd70eaedcdfed924276.jpg)
-Fig. 6. The status of each USV.
-
-![](images/48c6b8e40e82f741b24a586c5bfd6089dc05454c961cf4245498c499baf7b284.jpg)
-Fig. 7. Multi-USV assembly results in unknown obstacle environment.
-
-In future studies, we will further improve the kinematic model, considering the perturbation of USV by factors such as ocean currents in the marine environment, to make the proposed method more robust.
+The authors would like to express their gratitude to the editors and anonymous reviewers for their insightful remarks and time spent evaluating this work. The work was supported by the National Key R&D Program of China through grant 2021YFB1714800. This work is aslo supported by the S&T Program of Hebei through grant 21340301D, Shijiazhuang Science and Technology Plan Project through grant 231130459A.
 
 #

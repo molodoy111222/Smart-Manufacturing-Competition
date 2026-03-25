@@ -1,0 +1,8 @@
+# V.RESULTS
+
+A small numerical example is used to demonstrate the effectiveness of the proposed bi-objective model and its genetic algorithm solution methodology. The example consists of six jobs assigned to three machines with different speed modes,each having varying processing times and energy consumption rates.The objective is to minimize both total tardiness and total energy consumption. By solving the example twice,once for each objective, the lower bounds of the objective function values are determined. Figure 1 highlight the inverse relationship between job tardiness and energy consumption as the parameter $\Phi$ is varied.
+
+The results the bi objective function introduced at different $\Phi$ values and the results reported in table II.As shown in the table the optimum solution for the modified objective function at $\Phi = . 9$ .Table IV presents a summary of the results obtained when considering three scenarios: minimizing total tardinessalone, minimizingenergy consumption alone, andconsidering both objectives simultaneously.
+
+![](images/009e10db409f74ce44c8f9d7e4691ed91ee8983ea8fa2f4b207c129013f00598.jpg)
+Fig.2.The inverse relationship between tardiness and energy consumption

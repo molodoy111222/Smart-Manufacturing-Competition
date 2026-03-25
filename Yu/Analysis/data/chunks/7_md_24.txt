@@ -1,20 +1,3 @@
-# IV. SIMULATION RESULTS
+bility to generalize its learned scheduling strategies effectively across different scales of job shop configurations. Regarding to the machine utilization KPI, we observed at increments of $9 \%$ for the $6 \times 6$ instance, $12 \%$ for the $1 0 \times 1 0$ , $15 \%$ for the $1 5 \times 1 5$ , $18 \%$ for the $2 0 \times 2 0$ , and reaching up to $21 \%$ for the largest $3 0 \times 2 0$ instance, respectively.
 
-In this section, simulations show the effectiveness of the proposed observer and formation scaling controller. The formation system consists of one virtual leader and four followers indexed by $1 - 4$ . The interconnection topology is illustrated in Fig.1. The model of the ith follower used in this paper is Cybership-II [7].
-
-The initial position vector of the USVs are defined $\mathfrak { s } \colon \eta _ { 0 } ( 0 ) = [ 0 , 0 , 0 ] ^ { T } , \eta _ { 1 } ( 0 ) = [ 1 , 1 , 0 . 5 ] ^ { T } , \eta _ { 2 } ( 0 ) = [ 2 ,$ 2,0.5]T, $\begin{array} { r } { \eta _ { 3 } ( 0 ) = [ - 1 , - 1 , 1 ] ^ { T } } \end{array}$ ， $\eta _ { 4 } ( 0 ) = [ 0 , 1 , 0 . 8 ] ^ { T }$ . Meanwhile, the initial velocity vector of the ith USV is $\boldsymbol { v } _ { i } ( 0 ) = [ 0 , 0 , 0 ] ^ { T }$ .The trajectory of the leader is selected as:
-
-$$
-\eta _ { 0 } = \left[ 1 0 s i n 0 . 0 5 t ; \right]
-$$
-
-The disturbance vector for ith follower is given by
-
-$$
-\tau _ { i w } = \left[ { \begin{array} { c } { s i n ( 0 . 4 t ) ^ { 2 } \cos ( 0 . 5 + 0 . 4 t ) + c o s ( 0 . 8 t ) } \\ { c o s ( 0 . 4 t ) ^ { 2 } \cos ( 2 + 0 . 4 t ) + s i n ( 2 + 0 . 4 t ) } \\ { s i n ( 0 . 4 t ) ^ { 2 } \sin ( 1 + 0 . 4 t ) + c o s ( 0 . 8 t ) } \end{array} } \right]
-$$
-
-Due to the limitation of the length of the article,only the first follower's estimate of the unknown environmental perturbation is given in this simulation. The SMDO parameters are selected as ： $\eta _ { 0 } = d i a g ( [ 0 . 2 , 0 . 2 , 0 . 2 ] )$ ， $\epsilon _ { i 0 } =$ diag([1.5,1.5,1.5]), $\tau _ { i o } = d i a g ( [ 0 . 0 1 , 0 . 0 1 , 0 . 0 1 ] ) ,$ $\gamma _ { i 0 } =$ diag([1.2,1.2,1.2]), $R _ { i 0 } = d i a g ( [ 0 . 0 1 , 0 . 0 1 , 0 . 0 1 ] )$ ， $\varDelta _ { i 0 } =$ diag ([0.5,0.5,0.5]), $\alpha _ { i 0 } = d i a g ( [ 0 . 9 9 9 , 0 . 9 9 9 , 0 . 9 9 9 ) ] ,$ The controllerparametersare selected as： $K _ { i 1 } =$ diag ([0.8,0.8,0.8]), $K _ { i 2 } = d i a g ( [ 6 0 , 6 0 , 6 0 ] )$ ， $L _ { i 1 } =$ $d i a g ( [ 0 . 6 , 0 . 6 , 0 . 6 ] )$ ， $L _ { i 2 } = d i a g ( [ 1 . 2 , 1 . 2 , 1 . 2 ] )$
-
-![](images/b4917301e88f1df381842814d86f26746beb2489a605cf64048b3cec5008b9ba.jpg)
-Fig.1.Information
+In contrast to heuristic PDRs, which rely on predefined strategies, the DRL agent dynamically adjusts its scheduling solutions in response to the evolving state of the job shop. This entails a potential discovery of more efficient scheduling methodologies not preconceived by heuristic approaches. Consequently, the DRL agent exhibits not only a flexibility in optimizing utilization across varying scenarios but also successfully achieves a balanced optimization of overall system performance.

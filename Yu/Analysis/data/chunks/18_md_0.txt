@@ -1,0 +1,26 @@
+# Research on hybrid flow-shop scheduling based on improved genetic algorithm
+
+Haopeng Chen
+Faculty of Electrical Engineering and
+Computer Science, Ningbo University
+Ningbo Institute of Materials &
+Technology Engineering, Chinese &
+Academy of Sciences
+Ningbo, China
+E-mail: chenhaopeng@nimte.ac.cn
+Zaojun Fang
+Ningbo Institute of Materials &
+Technology Engineering, Chinese &
+Academy of Sciences
+Zhejiang Key Laboratory of Robotics
+and Intelligent Manufacturing
+Equipment Technology
+Ningbo, China
+E-mail: fangzaojun@nimte.ac.cn
+Caiming Zhong
+College of Science & Technology
+Ningbo University
+Ningbo, China
+E-mail: zhongcaiming@nbu.edu.cn
+
+Abstract—Aiming at the scheduling problem in the production process of hybrid flow-shop, a hybrid flow-shop scheduling model with the objective of minimizing the makespan is established, and a neighborhood search adaptive genetic algorithm (NSAGA) based on heuristic decoding strategy is proposed. An encoding strategy based on the first stage processing sequence and a decoding strategy based on a heuristic rule are used to guide the algorithm to find the optimal solution quickly. In order to speed up the convergence of the algorithm, the elitism strategy is introduced into the genetic operation, and adaptive crossover and mutation strategy based on sigmoid function is designed. In order to enhance the local search capability of the algorithm, a neighborhood search strategy is designed. Finally, the effectiveness and superiority of NSAGA for solving the hybrid flow-shop scheduling problem (HFSP) with different scales are verified by simulation experiments.

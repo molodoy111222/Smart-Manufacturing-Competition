@@ -1,35 +1,3 @@
-} \\ & { v _ { 2 } = - \lambda _ { 2 } L ^ { \frac { 1 } { 2 } } s i g n ^ { \frac { 1 } { 2 } } ( z _ { 2 } - v _ { 1 } ) + z _ { 3 } } \\ & { \dot { z } _ { 3 } = - \lambda _ { 3 } L s i g n ( z _ { 3 } - v _ { 2 } ) } \end{array}
 $$
 
-where $L > 0$ is the finite-time disturbance observer coefficient, $z _ { i } = [ z _ { i 1 } , z _ { i 2 } , z _ { i 3 } ] ^ { T } , i = 0 , 1 , 2 , 3$ , z0, z1, z2, z3 are the estimates of $e _ { 2 } , { M _ { 0 } } ^ { - 1 } \tau _ { d } , { M _ { 0 } } ^ { - 1 } { \dot { \tau } _ { d } } , { M _ { 0 } } ^ { - 1 } { \ddot { \tau } _ { d } }$ , respectively.
-
-The controller is designed as
-
-$$
-\tau = \tau _ { e q } + \tau _ { s w 1 }
-$$
-
-where
-
-$$
-\begin{array} { l } { { \tau _ { e q } ~ = ~ M _ { 0 } T \dot { \eta } + M _ { 0 } \ddot { \eta } _ { d } } } \\ { { \qquad - k _ { 1 } f _ { 1 } M _ { 0 } d i a g ( e _ { 1 } { } ^ { f _ { 1 } - 1 } ) e _ { 2 } - k _ { 2 } M _ { 0 } \dot { S } _ { a u } } } \\ { { \tau _ { s w } ~ = ~ - M _ { 0 } ( c _ { 3 } S + c _ { 4 } s i g n ^ { \rho } ( S ) - M _ { 0 } z _ { 1 } } } \end{array}
-$$
-
-where the reaching law parameter $\ : 0 < \rho < 1 , c _ { 3 } > 0 , c _ { 4 } > 0 \ :$ .
-
-The following analysis shows that $e _ { 1 } ( t )$ decreases to zero in a finite time.
-
-Theorem $_ { 2 } :$ Consider the model of unmanned surface vehicle (4), design a finite-time DO (18), select a surface of non-singular fast TSM (7), sliding mode controller is (19),(20), then $e _ { 1 }$ will decrease to zero in finite time.
-
-Proof: The whole proof process is divided into arrival stage and sliding stage.
-
-Arrival stage: Select Lyapunov function as following:
-
-$$
-V _ { 2 } = \frac { 1 } { 2 } S ^ { T } S
-$$
-
-Differentiating $V _ { 2 }$ yields that
-
-$$
-\begin{array} { r c l } { { \dot { V } _ { 2 } } } & { { = } } & { { S ^ { T } \dot { S } } } \\ { { } } & { { = } } & { { S ^ { T } ( \dot { e } _ { 2 } + k _ { 1 } f _ { 1 } d i a g ( { e _ { 1 } } ^ { f _ { 1 } - 1 } ) e _ { 2 } + k _ { 2 } \dot { S } _ { a u } ) } } \\ { { } } & { { = } } & { { S ^ { T } ( - M _ { 0 } { } ^ { - 1 } M T \dot { \eta } - \ddot { \eta } _ { d } + M _ { 0 } { } ^ { - 1 } ( \tau + \tau _ { d } ) } } \\ { { } } & { { } } & { { + k
+Equations (1) and (2) are the objectives functions. Equations (3), (4), (5) and (6) are four energy consumption expressions. Constraint (7) specifies the range of the makespan. Constraints (8), (9) and (10) indicate that at any stage, each job has one and only one immediate front job (including the virtual job $J 0$ ), at most one immediate back job, and they cannot be identical. Formula (11) indicates that on any machine at any stage, there is one and only one job to be processed at the first position. Formula (12) is the relationship between the start time and end time constraints of an operation. Formula (13) indicates that the machine can only contain idle, processing and setup states from startup to shut down. Constraint (14) indicates that if two jobs are processed on the same machine and there is an immediate relationship, then the start time of the later job is not less than the sum of the completion time of the earlier one and the setup time between them. Constraint (15) indicates that for any jobs, the next operation does not begin to process until the current operation is completed and the job is transported to the next stage. Constraint (16) means that the transportation to the next stage starts immediately after the operation is completed.

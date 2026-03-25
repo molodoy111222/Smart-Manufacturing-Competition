@@ -1,23 +1,14 @@
-# Trajectory Tracking of Unmanned Surface Vehicle based on Terminal Sliding Mode
+# Green Hybrid Flow Shop Scheduling Problem Considering Sequence Dependent Setup Times and Transportation Times
 
-$1 ^ { \mathrm { s t } }$ Yue Xie School of Automation Chongqing University Chongqing, China xieyue $@$ stu.cqu.edu.cn
+SHAOXING WU 1 AND LI LIU 2
 
-$2 ^ { \mathrm { n d } }$ Yunfei Dai School of Automation Chongqing University Chongqing, China yfdai15 $@$ 163.com
+1Information Construction and Management Center, Nanyang Institute of Technology, Nanyang, Henan 473004, China
+2School of Digital Media and Art Design, Nanyang Institute of Technology, Nanyang, Henan 473004, China
 
-$3 ^ { \mathrm { r d } }$ Xin Li School of Automation Chongqing University Chongqing, China lixin971115@163.com
+Corresponding author: Shaoxing Wu (3281009@nyist.edu.cn)
 
-$4 ^ { \mathrm { t h } }$ Qing Chen School of Electrical Engineering Chongqing University of Science and Technology Chongqing, China 2021049@cqust.edu.cn
+This work was supported in part by the Nanyang Soft Science Research Plan Project under Grant RKX208, and in part by the Ministry of Education ‘‘Cloud Number Integration Science and Education Innovation’’ Fund under Project 2017A01109.
 
-$5 ^ { \mathrm { t h } }$ Jiemin Yuan
-School of Electrical Information
-Southwest Petroleum University
-Chengdu, China
-jiemyuan@swpu.edu.cn
-$6 ^ { \mathrm { { t h } } }$ Zhipeng Lu
-Xinhua News Agency
-Beijing,China
-luzhipeng25@hotmail.com
+ABSTRACT For the green hybrid flow shop scheduling problem considering sequence dependent setup times (SDST) and transportation times, a mixed integer programming model is established with the objectives of minimizing the maximum completion time (makespan) and total energy consumption simultaneously, and an improved memetic algorithm is proposed with the problem characteristics. First of all, an encoding method combining the jobs sequence code at the first stage with the machine allocation code is designed to ensure that the algorithm can search the entire solution space to the greatest extent; then, a mixed population initialization method is designed to improve the quality of the initial population solution; thirdly, the crossover and mutation operators, and four neighborhood search strategies are designed to balance the global search and local search capabilities of the algorithm; finally, the effectiveness of the algorithm is verified by numerical experiments.
 
-Abstract—The tracking problem of the unmanned surface vehicle system is considered in the paper. First, we propose a sliding mode controller (SMC) with nonsingular terminal method to reject the external disturbance. Then, a disturbance observer (DO) is designed to improve the accuracy of the trajectory tracking. Furthermore, the trajectory tracking of the unmanned surface vehicle is realized, then we use Lyapunov stability method to analyze the stability of the tracking error system. Finally, we use simulation to prove the superiority of the proposed method.
-
-Index Terms—Unmanned surface vehicle, terminal sliding mode, disturbance observer
+INDEX TERMS Hybrid flow shop, sequence dependent setup times, memetic algorithm, green scheduling.

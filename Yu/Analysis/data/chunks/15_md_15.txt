@@ -1,1 +1,4 @@
-athrm { ~ , ~ } \nu _ { c y }$ , the components of the vector of uncertainties of the USV parameters $\Theta$ , as well as the components of the vector of external disturbances $\tau _ { d }$ which will subsequently be estimated and compensated by the estimation laws , are assumed to be constant or to have slow variations. So that $\left( { \dot { \ast } } \right) = 0$ .
+athrm { A t t e n t i o n } \left( Q W _ { i } ^ { Q } , K W _ { i } ^ { K } , V W _ { i } ^ { V } \right) } \end{array}
+$$
+
+where $W _ { i } ^ { Q } , W _ { i } ^ { K } , W _ { i } ^ { V }$ , and $W ^ { O }$ are learnable matrices. This allows our model to jointly attend to information from different representation subspaces, which reflect different aspects of JSSP characteristics.

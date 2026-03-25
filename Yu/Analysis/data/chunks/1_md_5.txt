@@ -1,29 +1,25 @@
-\eta } _ { d } , } } \end{array}
-$$
+m }$ : start time of the first operation on machine $U _ { m }$ $W _ { m }$ : end time of the last operation on machine $U _ { m }$ $N$ : total number of jobs $J _ { l }$ : index for job, $l = 1 , 2 , \ldots , N$ $O _ { l k }$ : the $k { \mathord { - } } t h$ operation of job $J _ { l }$ $p _ { l k }$ : the processing time of job $J _ { l }$ at stage $S _ { k }$ $t _ { l k }$ : the transportation time of job $J _ { l }$ from stage $S _ { k }$ to stage $S _ { k + 1 } , k = 1 , 2 , \ldots , K - 1$
 
-where $\boldsymbol { \eta _ { d } } = \left[ \begin{array} { l l l } { x _ { d } } & { y _ { d } } & { \psi _ { d } } \end{array} \right] ^ { T }$ is the designed trajectory.
+$b _ { l k }$ : start time of job $J _ { l }$ transportation from stage $S _ { k }$ to stage $S _ { k + 1 } , k = 1 , 2 , \ldots , K - 1$
 
-The dynamic equation of tracking error is
+$s _ { l ^ { \prime } l k }$ : the sequence depended setup time required for the job $J _ { l ^ { \prime } }$ after machining the job $J _ { l }$ on the machine $U _ { m }$ at stage $S _ { k }$
 
-$$
-\begin{array} { r l } & { { \dot { e } } _ { 1 } = e _ { 2 } , } \\ & { { e } _ { 2 } = { \ddot { \eta } } - { \ddot { \eta } _ { d } } } \\ & { \quad = - M _ { 0 } { } ^ { - 1 } M T { \dot { \eta } } - { \ddot { \eta } _ { d } } + M _ { 0 } { } ^ { - 1 } ( \tau + \tau _ { d } ) } \end{array}
-$$
+$S _ { l k }$ : start time for the operation of job $J _ { l }$ at stage $S _ { k }$ $E _ { l k }$ : end time for the operation of job $J _ { l }$ at stage $S _ { k }$ $L$ : a sufficiently large positive integer
 
-The terminal sliding surface is
+$x _ { l } , _ { l k } : 1 $ if the job $J _ { l ^ { \prime } }$ and $J _ { l }$ are processed on the same parallel machine at stage $S _ { k }$ and $J _ { l ^ { \prime } }$ is in the immediate front job of $J _ { l }$ , 0 otherwise, where $1 \le l ^ { \prime } \le l \le N , l ^ { \prime } \ne l$ ; When $J _ { l }$ is the first job to be processed on machine $U _ { m }$ , $x _ { 0 l k } = 1$
 
-$$
-{ \boldsymbol { S } } = { \dot { \boldsymbol { e } } } _ { 1 } + k _ { 1 } { \boldsymbol { e } } _ { 1 } ^ { \ f _ { 1 } } + k _ { 2 } { \boldsymbol { S } } _ { a u }
-$$
+emachine : energy consumption per unit during machine processing state
 
-where $\begin{array} { r l r } { S } & { { } \mathrm { ~  ~ { ~ \ b ~ = ~ \ b ~ } ~ } } & { \left[ \begin{array} { c c c } { S _ { 1 } } & { S _ { 2 } } & { S _ { 3 } } \end{array} \right] ^ { T } , } \end{array}$ $S _ { a u }$ $[ \begin{array} { c c c } { S _ { a u 1 } } & { S _ { a u 2 } } & { S _ { a u 3 } } \end{array} ] ^ { T } . \stackrel {  } { k } _ { 1 } ~ > ~ 0 , k _ { 2 } ~ > ~ 0 , ~ j $ $f _ { 1 } ~ \geq ~ 1$ are sliding mode surface parameters. $S _ { a u i }$ is as follows, $i = { 1 , 2 , 3 }$
+$e ^ { w a i t }$ : the energy consumption per unit when the machine is idle
 
-$$
-S _ { a u i } = \left\{ \begin{array} { c } { { e _ { 1 i } { } ^ { f _ { 2 } } , \bar { S } _ { i } = 0 \mathrm { o r } \bar { S } _ { i } \neq 0 , | e _ { 1 i } | \geq \varepsilon } } \\ { { c _ { 1 } e _ { 1 i } + c _ { 2 } s i g n ( e _ { 1 i } ) e _ { 1 i } { } ^ { 2 } , \mathrm { o t h e r } } } \end{array} \right.
-$$
+$e ^ { t p }$ : the energy consumption per unit when the AGV in the transport state
 
-where $\varepsilon$ is a positive number, $\bar { S } _ { i } ~ = ~ \dot { e } _ { 1 i } + k _ { 1 } ( e _ { 1 i } ) ^ { f _ { 1 } } ~ +$ $k _ { 2 } e _ { 1 i } { } ^ { f _ { 2 } } , f _ { 2 } \ = \ \frac { n } { m } , n$ and $m$ both are positive odd numbers, $\begin{array} { r } { \frac { 1 } { 2 } < k _ { 2 } < 1 , c _ { 1 } \overset { \cdots } { = } ( 2 - k _ { 2 } ) \varepsilon ^ { k _ { 2 } - 1 } , c _ { 2 } = ( k _ { 2 } - 1 ) \varepsilon ^ { k _ { 2 } - 2 } . } \end{array}$ .
+$e ^ { s e t u p }$ : energy consumption per unit when the machine in the setup state
 
-The derivative of Equation (7) is
+$\alpha _ { m t } : 1$ if the machine $U _ { m }$ is in processing state at moment $t , 0$ otherwise
 
-$$
-\dot { S } = \dot { e } _ { 2 } + k _ { 1 } f _ { 1 } d i a g (
+$\beta _ { m t } : 1$ if the machine $U _ { m }$ is in setup state at moment $t$ , 0 otherwise
+
+$\lambda _ { m t } : 1$ if the machine $U _ { m }$ is in idle state at moment $t$ 0 otherwise
+
+$\varphi _ { l k m } : 1$ if the $k { \mathord { - } } t h$ operation of the job $J _ { l }$ is processed on the machine $U _ { m }$ , 0 oth

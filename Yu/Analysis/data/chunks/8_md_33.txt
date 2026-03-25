@@ -1,0 +1,8 @@
+e to Infeasibility
+• If the initial population contains too many infeasible solutions, the GA may prematurely converge to suboptimal solutions that are feasible.
+• Starting with only feasible solutions reduces this risk, ensuring a more robust search process.
+
+In the enhanced GA, the employed chromosome is segmented into two distinct parts: the machine selection part and the operation sequence part.
+
+1) Machine Selection Part: This segment has been designed with a length equal to the total number of operations across all jobs l. It consists of indices referencing the selected machine from the alternative machine set for each operation. Using an index reference instead of using the machine numbers guarantees the feasibility of each random generated choice for this part.
+2) Operation Sequence Part: Also spanning a length of $l$ , this segment specifies the proposed order for all operations within all jobs.

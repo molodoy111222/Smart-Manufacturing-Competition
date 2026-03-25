@@ -1,0 +1,13 @@
+d layers, with an input layer dimension of 15, two hidden layers of dimension 64, and an output layer of dimension 1. The input and hidden layers use tanh as the activation function. Similar as in Section IV-B, we feed the state features of all valid jobs in parallel into the network, and obtain the probability distribution of actions by applying a softmax function to the output.
+
+As a gradient-free algorithm, PES optimizes the black-box objective function $G ( \theta )$ (equivalent to minimizing the mean tardiness of DJSP) by estimating its gradient w.r.t the network parameters $\theta$ in each training iteration using the following procedure. First, it creates a population of $\mathcal { W }$ networks, where each network $\theta _ { w } = \theta + \delta \epsilon _ { w }$ is obtained by perturbing the current parameters $\theta$ with a random noise sampled from a multivariate Gaussian distribution with covariance $\delta ^ { 2 } I$ . Then, we run each of these networks in parallel in the environment to obtain $\mathcal { W }$ returns based on Equation (9), and estimate the gradient as follows:
+
+TABLE I: Baseline manually designed dispatching rules.
+
+<table><tr><td>Baseline rules</td><td>Description</td></tr><tr><td>SPT</td><td>Shortest processing time</td></tr><tr><td>EDD</td><td>Earliest due date</td></tr><tr><td>CR</td><td>Critical ratio</td></tr><tr><td>WINQ</td><td>Work in next queue</td></tr><tr><td>MOD</td><td>Modified operational due date</td></tr><tr><td>SL</td><td>Slack</td></tr><tr><td>COVERT</td><td>Cost over time</td></tr><tr><td>ATC</td><td>Apparent tardiness cost</td></tr><tr><td>PT+WINQ+SL</td><td>Processing time + WINQ+ SL</td></tr><tr><td>2PT+WINQ+NPT</td><td>2Processing time + WINQ + next processing time</td></tr></table>
+
+$$
+\nabla _ { \boldsymbol { \theta } } \mathbb { E } _ { \epsilon \sim N ( 0 , I ) } G ( \boldsymbol { \theta } + \sigma \epsilon ) \approx \frac { 1 } { \sigma \mathcal { W } } \sum _ { w = 1 } ^ { \mathcal { W } } G ( \boldsymbol { \theta } _ { w } ) \epsilon _ { w } .
+$$
+
+Based on the estimated gradient, we can update the network parameters with learning rate $\alpha$ . The complete procedure of our PES based training al

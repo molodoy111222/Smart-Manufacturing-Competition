@@ -1,0 +1,25 @@
+= t } ^ { T } } \gamma ^ { t ^ { \prime } } r _ { t ^ { \prime } } - \widehat { \nu _ { \phi } } ( s _ { t } ) } \end{array}$ ;
+11: γ bφCompute the importance sampling $\begin{array} { r l } { \delta _ { t } ( \theta ) } & { { } = } \end{array}$
+$\frac { \pi _ { \theta } ( a _ { t } \vert \bar { s } _ { t } ) } { \pi _ { \theta _ { o l d } } ( a _ { t } \vert s _ { t } ) }$ ：
+12: πθ Store $( s _ { t } , a _ { t } , r _ { t } , s _ { t + 1 } )$ in replay buffer D;
+13: end for
+14: end for
+15: for $k = 1 , 2 , \ldots , E _ { s }$ do
+16: $L _ { c l i p } ( \theta ) = \widehat { \mathbb { E } } _ { t } [ \operatorname* { m i n } ( \delta _ { t } ( \theta ) \hat { A } _ { t } , \operatorname { c l i p } ( \delta _ { t } ( \theta ) , 1 - \epsilon , 1 + \epsilon ) \hat { A } _ { t } ) ] ;$
+17: $L _ { E } ( \theta ) = \widehat { \mathbb { E } } _ { t } [ \mathrm { E n t r o p y } ( \pi _ { \theta } ( a _ { t } \mid s _ { t } ) ) ]$ ;
+18: θCritic Loss: $L _ { \mathrm { M S E } } ( \phi ) = \widehat { \mathbb { E } } _ { t } [ \mathbf { M S E } ( r _ { t } , \widehat { \nu } _ { \phi } ( s _ { t } ) ) ]$ ;
+19: Total Loss: $\begin{array} { r c l } { { { \cal L } ( \theta , \phi ) } } & { { = } } & { { { c _ { p } } L _ { c l i p } ( \theta ) + c _ { e } L _ { E } ( \theta ) + } } \end{array}$
+$c _ { \nu } L _ { \mathrm { M S E } } ( \phi )$ ;
+20: φGradient descent updates all parameters;
+21: end for
+22: if Every $N _ { r }$ episodes then
+23: Resample B instances to form the training data;
+24: end if
+25: if Every $N _ { \nu a l }$ episodes then
+26: Validate on val;
+27: end if
+28: end for
+
+feature extraction and representation across the actor and critic components.
+
+Algorithm 2 delineates the GT-PPO algorithm designed specifically for addressing the fuzzy JSSP. The algorithm takes parameters for training and network updates and performs validation using fixed validation data. Its objective is to train the actor network $\pi$ with parameters $\theta$ and the critic network $\nu$ with parameters $\phi$ π θ. The solving process for a single fuzzy JSSP φinstance is encapsulated in lines 5–13 of the algorithm. During this process, the agent calculates the advantage function at ea

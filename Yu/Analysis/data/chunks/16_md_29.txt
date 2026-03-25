@@ -1,0 +1,11 @@
+# D. OPERATORS
+
+The following operations are sequentially applied per subgenome couple: First, a Job Order Crossover (JOX) operation (see [42]) is applied to the resource allocation subgenome. We implemented the operator as follows:
+
+1) Randomly select two parent genomes to be crossed.
+2) Randomly select 1 to $n - 1$ genes from the first parent, where $n$ is the number of all genes.
+3) Copy these genes to the same positions in the offspring genome.
+4) Select the genes of remaining tasks from the second parent.
+5) Copy these genes to the offspring genome in the order in which they appear in the parent.
+
+The dispatching subgenome is inherited from the first parent. Then the mutation is performed, which includes two different options. With a probability of $50 \%$ , a resource flip is conducted for a random gene in the resource allocation subgenome. Here, an assigned station, setup worker and processing worker is replaced by a random valid alternative as defined by $M _ { i , j }$ and $N _ { i , j , s , k }$ (see Table 2). If the resource flip is not conducted, a dispatching rule flip is conducted for a randomly selected gene in the dispatching subgenome. Here, an assigned dispatching rule is replaced by a random valid alternative. In addition to crossover and mutation, a depthfirst search is also possible as an additional operator. Within a trajectory method such as SA, a neighborhood search is carried out for the genome. The method receives the fittest genome of a generation and attempts to further optimize it step by step using the mutation operation.

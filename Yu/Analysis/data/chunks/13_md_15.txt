@@ -1,22 +1,13 @@
-\\ { { \lambda _ { m i n } ( C _ { 1 } ) , \lambda _ { m i n } ( K _ { 0 } ) - \displaystyle \frac { 1 } { 4 \varepsilon _ { 2 } } - \varepsilon _ { 1 } \} , } } \\ { { { } } } \\ { { \sigma = 3 \varpi + \displaystyle \frac { C _ { z } ^ { 2 } } { 4 \varepsilon _ { 1 } } + \tau _ { m i n } ^ { T } P \tau _ { m i n } . } } \end{array}
-$$
+# 4.2 Classical Benchmark Datasets
 
-Remark 2: The nonlinear terms of the quantizer in (44) can be eliminated by employing inequalities, thereby mitigating their impact on the system’s stability and achieving enhanced robustness.
+Synthetic datasets of the same size are insufficient for thoroughly evaluating the model's generalization ability. Therefore, we assess the model's performance on classical benchmark datasets. We present the completion times of different methods across these datasets.
 
-Theorem 2: The quantized trajectory control law based on Assumption 2 can ensure that all signals of the controlled system are globally bounded, the actual trajectory can track the desired trajectory and the position tracking error converges to a small neighborhood of zero.
+As shown in Table 3, our model consistently outperforms other methods on benchmark datasets. While the mean and percentage gap provide an overall performance comparison, they do not fully capture the distribution of makespan values. To address this, box plots are used to visualize the makespan distribution for each instance under different methods, as illustrated in Fig. 7.
 
-Proof: By solving the inequality (48), we obtain
+In Fig. 7(a), (b), (c), and (d), the presence of outliers is attributed to the larger size of these instances, which increases the complexity and computational time required for different scheduling strategies. Despite this, our model demonstrates a clear advantage over competing methods, as evidenced by a significant reduction in box length and an overall downward shift in the makespan distribution. These findings highlight the effectiveness of our approach. Furthermore, experiments conducted on both synthetic and benchmark datasets confirm the robustness of our models within the experimental environment established in this study.
 
-$$
-0 \leq V _ { 2 } ( t ) \leq \frac { \sigma } { 2 \mu } + [ V _ { 2 } ( 0 ) - \frac { \sigma } { 2 \mu } ] e ^ { - 2 \mu t } .
-$$
+![](images/5b311739220b6626ff23b63ed51c7744e1239fbeab1ce0a11e25ce2f33953ab8.jpg)
+Fig. 6: Boxplots of the algorithm on the 1005, 1510, 2005, 2010, 3010, and 4010 datasets.
 
-From (49), it is evident that $V _ { 2 } ( t )$ is globally uniformly ultimately bounded. Therefore, $\eta _ { e }$ , $\chi _ { e }$ , and $\tilde { \delta }$ are globally uniformly bounded, as shown in (32). As a result, $\chi _ { 1 }$ and $\upsilon$ are also globally uniformly ultimately bounded. Given that $\eta _ { d }$ and $\delta$ are bounded, it follows that both $\eta$ and $\hat { \delta }$ are also bounded.
-
-By (32) and (49), we have
-
-$$
-\| z _ { 1 } \| \leq \sqrt { \frac { \sigma } { \mu } + 2 [ V _ { 2 } ( 0 ) - \frac { \sigma } { 2 \mu } ] e ^ { - 2 \mu t } } .
-$$
-
-It follows that for any $\mu _ { z _ { 1 } } > { \sqrt { \sigma / \mu } }$ , there exists a constant $T _ { z _ { 1 } } ~ > ~ 0$ such that $\| z _ { 1 } \| ~ \le ~ \mu _ { z _ { 1 } }$ for all $t ~ > ~ T _ { z _ { 1 } }$ . Consequently, the trajectory tracking error $z _ { 1 }$ of the vehicle will eventually converge to the compact set $\Omega _ { z e } : = \{ z _ { 1 } \in$ $R ^ { 3 } | \| z _ { 1 } \| \leq \mu _ { z _ { 1 } } \}$ . The vehicle’s actual trajectory can accurately track any specified reference trajectory with the desired level of precision. This is achieved by appropriately tuning the design paramet
+![](images/fd776af0e8a385225c9953bcf55f7688038de5b2562cc770ce3cbf24e6ef52bc.jpg)
+Fig. 7: Box plots of the different methods on the mk, La(rdata), La(edata), and La(vdata) datasets.

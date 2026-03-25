@@ -1,7 +1,14 @@
-# 4.1 Description of two case studies
+# Example 1: A small problem
 
-Case Study 1 simulates UED using a first-order Markov process $\dot { \omega } = - T _ { c } ^ { - 1 } \omega + R n$ . Meanwhile, introducing fluctuation factors into the simulation environment will significantly enhance the effectiveness and persuasiveness of the simulation. In Case Study 2, we use the Torsethaugen bimodal spectrum to simulate ocean waves, as illustrated in
+This small example is used to illustrate the idea of the systematic tightening method. Consider a smart job shop with two machines,two parts,and one robot. Each part has two operations,and each operation can be processed by one machine.The part and machine data are shown in Table III below.
 
-![](images/cb1eb7e9f06643a344949e05640c258b6a83aa267643b5c022932fd3a1427388.jpg)
+TABLE III. EX1: PART AND MACHINE DATA
 
-Fig. 1: Wavefront simulation curves
+<table><tr><td rowspan=1 colspan=1>Part</td><td rowspan=1 colspan=1>O1 (processingtime,mach.)</td><td rowspan=1 colspan=1>O2 (processingtime, mach.)</td><td rowspan=1 colspan=1>Due Date</td><td rowspan=1 colspan=1>Weight</td></tr><tr><td rowspan=1 colspan=1>1</td><td rowspan=1 colspan=1>3(1)</td><td rowspan=1 colspan=1>1(2)</td><td rowspan=1 colspan=1>12</td><td rowspan=1 colspan=1>2</td></tr><tr><td rowspan=1 colspan=1>2</td><td rowspan=1 colspan=1>2(1)</td><td rowspan=1 colspan=1>4(2)</td><td rowspan=1 colspan=1>16</td><td rowspan=1 colspan=1>1</td></tr></table>
+
+In the first step of the formulation tightening process, the integrality requirements on the integer variables are relaxed, and the constraints result in 20,340 vertices by using Porta. After eliminating the fractional solutions, it is reduced to 280 vertices.These vertices are then converted back to tightened constraints using Porta,resulting in 542 tightened constraints. The physical meanings of a few of these tightened constraints are analyzed and parametrized as explained in Subsection IV-B.
+
+This simple problem can be solved using CPLEX in less than 1 second with a MIP gap of $0 \%$ .The Gantt chart of the optimized schedule for the small problem is shown in Figure 1 below. It can be seen that since the first part has a larger weight and earlier due date,both the operations related to this part are processed first considering the transportation time of parts by the mobile robot between operations.Both parts are processed within the due date, resulting in zero tardiness.
+
+![](images/4003797ddf9e6cfd8f6747d900bf51cbc37410151581b7fa64ba33d9d80d41e1.jpg)
+Fig.1. Gantt chart of job shop scheduling result for Example 1.

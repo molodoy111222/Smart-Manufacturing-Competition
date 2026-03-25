@@ -1,26 +1,5 @@
-{ 2 } } \\ & { \quad - \left. E \right. ^ { { w _ { f } } + 1 } - K _ { f 4 } \left. E \right. ^ { { r _ { f } } + 1 } } \\ & { \quad \le C _ { 3 } V _ { 2 } ^ { \frac { { w _ { f } } + 1 } { 2 } } - C _ { 4 } V _ { 2 } ^ { \frac { { r _ { f } } + 1 } { 2 } } } \end{array}
-$$
+# C. Research Gaps and Motivation
 
-where $0 ~ < ~ ( w _ { f } ~ + ~ 1 ) / 2 ~ < ~ 1$ , $( r _ { f } \ + \ 1 ) / 2 > 1 , C _ { 3 } =$ $2 ^ { ( w _ { f } + 1 ) / 2 } K _ { f 3 }$ , $\bar { C } _ { 4 } \ = \ 2 ^ { ( r _ { f } + 1 ) / 2 } K _ { f 4 }$ . According to Lemma 2, the FTDO designed in this paper is fixed - time convergent, and the convergence time $T _ { 1 }$ satisfies the following inequality:
+In researching the HFSP and its extended problems, most studies concentrate on single-factory scenarios [21], [57], [66] and make simplified assumptions, such as assuming identical equipment across all factories [5], [8], ignoring setup times [47], [56], allowing unlimited buffer space [66], and permitting flexible machine speed adjustments [7], [8] and frequent machine on/off switching [6]. While these assumptions simplify the complexities involved, they overlook critical factors necessary for maintaining stable and efficient operations in real-world production scheduling. In this paper, we aim to model these production scheduling problems comprehensively to better reflect real production scenarios. We developed a sequence-based MILP model for the problem, verified it using small-scale cases, and made the relevant code publicly available. Additionally, we compared the performance of this model with other methods using the commonly employed solver CPLEX, providing insights into its effectiveness and applicability in realistic settings.
 
-$$
-T _ { f } \le - \frac { 2 } { C _ { 3 } ( w _ { f } - 1 ) } + \frac { 2 } { C _ { 4 } ( r _ { f } - 1 ) }
-$$
-
-Construct the following Lyapunov function:
-
-$$
-V _ { 3 } = \frac { 1 } { 2 } \sum _ { i = 1 } ^ { M } e _ { v _ { i } } ^ { T } e _ { v _ { i } }
-$$
-
-Taking the derivative of both sides of the above equation with respect to time and according to Lemma 3 and Lemma 4, we obtain expressions similar to those in the proof of equation (27). Therefore, the detailed derivation process will not be repeated here.We can directly conclude that the coordinated containment position error $e _ { v _ { i } }$ converges to zero within a fixed time $T _ { e _ { v } }$ , and the convergence time $T _ { e _ { v } }$ satisfies the following inequality:
-
-$$
-T _ { e { v } } \le - \frac { 2 } { C _ { 5 } ( w _ { v } - 1 ) } + \frac { 2 } { C _ { 6 } ( r _ { v } - 1 ) }
-$$
-
-$$
-\begin{array} { r l r l r l } & { \mathrm { w h e r e } } & { C _ { 5 } } & { = } & { 2 ^ { ( w _ { v } + 1 ) / 2 } \lambda _ { \mathrm { m i n } } ( K _ { v 1 } ) , \quad C _ { 6 } } & & { = } \\ & { M ( 2 / M ) ^ { ( r _ { v } + 1 ) / 2 } \lambda _ { \mathrm { m i n } } ( K _ { v 2 } ) . } \end{array}
-$$
-
-In the multi - unmanned - surface - vehicle (USV) containment control system with the controlled objects (7) and (8), by designing the distributed containment virtual control law, the finite - time disturbance observer (FTDO) and the auxiliary saturation system, a fixed - time controller is designed. All the tracking errors in the entire closed - loop system can b
+Most traditional methods for solving scheduling problems face a trade-off between solution quality and computational efficiency. Exact methods, while providing high-quality solutions, incur prohibitive time costs for large-scale problems [23], [24], [25]. Heuristic methods, which depend heavily on expert knowledge, often demonstrate limited generalization capabilities [27], [28]. Metaheuristic approaches, on the other hand, require significant time to develop problem-specific neighborhood structures [8]. Popular DRL methods predominantly focus on JSP [67] and their extensions [13], with a limited exploration of HFSP. Moreover, existing DRLbased scheduling frameworks are rarely extended to distributed multi-factory environments, largely due to the absence of explicit modeling for factory-level information [19], [59]. In particular, the lack of factory node embeddings in current graph structures limits the capability of these methods to handle factory assignment decisions while accounting for inter-factory heterogeneity. Additionally, some DRL methods utilize problem-dependent PDRs [67], which per

@@ -1,15 +1,3 @@
-# A. PRELIMINARIES
+# A. DISTRIBUTED FLEXIBLE JOB SHOP SCHEDULING PROBLEM
 
-Define a digraph $ { \boldsymbol { \nu } } _ { \mathrm { ~ \scriptsize ~ = ~ } } (  { \mathcal { Q } } ,  { \mathcal { E } } )$ with the node set $\mathcal { Q } ^ { \mathrm { ~ ~ } } =$ $\{ q _ { 1 } , \dots , q _ { N } \}$ and the edge set ${ \mathcal { E } } \subseteq { \mathcal { Q } } \times { \mathcal { Q } }$ . Define the adjective matrix as $\mathcal { A } = [ a _ { i j } ] \in \mathbb { R } ^ { N \times N }$ , where $a _ { i j } = 1$ if $( q _ { j } , q _ { i } ) \ \in \mathcal { E }$ , otherwise $a _ { i j } ~ = ~ 0$ . The Laplacian matrix is notated as ${ \mathcal { L } } = { \mathcal { G } } - A$ , where ${ \mathcal { G } } = \mathrm { d i a g } ( g _ { 1 } , . . . , g _ { n } )$ with $g _ { i } =$ $\textstyle \sum _ { j = 1 } ^ { N } a _ { i j }$ . In addition, $\bar { \mathcal { V } } = ( \bar { \mathcal { Q } } , \bar { \mathcal { E } } )$ with $\bar { \mathcal { Q } } = \{ q _ { 0 } , q _ { 1 } , \ldots , q _ { N } \}$ and $\bar { \mathcal { E } } \subseteq \bar { \mathcal { Q } } \times \bar { \mathcal { Q } }$ is an extension of $\mathcal { G }$ to denote the communication relationship of the system including $_ \mathrm { N }$ followers and one leader. Notate $B = \mathrm { d i a g } ( b _ { 1 } , \cdot \cdot \cdot , b _ { N } )$ as the adjacency matrix related to $\bar { \mathcal { V } }$ , where $b _ { i } = ~ 1$ if the ith follower has access to the leader’s information, otherwise $b _ { i }$ equals to 0.
-
-Assumption $^ { l }$ : There has a spanning tree in $\bar { \mathcal { G } }$ rooted by the leader.
-
-Lemma $^ { l }$ [38]: If Assumption 1 holds, then the eigenvalues of $\mathcal { H } = \mathcal { L } + B$ have positive real parts.
-
-Lemma 2 [30]: Consider a system
-
-$$
-\dot { \pmb { \varphi } } ( t ) = f ( \pmb { \varphi } ( t ) ) , \pmb { \varphi } ( t _ { 0 } ) = \pmb { \varphi } _ { 0 }
-$$
-
-where $\varphi \in \mathbb { R } ^ { n }$ , $t _ { 0 }$ is the initial time and $f ( \pmb \varphi ( t ) )$ is a nonlinear function. If there exists a continuously positive definite function $V ( \pmb \varphi ( t ) )$ such that the solution $\varphi ( t , \pmb { \chi } _ { 0 } )$ of the system (1) satisfies $\dot { V } \leq - \gam
+Implementing distributed production allows for better resource utilization through the coordination of various workshops and machines, leading to shorter production cycles, enhanced overall production efficiency, and fewer delivery delays [17]. To boost production efficiency, elevate

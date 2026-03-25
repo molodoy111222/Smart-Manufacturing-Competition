@@ -1,0 +1,13 @@
+# A. Experimental Settings
+
+1) Evaluation Instances: As in most related works, this article generates synthetic FJSP instances for training and testing.
+
+TABLE I INSTANCE GENERATION DISTRIBUTIONS
+
+<table><tr><td>Size (n × m)</td><td>ni1</td><td>|Mij|2</td><td>Pi</td></tr><tr><td>10×5</td><td>U(4,6)</td><td>U(1, 5)</td><td>U(1,20)</td></tr><tr><td>20×5</td><td>U(4,6)</td><td>U(1,5)</td><td>U(1,20)</td></tr><tr><td>15×10</td><td>U(8,12)</td><td>U(1,10)</td><td>U(1,20)</td></tr><tr><td>20×10</td><td>U(8,12)</td><td>U(1,10)</td><td>U(1,20)</td></tr><tr><td>30×10</td><td>U(8,12)</td><td>U(1,10)</td><td>U(1,20)</td></tr><tr><td>40×10</td><td>U(8,12)</td><td>U(1,10)</td><td>U(1,20)</td></tr></table>
+
+1Number of operations in Job $J _ { i }$ . 2Number of compatible machines for operation $O _ { i j }$ . 3Average processing time of operation $O _ { i j }$ .
+
+The generation method is similar to the well-known procedure in [35]. As listed in Table I, six problem sizes are considered. For each size, an instance is sampled by drawing from the corresponding uniform distribution in Table I $( p _ { i j k }$ is sampled from $\mathrm { U } ( 0 . 8 \bar { p } _ { i j } , 1 . 2 \bar { p } _ { i j } ) )$ . This article performs training on the four smaller sizes and uses the largest two ( $3 0 \times 1 0$ and $4 0 \times 1 0$ ) to test the generalization capability of the trained policies. The training instances are generated on the fly (with 100 validation instances), while, for testing, 100 instances are sampled for each size. Besides the synthetic instances, two well-known FJSP benchmarks are used for generalization analysis, including the ten mk instances $( \mathrm { m k 0 1 - m k 1 0 } )$ in [35] and the three groups of la instances (rdata, edata, and vdata, each with 40 instances) in [42]. These instances are of various sizes (ranging from $1 0 \times 6$ to $3 0 \times 1 0$ ), drawing from distributions significantly different from those in Table I. Hence, testing on these benchmarks can further verify the proposed method in generalizing to out-ofdistribution instances. More details about these instances can be found in [43].
+
+2) Configuration: This article sets the number o

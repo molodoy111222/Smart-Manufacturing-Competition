@@ -1,0 +1,4 @@
+ormation with relatively low graph density;
+4) a heterogeneous graph neural network (HGNN)-based neural architecture, which extracts rich information from the heterogeneous state graph for high-quality scheduling decision making.
+
+The rest of this article is organized as follows. Section II reviews recent DRL-based scheduling methods. Section III describes the FJSP and its graph representation. Section IV introduces the proposed method in detail. Section V provides experimental results and analysis. Finally, Section VI concludes this article.

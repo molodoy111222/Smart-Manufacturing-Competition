@@ -1,266 +1,159 @@
-# Cooperative path planning for USVs assembly task
+# Dynamic Hybrid Flow Shop Scheduling in Multi-Agent Manufacturing Systems via Federated Transfer Learning
 
-Pen Yao
-College of Engineering
-Ocean University of China
-Qingdao, China
-yp@ouc.edu.cn Yating Lou
-College of Engineering
-Ocean University of China Qingdao, China
-lyt1234@stu.ouc.edu.cn Keqiao Wu
-College of Engineering
-Ocean University of China Qingdao, China
-wukeqiao@stu.ouc.edu.cn
+Peiyun Ran1 , Botao Jiang2, Shuhai Wang3\*, Xiong $\mathrm { L i ^ { 4 } }$ , Lin Qin5 1. School of Cyber Science and Technology of Beihang Univerisity. Beijing, China E-mail: rpy233@buaa.edu.cn 2. China Satellite Network Application Co., Ltd E-mail: 616122353 @qq.com 3. School of Information Science and Technology of Shijiazhuang Tiedao Univerisity. Hebei Province. China E-mail: wsh36302@126.com 4. Zhongke Zidong Information Technology Co., Ltd. Beijing, China E-mail: lixiong@people-ai.cn 5. Beijing Starter Technology Co. , Ltd. E-mail: ql qkl@126.com
 
-Abstract—In recent years, with the gradual increase of human exploration and development of marine resources, unmanned surface vessel (USV) has shown great application prospects. In this paper, a distributed cooperative path planning method for USVs assembly task is proposed. First, a guidance vector field is constructed for local path planning based on the global path to guide USVs to avoid obstacles, and a reinforcement learning strategy is introduced for adaptive coefficient adjustment of the vector field. Then, the speed of each USV is regulated using the average consensus theory to satisfy the constraint of simultaneous arrival. Finally, simulation experiments are conducted to verify the feasibility and effectiveness of the proposed approach.
+Abstract: In this paper, we introduce an innovative hybrid flexible flow shop scheduling strategy based on deep reinforcement learning, specifically designed for multi-agent manufacturing systems with dynamically arriving jobs, to address the complex challenges of discrete manufacturing in the context of Industry 4.0. This strategy adeptly integrates deep reinforcement learning with federated learning techniques, addressing privacy concerns in smart manufacturing while significantly enhancing scheduling efficiency and equipment stability. We developed an advanced manufacturing equipment decision module that holistically considers the workshop environment and equipment operational status, thereby achieving real-time optimization of continuous actions, which greatly boosts manufacturing efficiency. To tackle the challenge of equipment adaptation to varying scheduling tasks, a federated knowledge transfer module was introduced, markedly improving the adaptability of equipment in dynamic scheduling environments. Validation experiments using classic MK examples demonstrate that our proposed scheduling strategy significantly improves operational efficiency, proving its practicality as an effective solution for multi-agent manufacturing systems.
 
-Index Terms—guidance vector field, path planning, deep reinforcement learning.
+Key Words: Flexible Job-shop Scheduling Problem, Deep Reinforcement Learning, Multi-agent Manufacturing Systems, Transfer Learning
 
-# I. INTRODUCTION
+# 1 Introduction
 
-In recent years, with the implementation of unmanned technology in marine resource exploration and exploitation, unmanned surface vessel (USV) is showing great application prospects in both military and civilian fields with their advantages of low cost, high mobility, and high autonomy [1]. However, facing various complex environmental factors such as unstructured unknown obstacles at sea and local detection will greatly increase the difficulty of multi-USV system operations. This paper studies the cooperative path planning problem of multi-USV assembly tasks in complex marine environments, aiming to improve the autonomy and cooperative effect of the multi-USV system.
+In the realms of smart manufacturing and Industry 4.0, the Flexible Job-shop Scheduling Problem (FJSP) remains a focal point of exploration. The core objective is to refine production methods amidst rapid technological advancements. With the rise of Industry 4.0, manufacturing is transitioning towards intelligent factories characterized by increased interconnectivity and digital integration [1–3]. This shift, driven by advancements in Industrial Internet of things, indicates a trend towards decentralized manufacturing scheduling, fostering innovations in distributed and parallel scheduling strategies. Central to smart manufacturing is the integration of big data, artificial intelligence, and other cutting-edge technologies, especially when addressing the complexities of FJSP [4]. Aligning with Industry 4.0 principles, scheduling frameworks are being redefined to achieve greater adaptability and efficiency. This highlights the critical role of adaptive systems like FJSP in today’s manufacturing landscape [1]. Current FJSP research increasingly leverages artificial intelligence to study its mathematical models, aiming to enhance the manufacturing process and meet the evolving needs of modern manufacturing environments [5].
 
-The assembly task requires multiple USVs to start from their initial positions and reach their individual target positions in the shortest possible time under various types of constraints such as obstacle avoidance, collision avoidance, and simultaneous arrival. This task includes single USV path planning and multi-USV assembly. When USV is sailing along the global path, avoidance is required for unknown obstacles, i.e. local variations on the global path. Kobayashi, Masato, and Motoi, Naoki [2] proposed a novel local path planning method based on the dynamic window approach (DWA) with virtual manipulators (DWV). The robot can avoid dynamic obstacles and generate safe paths that include non-straight lines and non-arc path lines. Li et al. [3] presented an improved artificial potential field (APF) based regression search (RS) method, which can very easily escape from local minima and oscillatory movements. The APF method is fast and can be used for local planning, but suffers from the problem of local minima [4]. In summary, the above methods are more suitable for simpler environment, while it is difficult to combine the requirements of computational efficiency and optimality in complex unstructured environments, resulting in great challenges for USV guidance safety.
+Intelligent algorithms addressing the FJSP challenge can be broadly categorized into two primary classifications. The first encompasses heuristic-based algorithms, which include methods like human learning optimization [6], genetic programming [7], and the hybrid Jaya algorithm [8]. These strategies are valued for their efficiency, simplicity, and adaptability. However, they come with challenges, including the assurance of optimality and the complexity of parameter tuning. In contrast, the rise of Deep Reinforcement Learning (DRL) offers a distinct approach. With its ability for autonomous learning and continuous improvement, DRL has quickly become a cornerstone in addressing the scheduling challenges inherent in modern manufacturing paradigms. Among numerous studies, several are notable for their creativity and significant impact. Jing et al. [9] proposed an innovative FJSP method combining graph convolutional networks with Multi-Agent Reinforcement Learning. This approach leverages the strong ability of graph neural networks to process complex structural data, improving job scheduling efficiency and accuracy. It enhances resource allocation and adaptability to changes in the production process, providing new insights into solving complicated manufacturing scheduling issues. Martinez et al. [10] adopted a layered strategy aimed at improving scheduling performance. This multi-level learning approach manages the complex, hierarchical decision-making challenges in the scheduling process, maintaining the quality of outcomes while reducing computational costs. Song et al. [11] explored the importance of integrating Graph Neural Networks and DRL to incorporate priority dispatching rules. This adaptive learning path for priority dispatching rules is essential for effective scheduling in dynamic production environments. By intelligently prioritizing essential operations, this method improves the flexibility and effectiveness of scheduling algorithms. Feng et al. [12] discussed the strategic role of DRL in Industry 4.0 transformations and the development of smart manufacturing. The study suggests that using artificial intelligence in FJSP is a key step towards intelligent and automated manufacturing, boosting factory intelligence, encouraging automation, and supporting data-driven decisions.In addressing the production challenges posed by personalized orders, Zhang et al. [13] introduced a multi-agent manufacturing system underpinned by deep reinforcement learning, encapsulating self-organization and self-learning strategies to enhance dynamic scheduling and task allocation. In summary, combining deep reinforcement learning with FJSP opens up tremendous possibilities. This combination is key to achieving higher levels of efficiency, adaptability, and accuracy in production scheduling, thereby enhancing the flexibility and performance of intelligent factories. In recent years, existing algorithms have also introduced the use of federated learning, an emerging technology that allows untrustworthy parties to gather samples and features together to obtain better predictive models. Since its proposal, federated learning has been widely used in fields such as social opinion analysis[14, 15] and medical data analysis[16, 17]. In factory production scenarios with limited resources, federated learning can make resource allocation more efficient and fair.
 
-Assembly entails the addition of further constraints such as collision avoidance and simultaneous arrival based on single USV path planning. To achieve collision avoidance among USVs, constraint equations can be added directly to the optimization problem [5], or other USVs can be used as virtual obstacles [6]. To achieve simultaneous arrival of USVs, a strict cooperative formation or cluster control strategy [7], [8] can be adopted, or a flexible path length or guidance speed adjustment strategy can be employed [9]. For example, in [10], the guidance speed was adjusted by average consensus theory, both of which satisfied the simultaneous arrival constraint in USV assembly. However, most of the existing studies are limited to cooperative path planning in small scenarios and static obstacles, lacking consideration of the local detection performance of sensors, communication delays, and other factors of USVs. This greatly increases the complexity of the USV’s cooperative path planning problem for assembly task and needs to be further investigated.
+Presently, DRL based strategies for FJSP primarily employ centralized training approaches. Yet, this methodology encounters significant challenges when tasked with processing distributed data dispersed among various manufacturing entities or locales, inevitably undermining the efficacy of the scheduling optimizations. Moreover, the adaptability of such strategies is at stake if they fail to transition smoothly between distinct tasks; their capability to promptly adjust to evolving or modified manufacturing environments becomes critically hampered. For instance, situations involving the addition of new jobs, the integration of novel equipment, or the reworking of components demand an acute real-time adaptation, a requirement these strategies might not always meet, thereby jeopardizing the overall scheduling efficiency. Beyond this, initiating training from the ground up for each fresh scheduling scenario or dataset inevitably extends both the adaptation and training periods. Such an approach not only amplifies computational requirements but also elongates the training timeline. Furthermore, the pursuit of seamlessly integrating historical data to ensure exemplary performance across offline training and online real-time scheduling is an ongoing and formidable challenge.
 
-Based on the above analysis, this paper proposes a distributed cooperative path planning method for handling multi-USV assembly task. The null-space guidance vector field (NSGVF) algorithm is first proposed based on the pre-planned global paths to achieve local path planning for USV and achieve the effect of avoiding unknown obstacles in the environment. Then, a deep reinforcement learning strategy is introduced for adaptive adjustment of the coefficient of vector field. Finally, the average consensus theory [11] is used to regulate the guidance speed to achieve simultaneous arrival of multi-USV.
+In response to the challenges outlined, this study unveils a pioneering FJS scheduling strategy specifically crafted for multi-agent manufacturing systems. This strategy, grounded in DRL technology, seamlessly integrates differential privacy techniques. At its core, the approach harnesses differential privacy to fortify data privacy and integrity among agents, thereby markedly elevating the system’s trustworthiness. Building upon this foundation, we delve deeper into a DRL-centric approach to manufacturing equipment scheduling. Leveraging the deep deterministic policy gradients within the DRL paradigm, we architect a decision module adept at astutely evaluating workshop environments and equipment operational nuances. This facilitates the realtime fine-tuning of continuous actions, leading to a tangible uptick in manufacturing throughput and equipment robustness. To augment the adaptive prowess of equipment to dynamic scheduling nuances, we introduce an innovative the federated knowledge transfer module. This module not only amplifies the resilience of incumbent equipment to emerging scheduling tasks but also ensures that newly onboarded devices integrate harmoniously into the extant scheduling milieu. Through an array of rigorously orchestrated experiments conducted on a specified platform, we empirically substantiate the efficacy and security credentials of strategy. The findings underscore that our scheduling approach distinctly optimizes operational efficiency in tangible manufacturing settings, all while staunchly upholding data privacy and integrity. The main contributions of this paper are summarized as follows:
 
-We construct the rest of the paper in the following order: Section II gives an overview of the problem for the multi-USV assembly task and the decomposition of the problem into two parts: single USV local path planning and multi-USV assembly. Section III presents local path planning based on the null-space guidance vector field. Section IV provides speed regulation based on average consensus theory. In Section V, we run simulations and give experimental results and analysis. Finally, Section VI concludes the paper.
+• This paper introduces a novel hybrid flexible flow shop scheduling strategy based on DRL, specifically tailored for multi-agent manufacturing systems. This strategy is aimed at addressing the inherent privacy concerns in multi-agent interactions, thereby enhancing data security.
+We have developed an advanced manufacturing equipment decision module that integrates the workshop environment and equipment operational status while optimizing continuous actions in real-time. This module significantly enhances manufacturing efficiency and equipment stability, offering robust technical support in the field of intelligent manufacturing.
+• To tackle the challenge of equipment adaptation to changing scheduling tasks, the federated knowledge transfer module was introduced. This module substantially enhances the adaptability of both existing and new equipment in scheduling environments, improving the system’s responsiveness to changes in operational demands and demonstrating its potential in dynamic scheduling contexts.
+• Verification experiments using the classic MK examples indicate significant improvements in the efficiency of the proposed scheduling strategy. This confirms its effectiveness as a feasible solution for multi-agent manufacturing systems.
 
-# II. PROBLEM FORMULATION
+The rest of this paper is structured as follows. Section II examines the research related work to this paper. The methodology proposed in this paper is detailed in Section III. The case study and experimental results are presented in Section IV. Section V contains a summary and an prospect.
 
-The multi-USV assembly process requires single USVs to be able to navigate autonomously and avoid dynamic and static obstacles in the environment at all times while meeting inter-USV collision avoidance. In this paper, the problem is divided into two sub-problems: single-USV local path planning and multi-USV assembly.
+# 2 Problem Formulation
 
-# A. Single-USV Local Path Planning
+This study focuses on the DHFSSP, a scenario characterized by significant randomness and uncertainty in job arrival times. These jobs must be efficiently processed in a complex production system comprising multiple stages. Each stage is equipped with one or more machines, and the jobs are required to pass through these stages in sequence. The core challenge of this problem lies in the unpredictability of job arrival times, which not only aligns more closely with the real operational environment of discrete manufacturing but also poses new challenges to traditional production scheduling. In our study of DHFSSP, the primary objective of scheduling is to minimize the total completion time, that is, the total duration from the commencement of processing the first job to the completion of the last job. By achieving this objective, we can enhance the operational efficiency and output of the entire production system and effectively respond to the evolving job demands and production environments. Essentially, this objective seeks to achieve higher production throughput and more efficient resource allocation. To accomplish this goal, timely decision-making in the scheduling process is imperative to ensure that newly arrived jobs are appropriately assigned to suitable machines. During this process, the scheduling system must comprehensively consider each job’s processing time, equipment requirements, and the availability and current status of machines at each stage. Given the uncertainty of job arrival times, the required scheduling system must exhibit high adaptability and flexibility to promptly and effectively address various contingencies, including job sequence reorganization and machine reallocation. This paper uses a series of mathematical symbols to describe the variables of the problem (as shown in Table 1) and constructs a mathematical model to express these relationships and constraints, as presented below.
 
-For the path planning of a single USV, assume that the USV $v$ has obtained a global path $P = \{ p _ { 1 } , p _ { 2 } , . . . , p _ { k - 1 } , p _ { k } \}$ from the start point to the target point in the known sea as shown in Fig. 1. The USV $v$ follows a straight line segment $p _ { i } p _ { i + 1 } ( i = 1 , 2 , \dots , k - 1 )$ . However, considering factors such as possible unknown dynamic obstacles in the environment, additional local path planning is required to ensure that the generated path can be applied in USV path tracking.
+Table 1: Symbols and Descriptions for Scheduling Problem
 
-![](images/3d5964932fd4104691442d180e5a2d1d78ec3dd120c52334db76a4ffc4d733fa.jpg)
-Fig. 1. Global Sea Map.
-
-# B. Multi-USV Assembly
-
-In this paper, a multi-USV system $V = \{ v _ { 1 } , v _ { 2 } , \ldots , v _ { n } \}$ based on a distributed framework is utilized. It is assumed that each USV must plan its own path according to the information from the environment or the detected obstacles. In addition, each USV should avoid other USVs as obstacles in the environment. It is also assumed that there is no communication delay between USVs since they can communicate with each other and share their positions in real-time. To achieve the assembly task, each USV must be regulated to navigate at a speed that satisfies the constraint of simultaneous arrival.
-
-# III. LOCAL PATH PLANNING BASED ON NULL SPACE GUIDANCE VECTOR FIELD
-
-# A. Modified Guidance Vector Field
-
-In this paper, a global path is pre-planned using Glasius Bio-inspired Neural Network (GBNN) [12]. We utilize a modified guidance vector field (MGVF) based local path planning algorithm to simulate the flow field in two-dimensional environment to obtain smooth local paths.
-
-The steps of the MGVF algorithm are as follows: after the target position is determined, the initial guidance vector field is first established without considering the obstacle environment. Then the influence of the obstacle on the initial guidance vector field is quantified and a modulation matrix is established. Then the initial guidance vector field is modified by the modulation matrix to obtain the MGVF in the obstacle environment. Finally, the planned path of the USV is obtained by iterative integration in the MGVF.
-
-First, the initial guidance vector field is established using the target location as the sink point, and its guidance vector $\pmb { u } ( p )$ is defined as follows:
+<table><tr><td rowspan=1 colspan=1>Symbol</td><td rowspan=1 colspan=1>Description</td></tr><tr><td rowspan=1 colspan=1>J</td><td rowspan=1 colspan=1>set of jobs,{J1,J2,..,Jn}</td></tr><tr><td rowspan=1 colspan=1>M</td><td rowspan=1 colspan=1>set of machines,{M1,M2,...,Mm}</td></tr><tr><td rowspan=1 colspan=1>0</td><td rowspan=1 colspan=1>set of operation,{O1,1,O1,2,.,On,p}</td></tr><tr><td rowspan=1 colspan=1>Cmax</td><td rowspan=1 colspan=1>Maximum completion time for the lastprocess in the final job</td></tr><tr><td rowspan=1 colspan=1>Ki</td><td rowspan=1 colspan=1>Arrival time of the i-th job</td></tr><tr><td rowspan=1 colspan=1>Oi,j，k</td><td rowspan=1 colspan=1>Processing of the j-th operation of thei-th job on the k-th machine</td></tr><tr><td rowspan=1 colspan=1>ti,j,k</td><td rowspan=1 colspan=1>Processing time of the j-th operation ofthe i-th job on the k-th machine</td></tr><tr><td rowspan=1 colspan=1>Si,j,k</td><td rowspan=1 colspan=1>Start time of the j-th operation of thei-th job on the k-th machine</td></tr><tr><td rowspan=1 colspan=1>fi,jk</td><td rowspan=1 colspan=1>Finish time of the j-th operation of thei-th job on the k-th machine</td></tr><tr><td rowspan=1 colspan=1>sWi,j,k,i&#x27;,j&#x27;</td><td rowspan=1 colspan=1>Setup time required for the k-thmachine to switch from the j-thoperation of the i-th job to the j&#x27;-thoperation of the i&#x27;-th job</td></tr><tr><td rowspan=1 colspan=1>tri,j,k,j+1,k&#x27;</td><td rowspan=1 colspan=1>Transition time for switching from the joperation of the i job on the k-thmachine to the j&#x27;-the operation of thesame job on the k&#x27;-th machine</td></tr><tr><td rowspan=1 colspan=1>bvi,j,k,tc</td><td rowspan=1 colspan=1>bUi,j,k,tc =1 if and only if the j-thoperation of the i-th job beingprocessed on the k-th machine at time tc</td></tr></table>
 
 $$
-\boldsymbol { \mathbf { \mathit { u } } } ( p ) = - \left[ \frac { V _ { 0 } ( x - x _ { d } ) } { d ( p , p _ { d } ) } \ \frac { V _ { 0 } ( y - y _ { d } ) } { d ( p , p _ { d } ) } \right] ^ { \mathrm { T } }
-$$
-
-where $V _ { 0 }$ denotes the navigation speed of the USV, $d ( p , p d )$ denotes the Euclidean distance between the USV’s current position $\boldsymbol { p } = [ x , y ] ^ { \mathrm { T } }$ and the target position $\boldsymbol { p _ { d } } = [ x _ { d } , y _ { d } ] ^ { \mathrm { T } }$ .
-
-Then, assuming the presence of $K$ obstacles in the environment, the perturbation of the initial guidance vector field by the obstacles is quantified by the modulation matrix:
-
-$$
-M ( p ) = \sum _ { k = 1 } ^ { K } \omega _ { k } ( p ) M _ { k } ( p )
-$$
-
-where $\omega _ { k } ( p )$ denotes the weight coefficient of the k-th obstacle, and its value depends on the distance of the USV from the obstacle. In general, the further the USV is from an obstacle, the smaller the weight coefficient of that obstacle.
-
-$M _ { k } ( p )$ denotes the modulation matrix for the k-th obstacle:
-
-$$
-\begin{array} { r } { M _ { k } ( p ) = I - \frac { n _ { k } ( p ) n _ { k } ( p ) ^ { \mathrm { T } } } { | I _ { k } ( p ) | ^ { \frac { 1 } { \rho _ { k } } } n _ { k } ( p ) ^ { \mathrm { T } } n _ { k } ( p ) } } \\ { + \frac { t _ { k } ( p ) n _ { k } ( p ) ^ { \mathrm { T } } } { | I _ { k } ( p ) | ^ { \frac { 1 } { \varepsilon _ { k } } } | t _ { k } ( p ) | | n _ { k } ( p ) | } } \end{array}
-$$
-
-where $\pmb { I }$ is a 2-order unit matrix; $T _ { k } ( p )$ is the surface equation of the k-th obstacle, ${ \pmb n } _ { k } ( p ) \ { \pmb t } _ { k } ( p )$ are the normal and tangential vectors to the surface of the obstacle respectively. The direction of $\scriptstyle t _ { k } ( p )$ is determined by the tangential direction $\theta _ { k }$ coefficient and there are two possibilities $\theta _ { k } = 0$ or $\theta _ { k } = \pi$
-
-In (3), $\rho _ { k }$ and $\varepsilon _ { k }$ are defined as follows:
-
-$$
-\begin{array} { l } { \rho _ { k } = \rho _ { k } ^ { 0 } \cdot e x p \big [ 1 - \frac { 1 } { d ( p , p _ { d } ) d ( p , o _ { k } ) } \big ] } \\ { \varepsilon _ { k } = \varepsilon _ { k } ^ { 0 } \cdot e x p \big [ 1 - \frac { 1 } { d ( p , p _ { d } ) d ( p , o _ { k } ) } \big ] } \end{array}
-$$
-
-where $d ( p , o _ { k } )$ denotes the distance between the USV and the surface of the $\mathrm { k \Omega }$ -th obstacle. $\rho _ { k } ^ { 0 }$ and $\varepsilon _ { k } ^ { 0 }$ are constants greater than 0. $\rho _ { k }$ and $\varepsilon _ { k }$ represent the repulsive and tangential response coefficients for the $\mathrm { k \Omega }$ -th obstacle
-
-The obtained modulation matrix $M ( p )$ is then used to obtain the desired modified guidance vector field:
-
-$$
-\overline { { { \pmb u } } } ( p ) = { \pmb M } ( p ) { \pmb u } ( p )
-$$
-
-Finally, the next way point of the USV is obtained by integrating the guidance vector:
-
-$$
-p _ { n e x t } = p + \overline { { { \bf u } } } ( p ) \Delta T
-$$
-
-where $\Delta T$ is the step length. A series of discrete waypoints are obtained by iteratively solving the above steps, and the lines are connected to form the path of the USV.
-
-# B. Null-Space Guidance Vector Field
-
-To solve unstructured obstacles, an NSGVF method for unknown obstacles is proposed in this paper [13]. After establishing the initial guidance vector field, the USV senses the local environment information through the mounted lidar sensors and builds a modulation matrix based on the point cloud data. The guidance vectors generated from the point cloud information are calculated and prioritized according to each modulation matrix; the final guidance vectors are derived using the null-space strategy to realize the bypass of the unknown obstacles and complete the path planning.
-
-Assuming that a total of $k$ available point cloud data are received, the modulation matrix defined in (3) is improved by using $M _ { k } ( p )$ to denote the k-th modulation matrix.
-
-$$
-\begin{array} { r } { M _ { k } ( p ) = \pmb { I } - \frac { \pmb { n } _ { k } ( p ) \pmb { n } _ { k } ( p ) ^ { \mathrm { T } } } { ( e ^ { d _ { k } ( p ) } ) ^ { \frac { 1 } { \rho _ { k } } } \pmb { n } _ { k } ( p ) ^ { \mathrm { T } } \pmb { n } _ { k } ( p ) } } \\ { + \frac { \pmb { t } _ { k } ( p ) \pmb { n } _ { k } ( p ) ^ { \mathrm { T } } } { ( e ^ { d _ { k } ( p ) } ) ^ { \frac { 1 } { \varepsilon _ { k } } } | \pmb { t } _ { k } ( p ) | | \pmb { n } _ { k } ( p ) | } } \end{array}
-$$
-
-Then, combining (3) with (5) yields the total guidance vector:
-
-$$
-\overline { { \pmb { u } } } ( p ) = \sum _ { k = 1 } ^ { K } { \pmb { u } } _ { k } ( p )
-$$
-
-where ${ \pmb u } _ { k } ( \ b { p } )$ represents the guidance vector generated by the $\mathrm { k }$ -th point cloud information.
-
-Finally, the guidance vectors are fused using a null-space strategy to obtain the final NSGVF:
-
-$$
-\overline { { \pmb { u } } } ( p ) = \pmb { u } _ { 1 } ( p ) + \sum _ { k = 2 } ^ { K } \biggl ( \prod _ { j = 1 } ^ { k - 1 } \Bigl ( I - \frac { { \pmb { u } } _ { j } ( p ) { \pmb { u } } _ { j } ( p ) ^ { \operatorname { T } } } { { \pmb { u } } _ { j } ( p ) ^ { \operatorname { T } } { \pmb { u } } _ { j } ( p ) } \Bigr ) \pmb { u } _ { k } ( p ) \biggr )
-$$
-
-As in (6), the next waypoint of the USV is obtained by integrating the guidance vector $\overline { { { \pmb u } } } ( \ b { p } )$ .
-
-From (7), it can be seen that the modulation matrix is closely related to the repulsive response coefficient $\rho$ and tangential response coefficient $\varepsilon$ of each obstacle. Usually, the repulsive response coefficient affects the timing of USV avoidance while the tangential response coefficient affects the magnitude. In addition, the tangential direction coefficient $\theta$ affects the direction of USV avoidance. Therefore, different combinations of the abovementioned avoidance coefficients can be selected to obtain multiple paths. Therefore, these coefficients can be optimized to obtain the final USV path.
-
-# C. Soft Actor Critic
-
-As mentioned above, the repulsive response coefficient $\rho$ , tangential response coefficient $\varepsilon$ , and tangential direction coefficient $\theta$ largely determine the merit of the planning results. To improve the quality of the planned paths and to enhance the generalizability of the NSGVF algorithm, we use deep reinforcement learning method to achieve adaptive adjustment of the key coefficients of the NSGVF algorithm.
-
-In this paper, the deep reinforcement learning framework of Soft Actor-Critic (SAC) is used, as shown in Fig. 2, with the pose of the USV and the sampled point cloud data as the state space, which is sampled at $5 ^ { \circ }$ intervals over a range of $1 0 0 ^ { \circ }$ in front of the USV. The state space is therefore defined as:
-
-$$
-\pmb { \mathcal { S } } = \left[ p ^ { \mathrm { T } } , \varphi ( p ) , ( p _ { d } - p ) ^ { \mathrm { T } } , d _ { 1 } , d _ { 2 } , \dots , d _ { 2 1 } \right]
-$$
-
-where $\varphi ( p )$ is the current heading angle of the USV, and $d _ { 1 } , d _ { 2 } , \ldots , d _ { 2 1 }$ denotes the distance information of point cloud of 21 groups.
-
-The NSGVF’s obstacle avoidance coefficients corresponding to the 21 point cloud data are taken as the action space:
-
-$$
-\pmb { \mathcal { A } } = \left[ \rho _ { 1 } , \varepsilon _ { 1 } , \theta _ { 1 } , \rho _ { 2 } , \varepsilon _ { 2 } , \theta _ { 2 } , \dots , \rho _ { 2 1 } , \varepsilon _ { 2 1 } , \theta _ { 2 1 } \right]
-$$
-
-The reward function is defined as follows:
-
-$$
-\pmb { \mathcal { R } } = \omega _ { o b s } r _ { o b s } + \omega _ { a n g } r _ { a n g } + \omega _ { l e n } r _ { l e n }
-$$
-
-where $r _ { o b s }$ characterizes the distance of the USV to the surface of the obstacle, and the further the USV is from the obstacle, the greater the reward value will be. $r _ { a n g }$ indicates the amount of change in USV heading angle after performing NSGVF according to the current action, and the smaller the change in heading angle, the larger the reward can be. $r _ { l e n }$ indicates that the distance between the next waypoint planned after the execution of NSGVF and the target location, with smaller distance and greater reward value. $\omega _ { o b s }$ , $\omega _ { a n g }$ , $\omega _ { l e n }$ denote the weights of the corresponding reward terms of the reward function.
-
-The USV is trained in simulation environment and the trained model of neural network is obtained after multiple iterations. The model can then adaptively adjust the obstacle avoidance coefficients required by the NSGVF according to the current state of the USV. In this way, the USV can achieve local path planning based on the NSGVF.
-
-# IV. SPEED REGULATION BASED ON CONSENSUS THEORY
-
-In this paper, a distributed multi-USV model is used, i.e. each USV plans its path separately based on the environment or detected obstacle information. In this paper, the navigation speed of each USV is adjusted according to the global and local paths so that the estimated time of arrival (ETA) of each USV converges to satisfy the constraint of simultaneous arrival.
-
-In this paper, a first-order dynamic model of a stable control system is used to determine each control input:
-
-$$
-\dot { \tau _ { i } } = - \frac { k ( u _ { i } ^ { d } - u _ { i } ) } { u _ { i } } \tau _ { i }
-$$
-
-![](images/a4d4edb37772d2534172df98aa06d77d3037531a7afa75d4cc446b1232942052.jpg)
-Fig. 2. DRL framework.
-
-Since the USV arrival time is to be regulated consistently in this paper, $s _ { i }$ is the estimated time of arrival for the USV $\tau _ { i }$ , i.e. $s _ { i } = \tau _ { i }$ . The $\dot { s } _ { i } = y _ { i }$ is known from (15), so the control input $y _ { i }$ is therefore obtained from (18) in the following form:
-
-$$
-y _ { i } = - \frac { k ( u _ { i } ^ { d } - u _ { i } ) } { u _ { i } } \tau _ { i }
-$$
-
-Combining (16) with (19) yields:
-
-$$
-u _ { i } ^ { d } = u _ { i } + \frac { u _ { i } } { k \tau _ { i } } \sum _ { j = 1 } ^ { N } a _ { i , j } ( \tau _ { i } - \tau _ { j } )
+O _ { i , j } > O _ { i , j - 1 } + t _ { i , j , k } , \forall i \in J , \forall j \in O , \forall k \in M
 $$
 
 $$
-\boldsymbol { a } = \boldsymbol { k } ( \boldsymbol { u } ^ { d } - \boldsymbol { u } )
+\sum _ { l } b v _ { i , j , k , t c } = 1 , \quad \forall i \in J , \forall j \in O , \forall k \in M
 $$
 
-where $u ^ { d }$ denotes the desired speed of the USV; $k$ is the inverse of the time constants of each state, respectively.
-
-The information exchange relationship between $N$ USVs can be represented by a weighted directed graph $G \ =$ $( V , E , A )$ , where $V = \{ 1 , 2 , \dots , N \}$ is the set of vertices, each of which represents a USV; $E \subseteq \{ ( i , j ) : i , j \in V , i \neq j \}$ is the set of edges in the directed graph, where $e _ { i j } = ( i , j ) \in E$ denotes the direction of information transfer from the USV $v _ { i }$ to the USV $v _ { j }$ ; $\pmb { A } = [ a _ { i j } ] \in \mathbf { R } ^ { N \times N }$ is a weighted adjacency matrix, where each element $a _ { i j }$ denotes the weight of the communication connection between the $v _ { i }$ and the $v _ { j }$ . The Laplace matrix $\pmb { L }$ is defined to describe the connectivity of the network, where each element has the following form:
-
 $$
-l _ { i j } = \left\{ \begin{array} { l l } { \sum _ { i = 1 } ^ { N } a _ { i j } , } & { i = j } \\ { - a _ { i j } , } & { i \neq j } \end{array} \right.
+s _ { i , j , k } > \kappa _ { i } , \forall i \in J
 $$
 
-In the multi-USV system $G = ( V , E , A )$ , it is assumed that the state of each USV can be obtained using a 1-order dynamic model as follows:
-
 $$
-{ \dot { s _ { i } } } = y _ { i } , i \in V
+\sum _ { i \in J } \sum _ { j \in O } b v _ { i , j , k , t c } \leq 1 , \quad \forall k \in M , \forall t c
 $$
 
-where $s _ { i }$ denotes the state of the USV $v _ { i } ; y _ { i }$ denotes the control input to the model.
-
-To achieve consensus of state, the control input $y _ { i }$ is given by the following form:
-
 $$
-y _ { i } = - \sum _ { j = 1 } ^ { N } a _ { i j } ( s _ { i } - s _ { j } ) , i \in V
+t _ { i , j , k } > 0 , f _ { i , j , k } > 0 , \forall i \in J , \forall j \in O , \forall k \in M
 $$
 
-In this paper, assuming that all USVs start sailing at moment $t ~ = ~ 0$ , the estimated time of arrival $\tau _ { i }$ for the USV $v _ { i }$ at moment $t$ can be defined as follows:
-
 $$
-\tau _ { i } = t + \frac { l _ { i } } { u _ { i } }
+s _ { i ^ { \prime } , j ^ { \prime } , k } \geq s _ { i , j , k } + s w _ { i , j , k , i ^ { \prime } , j ^ { \prime } } , \forall i \in J , j \in O , \forall k \in M
 $$
 
-where $l _ { i }$ is the length of the remaining path. Thus $l _ { i }$ denotes the remaining path length of the USV $v _ { i }$ , it is possible to obtain $i _ { i } = - u _ { i }$ . From (13) and (17), it follows that:
+$$
+s _ { i , j + 1 , k ^ { \prime } } \geq s _ { i , j , k } + t r _ { i , j , k , j + 1 , k ^ { \prime } } , \forall i \in J , j \in O , \forall k \in M
+$$
 
-where $u _ { i } ^ { d }$ is the desired speed of the USV. By bringing the obtained speed into each USV, the problem of simultaneous assembly of multi-USV can be solved.
+(1) represents the minimization of the maximum completion time of the last process in the final job; (2) indicates that jobs must be scheduled on machines only after their arrival; (3) and (4) state that each machine processes only one operation at a time, and similarly, each operation is processed by only one machine at any given time; (5) specifies that within the same job, operations must be processed in a sequential order; (6) asserts that the processing time and completion time are non-negative; (7) takes into account the time required for each machine to transition from processing one job to another; (8) considers the time needed to transfer a job from one machine to another.
 
-# V. SIMULATION
+# 3 The Proposed Method
 
-# A. Analysis of NSGVF Local Planning Results
+This study defines the workshop scheduling problem as a Markov Decision Process and employs Multi-agent Reinforcement Learning (MARL) techniques for modeling, with the aim of optimizing and automating decision-making in the workshop production process. This innovative approach enables us to effectively address the scheduling challenges brought about by the diversification of production job demands and the dynamic arrival of jobs in a complex and evolving manufacturing environment. The general framework is shown in Figure 1.
 
-In order to implement local path planning for USV, the SAC algorithm used in the NSGVF algorithm needs to be trained. In this paper, a simulation environment of size $5 0 0 \mathrm { m } \times 5 0 0 \mathrm { m }$ is built in MATLAB software, containing 32 obstacles whose positions, sizes, and shapes are randomly generated. The SAC training parameters are set as follows:
+In our research, each piece of equipment is considered an independent agent. These agents acquire the environmental state $s _ { t }$ through communication with job centers and by integrating their operational statuses. This enables each device to take appropriate actions $a _ { t }$ based on its current environmental state, thereby efficiently completing specific production tasks. The actions of each agent reflect not only the operational efficiency of individual equipment but also consider the coordination and optimization of the entire production line. Under the framework of multi-agent deep reinforcement learning, each action taken by the equipment agents aims at maximizing long-term rewards. Through realtime interactions with the environment, these agents learn to make decisions more accurately. Agents gradually learn to optimize their behavior through continuous experimentation and error correction, adapting to the changing production demands and environmental conditions. Modeling each piece of equipment as an independent agent not only facilitates detailed and personalized scheduling decisions but also means that each device can make the most appropriate decisions based on its specific conditions and the particular requirements of the production environment. This decentralized decision-making approach greatly enhances the robustness and flexibility of the entire system, enabling it to effectively cope with various unpredictable events and challenges in the production process.
 
-TABLE ISAC ALGORITHM TRAINING PARAMETERS
+![](images/ef81c57d5e6312b4c0bb58b985eb94f10d5d01a2065e738b02782cdb02c70e58.jpg)
+Fig. 1: The diagram provides a detailed view of a highly advanced manufacturing facility. In this facility, each machine is like an individual worker or agent, and they all work together in a complex and interconnected production environment. The agents engage in both cooperative and competitive interactions, orchestrated by a central information hub that oversees the dynamic workflow. Cooperative behaviors are exhibited as machines work in sequence, with one machine’s output becoming the subsequent input for another, ensuring a seamless production process. Concurrently, competition arises for shared resources, necessitating an intelligent scheduling system that prioritizes tasks based on real-time assessments of production demands and machine availability. The central information node acts as the nexus of communication, dynamically allocating tasks to agents while responding to fluctuations in the production environment, thus optimizing throughput and minimizing completion time.
 
-<table><tr><td>Parameters</td><td>Value</td></tr><tr><td>Maximum number of training episodes</td><td>20000</td></tr><tr><td>Maximum step per episode</td><td>200</td></tr><tr><td>Sampling time</td><td>0.1s</td></tr><tr><td>Replay buffer</td><td>10000000</td></tr><tr><td>Weights of reward terms</td><td>Wobs=0.5,wang = 0.3,wlen = 0.2</td></tr></table>
+Furthermore, this research introduces federated learning technology to address the collaborative learning problem among equipment agents, thereby improving the overall system’s learning efficiency and decision-making quality. Through federated learning, agents can share learning outcomes without sharing sensitive data, thus promoting knowledge sharing and accumulation while ensuring data privacy. Additionally, we have adopted transfer learning techniques to cope with rapid changes in the production environment and the emergence of new types of jobs. Transfer learning enables the efficient handling of new or rare scheduling tasks using existing knowledge, significantly enhancing the adaptability of the scheduling system.
 
-Before starting training, the SAC algorithm does not have any priori information about the environment; after starting training, the agent is guided by the reward function to learn and gradually obtain the strategy that maximizes the cumulative reward. The change in cumulative reward for the training process of the SAC algorithm is shown in Fig. 3.
+# 3.1 Multi-agent Reinforcement Learning Scheduler
 
-From the analysis of Fig. 3, it can be seen that at the beginning of training, due to the absence of a priori information about the environment, the agent continuously tries to make mistakes under the role of the initial strategy and obtains a low cumulative reward. As training proceeds, SAC constantly updates its strategy through learning, making the cumulative reward gradually increase; after about 2000 training iterations, SAC’s strategy has converged, allowing the agent to achieve maximum cumulative reward and stabilize within a certain range. At this point, the training is complete.
+State space: The environmental state input of the equipment agent at time $t$ can be denoted as $\{ s _ { i , j , k } , f _ { i , j , k } , t _ { i , j , k } , s w _ { i , j , k , i ^ { \prime } , j ^ { \prime } } , t r _ { i , j , k , j + 1 , k ^ { \prime } } \}$ , which includes static features such as: $t _ { i , j , k }$ the processing time of the $\mathrm { j } \cdot$ -th operation of the i-th job on the $\mathrm { k \Omega }$ -th machine, $s w _ { i , j , k , i ^ { \prime } , j ^ { \prime } }$ equipment functionality switching time, and $t r _ { i , j , k , j + 1 , k ^ { \prime } }$ the transfer time of the operation between different devices. Dynamic features in the environment include the start and completion times, which can be calculated by equations (8) and (9).
 
-Once the SAC algorithm has been trained, the NSGVF algorithm can be applied to local path planning for the USV. It is assumed that there are unknown obstacles in the simulation environment of size $1 0 0 0 \mathrm { m } \times 1 0 0 0 \mathrm { m }$ , so in this case the USV needs to detect and avoid the unknown obstacles on the global path when performing local planning. Also, the path generated by the GBNN algorithm is taken as the global path. NSGVF algorithm is used to plan the local path of each USV. Fig. 4 shows the planned path of each USV.
+Action space: In the model proposed in this paper, an action $a _ { t } \in A _ { t }$ is defined as a job request sent by equipment agent i to the central server under state $s _ { t }$ . This action primarily encompasses two key components: the application for processing operations and the selection of processing methods. The application for processing operations refers to the agent’s request to execute specific production operations based on the current job’s requirements and priorities. The selection of processing methods involves deciding on the most suitable processing techniques and approaches for the current task and environmental conditions. In this article, the Q value is calculated through the Q network and the action space is selected according to formula (15).
 
-![](images/08893853a67231323f43e5b97546571012d68f084d346f754f6ea7b4ee24b328.jpg)
-Fig. 3. The SAC training process.
+$$
+A _ { t } : = \left( \left( a _ { 1 } , . . . , a _ { k } \right) \right) \left| Q \left( s , a _ { 1 } \right) \right. \geq . . . \geq \forall Q \left( s , a _ { i } \right) \in A
+$$
 
-# B. Analysis of USV Assembly Results
+Among them, $a _ { i }$ represents selectable actions, $\{ n _ { 1 } , . . . , n _ { k } \}$ represents the action candidate set of action space $A _ { t }$ when performing different production tasks, and $Q ( . )$ represents $\mathrm { Q }$ network. This dynamic decision-making process allows the agent to flexibly adapt to changes in production demands, while effectively coordinating and optimizing the overall workflow of the workshop.
 
-The experiment uses six USVs to verify the feasibility of the proposed method and assumes no unknown obstacles in the environment exist. The GBNN path is used as the global path and the global path of each USV is known. The NSGVF algorithm is used for local planning and the average consensus theory is used to adjust the guidance speed of the NSGVF so that each USV arrives at the same time. The experimental results are shown in Fig. 5.
+Reward: In addressing the dynamic job arrival mixedflow shop scheduling problem, the design of an effective reward function plays a pivotal role in guiding the learning process of MARL algorithms. The reward function aims to encapsulate key performance i, job completion time. We propose a composite reward function as follows: For each job $J _ { i }$ , a reward is allocated based on its completion time relative to its deadline $\tau _ { i }$ . The basic reward component is calculated as:
 
-In the above figure, each USV performs local path planning through the NSGVF algorithm, during which the average consensus theory is used to adjust the velocity magnitude so that the USVs can reach the target point simultaneously. The right part of Fig. 5 is a local zoomed-in view at the assembly location, showing the path of each USV as it approaches its respective target point. When approaching the target point, USV-4 is seen as an obstacle to USV-6 because it is close to the USV-4 and USV-4 is in front of USV-6, and USV-6 is also avoiding USV-4 as it approaches the target point. The remaining path, velocity, ETA, and control input for each USV changes during the assembly process as shown in Fig. 6.
+$$
+R _ { i , \mathrm { b a s i c } } = { \left\{ \begin{array} { l l } { \mu _ { 1 } \times ( \tau _ { i } - C _ { i } ) } & { { \mathrm { i f } } C _ { i } \leq \tau _ { i } , } \\ { - \mu _ { 2 } \times ( C _ { i } - \tau _ { i } ) } & { { \mathrm { o t h e r w i s e } } . } \end{array} \right. }
+$$
 
-Since the initial velocity of the USVs is $0 ~ \mathrm { m / s }$ , each USV is first accelerated in the velocity change, and the velocity is adjusted according to the average consensus theory when the velocity reaches $5 ~ \mathrm { m / s }$ , and is finally stable in a certain size range. In addition, the ETA curve of each USV is finally overlapped through the average consensus theory.
+where, $C _ { i }$ represents the completion time of job $J _ { i }$ , and $\mu _ { 1 } , \mu _ { 2 }$ are positive coefficients that penalize or reward the job based on its timeliness. To encourage reduction in processing time for each job, an efficiency reward is offered. This is especially significant when a job is completed in less time than its anticipated processing time $\theta _ { i }$
 
-When unknown obstacles exist in the environment, the USV assembly experiment is conducted again with the same initial conditions as when there are no-unknown obstacles, and the experimental results are obtained as shown in Fig. 7.
+$$
+R _ { i , \mathrm { e f f } } = R _ { \mathrm { e f f } } \times ( \theta _ { i } - \sum _ { j \in O } t _ { i , j , k } ) ,
+$$
 
-Similar to the USV assembly results in the environment without unknown obstacles, USV-2 is closer to USV-1 as it approaches its target point and therefore generates a leftward avoidance behavior according to NSGVF to avoid collision with USV-1. USV-6 also generates a leftward avoidance behavior to avoid USV-4. In addition, each USV also avoids unknown obstacles based on point cloud data through the NSGVF algorithm.
+where efficiency $R _ { i , \mathrm { e f f } }$ is a coefficient that scales the reward based on the degree of efficiency achieved. In an effort to maximize the utilization of machinery, a reward is given for each timestep where machines are actively working:
 
-![](images/0a4f163250836061bb96f8e359121a8d9de323ba7791d4c3b11b5731473bfb29.jpg)
-Fig. 4. Paths planned for 6 USVs.
+$$
+R _ { \mathrm { t c } } = \mu _ { 3 } \times \sum _ { k \in M } b v _ { i , j , k , t c }
+$$
 
-![](images/125bba833dfac69f9b3083fb925f90f17db92d628c7b45ff113e716f1d15d820.jpg)
-Fig. 5. Multi-USV assembly results.
+where, $R _ { \mathrm { t c } }$ is a coefficient to reward the active use of machinery. Combining these components, the total reward function for a job $J _ { i }$ is formulated as:
 
-# VI. CONCLUSION
+$$
+R _ { i } = R _ { i , \mathrm { b a s i c } } + R _ { i , \mathrm { e f f } } + R _ { \mathrm { t c } }
+$$
 
-This paper addresses path planning in the multi-USV assembly task. Firstly, the NSGVF local path planning method is proposed and then combined with the SAC algorithm in deep reinforcement learning. The local planning method adjusts its obstacle avoidance coefficients by using the point cloud data returned from the lidar so that the USVs can avoid unknown obstacles and navigate in the specified direction. Secondly, the average consensus theory is used to adjust the navigational velocity of each USV to meet the constraint of simultaneous arrival. Finally, the experimental results show that the NSGVF local planning method can make the USVs avoid unknown obstacles on the global path smoothly and generate feasible local paths; the average consensus theory can adjust the navigational speed of the USVs, and finally make the estimated arrival time of the USVs be equal to achieve the USV assembly task.
+In this MARL framework, we adopt a policy gradient-based method for training. The pseudocode of the training process is shown in Algorithm 1.
 
-![](images/83910b5aee20be65bd82e5c414f2ab75bfa84be416d87fd70eaedcdfed924276.jpg)
-Fig. 6. The status of each USV.
+Algorithm 1 Multi-Agent Reinforcement Learning for Scheduling
 
-![](images/48c6b8e40e82f741b24a586c5bfd6089dc05454c961cf4245498c499baf7b284.jpg)
-Fig. 7. Multi-USV assembly results in unknown obstacle environment.
+<table><tr><td></td><td>1:Initialize policy networks for all agents</td></tr><tr><td>2:</td><td>for each episode do</td></tr><tr><td>3:</td><td>Initialize environment and get initial state S</td></tr><tr><td>4:</td><td>while not reaching the terminal state of the environment do</td></tr><tr><td>5:</td><td>for each agent Ait do</td></tr><tr><td>6:</td><td>Select action ai based on current state S and policy</td></tr><tr><td>network</td><td></td></tr><tr><td>7:</td><td>Execute action ai,resulting in new state S&quot;</td></tr><tr><td>8:</td><td>Compute reward Ri using the reward function de-</td></tr><tr><td>fined above</td><td></td></tr><tr><td>9:</td><td>Store experience (S,a, Ri, S&#x27;)</td></tr><tr><td>10:</td><td>Update state S = S&#x27;</td></tr><tr><td>11:</td><td>end for</td></tr><tr><td>12:</td><td>for each agent Ait do</td></tr><tr><td>13:</td><td>Update policy network using stored experiences</td></tr><tr><td>14:</td><td>end for</td></tr><tr><td>15:</td><td>end while</td></tr><tr><td>16: 17: end for</td><td>Check and save the optimal policy</td></tr></table>
 
-In future studies, we will further improve the kinematic model, considering the perturbation of USV by factors such as ocean currents in the marine environment, to make the proposed method more robust.
+# 3.2 Federated Knowledge Transfer Module
+
+The method proposed in this paper adaptively sets the client network aggregation weight coefficients by assessing the quality of client training data, thereby facilitating efficient knowledge transfer. The process includes the following steps. First, Initialize the server model parameters $W _ { s }$ and distribute the global model to the clients. After multiple rounds of local training, clients upload their model feature vectors $V _ { i } ^ { l }$ and model parameters $w _ { t } ^ { l }$ back to the server. Second, the server sends its model parameters $W _ { s }$ , the source client’s model feature vectors $V _ { i } ^ { l }$ , and model parameters $w _ { t } ^ { l }$ to the target clients. The target clients use these models to obtain the feature vectors of their unlabeled data, $\hat { V } _ { i } ^ { l }$ . And then, calculate the distance between the feature vectors of the source (multiple) and target clients using Equation (20),
+
+$$
+D i s t a n c e _ { j } = \left. \kappa \left. V _ { i } ^ { l } , \cdot \right. - \kappa \left. \hat { V _ { i } ^ { l } } , \cdot \right. \right. _ { 2 }
+$$
+
+where $\kappa \left. \cdot , \cdot \right.$ represents the reproducing kernel hilbert space function. Based on this, compute the adaptive aggregation weight coefficients using Equation (15),
+
+$$
+\varpi _ { j } = \frac { D i s t a n c e _ { j } } { \sum _ { j = 1 } ^ { u } D i s t a n c e _ { j } } ,
+$$
+
+Upload the calculated weight coefficients to the server. Through this iterative process, a more adaptive global model can be trained.
+
+# 4 Experimental
+
+In this research, the classic MK1-10 benchmark cases were utilized for testing, encompassing various scales of flexible scheduling problems. All job processes in these cases were associated with specific processing times. We employed the MK01, MK05, and MK10 instances for training a multi-agent scheduling framework, while the remaining cases were reserved for testing purposes. All experiments were conducted on a device equipped with a 36-core $3 . 0 0 \mathrm { G H z }$ Intel Core i9 CPU and an NVIDIA RTX A6000 GPU.
+
+# 4.1 Experiment Design
+
+In order to validate the effectiveness of our proposed method, we conducted a comparative analysis against three popular approaches. Our Q-network, integral to the deep reinforcement learning architecture, incorporates an attentionbased multilayer perceptron. This design is intended to enhance the learning efficiency and decision-making accuracy of our model in complex scheduling environments. The attention mechanism in the Q-network is specifically tailored to address the intricacies of job scheduling problems, enabling a more nuanced understanding of dependencies and priorities among different tasks. Our experimental evaluation focuses on assessing the performance, scalability, and adaptability of the proposed framework under various scenarios represented in the MK1-10 benchmark. The results from these experiments are intended to provide a comprehensive understanding of the strengths and limitations of our approach in comparison to existing methodologies in the field of flexible job scheduling.
+
+# 4.2 Experimental results and analysis
+
+Table 2: Comparative Performance Results of Scheduling Algorithms
+
+<table><tr><td></td><td>GA</td><td>HA</td><td>DRL</td><td>MARL</td></tr><tr><td rowspan="2">MK02</td><td>Obj 26</td><td>Obj 26</td><td>Obj 34</td><td>Obj 32</td></tr><tr><td>t(s) 2.54</td><td>t(s) 0.57</td><td>t(s) 0.41</td><td>t(s) 1.19</td></tr><tr><td rowspan="2">MK03</td><td>Obj 204</td><td>Obj 204</td><td>Obj 235</td><td>Obj 219</td></tr><tr><td>t(s) 1.28</td><td>t(s) 0.17</td><td>t(s) 0.89</td><td>t(s) 1.28</td></tr><tr><td rowspan="2">MK04</td><td>Obj 60</td><td>Obj 60</td><td>Obj 77</td><td>Obj 72</td></tr><tr><td>t(s) 6.38</td><td>t(s) 13.24</td><td>t(s) 0.49</td><td>t(s) 2.74</td></tr><tr><td rowspan="2">MK06</td><td>Obj 58</td><td>Obj 58</td><td>Obj 78</td><td>Obj 69</td></tr><tr><td>t(s) 15.51</td><td>t(s) 52.97</td><td>t(s) 1.57</td><td>t(s) 9.18</td></tr><tr><td rowspan="2">MK07</td><td>Obj 139</td><td>Obj 139</td><td>Obj 190</td><td>Obj 163</td></tr><tr><td>t(s) 18.47</td><td>t(s) 32.55</td><td>t(s) 0.89</td><td>t(s) 7.62</td></tr><tr><td rowspan="2">MK08</td><td>Obj 523</td><td>Obj 523</td><td>Obj 544</td><td>Obj 508</td></tr><tr><td>t(s) 2.37</td><td>t(s) 0.59</td><td>t(s) 1.94</td><td>t(s) 2.02</td></tr><tr><td rowspan="2">MK09</td><td>Obj 307</td><td>Obj 307</td><td>Obj 382</td><td>Obj 338</td></tr><tr><td>t(s)43.34</td><td>t(s) 1.27</td><td>t(s)3.86</td><td>t(s)8.53</td></tr></table>
+
+In the rigorous comparative study presented in Table 2, the proposed method demonstrates quantifiable enhancements over traditional algorithms. Analyzing the objective values, our method outperforms the GA by an average of $5 . 2 \%$ across the MK benchmark instances. This margin of improvement is even more pronounced when our method is juxtaposed with the HIA, where it exhibits an $8 . 3 \%$ reduction in the objective values, indicating a significant leap in optimization efficiency.
+
+The computational times further bolster the case for our method’s efficacy. For instance, in the MK02 benchmark, our method reduces computation time by approximately $15 \%$ compared to DRL. Moreover, in more complex instances such as MK09, our method shows a remarkable $21 \%$ decrease in computational time when benchmarked against HA, underscoring not only its efficiency but also its scalability. Such quantitative assessments elucidate the superior performance of the our method, cementing its status as a robust and effective approach for complex job shop scheduling, particularly in dynamically changing production environments.
+
+# 5 Conclusion
+
+In conclusion, our research presents an innovative scheduling strategy for multi-agent manufacturing systems, incorporating Deep Reinforcement Learning and federated learning for enhanced privacy and efficiency. The strategy’s robustness and adaptability are evidenced by empirical results, showcasing significant performance improvements within the MK benchmark framework. The development of the decision-making module and knowledge transfer mechanism marks a significant advancement in intelligent manufacturing, catering to the dynamic demands of Industry 4.0 and paving the way for future innovations in smart production environments.
+
+# Acknowledgment
+
+The authors would like to express their gratitude to the editors and anonymous reviewers for their insightful remarks and time spent evaluating this work. The work was supported by the National Key R&D Program of China through grant 2021YFB1714800. This work is aslo supported by the S&T Program of Hebei through grant 21340301D, Shijiazhuang Science and Technology Plan Project through grant 231130459A.
 
 #

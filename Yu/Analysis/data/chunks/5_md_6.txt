@@ -1,11 +1,3 @@
-# 2.3 Dynamic auxiliary functions design
+b shops was achieved by using a Lagrangian relaxation method. Further,a sub-gradient algorithm was developed to update the iteration in the search process.
 
-In practical marine engineering, it is usually challenging to achieve a large control law value due to the limitation of actuators. To address the input saturation issue, a adaptive auxiliary system is devised as follows:
-
-$\lambda _ { 1 }$ and $\lambda _ { 2 }$ are auxiliary vectors. $q _ { 1 }$ and $q _ { 1 }$ are positive definite parameter vectors, and it is necessary to assure they are large enough. Actual control input $\tau _ { a }$ can be described as
-
-$$
-\tau _ { a } = \left\{ \begin{array} { l l } { \tau _ { a } ^ { + } , \tau > \tau _ { a } ^ { + } > 0 } \\ { \tau , \tau _ { a } ^ { - } \leq \tau < \tau _ { a } ^ { + } ( i = 1 , 2 , 3 ) } \\ { \tau _ { a } ^ { - } , \tau < \tau _ { a } ^ { - } < 0 } \end{array} \right.
-$$
-
-where, $\tau _ { a } ^ { + }$ and $\tau _ { a } ^ { - }$ are respectively the maximum and minimum control moment provided by MSVs system. $\tau =$ $\left[ \tau _ { u } , \tau _ { v } , \tau _ { r } \right] ^ { T }$ and ${ \tau _ { a } } = [ \bar { \tau _ { a u } } , \tau _ { a v } , \tau _ { a r } ] ^ { T }$ are the control inputs before and after the restriction respectively.
+In recent times, machine learning approaches are gaining popularity in solving optimization problems.In [18,19],a deep reinforcement learning algorithm frameworkwas developed that defined the scheduling of AGVs as a Markov decision process. In [20], deep neural networks (DNNs) were designed to learn the state-action space and generate solutions for job shop scheduling problems.A multi-agent framework involving mobile robots,machines, and humanswas developed and solved using reinforcement learning in a dynamic manufacturing scenario in [21].As the scale of the problem grows, the solution space expands exponentially, posing challenges for such networks to effectively learn solutions for larger problems.

@@ -1,0 +1,13 @@
+{ W } _ { V }$ are the learnable parameters. The function $\varphi ( \cdot )$ denotes the positive random features (PRFs) ϕ[41], 1 denotes an $N .$ -dimensional column vector of ones, and the diagonal operation transforms an $N _ { ☉ }$ -dimensional column vector into an $N \times N$ diagonal matrix. $k$ represents the number of layers and serves as a hyperparameter in this context.
+
+We use the multihead attention instead of the single-head one, and $\mathbf { W _ { i } ^ { Q } } , \mathbf { W _ { i } ^ { K } }$ , and ${ \bf W _ { i } ^ { V } }$ are the learnable matrices. The multihead attention function can be defined as follows:
+
+$$
+\begin{array} { r l } & { \mathbf { M u t i H e a d \left( Q , K , V \right) } = \left[ \mathrm { h e a d } _ { 1 } , \dots , \mathrm { h e a d } _ { \mathcal { M } } \right] \mathbf { W } ^ { 0 } } \\ & { \quad \mathrm { w h e r e ~ h e a d } _ { i } = \begin{array} { r l } { \mathbf { A } \mathbf { t t e n t i o n } } & { \left( \mathbf { Q } \mathbf { W } _ { \mathrm { i } } ^ { \mathbf { Q } } , \mathbf { K } \mathbf { W } _ { \mathrm { i } } ^ { \mathbf { K } } , \mathbf { V } \mathbf { W } _ { \mathrm { i } } ^ { \mathbf { V } } \right) . } \end{array} } \end{array}
+$$
+
+The computational complexity of the traditional Transformer is quadratic $[ O ( n ^ { 2 } ) ]$ , scaling significantly with increasing input size. By employing the proposed equation, we effectively reduce this complexity to linear $[ O ( n ) ]$ . This paves the way for extracting global features from large-scale job shop scheduling instances using our method. As a result, this approach significantly reduces GPU usage and shortens both training and inference times. The final output feature after passing through the transformer module is denoted as $\mathbf { Z } ^ { \prime }$ . The entire feature extraction process is shown in Algorithm 1.
+
+Input: Node features $\mathbf { Z } ^ { ( 0 ) } = \mathbf { M } \mathbf { L } \mathbf { P } ( \mathbf { x } )$
+Output: Embedded Node Features: $ { \mathbf { h } } _ { \mathcal { G } } ,  { \mathbf { Z ^ { \prime } } } ,  { \mathbf { h } } _ { \nu } ^ { ( k ) }$
+1: $\mathbf { Q } ^ { ( k ) }  \mathbf { W } _ { \mathcal { O }

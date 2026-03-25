@@ -1,0 +1,112 @@
+[Ref1]
+source=14.md
+title=Adaptive Dynamic Programming for Optimal Path-Following Control of Uncertain Autonomous Surface Vessels: Theory and Practice
+chunk_id=14_md_2
+span=(3800,4532)
+score=0.3809
+text:
+re work will generalize the proposed control framework to multiple ASVs. Compared to single-vessel application scenarios, cooperative control of multiple ASVs introduces greater complexity, particularly in handling collision avoidance, network connectivity, and communication delays. To address these issues, we plan to exploit a barrier function to modify the VF guidance module and the cost function to achieve safe cooperative motion. In addition, we will integrate the Lyapunov-Krasovskii function with the ADP algorithm to ensure robustness to communication delays.
+
+Index Terms—Autonomous surface vessel, path following, vector field guidance, optimal control, adaptive dynamic programming, uncertainty/disturbance observer.
+
+---
+[Ref2]
+source=15.md
+title=I. INTRODUCTION
+chunk_id=15_md_1
+span=(1846,4046)
+score=0.3657
+text:
+# I. INTRODUCTION
+
+In light of the growing demand and extensive applicability of autonomous unmanned surface vehicles (USVs) for carrying out challenging missions in remote marine environments, including resource exploration, offshore surveillance, marine rescue, and oceanographic research [1-2]. Numerous companies, universities and ocean engineering communities, have dedicated their efforts to designing and enhancing advanced control systems to address the fundamental control challenges associated with USVs. As a result, the control issues concerning USVs have undergone extensive study and can be classified into the following types: position stabilization [3], path following [4], and trajectory tracking control [5-6]. In position stabilization missions, the primary objective is to keep the USV at a given destination point with a desired orientation, effectively minimizing both location and orientation errors. In path following tasks, the USV aims to traverse and navigate along a predetermined geometric reference path without considering specific time constraints. Conversely, motion control involves directing the USV to converge and accurately track a time-varying parameterized curve. this particular control problem has attracted considerable attention from diverse researchers due to its practical importance in achieving various control missions, as highlighted in [7]. It is important to highlight that the achievement of the marine activities mentioned above heavily relies on the automation capabilities, as well as the high maneuverability and control of the USV. In the same context it is important to know that the motion of the USV is often influenced by various lumped disturbances, including uncertainties, unmodeled dynamics induced by external factors, and environmental disturbances such as marine perturbations and ocean currents. These disturbances consistently affect the USV and can potentially compromise its stability. However, a significant challenge in the design of controllers for USVs lies in effectively addressing and mitigating the impact of uncertainty factors [8]. Over the past few decades, extensive research has focused on developing various nonli
+
+---
+[Ref3]
+source=7.md
+title=B. Formation controller design
+chunk_id=7_md_12
+span=(19702,20605)
+score=0.3622
+text:
+# B. Formation controller design
+
+An auxiliary dynamic system is applied to deal with the problem of actuator saturation constraints. The auxiliary dynamic system is designed as:
+
+$$
+\begin{array} { r } { \left\{ \dot { \xi } _ { i 1 } = - L _ { i 1 } \xi _ { i 1 } + a _ { i d } R ( \psi _ { i } ) \xi _ { i 2 } \right. } \\ { \left. \dot { \xi } _ { i 2 } = - L _ { i 2 } \xi _ { i 2 } + M _ { i } ^ { - 1 } \Delta \tau _ { i } \right. \qquad } \end{array}
+$$
+
+where $a _ { i d } = d _ { i } + a _ { i 0 }$ ， $\begin{array} { r } { d _ { i } = \sum _ { j \in N _ { i } } a _ { i j } } \end{array}$ ， $\varDelta \tau _ { i } = \tau _ { i } - \tau _ { i c }$ is the difference between the actual control input and the theoretical control input, $L _ { i 1 } , L _ { i 2 } \in \mathbb { R } ^ { 3 }$ is a positive definite diagonal matrix, $\xi _ { i 1 } , \xi _ { i 2 }$ is the auxiliary state vector.
+
+---
+[Ref4]
+source=6.md
+title=1Introduction
+chunk_id=6_md_1
+span=(1527,3727)
+score=0.3619
+text:
+# 1Introduction
+
+With the advancement of marine equipment and technologies, USVs have gained widespread applications in military, civilian, and scientific research domains, owing to their strong autonomy and high stealth capabilities. However, due to the increasing diversity of operational tasks. the operational abilities of a single USV are often insufficient in complex missions that require collaboration. Hence,the clustering of USVs can accomplish different tasks within complex operational strategies[1], making them applicable in typical scenariossuch as collaborative situational awareness,maritime escort,and coordinated maritime operations[2i. The key to achieving multi-USV collaborative operations lies in path-guided coordinated control. Nevertheless, the design of such a collaborative system requires not only the fast convergence of the multi-USV system but also addressing problemsof time-varying environmental disturbances and actuator faults. so that the above tasks can be accomplished rapidly and precisely in harsh and dynamic marine environments.
+
+However， most collaborative control systemsare characterized by asymptotic stability,which means their convergence time tends to infinity. To address this problem, Zuo et al. apply finite-time theory to second-order intelligent agents and study the robust consensus problem of multi-agent systems in undirected topology networks[3]. However, the convergence time of the system is dependent on the initial conditions. In another work,the case of input saturation and unknown disturbances (including internal dynamics and external interference） are considered, and a tracking control scheme based on a finite time extended state observer is proposed to achieve precise tracking of desired trajectories within a finite-timel4]. However, the convergence time of the disturbance observer increases with larger initial estimation errors.To settle this issue,Polyakov is the first to introduces the fixed-time control method[5], where the convergence time of the system is independent of the initial state.Zhang et al. solve this problem by combining a fixed-time disturbance observer with a nonsingular fixed-time terminal sliding mo
+
+---
+[Ref5]
+source=11.md
+title=VI. CONCLUSIONS
+chunk_id=11_md_20
+span=(31186,31699)
+score=0.3594
+text:
+# VI. CONCLUSIONS
+
+This paper studies the distributed containment control problem of multiple unmanned surface vehicles (USVs) guided by multiple virtual leaders. Firstly, graph theory knowledge is introduced to design virtual control laws to achieve formation, and the formation is preset and changed. A fixed - time disturbance observer and a new - type auxiliary saturation system are designed, and a controller is designed and stability is proved.Finally, use simuNPS to simulate the corresponding effects.
+
+#
+
+---
+[Ref6]
+source=14.md
+title=V. NEAR-OPTIMAL PATH-FOLLOWING CONTROL WITH FAST LEARNING
+chunk_id=14_md_20
+span=(33058,34163)
+score=0.3572
+text:
+# V. NEAR-OPTIMAL PATH-FOLLOWING CONTROL WITH FAST LEARNING
+
+The purpose of this section is to ensure that the yaw angle $\psi$ and the surge velocity $u$ track their respective references, $\psi _ { C }$ and $u _ { C }$ , in a near-optimal manner. However, 1) the ψnonautonomous nature of ASVs poses a technical difficulty in applying the ADP to path-following problem; and 2) directly introducing $\tau _ { \iota }$ $\dot { \mathbf { \Omega } } _ { t } \left( t = u , r \right)$ into the value function makes the cost τı ı ,index ill-defined, since $\tau _ { \iota }$ may be persistently exciting during path following [33]. Following the idea in [33], this paper first designs a feedforward control signalAˆ $\tau _ { \iota , C }$ to solve this issue. τı,Then, a near-optimal feedback control signal $\tau _ { \iota , E }$ is developed τı,using the ADP algorithm (see Figure 1 for the overall structure diagram). In summary, the control signal $\tau _ { \iota }$ is composed of two components and is expressed as
+
+$$
+\tau _ { \iota } = \tau _ { \iota , C } + \tau _ { \iota , E } , \iota = u , r .
+$$
+
+---
+[Ref7]
+source=14.md
+title=VIII. CONCLUSION
+chunk_id=14_md_50
+span=(85446,86646)
+score=0.3555
+text:
+# VIII. CONCLUSION
+
+This paper has proposed a novel near-optimal pathfollowing control strategy for uncertain ASVs. A continuously differentiable VF guidance law was designed to expand the applicability of VF-based techniques to general curved paths. To enhance control robustness and reduce conservatism, an FTUO without peaking and chattering phenomena was built. Furthermore, a fast training policy was developed for the ADP algorithm to save energy as much as possible. Future research will aim to extend this framework to cooperation control of multi-ASV systems. In contrast to single-vessel scenarios, multi-ASV cooperation involves managing multiple coupled dynamic issues, including collision avoidance, communication constraints, and network-induced delays. To address these challenges, the barrier function will be incorporated into both the VF guidance module and the cost function to ensure a safe and coordinated motion. The Lyapunov–Krasovskii function will also be integrated into the ADP algorithm to improve robustness and stability under time-delay conditions. These enhancements are expected to advance the applicability of the proposed method to real-world multi-ASV missions.
+
+#
+
+---
+[Ref8]
+source=10.md
+title=V. CONCLUSION
+chunk_id=10_md_17
+span=(26974,27777)
+score=0.3551
+text:
+# V. CONCLUSION
+
+This study presents a cooperative control framework for surface-underwater heterogeneous systems composed of an USV and an AUV under unknown environmental disturbances. By ITSMC with a disturbance observer, a robust cooperative control strategy is proposed to address the challenges of finitetime convergence, steady-state precision, and disturbance rejection. The ITSMC-based controller ensures rapid trajectory tracking and improved steady-state performance, while the disturbance observer effectively estimates and compensates for environmental disturbances, thereby enhancing system robustness. Numerical simulations validate the proposed method, demonstrating its capability to achieve finite-time convergence and maintain high control accuracy even under external disturbances.
+
+#

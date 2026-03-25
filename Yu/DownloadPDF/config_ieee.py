@@ -8,55 +8,58 @@ class Config:
     # 1) 检索词配置
     # =========================
     TOPIC_TERMS: list = field(default_factory=lambda: [
-        "USV",
-        "unmanned surface vessel",
-        "unmanned surface vehicle",
-        "uncrewed surface vessel",
-        "autonomous surface vessel",
-        "surface vessel",
-        "surface vehicle",
-        "marine surface vehicle",
-        "marine craft",
-        "surface craft",
-        "robotic surface vessel",
+        "discrete manufacturing system",
+        "discrete production system",
+        "manufacturing system",
+        "production system",
+        "discrete event system",
+        "discrete event simulation",
+        "manufacturing simulation",
+        "production line",
+        "assembly line",
+        "flexible manufacturing system",
+        "job shop",
+        "flow shop",
     ])
 
     CONTROL_TERMS: list = field(default_factory=lambda: [
-        "course keeping",
-        "heading control",
-        "yaw control",
-        "heading tracking",
-        "trajectory tracking",
-        "path following",
-        "line-of-sight guidance",
-        "LOS guidance",
-        "station keeping",
-        "dynamic positioning",
-        "formation control",
-        "cooperative control",
-        "collision avoidance",
-        "path planning",
+        "production scheduling",
+        "job scheduling",
+        "flow shop scheduling",
+        "job shop scheduling",
+        "resource allocation",
+        "production planning",
+        "dispatching rule",
+        "bottleneck analysis",
+        "throughput optimization",
+        "makespan minimization",
+        "inventory control",
+        "queue management",
+        "system optimization",
     ])
 
     METHOD_TERMS: list = field(default_factory=lambda: [
-        "Mamdani",
-        "Takagi-Sugeno",
-        "disturbance observer",
-        "wave disturbance",
-        "wind disturbance",
-        "ocean current",
+        "discrete event simulation",
+        "agent-based simulation",
+        "digital twin",
+        "Monte Carlo simulation",
+        "stochastic modeling",
+        "queueing theory",
+        "Petri net",
+        "Markov process",
+        "simulation optimization",
+        "genetic algorithm",
+        "reinforcement learning",
+        "uncertainty",
         "time delay",
-        "communication delay",
-        "sensor noise",
-        "GPS error",
+        "machine breakdown",
     ])
-
     # =========================
     # 2) 检索参数
     # =========================
     START_YEAR: int = 2023
     END_YEAR: int = 2026
-    MAX_ITEMS: int = 40
+    MAX_ITEMS: int = 100
     ROWS_PER_PAGE: int = 25
     SLEEP_S: float = 0.8
 
@@ -64,7 +67,7 @@ class Config:
     SORT_DESC: bool = True
 
     # ⚠️ 这个很重要：排序后只保留前100
-    TOP_N_AFTER_SORT: int = 100
+    TOP_N_AFTER_SORT: int = 30
 
     # =========================
     # 3) 浏览器配置

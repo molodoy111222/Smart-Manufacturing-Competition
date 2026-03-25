@@ -1,0 +1,4 @@
+on ) \approx \frac { 1 } { \sigma \mathcal { W } } \sum _ { w = 1 } ^ { \mathcal { W } } G ( \boldsymbol { \theta } _ { w } ) \epsilon _ { w } .
+$$
+
+Based on the estimated gradient, we can update the network parameters with learning rate $\alpha$ . The complete procedure of our PES based training algorithm is given in Algorithm 2.

@@ -1,0 +1,7 @@
+# IV. CONCLUSION
+
+To address the DJSP problem that incorporates random job arrivals, this paper presents a real-time smart scheduling method realized by DRL. The schedule agent can autonomously learn through interactions with the job shop environment, leading to intelligent decision-making. This environment is constructed using discrete event simulation, and it's noteworthy that the design of the MDP model remains independent of the problem's scale. Experiments findings consistently demonstrate the superiority of the PPO-based scheduling agent over conventional dispatch rules and two other hyper-heuristic approaches particularly, when adapting to unforeseen scenarios. It effectively fulfills the prerequisites for smart scheduling design, enabling the attainment of high-quality solutions and responsiveness.
+
+In future research, there are three primary directions: delving into multi-objective scheduling problems that account for energy consumption and cost; leveraging multi-agent reinforcement learning to handle a broader range of constraints and complex scenarios; enhance the algorithm's performance by combining with other techniques.
+
+#

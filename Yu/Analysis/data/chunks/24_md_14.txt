@@ -1,0 +1,3 @@
+# III. 3D-EDA/RL FOR FDHFSP-OTD
+
+The classical EDAs refer to stochastic optimization methods in which the evolutionary direction of the population is guided by constructing and analyzing probabilistic models of promising candidate solutions [48]. The 3-D probability matrix is capable of making an explicit connection between the traditional EDA and FDHFSP, while the inclusion of RL can dynamically adjust the direction of evolution dynamically. In this section, four vital components in the design of 3D-EDA/RL, including hybrid initialization, a 3-D probability matrix, RL-based biased decoding and local intensification, are presented in detail.

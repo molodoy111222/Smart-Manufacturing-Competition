@@ -1,24 +1,9 @@
-on _ { 2 } > 0$ , (44) can be expressed as
+%</td><td>3.40%</td><td>·</td><td>5.05%</td><td>1.36%</td><td>3.67%</td><td>0.90%</td></tr></table>
 
-$$
-\begin{array} { l } { { \displaystyle \dot { V } _ { 2 } \leq - \eta _ { e } ^ { T } C _ { 1 } \eta _ { e } + 3 \varpi + \tau _ { m i n } ^ { T } P _ { T m i n } } } \\ { { \displaystyle ~ - \chi _ { e } ^ { T } C _ { n } \chi _ { e } + \varepsilon _ { 1 } \delta ^ { T } \tilde { \delta } + \frac { 1 } { 4 \varepsilon _ { 1 } } \delta ^ { T } \tilde { \delta } } } \\ { { \displaystyle ~ - \tilde { \delta } ^ { T } K _ { 0 } \tilde { \delta } + \varepsilon _ { 2 } \chi _ { e } ^ { T } \chi _ { e } + \frac { 1 } { 4 \varepsilon _ { 2 } } \tilde { \delta } ^ { T } \tilde { \delta } } } \\ { { \displaystyle \leq - \left[ \lambda _ { m i n } ( C _ { n } M ^ { - 1 } ) - \varepsilon _ { 2 } \lambda _ { m a x } ( M ^ { - 1 } ) \right] \chi _ { e } ^ { T } \chi _ { e } } } \\ { { \displaystyle ~ - \lambda _ { m i n } ( C _ { 1 } ) \eta _ { e } ^ { T } \eta _ { e } + 3 \varpi + \tau _ { m i n } ^ { T } P \tau _ { m i n } } } \\ { { \displaystyle ~ - \left[ \lambda _ { m i n } ( K _ { 0 } ) - \frac { 1 } { 4 \varepsilon _ { 2 } } - \varepsilon _ { 1 } \right] \tilde { \delta } ^ { T } \tilde { \delta } + \frac { C _ { 2 } ^ { T } } { 4 \varepsilon _ { 1 } } } . }  \end{array}
-$$
+• Fig. 5( c) $2 0 \times 5 \times$ DAN-Mamba consistently outperforms the baseline, converging faster and maintaining lower makespan across iterations. • Fig. 5(d) $2 0 \times 1 0$ : DAN-Mamba shows an early advantage, converging faster with a lower makespan, though both algorithms perform similarly near iteration 1000.
 
-Let
+These observations validate DAN-Mamba's improved efficiency in learning optimal scheduling policies.
 
-$$
-\begin{array} { r } { \lambda _ { m i n } ( C _ { n } M ^ { - 1 } ) - \varepsilon _ { 2 } \lambda _ { m a x } ( M ^ { - 1 } ) > 0 , } \\ { \lambda _ { m i n } ( K _ { 0 } ) - \displaystyle \frac { 1 } { 4 \varepsilon _ { 2 } } - \varepsilon _ { 1 } > 0 , } \end{array}
-$$
+From Table 1 and Table 2, it is evident that our algorithm outperforms other PDR methods and the DAN algorithm in most cases. Furthermore, it maintains comparable performance on large-scale instances, demonstrating strong generalization ability and robustness. The results in Table 1 and Table 2 represent average values. To visualize the distribution of the 100 test instances, box plots are provided in Fig. 6. Each box in the boxplot displays the maximum data point, the 75th percentile, the median, the 25th percentile, and the minimum data point one at a time from top to bottom. Hollow dots in the plot represent outliers and orange dots represent different instances.
 
-where $\lambda _ { m a x } ( \cdot )$ denotes the largest eigenvalue of a matrix.
-
-Then, we can obtain
-
-$$
-\begin{array} { r } { \dot { V _ { 2 } } ( t ) \le - 2 \mu V _ { 2 } ( t ) + \sigma , } \end{array}
-$$
-
-where
-
-$$
-\begin{array} { c } { { \mu = m i n \{ \lambda _ { m i n } ( C _ { n } M ^ { - 1 } ) - \varepsilon _ { 2 } \lambda _ { m a x } ( M ^ { - 1 } ) , } } \\ { { { } } } \\ { { \lambda _ { m i n } ( C _ { 1 } ) , \lambda _ { m i n } ( K _ { 0 } ) - \displaystyle \frac { 1 } { 4 \varepsilon _ { 2 } } - \varepsilon _ { 1 } \} , } } \\ { { { } } } \\ { { \sigma = 3 \varpi + \displaystyle \frac { C _ { z } ^ { 2 } } { 4 \varepsilon _ { 1 } } + \tau _ { m i n } ^ { T }
+From the median values in Fig. 6, our proposed method demonstrates significant advantages, achieving a lower makespan due to the sampling strategy. The optimization effect is particularly noticeable on the $1 5 \times 1 0$ , $2 0 \times 5$ , and $2 0 \times 1 0$ datasets. Furthermore, based on the upper and lower bounds, our model performs well across all datasets.

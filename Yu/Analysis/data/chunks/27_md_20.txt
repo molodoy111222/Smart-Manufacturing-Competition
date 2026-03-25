@@ -1,0 +1,12 @@
+# A. Comparison Methods
+
+Our proposed method demonstrates the ability to solve various JSSP instances without retraining the model. To assess the generalization ability of the proposed method across different JSSP instances, we conducted several experiments and compared the proposed method with the following methods.
+
+1) Random: Assign the job randomly/job priority is assigned randomly.
+2) Priority dispatch rules (PDRs).
+a) First in first out (FIFO): The first job is processed first.
+b) Shortest processing time (SPT): The job with the SPT is processed first.
+c) Longest processing time (LPT): The job with the LPT is processed first
+d) Shortest total processing time (STPT): The job with the STPT is processed first.
+e) Most process sequence remaining (MPSR): The job with the most processing sequence remaining is processed first.
+3) DRL-based method: Zhang [7] and Chen [39] proposed to automatically schedule the JSSP through an end-toend DRL agent. They both used a disjunctive graph to represent JSSP, so those methods are listed as one of the comparison methods.

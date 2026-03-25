@@ -1,21 +1,5 @@
-# Theorem 1
+# 3.1 Discrete Event Simulation Environment
 
-Consider the system (1） and design the adaptive sliding mode observer (14) and (18), where the gain parameters are given by the two-layer adaptive law (20) and (21). where $0 <$ $\alpha _ { i 0 , n } { < } 1$ ,and $\Delta _ { i 0 , n } , \gamma _ { i 0 , n } ,$ $\epsilon _ { i 0 , n }$ satisfied the following inequality:
+The creation of a simulation environment is one of the important steps for solving JSSP with DRL. The simulation environment acts as a virtual sandbox where a DRL agent can safely explore and learn, encountering a variety of scheduling scenarios reflective of real-world complexities. Recently there has been a growing interest on creating simulated environments that integrate DES with RL experimentation modules/tools, aiming to supply DRL agents with dynamic contexts for mastering adaptive scheduling techniques while serving as platforms for both training and assessing their adaptability and problemsolving capabilities under varied operational conditions. (Lang et al. 2021) introduce a methodology that transforms the complex challenges of production scheduling into RL-compatible models using DES with OpenAI Gym interface, facilitating the development, deployment, and refinement of RL algorithms for job allocation and sequencing; this allows RL agents to engage directly with complex simulations, simplifying intricate scheduling tasks into manageable decisions. While their framework demonstrates the potential for customizing DES for DRL training and offers insights into RL agents’ learning processes, it raises limitations about compatibility with DES tools not supporting Python, the primary language for OpenAI Gym and many ML libraries.
 
-$$
-\frac { 1 } { 4 } \epsilon _ { i 0 , n } ^ { 2 } > \left( { { \varDelta } _ { i 0 , n } } \right) ^ { 2 } + \frac { 1 } { \gamma _ { i 0 , n } } \bigg ( \frac { q _ { i 0 , n } { L _ { i n } } } { \alpha _ { i 0 , n } } \bigg ) ^ { 2 } , n = 1 , 2 , 3
-$$
-
-where $q _ { i 0 , n } > 1$ can ensure design margin of $q _ { i 0 , n } L _ { i n } >$ $\left| \bar { u } _ { i e q , n } \right|$ ，the sliding condition $k _ { i 0 , n } ( t ) > \left| \dot { d } _ { i n } \right|$ can be achieved within a finite time.Accordingly, $e _ { i 0 }$ converges to zero within a finite time,and the disturbance estimation is obtained as follows:
-
-$$
-\hat { \tau } _ { i w } = v _ { i z }
-$$
-
-Proof. For the sliding mode dynamics (17) as well as the adaptive law (20) (21),it follows from Lemma 2 that the sufficient condition $k _ { i 0 , n } ( t ) > \left| \dot { d } _ { i n } \right|$ for the sliding mode is reached in finite time,，i.e. the sliding variable $\varOmega _ { i }$ converges to zero in finite time. Thus according to (15) and (16), it is obtained:
-
-$$
-{ \dot { e _ { 0 } } } = - { \frac { m c } { n a b } } e _ { 0 } ^ { \frac { m - n } { m } } - { \frac { m c b } { n a } } e _ { 0 } ^ { \frac { m + n } { m } }
-$$
-
-Thus, according to Lemma 2, $e _ { 0 }$ will converge to zero in finite time.Further,by the definition of the sliding mode surface, it follows that $v _ { i z }$ will converge in finite time to the disturbance $\tau _ { i w }$ .Proof of Theorem 1 is complete.
+We designed and developed a DES, tailored for the JSSP using SimPy Python library. This simulation model aims to mimic real-world manufacturing environments, where jobs with varying operations need to be allocated to specific machines with the goal of optimizing key performance indicators (KPIs). Also, it has an OpenAI Gym-like interface which enables the application of DRL algorithms to learn and propose optimal scheduling policies. The simulation begins with reading the job information from an Excel file, which contains the specifics of each job that needs to be scheduled, including process order and duration on different machines. This setup allows for a customizable and realistic simulation scenario reflective of actual job shop operations. The core of the simulation is the "Factory"

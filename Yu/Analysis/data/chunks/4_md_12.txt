@@ -1,29 +1,3 @@
-a positive constant.
+ing times of each job, and the permutation $\pi ^ { * } = \left\{ \pi _ { 1 } ^ { * } , \pi _ { 2 } ^ { * } , \ldots , \pi _ { n } ^ { * } \right\}$ , which represents the =knowledge accumulated during the training process.
 
-Provided that the speed attains convergence to the prescribed virtual speed control law, and similarly, the angular velocity converges to the designated virtual angular velocity control law, both these virtual control laws jointly guarantee the convergence of pose error, thus ensuring the stability of the overall system.
-
-Step 3: define the speed error as follows:
-
-$$
-\begin{array} { c } { { u _ { e } = u - \overline { { { \beta } } } _ { 1 } } } \\ { { \nu _ { e } = \nu - \overline { { { \beta } } } _ { 2 } - \operatorname { t a n h } ( \alpha ) } } \\ { { r _ { e } = r - \overline { { { \beta } } } _ { 3 } } } \end{array}
-$$
-
-Where $\alpha$ is used to deal with under-driven additional control problems and input saturation problems.
-
-$\overline { { \beta } } _ { h } ( h = 1 , 2 , 3 )$ is the signal from filter $l _ { h } \dot { \overline { { { \beta } } } } _ { h } + \overline { { { \beta } } } _ { h } = \beta _ { h } \cdot l _ { h }$ is a positive constant.
-
-In this phase, the speed error does not directly employ the virtual control law. Instead, it adopts the concept of dynamic surface control, utilizing the virtual control law to obtain a signal through a first-order filter. By adopting this approach, the need for deriving the virtual control law is eliminated, preventing differential explosion and mitigating the chattering phenomenon associated with the control input.
-
-Step 4: To stabilize the velocity error signal effectively, a sliding mode proportional-integral (PI) control law $S _ { u }$ and $S _ { r }$ is proposed, which is formulated as follows:
-
-$$
-S _ { u } = u _ { e } + k _ { u } m _ { 1 1 } ^ { - 1 } \int _ { 0 } ^ { t } u _ { e } d _ { t } + m _ { 1 1 } ^ { - 1 } \int _ { 0 } ^ { t } p _ { e } ^ { T } p _ { e } d _ { t }
-$$
-
-$$
-S _ { r } = r _ { e } + k _ { r } m _ { 3 3 } ^ { - 1 } { \int _ { 0 } ^ { t } } r _ { e } d t + m _ { 3 3 } ^ { - 1 } { \int _ { 0 } ^ { t } } \psi _ { e } d t
-$$
-
-In the formula, $k _ { u }$ and $k _ { r }$ are positive constants. The decoupling of forward and heading is realized to a certain extent through the design formulas (23) and (24).
-
-To address the challenge of underactuation, a specified
+When generating $\pi _ { 1 }$ , we first input $\pi ^ { * }$ into the embedding layer, RNN, and convolution layer in turn as the left side of the “Select” symbol shown in Fig. 3. It is noted that $\pi ^ { * }$ is randomly initialized before training and updated during training. Then, $\mathrm { r m n \_ o u t } _ { i }$ can be output by an RNN layer. The output $P ^ { * }$ of tthe encoding part and $\mathrm { r m n \_ o u t } _ { i }$ are input into the Attention tlayer which is described in detail in [8]. Finally, the probability $p ( \pi _ { 1 } \vert \pi _ { < 1 } , s )$ of instance $s$ can be obtained. $\pi _ { 1 }$ is determined by ( )sampling. When generating $\pi _ { i } , i \geq 2$ , we input the processing time of $\pi _ { i - 1 }$ into the embedding layer, RNN, and convolution layer in turn as the right side of the “Select” symbol shows. Then, we can get the probability $p ( \pi _ { i } | \pi _ { < i } , s )$ and sample the $\pi _ { i } , i \geq 2$ . ( )The probability of the jobs which have been scheduled will be set to 0.

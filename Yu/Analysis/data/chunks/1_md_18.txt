@@ -1,0 +1,27 @@
+new scheduling scheme.
+
+Step 4: Find the best scheduling scheme according to the dominance relation and convert it into a new individual $X ^ { \prime }$ according to the coding rules.
+
+NS3 is to exchange jobs on the machine with the highest load with jobs on other machines at the same stage. The specific steps are as follows:
+
+Step 1: Randomly select individual $X$ from the population and find the machine $U _ { m }$ with the highest load at stage $S _ { k }$ with parallel machines according to the scheduling scheme.
+
+Step 2: Randomly select the job $J _ { l }$ on machine $U _ { m }$
+
+Step 3: Try to exchange the job $J _ { l }$ with all the jobs on machine $U _ { m ^ { \prime } }$ at the same stage to obtain a new individual scheduling scheme.
+
+Step 4: Find the best scheduling scheme according to the dominance relation and convert it into a new individual $X ^ { \prime }$ according to the coding rules.
+
+NS4 is to increase the number of operations on the machine with lowest load. The specific steps are as follows:
+
+Step 1: Randomly select individual $X$ from the population and find the machine $U _ { m }$ with the lowest load at stage $S _ { k }$ with parallel machines according to the scheduling scheme.
+
+Step 2: Randomly select the job $J _ { l }$ on the machine $U _ { m ^ { \prime } }$ at the stage $S _ { k }$ .
+
+Step 3: Try to insert job $J _ { l }$ into all possible insertion points on machine $U _ { m }$ at the same stage to get a new scheduling scheme.
+
+Step 4: Find the best scheduling scheme according to the dominance relation and convert it into a new individual $X ^ { \prime }$ according to the coding rules.
+
+TABLE 5. Orthogonal matrix and RV values.
+
+<table><tr><td rowspan="2">number</td><td colspan="4">factor</td><td rowspan="2">RV</td></tr><tr><td>N</td><td>Pc</td><td>Pm</td><td>G</td></tr><tr><td>1</td><td>40</td><td>0.70</td><td>0.05</td><td>5</td><td>0.0191</td></tr><tr><td>2</td><td>40</td><td>0.75</td><td>0.10</td><td>10</td><td>0.0921</td></tr><tr><td>3</td><td>40</td><td>0.80</td><td>0.15</td><td>15</td><td>0.0404</td></tr><tr><td>4</td><td>40</td><td>0.85</td><td>0.20</td><td>20</td><td>0.0320</td></tr><tr><td>5</td><td>60</td><td>0.70</td><t

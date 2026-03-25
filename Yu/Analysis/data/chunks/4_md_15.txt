@@ -1,18 +1,10 @@
-face Vehicle (USV) even amidst unknown environmental disturbances.
+# C. Knowledge-Guided Improvement Strategy
 
-Through data analysis of the following figure, the following results can be obtained. The time taken for the tracking error to be reduced in the improved method presented in this article is 1.71s, representing a $7 0 . 8 7 \%$ reduction compared to the $5 . 8 7 \mathrm { s }$ required for the traditional backstepping sliding mode control. The average steady-state tracking error has also been reduced from $0 . 0 4 1 9 \mathrm { m }$ to $0 . 0 1 8 \mathrm { m }$ , a decrease of $5 7 . 0 4 \%$ .
+As the problem scale increases, the solution space can become very large due to the NP-hard nature of the problem. Exploring this space solely using RL is not efficient enough, so we propose a strategy that combines local search and supervised learning to improve the learning of the policy by leveraging prior knowledge. The main steps of this strategy are outlined as follows:
 
-![](images/83ba78ad7e2332ac95d21fe2c00f4e95b840288782a8a525a6878a80b83003cc.jpg)
-Fig.2 Trajectory of unmanned craft
+1) Step1: Let $z ~ = ~ 0$ and generate a new solution $\pi _ { n e w } ^ { j } =$ $\{ \pi _ { \mathrm { n e w } , 1 } ^ { \hat { j } } , \pi _ { \mathrm { n e w } , 2 } ^ { j } , \hdots , \pi _ { \mathrm { n e w } , n } ^ { j } \}$ for instance $s _ { j }$ =by using the
+policy network.2) Step2: Perform the local search on $\pi _ { \mathrm { n e w } } ^ { j }$ and obtain $\pi _ { L S } ^ { j } =$ $\{ \pi _ { \mathrm { L S , 1 } } ^ { j } , \pi _ { \mathrm { L S , 2 } } ^ { j } , \hdots , \pi _ { \mathrm { L S , } n } ^ { j } \}$ .
+3) Step3: If $C _ { \mathrm { m a x } } ( \pi _ { \mathrm { n e w } } ^ { j } | s _ { j } ) > C _ { \mathrm { m a x } } ( \pi _ { \mathrm { L S } } ^ { j } | s _ { j } )$ , select $\pi _ { \mathrm { L S } } ^ { j }$ as the (label of instance $s _ { j }$ ) ( )and optimize the policy network by supervised learning and end the whole process. Otherwise, do not perform supervised learning and go to Step4.
+4) Step4: Let $\begin{array} { r } { z { \it \Delta \Psi } = \frac { \partial z + 1 } { \partial \Psi } } \end{array}$ . If $z < \operatorname* { m a x } _ { - } l s$ , go to Step2. = +Otherwise, end the whole process.
 
-![](images/aac13b9200d5df3cf29b0c3dc9d70e9cd1a842a219e3b2dda484eaa888826411.jpg)
-Fig.3 Tracking error
-
-![](images/39a5c3418773a0766a2c6213fbbadb74c565b84aa661bf2946e9e7938b8e6308.jpg)
-Fig.4 Variation curve of actual disturbance and observed disturbance value
-
-While theoretically capable of ensuring system stability and convergence, traditional backstepping sliding mode control methods may struggle to deliver expected performance in practical applications due to uncertainties in system parameters, unmodeled dynamics, and external disturbances. From figure 2 and figure 3, we can see that the traditional backstepping sliding mode control algorithm shows a large chattering in the tracking error. And it can be seen that the real value changes relatively violently, which is in line with the changing trend of interference in the real environment, while the estimated value is relatively smooth, which is determined by the structure of the observer.
-
-The traditional backstepping sliding mode control lacks an adequate guidance law, leading to ineffective convergence of the tracking error when the underactuated ship follows a linear trajectory. Instead, the error jitters near zero, inducing jitter in the control input, as evident in Figure 3. The approach outlined in this section addresses this limitation by incorporating the LOS guidance law. This ensures that the tracking error converges stably to a neighborhood close to zero, thereby mitigating control input jitter.
-
-By virtue of its capability to pr
+The insert is adopted as the local search operator in Step2. A job is stochastically chosen and inserted in a new position $\phi$ . For example, if $\pi _ { \mathrm { n e w } } ^ { j } = \{ 1 , 3 , 2 , 4 , 7 , 5 , 8 , 6 \}$ and job =8 is selected and inserted in position $\phi ~ = ~ 3$ , we can get $\pi _ { \mathrm { L S } } ^ { j } = \{ 1 , 3 , 8 , 2 , 4 , 7 , 5 , 6 \}$ =. Perform the above operator on $\pi _ { \mathrm { n e w } } ^ { \bar { j } }$ until $C _ { \mathrm { m a x } } ( \pi _ { L S } ^ { j } | s _ { j } ) < C _ { \mathrm { m a x } } ( \pi _ { \mathrm { n e w } } ^ { j } | s _ { j } )$ or the max

@@ -1,0 +1,15 @@
+# I. INTRODUCTION
+
+Flexible job-shop scheduling problem (FJSP) is an extension of traditional job-shop scheduling problem. Compared with the traditional job-shop, the biggest feature of the flexible shop is that each process can be processed on different machines, thus reducing the competition for machine resources. However, with the increase of machines with the same function in the
+
+All authors are with the Key Lab of Industrial Computer Control Engineering of Hebei Province, Yanshan University, Qinhuangdao, China.
+
+∗Contacting Author: Kai Ma is with the Key Lab of Industrial Computer Control Engineering of Hebei Province, Yanshan University, Qinhuangdao, China. (phone: $+ 8 6$ 13933679689; email: kma@ysu.edu.cn.)
+
+This work was supported in part by the National Key R&D Project of China under Grant 2018YFB1702300, in part by the National Natural Science Foundation of China under Grant 62122065 and Grant 61973264, in part by S&T Program of Hebei under Grant F2021203075, Grant F2020203026, Grant F2020203013, Grant F2020203003, Grant 206Z1703G, Grant 216Z1601G, and Grant 226Z4501G, and in part by the Provincial Key Laboratory Performance Subsidy Project under Grant 22567612H.
+
+shop, it is very difficult to get the optimal solution for a slightly large-scale scheduling problem in a short time, so it has attracted many scholars to conduct indepth research on it.
+
+The actual production scenes are all large-scale production, and approximate methods are generally used to solve problems quickly. Although it is not guaranteed that the optimal solution can be obtained every time, it can meet the needs of practical problems and is suitable for solving large-scale problems [1]. Among them, the meta-heuristic algorithm represented by genetic algorithm is the most popular approximate method to solve the job-shop scheduling problem. GA usually relies on biologically inspired operators, such as mutation, crossover and selection, to generate high-quality optimization and search solutions. However, the non-dominated sorting genetic algorithm II based on genetic algorithm is widely used to solve multi-objective optimization problems.
+
+Non-dominated sorting genetic algorithm II (N

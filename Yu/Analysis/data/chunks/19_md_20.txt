@@ -1,0 +1,11 @@
+L e a k y R e L U } \big ( \vec { \mathbf { b } } ^ { \top } \big [ ( \mathbf { Z } ^ { 1 } h _ { M _ { k } } ) \| ( \mathbf { Z } ^ { 1 } h _ { M _ { q } } ) \| ( \mathbf { Z } ^ { 2 } c _ { k q } ) \big ] \big )
+$$
+
+where $\mathbf { Z } ^ { 1 } \in \mathbb { R } ^ { d _ { m } ^ { \prime } \times d _ { m } }$ and $\mathbf { Z } ^ { 2 } \in \mathbb { R } ^ { d _ { m } ^ { \prime } \times d _ { o } }$ are weight matrices and $\vec { \mathbf { b } } ^ { \top } \in \mathbb { R } ^ { 3 d _ { m } ^ { \prime } }$ is a linear transformation.
+
+Note that $C _ { k k }$ is the set of unscheduled operations that $M _ { k }$ can process and $k$ is always in $\textstyle { \mathcal { N } } _ { k }$ . Therefore, (7) can be applied to compute $u _ { k k }$ , for $c _ { k k }$ can be seen as a measure of the processing capacity of $M _ { k }$ . When $C _ { k q } \cap J _ { c }$ is empty, we fill $c _ { k q } ^ { \phantom { \dagger } }$ by zeros. Then, analogous softmax normalization (across choices of $q$ ), combination, and activation steps are conducted to obtain the output features $h _ { M _ { k } } ^ { \prime } \in \mathbb { R } ^ { d _ { m } ^ { \prime } }$ .
+
+![](images/6d1aa635a1e5bc2abc04bd33ad477bc35e445892eb15327a0cfb9beef6b8d96d.jpg)
+Fig. 3. Architecture of the DAN.
+
+3) Multi-Head Attention: We apply multiple attention heads to both blocks for the purpose of learning a variety of relationships between entities. This technique has been shown effective in strengthening the learning ability of attention models [32]. We specify its use in the operation message attention block, which is the same for the machine message attention block and thus omitted for brevity. Let $H$ be the number of attention heads in a dual attention layer and $H$ attention mechanisms with different parameters are applied. First, the computation of attention coefficients and the combination are performed in parallel. Then, their outputs are fed into an aggregation operator for integration. Adopted from GAT, the aggregation operator refers to a concatenation except for the last layer which uses an averaging operator. Finally, the activation function $\sigma$ is applied to obtain the layer’s output.

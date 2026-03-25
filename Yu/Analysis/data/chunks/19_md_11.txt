@@ -1,0 +1,7 @@
+: \mathbb { R }  \mathbb { R }$ (e.g., the exponential linear unit [ELU]) to yield a new feature vector
+
+$$
+\vec { h } _ { i } ^ { \prime } = \sigma \bigg ( \sum _ { j \in \mathcal { N } _ { i } } \alpha _ { i j } \mathbf { W } \vec { h } _ { j } \bigg ) \quad \forall i .
+$$
+
+A GAT can have multiple GALs connected one by one forward similar to feedforward neural networks. The node embeddings at the last layer are employed in downstream tasks.

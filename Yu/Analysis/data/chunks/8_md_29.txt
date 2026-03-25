@@ -1,0 +1,12 @@
+# A. FJSS PROBLEM FORMULATION
+
+The job shop scheduling problem is delineated by a collection of machines $\mathbf { \nabla } m$ and the set of jobs $\pmb { n }$ . Each job $J$ comprises a sequence of operations, denoted by l. Operations adhere to a precedence rule, signifying that operation $o _ { i }$ cannot commence until operation $o _ { i - 1 }$ has been completed.
+
+Contrastingly, the flexible job shop scheduling problem involves the allocation of operation sequences to a set of machines while adhering to various constraints. Unlike its classical counterpart, the FJSSP entails a unique set of machines for each operation. In contrast, the classical JSSP typically assigns only one machine per operation, with other machines in the system unable to process the operation [67]. To address the FJSSP, several assumptions, objectives, and constraints are elucidated in detail, as outlined below [68]:
+
+TABLE 3. Key distinctions between using and not using knowledge graph integrated with dt framework.
+
+<table><tr><td colspan="5">UsingKnowledgeGraph</td></tr><tr><td>Data Organization and Integration</td><td>relationships. seamlessy.</td><td>Enablessemantic representation and structured Integrates heterogeneous</td><td>data</td><td>Relies on traditional storage,with limited ability to represent complex relationships.</td></tr><tr><td>Context Awareness and Decision-Making</td><td>Provides ontologies,</td><td>contextual understanding enabling reasoningand</td><td>through predictive</td><td>Lacks semantic context; insights rely on predefined rules or heuristics.</td></tr><tr><td>Real-Time Updates and Interactions</td><td>analytics. Real-time updates enhance adaptive and dynamic responses.</td><td></td><td></td><td>Slower updates with limited real-time synchronization and adaptability.</td></tr><tr><td>Performance and Complexity</td><td>Requires more effrt for setup and ontology design; slightly higher computational overhead.</td><td></td><td></td><td>Simpler implementation with lower computational requirements but less efficient in scaling.</td></tr></table>
+
+1) All jobs and their constituent operations are released simultaneously at time 0.
+2) All machines are assumed to be

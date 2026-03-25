@@ -1,26 +1,9 @@
-# 1) Design of Kinematic Controller
+# C. Parallel Encoding
 
-To guarantee the tracking of the USV position, a stability analysis of the outer loop controller is conducted using the following Lyapunov candidate function:
+The encoder structure of the DGERD transformer (shown in Fig. 2, left) is similar to that of the original transformer architecture, but the positional encoding is abandoned in favor of graph embedding features that reflect the interrelationships among different operations (see Section III-A). The reason for abandoning positional encoding is that the elements in the input sequence (i.e., operation features) have no temporal/spatial relationships, and the position of the elements does not need to be considered.
 
-$$
-V = \frac { 1 } { 2 } { \eta _ { e } } ^ { T } . \eta _ { e } + \frac { 1 } { 2 k _ { c x } } \tilde { \nu } _ { c x } ^ { 2 } + \frac { 1 } { 2 k _ { c y } } \tilde { \nu } _ { c y } ^ { 2 }
-$$
-
-Where $k _ { c x }$ and $k _ { c y }$ are positive constant. $\tilde { \nu } _ { _ { c x } } = \nu _ { _ { c x } } - \hat { \nu } _ { _ { c x } }$ and $\tilde { \nu } _ { { } _ { c y } } = \nu _ { { } _ { c y } } - \hat { \nu } _ { { } _ { c y } }$ are the estimation errors of the ocean current velocities.
-
-The first time derivative of Lyapunov candidate function can be written as follows:
+The encoding process is mainly parallel matrix computation, which accelerates the running of the DGERD transformer. The input matrix $X$ $\boldsymbol { X } \in \mathbb { R } ^ { n \times d _ { \mathrm { m o d e l } } }$ , where $n$ is the length of the input sequence and $d _ { \mathrm { m o d e l } }$ is the hyperparameter that controls the model size) is updated using a stack of $N _ { \mathrm { e n } }$ identical encoder layers. Each layer has two sublayers: a multihead attention layer and a fully connected feed-forward network (FNN). Each sublayer is followed by a residual connection and a layer normalization. For the first layer, the $Q , K$ , and $V$ matrices all come from the input matrix $X$ ; for the subsequent layers, they come from the output of the previous layer. The output of the last encoder layer is the encoded matrix $Z$ , where each row $z _ { i }$ represents the encoded features of an operation. The encoded matrix can be seen as a context that represents the job-shop environment. Finally, the mean of all operation features is used as an aggregated embedding $\bar { Z }$
 
 $$
-\dot { V } = x _ { e } \dot { x } _ { e } + y _ { e } \dot { y } _ { e } + \psi _ { e } \dot { \psi } _ { e } + \frac { 1 } { k _ { c x } } \tilde { \nu } _ { c x } \dot { \tilde { V } } _ { c x } + \frac { 1 } { k _ { c y } } \tilde { \nu } _ { c y } \dot { \tilde { V } } _ { c y }
+\bar { Z } = \frac { 1 } { n } \sum _ { i = 1 } ^ { n } z _ { i } .
 $$
-
-When we replace (17) into the above equation, we obtain:
-
-$$
-\begin{array} { l } { \dot { V } = x _ { e } \left( u _ { d } \cos \psi _ { e } - \nu _ { d } \sin \psi _ { e } - u - \hat { \nu } _ { c x } \cos \psi - \hat { \nu } _ { c y } \sin \psi \right) } \\ { + \tilde { \nu } _ { c x } ( - x _ { e } \cos \psi + y _ { e } \sin \psi + \displaystyle { \frac { 1 } { k _ { c x } } } \dot { \tilde { \nu } } _ { c x } ) } \\ { + y _ { e } \left( u _ { d } \sin \psi _ { e } + \nu _ { d } \cos \psi _ { e } - \nu + \hat { \nu } _ { c x } \sin \psi - \hat { \nu } _ { c y } \cos \psi \right) } \\ { + \tilde { \nu } _ { c y } ( - x _ { e } \sin \psi - y _ { e } \cos \psi + \displaystyle { \frac { 1 } { k _ { c y } } } \dot { \tilde { \nu } } _ { c y } ) + \psi _ { e } \left( r _ { d } - r \right) } \end{array}
-$$
-
-Now, considering the adaptive kinematic control law:
-
-$$
-\boldsymbol { \upsilon } _ { c } = \left[ \begin{array} { c } { u _ { c } } \\ { \nu _ { c } } \\ { r _ { c } } \end{array} \right] = \left[ \begin{array} { c } { k _ { 1 } x _ { e } + u _ { d } \cos \psi _ { e } - \nu _ { d } \sin \psi _ { e } -

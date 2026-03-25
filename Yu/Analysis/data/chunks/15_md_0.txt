@@ -1,19 +1,7 @@
-# Adaptive Control of Unmanned Surface Vehicles in Dynamic Marine Environments with Time-Varying Parameter Estimation
+# A Deep Reinforcement Learning Framework Based on an Attention Mechanism and Disjunctive Graph Embedding for the Job-Shop Scheduling Problem
 
-Sami SOUISSI Research Laboratory of Marine Technology & Naval Systems Manzel Borguiba Bizerte, Tunisia sami.souissi76@gmail.com
+Ruiqi Chen , Wenxin Li , and Hongbing Yang
 
-Chiheb ZAOUI Research Laboratory of Marine Technology & Naval Systems Manzel Borguiba Bizerte, Tunisia chiheb.zaoui@gmail.com
+Abstract—The job-shop scheduling problem (JSSP) is a classical NP-hard combinatorial optimization problem, and the operating efficiency of manufacturing system is affected directly by the quality of its scheduling scheme. In this article, a novel deep reinforcement learning framework is proposed for solving the classical JSSP, where each machine has to process each job exactly once. This method based on an attention mechanism and disjunctive graph embedding, and a sequence-to-sequence pattern is used to model the JSSP in the framework. A disjunctive graph embedding process based on node2vec is used to learn the disjunctive graph representations containing JSSP characteristics, thereby generalizing the model considerably. An improved transformer architecture based on a multihead attention mechanism is used to generate solutions. Containing a parallel-computing encoder and a recurrentcomputing decoder, it is adept at learning long-range dependencies and effective at solving large-scale scheduling problems. Experimental results verified the effectiveness of the proposed method.
 
-Saber HACHICHA Research Laboratory of Marine Technology & Naval Systems Manzel Borguiba Bizerte, Tunisia hachicha.saber@gmail.com
-
-Mohamed BOUKATTAYA
-Laboratory of Sciences and
-Techniques of Automatic control &
-computer engineering (Lab-STA)
-National school of engineering of sfax,
-University of sfax Tunisia
-mohamed.boukattaya@gmail.com
-
-Abstract— This paper addresses the trajectory tracking of an Unmanned Surface Vehicle (USV) using a double-loop adaptive technique to handle unknown ocean currents and disturbances. An outer loop estimates ocean current velocity using a back stepping approach, while an inner loop compensates for disturbances and unknown dynamic parameters through adaptation laws. The designed inner loop generates an enhanced thrust for each USV propeller, facilitating the convergence of the real and virtual velocities of the USV. Lyapunov stability theory is used for formulating the control stability analysis and computation of the adaptation laws for the overall system. Simulations on the Cyber Ship II model demonstrate the controller’s ability to accurately track the desired trajectory. The results of these simulations provide evidence that the proposed controller performs successfully in achieving the desired trajectory tracking objectives.
-
-Keywords: Unmanned surface vehicle (USV), kinematic control, backstepping approach, adaptive dynamic control, ocean current estimator, dynamic regressor, adaption laws, Lyapunov stability.
+Index Terms—Attention mechanism, deep reinforcement learning (DRL), graph embedding, job-shop scheduling, transformer model.

@@ -1,5 +1,14 @@
-s such as system chattering and observer peaking (see [25] for reference).
+></tr><tr><td>J</td><td>The set of jobs</td></tr><tr><td>Ji</td><td>The i-th job</td></tr><tr><td>M</td><td>The set of machines</td></tr><tr><td>Mj</td><td>The j-th machine</td></tr><tr><td>Oij</td><td>The operation of job Ji on machine Mj</td></tr><tr><td>Pij</td><td>The processing time of job Ji on machine Mj</td></tr><tr><td>π</td><td>The processing sequence of jobs</td></tr><tr><td>Cmax</td><td>The maximum completion time</td></tr><tr><td>C(π,j)</td><td>The completion time of job πi on machine Mj.</td></tr></table>
 
-The rest of this paper is organized as follows. Section II gives the ASV model and the path-following error system. Section III develops a continuouslyA di ˆ fferentiable VF guidance module. Section IV describes the uncertainty observer. Section V and VI detail the near-optimal path-following controller with a fast learning capability. Section VII presents the simulation and experimental results. Section VIII concludes this paper.
+TABLE II AN EXAMPLE OF PFSP WITH 5 MACHINES AND 6 JOBS
 
-Notation: $\mathcal { R }$ denotes the set of real numbers, while $\mathcal { R } _ { > 0 }$ >denotes the set of strictly positive real numbers. The symbol $| \cdot |$ stands for the absolute value of a real number, and $\| \cdot \|$ represents either the Euclidean norm of a vector or the induced norm of a matrix. $\mathrm { s i g ( \cdot ) ^ { \star } ( \cdot ) ~ = ~ | \cdot ~ | ^ { \star } ~ \cdot ~ s i g n ( \cdot ) ~ }$ , where sign(·) denotes the standard sign function. Additionally, $\lambda _ { m i n } ( \cdot )$ refers λto the smallest eigenvalue of a matrix, and diag(·) constructs a diagonal matrix from a vector by placing the vector’s elements on the main diagonal and zeros elsewhere.
+<table><tr><td></td><td>M</td><td>M2</td><td>M3</td><td>M4</td><td>M5</td></tr><tr><td></td><td>85</td><td>53</td><td>45</td><td>76</td><td>38</td></tr><tr><td></td><td>93</td><td>72</td><td>85</td><td>72</td><td>43</td></tr><tr><td></td><td>36</td><td>89</td><td>41</td><td>35</td><td>72</td></tr><tr><td>公</td><td>63</td><td>63</td><td>94</td><td>42</td><td>86</td></tr><tr><td>J5</td><td>78</td><td>95</td><td>70</td><td>45</td><td>48</td></tr><tr><td>16</td><td>74</td><td>57</td><td>56</td><td>33</td><td>84</td></tr></table>
+
+![](images/630f07e7d78f45dc78f24f72c65ba89a6b3c8bf12746cdce5f9f08165049e2fa.jpg)
+Fig. 1. Gantt chart of the instance for PFSP.
+
+$$
+\begin{array} { c } { { C \left( \pi _ { 1 } , 1 \right) = p _ { \pi _ { 1 } 1 } } } \\ { { C \left( \pi _ { i } , 1 \right) = C \left( \pi _ { i - 1 } , 1 \right) + p _ { \pi _ { i } 1 } , i = 2 , \cdots , n } } \\ { { C \left( \pi _ { 1 } , j \right) = C \left( \pi _ { 1 } , j - 1 \right) + p _ { \pi _ { 1 } j } , j = 2 , \cdots , m } } \\ { { C \left( \pi _ { i } , j \right) = \operatorname* { m a x } \left\{ C \left( \pi _ { i - 1 } , j \right) , C \left( \pi _ { i } , j - 1 \right) \right\} + p _ { \pi _ { i } j } , } } \\ { { i = 2 , \ldots , n , j = 2 , \ldots , m } } \end{array}
+$$
+
+An example with 5 machines and 6 jobs is provided in Table II. Fig. 1 illustrates the Gantt chart of a solution $\pi =$ $( 1 , 2 , 4 , 6 , 3 , 5 )$ with $C _ { m a x } = 7 6 1$ .

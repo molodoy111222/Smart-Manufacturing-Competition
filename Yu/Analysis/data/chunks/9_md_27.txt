@@ -1,31 +1,5 @@
-> 1$ , in the light of (37), we obtain
+# IV. MULTI-AGENT METHOD FOR THE DYNAMIC DISTRIBUTRED FLEXIBLE JOB SHOP PROBLEM
 
-$$
-\begin{array} { l } { { \dot { V } _ { e x , i } = e _ { x , i } \dot { e } _ { x , i } \le - \mu _ { 2 , i } ^ { \frac { 1 } { p _ { 2 } } } e _ { x , i } ( e _ { x , i } ) ^ { \frac { p _ { 3 } } { p _ { 2 } } } } } \\ { { \qquad = - \mu _ { 2 , i } ^ { \frac { 1 } { p _ { 2 } } } 2 ^ { \frac { p _ { 2 } + p _ { 3 } } { 2 p _ { 2 } } } ( \frac { 1 } { 2 } e _ { x , i } ^ { 2 } ) } } \\ { { \qquad = - \mu _ { 2 , i } ^ { \frac { 1 } { p _ { 2 } } } 2 ^ { \frac { p _ { 2 } + p _ { 3 } } { 2 p _ { 2 } } } V _ { e x , i } ^ { \frac { p _ { 2 } + p _ { 3 } } { 2 p _ { 2 } } } } } \end{array}
-$$
+In dealing with DFJSP with random job arrivals, predictivereactive scheduling is often utilized. This involves rescheduling new jobs alongside pending operations to mitigate the effects of dynamic events [44]. A multi-agent framework is designed to swiftly generate rescheduling schemes. This framework includes a DA responsible for job assignments to factories and several SAs tasked with determining processing sequences and selecting machines within factories. Fig 2 and 3 illustrate the structures of DA and SA, respectively.
 
-Integrating (37) from $t = T _ { s , i }$ to $t = T _ { x , 1 , i }$ , we have
-
-$$
-T _ { x , 1 , i } \leq \frac { 2 p _ { 2 } } { \bar { h } _ { 1 , i } ( p _ { 3 } - p _ { 2 } ) } ( 1 - V _ { e x , i } ^ { \frac { p _ { 2 } - p _ { 3 } } { 2 p _ { 2 } } } (
-$$
-
-![](images/66048177a09f4a8235838a474d941fca9eee29dd290a20a1dd6d3177bd997cbc.jpg)
-FIGURE 1. The directed communication topology of ASVs.
-
-$$
-< \frac { 2 p _ { 2 } } { \hbar _ { 1 , i } ( p _ { 3 } - p _ { 2 } ) }
-$$
-
-where $\hbar _ { 1 , i } = \mu _ { 2 , i } ^ { \frac { 1 } { p _ { 2 } } } 2 ^ { \frac { p _ { 2 } + p _ { 3 } } { 2 p _ { 2 } } }$
-
-For $e _ { x , i } \leq 1$ , we obtain
-
-$$
-\begin{array} { l } { { \dot { V } _ { e x , i } = e _ { x , i } \dot { e } _ { x , i } \le - \mu _ { 1 , i } ^ { \frac { 1 } { p _ { 2 } } } e _ { x , i } ( e _ { x , i } ) ^ { \frac { p _ { 1 } } { p _ { 2 } } } } } \\ { { \qquad = - \mu _ { 1 , i } ^ { \frac { 1 } { p _ { 2 } } } 2 ^ { \frac { p _ { 1 } + p _ { 2 } } { 2 p _ { 2 } } } ( \frac { 1 } { 2 } e _ { x , i } ^ { 2 } ) } } \\ { { \qquad = - \mu _ { 1 , i } ^ { \frac { 1 } { p _ { 2 } } } 2 ^ { \frac { p _ { 1 } + p _ { 2 } } { 2 p _ { 2 } } } V _ { e x , i } ^ { \frac { p _ { 1 } + p _ { 2 } } { 2 p _ { 2 } } } } } \end{array}
-$$
-
-Integrating (37) from $\begin{array} { r c l } { t } & { = } & { T _ { x , 1 , i } } \end{array}$ to $\begin{array} { r l r } { t } & { { } = } & { T _ { x , i } } \end{array}$ with $V _ { e x , i } ( e _ { x , i } ( T _ { x , i } ) ) = 0$ , we have
-
-$$
-T _ { x , i } \leq \frac { 2 p _ { 2 } } { \hba
+Reinforcement learning is described as a MDP comprising tuples $( \mathbf { S } , \mathbf { A } , \mathbf { P } , \gamma , \mathbf { R } )$ , wherein the agent follows a policy $\pi$ to interact with the environment at decision point $t .$ . The agent then selects action $A _ { t }$ according to policy $\pi ( S \  \ A )$ and state $S _ { t }$ ,transition to state $S _ { t + 1 }$ with probability $p ( S _ { t + 1 } | S _ { t } , A _ { t } )$ and receiving reward $r _ { t }$ . The Q-learning algorithm, derived from the Bellman optimality equation, seeks to maximize expected long-term rewards. To address the dimensionality issues inherent in Q-learning, Mnih et al. [45] introduced Deep Q-Networks (DQNs). DQNs use deep neural networks as function approximators to estimate Q-values, effectively handling complex, high-dimensional state spaces. The DQN architecture consists of a Q network, a target network, and an experience replay mechanism, with periodic synchronization of weights between the Q network and the target network to stabilize training. The experience replay component maintains a capacity of $N$ , storing agent experiences the $S _ { t } , A _ { t } , S _ { t + 1 } , r _ { t }$ at each time step $t .$ Once the capacity exceeds $N$ , older data is replaced with new data. This replay memory allows updates to the $\mathbf { q }$ -network’s parameters based on a batch of samples randomly selected from memory, ensuring diversity and reducing sample correlation, thereby enhancing the stability of the training process.

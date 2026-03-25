@@ -1,22 +1,13 @@
-# A. Non-singular fast TSM control based on finite-time DO
+n sequence, and in the second and third stages the machining sequence is determined according to the release time of the jobs and machine assignments. In this paper, we assume that $e ^ { w a i t } = 1$ , $e ^ { t p } = 1 . 5$ , $e ^ { m a c h i n e } = 3$ and $e ^ { s e t u p } = 1 . 2$ .
 
-The physical parameters are set as $m _ { 1 1 } = m _ { 1 2 } = 2 0 0 0 k g$ , $m _ { 3 3 } = 3 2 0 0 k g \cdot m$ , $D _ { 1 1 } \ = \ D _ { 2 2 } \ = \ 1 0 0 N \cdot s / m$ , $D _ { 3 3 } =$ $1 0 0 N \cdot s$ .
+TABLE 1. Processing times.
 
-The designed trajectory $\eta _ { d } ( t )$ is selected as:
+<table><tr><td rowspan="2">jobs</td><td colspan="3">processing times</td></tr><tr><td>stage 1</td><td>stage 2</td><td>stage 3</td></tr><tr><td>job 1</td><td>5</td><td>3</td><td>4</td></tr><tr><td>job 2</td><td>5</td><td>6</td><td>5</td></tr><tr><td>job 3</td><td>5</td><td>3</td><td>5</td></tr><tr><td>job4</td><td>4</td><td>5</td><td>6</td></tr></table>
 
-$$
-\begin{array} { l } { x _ { d } = 3 \cos ( 0 . 1 t ) } \\ { y _ { d } = 3 \sin ( 0 . 1 t ) } \\ { \psi _ { d } = \pi / 3 } \end{array}
-$$
+TABLE 2. Transportation times.
 
-The CS starting point is set as $\eta ( 0 ) = \left[ 2 , 1 , \pi / 4 \right] ^ { T }$ , $\dot { \eta } ( 0 ) =$ $[ 0 , 0 , 0 ] ^ { T }$ , and $\ddot { \eta } ( \bar { 0 } ) ~ = ~ { [ 0 , 0 , 0 ] } ^ { T }$ . The perturbation $\tau _ { w }$ is set as $\tau _ { w } = [ 1 + 3 0 \cos ( 0 . 1 t ) , 3 0 \cos ( 0 . 1 t ) , 0 . 1 + \sin ( 0 . 1 t ) ]$ . The parameters of the non-singular fast TSM controller are chosen as follows: $k _ { 1 } ~ = ~ 1$ , $k _ { 2 } ~ = ~ 1$ , $f _ { 1 } = { \frac { 9 } { 7 } }$ , $f _ { 2 } = { \frac { 9 } { 7 } }$ , $\varepsilon \ = \ 0 . 1$ . The parameters of the finite-time DO are chosen as follows: $\lambda _ { 0 } = 2$ , $\lambda _ { 1 } = 2$ , $\lambda _ { 2 } = 1$ , $\lambda _ { 3 } = 1$ , $L = 0 . 0 2$ . Select other parameters as follows: $c _ { 3 } = 0 . 1$ , $c _ { 4 } = 0 . 1$ .
+<table><tr><td></td><td></td><td>machines machine 1 machine 2 machine 3 machine 4 machine 5</td><td></td><td></td><td></td></tr><tr><td>machine 1</td><td>0</td><td>1</td><td>3</td><td>3</td><td>3</td></tr><tr><td>machine 2</td><td>1</td><td>0</td><td>1</td><td>2</td><td>1</td></tr><tr><td>machine 3</td><td>3</td><td>1</td><td>0</td><td>1</td><td>3</td></tr><tr><td>machine 4</td><td>3</td><td>2</td><td>1</td><td>0</td><td>3</td></tr><tr><td>machine 5</td><td>3</td><td>1</td><td>3</td><td>3</td><td>0</td></tr></table>
 
-![](images/1abdc8dc0e161f380c29428d66ae63595509224bf4df0700ea7b3c3bf74013b5.jpg)
-Fig. 1. The error of the trajectory.
+TABLE 3. Setup times.
 
-![](images/a4783fb0e6e647a840ccb1f1f95be50dd3257201660a452d40bf673d8743e710.jpg)
-Fig. 2. Trajectory tracking of the USV.
-
-![](images/0c27cc5aad391c151a71c8371aa2287d404e08f713ead4653a7e56af0e9d2ad6.jpg)
-Fig. 3. The output of the finite-time DO.
-
-Fig.1–Fig.3 are the simulation results. Fig. 1 shows that the tracking error can rapidly converge to zero within 10s, and there is no obvious and sharp fluctuation in the convergence process. This proves that the controller designed in this paper can make the unmanned surface vehicle system obtain excellent dynamic and steady performance. Fig. 2 shows that the controller designed in this paper can make the system have a particularly fast tracking speed, in addition, high tracking accuracy and robustness are also obvious. As
+<table><tr><td>machines</td><td>jobs</td><td>job 1</td><td>job 2</td><td>job 3</td><td>job 4</td></tr><tr><td rowspan="4">machine 1</td><td>job 1</td><td>0</td><td>1</td><td>1</td><td>1</td></tr><tr><td>job2</td><td>1</td><td>0</td><td>2</td><td>2</td></tr><tr><td>job3</td><td>2</td><td>2</td><td>0</td><td>3</td></tr><tr><td>job 4</td><td>2</td><td>2</td><td>1</td><td>0</td></tr><tr><td rowspan="4">machine 2</td><td>job 1</td><td>0</td><td>2</td><td>1</td><td>3</td></tr><tr><td>job 2</td><td>3</td><td>0</td><td>1</td><td>1</td></tr><tr><td>job 3</td><td>3</td><td>3</td><td>0</td><td>3</td></tr><tr><td>job 4</td><td>2</td><td>3</td><td>2</td><td>0</td></tr><tr><td rowspan="4">machine 3</td><td>job 1</td><td>0</td><td>1</td><td>3</td><td>2</td></tr><tr><td>job 2</td><td>1</td><td>0</td><td>2</td><td>1</td></tr><tr><td>job 3</td><td>1</td><td>3</td><td>0</td><td>3</td></tr><tr><td>job 4</td><td>2</td><td>3</td><td>2</td><td>0</td></tr>

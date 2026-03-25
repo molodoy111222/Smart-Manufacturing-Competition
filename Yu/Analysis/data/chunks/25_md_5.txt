@@ -1,0 +1,3 @@
+ate learning process.
+
+The initial step involves establishing an interoperable environment using DES. The environment comprises several components: Source, Queue, Machine and Sink, with Jobs flow serving as the entities. It allows the scheduling agent to receive real-time updates on the current state of the job shop during the training process and provide timely feedback on scheduling decisions.

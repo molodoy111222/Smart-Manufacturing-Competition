@@ -1,23 +1,8 @@
-# 6.2Results and Discussions
+# 4.2.3 Creation and Evaluation of Respective Production Scenarios
 
-The communication topology of the system is depicted in Fig. 2.
+The third step involves the actual evaluation of the decision results, in which scenarios are simulated, evaluated and compared to each other. Based on the collection of changes and deviations in 4.2.2, problems that occur in a given production can be aggregated into a new scenario (adapted scenario). In addition to the initial scenario and the adapted one, a third scenario is built, which contains the same changes but uses a different order release method (comparative scenario). For this purpose and in the considered scenario, Conwip 50, scheduled order release (SOR) based on backward scheduling and workload control (WC) (see section 3.1.1) have shown the best results and are consequently chosen, whereby for each parameter the best-performing method is selected.
 
-![](images/f5d66049c2e342967762fd3910330f4794e246e2dabd52e5d37ab47212fb1db6.jpg)
-Fig. 2: Communication topology
+If there is a deviation in the agent’s performance in the second scenario, detailed individual evaluations are necessary to identify the main impact. To carry this out, further scenarios are generated that consider each change or disruption individually. For the individual scenarios, the orders are released once by the agent and once by the best comparative method. There are then two scenarios (agent and comparative method) for each change and deviation. To minimize the effort involved, the individual scenarios are not generated upfront, but only on demand using the decision hierarchy in Figure 4. Critical deviations are assessed according to each key figure, which are detailed in the next section.
 
-The initial positions of the three USVs are as follows: $\pmb { \eta } _ { 1 } \left( 0 \right) = \left[ - 1 \mathrm { m } , - 1 \mathrm { m } , \pi / 1 2 \mathrm { r a d } \right] ^ { T }$ ， $\eta _ { 2 } \left( 0 \right) = \lbrack 4 2 \mathrm { m } , - 4 2 \mathrm { m } , 0$ rad]， $\eta _ { 3 } \left( 0 \right) = \left[ - 4 2 \mathrm { m } , 4 2 \mathrm { m } , - \pi / 4 \mathrm { r a d } \right] ^ { T }$ ．The relevant
-
-parameters are shown in Table 1. The reference trajectory is as follows
-
-$$
-\begin{array} { c } { \pmb { \eta } _ { d i } = [ 1 5 \sqrt { 2 } \sin \left( \pi / 2 0 0 \theta _ { i } \right) + \sqrt { 2 } / 2 \theta _ { i } , } \\ { - 1 5 \sqrt { 2 } \sin \left( \pi / 2 0 0 \theta _ { i } \right) + \sqrt { 2 } / 2 \theta _ { i } ] ^ { T } } \\ { ( i = 0 , 1 , 2 , 3 ) } \end{array}
-$$
-
-Table1 Main Simulation Parameters
-
-<table><tr><td>Symbol</td><td>Value</td><td>Symbol</td><td>Value</td></tr><tr><td>kx1</td><td>0.1</td><td>μ</td><td>0.1</td></tr><tr><td>Kx2</td><td>1.2</td><td>m</td><td>0.5</td></tr><tr><td>ky</td><td>0.1</td><td>n</td><td>1.5</td></tr><tr><td>k2</td><td>1.5</td><td>C</td><td>1</td></tr><tr><td>k</td><td>1</td><td>ki</td><td>0.1</td></tr><tr><td>Kiy2</td><td>0.05</td><td>kiy1</td><td>0.01</td></tr><tr><td>Vis</td><td>0.5</td><td>£</td><td>0.5</td></tr><tr><td>从</td><td>0.1</td><td>8</td><td>1.5</td></tr><tr><td>k1</td><td>0.1</td><td>k</td><td>0.1</td></tr><tr><td>kr2</td><td>0.8</td><td>K2</td><td>0.01</td></tr><tr><td>au</td><td>2/3</td><td>a</td><td>2/3</td></tr><tr><td>K</td><td>100</td><td>K</td><td>200</td></tr><tr><td>OL1</td><td>50%</td><td>OR1</td><td>0</td></tr></table>
-
-The external wind and wave disturbances are as follows
-
-$$
-\begin{array} { r } { \left\{ \begin{array} { l } { d _ { w u i } = - 0 . 1 5 \sin ( 0 . 0 0 1 \pi t - \pi / 5 ) - 0 . 1 u _ { i } ^ { 2 } \nu _ { i } r _ { i } } \\ { d _ { w \nu i } = - 0 . 0 2 \cos ( 0 . 0 0 1 \pi t + \pi / 6 ) - 0 . 1 u _ { i } ^ { 2 } \nu _ { i } r _ { i } } \\ { d _ {
+![](images/d74a36e3d1e68ee3f4416a5f4a1a288395288796765b79b548dd2364ea35d238.jpg)
+Figure 4: Overview of the decision hierarchy.

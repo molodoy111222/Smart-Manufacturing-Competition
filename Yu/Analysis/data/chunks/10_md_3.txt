@@ -1,25 +1,5 @@
-# II. PROBLEM FORMULATION
+lony (ABC) [12], differential evolution algorithm (DE) [13], and grey wolf optimization (GWO) algorithms [14]. However, metaheuristic algorithms encounter significant challenges, including high computational complexity, convergence difficulties, sensitivity to parameter tuning, and inability to guarantee global optimality. Moreover, due to the extensive iterative nature of metaheuristic algorithms, they frequently fall short of meeting the real-time demands of contemporary intelligent decisionmaking scheduling systems.
 
-In this paper, the motion of the USV on the horizontal plane is considered, and a 3-DOF model expression is given as follows [6]:
+Existing research has revealed several unresolved challenges. First, most methods struggle to effectively address the uncertainty and fuzziness of task processing times in realworld production environments. Second, current algorithms face bottlenecks in both efficiency and solution quality when tackling the large-scale JSSPs. Furthermore, existing machine learning models exhibit limited generalization ability when applied to problems with varying scales, constraints, and dynamic environments. Notably, there is still no RL-based controller specifically designed for the fuzzy JSSP. To tackle these challenges, this study introduces a novel deep RL (DRL) framework, aimed at providing more efficient and robust solutions for the large-scale JSSPs with fuzzy processing times.
 
-$$
-\dot { \eta } _ { u } = J \left( \psi _ { u } \right) \nu _ { u }
-$$
-
-$$
-M _ { u } \dot { \nu } _ { u } + C _ { u } \left( \nu _ { u } \right) \nu _ { u } + D _ { u } \left( \nu _ { u } \right) \nu _ { u } = \tau _ { u } + d _ { u }
-$$
-
-where $\eta _ { u } \ = \ [ x _ { u } , y _ { u } , \psi _ { u } ] ^ { T } \ \in \ \mathbb { R } ^ { 3 }$ denotes the position vector of USV in the earth-fixed frame. The velocity vector $\nu _ { u } = [ u _ { u } , v _ { u } , r _ { u } ] ^ { T } \in \mathbb { R } ^ { 3 }$ represents the motion components of USV in the body-fixed frame, specifically the surge velocity $u _ { u }$ , sway velocity $v _ { u }$ , and yaw velocity $r _ { u }$ . Similarly, the control vector $\tau _ { u } ~ = ~ [ \tau _ { u 1 } , \tau _ { u 2 } , \tau _ { u 3 } ] ^ { T } ~ \in ~ \mathbb { R } ^ { 3 }$ , including the surge force $\tau _ { u 1 }$ , sway force $\tau _ { u 2 }$ , and yaw moment $\tau _ { u 3 }$ . $d _ { u } = [ d _ { u 1 } , d _ { u 2 } , d _ { u 3 } ] ^ { T } \in \mathbb { R } ^ { 3 }$ denotes the unknown external disturbances of the USV under the body-fixed frame. Meanwhile, $J ( \psi _ { u } )$ denotes the rotational matrix. $M _ { u } \in \mathbb { R } ^ { 3 \times 3 }$ is the positive-definite and symmetric inertia matrix. $C _ { u } ( \nu _ { u } ) \in \mathbb { R } ^ { 3 \times 3 }$ is the Coriolis and centripetal matrix. $D _ { u } ( \nu _ { u } ) \in \mathbb { R } ^ { 3 \times 3 }$ is the damping matrix. Detailed expressions are given by [6].
-
-The motion of the AUV in 3D space is considered, a 4-DOF model is given as follows [7]:
-
-$$
-\dot { \eta } _ { a } = J \left( \psi _ { a } \right) \nu _ { a }
-$$
-
-$$
-M _ { a } \dot { \nu } _ { a } + C _ { a } \left( \nu _ { a } \right) \nu _ { a } + D _ { a } \left( \nu _ { a } \right) \nu _ { a } + g \left( \eta _ { a } \right) = \tau _ { a } + d _ { a }
-$$
-
-where $\eta _ { a } = [ x _ { a } , y _ { a } , z _ { a } , \psi _ { a } ] ^ { T } \in \mathbb { R } ^ { 4 }$ denotes the position vector of AUV in the earth-fixed frame. The v
+In the field of artificial intelligence, DRL has achieved numerous successes, such as Atari and AlphaGo Zero [15]. In recent years, there has been increasing interest in applying DRL to scheduling problems, driven by its ability to quickly adapt scheduling strategies in dynamic environments. DRL is well-suited for complex scheduling tasks, as it can optimize multiple objectives, such as minimizing makespan, reducing energy consumption, and enhancing resource utilization. Additionally, DRL can efficiently respond to disruptions, such as machine failures or job arrivals. When combined with technologies like digital twins, DRL enables simulation-based optimization, reducing trial-and-error costs and enhancing real-world reliability. These capabilities make DRL a powerful tool for addressing modern, complex scheduling challenges. Typically, JSSPs are described as Markov decision proce

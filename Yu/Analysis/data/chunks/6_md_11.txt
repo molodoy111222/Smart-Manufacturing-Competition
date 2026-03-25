@@ -1,16 +1,3 @@
-} ) } \end{array}   \end{array}
-$$
+minimizing average waiting times to shorten the lead time while keeping utilization high. As also found in the solutions introduced by [29] and [27], small problem size and the objective of minimizing total lead time is a regular application form leading to the shortcomings of practicability in terms of the industry need for higher adherence to delivery dates, because this reflects the actual perceived benefit [14, 26].
 
-where $\tilde { x } _ { e i } = \hat { x } _ { e i } - x _ { e i } , \tilde { y } _ { e i } = \hat { y } _ { e i } - y _ { e i }$ represent the estimator error, $k _ { x 1 } \ , \ k _ { x 2 } \ , \ k _ { y 1 } \ , \ k _ { y 2 } \ , \ C$ are positive constants, $0 < m < 1 \ , n > 1 \ , \dot { \theta } _ { i } = \nu _ { { } _ { i s } } - \omega _ { i }$ ,and $\omega _ { i }$ is the parameter to be designed
-
-$$
-e _ { \theta i } = \sum _ { j = 1 } ^ { N } a _ { i j } \left( \theta _ { i } - \theta _ { j } \right)
-$$
-
-The update law for $\omega _ { i }$ is given as follows
-
-$$
-\omega _ { i } = \mu _ { i } e _ { \theta i } - \mu _ { i } u _ { d i } ^ { * } x _ { e i }
-$$
-
-where $\mu _ { i }$ is a positive constant.
+The majority of approaches use Q-learning in their method as identified in both the referenced literature reviews and the selected examples, but it is more frequently applied to the dispatching problem. However, since the order release decision already takes place in the preliminary stage of production control and, as described, has a major influence on adherence to delivery dates even before short-term disruptions have to be resolved by dispatching, the focus here remains on order release. The problem remains that small quantities of production instances are used, which leads to the problem that the approaches solve the problems mathematically, but the scalability cannot yet be proven.

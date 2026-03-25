@@ -1,0 +1,12 @@
+# D. SETUP EFFORTS WEIGHTING FACTOR
+
+To mitigate the challenge of conflicting objectives, curriculum learning was applied, so that the agent first learns to minimize the idle times and then the setup efforts. However, balancing these objectives through the weight $\alpha _ { s e }$ in the reward function is also crucial, since it determines the trade-off between minimizing idle times and setup efforts. Therefore, in this experiment we investigate the impact of this weight by varying it from 0 to 16 in steps of 0.5 and training 5 runs for each of these values for weeks 1 and 2.
+
+The average sum of the idle times and setup efforts per $\alpha _ { s e }$ are shown in Figure 9. First, it is noticeable that between 0 - the agent focuses only on minimizing idle times - and an only slightly higher value of 0.5, there is a significant reduction in setup efforts. For instance, in week 1, setup efforts are reduced from an average of 1829 to 343.
+
+As $\alpha _ { s e }$ increases, setup efforts continue to decrease, as expected, since the agent gives more weight to minimizing them. However, an excessively high $\alpha _ { s e }$ leads the agent to prefer accepting idle times rather than planning in a way that ensures the final assembly lines always have an adequate supply of SFPs. This effect is observed at week 1 starting at an $\alpha _ { s e }$ of 9.5, where idle times are on average 1041s. As $\alpha _ { s e }$ increases, this effect occurs more severely, so that at $\alpha _ { s e } = 1 5$ there are more than $8 h$ of idle times. For week 2, this effect occurs somewhat later (from $\alpha _ { s e } = 1 2$ ), but with the same magnitude in terms of the resulting idle times, e.g. ca. $8 . 9 h$ at $\alpha _ { s e } = 1 3$ .
+
+![](images/0ec5cab04ffb8524c1ce985c140d0c0f267a4a6e48da0bbfa1e4ee8f86cdaae8.jpg)
+FIGURE 9. Setup efforts and idle times for different $\pmb { \alpha } _ { \pmb { S } \pmb { e } }$
+
+This effect is thus dependent on the complexity of the data set. Therefore, it would be ideal to fine-tune $\alpha _ { s e }$ for each week to achieve the lowest possible setup effort. However, it is worth noting that there is a fairly wide range of values for $\alpha _ { s

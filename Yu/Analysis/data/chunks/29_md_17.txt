@@ -1,0 +1,9 @@
+# IV. METHOD
+
+In this study, a lightweight attention mechanism is employed to further extract graph features from the graph neural network, with the expectation of obtaining effective features in complex scheduling environments. This enables the agent to accurately observe the key information in the scheduling environment and make decisions that are more suitable for the current environment. Assuming the input vector is $f \in$ $\mathbb { R } ^ { C \times M \times F }$ , the operation of GGCT is described in Equation 4.
+
+$$
+\hat { f } = G \left( f | \alpha , \beta , \gamma \right) , \alpha , \beta , \gamma \in \mathbb { R } ^ { C }
+$$
+
+where $C$ refers to the number of channels, $M$ refers to the number of machines, and $F$ refers to the dimension of global features. Global features are defined as the characteristics of disjunctive graphs obtained after processing by graph neural networks. In this paper, we set $F$ as $5 . \ \alpha , \ \beta$ , and $\gamma$ are trainable parameters. The embedding weight $\alpha$ is responsible for adjusting the embedding output. The gate weight $\gamma$ and bias $\beta$ control the activation of the gate adaptation module. The overall network structure is shown in Figure 3.

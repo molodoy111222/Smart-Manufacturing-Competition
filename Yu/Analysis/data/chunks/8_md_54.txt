@@ -1,0 +1,22 @@
+# A. DATA DESCRIPTION
+
+Table 5 indicates the parameters of both the GA and the GWO. As previously mentioned, the processing time for each operation on the three corresponding machines within the three production lines has been calculated; Table 6 summarizes the processing time for all operations on the respective machine sets. Note that the processing time is expressed in time units, with one time unit equating to five minutes. In this case study, the total number of jobs is ten. Each job comprises seven operations, and each operation can be processed by the corresponding machine in any of the three production lines. Depending on the deadline specified for each job, the factory can either operate at full capacity, utilizing all three production lines, or it can operate with only two production lines to reduce energy consumption.
+
+![](images/fbb3de4b7a9f0d35e53bfd8a4c5c6df213cfb65ecbe27e14e9c57ec16123eeca.jpg)
+FIGURE 16. Gantt Chart for all modes of operation applying GWO, (a-b) Gantt Chart for initial and final Solution (Mode 1), (c-d) Gantt Chart for initial and final Solution (Mode 2), (e-f) Gantt Chart for initial and final Solution (Mode 3), and $( { \pmb { 8 } } \mathbf { - h } )$ Gantt Chart for initial and final Solution (Mode 4).
+
+![](images/27ec77d76ac28a81dbeac457d966f64045734c2736f401ea8408341da1a92b20.jpg)
+
+![](images/79a0046a6f1f6092fd52c2dda52a518b281574cfecd8cb743a7dc63dd0952c6b.jpg)
+FIGURE 17. Fitness Function Evaluation, (a) Mode 1, (b) Mode 2, (c) Mode 3, and (d) Mode 4.
+
+![](images/90e5776d80795273bc3e2a5828b997617c7890b34c06e3e1186918cda447a74e.jpg)
+FIGURE 18. Fitness Function Evaluation for all modes of operation, (a) GA, (b) GWO.
+
+TABLE 7. The main differences between GA and GWO.
+
+<table><tr><td></td><td>GA</td><td>GWO</td></tr><tr><td>Number of Iterations</td><td>100</td><td>100</td></tr><tr><td>Population</td><td>20</td><td>300</td></tr><tr><td>Average Running Time per run</td><td>22.11Minutes</td><td>1.89Minutes</td></tr></table>
+
+TABLE 8. Comparison between the performance of GA and GWO.
+
+<table><tr><td rowspan="2"></td><td colspan="4">GA</td><td colspan="4">GWO</td></tr><tr><td>Average Makespan</td><td>Best Makespan</td><td>Makespan St

@@ -1,5 +1,29 @@
-# 4 Conclusion
+ount of SFP type $\tau$ relative to the remaining time of how long the demand is covered - is high. The higher this value, the more likely idle times in a FAS will occur because the required quantity of type $\tau$ cannot be produced in time. Conversely, a smaller ratio indicates a less critical demand. The fewer SFPs are required (low value of $\nu _ { \tau , 2 4 } )$ or the more time is available for production (high value of $t _ { \tau }$ ), the more this ratio moves towards its low point of 0.
 
-In this paper, to comprehensively account for the factors affecting USV motion, wind interference was incorporated into the inputs of the USV motion model, followed by modeling and prediction. Addressing the issue that GPR's prediction accuracy in non-parametric motion modeling of USVs can be significantly reduced due to improper hyperparameter settings, a Grey Wolf Optimizer (GWO) was proposed to autonomously optimize the Gaussian hyperparameters for USV motion modeling and prediction. Simulations were conducted using real sea trial data from the "Jiuhang 750." The results show that the prediction accuracy of GWO-GPR significantly improves over GPR, providing a more accurate data foundation for speed information, which is crucial for USV path planning and collision avoidance. In the future, incorporating sea wave and wind data are performed to acquire more accurate motion modeling and prediction of USVs under different sea conditions.
+We define a section-wise linear function consisting of 3 sections (see Figure 1) to map the criticality of an SFP type to a continuous range of values. In the first range $[ 0 - 0 . 0 3 6 )$ representing the non-critical situation, the reward decreases from 0 (no demand for this SFP type) to $^ { - 2 }$ . The second range $[ 0 . 0 3 6 - 0 . 0 7 2 )$ represents the critical situation. The reward drops from $^ { - 2 }$ to $^ { - 7 }$ with increasing ratio $\nu _ { \tau , 2 4 } ( t ) / t _ { \tau } ( t )$ . All ratios $\geq 0 . 0 7 2$ reflect a highly critical situation, reflected by a reward of $^ { - 7 }$ . The sum of these rewards is denoted as $r _ { \nu / t }$ :
 
-#
+![](images/3b4b2e405e059fe442195539298890e9b10797f9db746bc499e091e6af27b7d2.jpg)
+FIGURE 1. Reward Function for punishing the criticality of an SFP type.
+
+$$
+r _ { \nu / t } = \sum _ { \tau \in \ b { \tau } } r _ { \nu / t , \tau }
+$$
+
+Additionally, we define a penalty value of $- 1 . 5$ for all demands that are required in less than $t _ { m g n } = 3 0 m i n$ .
+
+$$
+r _ { m g n , \tau } ( t ) = \left\{ { \frac { - 1 . 5 , } { 1 + 1 } } t _ { \tau } ( t ) < t _ { m g n } \right.
+$$
+
+The sum of these rewards for all SFP types is denoted as $r _ { m g n }$
+
+$$
+r _ { m g n } = \sum _ { \tau \in \hat { \tau } } r _ { m g n , \tau }
+$$
+
+This motivates the agent to keep a sufficiently large stock in the buffer for all SFP types, so that a safety margin in terms of time is maintained.
+
+To account for setup effort, we use $q _ { \tau , \tau ^ { \prime } } ( t )$ as we did in (13). The total reward of this alternative approach using reward shaping is thus given by:
+
+$$
+r _ { 2 } ( t ) = r _ { \nu / t } + r _ { m g n

@@ -1,0 +1,15 @@
+# D. Decision Making
+
+As the last part of the proposed neural architecture, in the following, a policy network is designed. Remind that an action is a feasible O–M pair. Thanks to the above heterogeneous graph structure and the HGNN, the policy $\pi ( \boldsymbol { a } _ { t } | \boldsymbol { s } _ { t } )$ is easy and convenient to represent using the extracted embeddings. Specifically, for each feasible action $a _ { t } = ( O _ { i j } , M _ { k } ) \in A _ { t }$ at step $t$ , the corresponding operation, machine, and state embedding are concatenated and fed into an MLP to get its priority index of being selected at state $s _ { t }$ as follows:
+
+$$
+\begin{array} { r } { P ( a _ { t } , s _ { t } ) = \mathrm { M L P } _ { \omega } \left[ \mu _ { i j } ^ { \prime ( L ) } | | \nu _ { k } ^ { \prime ( L ) } | | h _ { t } \right] } \end{array}
+$$
+
+where $\mathrm { M L P } _ { \omega }$ has two $d _ { \pi }$ -dimensional hidden layers and tanh activation. Then, the probability of selecting each $a _ { t }$ is calculated by applying softmax over all $P ( \boldsymbol { a } _ { t } , \boldsymbol { s } _ { t } )$
+
+$$
+\pi _ { \omega } ( a _ { t } | s _ { t } ) = \frac { \exp \left( P ( a _ { t } , s _ { t } ) \right) } { \sum _ { a _ { t } ^ { \prime } \in A _ { t } } \exp \left( P ( a _ { t } ^ { \prime } , s _ { t } ) \right) } \forall a _ { t } \in A _ { t } .
+$$
+
+During training, actions are sampled according to the policy $\pi _ { \omega }$ , so as to enable exploration. For testing, there could be two strategies of utilizing a trained policy $\pi _ { \omega }$ to solve a given instance, including 1) greedily picking actions with the maximum probability and 2) sampling actions following $\pi _ { \omega }$ at each state, same as in training. Different from the greedy one, the solutions delivered by the sampling strategy could be different each run due to the stochasticity. This provides additional possibilities of finding better solutions since, in general, current DRL algorithms can only converge to suboptimal policies. In particular, the sampling strategy solves $N _ { s }$ copies of a given instance to obtain $N _ { s }$ solutions, from which it picks the best
