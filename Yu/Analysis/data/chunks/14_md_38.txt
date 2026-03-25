@@ -1,7 +1,0 @@
-# VI. CONCLUSION
-
-By fusing deep reinforcement learning and improvement strategy, an optimization framework is present for solving PFSP. The designed policy network (PFSPNet) can achieve the endto-end output without limitation of problem sizes. The PFSPNet trained by actor-critic method of RL does not need the collection of high-quality labelled data. The improvement strategy can refine the output results of the PFSPNet efficiently. Extensive comparative results demonstrate the effectiveness of both the designed PFSPNet and the improvement strategy. Moreover, the proposed optimization algorithm can obtain better results than the existing methods in similar computational time.
-
-However, the proposed framework is not an end-to-end algorithm. It still needs external strategy to boost the performance. Meanwhile, the performances of the end-to-end model need to be further improved. The Future work is to design pure end-to-end learning based algorithms and extend the algorithms to solve other types of machine scheduling problems, such as parallel machines scheduling and distributed shop scheduling. It is also interesting to study multi-objective optimization for energy-efficient scheduling by using DRL. In addition, to develop powerful optimization algorithms, we will focus on improving meta-heuristics for combinatorial optimization problems enhanced by DRL with efficient learning mechanisms and feedback mechanisms in parameter adjusting and search operator selection.
-
-#

@@ -1,1 +1,0 @@
-ayers. Six combinations (encoder, decoder) $\in \{ ( 3 , 4 )$ , (4, 3),(4, 4), (5, 4), (4, 5), (4, 6)} were compared in the experiments, and the results are shown in Fig. 6(b). According to the experimental results, a medium-size structure performs best, whereas a network structure that is either too deep or too shallow causes performance degradation.

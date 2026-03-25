@@ -1,3 +1,0 @@
-[34]</td></tr><tr><td>oreetene</td><td>Layout planning</td><td>B</td><td>Branch and bound algorithm</td><td>[29]</td></tr></table>
-
-The problems were categorized as strategic, tactical, and operational management level decisions according to [39]. For all three levels publications could be identified. The most common problems that have been addressed with DES-AI so far are scheduling problems in the operational area. Here, different couplings and, in some cases, also different AI methods within a coupling approach have been used successfully.

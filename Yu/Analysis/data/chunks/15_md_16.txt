@@ -1,9 +1,0 @@
-# C. Parallel Encoding
-
-The encoder structure of the DGERD transformer (shown in Fig. 2, left) is similar to that of the original transformer architecture, but the positional encoding is abandoned in favor of graph embedding features that reflect the interrelationships among different operations (see Section III-A). The reason for abandoning positional encoding is that the elements in the input sequence (i.e., operation features) have no temporal/spatial relationships, and the position of the elements does not need to be considered.
-
-The encoding process is mainly parallel matrix computation, which accelerates the running of the DGERD transformer. The input matrix $X$ $\boldsymbol { X } \in \mathbb { R } ^ { n \times d _ { \mathrm { m o d e l } } }$ , where $n$ is the length of the input sequence and $d _ { \mathrm { m o d e l } }$ is the hyperparameter that controls the model size) is updated using a stack of $N _ { \mathrm { e n } }$ identical encoder layers. Each layer has two sublayers: a multihead attention layer and a fully connected feed-forward network (FNN). Each sublayer is followed by a residual connection and a layer normalization. For the first layer, the $Q , K$ , and $V$ matrices all come from the input matrix $X$ ; for the subsequent layers, they come from the output of the previous layer. The output of the last encoder layer is the encoded matrix $Z$ , where each row $z _ { i }$ represents the encoded features of an operation. The encoded matrix can be seen as a context that represents the job-shop environment. Finally, the mean of all operation features is used as an aggregated embedding $\bar { Z }$
-
-$$
-\bar { Z } = \frac { 1 } { n } \sum _ { i = 1 } ^ { n } z _ { i } .
-$$

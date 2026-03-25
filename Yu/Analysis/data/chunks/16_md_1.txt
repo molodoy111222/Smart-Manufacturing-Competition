@@ -1,3 +1,0 @@
-h numerical experiments with real-world production data, we confirm that the framework generates feasible schedules efficiently and reliably for a balanced optimization of makespan (MS) and total tardiness (TT). Utilizing DRL instead of random metaheuristic operations leads to better results in fewer algorithm iterations and outperforms traditional approaches in such complex environments.
-
-INDEX TERMS Discrete event simulation, genetic algorithm, job scheduling, production planning, reinforcement learning, simheuristics.

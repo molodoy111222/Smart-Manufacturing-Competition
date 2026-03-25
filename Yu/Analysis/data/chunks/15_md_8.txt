@@ -1,6 +1,0 @@
-a time. Constraint in (4) provides that a job is processed only once by the same machine.
-
-A disjunctive graph is a generalized graph some of whose arcs are disjunctive. Balas [30] transformed disjunctive graphs into machine scheduling problems. The JSSP can be modeled as a disjunctive graph $G = ( V , \ C \cup D )$ , as shown in Fig. 1, where $V$ is a set of nodes that each represents an operation. Additionally, there are two special nodes: a source 0 and a sink \*. $C$ and $D$ represent conjunctive arcs and disjunctive arcs, respectively. A conjunctive arc is directed, connects two successive operations in a job, and reflects the precedence constraint. A disjunctive arc is undirected, and two operations connected by a disjunction arc can be processed by the same machine. In Fig. 1, operations that can be processed by the same machine are identified by the same color. The procedure of solving the JSSP can be regarded as transforming a disjunctive graph into a directed subgraph by removing redundant arcs and determining the directions of disjunctive arcs.
-
-![](images/ff6ec7bb34d7813abc4eb61c5eb337af13e412dc8bdc21fd0e7e09503fa3f88d.jpg)
-Fig. 2. DGERD transformer architecture.

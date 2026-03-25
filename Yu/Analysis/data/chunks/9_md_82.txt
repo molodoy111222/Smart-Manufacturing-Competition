@@ -1,1 +1,0 @@
-o handle urgent orders and versatility. However, DQN’s performance decreases with larger workshops and numerous optional machine sets (e.g., $E _ { a \nu e } = 5 0$ , $\mathrm { m } { = } 5 0 ,$ ). In some scenarios, DQN’s optimal results are not significantly better than suboptimal results from composite rules, suggesting difficulty in scenarios with numerous options.

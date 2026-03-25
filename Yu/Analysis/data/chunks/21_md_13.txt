@@ -1,5 +1,0 @@
-# VI. CONCLUSION
-
-The paper introduced a mathematical model that integrates energyconsumption and total tardiness in scheduling problems.A highly efficient and effective genetic algorithm was developed to solve large instances of the problem. The algorithm utilizes a partial mapping crossover technique that improves both solution time and quality significantly. Additionally, three mutation methods (swap,inverse,and uniform） were employed,enhancing the solution quality further. The results demonstrated the algorithm's ability to find near-optimal solutions.
-
-#

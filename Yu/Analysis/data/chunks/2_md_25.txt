@@ -1,4 +1,0 @@
->250</td></tr><tr><td>Lar04.1</td><td></td><td>366</td><td>428</td><td>426</td><td>279</td><td>256</td><td>248</td></tr><tr><td></td><td>596</td><td>740</td><td>621</td><td>576</td><td>511</td><td>538</td><td>421</td></tr><tr><td>Lar04.2</td><td>827</td><td>628</td><td>609</td><td>906</td><td>511</td><td>535</td><td>413</td></tr><tr><td rowspan="4">100</td><td>Lar04.3</td><td>588</td><td>663</td><td>635</td><td>683</td><td>517</td><td>531</td><td>419</td></tr><tr><td>Lar04.4</td><td>557</td><td>729</td><td>658</td><td>850</td><td>513</td><td>532</td><td>423</td></tr><tr><td>Lar04.5</td><td>585</td><td>763</td><td>580</td><td>553</td><td>504</td><td>537</td><td>426</td></tr></table>
-
-![](images/2ac5007e2b65cd220c178a409faa0828cf745b10781d2285eaeda7f69b756ceb.jpg)
-Fig. 6. The result of adaptability experiment

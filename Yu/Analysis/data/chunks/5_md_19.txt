@@ -1,3 +1,0 @@
-# V.NUMERICAL RESULTS
-
-The above tightening process is performed by using Porta [22]. The job-shop scheduling problems are solved by using IBM ILOG CPLEX Optimization Studio V12.8.0.0 [23] on a PC with 2.90GHz AMD Ryzen 7 4800H CPU and 16G RAM. Two examples are presented. The first small one is to illustrate the idea of the systematic tightening method. The second one is to demonstrate the effectiveness and efficiency of our model and tightened constraints on a practical-sized problem with multiple robots for undertaking transportation tasks.

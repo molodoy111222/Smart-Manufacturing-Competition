@@ -1,7 +1,0 @@
-the elite individuals when updating, therefore a small value of $\beta$ may lead to a loss of information. $\gamma$ determines the importance of future rewards, and a small value of it causes more consideration about the immediate reward, which may result in local optimal solutions. $\alpha$ is the learning rate in $Q$ -learning, and the $Q$ -table will updates slowly with a low value of learning rate; therefore more iterations are needed. $\epsilon$ is used to balance exploration and exploitation when choosing an action for the current state according to $Q$ -values. A low $\epsilon$ means that the agent has more chances to explore during the exploitation and needs more time to find the optimal solution. Considering to the results of the DOE given in Table II, the values of the parameters are set as $\beta = 0 . 8 5$ , $\alpha = 0 . 1$ , $\gamma = 0 . 9$ , and $\epsilon = 0 . 9 5$ .
-
-![](images/548f3b0805ff14ebab430e3050780b8005007ea7f7e2c23257b3f90e3363abbd.jpg)
-Fig. 5. Trends of factor levels.
-
-![](images/d144731f62a681e62838b23515c6363720e806b360579195c09a7f0bf213dd86.jpg)
-Fig. 6. Boxplots of $C$ Metric of 3D-EDA/RL, 3D-EDA/RL-Ran, 3D-EDAnRL and 3D-EDA/RL-nLI.

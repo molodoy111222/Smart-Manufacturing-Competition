@@ -1,3 +1,0 @@
-# 3) IMPROVED HYBRID ALGORITHM (IHA)
-
-Rather than relying solely on right-shift adjustments, this [38] approach explores two additional options within the framework of route changes. The objective is to identify the option that results in the most efficient cost reduction, particularly concerning the total makespan of production schedules. A notable improvement in rescheduling strategies concerns the handling of the final operation affected by machine breakdowns. The final operation is strategically placed after the last task on an appropriate machine, ensuring minimal disruption and preserving sequencing integrity. This innovation proves particularly valuable when dealing with uncertain repair times, offering a structured approach to sequence adjustments.

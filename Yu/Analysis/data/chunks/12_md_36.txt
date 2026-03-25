@@ -1,3 +1,0 @@
-\pmb { S } \pmb { e } }$
-
-This effect is thus dependent on the complexity of the data set. Therefore, it would be ideal to fine-tune $\alpha _ { s e }$ for each week to achieve the lowest possible setup effort. However, it is worth noting that there is a fairly wide range of values for $\alpha _ { s e }$ in which setup effort remains low and no idle time occurs, while further increasing $\alpha _ { s e }$ results in only a small reduction in setup effort. This mitigates the need for fine-tuning. For example, doubling $\alpha _ { s e }$ from 3.5 to 7 only results in a reduction of setup effort by only ca. 19 respectively $8 . 1 \%$ for week 1.

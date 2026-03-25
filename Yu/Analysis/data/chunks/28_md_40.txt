@@ -1,9 +1,0 @@
-# VII. CONCLUSION AND FUTURE RECOMMENDATIONS
-
-Our approach adopts a two-stage methodology. During the initial stage, the primary objective of makespan is optimized under deterministic conditions, while in the second stage, the bi-objective function is optimized, taking into account expected machine breakdowns. We employ a predictive-reactive scheduling policy that generates an initial schedule using a Genetic Algorithm (GA), and rescheduling is performed using a multi-strategy technique called RCSGR. This technique integrates the Right Shift (RS), Route Changing (RC), and Shifted Gap Reduction (SGR) methods, providing a trade-off between performance deviation and schedule stability.
-
-The main focus of our work is to mitigate disruptions and ensure accurate and timely rescheduling by integrating an IoT-enabled shop floor digitization framework with the dynamic scheduler which uses real-time delay feedback from Smart Sense Nodes (SSN). Experiments demonstrate that integrating multiple strategies yields better performance than using a single strategy. Given the comparable performance of our approach to RS, RC and IHA, we believe that integrating the SGR policy with route changing and right-shift policies enhances the robustness and stability of rescheduling.
-
-The proposed framework can be expanded to address additional disruptions, including dynamic job arrivals, alterations in due dates, and the inclusion or removal of machines. Additional performance measures can also be explored to evaluate the proposed methodology, such as throughput, resource utilization, or energy efficiency. In future other modules of MES can also be considered as use case and explored for potential research gaps in addition to the production planning and monitoring module.
-
-#

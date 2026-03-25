@@ -1,7 +1,0 @@
-rm { m i n } } + \cfrac { P m _ { \mathrm { m a x } } - P m _ { \mathrm { m i n } } } { 1 + \exp \left( A \left( \cfrac { 2 \left( g - \cfrac { g e n } { 2 } \right) } { g e n } \right) \right) }
-$$
-
-where $P c$ , $P c _ { m a x }$ , and $P c _ { m i n }$ are crossover probability, maximum crossover probability, and minimum crossover probability, respectively. Pm, $P m _ { m a x }$ , and $P m _ { m i n }$ are mutation probability, maximum mutation probability, and minimum mutation probability, respectively. $g$ and gen are the current iteration number and maximum iteration number, respectively. For sigmoid function, when the independent variable $\mathrm { x } { > } = 9 . 9 0 3 4 3 8$ , the sigmoid function value is close to 1, when the independent variable $\mathrm { x } { < } 9 . 9 0 3 4 3 8$ , the sigmoid function value is close to 0, so $\mathrm { A } { = } 9 . 9 0 3 4 3 8$ [10].
-
-![](images/76a88004aa7362e27e646aee55c34088ddde0841db67c2b7e25abe256b76f8b8.jpg)
-Fig. 4. The adaptive crossover probability adjustment curve.

@@ -1,3 +1,0 @@
-# 1) SCHEDULE ENCODING AND EVALUATION
-
-A solution candidate of a schedule (=individual) is represented as a sequential vector of SFP types $\tau \in \mathring { \tau }$ (see Table 2) to be processed on the PAS from left to right. The individual’s SFP sequence includes all SFP types required by the FAS to complete all production jobs. In order to evaluate (encode) an

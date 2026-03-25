@@ -1,3 +1,0 @@
-# 4 COMPUTATIONAL EXPERIMENTS AND RESULTS
-
-The study conducted computational experiments on five small to medium size generated JSSP instances in varying scales, including $6 \times 6$ , $1 0 \times 1 0$ , $1 5 \times 1 5$ , $2 0 \times 2 0$ , and $3 0 \times 2 0$ configurations, where the first figure denotes the number of jobs and the second figure the number of machines. The experiments were executed within a Python programming environment, leveraging PyTorch for its deep learning functionalities. This setup ran on a workstation running a Windows operating system, which was powered by an Intel(R) Core(TM) i5-1035G4 CPU and 16 GB of RAM.

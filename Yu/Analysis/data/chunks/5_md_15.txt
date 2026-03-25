@@ -1,5 +1,0 @@
-# A. Formulation tightening
-
-The systematic approach in [9,10] is used to tighten a simple formulation of the above problem that involves two parts，two machines and one robot. The formulation is tightened in four steps.The integrality requirements on the integer variables are relaxed,which results in a linear relaxation problem in the first step.This aids in the generation of vertices of the convex hull through the algebraic manipulation of appropriate parameters based onthe constraints of the problem using algorithms that are well established in existing software Porta [22]. In the second step, fractional vertices are eliminated to obtain the vertices of the convex hull of the original problem [1O].In the third step, the remaining integral vertices are converted back to tight constraints with numerical coefficients.These coefficients depend on both the product parameters,as well as the number of tight constraints and variables.Finally， through the comprehensive analysis of the constraint structures and the relationships between the coefficients and part parameters, the numerical coeffcients of the tightened constraints are
-
-characterized in the last step.

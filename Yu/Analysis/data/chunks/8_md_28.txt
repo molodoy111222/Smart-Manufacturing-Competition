@@ -1,5 +1,0 @@
-951a841d105ffb9494817e7c2fcb445315f27beaf608f2b72ca2c39f4909c.jpg)
-FIGURE 5. Machines data stored as nodes accompanied by the node properties.
-
-![](images/9d7a92a7226199155cf61ccc72ef10e372c1cbf4513b38490899a4b072b9872d.jpg)
-FIGURE 6. User Dashboard including Smart Poultry Feed Planet (SPFP) Graph as stored in Neo4j database.

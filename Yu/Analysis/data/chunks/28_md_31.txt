@@ -1,5 +1,0 @@
-# A. SJSS EXPERIMENTAL SETUP
-
-First of all, we designed the experimentation setup for GA based model. For this we set the Cross Over Rate and Mutation Rate equal to 1. The Population Size was 24. Five number of runs were executed with Generation Size 75000. For conducting this experimentation, we assigned a code to each experiment. These short codes are given in the Table 5.
-
-For example, an experiment was performed with tournament selection, simple crossover and simple mutation, the experiment name will be T_SC_SM. Our model designed for this ablation study produces the result in a CSV file and later the CSV file is used to generate the graph representing makespan for each run and generations up to 75000. Figure 13 shows the result of minimum makespan calculated with each experiment. Experiment no 2 gave the minimum makespan value of 1165 where tournament selection, uniform crossover and simple mutation was used shown in Figure 14.

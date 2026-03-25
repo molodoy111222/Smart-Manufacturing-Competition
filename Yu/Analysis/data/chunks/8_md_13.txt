@@ -1,9 +1,0 @@
-# B. MAIN CONTRIBUTION
-
-This paper introduces a resilient DT framework leveraging knowledge graph concepts to visually represent an industrial factory, depicting components as interconnected nodes and edges. Key contributions include:
-
-1) Integration of a DT with the Job Shop Scheduling (JSS) system within a knowledge graph formalism, enhancing understanding of factory operational dynamics.
-2) Proposal of an optimized scheduling plan derived from a Genetic algorithm and a Grey Wolf algorithm, focusing on achieving optimal makespan and minimizing energy consumption. The job shop scheduling problem is addressed using an enhanced genetic algorithm to minimize makespan, and energy consumption is optimized to provide a comprehensive view of the system.
-3) Development of a knowledge graph simplifying the visualization of factory assets and their relationships which in turn leads to aiding in decision-making.
-
-4) A case study on a smart poultry feed plant (SPFP) is analyzed to demonstrate the effectiveness of the proposed framework.

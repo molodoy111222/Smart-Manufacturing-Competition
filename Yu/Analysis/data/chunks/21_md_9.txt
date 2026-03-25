@@ -1,4 +1,0 @@
-} } \mathbf { u } _ { \mathrm { j m } } = ~ 1 } \\ & { \sum _ { \mathrm { s = 1 } } ^ { \mathrm { S } } \mathbf { v } _ { \mathrm { o m s } } = 1 } \end{array}
-$$
-
-In the formulated model，objective function (1) minimizes the weighted sum of the normalized total tardiness and energy consumption rate. Constraint set (2) calculates the total tardiness. Constraint set (3) calculates the total energy consumption. Eq. (4） states that job j should immediately follow another job on machine m if it is placed on this machine. The feasibility of the sequence is maintained by Constraints 5 and 6 which produce a sequence of jobs. Constraint (7) determines the machine speed level assigned to each operation and guarantees that exactly one speed mode is selected for each job on a machine.Constraint 8 represents the binary constraints for the decision Variables.

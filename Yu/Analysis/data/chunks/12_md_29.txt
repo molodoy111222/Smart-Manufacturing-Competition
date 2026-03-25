@@ -1,7 +1,0 @@
-# 2) SOFTWARE ARCHITECTURE AND REINFORCEMENTLEARNING IMPLEMENTATION
-
-We use a PPO algorithm from the Ray RLlib module [39], that we modify according to Algorithm 1 for training the RL agent. Since Ray RLlib requires Python, we encapsulated the FlexSim simulation model as a Python class. This class inherits from the Gymnasium module [40] and represents the training environment for the RL agent. FlexSim offers an RL connector that is used to communicate with the environment class via a socket connection.
-
-For training, the environment class is handed over to Ray RLlib. The training process is parallelized with several environment instances on multiple CPUs, speeding up data collection. For inference, the trained agent $\pi ^ { * }$ is packed in an HTTP Server. At every decision event, the simulation model queries the HTTP Server for the next action. The software architecture is shown in Figure 6.
-
-To generate a schedule $S ^ { * }$ for a week, the sampled actions are recorded sequentially in $S ^ { * }$ . To do this, an environment env is first initialized with the data belonging to a week, such as $b _ { \tau , 0 }$ , $S _ { k }$ , etc. The environment provides the current state $s _ { t }$ and action mask $m _ { a }$ for each decision point, which are fed into $\pi ^ { * }$ in order to sample the next action $a _ { t } . a _ { t }$ is appended to $s *$ and fed back into the environment until the planning period is over or the buffer provides enough SFPs for all jobs (done $\fallingdotseq$ True). Algorithm 2 illustrates the generation of a schedule.

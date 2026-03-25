@@ -1,1 +1,0 @@
-d out that the synergy with meta-heuristics and RL is a promising and important topic [27]. Extracting available knowledge to improve the search efficiency of RL needs to be further considered. Thus, it inspired us to design a KRL and local search to efficiently extract knowledge of the problem and achieve high-quality solutions for the PFSP.

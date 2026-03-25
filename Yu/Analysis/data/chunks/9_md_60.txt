@@ -1,3 +1,0 @@
-# E. ACTION SELECTION POLICY
-
-Both DA and SA employ a probability-based action selection strategy within the DQN framework. During training, a threshold probability $\varepsilon ~ \in ~ [ 0 , 1 ]$ is set. At each decision point, a random number $r ~ \in ~ \left[ 0 , 1 \right]$ is generated. If $r \_ \mathrm { ~ } >$ $\varepsilon$ , the action with the highest $Q$ -value is selected; otherwise, a random action is chosen. To balance exploration and exploitation, $\varepsilon$ decreases linearly with iterations. Initially, a larger $\varepsilon$ encourages exploration; as training progresses, ε decreases, increasing the likelihood of selecting high Q-value actions. For DA, $\varepsilon$ decreases from 0.5 to 0.1; for SA, ε decreases from 0.3 to 0.02.

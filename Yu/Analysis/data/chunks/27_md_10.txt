@@ -1,5 +1,0 @@
-we define a reward function as the makespan is elucidatscenario, t difference between the previous makespan $C _ { \operatorname* { m a x } } ^ { t }$ ted in (1). Thdering the discis defined as $C _ { \operatorname* { m a x } } ^ { t - 1 }$ and the current design In this[7], as $\gamma = 1$ $G$ $G = C _ { \mathrm { m a x } } ^ { 0 } - C _ { \mathrm { m a x } }$ =shown in (2). Under these conditions, maximizing $G$ is equivalent to minimizing the makespan $C _ { \mathrm { m a x } }$ , which aligns with our objective
-
-$$
-\begin{array} { r l } & { r _ { t } = C _ { \operatorname* { m a x } } ^ { t - 1 } - C _ { \operatorname* { m a x } } ^ { t } } \\ & { G = r _ { 1 } + r _ { 2 } + \cdot \cdot \cdot + r _ { | O | } } \\ & { \quad = C _ { \operatorname* { m a x } } ^ { 0 } - C _ { \operatorname* { m a x } } ^ { 1 } + \cdot \cdot \cdot + C _ { \operatorname* { m a x } } ^ { | O | - 1 } - C _ { \operatorname* { m a x } } ^ { | O | } } \\ & { \quad = C _ { \operatorname* { m a x } } ^ { 0 } - C _ { \operatorname* { m a x } } . } \end{array}
-$$

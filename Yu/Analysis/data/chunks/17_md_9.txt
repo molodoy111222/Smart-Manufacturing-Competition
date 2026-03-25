@@ -1,6 +1,0 @@
-pooling across different stages.
-
-Till now, most related works focus on solving the JSP using DRL and cannot be applied to the FJSP due to its additional complexity in decision making and representation. For the FJSP, the decision framework should be able to handle two types of decisions, i.e., operation selection and machine assignment, and the representation scheme should be able to extract more informative state features, especially for the flexible machines. While the HFSP is flexible due to the parallel machines at each stage, its problem structure is significantly different from that of the FJSP. The application of DRL in the FJSP is rather sparse. Luo et al. [33] employ a deep $Q$ -network to solve a dynamic FJSP. However, the action is to select from a pool of handcrafted PDRs, which heavily relies on human experience. Han and Yang [34] propose an end-to-end DRL method for the FJSP based on a 3-D disjunctive graph. However, the attention-based policy network they designed only processes raw features without considering the graph structure and, hence, is limited in extracting useful information for high-quality decision making.
-
-![](images/6a898cae5cd2b3e0482b77958eddc39b372edddde8fa98d381d54e13f024e8ed.jpg)
-Fig. 2. Disjunctive graph of the FJSP. Dotted line means processable, while solid line means scheduled. (a) Instance. (b) Solution.

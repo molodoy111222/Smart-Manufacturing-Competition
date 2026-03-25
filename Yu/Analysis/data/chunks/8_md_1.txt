@@ -1,3 +1,0 @@
-calculate the running time and energy consumption for each machine in each production line, considering that the production lines of the factory vary in capacity and power, then computes the total energy consumption and presents the results to the decision maker via a dashboard. The dashboard displays, for each mode of operation, the makespan, total energy consumption, and the deadline for all the jobs. To validate the efficiency and accuracy, a case study of a Smart Poultry Feed Planet (SPFP) has been conducted.
-
-INDEX TERMS Digital twin, job shop scheduling problem, smart manufacturing, genetic algorithm, grey wolf optimization, knowledge graph, energy consumption.

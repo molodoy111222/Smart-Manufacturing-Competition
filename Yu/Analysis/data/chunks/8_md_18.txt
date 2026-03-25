@@ -1,3 +1,0 @@
-# 4) PHYSICAL SYSTEM MODULE
-
-The physical system module receives a continuous flow of real-time measurements from sensors attached to the machines in the physical system. These measurements are stored using Influx database. This data is then used for determining whether a machine is ready to load, thereby informing its inclusion in the scheduling algorithm.

@@ -1,4 +1,0 @@
-athrm { A t t e n t i o n } \left( Q W _ { i } ^ { Q } , K W _ { i } ^ { K } , V W _ { i } ^ { V } \right) } \end{array}
-$$
-
-where $W _ { i } ^ { Q } , W _ { i } ^ { K } , W _ { i } ^ { V }$ , and $W ^ { O }$ are learnable matrices. This allows our model to jointly attend to information from different representation subspaces, which reflect different aspects of JSSP characteristics.

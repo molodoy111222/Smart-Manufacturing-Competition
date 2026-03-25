@@ -1,7 +1,0 @@
-applying RCSGR.
-
-TABLE 4. Results comparison.
-
-<table><tr><td>Technique</td><td>Makespan</td><td>Robustness Measure</td><td>Stability Measure</td><td>Compound Effectiveness</td></tr><tr><td>RSS</td><td>32</td><td>45.45</td><td>1.67</td><td>27.94</td></tr><tr><td>RC</td><td>22</td><td>0.00</td><td>0.92</td><td>0.37</td></tr><tr><td>RCSGR</td><td>20</td><td>0.00</td><td>0.58</td><td>0.23</td></tr></table>
-
-Table 4 shows the comparison results after applying RSS, RC and the proposed technique on above example. It can be clearly seen that RCSGR gives the best value of Makespan, Robustness, Stability and Compound Effectiveness. These results demonstrate the practicality and effectiveness of the proposed methodology in enhancing the performance of realworld processes.

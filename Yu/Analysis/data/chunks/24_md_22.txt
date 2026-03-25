@@ -1,8 +1,0 @@
-# Job 2 is chosen via Roulette wheel selection method
-
-Algorithm 3: Basic Biased Decoding
-
-<table><tr><td rowspan=4 colspan=1>job2job4job5</td><td></td><td></td><td></td></tr><tr><td rowspan=1 colspan=1>0.4</td><td rowspan=1 colspan=1>1</td><td rowspan=1 colspan=1>0.8</td></tr><tr><td rowspan=1 colspan=1>0</td><td rowspan=1 colspan=1>艾0.09</td><td rowspan=1 colspan=1>0.6</td></tr><tr><td rowspan=1 colspan=1>0.2</td><td rowspan=1 colspan=1>0.4</td><td rowspan=1 colspan=1>0.23</td></tr></table>
-
-![](images/dc6b3ab32a451761c65198358c259a4a3d249971ba67f3114463de684616c187.jpg)
-Fig. 3. Main steps of offsprings generating.

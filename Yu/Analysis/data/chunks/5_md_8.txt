@@ -1,7 +1,0 @@
-the transportation of operation $o _ { i j }$ is performed by arobot $r$ or not,
-
-$$
-x _ { i j r } = { \left\{ \begin{array} { l l } { 1 , { \mathrm { t r a n s p o r t a t i o n ~ o f } } o _ { i j } } \\ { 0 , { \mathrm { o t h e r w i s e . } } } \end{array} \right. }
-$$
-
-To capture the transportation sequence of parts,a set of binary decision variable $z _ { i j i ^ { \prime } j ^ { \prime } }$ is used to indicate whether the transportation of $o _ { i j }$ precedes the transportation of $o _ { i ^ { \prime } j }$ ，

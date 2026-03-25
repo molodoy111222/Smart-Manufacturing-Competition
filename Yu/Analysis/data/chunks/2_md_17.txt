@@ -1,3 +1,0 @@
-# A. Optimization rate
-
-The paper assesses the algorithm’s optimization performance on the Hurink benchmark [17]. The scheduling score is defined as $C _ { o p t i m a l } / C _ { a l g o r i t h m }$ . Test results are presented in Table II, which only shows the results for the top four PDRs. The scheduling scores for all instances are depicted in Fig.4 where the label “Best rule” represents the best result among

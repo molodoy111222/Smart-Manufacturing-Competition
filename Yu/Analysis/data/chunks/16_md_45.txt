@@ -1,4 +1,0 @@
-equencing, machine and worker assignment decisions could be examined in terms of their performance and generalizability. In this experiment, it could be shown that the neural network trained for GBRT03 also performs well for the other real-world datasets GBRT04-08. In completely different scenarios, however, the agent’s performance is poor. Thus, perhaps the most important question is, how DRL agents can internalize a policy as generally as possible for different manufacturing scenarios.
-
-![](images/38e945d1419fbcb6b69e8c065e4a32e9ce7f67c75585529543432b205387ead0.jpg)
-FIGURE 8. Computation time per algorithm iteration without and with parallelization (2 and 4 processes). Parallelization with 4 processes improves the runtime by nearly half the runtime taken with no parallelization for GA, GASA and $\mathbf { G } \mathbf { A } \mathbf { S } \mathbf { A } \mathbf { + } \mathbf { R } \mathbf { L }$ .

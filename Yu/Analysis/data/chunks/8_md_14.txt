@@ -1,3 +1,0 @@
-# A. SYSTEM FRAMEWORK ARCHITECTURE
-
-In smart Manufacturing, to optimize the job shop scheduling of the operational machines, a knowledge graph framework should be developed with digital twin technology. The architecture of the proposed framework is illustrated in Fig. 1. It comprises five modules: the input data module, the optimization module, the digital twin module, the physical system module, and the dashboard module.

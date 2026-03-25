@@ -1,7 +1,0 @@
-orname* { P r } ( a _ { t } | s _ { t } ) ) } { \sum _ { a _ { t } ^ { \prime } \in A _ { t } } \exp ( \operatorname* { P r } ( a _ { t } ^ { \prime } | s _ { t } ) ) } , \quad i \in \{ 1 , 2 \} } \\ { a _ { t }  \mathrm { a r g m a x } _ { \forall a _ { t } ^ { \prime } \in A _ { t } } \pi _ { \omega ^ { i } } ( a _ { t } ^ { \prime } | s _ { t } ) , \quad i \in \{ 1 , 2 \} } \end{array}
-$$
-
-During the training process, actions are sampled according to the policy’s probability distribution $\pi _ { \omega ^ { i } } \left( a _ { t } \vert s _ { t } \right)$ to ωimprove the algorithm’s exploration. During testing, actions are selected greedily by choosing the action with the highest probability as calculated by Eq. (39). The randomness of the sampling strategy means that the results can vary each time, providing additional opportunities to find better solutions. Furthermore, since GPUs can perform parallel computations, it is possible to solve test instances in parallel multiple times. In each parallel instance, actions are selected based on probabilistic sampling, resulting in multiple sets of outcomes. Ultimately, the optimal scheduling solution among these outcomes is chosen as the final result.
-
-![](images/15164ef9c410363b85297c2502b937206650198abc864146de25232a9715b027.jpg)
-Fig. 4. The network architecture.

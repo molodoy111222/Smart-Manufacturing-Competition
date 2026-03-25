@@ -1,9 +1,0 @@
-( g ) > \mathrm { H V } ( g - 1 )$ , $0 \leq \Delta _ { M S } \leq \Delta _ { T E C }$ .
-7) $\mathrm { H V } ( g ) > \mathrm { H V } ( g - 1 )$ , $\Delta _ { M S } > \Delta _ { T E C }$ , $\Delta _ { T E C } < 0$ .
-8) $\mathrm { H V } ( g ) > \mathrm { H V } ( g - 1 )$ , $\Delta _ { M S } > \Delta _ { T E C } \geq 0$ .
-
-The above comparing results are regarded as states of $Q \mathrm { . }$ - learning.
-
-Action: Four actions are designed for importance vector $\mathbf { W } =$ $[ w _ { 1 } , w _ { 2 } ] .$ , including: 1) increase the value of $w _ { 1 } ; 2 )$ ) increase the value of $w _ { 2 } ; 3 )$ ) keep both $w _ { 1 }$ and $w _ { 2 }$ unchanged; and 4) regenerate w as [0.5, 0.5].
-
-Reward: Taking the characteristics of multiobjective optimization problem into consideration, the reward is set as 5 if $\mathrm { H V } ( g ) > \mathrm { H V } ( g - 1 )$ and 0 otherwise.

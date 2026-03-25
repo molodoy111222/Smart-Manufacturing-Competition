@@ -1,5 +1,0 @@
-ate $s$ , resulting in transitioning to a new state $s ^ { \prime }$ . Since the scenarios are stochastic, it provides probabilities for reaching various subsequent states.
-$\gamma \in [ 0 , 1 ]$ is the discount factor which establishes the current value of future rewards. A lower value of $\gamma$ makes the agent prioritize immediate rewards over distant future rewards, while a higher γ encourages the agent to consider long-term benefits.
-$H$ specifies the horizon of the decision process and represents the maximum length of each episode.
-
-The MDP framework for the JSSP, as defined above, provides a structured approach for applying DRL algorithms to learn optimal or near-optimal scheduling policies. By iteratively interacting with the job shop environment modeled as an MDP, the DRL agent explores the state-action space and accumulate experience, which guides the development of a strategy that maximizes the cumulative rewards - essentially learning to efficiently schedule jobs with the aim of improving KPIs within the manufacturing process.

@@ -1,3 +1,0 @@
-# IV. EXPERIMENTS
-
-In this paper, the optimization capabilities, scalability, and adaptability of the algorithm are evaluated using well-known benchmark instances. The proposed TSPPO is compared with eight composite PDRs [14], a meta-heuristic algorithm [15], and two DRL algorithms. Among the DRL algorithms, one is PPO R [16], which indirectly selects actions using PDRs, and the other is MPPO [13] with a single Critic network. The composite PDRs consist of four rules for job selection, namely “MWKR,” “MOPNR,” “SPT,” and “LPT,” along with two rules for machine selection, “LWT” and “SPTM.” All methods employ the interval insertion approach to solve OS. The metaheuristic algorithm (HA) runs 100 iterations for optimization.

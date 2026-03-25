@@ -63,7 +63,7 @@ PDF_DIR = PROJECT_ROOT / "Paper_test" / "pdfs"
 OUT_BASE = PROJECT_ROOT / "Paper_test" / "mineru_out"
 
 START_N = 1
-END_N = 30
+END_N = 5
 
 OUTPUT_FORMAT = "md"        # "md" 或 "latex"
 MODEL_VERSION = "pipeline"  # "pipeline" 或 "vlm"

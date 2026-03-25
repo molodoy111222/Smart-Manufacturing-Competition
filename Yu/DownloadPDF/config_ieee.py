@@ -59,7 +59,7 @@ class Config:
     # =========================
     START_YEAR: int = 2023
     END_YEAR: int = 2026
-    MAX_ITEMS: int = 100
+    MAX_ITEMS: int = 10
     ROWS_PER_PAGE: int = 25
     SLEEP_S: float = 0.8
 
@@ -67,7 +67,7 @@ class Config:
     SORT_DESC: bool = True
 
     # ⚠️ 这个很重要：排序后只保留前100
-    TOP_N_AFTER_SORT: int = 30
+    TOP_N_AFTER_SORT: int = 5
 
     # =========================
     # 3) 浏览器配置

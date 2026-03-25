@@ -1,9 +1,0 @@
-he next 24 hours. Additionally, we add $b _ { u } ( t )$ to the state space, which represents the sum of all SFPs in the buffer divided by $b _ { m a x }$ .
-
-The second objective is to minimize the setup efforts, as seen in (2). In order for the agent to take the setup efforts into account, the last produced SFP type $\tau ^ { \prime } ( t )$ is included into the state space as one-hot-encoded vector.
-
-Taking all components into account, the state is represented by the following vector:
-
-$$
-\begin{array} { r l } & { s _ { t } = [ \nu _ { 0 , 2 4 } ( t ) , \dots , \nu _ { 7 , 2 4 } ( t ) , \nu _ { 0 , e n d } ( t ) , \dots , \nu _ { 7 , e n d } ( t ) , } \\ & { ~ t _ { 0 } ( t ) , \dots , t _ { 7 } ( t ) , b _ { u } ( t ) , \tau ^ { \prime } ( t ) ] } \end{array}
-$$

@@ -1,6 +1,0 @@
-# C. ALGORITHM BENCHMARK
-
-In this experiment, the scheduling framework was analyzed in terms of scheduling performance (see question 4). The schedules generated with the conventional approaches were compared with those of the $\mathrm { G A S A + R L }$ approach, where the trained actor critic DNN is injected to the memetic algorithm.
-
-![](images/874f38e4b77fade09c839e1eeeba0fddce7590c121a619460068fd4ad22136c1.jpg)
-FIGURE 5. PPO agent loss and reward exemplary for GBRT03 (30,000 training steps). Similar patterns could be observed for GBRT01 and GBRT02.

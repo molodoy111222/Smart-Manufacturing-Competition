@@ -1,4 +1,0 @@
-heduling model based on an attention mechanism, and the reinforcement learning training strategy. Section IV details the training and hyperparameter adjustment and reports a series of comparative experiments to test the performance of the DGERD transformer. Finally, Section V concludes this article.
-
-![](images/41e641d557975c46f41e444b671a39d961b03111ae6eaf7e62ee89d97a7c6c50.jpg)
-Fig. 1. JSSP instance represented by the disjunctive graph.

@@ -1,8 +1,9 @@
 from __future__ import annotations
 
 import re
+from collections import defaultdict
 from pathlib import Path
-from typing import List
+from typing import Dict, List, Sequence
 
 from .settings import load_settings
 from .llm.client import MiniMaxClient, stream_chat
@@ -52,13 +53,46 @@ def _extract_context_text(formatted) -> str:
     return str(formatted)
 
 
-def _retrieve_context(query: str, *, index_dir: Path, max_chars: int, top_k: int) -> str:
+def _select_diverse_hits(
+    hits: Sequence[Dict],
+    *,
+    max_total: int,
+    max_per_source: int,
+) -> List[Dict]:
+    selected: List[Dict] = []
+    source_counts = defaultdict(int)
+    seen_chunks = set()
+
+    for hit in hits:
+        chunk_id = hit.get("chunk_id")
+        source = str(hit.get("source") or "")
+        dedupe_key = chunk_id or (
+            source,
+            hit.get("start_char"),
+            hit.get("end_char"),
+        )
+        if dedupe_key in seen_chunks:
+            continue
+        if source_counts[source] >= max_per_source:
+            continue
+
+        selected.append(hit)
+        seen_chunks.add(dedupe_key)
+        source_counts[source] += 1
+
+        if len(selected) >= max_total:
+            break
+
+    return selected
+
+
+def _retrieve_hits(query: str, *, index_dir: Path, top_k: int) -> List[Dict]:
     s = load_settings()
 
     if not index_dir.exists():
-        return ""
+        return []
 
-    hits = retrieve(
+    return retrieve(
         query=query,
         index_dir=index_dir,
         emb_api_key=s.qwen_api_key,
@@ -67,11 +101,6 @@ def _retrieve_context(query: str, *, index_dir: Path, max_chars: int, top_k: int
         emb_batch_size=s.emb_batch_size,
         top_k=top_k,
     )
-    if not hits:
-        return ""
-
-    formatted = format_context(hits, max_chars=max_chars)
-    return _extract_context_text(formatted)
 
 
 def _retrieve_multi_context(
@@ -82,34 +111,54 @@ def _retrieve_multi_context(
     top_k_each: int,
 ) -> str:
     """
-    多轮检索，把多个 query 的结果拼起来，增强覆盖率。
+    多轮检索后统一去重与编号，避免不同轮次的 [RefX] 标签冲突。
     """
-    blocks: List[str] = []
-    seen = set()
+    merged_hits: List[Dict] = []
+    seen_chunks = set()
+    valid_queries = 0
 
-    for i, q in enumerate(queries, 1):
+    for q in queries:
         q = (q or "").strip()
         if not q:
             continue
+        valid_queries += 1
 
-        ctx = _retrieve_context(
+        hits = _retrieve_hits(
             query=q,
             index_dir=index_dir,
-            max_chars=max_chars_each,
-            top_k=top_k_each,
-        ).strip()
-
-        if not ctx:
+            top_k=max(top_k_each * 3, top_k_each),
+        )
+        if not hits:
             continue
 
-        # 简单去重：整块文本级别
-        if ctx in seen:
-            continue
-        seen.add(ctx)
+        hits = _select_diverse_hits(
+            hits,
+            max_total=top_k_each,
+            max_per_source=2,
+        )
 
-        blocks.append(f"### Retrieval Round {i}\n{ctx}")
+        for hit in hits:
+            chunk_id = hit.get("chunk_id")
+            source = str(hit.get("source") or "")
+            dedupe_key = chunk_id or (
+                source,
+                hit.get("start_char"),
+                hit.get("end_char"),
+            )
+            if dedupe_key in seen_chunks:
+                continue
+            seen_chunks.add(dedupe_key)
+            merged_hits.append(hit)
 
-    return "\n\n".join(blocks).strip()
+    if not merged_hits:
+        return ""
+
+    formatted = format_context(
+        merged_hits,
+        max_chars=max_chars_each * max(valid_queries, 1),
+        ref_prefix="Ref",
+    )
+    return _extract_context_text(formatted)
 
 
 def _call_llm(system_prompt: str, user_content: str, max_tokens: int, temperature: float) -> str:
@@ -247,7 +296,7 @@ def polish_paper_to_standard_two_sections(overwrite_paper: bool = True) -> Path:
 1. 不能编造知识库中没有支撑的事实与结论；
 2. 不要写具体实验结果、仿真参数或完整技术方案；
 3. 不要把“建模”提前展开成第二节内容，只做逻辑引出；
-4. 如果证据中含有 [RefX]，尽量在关键判断后保留；
+4. 如果证据中含有 [RefX]，关键判断、分类比较与研究空白后必须尽量保留，且不要只集中重复极少数标签；
 5. 输出必须是完整、正式、自然、连贯的学术中文；
 6. 只输出最终 Markdown 正文，不要解释过程，不要输出代码块。
 """.strip()
@@ -353,7 +402,7 @@ def polish_paper_to_standard_two_sections(overwrite_paper: bool = True) -> Path:
 1. 不能凭空给出实验、仿真、参数或结果；
 2. 不能伪造完整算法流程；
 3. 不要和第一部分重复大段综述内容；
-4. 如果证据中含有 [RefX]，尽量在关键判断后保留；
+4. 如果证据中含有 [RefX]，关键判断、假设依据与建模抽象后必须尽量保留，且不要只集中重复极少数标签；
 5. 输出必须是正式、自然、连贯的学术中文；
 6. 只输出最终 Markdown 正文，不要解释过程，不要输出代码块。
 """.strip()

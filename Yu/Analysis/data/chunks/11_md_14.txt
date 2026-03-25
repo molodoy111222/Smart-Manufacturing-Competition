@@ -1,1 +1,0 @@
-generalization in dynamic production environments. While current research using DRL and GNN predominantly focuses on JSP and its extensions, the flexible structure and multi-stage manufacturing features inherent in the HFSP pose significant challenges for traditional modeling and solution methods, suggesting a need for further exploration in this area.

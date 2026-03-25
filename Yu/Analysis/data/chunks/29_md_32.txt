@@ -1,9 +1,0 @@
-# 2) CLASSICAL DATASETS
-
-Generated datasets of the same scale cannot test the generalization of the model. For this, classical datasets are needed for testing. Table 2 shows the makespan of different methods on classical datasets.
-
-From Table 2, it can be seen that in the classical datasets, our model is more effective than other methods. The average value does not show the overall distribution of the data, so box plots are used to visualize the distribution of makespan for each instance under different methods, as shown in Figure 8.
-
-In Figure 8(a)(b)(d), most of the outliers are due to the large scale of those instances. Applying different scheduling strategies to solve these instances requires more time, resulting in them becoming outliers. Apart from that, from the perspective of the median and the upper and lower limits, our model performs well. There is not a significant difference in the size of the boxes between our model and the other methods. Furthermore, the advantage of our model is demonstrated from a micro perspective using instances from the mk dataset, as shown in Figure 9.
-
-In Figure 9, instances from the mk dataset with a scale of 1006 were selected. It can be observed that our1 model has a much smaller makespan compared to the other methods, and there are also very few idle time in the Gantt chart, which, from another perspective, improves machine utilization. We conducted experiments with our proposed model on both generated datasets and classical datasets, and in the environment set in this article, our model performs well.

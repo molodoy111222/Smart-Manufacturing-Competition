@@ -1,9 +1,0 @@
-# b: HUNTING
-
-In nature, grey wolves hunt in a coordinated manner. The GWO algorithm simulates this as wolves move closer to the prey as they search for the optimal solution by updating the position of each wolf based on the three best wolves (alpha, beta, and delta). The new position of each wolf is calculated as an average of three possible movements, derived from its relative position to alpha, beta, and delta. To update the position of the wolf, equation 8 is used.
-
-$$
-\begin{array} { c } { { X _ { ( t + 1 ) } = \displaystyle \frac { 1 } { 3 } \left[ ( X _ { \alpha } - A _ { 1 } \times D _ { \alpha } ) + \left( X _ { \beta } - A _ { 2 } \times D _ { \beta } \right) \right. } } \\ { { \left. + ( X _ { \delta } - A _ { 3 } \times D _ { \delta } ) \right] } } \end{array}
-$$
-
-where $X _ { ( t + 1 ) }$ is the new position for the wolf and is calculated as an average of movements towards alpha, beta, and delta. $A _ { 1 } , A _ { 2 }$ , and $A _ { 3 }$ are random coefficients calculated using $A =$ $2 r _ { 2 } a \mathrm { ~ - ~ } a$ . Where $a$ decreases from 2 to 0 over iterations (to transition from exploration to exploitation), and $r _ { 2 }$ is a random value either be 0 or 1. This equation computes the new machine assignment $\left( X _ { ( t + 1 ) } \right)$ for the wolf by averaging the three moves based on the distances to alpha, beta, and delta.

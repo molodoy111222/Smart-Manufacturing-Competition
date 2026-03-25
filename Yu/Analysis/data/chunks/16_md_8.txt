@@ -1,3 +1,0 @@
-# II. RELATED WORK
-
-The following section gives an overview of recent studies in the area of job scheduling models for flexible manufacturing processes and highlights research gaps. In particular, representative metaheuristics, simheuristics and DRL approaches for FJSSP and DRC-FJSSP have been considered.

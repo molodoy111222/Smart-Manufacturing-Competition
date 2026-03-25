@@ -1,8 +1,0 @@
-# 1) GREY WOLF OPTIMIZATION
-
-In this section, we introduce a grey wolf optimization technique to validate the outcomes of the proposed Enhanced GA. This GWO technique, previously utilized in [61], demonstrated promising results in optimizing the makespan time for the job shop scheduling problem. The GWO optimizer is a nature-inspired metaheuristic algorithm that mimics the hunting behavior of grey wolves in a hierarchical group introduced by [70]. It simulates the leadership hierarchy and hunting mechanisms of grey wolves in nature to solve optimization problems. GWO is particularly popular for its simplicity, ease of implementation, and efficiency in finding optimal or near-optimal solutions for complex, multidimensional problems. Grey wolve packs are depending in the hunting process on encircling prey, hunting, attacking prey and the GWO mimics this nature behavior in solving the JSSP.
-
-![](images/cac28ea799144babf7e0894f5328baabf0ac7e88dd87c418adc8f849e173c565.jpg)
-FIGURE 12. Chain of command for grey wolf pack.
-
-In GWO as in nature, wolves are divided into four categories as shown in Fig. 12 based on their objective function value: Alpha $( \alpha )$ is the best solution found so far (leader of the pack), Beta $( \beta )$ is the second-best solution (second in command), Delta (δ) is the third-best solution (subordinate to alpha and beta), and Omega $( \omega )$ are the rest of the population (followers).

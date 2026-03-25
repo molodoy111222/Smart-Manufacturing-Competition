@@ -1,5 +1,0 @@
-# V. CONCLUSION
-
-Aiming at FJSP, this paper proposes a TS reinforcement learning framework based on AC networks. Specifically, TSMDP based on TS action space is established for MS, while the interval insertion method is combined for OS. The model is trained with TSPPO, with dedicated Actor networks for jobs and machines guided by their respective Critic network. Comparative analyses with other algorithms on benchmark datasets demonstrate the effectiveness of the proposed framework. In particular, the approach of directly selecting job, machine actions outperforms algorithms that select actions indirectly through PDRs. Moreover, the use of two Critic networks provides performance improvements over a single Critic, proving the model’s scalability, generalization across different scales, and adaptability to dynamic events. Future research endeavors will explore the application of this framework to address multi-objective FJSP.
-
-#

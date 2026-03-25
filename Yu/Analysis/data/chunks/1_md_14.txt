@@ -1,8 +1,0 @@
-# B. ENERGY SAVING STRATEGY BASED ON RIGHT SHIFT
-
-To further optimize the total energy consumption target, this paper proposes an energy adjustment strategy to improve the quality of all solutions in the Pareto archive. For solutions with a defined machines allocation scheme, the energy consumption for machining and transportation is determined, while the idle energy consumption of machines can be reduced by adjusting the start time of each operation. For each solution, keep the completion time of the last operation on the machine constant (except that if there is only one operation on the machine and its completion time is less than $C _ { m a x , }$ ), and try to move each operation to the right to reduce the idle time without increasing the makespan, and thus reduce the total energy consumption index. The Gantt chart obtained after adding the right-shift operation to Figure 1 is shown in Figure 2, and the two objective functions are $C _ { m a x } = 3 8$ and $T E = 2 0 7 . 6$ .
-
-![](images/5543cae809677084e88ebd447ea6a314c73b8774430ee3b42a0b602945964892.jpg)
-FIGURE 4. Mutation operator.
-
-It can be seen from the comparison between Figure 1 and Figure 2 that, without affecting makespan, $T E$ decreases by 7, reaching $3 . 2 6 \%$ . Specifically, the operations 1 (3), 2 (3) and 4 (3) have shifted to the right.

@@ -1,2 +1,0 @@
-} { l l } { \frac { P M _ { g } ( x , y , z ) } { \sum _ { z = 1 } ^ { K } P M ( x , y , z ) } , \mathrm { ~ i f ~ } x = y } \\ { \frac { P M _ { g } ( x , y , z ) } { \sum _ { x = 1 } ^ { n } \sum _ { y = 1 } ^ { n } P M ( x , y , z ) } , \mathrm { ~ i f ~ } x \not = y . } \end{array} \right. } \end{array}
-$$

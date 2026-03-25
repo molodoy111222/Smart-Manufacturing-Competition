@@ -1,7 +1,0 @@
-. . . , \pi _ { n } ^ { j * } \}$ =is fed into the decoding part as described in Section IV-A. If the $C _ { \mathrm { m a x } } ( \pi ^ { j } | s _ { j } )$ is better than the $C _ { \mathrm { m a x } } ( \pi ^ { j * } | s _ { j } )$ , the probability $p _ { \theta } ( \pi ^ { j } | s _ { j } )$ ) ( )should be increased. Thus, the gradient is further ( )approximated as follows:
-
-$$
-\begin{array} { r l } & { \nabla _ { \theta } J \left( \theta \right) } \\ & { \approx \displaystyle \frac { 1 } { B } \sum _ { j = 1 } ^ { B } \left( C _ { \mathrm { m a x } } \left( \pi ^ { j } | s _ { j } \right) - C _ { \mathrm { m a x } } \left( \pi ^ { j * } | s _ { j } \right) \right) \nabla _ { \theta } \log p _ { \theta } \left( \pi ^ { j } | s _ { j } \right) . } \end{array}
-$$
-
-In summary, by incorporating the knowledge accumulated during the training process through the use of the best solution explored so far, the policy network can better capture the structural characteristics and generate more accurate and efficient solutions without relying on the critic network. This approach alleviates the issue of inaccurate estimation of $b ( s _ { j } )$ .

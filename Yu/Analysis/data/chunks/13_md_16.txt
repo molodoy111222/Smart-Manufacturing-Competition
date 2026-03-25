@@ -1,3 +1,0 @@
-# 5 Conclusion
-
-This paper proposes DAN-Mamba, a hybrid framework combining a Dual Attention Network (DAN) with the Mamba state-space model to tackle Flexible Job Shop Scheduling Problems (FJSPs). The architecture enhances scheduling accuracy and scalability. Experiments on synthetic and real-world datasets show that DAN-Mamba outperforms traditional heuristics and existing DRL methods in makespan reduction, convergence speed, and robustness. It also demonstrates strong generalization and scalability. Future work will explore dynamic scheduling with uncertain processing times and improve real-time performance through model compression and adaptive strategies.

@@ -1,3 +1,0 @@
-# 1) MODE 1: THREE PRODUCTION LINES (LINES 1, 2, 3)
-
-In this operational mode, the factory operates with all three production lines, and the optimization algorithms consider all 21 machines as input. Fig. 15 presents Gantt charts for initial and final solutions for all modes of operation using the enhanced GA, while Fig. 16 presents Gantt charts for initial and final solutions for all modes of operation using GWO. Fig. 15(a) and Fig.16(a) depict the initial solution for mode 1 for GA and GWO with a makespan of 83- and 96-time units respectively, while Fig. 15(b) and Fig. 16(b) illustrate the optimal solution with a makespan of 75-time units.

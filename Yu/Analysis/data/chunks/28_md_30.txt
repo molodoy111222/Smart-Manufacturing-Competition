@@ -1,3 +1,0 @@
-# VI. ABLATION STUDY
-
-In our research, a comprehensive experimental approach was adopted to enhance job shop scheduling. Firstly, Experiments were conducted to determine the optimal combination of GA parameters employed in the proposed SJSS module. Secondly, we conducted experiments to evaluate our DFJJS module, which incorporates multi-strategy techniques. This module was rigorously compared with other state-of-the-art techniques from the literature.

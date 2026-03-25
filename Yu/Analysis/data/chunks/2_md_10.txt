@@ -1,3 +1,0 @@
-# III. METHODOLOGY
-
-A TS reinforcement learning framework is presented to tackle FJSP, as shown in Fig.3, which first establishes the FJSP environment. This framework introduces a TS action space for MS to select {operation, machine}. Then, the comprehensive transition process within the framework is elucidated and the TSPPO training process is outlined.

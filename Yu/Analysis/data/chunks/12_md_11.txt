@@ -1,4 +1,0 @@
-bb { E } } _ { t } [ \operatorname* { m i n } ( r _ { t } ( \theta ) \hat { A } _ { t } , \operatorname { c l i p } ( r _ { t } ( \theta ) , 1 - \epsilon , 1 + \epsilon ) \hat { A } _ { t } ) ] ,
-$$
-
-where $\hat { \boldsymbol A } _ { t }$ is the estimated advantage at time step $t$ (calculated by a generalized advantage estimator [25]), $r _ { t } ( \theta )$ is the likelihood ratio $r _ { t } ( \theta ) = \pi _ { \theta } ( a _ { t } | s _ { t } ) / \pi _ { \theta _ { \mathrm { o l d } } } ( a _ { t } | s _ { t } )$ , and $\epsilon$ is a small positive scalar that limits the update step size. This objective ensures moderate updates of $\theta$ , so that $\pi _ { \theta }$ is not deviating too much from πθold .

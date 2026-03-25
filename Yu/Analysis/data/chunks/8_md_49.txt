@@ -1,8 +1,0 @@
-# D. INITIALIZING THE GWO FOR FJSSP
-
-• A population of candidate solutions is generated to represent schedules for a job scheduling problem. Each solution encompasses all jobs and their respective operations, ensuring coverage of the entire problem space. Each solution is on the form of $[ ( J _ { j } , O _ { j i } , M _ { k } , P _ { j i }$ , $S T _ { j i } , E T _ { j i } ) ]$
-• Machines are randomly selected for each operation from a predefined set of available options.
-• Processing times corresponding to the selected machines are recorded to define the schedule’s feasibility.
-• Diversity in the initial population enhances exploration during the optimization process.
-Placeholder values for operation start and end times are incorporated for later refinement during the scheduling optimization. However, at this stage both are set to zero.
-• This initialization ensures that the generated schedules adhere to machine and operation constraints while maintaining randomness for effective search.

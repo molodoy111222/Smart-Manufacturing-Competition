@@ -1,5 +1,0 @@
-# E. Comparison With Other Learning-Based End-to-End Optimization Framework
-
-At present, several learning-based end-to-end optimization frameworks are proposed to solve the TSP and VRP. Among them, Nazari et al. [8] proposed an improved method that has shown good performance in recent years. It is a representative work for learning end-to-end optimization frameworks to solve COPs. Tables V and VI illustrated the results of the method which is called A1.
-
-Comparing the results of A1 and KRL in Tables II, V, and VI, it can be found that $K R L$ obtains better results on all scales in similar computation time with $G e n = 1$ . The Var values =of the KRL are also better than A1 on all scales. Meanwhile, KRL can continuously improve the quality of the solution by iterative end-to-end generation but A1 cannot. In summary, the effectiveness and robustness of the proposed end-to-end optimization framework are verified. This indicates that KRL is a more competitive learning-based end-to-end optimization framework for solving shop scheduling problems.

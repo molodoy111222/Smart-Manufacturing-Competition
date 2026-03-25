@@ -1,3 +1,0 @@
-# 5 Conclusion
-
-In conclusion, our research presents an innovative scheduling strategy for multi-agent manufacturing systems, incorporating Deep Reinforcement Learning and federated learning for enhanced privacy and efficiency. The strategy’s robustness and adaptability are evidenced by empirical results, showcasing significant performance improvements within the MK benchmark framework. The development of the decision-making module and knowledge transfer mechanism marks a significant advancement in intelligent manufacturing, catering to the dynamic demands of Industry 4.0 and paving the way for future innovations in smart production environments.

@@ -1,7 +1,0 @@
-r objective between $b _ { \pmb \theta _ { v } } \left( s _ { i } \right)$ and the actual $C _ { m a x }$ sampled by the most recent policy. The objective is formulated as:
-
-$$
-L o s s \ ( \pmb \theta _ { v } ) = \frac { 1 } { B } \sum _ { i \ = 1 } ^ { B } \| b _ { \pmb \theta _ { v } } \left( s _ { i } \right) - C _ { m a x } \left( \pi ^ { i } | s _ { i } \right) \| _ { 2 } ^ { 2 }
-$$
-
-The training process is shown in Algorithm 1. First, it initializes the parameters $\pmb { \theta }$ and $\theta _ { v }$ of the PFSPNet and the critic network randomly. Then, the actor-critic method of RL is used to train the PFSPNet. After generating $B$ problems and sampling the processing sequence $\pi ^ { i }$ for each problem, it calculates $\nabla _ { \pmb { \theta } } J ( \pmb { \theta } )$ and $L o s s ( \pmb { \theta } _ { \pmb { v } } )$ πaccording equation (13) and equation J( ) Loss( )(14). Then, the parameters of PFSPNet and critic network are optimized by using Adam optimization algorithm [54].

@@ -1,1 +1,0 @@
-netic algorithm utilizes a partial mapping crossover technique. This technique significantly improves both solution time and quality. Thirdly,in addition to existing literature,which use only uniform, three mutation methods - swap,inverse,and uniform - are utilized,which further enhance the solution quality.

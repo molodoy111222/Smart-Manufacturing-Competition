@@ -1,8 +1,0 @@
-# D. Comparison With the Heuristic
-
-Heuristics can quickly construct scheduling solutions and are often adopted to quickly generate acceptable solutions for largescale scheduling problems. Among them, NEH is a competitive heuristic designed for solving PFSP, which has been regarded as the most effective and commonly used one [5]. Tables V and VI report the results of NEH and $K R L$ with $G e n = 3 2 0 .$ . Fig. 4 shows the curve of $R P D$ and computation time of $K R L$ with the increase of Gen on instance $5 0 \times 5$ . The $\Delta _ { \mathrm { T i m e } }$ represents the time saved Δby KRL when it first obtains a better result than NEH. The $\Delta _ { \mathrm { R P D } }$ Δrepresents the improvement of KRL over NEH when they have the same computation time.
-
-![](images/0e87ea6df978e6ecf8d57f09dfc102e5e531564c37e9a374a1f9c19836b8b30f.jpg)
-Fig. 4. Curve of RPD and computation time of KRL with the increase of Gen on $5 0 \times 5$ .
-
-As shown in Tables V and VI, the KRL can get better results and run faster than NEH on all scales with only $G e n = 3$ . As the Gen increases, the advantages of $K R L$ on $R P D$ =and computation time become more significant for large-scale problems. In Fig. 4, it can be found $K R L$ can save $\Delta _ { \mathrm { T i m e } } \approx 8 0 \mathfrak { s }$ s time and can improve $\Delta _ { \mathrm { R P D } } \approx 0 . 2$ Δ compared with NEH on instance $5 0 \times 5$ . Overall, $K R L$ outperforms NEH in terms of solution quality and computation time. This indicates that $K R L$ is a more promising method to quickly obtain acceptable solutions on large-scale scheduling problems than manual heuristics.

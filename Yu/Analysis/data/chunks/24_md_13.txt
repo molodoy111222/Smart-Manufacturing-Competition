@@ -1,5 +1,0 @@
-in the same manner and $\widetilde { R S } ( j , k )$ means the sum of fuzzy processing times for job $j$ starting from stage $( k + 1 )$ .
-
-The global lower bounds of $T E C$ , indicated as $\widetilde { T E C } \ =$ $( L B _ { T E C } ^ { 1 } , L B _ { T E C } ^ { 2 } , L B _ { T E C } ^ { 3 } )$ can be obtained by assigning each job to the certain machine with minimal energy consumption all over the factories for each stage while no energy consumption during the standby mode is taken into consideration.
-
-Ideally, the end product is delivered accurately and thus the lower bound of delivery accuracy is set as 0. Therefore, the reference point of FDHFSP can be represented as $[ L B _ { M S } ^ { 3 } , L B _ { T E C } ^ { 3 } , \dot { 0 } ]$

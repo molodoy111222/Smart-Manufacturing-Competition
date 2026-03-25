@@ -1,7 +1,0 @@
-chine $U _ { m }$ is in setup state at moment $t$ , 0 otherwise
-
-$\lambda _ { m t } : 1$ if the machine $U _ { m }$ is in idle state at moment $t$ 0 otherwise
-
-$\varphi _ { l k m } : 1$ if the $k { \mathord { - } } t h$ operation of the job $J _ { l }$ is processed on the machine $U _ { m }$ , 0 otherwise
-
-$C _ { m a x }$ : maximum completion time, namely makespan

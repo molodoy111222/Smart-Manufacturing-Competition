@@ -1,3 +1,0 @@
-nd{array}$ 10: end for
-11: $\mathbf { Z } ^ { \prime } = \operatorname { c o n c a t } ( \mathbf { Z } ^ { ( 1 ) } , \mathbf { Z } ^ { ( 2 ) } , . . . , \mathbf { Z } ^ { ( K ) } )$
-12: $\begin{array} { r } { \mathbf { h } _ { \mathcal { G } } = L ( \{ h _ { \nu } ^ { K } : \nu \in V \} ) = 1 / | V | \sum _ { \nu \in V } h _ { \nu } ^ { K } \mathrm { . } } \end{array}$

@@ -1,3 +1,0 @@
-# IV. EXPERIMENTS
-
-We numerically compare the proposed DANIEL algorithm with several baselines including several popular PDRs, the exact method Google OR-Tools,1 a genetic algorithm [26], and the DRL-based method [31] in this section. Both synthetically generated instances as well as popularly used FJSP benchmarks are used to verify its effectiveness in scheduling performance, generalization capability, and computational efficiency.

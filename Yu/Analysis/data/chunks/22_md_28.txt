@@ -1,3 +1,0 @@
-scenarios, respectively.
-
-The above results show that the policies trained by our method have a good ability in generalizing to unseen scenarios. Between the two proposed methods, according to the results in Table III, DRL-PES outperforms DRL-PPO in 7 out of 12 scenarios, especially in cases where machine utilization rates are $90 \%$ and $9 5 \%$ , where DRL-PES has a significant advantage. Meanwhile, when keeping the machine utilization rate and tightness factor constant, Table IV shows that DRL-PES outperforms DRL-PPO in all the four scenarios. Therefore, we can conclude that DRL-PES has a better generalization ability than DRL-PPO, but at the cost of longer training time.

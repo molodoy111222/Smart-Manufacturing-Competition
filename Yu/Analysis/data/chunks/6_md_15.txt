@@ -1,6 +1,0 @@
-# 4.2 Methodology for Agent Monitoring
-
-One disadvantage of learning-based approaches is that the strategy learned cannot be formalized, or only with great effort, which means that the decision-making process remains non-transparent [34]. In the event of deviations in the agent's performance, assessing causes is difficult. One possible cause is a discrepancy between the initial training environment and the current application. As real productions are subject to dynamic changes these deviations must be continuously monitored to assess whether the agent needs to be re-trained. The methodology comprises an evaluation system that quantifies the quality of the decision outcome of an RL agent and derives rules to assess whether retraining is necessary. It is based on existing models (see section 3.2) and resolves the identified shortcoming by evaluating key figures regarding production and logistics as well as methodically relevant key figures on the application of RL algorithms. The four steps of the methodology including a continuous control loop is shown in Figure 3.
-
-![](images/7b248a405f73f4f0cdc9107caf12effb5b096ebeb838d4bc9cb84bcce2210da7.jpg)
-Figure 3: Methodology to evaluate the quality of order release decisions.

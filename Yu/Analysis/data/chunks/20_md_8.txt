@@ -1,3 +1,0 @@
-# III. IMPROVED NSGAII BASED ON NEW DECODING MECHANISM
-
-NSGAII has the advantages of fast running speed and good convergence of solution set, and is widely used to solve multi-objective optimization problems. At the same time, NSGAII also has some problems, such as premature and insufficient diversity, which are more prominent when solving the flexible job-shop scheduling problem with very complex search space.

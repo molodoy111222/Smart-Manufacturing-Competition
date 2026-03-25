@@ -1,8 +1,0 @@
-# D. Using DES to train AI systems
-
-Another potential use of DES-AI is the training of AI systems. Especially in small and medium sized companies, the amount and quality of data for the use of AI methods is lacking or data are completely missing. With a representation of the manufacturing system in a DES model, synthetic training data of required quality and available in sufficient quantity can be generated to train the implemented AI methods (cf. Fig. 5).
-
-![](images/04761d5e552686185417c40f76a49c1e33441248a92bd46e3b2646d0f85db5cd.jpg)
-Fig. 5. DES are used to generate training data for AI systems, allowing them to learn and improve their performance over time.
-
-In one case of the identified papers, a scheduling problem was solved to minimize energy consumption, cost, and lead time in manufacturing [35]. Here, the DES created training data of the manufacturing process for different AI methods (fully connected deep NN, Random Forest (RF), and single hidden layer NN methods). In another case, an allocation problem in the assembly domain was solved by [36] using this approach. In this case, the planning process was supported in that batches of products were allocated to flexible and dedicated assembly lines by a RF algorithm to minimize the cost of production in a certain period.
