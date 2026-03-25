@@ -1,0 +1,22 @@
+{ 0 , \quad } & { d _ { i } \geq T _ { m ^ { \prime } } ( t ) } \end{array} \right.
+$$
+
+The logic is similar to that of Equation (4). Note that if $T _ { m ^ { \prime } } ( t ) \leq T _ { t } ^ { \prime }$ , i.e., $m ^ { \prime }$ is free when $J _ { i }$ joins its queue, then we cannot estimate the possible tardiness because we do not know (1) the subsequent job scheduling decisions on $m ^ { \prime }$ and (2) whether there will be new jobs joining the queue. Hence, we directly set $\Delta T _ { i } ^ { 2 } ( t ) = 0$ in this case. In fact, considering only the certain situations using Equation (6) is already a good approximation of the total tardiness.
+
+Based on the above two parts, we can obtain the estimated tardiness of scheduling $J _ { i }$ at $T _ { t }$ as follows:
+
+$$
+\Delta T ( T _ { t } , J _ { i } ) = \Delta T _ { i } ^ { 1 } ( t ) + \Delta T _ { i } ^ { 2 } ( t ) .
+$$
+
+Note that due to the state refreshing mechanism, multiple jobs could be scheduled in one state transition, denoted as $\boldsymbol { \mathcal { I } } ( s _ { t } , s _ { t + 1 } )$ . Hence we sum the tardiness estimate of all the +1scheduled jobs in this transition as the reward:
+
+$$
+r ( s _ { t } , a _ { t } , s _ { t + 1 } ) = - \sum _ { i \in \mathcal { I } ( s _ { t } , s _ { t + 1 } ) } \Delta T ( T _ { t } , J _ { i } )
+$$
+
+Algorithm 1 Training procedure with PPO
+
+<table><tr><td></td><td>Input: Total training iterations T,batch size B,PPO update</td></tr><tr><td>epochsU,learningrateα 1: for t = 1,2,...,T do 2:</td><td>forb=1,2,...,B do</td></tr><tr><td>3: 4:</td><td>if st not initialized or is terminal then St ←Reset environment;</td></tr><tr><td>5:</td><td>end if</td></tr><tr><td>6:</td><td>Sample action at ~ Te(·|st);</td></tr><tr><td>7:</td><td>Receive reward rt and next state St+1;</td></tr><tr><td>8:</td><td>St←St+1; end for</td></tr><tr><td>9:</td><td>Compute the PPO loss,and optimize the network pa-</td></tr><tr><td>10:</td><td>rameters for U epochs with learning rate α;</td></tr><tr><td></td><td></td></tr><tr><td>11:</td><td>Validate the policy;</td></tr><tr><td>12:end for</td><td></td></tr></table>
+
+Network structure and training algorithm. PPO employs an actor-critic

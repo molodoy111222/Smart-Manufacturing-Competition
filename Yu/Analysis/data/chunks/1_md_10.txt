@@ -1,19 +1,3 @@
-f _ { 1 } d i a g ( { e _ { 1 } } ^ { f _ { 1 } - 1 } ) e _ { 2 } + k _ { 2 } \dot { S } _ { a u } ) } } \\ { { } } & { { = } } & { { S ^ { T } ( - M _ { 0 } { } ^ { - 1 } M T \dot { \eta } - \ddot { \eta } _ { d } + M _ { 0 } { } ^ { - 1 } ( \tau + \tau _ { d } ) } } \\ { { } } & { { } } & { { + k _ { 1 } f _ { 1 } d i a g ( { e _ { 1 } } ^ { f _ { 1 } - 1 } ) e _ { 2 } + k _ { 2 } \dot { S } _ { a u } ) } } \end{array}
-$$
+# III. SOLVING THE GHFSP USING AN IMPROVED MEMETIC ALGORITHM
 
-Uniting equation(19),(20) into (22), it is seen that
-
-$$
-\begin{array} { l } { { \dot { V } _ { 2 } ~ = ~ S ^ { T } ( - ( c _ { 3 } S + c _ { 4 } s i g n ^ { \rho } ( S ) } } \\ { { ~ - z _ { 1 } + M _ { 0 } { } ^ { - 1 } \tau _ { d } ) } } \end{array}
-$$
-
-The error variables used are as follows
-
-$$
-\begin{array} { r l } & { \theta _ { 0 } = z _ { 0 } - e _ { 2 } } \\ & { \theta _ { 1 } = z _ { 1 } - M _ { 0 } ^ { - 1 } \tau _ { d } } \\ & { \theta _ { 2 } = z _ { 2 } - M _ { 0 } ^ { - 1 } \dot { \tau } _ { d } } \\ & { \theta _ { 3 } = z _ { 3 } - M _ { 0 } ^ { - 1 } \ddot { \tau } _ { d } } \end{array}
-$$
-
-Combined with the finite-time DO (18) and (24), the error dynamics of the DO are:
-
-$$
-\begin{array} { r l } & { \dot { \theta } _ { 0 } = - \lambda _ { 0 } L ^ { \frac { 1 } { 4 } } s i g n ^ { \frac { 3 } { 4 } } ( z _ { 0 } - e _ { 2 } ) + z _ { 1 } - { M _ { 0 } } ^ { - 1 } { \tau _ { d } } } \\ & { \quad = - \lambda _ { 0 } L ^ { \frac { 1 } { 4 } } s i g n ^ { \frac { 3 } { 4 } } ( \theta _ { 0 } ) + \theta _ { 1 } } \\ & { \dot { \theta } _ { 1 } = - \lambda _ { 1 } L ^ { \frac { 1 } { 3 } } s i g n ^ { \frac { 2 } { 3 } } ( z _ { 1 } - v _ { 0 } ) + z _ { 2 } - { M _ { 0 } } ^ { - 1 } \dot { \tau } _ { d } } \\ & { \quad = - \lambda _ { 1 } L ^ { \frac { 1 } { 3 } } s i g n ^ { \frac { 3 } { 3 } } ( \theta _ { 1 } - \dot { \theta } _ { 0 } ) + \theta _ { 2 } } \\ & { \dot { \theta } _ { 2 } = - \lambda _ { 2 } L ^ { \frac { 1 } { 2 } } s i g n ^ { \frac { 1 } { 2 } } ( z _ { 2 } - v _ { 1 } ) + z _ { 3 } - { M _ { 0 } } ^ { - 1 } \dot { \tau } _ { d } } \\ & { \quad = - \lambda _ { 2 } L ^ { \frac { 1 } { 2 } } s i g n ^ { \frac { 1 } { 2 } } ( \theta _ { 2 } - \dot { \theta } _ { 1 } ) + \theta _ { 3 } } \\ & { \dot { \theta } _
+Memetic Algorithm (MA) is an algorithm framework that combines evolutionary algorithm with local search. By establishing a balance between global search and local search, MA is widely applied to a variety of multi-objective optimization problems and shows good performance. The global optimization strategy of MA can be selected from a variety of evolutionary algorithms such as genetic algorithm, simulated annealing algorithm, particle swarm optimization algorithm, etc. Among them, genetic algorithm, as a classical intelligent optimization algorithm, can flexibly set evolutionary operators according to problem characteristics and encoding strategies, and has strong search ability. Therefore, for the problems in this paper, we use the evolutionary idea of genetic algorithm to perform global optimization operations. When the current optimal solution cannot be replaced by a better solution within a specified number of generations (denoted as $G _ { , }$ ), the reset mechanism reconstructs the current population: (1) retain the first $40 \%$ of the superior individuals unchanged; (2) randomly generate other $60 \%$ individuals.

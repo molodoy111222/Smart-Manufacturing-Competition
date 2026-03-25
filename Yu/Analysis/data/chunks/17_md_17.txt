@@ -1,0 +1,21 @@
+age, machine embeddings $\nu _ { k } ^ { \prime } \in \mathbb { R } ^ { d }$ are updated by aggregating relevant information, while operation embeddings $\mu _ { i j } ^ { \prime } \in \mathbb { R } ^ { d }$ are updated in the second stage. Details are given as follows.
+
+1) Machine Node Embedding: In $\mathcal { H } _ { t }$ , the neighbors of a machine $M _ { k }$ are a set of operations $\mathcal { N } _ { t } ( M _ { k } )$ , which may have different meanings to $M _ { k }$ . For example, operations that are expected to start sooner might be more important than those which start later. This motivates us to consider graph attention networks (GATs) [39], which automatically learn the importance of different nodes by applying the attention mechanism [30]. For a homogeneous graph, given a node $i$ with feature $x _ { i }$ , the GAT first computes the attention coefficient $e _ { i j }$ (a scalar) between $i$ and each $j$ in its first-order neighborhood $\mathcal { N } ( i )$ (including $i$ itself) as
+
+$$
+e _ { i j } = \mathrm { L e a k y R e L U } ( \mathbf { a } ^ { \top } [ \mathbf { W } x _ { i } | | \mathbf { W } x _ { j } | ) ) .
+$$
+
+In other words, $x _ { i }$ and $x _ { j }$ are processed by a shared linear transformation W first and then concatenated $( | | )$ and fed into a single-layer feedforward neural network with weights a and LeakyReLU activation. Then, the coefficients are normalized across the neighborhood using softmax function
+
+$$
+\alpha _ { i j } = \frac { \exp ( e _ { i j } ) } { \sum _ { q \in N ( i ) } \exp ( e _ { i q } ) } \forall j \in N ( i ) .
+$$
+
+Finally, the GAT aggregates (linearly transformed) features over $\mathcal { N } ( i )$ and applies a nonlinearity $\sigma$ to get the embedding of $i$
+
+$$
+x _ { i } ^ { \prime } = \sigma \left( \sum _ { j \in \mathcal { N } ( i ) } \alpha _ { i j } \mathbf { W } x _ { j } \right) .
+$$
+
+However, the original GAT is for homogeneous graphs only and does not consider arc features. Therefore, it is modified, here, to satisfy the need of this article, which is to calculate the importance of a neighboring operation to a machine. First, it can be observed that for each machine $M _ { k }$ , there is

@@ -1,0 +1,6 @@
+\exp \Big ( \mathrm { M L P } _ { \theta } ( t \| h _ { v } ^ { ( L ) } ) \Big ) } { \sum _ { v \in \mathcal { A } _ { s _ { t } } } \exp \Big ( \mathrm { M L P } _ { \theta } ( t \| h _ { v } ^ { ( L ) } ) \Big ) }
+$$
+
+$$
+V _ { \phi } ( s _ { t } ) = \mathrm { M L P } _ { \phi } \left( t \parallel \sum _ { i \in V } \mathrm { M L P } _ { \phi _ { e } } ( h _ { i } ^ { ( L ) } ) \right) .
+$$

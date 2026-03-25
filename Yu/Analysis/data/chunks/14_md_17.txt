@@ -1,15 +1,1 @@
-1 < 2$ <, $| \tilde { \vartheta } _ { \iota } | ^ { \ell _ { \iota , o } + 1 } / ( \ell _ { \iota , O } + 1 ) > | \tilde { \vartheta } _ { \iota } | - ( \ell _ { \iota , O } ) / ( \ell _ { \iota , O } + 1 )$ < \`ı, <holds. In this case, $\dot { V } _ { \iota , O }$ ϑımeets $\dot { V } _ { \iota , O } = - \kappa _ { \iota , O , 2 } | \tilde { \vartheta } _ { \iota } | ^ { \ell _ { \iota , O } + 1 } | \operatorname { t a n h } ( \tilde { \vartheta } _ { \iota } ) | <$ $\begin{array} { r l r } { - \kappa _ { \iota , O , 2 } \big [ ( \ell _ { \iota , O } + 1 ) | \tilde { \vartheta } _ { \iota } | - \ell _ { \iota , O } \big ] | \operatorname { t a n h } ( \tilde { \vartheta } _ { \iota } ) | } & { { } \quad < } & { - \kappa _ { \iota , O , 2 } ( \ell _ { \iota , O } + \ell _ { \iota , O } ) , } \end{array}$ $1 ) | \tilde { \partial } _ { \iota } | | \operatorname { t a n h } ( \tilde { \vartheta } _ { \iota } ) | + \kappa _ { \iota , O , 2 } \ell _ { \iota , O } < - \kappa _ { \iota , O , 2 } ( \ell _ { \iota , O } + 1 ) | \tilde { \vartheta } _ { \iota } | ( 1 - | \tilde { \vartheta } _ { \iota } | ) +$ $\kappa _ { \iota , O , 2 } \ell _ { \iota , O }$ ϑı κı, , \`ı, < κı, , \`ı, ϑı ϑı. Consequently, through simple mathematical κı, , \`ı,operations, we have
-
-$$
-\dot { V } _ { \iota , O } \leq - \sqrt { 2 } \kappa _ { \iota , O , 2 } ( \ell _ { \iota , O } + 1 ) ( V _ { \iota , O } ) ^ { 1 / 2 } + \kappa _ { \iota , O , 2 } ( 2 \ell _ { \iota , O } + 1 ) .
-$$
-
-Combined with practical finite-time stability theory, this shows the time $T _ { O , 2 }$ for $\tilde { \vartheta } _ { \iota }$ to settle to its residual set near , ϑıthe equilibrium point is finite and is upper bounded by
-
-$$
-T _ { O , 2 } \leq \frac { \sqrt { 2 } \left[ V ( T _ { O , 1 } ) \right] ^ { \frac { 1 } { 2 } } } { \kappa _ { \iota , O , 2 } ( 1 + \ell _ { \iota , O } ) \iota } ,
-$$
-
-where $\iota$ is a constant and satisfies $0 < \iota < 1$ .
-
-ι < ι <Step 3. Taking the first-order derivative of $\vartheta _ { \iota }$ and exploiting (12) yields $\tilde { \tau } _ { \iota , d } ~ = ~ - \kappa _ { \iota , O , 1 } \tilde { \vartheta } _ { \iota }$ . This verifies $\tilde { \tau } _ { \iota , d }$ has
+an example with 8 jobs and $\alpha \ = \ 0 . 5$ α = 0.5Suppose that increasing jobs order of processing time is $[ 6 , 4 , 7 , 2 , 3 , 1 , 8 , 5 ]$ and the sequence $\pi$ obtained by PFSPNet [6,is $[ 5 , 4 , 6 , 7 , 3 , 2 , 8 , 1 ]$ Then, we get $\vartheta = [ 6 , 4 , 7 , 2 ]$ and $\delta \ =$ $[ 5 , 3 , 8 , 1 ]$ 7, 3, 2, 8, 1]. The jobs in $\vartheta$ ϑ = [6, 4, 7, 2] =are order by using LPT and we get [5, 3, 8, 1] . ϑsub-sequence    . Finally, we insert [2, 7, 4, 6] into $\delta$ [2, 7, 4, 6]in turn by the same way as NEHFF and get the final solution $[ 5 , 6 , 4 , 3 , 8 , 7 , 1 , 2 ]$

@@ -1,36 +1,7 @@
-verified that
+998.39</td><td>977.17</td><td>944.34</td><td>974.48</td><td>943.42</td></tr><tr><td>Gap (%)</td><td>106.26%</td><td>105.54%</td><td>35.93%</td><td>104.09%</td><td>1</td><td>-2.13%</td><td>-5.41%</td><td>-2.39%</td><td>-5.51%</td></tr></table>
 
-$$
-( 1 - \alpha _ { i } ) \chi _ { e i } \tau _ { i } = - \frac { \chi _ { e i } g _ { i } ^ { 2 } } { \sqrt { \chi _ { e i } ^ { 2 } g _ { i } ^ { 2 } + \varpi _ { i } ^ { 2 } } } \leq \varpi _ { i } - \chi _ { e i } g _ { i } .
-$$
+Table 3: Comparison of makespan across various methods. Results are averaged over 100 tests after training. The best results are highlighted in bold, and percentages indicate the relative gap compared to the OR-Tools solution.
 
-Indeed, the above inequality holds since
+<table><tr><td>Dataset</td><td></td><td>FIFO</td><td>MOR</td><td>SPT</td><td>MWKR</td><td>OR-Tools</td><td>DAN-G [14]</td><td>DAN-S [14]</td><td>Our-G</td><td>Our-S</td></tr><tr><td rowspan="2">mk</td><td>Cmax</td><td>205.56</td><td>200.36</td><td>237.52</td><td>201.74</td><td>174.2</td><td>183.1</td><td>179.5</td><td>183.1</td><td>179.1</td></tr><tr><td>Gap (%)</td><td>18.00%</td><td>15.02%</td><td>36.35%</td><td>15.81%</td><td>1</td><td>5.11%</td><td>3.04%</td><td>5.11%</td><td>2.81%</td></tr><tr><td rowspan="2">la (rdata)</td><td>Cmax</td><td>1087.12</td><td>1066.725</td><td>1200.41</td><td>1053.1</td><td>935.8</td><td>1048.45</td><td>983.15</td><td>1034.28</td><td>979.05</td></tr><tr><td>Gap (%)</td><td>13.92%</td><td>13.99%</td><td>28.28%</td><td>12.53%</td><td>-</td><td>12.00%</td><td>5.06%</td><td>10.52%</td><td>4.62%</td></tr><tr><td rowspan="2">la (edata)</td><td>Cmax</td><td>1244.92</td><td>1277.07</td><td>1312.84</td><td>1219</td><td>1028.93</td><td>1188.35</td><td>1113</td><td>1184.15</td><td>1111.25</td></tr><tr><td>Gap (%)</td><td>21.00%</td><td>24.12%</td><td>27.60%</td><td>18.47%</td><td>-</td><td>15.49%</td><td>8.17%</td><td>15.09%</td><td>8.00%</td></tr><tr><td rowspan="2">la (vdata)</td><td>Cmax</td><td>982.88</td><td>966</td><td>1082.88</td><td>952</td><td>919.6</td><td>966.03</td><td>932.15</td><td>953.33</td><td>927.85</td></tr><tr><td>Gap(%)</td><td>6.88%</td><td>5.05%</td><td>17.76%</td><td>3.40%</td><td>·</td><td>5.05%</td><td>1.36%</td><td>3.67%</td><td>0.90%</td></tr></table>
 
-$$
-\begin{array} { c } { \displaystyle - \frac { \chi _ { e i } ^ { 2 } g _ { i } ^ { 2 } } { \sqrt { \chi _ { e i } ^ { 2 } g _ { i } ^ { 2 } + \varpi _ { i } ^ { 2 } } } \leq - \frac { ( \chi _ { e i } g _ { i } ) ^ { 2 } } { | \chi _ { e i } g _ { i } | + \varpi _ { i } } } \\ { < - \frac { ( \chi _ { e i } g _ { i } ) ^ { 2 } - \varpi _ { i } ^ { 2 } } { | \chi _ { e i } g _ { i } | + \varpi _ { i } } } \\ { \leq \varpi _ { i } - \chi _ { e i } g _ { i } , } \end{array}
-$$
-
-so we can obtain that
-
-$$
-\begin{array} { r } { \chi _ { e } ^ { T } ( I - K ) \tau \leq 3 \varpi - \chi _ { e } ^ { T } g , } \end{array}
-$$
-
-where $\varpi = m a x \{ \varpi _ { 1 } , \varpi _ { 2 } , \varpi _ { 3 } \}$
-
-By substituting (43) into (39), it follows that
-
-$$
-\begin{array} { r l } & { \dot { V } _ { 2 } \leq - \eta _ { e } ^ { T } C _ { 1 } \eta _ { e } + 3 \varpi + \tau _ { m i n } ^ { T } P \tau _ { m i n } + \tilde { \delta } ^ { T } \dot { \delta } } \\ & { \qquad - \tilde { \delta } ^ { T } K _ { 0 } \tilde { \delta } + \chi _ { e } ^ { T } \tilde { \delta } - \chi _ { e } ^ { T } C _ { n } \chi _ { e } . } \end{array}
-$$
-
-Considering (18) and the following complete square inequalities:
-
-$$
-\begin{array} { c } { { \displaystyle \chi _ { e } ^ { T } \tilde { \delta } \leq \varepsilon _ { 2 } \chi _ { e } ^ { T } \chi _ { e } + \frac { 1 } { 4 \varepsilon _ { 2 } } \tilde { \delta } ^ { T } \tilde { \delta } , } } \\ { { - \chi _ { e } ^ { T } C _ { n } \chi _ { e } \leq - \lambda _ { m i n } ( C _ { n } M ^ { - 1 } ) \chi _ { e } ^ { T } M \chi _ { e } , } } \end{array}
-$$
-
-where $\varepsilon _ { 2 } > 0$ , (44) can be expressed as
-
-$$
-\begin{array} { l } { { \displaystyle \dot { V } _ { 2 } \leq - \eta _ { e } ^ { T } C _ { 1 } \eta _ { e } + 3 \varpi + \tau _ { m i n } ^ { T } P _ { T m i n } } } \\ { { \displaystyle ~ - \chi _ { e } ^ { T } C _ { n } \chi _ { e } + \varepsilon _ {
+• Fig. 5( c) $2 0 \times 5 \times$ DAN-Mamba consistently outperforms the baseline, converging faster and maintaining lower makespan across iterations. • Fig. 5(d) $2 0 \times 1 0$ : DAN-Mamba shows

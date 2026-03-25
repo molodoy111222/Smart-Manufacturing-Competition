@@ -1,0 +1,8 @@
+as the proposed method, so as to verify that a learned policy is indeed better than a handcrafted one. At each decision point, after an operation is selected by a PDR, it is assigned to the corresponding idle machine immediately. This article also compares to Google OR-Tools,2 a powerful constraint programming solver showing strong performance in solving industrial scheduling problems [45]. Since OR-Tools is an exact solver, a time limit of $1 8 0 0 \mathrm { s }$ is set, and the obtained optimal or best solutions are used to evaluate the solution quality of the learned or handcrafted PDRs. For the public benchmarks, this article also compares to the results of the DRL method [34] and two recent genetic algorithms (GAs) in [26] and [27], as well as the best known solutions collected in [43]. For each solution with makespan $C _ { \mathrm { m a x } }$ , its relative gap to the makespan $C _ { \mathrm { m a x } } ^ { B S }$ of the best solution (not necessarily optimal) is calculated as follows:
+
+![](images/2c135b0d6c292525a8c05ea3ecbdf9bf457d221551310f64b815a99799adff91.jpg)
+Fig. 7. Training curve on $1 0 \times 5$ instances.
+
+$$
+\epsilon = \left( C _ { \operatorname* { m a x } } / C _ { \operatorname* { m a x } } ^ { B S } - 1 \right) \times 1 0 0 \% .
+$$

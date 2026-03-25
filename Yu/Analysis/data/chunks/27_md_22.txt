@@ -1,0 +1,10 @@
+01</td></tr></table>
+
+![](images/14d1522d50978da7097fdd078d21af88c6ae3835030dcb918f76d7b74e4082e2.jpg)
+Fig. 4. Training curve on $1 0 \times 1 0$ instances.
+
+TABLE II RESULTS WITH DIFFERENT GAT LAYERS $( L )$
+
+<table><tr><td>Problem size</td><td>L=2</td><td>L=3</td></tr><tr><td>30×20</td><td>2597±83.6</td><td>2647.1 ± 117.6</td></tr><tr><td>50×20</td><td>3516.7± 142.6</td><td>3702.1 ± 151.5</td></tr><tr><td>100×20</td><td>6575.5±225</td><td>6761.4± 255.1</td></tr></table>
+
+The proposed method is implemented by PyTorch, based on the deep graph library1 and the PyTorch Geometric library. Our hardware is a computer with Windows 10 64-bit OS, $3 2 \ \mathrm { G B }$ RAM, Intel Core i7 4.0 GHz CPU, and NVIDIA GeForce GTX TITAN X GPU. The hyperparameters used in this article are summarized in Table I. We apply the grid search technique to small-scale examples to find the hyperparameters.

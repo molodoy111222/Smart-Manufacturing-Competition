@@ -1,7 +1,3 @@
-ontrol with robustness and disturbance rejection performance.
+calculate the running time and energy consumption for each machine in each production line, considering that the production lines of the factory vary in capacity and power, then computes the total energy consumption and presents the results to the decision maker via a dashboard. The dashboard displays, for each mode of operation, the makespan, total energy consumption, and the deadline for all the jobs. To validate the efficiency and accuracy, a case study of a Smart Poultry Feed Planet (SPFP) has been conducted.
 
-Index Terms—Air-water-ground system, integral terminal sliding mode control, extended state observer.
-
-outdoor environments, stabilized position control is essential for quadrotors under wind disturbance [9].
-
-In this paper, backstepping sliding mode control strategies are designed for the UGV and USV [10]. An integral terminal sliding mode controller [11] and a nonlinear extended state observer (NESO) [12] are designed for UAV, incorporating wind disturbances into the mathematical model of the quadrotor. For the UGV, the trajectory tracking control problem of a 4WD sliding-steering wheeled robot is investigated, and an experiment-based kinematic model construction method is proposed [13]. For the water-jet propelled unmanned surface vessel, the six degrees of freedom are reduced to three degrees of freedom by applying the marine maneuvering game (MMG) separation concept to establish the underactuated model [14]. Finally, a simulation model is built in MATLAB to verify the effectiveness of the proposed control approach for the UAV.
+INDEX TERMS Digital twin, job shop scheduling problem, smart manufacturing, genetic algorithm, grey wolf optimization, knowledge graph, energy consumption.

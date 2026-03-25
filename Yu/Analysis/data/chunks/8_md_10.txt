@@ -1,25 +1,9 @@
-# A. Dual closed-loop control of UGV
+n modules that predict the status of the equipment based on real time data collected by sensors in the production system with one global digital twin module that could analyze the data to estimates the production rate, and then a decision can be made whether to reschedule or not.
 
-A dual closed-loop control strategy is proposed for UGV, and in the outer-loop control, a kinematics-based backstepping controller is designed to generate the desired linear and angular velocities through positional and heading angular errors. The output of the outer loop controller is solved by inverse kinematics and input to the sliding mode controller in the inner loop, which outputs the control torque for each motor. Based on kinematic model (5), the error system of UGV is obtained as
+In [55], the authors studied two scenarios in which GA is used to address the flexible job shop scheduling problem, one of the scenarios is adopting the idea of splitting jobs to minimize the makespan and the other scenario considering the jobs without splitting. They used hybrid genetic algorithm which utilizes local search algorithm (LSA) to improve the efficiency and compared results with standard GA. To ensure the consistency between digital twin models and the physical production system, a system degradation model has been proposed and presented in [56] to enhance the prediction accuracy. Authors in [57] employed semantic models to present a unified model that is capable of defining the manufacture capacity, capability, and reconfiguration potential using the power of knowledge graph.
 
-$$
-\left\{ \begin{array} { l l } { \dot { e } _ { x g } = \omega e _ { y g } - v + v _ { r } \cos ( e _ { \theta g } ) } \\ { \dot { e } _ { y g } = - \omega e _ { x g } + v _ { r } \sin ( e _ { \theta g } ) } \\ { \dot { e } _ { \theta g } = \omega _ { r g } - \omega _ { g } } \end{array} \right.
-$$
+The flexible job shops are subject to dynamic events that could happen such as new jobs arrival or machine failure. A dynamic event response strategy was proposed in [58], this strategy uses multi objective optimization model to minimize makespan and total energy consumption using (PSO) optimization method. In [59], authors proposed a shop floor based on a model driven DT architecture. This architecture consists of three elements: the construction of a meta-model, the data modelling and the iteration feedback between the models and the demands. In [60], a DT with synchronization in real time system (DT-SYNC) was proposed. This DT system aims to enable and facilitate planning, scheduling, and execution (PSE) using the status of resources and the information of construction progress.
 
-Based on the error system (13), the kinematic controller is designed as follows
+In [61], a discrete improved grey wolf optimization (DIGWO) scheduling algorithm was proposed, by using a hybrid strategy to improve the quality of the initial population and then use an updating operator and convergence factor to enhance the algorithm search capabilities.
 
-$$
-\eta _ { K g } = \left[ \begin{array} { c c } { v _ { K } } \\ { \omega _ { K } } \end{array} \right] \left[ \begin{array} { c c } { v _ { r } \mathrm { c o s } ( e _ { \theta g } ) + k _ { x } e _ { x g } } \\ { \omega _ { r } + \frac { k _ { y } v _ { r } e _ { y g } } { \sqrt { 1 + e _ { x g } ^ { 2 } + e _ { y g } ^ { 2 } } } + k _ { \theta } \mathrm { s i n } ( e _ { \theta } ) } \end{array} \right]
-$$
-
-where $v _ { r }$ and $\omega _ { r }$ are reference linear velocity and the reference angular velocity, respectively. The inverse kinematic model of the UGV is given as
-
-$$
-\left[ \begin{array} { c } { \omega _ { r } } \\ { \omega _ { l } } \end{array} \right] = \left[ \begin{array} { c c } { \frac { 1 } { r } } & { \frac { \lambda d _ { w } b } { 2 r } } \\ { \frac { 1 } { r } } & { \frac { - \lambda d _ { w } b } { 2 r } } \end{array} \right] \left[ \begin{array} { c } { v _ { g } } \\ { \omega _ { g } } \end{array} \right]
-$$
-
-let desired speed of the left and right side motors be $\omega _ { l K }$ and $\omega _ { r K }$ , the motor speed error system is expressed as
-
-$$
-\left\{ \begin{array} { l l } { e _ { i } = \omega _ { i K } - \omega _ { i } } \\ { \dot { e } _ { i } = \dot { \omega } _ { i K } - \tau _ { i } / I _ { i } } \end{array} \right.
-$$
+Using different optimization algorithms for opt

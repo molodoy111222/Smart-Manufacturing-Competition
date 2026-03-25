@@ -1,19 +1,15 @@
-# B. Position-Tracking Error Dynamics
+d we can transform it into a clear sequence form $\left\{ o _ { 3 1 } , \ o _ { 2 3 } , \ o _ { 1 2 } , \ o _ { 1 3 } , \ o _ { 3 3 } , \ * \right\}$ .
 
-The position tracking errors can be defined in the fixed terrestrial reference as follows:
+Node2vec suggests that a biased random-walk strategy, which explores graphs in the breadth-first or depth-first sampling fashion, can extract the features of two types of similarities, i.e., homophily or structural equivalence, respectively. Herein, we improve node2vec to explore disjunctive graphs. Two parameters, i.e., the return parameter $p$ and the in–out parameter $q$ , are used to guide the exploration. Fig. 3 shows a random walk that has just passed node $t$ and now resides at node $v$ , where it must decide on the next step. The search bias $\alpha _ { p q } ( t , x )$ is the unnormalized probability of taking strategy $S _ { v x }$ (from node $v$ transfer to node $x$ ). If node $x$ corresponds to the previous operation of node $v$ , then $S _ { v x } = \alpha _ { p q } ( t , x ) = 0$ . If node $x$ corresponds to the next operation of node $v$ or $e _ { v x }$ is a disjunctive arc, then
 
-$$
-e _ { \eta } = \eta _ { d } - \eta = { \left[ e _ { x } \atop e _ { y } \right] } = { \left[ \begin{array} { l } { x _ { d } - x } \\ { y _ { d } - y } \\ { \psi _ { d } - \psi } \end{array} \right] }
-$$
+![](images/9141b14b64b933ae3159419b7af54d5f6ea58bb9c5cca2ce33d82509f5c8b64d.jpg)
+Fig. 3. Walk-track generation in disjunctive graph embedding.
 
-The equivalent tracking error is given as follows:
-
-$$
-\eta _ { e } = { \left[ \begin{array} { l } { x _ { e } } \\ { y _ { e } } \\ { \psi _ { e } } \end{array} \right] } = { \left[ \begin{array} { l l l } { \cos \psi } & { \sin \psi } & { 0 } \\ { - \sin \psi } & { \cos \psi } & { 0 } \\ { 0 } & { 0 } & { 1 } \end{array} \right] } { \left[ \begin{array} { l } { e _ { x } } \\ { e _ { y } } \\ { e _ { \psi } } \end{array} \right] } = R ^ { T } ( \psi ) ~ e _ { \eta }
-$$
-
-From Equation (4) and Equation (5), the time derivatives of the equivalent tracking error $\dot { \eta } _ { e }$ can be expressed as follows:
+![](images/6bbfb7d6642cc39b484e8266e3b823df33cd7bfaf4d94820e59e3e3c0814e244.jpg)
+Fig. 4. Use sliding window to generate training samples.
 
 $$
-\left\{ \begin{array} { l l } { \dot { x } _ { e } = r y _ { e } + u _ { d } \cos \psi _ { e } - \nu _ { d } \sin \psi _ { e } - u - \nu _ { c x } \cos \psi - \nu _ { c y } \sin \psi } \\ { \dot { y } _ { e } = - r x _ { e } + u _ { d } \sin \psi _ { e } + \nu _ { d } \cos \psi _ { e } - \nu + \nu _ { c x } \sin \psi - \nu _ { c y } \cos \psi } \\ { \dot { \psi } _ { e } = r _ { d } - r } \end{array} \right.
+S _ { v x } = \alpha _ { p q } ( t , x ) = \left\{ \begin{array} { l l } { \frac { 1 } { p } , } & { \mathrm { i f } \ d _ { t x } = 0 } \\ { 1 , } & { \mathrm { i f } \ d _ { t x } = 1 . } \\ { \frac { 1 } { q } , } & { \mathrm { i f } \ d _ { t x } = 2 } \end{array} \right.
 $$
+
+Here, $d _ { t x }$ denotes the shortest-path distance between nodes $t$ and $x$ . The feature-learning process is based on the skip-gram algorithm [31]. Training samples can be obtained by using a sliding window over the consecutive sequence, as shown in Fig. 4. Finally, stochastic gradient descent is used to optimize the objectives [as shown in (7)] to obtain the node features $x _ { i } ^ { G }$ for each operation. As another crucial factor for the JSSP, the normalized operation processing time $p _ { i }$ constitutes the input $X = \{ x _ { 1 } , . . . , x _ {

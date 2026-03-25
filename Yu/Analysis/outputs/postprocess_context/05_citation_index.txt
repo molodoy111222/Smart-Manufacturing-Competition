@@ -1,0 +1,34 @@
+# Global Citation Index
+
+## Introduction
+
+- [Ref1] source=11.md | title=C. The control objective | chunk_id=11_md_8 | span=(13170,13898)
+- [Ref2] source=11.md | title=III. DESIGN OF DISTRIBUTED CONTAINMENT CONTROL SYSTEM FOR MULTIPLE USVS | chunk_id=11_md_9 | span=(13898,16098)
+- [Ref3] source=14.md | title=V. NEAR-OPTIMAL PATH-FOLLOWING CONTROL WITH FAST LEARNING | chunk_id=14_md_20 | span=(33058,34163)
+- [Ref4] source=7.md | title=B. Formation controller design | chunk_id=7_md_12 | span=(19702,20605)
+- [Ref5] source=14.md | title=Adaptive Dynamic Programming for Optimal Path-Following Control of Uncertain Autonomous Surface Vessels: Theory and Practice | chunk_id=14_md_2 | span=(3800,4532)
+- [Ref7] source=11.md | title=VI. CONCLUSIONS | chunk_id=11_md_20 | span=(31186,31699)
+- [Ref8] source=7.md | title=V. CONCLUSIONS | chunk_id=7_md_26 | span=(40449,40984)
+- [Ref9] source=14.md | title=VIII. CONCLUSION | chunk_id=14_md_50 | span=(85446,86646)
+- [Ref10] source=3.md | title=B. Multi-USV Assembly | chunk_id=3_md_6 | span=(6386,7041)
+
+## Related Work
+
+- [Ref1] source=6.md | title=1Introduction | chunk_id=6_md_1 | span=(1527,3727)
+- [Ref2] source=3.md | title=I. INTRODUCTION | chunk_id=3_md_3 | span=(4974,5348)
+- [Ref3] source=6.md | title=1Introduction | chunk_id=6_md_2 | span=(3427,5627)
+- [Ref4] source=3.md | title=B. Multi-USV Assembly | chunk_id=3_md_6 | span=(6386,7041)
+- [Ref5] source=15.md | title=I. INTRODUCTION | chunk_id=15_md_1 | span=(1846,4046)
+- [Ref6] source=3.md | title=VI. CONCLUSION | chunk_id=3_md_20 | span=(25501,26895)
+- [Ref7] source=3.md | title=I. INTRODUCTION | chunk_id=3_md_2 | span=(3074,5274)
+
+## Multiple Viewpoints
+
+- [Ref1] source=3.md | title=I. INTRODUCTION | chunk_id=3_md_3 | span=(4974,5348)
+- [Ref2] source=6.md | title=1Introduction | chunk_id=6_md_1 | span=(1527,3727)
+- [Ref3] source=6.md | title=1Introduction | chunk_id=6_md_2 | span=(3427,5627)
+- [Ref4] source=3.md | title=VI. CONCLUSION | chunk_id=3_md_20 | span=(25501,26895)
+- [Ref5] source=11.md | title=VI. CONCLUSIONS | chunk_id=11_md_20 | span=(31186,31699)
+- [Ref6] source=8.md | title=I. INTRODUCTION | chunk_id=8_md_2 | span=(3084,5284)
+- [Ref7] source=6.md | title=1Introduction | chunk_id=6_md_3 | span=(5327,5838)
+- [Ref8] source=2.md | title=1 Introduction | chunk_id=2_md_3 | span=(5273,6706)

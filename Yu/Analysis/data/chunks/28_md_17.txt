@@ -1,0 +1,11 @@
+# A. PHASE 1: INITIAL BASELINE SCHEDULE GENERATION(PRE-SCHEDULING STRATEGY)
+
+In the context of pre-scheduling, the underlying assumption is that all machines are currently operational, and the likelihood of them encountering breakdowns is assumed to be zero. GA is used to generate an initial schedule based on the input of machines, jobs, operations, start time and end time. Selection, mutation, and crossover are basic GA operators and have obvious effects on the obtained solutions. We have applied various combinations of each of the operator types for experimentation and parameter selection and selected an optimal combination that produces best results in terms of minimum makespan in our ablation study as described in VI-A. The experimentation shows that by using tournament selection, uniform crossover and simple mutation optimal solution is achieved with minimum makespan.
+
+The pre-scheduling strategy used in [37] is based on adding delays in the baseline schedule to accommodate the schedule slips, which is not an optimized solution. We need to generate stable and robust updated schedule of an optimized solution with minimum makespan. Therefore, the pre-scheduling strategy used in our framework does not add any delays in the baseline schedule. Figure 4 is the screen print from our SJSS tool which is based on our proposed GA model. The tool is very flexible and useful for admin at each shop floor as it has multiple views for keeping track of progress for each operation.
+
+![](images/3791499947e1c30dba9a53e7f9b92df14de85cfb6edbb83e8fdcd5f3b739e686.jpg)
+FIGURE 4. Panel PC Interface of SJSS for MES 4.0.
+
+![](images/8f821238e950c4fc2a3bacf1088ab076dba54e6a251bc92a0ca46968554abe44.jpg)
+FIGURE 5. IoT-enabled shop floor digitization framework.

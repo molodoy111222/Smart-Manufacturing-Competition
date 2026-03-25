@@ -1,3 +1,14 @@
-# 3 Controller Design
+etwork) to approximate the policy function $\pi _ { \boldsymbol { \theta } } \left( \boldsymbol { a } \mid \boldsymbol { s } \right)$ and a Critic network (value network) to approximate the value function.
 
-The controller proposed in this section is designed to solve the trajectory tracking problem of underactuated USVs. The controller design process is mainly divided into two stages. The first stage deals with the desired linear longitudinal and lateral velocities (i.e. $u _ { d }$ and $v _ { d . }$ ) at the kinematic level, In the second stage, control laws are designed for $\tau _ { u }$ and $\tau _ { r }$ to ensure that the velocity of the USV converges to the desired velocity of the first stage within a fixed time.
+The above AC methods are on-policy, but there are also offpolicy approaches such as DDPG, TRPO, and PPO. Off-policy methods treat data collection as a separate task. They typically employ two policies: the behavior policy, which generates data, introduces randomness, and maintains the probability of selecting potentially optimal actions; and the target policy, which takes the samples gathered by the behavior policy and employs policy improvement to enhance its performance.
+
+To accurately estimate the value function, off-policy must be coupled with Importance Sampling, which is the use of samples from one probability distribution to estimate the expectation of a random variable with respect to another probability distribution. The policy $\theta ^ { \prime }$ interacts with the environment to collect data that is used to update the policy $\theta$ , which can be updated multiple times. After several updates, policy $\theta ^ { \prime }$ resumes data sampling. (7) is then transformed as follows:
+
+$$
+J ^ { \theta ^ { \prime } } ( \theta ) = \mathbb { E } _ { \pi _ { \theta ^ { \prime } } } \left[ { \frac { \pi _ { \theta } ( a \mid s ) } { \pi _ { \theta ^ { \prime } } ( a \mid s ) } } A ^ { \pi _ { \theta ^ { \prime } } } ( s , a ) \right]
+$$
+
+An issue arises with Importance Sampling when there is a substantial disparity between $\pi _ { \theta } ( a \mid s )$ and $\pi _ { \theta ^ { \prime } } ( a \ \mid \ s )$ . To mitigate this issue, two variants of the PPO are utilized: PPO-Penalty and PPO-Clip. This paper employs the PPO-Clip version, with the policy optimization function represented as:
+
+$$
+\left. \begin{array} { c }  { J ^ { \theta ^ { \prime } } ( \theta ) = \underset { ( s , a ) } { \mathbb { E } } \left\{ \operatorname* { m i n } \left( \begin{array} { c } { { \mathrm { c l i p } ( r ( \theta ) , 1 - \epsilon , 1 + \epsilon ) \cdot A ^ { \pi _ { \theta _ { k } } } ( s , a ) , } } \\ { { r ( \theta ) \cdot A ^ { \pi _ { \theta _ { k } } } ( s , a ) }

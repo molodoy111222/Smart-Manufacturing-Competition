@@ -1,6 +1,3 @@
-/td></tr></table>
+# 2) QUEUE CLASS
 
-![](images/14f487c1082517e0a0c38bb7dae2feba8c8fba73e7ef56672671d4e148780716.jpg)
-Fig. 7: Y-direction disturbance estimation result
-
-It can be seen from Fig. 6 and Fig. 7 that with the ESO estimates the gust disturbance during the simulation process, the terminal integral SMC overcomes the external disturbance and guarantees the position tracking accuracy and effectiveness in the $\mathbf { X }$ , y directions.
+The queue class is defined by several attributes. These include name, description, position (used for dashboard localization), type (which specifies whether it serves as a container for raw materials or as a carrier from one machine to another), and two additional attributes, ‘from’ and ‘to’, which determine the machines connected by this queue.

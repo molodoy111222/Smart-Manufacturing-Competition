@@ -1,0 +1,5 @@
+# B. A Numerical Example
+
+We examine a numerical example involving 2 factories, 4 jobs, and 3 stages to illustrate the problem in detail.
+
+The considered problem clarified in Section S-V of Supplementary Material. The optimized results are $C _ { m a x } { = 1 8 }$ and $T E C = 3 7 9 . 9$ . Fig. S-2 presents a feasible schedule .along with corresponding power consumption profiles over time.

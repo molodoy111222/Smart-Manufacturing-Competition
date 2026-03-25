@@ -1,0 +1,21 @@
+# B. Population initialization and fitness function
+
+In order to ensure the diversity of the initial population, the random initialization method is used to generate the initial population in this paper.
+
+The fitness function should be in the same direction as the optimization direction, so the fitness function is taken to be the reciprocal of the completion time:
+
+$$
+F _ { i , j } = B _ { i , j } + D _ { i , j } , i = 1 , 2 , \cdots , N ; j = 1 , 2 , \cdots , S
+$$
+
+$$
+\hbar t = \frac { 1 } { C _ { \operatorname* { m a x } } }
+$$
+
+$$
+T _ { s t a r t } ^ { k } \geq 0 , k = 1 , 2 , \cdots , M
+$$
+
+where $i , j ,$ , and $k$ are the job sequence label, the stage sequence label, and the machine sequence label, respectively. $N , S ,$ , and $M$ are the job number, the stage number, and the machine number, respectively. $X _ { i , k }$ is whether job $i$ is processed on machine $k$ , yes is 1, no is $0 , F T _ { i , k }$ is the time when job $i$ finishes processing on machine $k$ . $T _ { i , k }$ is the time required for
+
+where $\mathscr { f l } t$ is the fitness value.

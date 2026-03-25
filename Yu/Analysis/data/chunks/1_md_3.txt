@@ -1,21 +1,3 @@
-# II. DYNAMIC MODE OF UNMANNED SURFACE VEHICLE
+ing problem considering transportation times with the objectives of minimizing the makespan and energy consumption. Jiang et al. [20] proposed an improved decomposition-based multi-objective evolutionary algorithm to solve the green permutation flow shop scheduling problem considering SDST with the optimization objectives of minimizing the makespan and energy consumption. The authors in [21] studied the permutation flow shop scheduling problem aiming at minimizing makespan and total energy consumption. Wei et al. [3] studied the flexible job shop problem with variable machining speeds with the objectives of minimizing the makespan and total energy consumption.
 
-Two coordinate systems are commonly used to describe a vehicle’s motion at sea level: inertial coordinate system and vehicle coordinate system. Vehicles generally have six degrees of freedom when moving at sea, which are pitch, roll, heave, pitch, roll and yaw. For the motion problem of surface vehicles, pitch, roll and heave can be ignored, and only the other three degrees of freedom, namely the horizontal motion, can be studied. In this context, the mathematical model of unmanned surface vehicle motion and dynamics can be presented as follows:
-
-$$
-\left\{ \begin{array} { c } { \dot { \eta } = J v } \\ { M \dot { v } + C v + D v = \tau + \tau _ { w } } \end{array} \right.
-$$
-
-Namely,
-
-$$
-\left[ \begin{array} { c } { \dot { x } } \\ { \dot { y } } \\ { \dot { \psi } } \end{array} \right] = \left[ \begin{array} { c c c } { \cos ( \psi ) } & { - \sin ( \psi ) } & { 0 } \\ { \sin ( \psi ) } & { \cos ( \psi ) } & { 0 } \\ { 0 } & { 0 } & { 1 } \end{array} \right] \left[ \begin{array} { c } { u } \\ { v } \\ { r } \end{array} \right] ,
-$$
-
-and
-
-$$
-\begin{array} { r l } & { \begin{array} { r } { M = \left[ \begin{array} { c c c } { m _ { 1 1 } } & { 0 } & { 0 } \\ { 0 } & { m _ { 2 2 } } & { 0 } \\ { 0 } & { 0 } & { m _ { 3 3 } } \end{array} \right] , } \end{array} } \\ & { \begin{array} { r } { C + D = \left[ \begin{array} { c c c } { D _ { 1 1 } } & { 0 } & { - m _ { 2 2 } v } \\ { 0 } & { D _ { 2 2 } } & { m _ { 1 1 } u } \\ { m _ { 2 2 } v } & { - m _ { 1 1 } u } & { D _ { 3 3 } } \end{array} \right] , } \end{array} } \\ & { \begin{array} { r } { \tau + \tau _ { w } = \left[ \begin{array} { c c c } { \tau _ { u } + \tau _ { w u } } & & \\ { \tau _ { u v } } & \\ { \tau _ { r } + \tau _ { w r } } \end{array} \right] } \end{array} } \end{array}
-$$
-
-where $( x , y )$ is the coordinate shipboard coordinate system (CS) in global CS, $\psi$ is the bow angle of unmanned craft, the angle between the direction of the combined velocity and the axis of the shipboard CS is called the drift angle, and its components are respectively $u$ and $v , r$ is the heading angular velocity, $\eta$ is the coordinate of the origin shipboard
+To sum up, (1) the scheduling studies about energy saving and emission reduction are mainly focused on the areas of flexible flow shop, job shop and permutation flow shop, while there are less relevant studies in HFSP. (2) At present, the research on green scheduling is not enough, and the existing research mainly focuses on the energy consumption during processing periods and idle periods, and lacks in-depth consideration and analysis of the energy consumption during setup periods and transportation periods. However, in most practical industrial environments (e.g., steel manufacturing, semiconductor processing, etc.), the setup times between jobs and the transportation times between stages are key factors affecting productivity and stability, resulting in significant limitations in the practical application of existing results in production management. Therefore, it is necessary to further consider the setup times and transportation times to make the problem more relevant to the production reality, so as to guide the enterprise to fine management. Based on this, this paper investigates the green hybrid flow shop scheduling problem (GHFSP) by considering both sequence-dependent setup times and transportation times. Firstly, the mathematical model is established with the objectives of minimizing the makespan and total energy consumption, then an improved memetic algorithm (IMA) is proposed to solve the problem, and finally the effectiveness of the algorithm is verified based on data experiments.

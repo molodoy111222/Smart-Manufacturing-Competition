@@ -1,0 +1,14 @@
+</td><td>Input: The current population Pop,population size NP; Output: A new population PopNew. Select all the non-dominated solutions from Pop through</td></tr><tr><td>3 4 5 6</td><td>Select the factory fc with the maximum completion time; Select the factory fe with the minimum completion time; Randomly select a job jc from factory fc and remove it; Insert job jc into all possible positions in factory fe;</td></tr><tr><td>7 8 9 10</td><td>for each insertion do Calculate the value of objectives via biased decoding mechanism; end Select the best one as a neighbour;</td></tr></table>
+
+where $o b j _ { p } ^ { 3 } ( g )$ denotes $M S _ { p } ^ { 3 }$ or $T E C _ { p } ^ { 3 }$ of the pth individual in generation $g$ , while $\underline { { o b j _ { p } ^ { 3 } ( g - 1 ) } }$ is obtained from generation $( g - 1 )$ . Since both $\widetilde { M S }$ and $\widetilde { T E C }$ are minimal objectives, $\Delta _ { M S }$ and $\Delta { } _ { T E C }$ are expected to be positive numbers.
+
+By comparing $\operatorname { H V } ( g )$ and $\mathrm { H V } ( g \textrm { -- } 1 )$ , $\Delta _ { M S }$ and $\Delta _ { T E C }$ $\operatorname* { m i n } ( \Delta _ { M S } , \Delta _ { T E C } )$ and 0, a total of eight different combinations can be achieved, including the following.
+
+1) $\mathrm { H V } ( g ) \leq \mathrm { H V } ( g - 1 )$ , $\Delta _ { M S } \leq \Delta _ { T E C }$ , $\Delta _ { M S } < 0$ .
+2) $\mathrm { H V } ( g ) \leq \mathrm { H V } ( g - 1 )$ , $0 \leq \Delta _ { M S } \leq \Delta _ { T E C } .$ .
+3) $\mathrm { H V } ( g ) \leq \mathrm { H V } ( g - 1 )$ , $\Delta _ { M S } > \Delta _ { T E C }$ , 	TEC < 0.
+4) $\mathrm { H V } ( g ) \leq \mathrm { H V } ( g - 1 )$ , $\Delta _ { M S } > \Delta _ { T E C } \geq 0$ .
+5) $\mathrm { H V } ( g ) > \mathrm { H V } ( g - 1 )$ , $\Delta _ { M S } \leq \Delta _ { T E C }$ , $\Delta _ { M S } < 0$ .
+6) $\mathrm { H V } ( g ) > \mathrm { H V } ( g - 1 )$ , $0 \leq \Delta _ { M S } \leq \Delta _ { T E C }$ .
+7) $\mathrm { H V } ( g ) > \mathrm { H V } ( g - 1 )$ , $\Delta _ { M S } > \Delta _ { T E C }$ , $\Delta _ { T E C } < 0$ .
+8) $\mathrm { H V } ( g ) > \mathrm { H V } ( g - 1 )$ , $\Delta _ { M S } > \Delta _

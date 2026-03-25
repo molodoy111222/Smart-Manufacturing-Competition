@@ -1,31 +1,3 @@
-# A. Disturbance observer design
+ks trained via RL allows adaptation to intricate production scenarios, facilitating the generation of appropriate scheduling strategies. To address model-free scheduling problems, two primary approaches exist: policy-based and value-based methods [35]. Han and Yang [26] proposed a DRL framework, where heuristic algorithms or allocation rules serve as candidate behaviors for scheduling decisions, learning scheduling strategies based on current production states to solve JSSP. However, this approach using deep $Q$ networks only approximates the optimal action-value function and cannot directly optimize scheduling strategies. Hence, policy-based proximal policy optimization (PPO) algorithms have gained widespread application. PPO employs constrained policy updates, such as clipping or Kullback-Leibler (KL) divergence penalties, to ensure learning stability while maintaining optimization efficiency. By balancing exploration and exploitation, PPO adapts effectively to dynamic environments like fuzzy JSSP. Additionally, its robust handling of high-dimensional discrete action spaces makes it particularly suitable for complex scheduling problems, allowing it to generalize well across instances of varying scales and deliver consistent global optimization results. Wang et al. [27], [36], Luo et al. [37], and Yuan et al. [38] utilized PPO algorithms suitable for discrete action spaces to directly select operations, confirming the superiority in solving JSSP. Nonetheless, these methods have yet to integrate more advanced deep networks into the actor–critic model of the PPO algorithm to further enhance its performance.
 
-In this section, a disturbance observer is introduced to estimate unknown environmental disturbances. The detailed design of the disturbance observer for the USV is as follows:
-
-$$
-\begin{array} { l } { \displaystyle \int \hat { d } _ { u } = \beta _ { u } + K _ { u 0 } M _ { u } \nu _ { u } } \\ { \displaystyle \dot { \beta } _ { u } = - K _ { u 0 } \beta _ { u } - K _ { u 0 } G _ { u } } \end{array}
-$$
-
-where the vector $\hat { d } _ { u } ~ = ~ \left[ \hat { d } _ { u 1 } , \hat { d } _ { u 2 } , \hat { d } _ { u 3 } \right] ^ { T } ~ \in ~ \mathbb { R } ^ { 3 }$ represents the estimated disturbance values derived from the observer. Additionally, $K _ { u 0 } \in \mathbb { R } ^ { 3 \times 3 }$ denotes a diagonal matrix that is uniformly positive definite and must be appropriately configured.
-
-In (7), $G _ { u }$ is defined as:
-
-$$
-G _ { u } = - C ( \nu _ { u } ) \nu _ { u } - D ( \nu _ { u } ) \nu _ { u } + \tau _ { u } + K _ { u 0 } M _ { u } \nu _ { u } .
-$$
-
-Similarly, the design of the disturbance observer for the AUV is as follows:
-
-$$
-\begin{array} { l } { { \displaystyle \int \hat { d } _ { a } = \beta _ { a } + K _ { a 0 } M _ { a } \nu _ { a } } } \\ { { \displaystyle \dot { \beta } _ { a } = - K _ { a 0 } \beta _ { a } - K _ { a 0 } G _ { a } } } \end{array}
-$$
-
-where the vector $\begin{array} { r } { \hat { d } _ { a } = \left[ \hat { d } _ { a 1 } , \hat { d } _ { a 2 } , \hat { d } _ { a 3 } , \hat { d } _ { a 4 } \right] ^ { T } \in \mathbb { R } ^ { 4 } } \\ { . } \end{array}$ represents the estimated disturbance values derived from the observer. Additionally, $K _ { a 0 } \in \mathbb { R } ^ { 4 \times 4 }$ denotes a diagonal matrix that is uniformly positive definite and must be appropriately configured.
-
-In (9), $G _ { a }$ is defined as:
-
-$$
-G _ { a } = - C ( \nu _ { a } ) \nu _ { a } - D ( \nu _ { a } ) \nu _ { a } - g ( \eta _ { a } ) + \tau _ { a } + K _ { a 0 } M _ { a } \nu _ { a } .
-$$
-
-Choosing suitable parameters can improve the robustness of the disturbance observer. A detailed proof can be found in [10].
+To enhance model generalization and address performance issues in large-scale fuzzy JSSP, this article proposes the GT-PPO algorithm framework. This method builds on the PPO algorithm, considering the complexity and real-time changes in production states during scheduling, as well as the strong precedence and long-range dependencies between different operations within the same job. By combining the superior feature extraction capabilities of the GT with the PPO, the framework improves the PPO’s ability to extract relevant features. Consequently, this framewor

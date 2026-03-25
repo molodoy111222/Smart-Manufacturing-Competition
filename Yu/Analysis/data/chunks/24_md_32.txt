@@ -1,0 +1,11 @@
+# B. Parameter Setting
+
+Four important parameters are included in the proposed 3-D-EDA/RL: 1) weight factor in updating the probability matrix $( \beta ) ; 2 )$ learning rate in $Q$ -learning $( \alpha ) ; 3 )$ deteriorating factor in $Q$ -learning $( \gamma )$ ; and 4) probability of exploration in $\epsilon$ -greedy selection strategy $( \epsilon )$ . The design of experiments (DOE) [54] is employed to investigate the effects of these parameters on 3D-EDA/RL and determine the most effective combination.
+
+TABLE I ORTHOGONAL ARRAYS AND HVS
+
+<table><tr><td rowspan="3">Experiment Number</td><td colspan="4">Factor Level</td><td rowspan="3">HV</td></tr><tr><td>β</td><td>α</td><td>Y</td><td>E</td></tr><tr><td>1</td><td>1</td><td>1</td><td>1</td><td>1</td><td>0.8549</td></tr><tr><td>2</td><td>1</td><td>2</td><td>2</td><td>2</td><td>0.8523</td></tr><tr><td>3</td><td>1</td><td>3</td><td>3</td><td>3</td><td>0.8553</td></tr><tr><td>4</td><td>1</td><td>4</td><td>4</td><td>4</td><td>0.8535</td></tr><tr><td>5</td><td>2</td><td>1</td><td>2</td><td>3</td><td>0.8523</td></tr><tr><td>6</td><td>2</td><td>2</td><td>1</td><td>4</td><td>0.8546</td></tr><tr><td>7</td><td>2</td><td>3</td><td>4</td><td>1</td><td>0.8537</td></tr><tr><td>8</td><td>2</td><td>4</td><td>3</td><td>2</td><td>0.8547</td></tr><tr><td>9</td><td>3</td><td>1</td><td>3</td><td>4</td><td>0.8573</td></tr><tr><td>10</td><td>3</td><td>2</td><td>4</td><td>3</td><td>0.8532</td></tr><tr><td>11</td><td>3</td><td>3</td><td>1</td><td>2</td><td>0.8538</td></tr><tr><td>12</td><td>3</td><td>4</td><td>2</td><td>1</td><td>0.8553</td></tr><tr><td>13</td><td>4</td><td>1</td><td>4</td><td>2</td><td>0.8594</td></tr><tr><td>14</td><td>4</td><td>2</td><td>3</td><td>1</td><td>0.8588</td></tr><tr><td>15</td><td>4</td><td>3</td><td>2</td><td>4</td><td>0.8590</td></tr><tr><td>16</td><td>4</td><td>4</td><td>1</td><td>3</td><td>0.8600</td></tr></table>
+
+TABLE II AVERAGE HVS AND THE RANK OF PARAMETERS
+
+<table><tr><td>Level</td><td>β</td><td>α</td><td>Y</td><td>E</td></tr><tr><td>1</td><td>0.8540</td><td>0.8560</td><td>0.8558</td><td>0.8557</td></tr><tr><td>2</td><td>0.8538</td><td>0.8547</td><td>0.8547</td><td>0.8551</td></tr><tr><td>3</td><t

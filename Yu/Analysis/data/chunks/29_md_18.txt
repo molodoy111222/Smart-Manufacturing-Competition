@@ -1,0 +1,11 @@
+# A. THE PROBLEM OF FEATURE REDUNDANCY
+
+The model we propose is designed to aid agents in identifying the features related to jobs that require scheduling at the current moment, prioritizing the processing of this information to accelerate the convergence speed and decision-making efficiency of the agents. The scheduling environment includes information about jobs, operations, and machines. Some networks are capable of addressing scheduling problems for smaller-scale instances but fail when applied to largerscale instances. The crux of the issue lies in the exponential growth of information in larger-scale instances. Specifically, when scheduling a process $O _ { i , j }$ , the agent seeks to obtain features related to $O _ { i , j }$ and its associated machines $\mathcal { N } \left( O _ { i , j } \right)$ . While the agent is capable of filtering out some redundant information in smaller-scale instances, the sheer volume of information requiring attention in larger-scale instances becomes overwhelmingly large, resulting in substantially extended training durations.
+
+![](images/931f5b19a9d65ed67f4f3476d13d67a3cfe9f637077344e9aaf752f1cebb372a.jpg)
+FIGURE 3. Overall network architecture: The disjunctive graph is fed into the graph neural network to obtain feature vectors between nodes and between nodes and edges. These vectors are then passed into the GGCT module, which extracts relevant information. The resulting information vector is used as the state input for the Actor and Critic networks, and the optimal scheduling strategy for that state is obtained.
+
+Unfortunately, even with significantly increased training time, the agent’s performance does not improve significantly. This is because the large number of feature updates not only increases computational costs and time, but also leads to the overshadowing of relevant features by redundant feature updates. Consequently, the agent may make inappropriate decisions due to incorrect judgments about the current scheduling environment. This can be mathematically expressed as shown in Equation 5.
+
+$$
+{ \frac { \partial f } { \partial x _ { i } } } = { \frac { \partial f } { \partial x _ { 1 } } } \cdot { \frac { \par

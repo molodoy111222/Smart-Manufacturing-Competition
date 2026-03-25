@@ -1,27 +1,7 @@
-# IV. SIMULATION ANALYSIS
-
-Upon completion of the control strategy design, experiments and simulations are imperative to validate its efficacy. These enable us to observe the dynamic characteristics of the system, assess whether the control strategy facilitates rapid and accurate convergence to the equilibrium point, and evaluate the robustness and resilience of the system against disturbances and jamming.
-
-To validate the backstepping sliding mode trajectory tracking control strategy put forth in this study, the algorithm was subjected to verification using Matlab. The pertinent initial states for the Unmanned Surface Vehicle (USV) are as follows: $\left[ u , \nu , r \right] ^ { T } = \left[ 0 m / s , 0 m / s , 0 r a d / s \right] ^ { T }$ , $\left[ \boldsymbol { x } , \boldsymbol { y } , \psi \right] ^ { T } = \left[ 0 m , 0 . 2 m , 0 r a d \right] ^ { T } .$
-
-In this experiment, white noise is introduced to simulate the external environmental disturbance of the water surface, and the traditional backstepping sliding mode control strategy is selected for comparison.
-
-The parameters of the observer are:
+. . . , \pi _ { n } ^ { j * } \}$ =is fed into the decoding part as described in Section IV-A. If the $C _ { \mathrm { m a x } } ( \pi ^ { j } | s _ { j } )$ is better than the $C _ { \mathrm { m a x } } ( \pi ^ { j * } | s _ { j } )$ , the probability $p _ { \theta } ( \pi ^ { j } | s _ { j } )$ ) ( )should be increased. Thus, the gradient is further ( )approximated as follows:
 
 $$
-K _ { o 1 } = K _ { o 2 } = \left[ \begin{array} { c c c } { { 3 0 } } & { { 0 } } & { { 0 } } \\ { { 0 } } & { { 3 0 } } & { { 0 } } \\ { { 0 } } & { { 0 } } & { { 3 0 } } \end{array} \right] , \alpha _ { 1 d } = 0 . 0 5 , \alpha _ { 2 d } = 6 .
+\begin{array} { r l } & { \nabla _ { \theta } J \left( \theta \right) } \\ & { \approx \displaystyle \frac { 1 } { B } \sum _ { j = 1 } ^ { B } \left( C _ { \mathrm { m a x } } \left( \pi ^ { j } | s _ { j } \right) - C _ { \mathrm { m a x } } \left( \pi ^ { j * } | s _ { j } \right) \right) \nabla _ { \theta } \log p _ { \theta } \left( \pi ^ { j } | s _ { j } \right) . } \end{array}
 $$
 
-The controller parameters are:
-
-$$
-K _ { 1 } = \left[ \begin{array} { c c } { { 0 . 1 } } & { { 0 } } \\ { { 0 } } & { { 0 . 1 } } \end{array} \right] , k _ { 2 } = 0 . 2 \ , k _ { 3 } = k _ { 4 } = 4 \ , k _ { 5 } = 1 0 \ ,
-$$
-
-$$
-\Delta = 0 . 4 , l _ { h } = 0 . 1 , k _ { u } = 3 3 , k _ { r } = 3 2 .
-$$
-
-The simulation outcomes, depicted in the adjoining figure, illustrate that the backstepping sliding mode control method devised in this study effectively facilitates precise trajectory tracking for the Unmanned Surface Vehicle (USV) even amidst unknown environmental disturbances.
-
-Through data analysis of the following figure, the following results can be obtained. The time taken for the tracking error to be reduced in the improved method presented in this article is 1.71s, representing a $7 0 . 8 7 \%$ reduc
+In summary, by incorporating the knowledge accumulated during the training process through the use of the best solution explored so far, the policy network can better capture the structural characteristics and generate more accurate and efficient solutions without relying on the critic network. This approach alleviates the issue of inaccurate estimation of $b ( s _ { j } )$ .

@@ -1,29 +1,3 @@
-{ i j } = ( i , j ) \in E$ denotes the direction of information transfer from the USV $v _ { i }$ to the USV $v _ { j }$ ; $\pmb { A } = [ a _ { i j } ] \in \mathbf { R } ^ { N \times N }$ is a weighted adjacency matrix, where each element $a _ { i j }$ denotes the weight of the communication connection between the $v _ { i }$ and the $v _ { j }$ . The Laplace matrix $\pmb { L }$ is defined to describe the connectivity of the network, where each element has the following form:
+# 4 Experimental
 
-$$
-l _ { i j } = \left\{ \begin{array} { l l } { \sum _ { i = 1 } ^ { N } a _ { i j } , } & { i = j } \\ { - a _ { i j } , } & { i \neq j } \end{array} \right.
-$$
-
-In the multi-USV system $G = ( V , E , A )$ , it is assumed that the state of each USV can be obtained using a 1-order dynamic model as follows:
-
-$$
-{ \dot { s _ { i } } } = y _ { i } , i \in V
-$$
-
-where $s _ { i }$ denotes the state of the USV $v _ { i } ; y _ { i }$ denotes the control input to the model.
-
-To achieve consensus of state, the control input $y _ { i }$ is given by the following form:
-
-$$
-y _ { i } = - \sum _ { j = 1 } ^ { N } a _ { i j } ( s _ { i } - s _ { j } ) , i \in V
-$$
-
-In this paper, assuming that all USVs start sailing at moment $t ~ = ~ 0$ , the estimated time of arrival $\tau _ { i }$ for the USV $v _ { i }$ at moment $t$ can be defined as follows:
-
-$$
-\tau _ { i } = t + \frac { l _ { i } } { u _ { i } }
-$$
-
-where $l _ { i }$ is the length of the remaining path. Thus $l _ { i }$ denotes the remaining path length of the USV $v _ { i }$ , it is possible to obtain $i _ { i } = - u _ { i }$ . From (13) and (17), it follows that:
-
-where $u _ { i } ^ { d }$ is the desired speed of the USV. By bringing the obtained speed into each USV, the problem of simultaneous assembly of multi-USV can be solved.
+In this research, the classic MK1-10 benchmark cases were utilized for testing, encompassing various scales of flexible scheduling problems. All job processes in these cases were associated with specific processing times. We employed the MK01, MK05, and MK10 instances for training a multi-agent scheduling framework, while the remaining cases were reserved for testing purposes. All experiments were conducted on a device equipped with a 36-core $3 . 0 0 \mathrm { G H z }$ Intel Core i9 CPU and an NVIDIA RTX A6000 GPU.

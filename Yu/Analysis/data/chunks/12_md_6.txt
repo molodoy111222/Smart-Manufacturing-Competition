@@ -1,27 +1,17 @@
-# 2.2 Gaussian Process Regression Model
+idering the given conflicting objectives and further constraints, we assume that the problem is complex and that traditional algorithms are unlikely to solve it within an acceptable runtime.
 
-Gaussian Process Regression (GPR) fits a corresponding Gaussian process using a finite set of high-dimensional data to predict function values for any random variable. It is a typical nonparametric probabilistic model. A Gaussian process is a collection of random variables, any finite number of which have a joint Gaussian distribution. The Gaussian process is completely characterized by its mean function and covariance function. The mean function $m ( x )$ and covariance function $k ( x , x ^ { \prime } )$ for a given process $f ( x )$ are defined as follows:
+The problem consists of the following parameters:
 
-$$
-\overset { \quad } { \left\{ \begin{array} { l } { m ( x ) = E [ f ( x ) ] } \\ { k ( x , x ^ { \prime } ) = E [ \bigl ( f ( x ) - m ( x ) \bigr ) \bigl ( f ( x ^ { \prime } ) - m ( x ^ { \prime } ) \bigr ) ] } \end{array} \right. }
-$$
+TABLE 2. MIP constants.
 
-The Gaussian process can then be represented as:
+<table><tr><td>Parameter</td><td>Description</td></tr><tr><td>J</td><td>Set of job indices J={1,.,n}</td></tr><tr><td>K</td><td>Set of station indices K= {1,.,5},where k =1is the PAS and k &gt;1isa FAS (see Figure 5)</td></tr><tr><td>Sk</td><td>Set of work shifts of a station k containing shift triples (s1,s2,s3).s1 is the unique shift identifier,s2 is the shift begin timestamp and s3 is the shift end timestamp,</td></tr><tr><td>Smax∈N</td><td>S2,s3 ∈ N(seconds). Latest possible timestamp (in seconds) from all work shifts</td></tr><tr><td>0</td><td>Set of all SFP types</td></tr><tr><td>Ti</td><td>SFP type of job i</td></tr><tr><td>bmax∈N</td><td>Maximumnumberof SFPinthe central buffer</td></tr><tr><td>bT,o∈N</td><td>Initial amount per type T in the central buffer</td></tr><tr><td>Pi,k∈R+</td><td>Processing time of job i on station k</td></tr><tr><td>qT,T&#x27;∈R+</td><td>Sequence-dependent setup effort at station k = 1,when</td></tr><tr><td>mi,k∈{0,1}</td><td>type T directly precedes type T&#x27; 1, if job i is assigned to FAS k</td></tr><tr><td>ri,j∈{0,1}</td><td>1,if job j can be released on the FAS after jobi has been completed</td></tr></table>
 
-$$
-{ \bar { f ( x ) } } { \sim } g p ( m ( x ) , k ( x , \bar { x ^ { \prime } } ) )
-$$
+The following variables are required to solve the MIP:
 
-There are many kinds of common covariance functions, such as the squared exponential covariance function, rational quadratic covariance function, Matern covariance function, neural network covariance function, linear covariance function, and periodic covariance function.
+TABLE 3. MIP variables.
 
-The squared exponential (SE) covariance function is selected in this paper, which is given by,
+<table><tr><td>Variable</td><td>Description</td></tr><tr><td>αi,k∈R+</td><td>Start time of a job i on the assigned station k</td></tr><tr><td>βi∈{0,1}</td><td>1,if the SFP of job i is directly assigned from the initial buffer content(→→ the PAS is skipped and the FAS can</td></tr><tr><td>Yi,s∈{0,1}</td><td>start immediately). 1, if job i is realized in shift s.</td></tr></table>
 
-$$
-\begin{array} { r } { k _ { S E } \big ( x _ { i } , \dot { x } _ { j } \big ) = \sigma _ { f } ^ { 2 } \exp { ( - \frac { 1 } { 2 l ^ { 2 } } \| \ x _ { i } - x _ { j } \ \| ^ { 2 } ) } } \end{array}
-$$
+The following auxiliary definitions allow a better modeling of the constraints: $\zeta$ is a binary value, which determines if a job $i$ precedes job $j$ on station $k$ if the completion time of $i$ is lower or equal the start time of $j ,$ .
 
-, where $\sigma _ { f } ^ { 2 }$ is the signal variance that adjusts the value of the covariance function. $x _ { i } \ , x _ { j }$ are two arbitrary input points, $\mathbf { \xi } , \mathbf { \xi } \vert$ is called the characteristic length-scale.
-
-Assuming that the regression function derived from the training sample set $X$ is $f$ , and the regression function from the test sample set $X _ { * }$ is $f _ { * }$ , the joint Gaussian distribution of $f$ and $f _ { * }$ can be expressed as:
-
-In the equation, $k ( X , X ) , \quad k ( X , X _ { * } )$ $k ( X _ { * } , X ) , \ k ( X _ { * } , X _ { * } )$ represent the covariance
+$\zeta _ { i , j , k }$ 1, if both jobs are assigned to

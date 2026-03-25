@@ -1,29 +1,34 @@
-j = 1 } ^ { 3 } \textit { \textbf { c } } _ { i j } \cdot \textit { \textbf { \textit { v } } _ { c \textit { j } } } + \sum _ { j = 1 } ^ { 3 } \textit { \textbf { d } } _ { i j } . \textit { \textbf { \textit { v } } _ { c \textit { j } } }
-$$
+# E. Deep Reinforcement Learning Training Strategy
 
-The dynamic behavior of the closed loop system is given by:
-
-$$
-M \ \dot { e } _ { \upsilon } + C \ e _ { \upsilon } + K \ e _ { \upsilon } = \ \tilde { \tau } _ { d } - Y ( \upsilon , \upsilon _ { c } , \dot { \upsilon } _ { c } ) \ \tilde { \Theta }
-$$
-
-Where $\tilde { \Theta } = \Theta - \hat { \Theta }$ defines the parameter estimation error and $\tilde { \tau } _ { d } = \tau _ { d } - \hat { \tau } _ { d }$ represents the errors in the estimation of the external disturbances forces.
-
-To prove the stability of the proposed dynamic control law Eq. (27), we will choose the Lyapunov candidate function $V$ :
+Herein, the DGERD transformer is trained by the policy gradient approach. The agent is expected to generate solutions with smaller $C _ { \mathrm { m a x } }$ ; so the reward is set to $- C _ { \mathrm { m a x } }$ and the loss function is defined as ${ \mathcal { L } } ( \theta | X ) = - { \mathrm { R e w a r d } } = C _ { \mathrm { m a x } }$ . The model is optimized using stochastic gradient descent
 
 $$
-{ \boldsymbol { V } } = { \frac { 1 } { 2 } } { \boldsymbol { e } } _ { \upsilon } ^ { \ T } { \boldsymbol { M } } \ { \boldsymbol { e } } _ { \upsilon } + { \frac { 1 } { 2 } } { \tilde { \boldsymbol { p } } } ^ { T } \ \Gamma \ { \boldsymbol { \tilde { p } } } + { \frac { 1 } { 2 } } \ { \tilde { \tau } } _ { d } ^ { T } \ K _ { d } \ { \boldsymbol { \tilde { \tau } } } _ { d }
+\nabla \mathcal { L } \left( \theta | X \right) = \left( C _ { \mathrm { m a x } } - b _ { e } \right) \nabla \log p _ { \theta } \left( \pi | X \right) .
 $$
 
-Where $K _ { d }$ and $\Gamma$ are diagonal positive definite matrices.
-
-The time derivative of Eq. (28) is computed as:
+Considering that different JSSP instances have different levels of difficulty, we use a baseline $b _ { e }$ to correct this deviation. This ensures that our model gets a reasonable punishment rather than a small reward when $C _ { \mathrm { m a x } }$ is not ideal. $b _ { e }$ is initialized to $C _ { \mathrm { m a x } }$ at the first epoch and updated by moving average with decay $\beta$ in subsequent epochs
 
 $$
-\dot { V } = e _ { \upsilon } ^ { \ T } M \ \dot { e } _ { \upsilon } + \frac { 1 } { 2 } e _ { \upsilon } ^ { T } \dot { M } \ e _ { \upsilon } + \tilde { \Theta } ^ { T } \ \Gamma \ \dot { \tilde { \Theta } } + \tilde { \tau } _ { d } ^ { T } \ K _ { d } \ \dot { \tilde { \tau } _ { d } }
+b _ { e } = \left\{ \begin{array} { l l } { C _ { \operatorname* { m a x } } , } & { \mathrm { i f ~ } e = 1 } \\ { \beta b _ { e - 1 } + ( 1 - \beta ) C _ { \operatorname* { m a x } } , } & { \mathrm { i f ~ } e > 1 } \end{array} . \right.
 $$
 
-By using the fact that the matrices $K _ { d }$ and $\Gamma$ are diagonal, it is easy to prove ${ \tilde { \tau } _ { d } } ^ { T } K _ { d } \dot { \tilde { \tau } } _ { d } = \dot { \tilde { \tau } } _ { d } ^ { T } K _ { d } \tilde { \tau } _ { d } = K _ { d } \dot { \tilde { \tau } } _ { d } ^ { T } \tilde { \tau } _ { d }$ and $\tilde { \Theta } ^ { T } \ \Gamma \ \dot { \tilde { \Theta } } = \dot { \tilde { \Theta } } ^ { T } \ \Gamma \ \tilde { \Theta }$ , Then $\dot { V }$ can be expressed as:
+The complete process of training the DGERD transformer by reinforcement learning is shown in Algorithm 1.
 
-$$
-\dot { V } =
+Input: Number of epochs $E$ , number of operations $T$ ,
+decay $\beta$
+Output: $\theta$
+1: Init $\theta$
+2: $s \gets$ GenerateInstance
+3: $G $ DisjunctiveGraph(s)
+4: for $e = 1  E$ do
+5: Init $\pi \gets$ Empty
+6: Init $\pi _ { 0 }  { \mathrm { < S t a r t > } }$
+7: $X $ GraphEmbedding $( G , s )$
+8: Z ← Encode(X)
+9: Z¯ ← mean(Z)
+10: for $t = 1  T$ do
+11: $\begin{array} { r l } & { z _ { t } \gets \mathrm { S e l e c t N o d e } ( \pi _ { t - 1 } ) } \\ & { \mathcal { C } _ { t } \gets \mathrm { C o n t e x t E m b e d d i n g } ( \bar { Z } , z _ { t } ) } \\ & { { Z _ { t } } ^ { \prime } \gets \mathrm { A d d i t i o n a l I n f o r m a t i o n } ( Z , s ) } \\ & { \pi _ { t } \gets \mathrm { D e c o d e } ( \mathcal { C } _ { t } , Z _ { t } ^ { \prime } ) } \end{array}$
+12:
+13:
+14:
+15: Append $

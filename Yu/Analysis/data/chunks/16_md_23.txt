@@ -1,0 +1,28 @@
+me } , i , j , s } - \gamma _ { i ^ { \prime } , j ^ { \prime } , k } + 1 } \\ & { \qquad \forall ( i , j , s , i ^ { \prime } , j ^ { \prime } , s ^ { \prime } ) \in L , \forall k \in M _ { i , j } \cap M _ { i ^ { \prime } , j ^ { \prime } } } \end{array}
+$$
+
+Eq. 17 ensures that a processing operation cannot start before the corresponding setup operation is completed. Moreover, processing operations of a job cannot overlap in time (Eq. 18).
+
+The processing operations of a job cannot start before all predecessor jobs have been completed (Eq. 19).
+
+$$
+\begin{array} { r l } & { \alpha _ { i , j , 0 } \geq \beta _ { i , j , 1 } \qquad \forall i \in I , \forall j \in T _ { i } } \\ & { \alpha _ { i , j , 0 } \geq \beta _ { i , j - 1 , 0 } \qquad \forall i \in I , \forall j \in T _ { i } | j > 1 } \\ & { \alpha _ { i , 1 , 0 } \geq \beta _ { i ^ { \prime } , l _ { i } , 0 } \qquad \forall i , i ^ { \prime } \in I | f _ { i , i ^ { \prime } } = 1 } \end{array}
+$$
+
+A setup operation must be followed by the corresponding processing operation on the station. However, they do not have to follow one another immediately, so that left-shifted setups are possible even before the job starts or the material is available.
+
+$$
+\gamma _ { i , j , k } = \sum _ { w \in N _ { i , j , 0 , k } } \psi _ { i , j , 1 , i , j , 0 , k , w }
+$$
+
+The best found solution $\pi$ is afterward selected from the Pareto front $P F$ :
+
+$$
+\pi = \operatorname* { m i n } _ { \pi ^ { \prime } \in P F } Z _ { \pi ^ { \prime } }
+$$
+
+$Z$ is the linearly scalarized value of a solution taking into account freely definable weights $w _ { 1 } , w _ { 2 }$ :
+
+$$
+Z = w _ { 1 } \times ( C _ { m a x } ) _ { n o r m a l i z e d } + w _ { 2 } \times T _ { n o r m a l i z e d }
+$$

@@ -1,0 +1,7 @@
+# VI. CONCLUSION
+
+This paper presents a cooperative hierarchical multi-agent method based on DRL to address the DFJSP with random job arrivals. A mathematical model was established, and two types of agents, DA and SA, were designed to manage job assignments to factories and internal scheduling within factories, respectively, with specific states, actions, and rewards defined. This paper demonstrates the effectiveness of DA when used independently through ablation experiments. Additionally, comparative experiments with other commonly used optimization algorithms for solving DFJSP show that multi-agent DRL achieves better results in most cases.
+
+There are limitations to the research, such as the non-normalized state design of the DA and instability in multi-agent systems with large variances when job numbers are small or urgency is high. Additionally, DA and SA actions may not cover all possible operations of the original problem, necessitating a more detailed design to prevent the loss of optimal solutions. Future research should delve deeper into DFJSP problem features for more effective agent states and explore the potential of distributed multi-agent systems. Consideration of actual production complexities, such as dynamic events, fuzzy production times, and machine maintenance, alongside multi-objective optimization for costs, is crucial. Algorithmically, DQN faces challenges in directly optimizing policies. Thus, policy-based or policy-value combined deep reinforcement learning methods like A3C and PPO should be studied and compared to DQN.
+
+#

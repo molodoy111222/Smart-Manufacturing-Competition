@@ -1,34 +1,9 @@
-# 3.2 Desired Speed Design
+# • Action definition
 
-In order to facilitate the design of the controller, the desired longitudinal and lateral velocities are designed as follows:
+At time step $t$ , actions consist of operation action $a _ { t } ^ { o } \in A _ { o }$ and machine action $a _ { t } ^ { m } \in A _ { m }$ . Notably, $\boldsymbol { a } _ { t } ^ { o }$ and $a _ { t } ^ { m }$ can be considered as composite actions, denoted as $a _ { t } = \{ a _ { t } ^ { o } , a _ { t } ^ { m } \}$ for MS. $A _ { o }$ represents the operation action space, comprising the set of operations awaiting scheduling, with a size of $| J | . \ A _ { m }$ is the machine action space, representing the set of available machines for the action $a _ { t } ^ { o }$ , with a size of $\left| M _ { i j } \right|$ .
 
-$$
-\left[ { \begin{array} { l } { u _ { d } } \\ { v _ { d } } \end{array} } \right] = \left[ { \begin{array} { l l } { \cos \psi } & { \sin \psi } \\ { - \sin \psi } & { \cos \psi } \end{array} } \right] \left[ { \begin{array} { l } { { \dot { x } } _ { d } + l _ { x } \operatorname { t a n h } ( - k _ { x } x _ { e } ) } \\ { { \dot { y } } _ { d } + l _ { y } \operatorname { t a n h } ( - k _ { y } y _ { e } ) } \end{array} } \right]
-$$
+• State definition
 
-where $k _ { x } , k _ { y } , l _ { x } , l _ { y }$ are design parameters greater than zero.
+This study adopts disjunctive graph [12] as the graph state, which provides an intuitive representation of process path constraints and machine uniqueness in scheduling problems. The present graph state $G _ { t } \ = \ \left( V , C \cup D _ { t } ^ { \nu } , D _ { t } \right)$ , where $V$ is the set of all nodes, each node representing an operation. $C$ represents the set of all connected arcs, which connect neighboring operations on the same job. $D _ { t }$ is the set of all unconnected arcs, which correspond to operations at the same machine, and the sequence of machining at that machine has not been determined. If the sequence is determined, it is denoted as $D _ { t } ^ { \nu }$ .
 
-According to the transformation of the formula (3), the following equation can be obtained:
-
-$$
-{ \left[ { \begin{array} { l } { u } \\ { v } \end{array} } \right] } = { \left[ \begin{array} { l l } { \cos \psi } & { \sin \psi } \\ { - \sin \psi } & { \cos \psi } \end{array} \right] } { \left[ { \begin{array} { l } { { \dot { x } } } \\ { { \dot { y } } } \end{array} } \right] }
-$$
-
-Then put the formula (14) and (15) into the formula (7), and get the following equation:
-
-$$
-{ \left[ { \begin{array} { l } { e _ { u } } \\ { e _ { v } } \end{array} } \right] } = \varpi \left[ { \dot { x } } _ { e } - l _ { x } \operatorname { t a n h } ( - k _ { x } x _ { e } ) \right]
-$$
-
-where
-
-$$
-{ \boldsymbol { \varpi } } = { \left[ \begin{array} { l l } { \cos \psi } & { \sin \psi } \\ { - \sin \psi } & { \cos \psi } \end{array} \right] }
-$$
-
-$| \varpi | = 1$ and $\varpi$ is a non-singular matrix.
-
-The derivative of the formula (14) with respect to time is:
-
-$$
-\begin{array} { r l } & { [ \dot { u } _ { d } ] = r [ - \sin \psi \quad \cos \psi ] [ \dot { x } _ { d } + l _ { x } \operatorname { t a n h } ( - k _ { x } x _ { e } ) ] } \\ & { [ \dot { v } _ { d } ] = r [ - \cos \psi \quad - \sin \psi ] [ \dot { y } _ { d } + l _ { y } \operatorname { t a n h } ( - k _ { y } y _ { e } ) ] } \\ & { ~ + [ \cos \psi \quad \sin \psi ] [ \ddot { x } _ { d } - l _ { x } k _ { x } \dot { x } _ { e } \operatorname { s e c h } ^ { 2 } ( - k _ { x } x _ { e } ) ] } \\ & { ~ - \sin \psi \quad \cos \psi ] [ \d
+In line with the action definition, the global state $S _ { t }$ comprises operation state $S _ { t } ^ { o }$ and machine state $S _ { t } ^ { m }$ . In the graph, each node $O _ { i j } \in \textit { V }$ contains two features: $\begin{array} { r l } { s _ { t } ^ { o } } & { { } = } \end{array}$ $\left[ L B _ { t } \left( O _ { i j } \right) , I _ { t } \left( O _ { i j } \right) \right]$ . $L B _ { t } \left( O _ { i j } \right)$ represents the completion time of the scheduled operation $O _ { i j }$ or the estimated completion time for unscheduled operations, as expressed in (9), and $I _ { t } \left( O _ { i j } \right)$ is a one-dimensional feature, denoted as (10), indicating whether $O _ { i j }$ has been scheduled. The machine state $s _ { t } ^ { m } = \left[ W _ { t } \left( M _ { k } \right) , P _ { i j k }

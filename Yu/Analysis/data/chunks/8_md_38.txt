@@ -1,0 +1,8 @@
+# 3) MACHINE SELECTION PART CROSSOVER
+
+The machine selection part crossover is divided into two-point crossover and uniform crossover as shown in Fig. 8.
+
+It is supposed that we have seven operations, and we have two parents P1 and P2. When performing two-point crossover or uniform crossover as shown in Fig. 8(a) and Fig. 8(b) respectively, the procedure is the same. We exchange the shadow alleles between P1 and P2. Note that the machine selection part is an index referring to the alternate machine set, so the resulting children chromosomes are also feasible solutions.
+
+![](images/5bf3b497fe676cfb2e83b56bb5f925227f113c907e0517413765d9e8b06fb66c.jpg)
+FIGURE 9. Operation sequence part crossover.

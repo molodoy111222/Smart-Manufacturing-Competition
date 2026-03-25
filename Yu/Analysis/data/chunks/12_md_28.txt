@@ -1,0 +1,15 @@
+# A. EXPERIMENTAL SETUP
+
+1) PROBLEM INSTANCE, DATA, AND SIMULATION MODEL
+
+Our approach is evaluated on realistic data from Miele production for 5 different weeks $( w 1 , w 2 , w 3 , w 4 , w 5 )$ . Each data set contains the following information for one week:
+
+• The initial amount of SFPs in the buffer $( b _ { \tau , 0 } )$ for each type. • A setup efforts matrix to determine $q _ { \tau , \tau ^ { \prime } }$ . • All work shifts $S _ { k }$ (including maintenance and break times) for the scheduling horizon for each station $k$ . • A set of jobs $J$ with precedence constrains (determined by $r _ { i , j }$ ). An example for all jobs assigned to a final assembly station for week 2 is shown in Figure 4. • All processing times for all jobs on each station $( p _ { i , k } )$ .
+
+![](images/657f69423efc62277e518fa6dc212e0efc8dba4421d464dbd87dd850d3f165b1.jpg)
+FIGURE 4. Example of all jobs of an FAS for week 2. Each color represents a different type.
+
+As a basis for training the RL agent, a high-level simulation model of the household appliance production at Miele was developed with the DES FlexSim. Only the relevant parts and dependencies for the planning problem (see Sect. II) were modeled. Prior to each training episode or inference, the model is initialized with a week-specific data set. At each step, FlexSim collects all the data necessary to compute the state vector and reward and passes it to the agent. Based on these inputs, the agent decides which SFP type to produce next and sends that decision back to FlexSim. This is how the agent determines the production sequence in the PAS. A screenshot of the simulation model and its integration into the RL workflow is depicted in Figure 5.
+
+![](images/a22f9d4fd544e530d3b0b94c70e287481ceecc35e1a166d59f0d5a534b5486f5.jpg)
+FIGURE 5. High-Level Simulation Model in FlexSim with conceptual integration of RL.

@@ -1,0 +1,14 @@
+# B. Experimental Settings
+
+In this article, we generate synthetic JSSP instances for training, validation, and testing. The problem size is presented in the $| J | \times | M |$ format. For training and validation, we generated 10 000 synthetic instances with a problem size of $1 0 \times 1 0$ to train our model and another 100 synthetic instances with a problem size of $1 0 \times 1 0$ to validate our model. The processing times of the operations follow the uniform distribution between 1 and 10, that is, $p _ { i j } \sim U$ (1, 10). For testing in a static environment, we consider two well-known public benchmarks, including Taillard’s instances [40] and Demirkol’s (DMU) instances [41], to test the generalization ability of our model. These instances are of various sizes (ranging from $6 \times 6$ to $1 0 0 \times 2 0 $ ), drawing from the distributions significantly different from the uniform distribution. Therefore, testing on those public benchmarks can also verify the generalizability of our model on instances with other distributions. For testing in the dynamic environment, we generate 500 synthetic instances with three different problem sizes, including $6 \times 6 , 8 \times 8$ , and $1 0 \times 1 0$ , to evaluate the performance of our model.
+
+TABLE I PPO HYPERPARAMETERS SETTING
+
+<table><tr><td>Hyperparameters</td><td>Value</td></tr><tr><td>Number of training iterations (l)</td><td>5000</td></tr><tr><td>Number of rollout episodes (N)</td><td>10</td></tr><tr><td>Number of updating epochs (K)</td><td>2</td></tr><tr><td>Optimizer</td><td>Adam</td></tr><tr><td>Learning rate (n)</td><td>2×10-4</td></tr><tr><td>Discount factor (y)</td><td>1</td></tr><tr><td>Clipping ratio (ε)</td><td>0.2</td></tr><tr><td>Policy loss coefficient (cp)</td><td>1</td></tr><tr><td>Value function loss coefficient (cy)</td><td>0.5</td></tr><tr><td>Entropy loss coefficient (ce)</td><td>0.01</td></tr></table>
+
+![](images/14d1522d50978da7097fdd078d21af88c6ae3835030dcb918f76d7b74e4082e2.jpg)
+Fig. 4. Training curve on $1 0 \times 1 0$ instances.
+
+TABLE II RESULTS WITH DIFFERENT GAT LAYERS $( L )$
+
+<table><tr><td>Problem size</td><td>L=2</td><td>L=3</td></tr><tr><td>30×20</td><td>2597±83

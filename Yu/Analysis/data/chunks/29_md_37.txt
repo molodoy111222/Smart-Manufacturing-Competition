@@ -1,0 +1,5 @@
+# 2) t-DISTRIBUTED STOCHASTIC NEIGHBOR EMBEDDING
+
+t-SNE is a common method for visualizing data by mapping high-dimensional data to a two-dimensional space, allowing for observation of relationships between data points. When applying DRL to the FJSP, it typically involves two stages, which are detailed in section II-B. The effectiveness of the information obtained in the first stage directly affects the policy selection in the Actor and Critic networks. Obtaining effective features in the first stage can significantly improve the decision-making efficiency of the intelligent agent. Therefore, t-SNE is used to visualize the relationships among these features. The visualization results of the experiment are shown in Figure 10.
+
+The subplots (g), (h), (i), and (j) in Figure 10 are taken from one of the instances in mk, La(rdata), La(edata), and La(vdata). From the figure, we can observe that our model is able to effectively extract features from the disjunctive graph, thereby improving the decision-making efficiency of the intelligent agent. This further demonstrates that the state information obtained by the GGCT module is crucial.

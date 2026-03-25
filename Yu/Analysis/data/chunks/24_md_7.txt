@@ -1,0 +1,21 @@
+# B. Fuzzy Relative Entropy
+
+Suppose $\begin{array} { r l r } { \tilde { X } } & { { } = } & { \{ \mu _ { 1 } ( X ) , \ldots , \mu _ { n } ( X ) \} } \end{array}$ and $\begin{array} { r l } { \tilde { Y } } & { { } = } \end{array}$ $\{ \mu _ { 1 } ( Y ) , \ldots , \mu _ { n } ( Y ) \}$ are two $n$ -dimensional fuzzy sets, where $\mu _ { i } ( X )$ and $\mu _ { i } ( Y )$ are the ith membership values of fuzzy sets $\tilde { X }$ and $\tilde { Y }$ , respectively. The similarity relationship between $\tilde { X }$ and $\tilde { Y }$ can be measured by the FRE coefficient, which can be calculated as follows.
+
+First, the information entropies of $\tilde { X }$ and $\tilde { Y }$ , denoted by $I ( X )$ and $I ( Y )$ , are calculated as
+
+$$
+I ( \cdot ) = - N \sum _ { i = 1 } ^ { n } \mu _ { i } ( \cdot ) \ln \mu _ { i } ( \cdot ) + [ 1 - \mu _ { i } ( \cdot ) ] \ln [ 1 - \mu _ { i } ( \cdot ) ]
+$$
+
+where $N = 1 / ( n \ln 2 )$ denotes the normalization factor.
+
+Next, the partial entropy can be calculated as $I _ { Y } ( X ) \ =$ $\begin{array} { r } { - \sum _ { i = 1 } ^ { n } \mu _ { i } ( Y ) \ln \mu _ { i } ( X ) + [ 1 - \mu _ { i } ( Y ) ] \ln { [ 1 - \mu _ { i } ( X ) ] } } \end{array}$ and $\begin{array} { r } { I _ { X } ( Y ) = - \sum _ { i = 1 } ^ { n } \mu _ { i } ( X ) \ln \mu _ { i } ( Y ) + [ 1 - \mu _ { i } ( X ) ] \ln [ 1 - \mu _ { i } ( Y ) ] } \end{array}$ Then, the FRE between $\tilde { X }$ and $\tilde { Y }$ can be calculated as $I ( X , Y ) =$ $I _ { Y } ( X ) + I _ { X } ( Y )$ . Finally, the FRE coefficient between $\tilde { X }$ and $\tilde { Y }$ is calculated as
+
+$$
+I _ { e } ( X , Y ) = \frac { 1 } { N } \frac { I ( X ) + I ( Y ) } { I ( X , Y ) }
+$$
+
+where $0 \le I _ { e } ( X , Y ) = I _ { e } ( Y , X ) \le 1$ . The value of $I _ { e } ( X , Y )$ is equal to 1 if and only if $\tilde { X }$ is the same as $\tilde { Y }$ .
+
+As a result, the larger the value of $I _ { e }$ is, the higher similarity exists between $\tilde { X }$ and $\tilde { Y }$ .

@@ -1,7 +1,3 @@
-\epsilon _ { s } , \overline { { u } } _ { s } } \end{array}$ is the filtered estimate of the equivalent control. If there exists a positive number $0 <$ $\alpha _ { s } < 1 , \ \epsilon _ { s } > 0 , \ \Delta _ { s } > 0 , \ \gamma _ { s } > 0$ satisfying the following condition:
+o perform tasks such as walking, grasping, and cooperative manipulation with precision and adaptability (Gu et al. 2017). Also, in autonomous vehicles, it contributes to developing sophisticated decision-making algorithms that help navigate complex and dynamic road environments safely (Kiran et al. 2021). These successes underscore the versatility and potential of DRL in tackling problems that require nuanced understanding and interaction with complex environments.
 
-$$
-\frac { 1 } { 4 } \epsilon ^ { 2 } > \Delta _ { s } ^ { 2 } + \frac { 1 } { \gamma _ { s } } \bigg ( \frac { q _ { s } a _ { 1 } } { \alpha _ { s } } \bigg ) ^ { 2 }
-$$
-
-where $q _ { s } > 1$ satisfying $q _ { s } a _ { 1 } > | \dot { \bar { u } } _ { s } | ,$ ，then the system will reach the sliding mold surface in a finite time and produce a sliding mold motion.
+In 2013, the DeepMind team revolutionized DRL with the introduction of Deep Q-Learning, employing Deep Q-Networks (DQNs) that use a Convolutional Neural Network (CNN) trained through Q-Learning (Mnih et al. 2013). This method involves interpreting game states as inputs and calculating the quality (Q-values) of potential actions, updating the network via replay memory, and a combination of immediate rewards and anticipated future rewards. Also, the introduction of a secondary, periodically updated Target network enhances stability by mitigating positive feedback loops that could lead to sub-optimal learning, while a ε-greedy exploration strategy balances between random actions and those suggested by the Q-network to ensure continual learning progress (Mnih et al. 2015).

@@ -1,0 +1,14 @@
+td><td>8(jf,jf,f) = 1; for jf=1,2,...,nf，jf≠ jf do</td></tr><tr><td>6</td><td>if job jf isprocessed before job jf then</td></tr><tr><td>7</td><td></td></tr><tr><td></td><td>8(f,jf,f)= 1；;</td></tr><tr><td>8 9</td><td>end</td></tr><tr><td>10</td><td>end end</td></tr><tr><td>11</td><td>end</td></tr><tr><td>12 end</td><td></td></tr><tr><td>13</td><td>Update the 3D population matrix PMg according to Eq.(18);</td></tr></table>
+
+In this article, the 3-D probability matrix $P M$ is updated according to the nondominated solutions in each generation, the main steps are represented in Algorithm 1. The initial value of $P M _ { 0 } ( x _ { j } , y _ { j ^ { \prime } } , f )$ in 3-D probability matrix is defined as (17), where $j , j ^ { \prime } \in \{ 1 , 2 , \ldots , N \}$ and $f \in \{ 1 , 2 , \ldots , F \}$
+
+$$
+P M _ { 0 } ( x _ { j } , y _ { j ^ { \prime } } , f ) = { \left\{ \begin{array} { l l } { 0 . 5 , { \mathrm { ~ i f ~ } } j \neq j ^ { \prime } } \\ { 1 , { \mathrm { ~ i f ~ } } j = j ^ { \prime } . } \end{array} \right. }
+$$
+
+A 3-D incremental matrix $\Theta _ { e }$ is obtained according to each elite individual $p o p _ { e }$ in $E ( g )$ , $e \in { 1 , 2 , \dots , N _ { E } }$ . The value of $\Theta _ { e } ( x _ { j } , y _ { j ^ { \prime } } , f )$ , where $j , j ^ { \prime } \in \{ 1 , 2 , \dots , n _ { F } \}$ and $j _ { 1 } \neq j _ { 2 }$ , is set as 1 if job $j$ is processed before $j ^ { \prime }$ in factory $f$ , and 0 otherwise, while the value of $\Theta _ { e } ( x _ { j } , y _ { j } , f )$ is set as 1 if job $j$ is allocated to factory $f$ .
+
+Then, the 3-D probability matrix is updated and normalized via (19) and (18), respectively
+
+$$
+\begin{array} { c } { P M _ { g } = \beta \times \frac { \sum _ { e = 1 } ^ { N _ { E } } \Theta _ { e } } { N _ { E } } + ( 1 - \beta ) \times P M _ { g - 1 } } \\ { P M _ { g } ( x , y , z ) = \left\{ \begin{array} { l l } { \frac { P M _ { g } ( x , y , z ) } { \sum _ { z = 1 } ^ { K } P M ( x , y , z ) } , \mathrm { ~ i f ~ } x = y } \\ { \frac { P M _ { g } ( x , y , z ) } { \sum _ { x = 1 } ^ { n } \sum _ { y = 1 } ^ { n } P M ( x , y , z ) } , \mathrm { ~ i f ~ } x \not = y . } \end{array} \right. } \en

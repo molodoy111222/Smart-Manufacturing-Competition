@@ -1,40 +1,10 @@
-# B. ITSMC design
+eduling, as well as the strong precedence and long-range dependencies between different operations within the same job. By combining the superior feature extraction capabilities of the GT with the PPO, the framework improves the PPO’s ability to extract relevant features. Consequently, this framework can achieve high-quality scheduling solutions for problems of varying scales with just one training iteration.
 
-This section outlines the ITSMC method design process. The design of ITSMC controllers typically involves two primary phases: initially constructing an appropriate sliding mode surface, followed by the derivation process that establishes both equivalent control law and switching control law.
+The primary contributions of this article are outlined as follows.
 
-The first step is to design the ITSMC surface as follows:
+1) We introduce an innovative and efficient GT-PPO scheduling framework for fuzzy JSSP, significantly improving performance and generalization compared to traditional priority dispatching rules (PDRs) and stateof-the-art DRL methods.
+2) We first employ a GT to capture the features of the disjunctive graph, learning its topological structure and long-range dependencies while reducing the computational complexity to $O ( n )$ , enabling efficient handling of large-scale disjunctive graphs.
+3) We devise specialized states for fuzzy JSSP, effectively capturing its critical aspects and thereby enhancing the problem understanding and decision-making capabilities of the RL agent.
+4) Testing results show that our proposed method achieves superior performance on generated instances as well as large-scale benchmark instances.
 
-$$
-s _ { u } = \dot { e } _ { u } + \alpha _ { u } e _ { u } + \beta _ { u } e _ { I u }
-$$
-
-where $\alpha _ { u }$ and $\beta _ { u }$ are the control parameters. $e _ { I u }$ is designed as follows:
-
-$$
-\dot { e } _ { I u } = \mathrm { s i g n } ( e _ { u } ) | e _ { u } | ^ { q _ { u } / p _ { u } }
-$$
-
-where the parameters $p _ { u }$ and $q _ { u }$ are chosen as positive odd integers, with the constraint that $p _ { u } > q _ { u } > 0$ . Additionally, the initial condition is defined as $e _ { I u } ( 0 ) ~ = ~ - ( { \dot { e } } _ { u } ( 0 ) ~ +$ $\alpha _ { u } e _ { u } ( 0 ) ) / \beta _ { u }$ .
-
-The time derivative of (11) follows as:
-
-$$
-\dot { s } _ { u } = \ddot { e } _ { u } + \alpha _ { u } \dot { e } _ { u } + \beta _ { u } \dot { e } _ { I u } .
-$$
-
-The second step is setting $\dot { s } _ { u }$ to 0 and ignore external disturbances, the equivalent control law $\tau _ { e q u }$ is obtained as follows:
-
-$$
-\tau _ { e q u } = M _ { u } J ^ { - 1 } \left( \psi _ { u } \right) \left( \ddot { \eta } _ { d u } - \Gamma _ { u } - \alpha _ { u } \dot { e } _ { u } - \beta _ { u } \dot { e } _ { I u } \right)
-$$
-
-where $\Gamma _ { u }$ is defined as:
-
-$$
-\Gamma _ { u } = \dot { J } \left( \psi _ { u } \right) \nu _ { u } - J \left( \psi _ { u } \right) M _ { u } ^ { - 1 } \left( C _ { u } \left( \nu _ { u } \right) + D _ { u } \left( \nu _ { u } \right) \right) \nu _ { u } .
-$$
-
-To fulfill the ideal stability and convergence requirements, enhancing system robustness against uncertainties, a discontinuous switching control input is introduced. $\tau _ { s u }$ is designed as follows:
-
-$$
-\begin{array} { l } { \tau _ { s u } = M _ { u } J ^ { - 1 } ( \psi _ { u } ) \left( \frac { - 2 k _ { 1 u } } { 1 + e _ { u } ^ { - c _ { 1 u } ( | s _ { u } | - 1 ) } } | s _ { u } | ^ { \lambda _ {
+The remainder of this article is structured as follows. Section II defines the fuzzy JSSP, explaining its representation using disjunctive graphs and the computation of triangular fuzzy numbers (TFNs). In Section III, we introduce our proposed GT-PPO RL framework, covering the MDP environment and policy generation process. Section IV provides testing results and analysis to validate the performance of our model. Finally, Section V provides conclusions and outlines potential future research directions.

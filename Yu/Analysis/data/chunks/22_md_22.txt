@@ -1,0 +1,5 @@
+on our PPO agent. The agent is trained to select from five dispatching rules: SPT, WINQ, CR, MS, and COVERT. The first four rules are used in [24], while COVERT is one of the best rules in our experiments. We train this agent using the same hyperpameters as our PPO agent. In addition, we have reproduced the state-of-the-art GP method [16] for comparison, which was trained under the same environment as our DRL methods, i.e. (5, $9 5 \%$ ) for fair comparison. For the hyperparameters of GP, we set the number of individuals to 750, the number of generations to 50, the crossover rate, mutation rate, and elitism rate to 0.85, 0.1, and 0.1, and the number of tournament selections to 5.
+
+TABLE II: Comparison of training performance.
+
+<table><tr><td>Method</td><td>Training time</td><td>Step time</td><td>Best objective</td></tr><tr><td>DRL-PPO</td><td>17.04h</td><td>1.89ms</td><td>681.67</td></tr><tr><td>DRL-PES</td><td>97.22h</td><td>2.31ms</td><td>497.74</td></tr><tr><td>DRL-RULE</td><td>11.4h</td><td>2.08ms</td><td>720.23</td></tr><tr><td>GP</td><td>25.46h</td><td>4.07ms</td><td>761.07</td></tr></table>

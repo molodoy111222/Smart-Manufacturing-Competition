@@ -1,0 +1,27 @@
+# B. Mathematical Model
+
+The multi-objective flexible job-shop model constructed in this paper contains three objective functions, namely, minimizing the maximum completion time, the key machine load and the total machine load. The mathematical expressions are as follows:
+
+$$
+f _ { 1 } = \operatorname* { m i n } ( \operatorname* { m a x } \{ C _ { i , n _ { i } } | i = 1 , 2 , . . . n \} )
+$$
+
+$$
+f _ { 2 } = \operatorname* { m i n } ( \operatorname* { m a x } _ { 1 \leq k \leq m } \sum _ { i = 1 } ^ { n } \sum _ { j = 1 } ^ { n _ { i } } P T _ { i , j , k } \cdot x _ { i , j , k } )
+$$
+
+$$
+f _ { 3 } = \operatorname* { m i n } ( \sum _ { i = 1 } ^ { n } \sum _ { j = 1 } ^ { n _ { i } } \sum _ { k = 1 } ^ { m } P T _ { i , j , k } \cdot x _ { i , j , k } )
+$$
+
+In order to improve the global search and convergence ability of the algorithm, the opposite learning strategy, improved adaptive crossover and mutation probability strategy are introduced on the basis of NSGAII to improve the adequacy and convergence ability of the algorithm, and a new decoding mechanism is proposed to arrange the selected machines and start time of each process more reasonably.
+
+where $i$ represents the workpiece serial number, $n _ { i }$ is the total number of operations of workpiece $J _ { i }$ , and $C _ { i , n _ { i } }$ indicates the completion time of the last operation of the workpiece $J _ { i \cdot j }$ indicates process sequence number, $k$ stands for machine serial number, $P T _ { i , j , k }$ is the processing time of process $O _ { i , j }$ on machine $M _ { k }$ . $x _ { i , j , k }$ is 1 when operation $O _ { i , j }$ is processed on machine $M _ { k }$ , otherwise, $x _ { i , j , k }$ is 0.
+
+The following constraints should be met when optimizing the objective function:
+
+$$
+\begin{array} { c } { { S T _ { i , j , k } + P T _ { i , j , k } = E T _ { i , j , k } } } \\ { { S T _ { i , j } \geq E T _ { i , ( j - 1 ) } } } \\ { { \displaystyle \sum _ { k = 1 } ^ { A _ { i , j } } x _ { i , j , k } = 1 } } \\ { { A _ { i , j } \neq \emptyset } } \end{array}
+$$
+
+Where $S T _ { i , j , k }$ represents the start time of operation $O _ { i , j }$ processing on machine $M _ { k }$

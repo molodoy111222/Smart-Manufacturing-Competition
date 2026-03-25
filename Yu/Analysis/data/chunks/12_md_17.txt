@@ -1,7 +1,15 @@
-n the test set, the lateral velocity continuously increases. Due to the BP neural network's inability to fully capture the data characteristics, the prediction accuracy during this period is relatively low when viewed across the entire test set. However, both GPR and GWO-GPR demonstrate high prediction accuracy throughout the entire test set, successfully completing the lateral velocity prediction task. In the zoomed-in section, it can be observed that the overall prediction curve of GWO-GPR is closer to the actual values compared to GPR. As shown in Table 1, the MSE of the GWO-GPR model is 4 orders of magnitude smaller than that of the GPR model.
+# 3) REWARD SHAPING
 
-Figure 9 shows the model prediction results for yaw angular velocity $r$ from the three different models. After approximately the 230th sample point in the test set, the yaw angular velocity generally exhibits a downward trend. The BP neural network likely falls into a local optimum, leading to reduced prediction accuracy. Both GPR and GWO-GPR produce results that closely match the actual values, demonstrating good prediction accuracy. The specific test set errors are detailed in Table 1.
+In RL, objectives have to be converted into a reward function. With regard to the objective functions 1 and 2, the obvious approach is to punish high idle times in the FAS stage as well as high setup efforts in the PAS stage. The agent would then learn to minimize idle times and setup efforts in order to evade punishment. For this purpose, we introduce $d ( t )$ , which is the sum of the idle times of all FAS between the last and the current decision time step $t$ . The reward function is then
 
-Table 1: MSE of Predictions for
+$$
+\begin{array} { r } { r _ { 1 } ( t ) = - \alpha _ { i d l e } d ( t ) - \alpha _ { s e } q _ { \tau , \tau ^ { \prime } } ( t ) , } \end{array}
+$$
 
-<table><tr><td colspan="4">Different Models</td></tr><tr><td>Model</td><td>MSE(u)</td><td>MSE(v)</td><td>MSE(r)</td></tr><tr><td>BP</td><td>4.56e-03</td><td>3.48e-06</td><td>1.51e-04</td></tr><tr><td>GPR</td><td>8.07e-06</td><td>4.55e-07</td><td>4.32e-07</td></tr><tr><td>GWO-GPR</td><td>6.21e-10</td><td>3.96e-11</td><td>8.94e-11</td></tr></table>
+where $q _ { \tau , \tau ^ { \prime } } ( t )$ is the sequence-dependent setup effort in the last time step and $\alpha _ { i d l e }$ and $\alpha _ { s e }$ represent the weights of the respective objectives.
+
+An alternative approach for the reward function is achieved by reward shaping. Reward shaping is used to guide the learning process of an agent towards the desired behavior [30], [31]. It involves modifying the reward function through integrating of domain expertise to make it easier for the agent to learn the optimal policy. This shortens the training time and increases the probability of successful training.
+
+Therefore, instead of directly minimizing idle times, we shape the reward to focus on avoiding critical demands so that idle times do not occur in the first place. The advantage with using criticality is that it provides finer granularity in evaluating the agent’s performance, which helps guide the learning process in the desired direction.
+
+To this end, we define a reward function for each SFP type $r _ { \nu / t , \tau }$ that punishes critical requirements more than non-critical. Critical in this context means that the ratio $\nu _ { \tau , 2 4 } ( t ) / t _ { \tau } ( t )$ - the required amount of SFP type $\tau$ relative to the remaining time of how long the demand is covered - is high. The higher this value, the more likely idle times in a FAS will occur because the required quantity of type $\tau$ cannot be produced in time. Conversely, a smaller ratio indicates a less critical dem

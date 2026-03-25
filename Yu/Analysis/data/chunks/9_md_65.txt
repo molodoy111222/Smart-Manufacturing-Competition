@@ -1,0 +1,14 @@
+mb { = } \pmb { 0 . 5 }$ .
+
+![](images/680a46b6c731225c231c375bbf1ac9f74ef9a88bdabaee2111c6d32546ca4cba.jpg)
+FIGURE 10. Winning rate of the composite dispatching rules under $\mathbf { D D T } { = } 1$ .
+
+![](images/d36b6939c2593256ea688ade0d0bdf0d7fea6304903d18181838f070226ef041.jpg)
+FIGURE 11. Box plot of total tardiness when $\mathbf { D D T } { = } 1$ , $\bf m = 1 0$ , $\mathbf { \delta f = } 3 ,$ , and ${ \pmb { N _ { q d d } } } = { \pmb { 5 0 } } _ { i }$ ; X-axis: DQN and rules, Y-axis: tardiness.
+
+![](images/e04a8fbecd9e6188672ca917e675c9bced70c069bc99c6c77e3ba8ce72f93f28.jpg)
+FIGURE 12. Box plot of total tardiness when $\mathbf { D D T } { = } 1$ , $\bf m = 1 0$ , $\scriptstyle \mathbf { f } = \mathbf { 3 }$ , and $N _ { q d d } = 1 0 0 $ ; X-axis: DQN and rules, Y-axis: tardiness.
+
+TABLE 10. The benchmark parameters.
+
+<table><tr><td>Parameters</td><td>Range of values</td></tr><tr><td>Number of factories</td><td>{3，4，5}</td></tr><tr><td>Number of initial jobs</td><td>20</td></tr><tr><td>Number of jobs arrived</td><td>{10,20,40}</td></tr><tr><td>Number of machines</td><td>{5,10}</td></tr><tr><td>Number of operations per job</td><td>[3,5]</td></tr><tr><td>Processing time of each operation</td><td>[20,30]</td></tr><tr><td>Value of Eave</td><td>{50,100,200}</td></tr><tr><td>Due date tightness (DDT)</td><td>{0.5,1.0}</td></tr></table>

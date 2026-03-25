@@ -1,0 +1,10 @@
+} \right] + \epsilon \right\} ^ { \frac { 1 } { 2 } }
+$$
+
+where $\epsilon$ is a very small constant to avoid division by zero in the square root term. This module changes the importance of each channel by training the $\alpha _ { c }$ parameter for each channel, thereby obtaining critical information from the scheduling environment. Finally, channel normalization is achieved using the $\mathcal { L } _ { 2 }$ norm to establish competition among channels, as shown in Equation 8.
+
+$$
+f _ { c } ^ { 3 } = \frac { \sqrt { C } f _ { c } ^ { 2 } } { | | f | | _ { 2 } } = \frac { \sqrt { C } f _ { c } ^ { 2 } } { \left[ \sum _ { c = 1 } ^ { C } \left( f _ { c } ^ { 2 } \right) ^ { 2 } + \epsilon \right] ^ { \frac { 1 } { 2 } } }
+$$
+
+The second part is the Gating Adaptation module. Through this module, the attention model further dynamically adjusts the attention weights based on the input features and contextual information, selectively focusing on relevant parts of the input. This improves the model’s attention to important information and enhances its performance in scheduling tasks. The calculation process is shown in Equation 12.

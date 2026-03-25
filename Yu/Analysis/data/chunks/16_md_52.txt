@@ -1,0 +1,15 @@
+# APPENDIX B SETTINGS AND HYPERPARAMETERS FOR THE NUMERICAL EXPERIMENTS
+
+See Tables 7–9.
+
+TABLE 7. GA hyperparameters.
+
+<table><tr><td>Hyperparameter</td><td>Value</td></tr><tr><td>Initialization method</td><td>Equally distributed resources Random dispatching rules</td></tr><tr><td>First population size</td><td>50 genomes</td></tr><tr><td>Selection method</td><td>Best</td></tr><tr><td>Number of survivors</td><td>8</td></tr><tr><td>Offspring size</td><td>20</td></tr><tr><td>Mutation probability</td><td>Adaptive (linearly decreasing)</td></tr><tr><td>Combination probability</td><td>Adaptive (linearly increasing)</td></tr><tr><td>Stopping criterion</td><td>500 operations and evaluations</td></tr></table>
+
+TABLE 8. MILP Solver environment.
+
+<table><tr><td>Solver:</td><td>IBM CPLEXV12 CentOS 7.5.1804</td></tr><tr><td>OS: vCPU:</td><td>Intel Xeon E5-2630 V4 2.2 GHz with 28 cores assigned</td></tr><tr><td>RAM:</td><td>64 GB DDR4 2133 MHz</td></tr></table>
+
+TABLE 9. DRL hyperparameters for the training process and for the actor-crititic PPO network.
+
+<table><tr><td>Hyperparameter</td><td>Value</td></tr><tr><td>Overall training steps</td><td>Dynamic (30.000 on GBRT03)</td></tr><tr><td>Network update interval (steps)</td><td>Dynamic (10 on GBRT03)</td></tr><tr><td>Learning rate</td><td>0.0001 (linearly decreasing)</td></tr><tr><td>Discount factor</td><td>0.999</td></tr><tr><td>Activation function</td><td>Rectified Linear Unit (leaky)</td></tr><tr><td>Network architecture (hidden lay-</td><td>29 neurons (shared)</td></tr><tr><td>ers)</td><td>27,26 neurons (value net)</td></tr><tr><td></td><td>2 neurons (policy net)</td></tr></table>

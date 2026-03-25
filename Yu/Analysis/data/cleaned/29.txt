@@ -1,0 +1,312 @@
+# Learning to Dispatch for Flexible Job Shop Scheduling Based on Deep Reinforcement Learning via Graph Gated Channel Transformation
+
+DAINLIN HUANG , HONG ZHAO , LIJUN ZHANG, AND KANGPING CHEN
+
+Corresponding author: Dainlin Huang (dailinh@lut.edu.cn)
+
+This work was supported by the National Science Foundation of China under Grant 62166025.
+
+ABSTRACT In addressing the Flexible Job Shop Scheduling Problem (FJSP), deep reinforcement learning eliminates the need for mathematical modeling of the problem, requiring only interaction with the real environment to learn effective strategies. Using disjunctive graphs as the state representation has proven to be a particularly effective method. Additionally, attention mechanisms enable rapid focus on relevant features. However, due to the unique structure of attention mechanisms, current methods fail to provide effective strategies after changes in scale. To resolve this issue, we propose an end-to-end deep reinforcement learning framework for the FJSP. Initially, we introduce a lightweight attention model, the Graph Gated Channel Transformation (GGCT), to identify the characteristics of the workpieces being scheduled at the current decision-making moment, while suppressing redundant features. Subsequently, to address the inability to provide effective strategies after changes in scale, we modify the expression of disjunctive graph features, channeling global features into different channels to capture relevant information at the current moment effectively. Comparative analysis on generated and classical datasets shows our model reduces the average makespan significantly, from $8 . 2 4 3 \%$ to $7 . 0 3 7 \%$ and from $1 0 . 0 8 \%$ to $8 . 6 9 \%$ , respectively.
+
+INDEX TERMS Flexible job-shop scheduling, deep reinforcement learning, graph gated channel transformation, global features, lightweight attention mechanism.
+
+# I. INTRODUCTION
+
+Manufacturing not only drives economic development but also plays a crucial role in the stability and prosperity of the global economy [1], [2], [3]. Job shop scheduling is one important aspect of manufacturing, involving the efficient coordination of various resources within a workshop, including jobs, operations, and machines, to achieve an optimal production flow. The classical Job Shop Scheduling Problem (JSP) focuses on scheduling within a deterministic production environment, where the machines, processing times, and order of operations for jobs are known. On the other hand, Flexible Job Shop Scheduling Problem (FJSP)
+
+is an extension of JSP [4], [5], where both the sequence of jobs and the machines for processing are uncertain, requiring scheduling in the face of an uncertain environment and offering more flexibility. Finding reasonable solutions for FJSP is a critically important task.
+
+Numerous studies [6], [7], [8], [9] have demonstrated that the majority of real-world job shop scheduling problems are NP(Non-deterministic Polynomial-time)-hard, indicating that there are no known algorithms that can efficiently solve such problems. Instead, approximation solutions are typically obtained such as rule-based scheduling [10], [11], metaheuristic approaches [12], [13], [14], and deep reinforcement learning (DRL) [15], [16], [17]. Rule-based scheduling involves using one or multiple simple rules to refine scheduling strategies and improve scheduling solutions. Metaheuristic methods encode the target problem as chromosomes and employ selection, crossover, and mutation operations to update the population and enhance fitness, ultimately finding optimal solutions for the problem. However, rule-based scheduling lacks adaptability to changing scheduling environments and struggles to handle complex and dynamic scheduling environments. On the other hand, metaheuristic algorithms will be computationally expensive and time-consuming. By applying DRL to solve the FJSP, these two drawbacks can be overcome [3], [16], [18].
+
+One key challenge in using DRL to solve the FJSP is how to obtain effective and informative state. One commonly used state representation is the disjunctive graph, which represents the connections between jobs, operations, and machines using nodes and edges. Lei et al. [19] proposed an end-to-end deep reinforcement learning framework for FJSP using disjunctive graphs. They utilized a multi-pointer graph network (MPGN) and a multi-Proximal Policy Optimization (multi-PPO) training algorithm to learn action policies for workpiece operations and machine assignment strategies. Song et al. [18] proposed an architecture based on heterogeneous graph neural networks to capture complex relationships between operations and machines in disjunctive graphs, enabling the learning of high-quality priority dispatching rules (PDR) for obtaining scheduling solutions. Although algorithms in previous studies have demonstrated lower complexity and improved performance, previous algorithms may prevent the model from recognizing or prioritizing the information most critical to accomplishing a specific task, indicating a lack of differentiation in the importance of various input information. Specifically, while the graph neural network has extracted features from the disjunctive graph, it has not focused on the scheduling information pertinent to the current moment. That is, the scheduling of a process is only related to the current state of that process and the relevant machines, and not to the features of other processes. The abundance of redundant features may prevent the agent from accurately grasping the scheduling information in the environment, thereby hindering its convergence to the optimal strategy.
+
+Disjunctive graphs rely on graph neural networks to capture relationships between nodes and edges. However, these features encompass the entire scheduling environment, which becomes redundant for an agent that only needs relevant job and machine features at a specific moment. Moreover, the presence of redundant features will diminish the expression of meaningful features and increase training time. To address the challenges associated with using disjunctive graphs in FJSP, this paper leverages attention mechanisms to extract relevant and meaningful information while suppressing redundant features. In previous approaches, the number of channels in the disjunctive graph represente the number of machines, resulting in a fixed number of channels. However, this limits the model’s generalization ability, as it would require retraining whenever the FJSP instance changes. To overcome this limitation, this study proposes a different approach to representing the features extracted from the disjunctive graph using graph neural networks. Instead of fixed channels, global features are inputted into different attention channels. The contribution of each channel to the final output is then calculated based on different attention weights. This approach significantly enhances the model’s generalization ability, allowing it to adapt to changes in the number of machines without the need for retraining. By incorporating attention mechanisms, the model can effectively extract and utilize the relevant information from the disjunctive graph features while reducing redundancy and improving training efficiency.
+
+After introducing attention mechanisms, the parameter count of the model tends to increase. Increasing the parameters appropriately can improve the model’s accuracy, but it also leads to an increase in the algorithm’s runtime. Trading a small increase in time for improved model accuracy is worthwhile. However, if the increase in module parameters is substantial, it will significantly increase the model’s complexity, resulting in slow training and even a risk of overfitting. Therefore, the parameter count of the attention mechanism is crucial for algorithm convergence and obtaining optimal strategies. Inspired by reference [20], this paper introduces a lightweight channel attention mechanism called GGCT (Graph Gated Channel Transformation). It enhances the importance of relevant information by calculating attention coefficients for different channels of global features, while suppressing the expression of irrelevant information. In summary, the innovations of this paper include:
+
+• To address the issue of not being able to obtain crucial information from the disjunctive graph, an attention mechanism is introduced to extract key and effective information from the graph. With the attention mechanism, the model can automatically learn the relevant information about the operations and dynamically adjust the focus on different parts of the environment.
+• To address the issue of limited model generalization caused by correspondence between the number of channels and the number of machines, the representation of disjunctive graph features is modified. The global features are passed through different channels to compute attention weights, thereby obtaining the key information for the current moment. To address the challenge of increased parameter and its impact on training difficulty, a lightweight attention mechanism GGCT is introduced. This allows for valuable model improvements while considering limited time and computational resources.
+
+# II. RELATED WORK
+
+# A. FLEXIBLE JOB SHOP SCHEDULING PROBLEM
+
+Flexible job shop scheduling can be approached using various methods, including rule-based scheduling, metaheuristic methods, and deep reinforcement learning.
+
+Rule-based scheduling methods include the following examples: Holthaus and Rajendran [10] proposed five new scheduling rules for job shop scheduling. These rules are not only structurally simple but also highly effective in minimizing several performance metrics. Haupt [11] reviewed the literature on job shop scheduling with heuristic priority rules, categorizing, characterizing, and evaluating basic priority rules. They further discussed model extensions related to priority rules. Metaheuristic methods include the following examples: Gao et al. [12] presented a classical hybrid genetic algorithm (GA) and a recent imperialist competitive algorithm (ICA) with variable neighborhood search (VNS) to solve the FJSP. Zhang et al. [13] addressed the FJSP, which includes not only processing time but also setup time and transportation time. They proposed an improved genetic algorithm to minimize makespan, total setup time, and total transportation time. Fan et al. [14] investigated the FJSP with the goal of minimizing total weighted tardiness by machine reconfiguration. They developed an improved genetic algorithm with specific problem encoding and decoding strategies. They introduced an iterative local search with an improved k-insertion neighborhood structure to further optimize the solution.
+
+Deep reinforcement learning for flexible job shop scheduling include: Zhang et al. [15] identified two main limitations in the existing research: the lack of integration between DRL and multi-agent reinforcement learning, and the absence of cooperative independent agents. They proposed a new FJSP model based on a multi-agent graph for deep reinforcement learning. Du et al. [16] proposed a hybrid multi-objective optimization algorithm that combines distribution estimation algorithm and deep Q-network (DQN). The processing sequence, machine allocation, and processing speed allocation are represented using a three-dimensional solution representation. Luo et al. [17] addressed the dynamic multi-objective flexible job shop scheduling problem with new job insertions. They proposed an online rescheduling framework called two-level deep Q-network, optimizing both total weighted tardiness and average machine utilization, which are practical objectives. Lei et al. [21] introduced a novel end-to-end hierarchical reinforcement learning framework for near-real-time resolution of large-scale DFJSPs. This framework employs a higher-level layer to automatically decompose the DFJSP into subproblems, specifically, static FJSPs of varying sizes, and utilizes two lower layers to address these subproblems. Jing et al. [22] developed a centralized learning decentralized execution (CLDE) multiagent reinforcement learning scheduling architecture, namely a graph-based multi-agent system (GMAS), to tackle the FJSP. Yuan et al. [23] proposed a new DRL framework for representation learning and policy learning, designing a novel state representation and defining a new action space. The new state representation directly reflects the state features of candidate actions, facilitating agents in capturing more effective state information and enhancing their decision-making capabilities. Huang et al. [24] proposed an end-to-end deep reinforcement learning (DRL) method to simultaneously make two decisions. To capture problem characteristics and achieve objective optimization, a Markov decision process (MDP) for the DJSP was formulated. A splicing disjunctive graph representation for the DJSP was specifically designed, and a feature extraction architecture based on graph neural networks (GNN) was proposed to mine state embeddings in the problem-solving process.
+
+Rule-based methods lack adaptability, while metaheuristic methods have higher complexity and require longer time to obtain scheduling solutions. On the other hand, DRL-based approaches aim to strike a balance between adaptive scheduling and model complexity, proposing suitable scheduling methods.
+
+# B. DEEP REINFORCEMENT LEARNING
+
+Using DRL to solve real-life problems requires abstracting them into a Markov decision problem (MDP) model, which can be described by a quintuple $< s , a , \gamma , s ^ { \prime } , r >$ . This means that agent takes action $a$ in response to observing state $s ,$ , resulting in the next state $s ^ { \prime }$ , and the environment provides a reward $r$ to the agent to assess the quality of action a. γ is the discount factor that emphasizes the current moment’s rewards [25], [26], [27].
+
+Deep reinforcement learning algorithms can be classified into three categories: value-based algorithms, policy-based algorithms, and algorithms based on the Actor-Critic (AC) framework. Value-based algorithms [28], [29] can obtain deterministic policies but are only suitable for problems with discrete state spaces. Policy-based algorithms [30] can be applied to continuous state spaces but cannot obtain deterministic policies. On the other hand, algorithms based on the AC framework inherit the advantages of the previous two categories. In this paper, we employ the Proximal Policy Optimization (PPO) algorithm [31] based on the AC framework. The parameter update method of the PPO algorithm is shown in Equation 1.
+
+$$
+\begin{array}{c} \begin{array} { c } { { { \cal J } _ { P P O } ^ { \theta ^ { k } } ( \theta ) } } \\ { { \approx \displaystyle \sum _ { ( s _ { t } , a _ { t } ) } \operatorname* { m i n } [ \frac { \frac { p _ { \theta } ( a _ { t } | s _ { t } ) } { p _ { \theta ^ { k } } ( a _ { t } | s _ { t } ) } A ^ { \theta ^ { k } } ( s _ { t } , a _ { t } ) , } } \\ { { \displaystyle  ( s _ { t } , a _ { t } )  } } \end{array} ] _ { c l i p } [ { \frac { p _ { \theta } ( a _ { t } | s _ { t } ) } { p _ { \theta ^ { k } } ( a _ { t } | s _ { t } ) } } , 1 - \varepsilon , 1 + \varepsilon ) A ^ { \theta ^ { k } } ( s _ { t } , a _ { t } ) ] . }  \end{array}
+$$
+
+where $\varepsilon$ is a hyperparameter, $\theta ^ { k }$ refers to the parameters of the policy network, and $A ^ { \theta ^ { k } } ( s _ { t } , a _ { t } )$ represents the advantage function. The update method is shown in Equation 2.
+
+$$
+{ A ^ { \theta } } ^ { k } \left( s _ { t } , a _ { t } \right) = { Q ^ { \theta } } ^ { k } \left( s _ { t } , a _ { t } \right) - { V ^ { \theta } } ^ { k } \left( s _ { t } \right)
+$$
+
+where $\boldsymbol { Q } ^ { \boldsymbol { \theta } ^ { k } } ( s _ { t } , a _ { t } )$ represents the action-value function, which is the output of the critic network, and ${ V ^ { \theta } } ^ { k } ( s _ { t } )$ represents the state-value function, which is the output of the actor network. The parameter update method in Equation 1 mainly includes two aspects: policy ratio and clipping error. $\frac { p _ { \theta } ( a _ { t } | s _ { t } ) } { p _ { \theta } k \left( a _ { t } | s _ { t } \right) }$ represents the policy ratio, which is the ratio between the new and old policiebetween them. clip $\begin{array} { r } { \left( \frac { p _ { \theta } ( a _ { t } | s _ { t } ) } { p _ { \theta } k ( a _ { t } | s _ { t } ) } , 1 - \varepsilon , 1 + \varepsilon \right) } \end{array}$ e the differencerepresents the clipping error, which is used to limit the magnitude of policy updates and prevent excessive policy changes.
+
+![](images/b3698528b339e97aed8474afdd397dddbb6dea64bb609893c30320644c9c77f4.jpg)
+FIGURE 1. FJSP Disjunctive Graph: The disjunctive graph can be represented using the symbol ${ \mathcal { G } } = ( \mathcal { O } , \mathcal { C } , \mathcal { D } )$ . Here, $\dot { \mathcal { O } } = \left\{ \pmb { O } _ { i , j } | \forall \dot { \pmb { i } } , j \right\} \cup \left\{ S t a \dot { \ b { r } } t , E n d \right\}$ represents the set of nodes. C denotes conjunctive arcs, which are directed arcs representing the processing sequence of job $\pmb { J _ { j } }$ . $\mathcal { D } = \cup _ { k } \mathcal { D } _ { k }$ represents the set of disjunctive arcs, where $\scriptstyle { \mathcal { D } } _ { k }$ is the set of machines capable of processing that particular operation.
+
+# III. PROBLEM DESCRIPTION AND MODEL ESTABLISHMENT
+
+A. SYMBOL INTRODUCTION
+
+The scheduling environment in the real world is complex and often involves unexpected events. To ensure the smooth progress of experiments, certain assumptions are made about the scheduling environment. The processing sequence of operations for the jobs is fixed, and each machine can only process one operation at a time. The processing of each operation is non-preemptive, meaning that interruptions do not occur. Additionally, the processing and waiting times for the jobs are non-negative.
+
+Each FJSP instance involves using $m$ machines to process $n$ jobs. The set of jobs to be processed is denoted as $\textbf { J } = ~ \{ J _ { 1 } , J _ { 2 } , \cdot \cdot \cdot ~ , J _ { n } \}$ , and the set of machines is denoted as $\mathbf { M } = \{ M _ { 1 } , M _ { 2 } , \cdots , M _ { m } \}$ . Each job consists of multiple operations, and the $j .$ -th operation of job $J _ { i }$ is denoted as $O _ { i , j }$ . The set of machines that can process operation $O _ { i , j }$ is represented by $\mathcal { N } ( O _ { i , j } )$ . For machine $M _ { k }$ , at the same decision moment $t$ , the set of operations that can be processed on this machine is denoted as $\mathcal { N } ( M _ { k } )$ . The processing time is represented by $p _ { i , j , k }$ , The processing start time is represented by $S _ { i , j , k }$ . Therefore, the number of available machines for operation $O _ { i , j }$ is $| \mathcal N ( O _ { i , j } ) |$ , and similarly, the number of operations processed on machine $M _ { k }$ is $| \mathcal { N } ( M _ { k } ) |$ .
+
+The disjunctive graph represents the relationships and constraints between jobs, operations, and machines in a visual manner using a node-edge diagram. It facilitates the use of graph neural networks and reinforcement learning algorithms to obtain optimal policies. The specific structure is shown in Figure 1.
+
+# B. MARKOV DECISION PROBLEM MODEL
+
+Solving FJSP using DRL involves two main stages: Firstly, the disjunctive graph is used to represent the complex scheduling environment of FJSP and extract the most critical information at the current decision moment. Then, the obtained important information is used as the state observation for the agent, which is fed into the Action network and Critic network. Through iteration, the optimal scheduling strategy is obtained. The specific process is shown in Figure 2.
+
+In this paper, the setting of states, actions, transition probabilities, and rewards in the MDP model is as follows:
+
+# 1) STATE
+
+The scheduling environment contains numerous complex pieces of information, which can be broadly summarized into two main categories: features related to jobs and operations, and attributes concerning machines. Features of operations and jobs contain the start processing time $S _ { i , j , k }$ of opreation $O _ { i , j }$ , status of operation $O _ { i , j }$ (whether $O _ { i , j }$ has been scheduled or is currently being processed), quantity of machines $| \mathcal { N } ( O _ { i , j } ) |$ , processing time on different machines $p _ { i , j , k }$ , number of unscheduled operations in jobs, completion time of jobs and so on. Features of machines contain availability time of machines, set of processable operations $| \mathcal { N } ( M _ { k } ) |$ , utilization rate of machines and so on. A detailed observation is beneficial for model development, but redundant features can diminish the expression of useful features. This phenomenon can be illustrated with a small example: in the scheduling environment, the agent only needs to acquire information about relevant jobs, operations, and machines at the current time to obtain good policies. However, if the agent also receives redundant information such as time and temperature at that moment, it will introduce noise and affect policy optimization. The solution to this problem is explained in detail in the next section.
+
+# 2) ACTIONS
+
+FJSP involves two sub-problems, namely, operation sequencing and machine selection. In this paper, these two sub-problems are combined into a single composite decision. Specifically, the agent selects the operation to be scheduled based on the critical information obtained in the first stage, and then selects an available machine from $\mathcal { N } \left( O _ { i , j } \right)$ .
+
+# 3) TRANSITION
+
+The transition $p \left( { { s } _ { t + 1 } } \left| { { s } _ { t } } , { { a } _ { t } } \right. \right)$ represents the probability distribution of the agent transiting to the next state $s _ { t + 1 }$ given the current state $s _ { t }$ and action $a _ { t }$ . The transition function has the Markov property, meaning that the future states in the scheduling environment depend only on the current state and are independent of past states. In this paper, the PPO algorithm is selected to optimize the scheduling strategy. The PPO algorithm uses the Actor network to obtain actions and the Critic network to evaluate the quality of actions in order to obtain the optimal action.
+
+# 4) REWARD
+
+The objective of this paper is to minimize the makespan of jobs. Inspired by reference [1], the reward function is set in
+
+![](images/71737306c08ddfeaa4e86b9075936eceddb9c97d6072fe4aaa4f4b13f3a6905b.jpg)
+FIGURE 2. The framework of utilizing DRL to solve the FJSP:In the environment part, the FJSP instance is first transformed into a disjunctive graph. Then, graph neural networks and deep learning modules are used to extract information relevant to the current decision moment from the disjunctive graph. This information is then used as the state input for the Actor network and Critic network. The target network periodically copies the network parameters from the main network every C time steps. The loss function is calculated based on the output results of the two networks to further update the parameters of the main network. Furthermore, the Actor network obtains the distribution probability for each action, while the Critic network evaluates the quality of each action. The goal is to find the optimal action that minimizes the processing time for the jobs.
+
+the form shown in Equation 3.
+
+$$
+r \left( s _ { t } , a , s _ { t + 1 } \right) = C _ { \operatorname* { m a x } } \left( s _ { t } \right) - C _ { \operatorname* { m a x } } \left( s _ { t + 1 } \right)
+$$
+
+where $C _ { \mathrm { m a x } } \left( s _ { t } \right)$ represents the maximum makespan under state $s _ { t }$ . The agent judges the quality of the policy by continuously optimizing the difference between the maximum makespan of the previous state and the next state. If the difference is positive, it indicates an improvement in the policy compared to the previous state. If the reward value is 0, it signifies algorithm convergence, indicating that the agent’s adopted policy has become stable. In the entire instance, the true completion time can only be determined after all processes are completed. Therefore, the agent must rely on immediate rewards to gradually optimize its decisions. In this study, the estimated completion time of the job serves as the basis for immediate rewards, calculated based on the current state observed by the agent. Immediate rewards lay the foundation for the calculation of cumulative rewards, which reflect the overall benefit of a series of actions. Through an effective balance between these two, the agent can be guided to learn optimal strategies in complex environments.
+
+# IV. METHOD
+
+In this study, a lightweight attention mechanism is employed to further extract graph features from the graph neural network, with the expectation of obtaining effective features in complex scheduling environments. This enables the agent to accurately observe the key information in the scheduling environment and make decisions that are more suitable for the current environment. Assuming the input vector is $f \in$ $\mathbb { R } ^ { C \times M \times F }$ , the operation of GGCT is described in Equation 4.
+
+$$
+\hat { f } = G \left( f | \alpha , \beta , \gamma \right) , \alpha , \beta , \gamma \in \mathbb { R } ^ { C }
+$$
+
+where $C$ refers to the number of channels, $M$ refers to the number of machines, and $F$ refers to the dimension of global features. Global features are defined as the characteristics of disjunctive graphs obtained after processing by graph neural networks. In this paper, we set $F$ as $5 . \ \alpha , \ \beta$ , and $\gamma$ are trainable parameters. The embedding weight $\alpha$ is responsible for adjusting the embedding output. The gate weight $\gamma$ and bias $\beta$ control the activation of the gate adaptation module. The overall network structure is shown in Figure 3.
+
+# A. THE PROBLEM OF FEATURE REDUNDANCY
+
+The model we propose is designed to aid agents in identifying the features related to jobs that require scheduling at the current moment, prioritizing the processing of this information to accelerate the convergence speed and decision-making efficiency of the agents. The scheduling environment includes information about jobs, operations, and machines. Some networks are capable of addressing scheduling problems for smaller-scale instances but fail when applied to largerscale instances. The crux of the issue lies in the exponential growth of information in larger-scale instances. Specifically, when scheduling a process $O _ { i , j }$ , the agent seeks to obtain features related to $O _ { i , j }$ and its associated machines $\mathcal { N } \left( O _ { i , j } \right)$ . While the agent is capable of filtering out some redundant information in smaller-scale instances, the sheer volume of information requiring attention in larger-scale instances becomes overwhelmingly large, resulting in substantially extended training durations.
+
+![](images/931f5b19a9d65ed67f4f3476d13d67a3cfe9f637077344e9aaf752f1cebb372a.jpg)
+FIGURE 3. Overall network architecture: The disjunctive graph is fed into the graph neural network to obtain feature vectors between nodes and between nodes and edges. These vectors are then passed into the GGCT module, which extracts relevant information. The resulting information vector is used as the state input for the Actor and Critic networks, and the optimal scheduling strategy for that state is obtained.
+
+Unfortunately, even with significantly increased training time, the agent’s performance does not improve significantly. This is because the large number of feature updates not only increases computational costs and time, but also leads to the overshadowing of relevant features by redundant feature updates. Consequently, the agent may make inappropriate decisions due to incorrect judgments about the current scheduling environment. This can be mathematically expressed as shown in Equation 5.
+
+$$
+{ \frac { \partial f } { \partial x _ { i } } } = { \frac { \partial f } { \partial x _ { 1 } } } \cdot { \frac { \partial x _ { 1 } } { \partial x _ { i } } } + { \frac { \partial f } { \partial x _ { 2 } } } \cdot { \frac { \partial x _ { 2 } } { \partial x _ { i } } } + \cdot \cdot \cdot + { \frac { \partial f } { \partial x _ { n } } } \cdot { \frac { \partial x _ { n } } { \partial x _ { i } } }
+$$
+
+where $f$ $( x _ { 1 } , x _ { 2 } , x _ { 3 } , \cdot \cdot \cdot , x _ { n } )$ represents the feature expression of the disjunctive graph. $x _ { 1 } , x _ { 2 } , x _ { 3 } , \cdots , x _ { n }$ denote different types of features observed by the agent, and $x _ { i }$ represents a key feature that the agent must observe. Therefore, $\frac { \partial f } { \partial x _ { i } }$ represents the corresponding change in the function value $f$ when $x _ { i }$ undergoes a small variation. As the number of observed features $n$ increases, the value of $\textstyle { \frac { \partial f } { \partial x _ { i } } }$ also increases. The impact of the variation in $x _ { i }$ on $\textstyle { \frac { \partial f } { \partial x _ { i } } }$ becomes smaller and gradually gets overshadowed by redundant features, resulting in a decreased influence on the agent’s decisionmaking. Therefore, an attention mechanism is chosen to select effective features to enhance the algorithm’s efficiency and performance.
+
+# B. GRAPH GATED CHANNEL TRANSFORMATION
+
+To avoid the interference of redundant information and extract relevant information for the current decision-making moment, an attention mechanism is introduced. Inspired by the literature [20], we propose the GGCT attention mechanism, which is illustrated in Figure 4.
+
+![](images/14a87821a77faf60c72cfd8aaf06c6aabebfc3fa289400bdb474e87bf68c5ffc.jpg)
+FIGURE 4. GGCT Attention Mechanism Architecture: The graph features $\pmb { f _ { c } }$ processed by the graph neural network have dimensions of $\pmb { C } \times \pmb { M } \times \pmb { F }$ . The graph features $\pmb { f } _ { c } ^ { 1 }$ passed into GGCT have dimensions of $\pmb { C } \times \pmb { F } \times \pmb { M }$ . The graph features $\pmb { f } _ { c } ^ { 3 }$ obtained after the global contextual embedding module have dimensions of $\pmb { c } \times \pmb { 1 } \times \pmb { 1 }$ . The graph features $\hat { \pmb f } _ { \pmb c }$ obtained after the gate adaptation module.
+
+The GGCT mainly consists of two parts: the Global Context Embedding module (represented as part A in Figure 4) and the Gating Adaptation module (represented as part B in Figure 4). The Global Context Embedding module normalizes the graph features processed by the graph neural network and sends them to the corresponding channels, calculating the attention weights for different channels. In deep learning, each channel corresponds to a feature vector, with the number of channels determining the representational capacity and complexity of the layer. When applied to FJSP, each channel corresponds to a set of feature vectors, with the number of channels dictating the representational capacity and complexity of the attention mechanism. Too many channels can lead to slow training issues, while too few channels may result in diminished network learning capability, preventing important features from being adequately represented.
+
+The Gating Adaptation module adjusts the input features adaptively based on the normalized outputs. There is a problem when sending the disjunctive graph features into the Global Context Embedding module. Previous research directly sent the processed features to the channels, where each feature corresponds to each machine. However, the number of machines varies in different instances. If no changes are made in this part, the algorithm would need to be retrained for every instance change. To ensure the generalization of GGCT, we send the global features of the disjunctive graph into the channels and calculate attention weights to highlight the changing process of the global scheduling environment at different time steps. This process is shown in Equation 6.
+
+$$
+f _ { c } ^ { 1 } = f _ { c } . p e r m u t e ( 0 , 2 , 1 )
+$$
+
+In this case, the disjunctive graph features processed by the graph neural network are denoted as $F = \{ f _ { 1 } , f _ { 2 } , \cdot \cdot \cdot , f _ { C } \} $ where $C$ represents the number of channels. Each channel is represented by $f _ { c } ~ = ~ \left\{ f _ { c } \right\} _ { F \times M } ~ \in ~ \mathbb { R } ^ { F \times M }$ , where $c \in$ $\{ 1 , 2 , \cdots , C \} . f _ { c } ^ { 1 }$ represents the disjunctive graph features after dimension reversal. Next, $f _ { c } ^ { 1 }$ is sent to the Global Context Embedding module. Firstly, the first normalization module is used to capture the global context information in each channel. The importance of each channel is determined by introducing trainable parameters, denoted as $\alpha \quad =$ $\{ \alpha _ { 1 } , \alpha _ { 2 } \cdots , \alpha _ { C } \}$ , as shown in Equation 7.
+
+$$
+f _ { c } ^ { 2 } = \alpha _ { c } | | x _ { c } | | _ { 2 } = \alpha _ { c } \left\{ \left[ \sum _ { i = 1 } ^ { F } \sum _ { j = 1 } ^ { M } \left( f _ { c } ^ { 1 } \right) ^ { 2 } \right] + \epsilon \right\} ^ { \frac { 1 } { 2 } }
+$$
+
+where $\epsilon$ is a very small constant to avoid division by zero in the square root term. This module changes the importance of each channel by training the $\alpha _ { c }$ parameter for each channel, thereby obtaining critical information from the scheduling environment. Finally, channel normalization is achieved using the $\mathcal { L } _ { 2 }$ norm to establish competition among channels, as shown in Equation 8.
+
+$$
+f _ { c } ^ { 3 } = \frac { \sqrt { C } f _ { c } ^ { 2 } } { | | f | | _ { 2 } } = \frac { \sqrt { C } f _ { c } ^ { 2 } } { \left[ \sum _ { c = 1 } ^ { C } \left( f _ { c } ^ { 2 } \right) ^ { 2 } + \epsilon \right] ^ { \frac { 1 } { 2 } } }
+$$
+
+The second part is the Gating Adaptation module. Through this module, the attention model further dynamically adjusts the attention weights based on the input features and contextual information, selectively focusing on relevant parts of the input. This improves the model’s attention to important information and enhances its performance in scheduling tasks. The calculation process is shown in Equation 12.
+
+# Algorithm 1 Training PPO Network
+
+Require: GGCT network; actor network; critic network; $\theta$ ; $\omega { \ : } ; \phi { \ : } ;$ ;
+Ensure: Policy using in FJSP
+1: Sample a batch of FJSP instances $\boldsymbol { B }$ ;
+2: for $i = 1 , 2 , \dots , \tau$ do
+3: for $b = 1 , 2 , \dots , B $ do
+4: while is not terminal do
+5: initialize $s$ based on instance $b$ ;
+6: Extracting features $f _ { c }$ from the GNN network;
+7: Permute dimensions to obtain features $f _ { c } ^ { 1 }$ using Equation (6);
+8: Obtain features $\hat { f } _ { c }$ though GGCT module using Equation [eq7](7)(8)(9);
+9: Take an action $a _ { t }$ ;
+10: Receive reward $r _ { t }$ using Equation (4) and next state $s _ { t + 1 }$ ;
+11: $s _ { t } \gets s _ { t + 1 }$ ;
+12: end while
+13: Compute advantage estimates $A ^ { \theta ^ { k } } ( s _ { t } , a _ { t } )$ using Equation (2);
+14: Compute PPO loss using Equation (1);
+15: Update parametersθ, ${ \mathbf { \nabla } } _ { , \omega , \phi }$ per $\mathcal { R }$ epoches;
+16: end for
+17: end for
+
+$$
+\hat { f } _ { c } = x _ { c } \left[ 1 + \operatorname { t a n h } \left( \gamma _ { c } f _ { c } ^ { 3 } + \beta _ { c } \right) \right]
+$$
+
+In the Gating Adaptation module, the competition among channels is established by dynamically adjusting $\gamma \quad =$ $\{ \gamma _ { 1 } , \gamma _ { 2 } , \cdots , \gamma _ { C } \}$ and $\beta ~ = ~ \{ \beta _ { 1 } , \beta _ { 2 } , \cdot \cdot \cdot , \beta _ { C } \}$ . This further enables the model to obtain contextual information from the scheduling environment.
+
+# C. LIGHTWEIGHT OF GRAPH GATED CHANNEL TRANSFORMATION
+
+It has been demonstrated in the literature [32] that in reinforcement learning, excessively heavy network structures can lead to early overestimation, resulting in a decline in network performance. Additionally, deep networks are also prone to overfitting. On the other hand, overly lightweight networks may not be able to capture broader and deeper feature representations. Therefore, a trade-off between the two is necessary to obtain a more reasonable network structure. Generally, the number of parameters in a network is directly proportional to its complexity. The Global Context Embedding module contains a learnable parameter $\alpha$ , with a complexity of $O ( C )$ . The Gating Adaptation module contains two scientific parameters, $\beta$ and $\gamma$ , with a complexity of $O ( C )$ . Although fully connected layers can also achieve global information embedding, their complexity is $O ( C ^ { 2 } )$ , significantly increasing the complexity and computational cost of the algorithm.
+
+Here is the pseudocode for the entire model, as shown in Algorithm 1.
+
+# V. EXPERIMENT
+
+During the experiment, smaller datasets are used to train the model, followed by testing the model’s generalization using larger datasets and classical datasets. The training is performed using four datasets: 1005, 1510, 2005, and 2010. Subsequently, the trained models are tested for performance using datasets 3010, 4010, and classical datasets. In this context, 1005 refers to the utilization of 5 machines to process 10 jobs, where the first two digits represent the number of jobs and the last two digits represent the number of machines. The optimization objective of this study is to minimize makespan, thus the following experiments primarily focus on comparing the performance in terms of processing time.
+
+The experimental environment in this study was implemented on the Ubuntu 18.04.6 LTS operating system using the PyTorch framework. The CPU used was Intel(R) Xeon(R) Gold 5218. The parameter settings for training are as follows: a learning rate of 0.00002, a discount factor of 1, and the Adam optimizer for updates. The training was conducted on 100 instances with a batch size of 20 and a total of 1000 iterations, the number of channel $C$ is 8.
+
+# A. EXPERIMENTAL RESULTS ON DIFFERENT DATASETS
+
+Generated datasets refer to consistently sized and wellstructured datasets obtained through specific programs. They mainly include six datasets: 1005, 1510, 2005, 2010, 3010, and 4010. Generated datasets can be flexibly adjusted in size according to the author’s requirements, allowing for more flexible evaluation of the model’s performance to adapt to different testing scenarios. On the other hand, classic datasets consist of datasets of different scales that are more closely related to real-world scheduling problems, focusing more on testing the model’s generalization ability. The classic datasets mainly include the mk dataset and the la dataset. The mk dataset [33] includes ten instances, while the la dataset [34] is divided into rdata, edata, and vdata, with each group containing 40 instances.
+
+In the experiments, we selected Floating Input Floating Output (FIFO), most operations remaining (MOR), shortest processing time (SPT), most work remaining (MWKR), OR-Tools (Operations Research Tools), and methods from the literature [18] as comparative experiments. FIFO, MOR, SPT, and MWKR are priority scheduling strategies. OR-Tools is an open-source toolkit developed by Google for efficiently solving mathematical optimization problems. The methods from the literature [18] are based on reinforcement learning.
+
+In addition to comparing different types of scheduling strategies in the experiments, various sampling strategy methods employed by agents in reinforcement learning were also compared. Sampling strategies refer to the selection of actions based on the probability distribution output by the Actor network. That is, during the training process of the agent, the policy determines the probability distribution of each possible action, and then an action is chosen based on these probabilities for exploration. The exploration strategies are categorized into greedy strategies and stochastic strategies, with the calculation method for the greedy strategy outlined as Equation 10.
+
+$$
+a ^ { * } = \arg \operatorname* { m a x } _ { a } \mathcal { Q } \left( s , a \right)
+$$
+
+where $a ^ { * }$ represents the optimal action selected under a given state $s$ based on the current policy or value function $Q \left( s , a \right)$ . In essence, within any given state, the greedy strategy invariably selects the action with the highest expected return. The calculation method for the stochastic strategy is as Equation 11.
+
+$$
+\pi \left( a | s \right) = \frac { \exp \left( P \left( a , s \right) \right) } { \sum _ { a \prime \in A } \exp \left( P \left( a \prime , s \right) \right) }
+$$
+
+where $P \left( a , s \right)$ represents the transition probability of taking action $a$ in state $s$ . This sampling strategy enables the algorithm to explore non-greedy strategies, particularly during the early stages of training when the agent’s understanding of the environment is still superficial. The stochastic sampling approach aids in preventing the agent from prematurely converging to local optima.
+
+# 1) GENERATED DATASETS
+
+We conducted training using the 1005, 1510, 2005, and 2010 datasets. In Figure 5, we compared the training curves of our model and the models from the literature [18] on different datasets under the same training set.
+
+In Figure 5(a), the model from the literature [18] not only converges faster but also achieves higher performance after convergence compared to the model proposed in this paper. However, this situation changes in the 1510, 2005, and 2010 training datasets, where the model proposed in this paper shows significantly better convergence speed and performance than the model from the literature. This is because in smaller training datasets, the agent can effectively observe the graph features processed by the graph neural network, and the introduction of attention actually slows down the overall convergence speed. However, in larger datasets, the performance of GGCT is better utilized as it can effectively extract key information while suppressing other information, thereby accelerating the convergence process. This further demonstrates that GGCT has a smaller parameter size and complexity.
+
+We used the model trained on the 1005 dataset to test the FJSP instances in the remaining datasets. Each dataset contains 100 instances, and we took the average of these instances for comparison. The comparison results are shown in Table 1.
+
+The gap in Table $^ { 1 }$ can be calculated using the Equation 12.
+
+$$
+\varepsilon = { \frac { C _ { \mathrm { m a x } } - C { \prime } _ { \mathrm { m a x } } } { C { \prime } _ { \mathrm { m a x } } } } \times 1 0 0 \%
+$$
+
+where $C \prime _ { \mathrm { { m a x } } }$ is the best solution (not necessarily optimal). Here, $C \prime _ { \mathrm { { m a x } } }$ refers to the results obtained after solving with OR-Tools, which is suited for addressing problems that have well-defined objectives and constraints, essentially those with a clear mathematical model. In contrast, reinforcement learning involves agents continuously interacting with an environment and its dynamic changes, which are challenging to fully model, to learn strategies. Therefore, the experimental performance of OR-Tools is superior to that of reinforcement learning algorithms.
+
+From different perspectives of scheduling methods, the DRL method clearly outperforms the priority scheduling rule methods, demonstrating the advantages of adaptive approaches. From the perspective of different exploration strategies, the effect of random exploration strategy is significantly better than the greedy strategy. The greedy strategy only focuses on immediate benefits, making it prone to local optima and lacking exploration capability. From the perspective of different models, our model performs better than the models in the literature [18], further proving the necessity of introducing attention mechanisms in complex scheduling environments. The experimental results in Table 1 are the averages of 100 instances, and the average values are easily influenced by outliers. Therefore, box plots are used to visualize the distribution of the 100 test instances, as shown in Figure 6.
+
+From the perspective of the median in Figure 6, it can be seen that the deep reinforcement learning model has a significant advantage. The agent using the random search strategy and norm normalization model has a lower makespan. In terms of the length of the boxes, our model in the 1510 and
+
+![](images/0c034057e5f4a9a5c8873fe1998c824c28fab856836a28b2097ae3ba1d57e399.jpg)
+FIGURE 5. The training process of algorithms in different datasets: The horizontal axis represents the number of iterations, and the vertical axis represents the average makespan. The lines in the graph correspond to the average values within the window step, while the shaded area represents the variance of the $\pmb { 9 5 \% }$ confidence interval.
+
+TABLE 1. Comparison of makespan for various methods: After training, the average of the 100 test results is provided. The optimal results are highlighted in red. The percentages indicate the distance from the best solution.
+
+<table><tr><td>dataset</td><td></td><td>FIFO</td><td>MOR</td><td>SPT</td><td>MWKR</td><td>OR-Tools</td><td>D-G[18]</td><td>D-S[18]</td><td>our-G</td><td>our</td></tr><tr><td rowspan="2">1005</td><td>Cmax</td><td>110.72</td><td>110.98</td><td>111.01</td><td>110.89</td><td>96.59</td><td>111.67</td><td>105.61</td><td>112.46</td><td>104.98</td></tr><tr><td>Gap</td><td>14.67%</td><td>14.95%</td><td>14.98%</td><td>14.85%</td><td>-</td><td>15.71%</td><td>9.38%</td><td>16.87%</td><td>8.73%</td></tr><tr><td rowspan="2">1510</td><td>Cmax</td><td>173.73</td><td>173.71</td><td>173.72</td><td>174.16</td><td>145.42</td><td>166.92</td><td>160.36</td><td>167.47</td><td>159.64</td></tr><tr><td>Gap</td><td>19.48%</td><td>19.47%</td><td>19.48%</td><td>19.78%</td><td>1</td><td>14.80%</td><td>10.31%</td><td>15.18%</td><td>9.79%</td></tr><tr><td rowspan="2">2005</td><td>Cmax</td><td>210.40</td><td>210.78</td><td>210.59</td><td>210.41</td><td>188.45</td><td>211.22</td><td>207.50</td><td>211.47</td><td>204.13</td></tr><tr><td>Gap</td><td>11.69%</td><td>11.89%</td><td>11.79%</td><td>11.69%</td><td>■</td><td>12.10%</td><td>10.13%</td><td>12.24%</td><td>8.34%</td></tr><tr><td rowspan="2">2010</td><td>Cmax</td><td>226.10</td><td>226.19</td><td>226.06</td><td>226.56</td><td>197.24</td><td>215.78</td><td>214.87</td><td>216.77</td><td>210.93</td></tr><tr><td>Gap</td><td>14.66%</td><td>14.71%</td><td>14.64%</td><td>14.89%</td><td></td><td>9.43%</td><td>8.97%</td><td>9.93%</td><td>6.97%</td></tr><tr><td rowspan="2">3010</td><td>Cmax</td><td>325.00</td><td>325.55</td><td>324.78</td><td>324.99</td><td>294.10</td><td>313.04</td><td>312.20</td><td>316.26</td><td>308.95</td></tr><tr><td>Gap</td><td>10.53%</td><td>10.72%</td><td>10.45%</td><td>10.53%</td><td>1</td><td>6.46%</td><td>6.18%</td><td>7.56%</td><td>5.07%</td></tr><tr><td rowspan="2">4010</td><td>Cmax</td><td>427.14</td><td>427.13</td><td>427.48</td><td>426.93</td><td>397.36</td><td>416.18</td><td>415.14</td><td>418.68</td><td>410.48</td></tr><tr><td>Gap</td><td>7.51%</td><td>7.51%</td><td>7.60%</td><td>7.46%</td><td>-</td><td>4.75%</td><td>4.49%</td><td>5.38%</td><td>3.32%</td></tr></table>
+
+![](images/53d7f6c96a9e80dac81815351c09755ffda62b5249b4f620f6c191f3d0bf0d10.jpg)
+FIGURE 6. Box plots of the algorithm on the 1005, 1510, 2005, 2010, 3010, and 4010 datasets: Each box in the plot displays the maximum data point, the 75th percentile, the median, the 25th percentile, and the minimum data point from top to bottom. The orange dots on the box represent the makespan of different instances, and the circles in the plot represent mild outliers.
+
+2010 datasets has significantly shorter box lengths compared to other methods. From the perspective of the upper and lower limits, our model performs well in all datasets. In Figure 6, the evaluation of different methods in the datasets is done from a macro perspective, ignoring the performance of individual instances in different methods. Therefore, Figure 7 presents a Gantt chart comparison between our model and different methods for the same instances.
+
+The selected instance in Figure 7 is one of the instances from the 4010 dataset. Our model has shorter processing times compared to other scheduling methods, and the Gantt chart also shows less idle time for each machine. The experiments discussed our model from both a micro and macro perspective through tables and images, demonstrating its overall good performance.
+
+![](images/85d05895242ac1f176d900949eeee8cbb59bda57bdab456cf99c022b855572af.jpg)
+FIGURE 7. The Gantt chart for different methods on the 4010-scale instances: The horizontal axis represents time, the vertical axis represents machine numbers, and the horizontal bars represent the duration of activities and their actual completion.
+
+# 2) CLASSICAL DATASETS
+
+Generated datasets of the same scale cannot test the generalization of the model. For this, classical datasets are needed for testing. Table 2 shows the makespan of different methods on classical datasets.
+
+From Table 2, it can be seen that in the classical datasets, our model is more effective than other methods. The average value does not show the overall distribution of the data, so box plots are used to visualize the distribution of makespan for each instance under different methods, as shown in Figure 8.
+
+In Figure 8(a)(b)(d), most of the outliers are due to the large scale of those instances. Applying different scheduling strategies to solve these instances requires more time, resulting in them becoming outliers. Apart from that, from the perspective of the median and the upper and lower limits, our model performs well. There is not a significant difference in the size of the boxes between our model and the other methods. Furthermore, the advantage of our model is demonstrated from a micro perspective using instances from the mk dataset, as shown in Figure 9.
+
+In Figure 9, instances from the mk dataset with a scale of 1006 were selected. It can be observed that our1 model has a much smaller makespan compared to the other methods, and there are also very few idle time in the Gantt chart, which, from another perspective, improves machine utilization. We conducted experiments with our proposed model on both generated datasets and classical datasets, and in the environment set in this article, our model performs well.
+
+# B. EVALUATION OF EXPERIMENTAL RESULTS
+
+In the previous section, we demonstrated the performance of the proposed algorithm in different datasets from three aspects: average, box plots, and Gantt charts. However, the final experimental results may not fully highlight the performance of the proposed model. Therefore, in the following sections, we comprehensively evaluate the performance of the algorithm from different aspects through ablation experiments and t-SNE (t-Distributed Stochastic Neighbor Embedding) experiments.
+
+# 1) ABLATION EXPERIMENTS
+
+Ablation experiments demonstrate the effectiveness of a certain module by comparing the experimental results with and without that module. Therefore, in order to compare the effectiveness of the GGCT module and obtain new global features, we conducted three ablation experiments, and Table 3 shows the experimental results on the generated dataset for these three experiments.
+
+Table 3 fully demonstrates the effectiveness of the GGCT module and obtaining new global features in the generated dataset. It is worth noting that when introducing the GGCT module without new global features, it can only be obtained on the 1005, 1510, 2005, and 2010 datasets, and the test results of these four experiments can only be obtained with weight files trained on themselves, with almost zero generalization. Therefore, the GGCT module only functions when new global features are obtained. Table 4 shows the experimental results on classical datasets for these three experiments.
+
+TABLE 2. Comparison of makespan for various methods: After training, the average of the 100 test results is provided. The optimal results are highlighted in red. The percentages indicate the distance from the best solution.
+
+<table><tr><td>dataset</td><td>FIFO</td><td></td><td>MOR</td><td>SPT</td><td>MWKR</td><td>OR-Tools</td><td>D-G[18]</td><td>D-S[18]</td><td>our-G</td><td>our</td></tr><tr><td rowspan="2">mk</td><td>Cmax</td><td>200.70</td><td>202.90</td><td>200.60</td><td>202.90</td><td>174.90</td><td>200.30</td><td>193.50</td><td>197.30</td><td>191.20</td></tr><tr><td>Gap</td><td>25.43%</td><td>26.81%</td><td>25.37%</td><td>26.81%</td><td>1</td><td>30.05%</td><td>21.12%</td><td>23.50%</td><td>19.68%</td></tr><tr><td rowspan="2">la(rdata)</td><td>Cmax</td><td>1036.03</td><td>1034.20</td><td>1033.63</td><td>1032.48</td><td>938.38</td><td>1044.03</td><td>1004.33</td><td>1029.35</td><td>987.38</td></tr><tr><td>Gap</td><td>10.89%</td><td>10.70%</td><td>10.64%</td><td>10.51%</td><td>-</td><td>12.85%</td><td>7.5%</td><td>10.18%</td><td>5.69%</td></tr><tr><td rowspan="2">la(edata)</td><td>Cmax</td><td>1164.90</td><td>1159.20</td><td>1166.23</td><td>1161.35</td><td>1026.70</td><td>1204.45</td><td>1135.78</td><td>1191.05</td><td>1116.78</td></tr><tr><td>Gap</td><td>12.75%</td><td>12.20%</td><td>12.88%</td><td>12.41%</td><td>-</td><td>17.24%</td><td>9.93%</td><td>15.28%</td><td>8.09%</td></tr><tr><td rowspan="2">la(vdata)</td><td>Cmax</td><td>950.40</td><td>950.90</td><td>949.55</td><td>953.03</td><td>924.40</td><td>950.75</td><td>934.83</td><td>953.65</td><td>930.53</td></tr><tr><td>Gap</td><td>3.47%</td><td>3.52%</td><td>3.37%</td><td>3.75%</td><td>-</td><td>3.96%</td><td>1.77%</td><td>3.82%</td><td>1.30%</td></tr></table>
+
+![](images/1bf9f8087bececb523c69acee7b1c705a18b41a6887076881953adfa965acd08.jpg)
+FIGURE 8. Box plots of the algorithm on the mk, La(rdata), La(edata), and La(vdata) datasets: Each box in the plot displays the maximum data point, the 75th percentile, the median, the 25th percentile, and the minimum data point from top to bottom. The orange dots on the box represent the makespan of different instances, and the circles in the plot represent mild outliers.
+
+![](images/81651134ac771ae1220c4a07a92557520af8a24fefc504ae45b8e1409881b89c.jpg)
+FIGURE 9. The Gantt chart for different methods on the 1006-scale instances: The horizontal axis represents time, the vertical axis represents machine numbers, and the horizontal bars represent the duration of activities and their actual completion.
+
+TABLE 3. Comparison of makespan for various methods: Average makespan is calculated based on 100 test results. The optimal result is highlighted in red.
+
+<table><tr><td>GGCT</td><td>Global features</td><td>1005</td><td>1510</td><td>2005</td><td>2010</td><td>3010</td><td>4010</td><td>Mean</td></tr><tr><td>×</td><td>×</td><td>105.79</td><td>160.68</td><td>204.77</td><td>211.71</td><td>309.96</td><td>413.18</td><td>234.35</td></tr><tr><td></td><td>×</td><td>105.41</td><td>161.18</td><td>207.91</td><td>216.62</td><td></td><td></td><td></td></tr><tr><td>1</td><td>v</td><td>104.98</td><td>159.64</td><td>204.13</td><td>210.93</td><td>308.95</td><td>410.48</td><td>233.19</td></tr></table>
+
+Table 4 fully demonstrates the effectiveness of the GGCT module and new global features in the classical datasets.
+
+Consistent with the experiments in Table 3, without obtaining new global features, the GGCT module cannot be tested on classical datasets. This further verifies that the new global feature module enhances the model’s generalization.
+
+TABLE 4. Comparison of makespan for various methods: Average makespan is calculated based on 100 test results. The optimal result is highlighted in red.
+
+<table><tr><td>Attention</td><td>Mean operation</td><td>mk</td><td>la(rdata)</td><td>la(edata)</td><td>la(vdata)</td><td>Mean</td></tr><tr><td>×</td><td>×</td><td>191.80</td><td>989.83</td><td>1121.18</td><td>932.18</td><td>808.75</td></tr><tr><td>&lt;</td><td>×</td><td></td><td></td><td></td><td></td><td></td></tr><tr><td>&lt;</td><td>v</td><td>191.20</td><td>987.38</td><td>1116.78</td><td>930.53</td><td>806.47</td></tr></table>
+
+![](images/4e001d774c6b2d215bda2021fd673176ef671476f33904202f0d44e6db5efde8.jpg)
+FIGURE 10. Visualization graphs for different training sets: different colors represent different actions. We use t-SNE to reduce the dimensionality of extracted features from the first stage to a two-dimensional space, and then subjective visualization is achieved.
+
+# 2) t-DISTRIBUTED STOCHASTIC NEIGHBOR EMBEDDING
+
+t-SNE is a common method for visualizing data by mapping high-dimensional data to a two-dimensional space, allowing for observation of relationships between data points. When applying DRL to the FJSP, it typically involves two stages, which are detailed in section II-B. The effectiveness of the information obtained in the first stage directly affects the policy selection in the Actor and Critic networks. Obtaining effective features in the first stage can significantly improve the decision-making efficiency of the intelligent agent. Therefore, t-SNE is used to visualize the relationships among these features. The visualization results of the experiment are shown in Figure 10.
+
+The subplots (g), (h), (i), and (j) in Figure 10 are taken from one of the instances in mk, La(rdata), La(edata), and La(vdata). From the figure, we can observe that our model is able to effectively extract features from the disjunctive graph, thereby improving the decision-making efficiency of the intelligent agent. This further demonstrates that the state information obtained by the GGCT module is crucial.
+
+# VI. CONCLUSION
+
+Flexible job shop scheduling enables effective arrangement and optimization of production tasks, improving production efficiency. This paper proposes an end-to-end deep reinforcement learning framework, Learning to Dispatch for Flexible Job Shop Scheduling based on Deep Reinforcement Learning via Graph Gated Channel Transformation, to achieve adaptive scheduling tasks. The agent acquires state information from the disjunctive graph in the scheduling environment, provides appropriate actions, and the environment provides feedback on the quality of the scheduling through a reward function, thereby obtaining suitable scheduling strategies. To address the issue of not being able to obtain critical information from the disjunctive graph, an attention mechanism is introduced to avoid redundant features affecting the representation of useful features. To overcome the lack of generalization in the model, we change the representation of disjunctive graph features by incorporating global features into each channel to capture key features. Modules with excessive parameters can increase the parameter count of the network, so to avoid training difficulties and overfitting, we introduce the GGCT lightweight attention mechanism to balance the relationship between parameter count and accuracy. Finally, the proposed model is experimented on generated datasets and classical datasets, both showing good performance. In the future, we plan to further enhance the performance of our approach and extend it to support other types of workshop scheduling problems and complex environments with uncertainties.
+
+#

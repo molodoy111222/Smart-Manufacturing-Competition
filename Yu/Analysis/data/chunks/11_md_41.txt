@@ -1,0 +1,12 @@
+mbol \varpi _ { j , \boldsymbol k } ^ { \prime } } } \right) | | \mathbf { M L P } _ { \boldsymbol \eta _ { 4 } } \left( \mu _ { j , \boldsymbol k } \right) | ) } \\ & { \overline { { \boldsymbol \varpi _ { j , \boldsymbol k } ^ { \prime } } } = \displaystyle \sum _ { \boldsymbol f \in F , \mathcal { M } _ { j , \boldsymbol k } \in \mathcal { N } _ { j , \boldsymbol k } ^ { t } } \varpi _ { f , \boldsymbol k , i } ^ { \prime } } \end{array}
+$$
+
+Since $\mathcal { N } _ { j , k } ^ { t }$ may include multiple machines, the summation is , performed over all available machine nodes in $\mathcal { N } _ { j , k } ^ { t }$ by Eq. (35).
+
+4) Stacking and Pooling: The embedding $\nu _ { f } ^ { \prime }$ of $F _ { f }$ , the embedding $\varpi _ { f , k , i } ^ { \prime }$ of $M _ { f , k , i }$ , and the embedding $\mu _ { j , k } ^ { \prime }$ of $O _ { j , k }$ , , ,are considered to represent a single HGNN layer. Then, the standard mean pooling method is employed to compute the average value of all nodeThe resulting embedding $h _ { t } ^ { D } \in \mathbb { R } ^ { 3 d }$ gs before concatenaof the HDG state $\mathcal { H } _ { t } ^ { D }$ composed of three $d \mathbf { \cdot }$ -dimensional vectors, is then combined as follows:
+
+$$
+h _ { t } ^ { D } = \left[ \frac { 1 } { | \mathcal { F } | } \sum _ { F _ { f } \in \mathcal { F } } \nu _ { f } ^ { \prime L } | | \frac { 1 } { | \mathcal { M } | } \sum _ { M _ { f , k , i } \in \mathcal { M } } \varpi _ { f , k , i } ^ { \prime L } | | \frac { 1 } { | \mathcal { O } | } \sum _ { O _ { j , k } \in \mathcal { O } } \mu _ { j , k } ^ { \prime L } \right] .
+$$
+
+Through the above process, the five feature vectors of varying sizes in $\mathcal { H } _ { t } ^ { D }$ are ultimately transformed into a fixeddimension embedding.

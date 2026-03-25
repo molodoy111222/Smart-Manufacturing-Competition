@@ -1,0 +1,28 @@
+# III. PRELIMINARIES
+
+The DJSP environment investigated in this paper follows previous relevant studies (e.g., [26]–[28]). The shop has 10 machines, and jobs arrive randomly according to a Poisson process. Each job is assigned a random path, which is a sequence of operations specifying the order in which the machines will be visited. A job will not revisit the same machine (i.e., non-reentrant job-shop). The number of operations $n _ { i }$ for each job $J _ { i }$ follows a discrete uniform distribution $U [ 2 , 1 0 ]$ and the processing time $p _ { i j }$ for each operation follows a uniform distribution $U [ 1 , 9 9 ]$ , where $i$ is the job index and $j$ is the operation index. Each job $J _ { i }$ has a due date $d _ { i }$ :
+
+$$
+d _ { i } = a t _ { i } + c \times \sum _ { j = 1 } ^ { n _ { i } } p _ { i j } ,
+$$
+
+![](images/a134f628892cd4ed73cbac25b663da1284f1e49db4f71e81da4a30b2e0449b4e.jpg)
+Fig. 1: Overall framework of our method.
+
+where $a t _ { i }$ is its arrival time, and $c$ is the tightness factor. A smaller tightness factor indicates a more urgent job.
+
+In each simulation run, the shop starts empty and jobs arrive continuously. Following [27], [28], we consider a large-scale problem where about 2500 jobs will arrive in each simulation. The first 500 jobs are used for warm up, and the next 2000 completed jobs are collected for performance evaluation. The arrival rate $\lambda$ of the Poisson distribution is calculated based on a pre-specified utilization level $u$ of the job-shop:
+
+$$
+\frac { 1 } { \lambda } = \frac { \bar { n } \times \bar { p } } { u \times M } ,
+$$
+
+where $\bar { n } = 6$ is the average number of operations per job, $\bar { p } { = } 5 0$ is the average processing time per operation, and $M = 1 0$ is the number of machines. A higher utilization level $u$ indicates a busier job shop.
+
+We use mean tardiness (MT) as the performance evaluation metric, which should be minimized:
+
+$$
+\operatorname* { m i n }  T _ { \mathrm { a v g } } = \frac { \sum _ { i \in \mathcal { I } _ { D } } ( C _ { i } - d _ { i } ) } { | \mathcal { I } _ { D } | } ,
+$$
+
+where $\mathcal { I } _ { D }$ is the set of all delayed jobs whose complete time $C _ {

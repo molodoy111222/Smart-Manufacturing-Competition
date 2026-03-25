@@ -1,0 +1,5 @@
+d>0.71</td><td>1.95</td><td>1.79</td><td>6.03</td><td>5.97</td><td></td></tr></table>
+
+1 For OR-Tools,the solution and the ratio of optimally solved instances are reported.
+
+$K = 4$ epochs per episode via the Adam optimizer [14] with the learning rate $\mathrm { l r } = 3 \times 1 0 ^ { - 4 }$ . All experiments were carried out on a machine with an Intel Xeon Platinum 8163 CPU and a single NVIDIA Tesla T4 GPU. The code is available.2

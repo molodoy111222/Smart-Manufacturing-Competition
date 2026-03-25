@@ -1,24 +1,5 @@
-# C. Stability analysis
+stment enables the DDQN to offer a more balanced and accurate evaluation of the action values.
 
-According to Equations (27), (33), (34), the Lyapunov function is chosen:
+We implemented the DDQN algorithm for learning PDRs and serving as a dispatcher during the inference phase due to its refined ability to evaluate actions more precisely. This precision is critical in job shop environments, where decisions immediately influence operational efficiency and overall performance. The DDQN’s approach to minimizing overestimation of Q-values leads to a more stable and reliable learning trajectory, a crucial factor in navigating the complexities of job scheduling. Also, our implementation of the DDQN relies on the effective use of Experience Replay memory, which plays a pivotal role in the learning process. Our implementation of the Experience Replay memory consists of two fundamental components: the "Transition" and "Replay Memory" modules. The Transition module captures and records the experience at each time step, consisting of the current state, action taken, reward received, and the subsequent state, forming the basic data unit for training. The Replay Memory module aggregates and manages a collection of such experiences, allowing the algorithm to sample from this diverse pool of past experiences to train the network. This mechanism not only enriches the learning process by providing a varied set of experiences but also significantly enhances the efficiency of training by breaking the correlation between consecutive training samples, thereby fostering a more robust and effective learning environment.
 
-$$
-\dot { V _ { i } } = \Sigma _ { \mathrm { i = 1 } } ^ { n } \left\{ \frac { 1 } { 2 } s _ { \mathrm { i 1 } } ^ { T } s _ { \mathrm { i 1 } } + \frac { 1 } { 2 } s _ { \mathrm { i 2 } } ^ { T } \mathsf { M } s _ { \mathrm { i 2 } } + \frac { 1 } { 2 } \xi _ { i 1 } ^ { T } \xi _ { i 1 } + \frac { 1 } { 2 } \xi _ { i 2 } ^ { T } \xi _ { i 2 } \right\}
-$$
-
-Derivation of the above equation gives:
-
-$$
-\dot { V } _ { i } = \Sigma _ { \mathrm { i = } 1 } ^ { n } \big \{ { s _ { i 1 } ^ { T } \dot { s } _ { i 1 } + s _ { i 2 } ^ { T } M \dot { s } _ { i 2 } + \xi _ { i 1 } ^ { T } \dot { \xi } _ { i 1 } + \xi _ { i 2 } ^ { T } \dot { \xi } _ { i 2 } } \big \}
-$$
-
-According to Equations (27) and (33),the first term of (34) is:
-
-$$
-\begin{array} { r l } { s _ { i 1 } ^ { T } \dot { s } _ { i 1 } = s _ { i 1 } ^ { T } ( z _ { i 1 } - \pi _ { i 1 } ) } \\ { = } & { s _ { i 1 } ^ { T } ( - \displaystyle { \sum _ { j \in M _ { i } } a _ { j } R ( \psi _ { j } ) } v _ { j } } \\ { \quad } & { \quad + a _ { i d 1 } R ( \psi _ { i } ) ( s _ { i 2 } + \bar { \alpha } _ { i 1 } + \xi _ { i 2 } ) } \\ { \quad } & { \quad - a _ { i 0 } \eta _ { r } - \bar { \xi } _ { i 1 } - \bar { \pi } _ { i 1 } ) } \\ { = } & { s _ { i 1 } ^ { T } ( - \displaystyle { \sum _ { j \in M _ { i } } a _ { i j } R ( \psi _ { j } ) } v _ { j } } \\ { \quad } & { \quad + a _ { i d } R ( \psi _ { i } ) ( s _ { i 2 } + \xi _ { i 2 } ) + a _ { i d } R ( \psi _ { i } ) ( \bar { \alpha } _ { i 1 } - \alpha _ { i 1 } ) } \\ { \quad } & { \quad + a _ { i d } R ( \psi _ { i } ) \alpha _ { i 1 } - a _ { i 0 } \bar { \eta } _ { r } - \bar { \xi } _ { i 1 } - \bar { \pi } _ { i 1 } ) } \end{array}
-$$
-
-Substituting (27) and (32) into the above equation gives:
-
-$$
-\begin{array} { l } { { \displaystyle s _ { i 1 } ^ { T } \dot { s } _ { i 1 } = s _ { i 1 } ^ { T } ( - \sum _ { j \in N _ { i } } a _ { i j } R \big ( \psi _ { j } \big ) v _ { j } + a _ { i d } R ( \psi _ { i } ) s _ { i 2 } } } \\ { ~ + a _ { i d } R ( \psi _ { i } ) \alpha _ { i c } - a _ { i 0 } \dot { \eta } _ { d } + L _ { i 1 } \xi _ { i 1 } + K _
+The initial steps of the DDQN algorithm involve setting up a replay buffer for storing experience tuples, the Q-network with randomly initialized weights, and the Target network, initially a clone of the Q-network. The algorithm then enters a loop over episodes, within which it operates on a step-by-step basis for each time step within an episode. For each step, the algorithm opts between exploring the environment via random actions—facilitated by an ε-greedy policy—and exploiting the knowledge acquired so far to choose actions based on the max Q-value as predicted by the Q-network. After executing the selected action, the outcome (reward an

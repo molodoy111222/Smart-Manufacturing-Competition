@@ -1,30 +1,12 @@
-a discontinuous switching control input is introduced. $\tau _ { s u }$ is designed as follows:
+# A. Fuzzy JSSP
+
+The fuzzy JSSP is typically described as follows: processing $n$ jobs $J = \{ J _ { 1 } , J _ { 2 } , J _ { 3 } , . . . , J _ { n } \}$ with fuzzy processing times on $m$ machines $M = \{ M _ { 1 } , M _ { 2 } , M _ { 3 } , \ldots , M _ { m } \}$ , where each job consists , , , . . . ,of multiple operations, denoted as $O _ { i 1 }  O _ { i 2 }  O _ { i 3 }  \cdot \cdot \cdot $ $O _ { i p }$ . The fuzzy processing time is represented using TFN, typically denoted as $\mathrm { T F N } { = } \left( t _ { 1 } , ~ t _ { 2 } , ~ t _ { 3 } \right)$ . Here, $t _ { 1 }$ represents the earliest processing time, $t _ { 2 }$ , ,denotes the most likely processing time, and $t _ { 3 }$ indicates the latest processing time. The triangular membership function is defined as follows. When $\mu _ { \tilde { F } } ( x ) = 1$ , µthe scheduling problem is a classic deterministic scheduling problem
 
 $$
-\begin{array} { l } { \tau _ { s u } = M _ { u } J ^ { - 1 } ( \psi _ { u } ) \left( \frac { - 2 k _ { 1 u } } { 1 + e _ { u } ^ { - c _ { 1 u } ( | s _ { u } | - 1 ) } } | s _ { u } | ^ { \lambda _ { 1 u } } \mathrm { s i g n } ( s _ { u } ) \right. } \\ { \displaystyle \left. + \frac { - 2 k _ { 2 u } e _ { u } ^ { - c _ { 2 u } ( | s _ { u } | - 1 ) } } { 1 + e _ { u } ^ { - c _ { 2 u } ( | s _ { u } | - 1 ) } } | s _ { u } | ^ { \lambda _ { 2 u } } \mathrm { s i g n } ( s _ { u } ) \right) } \end{array}
+\begin{array} { r } { \mu _ { \tilde { F } } \left( x \right) = \left\{ \begin{array} { l l } { 0 , } & { x \leq t _ { 1 } } \\ { \frac { x - t _ { 1 } } { t _ { 2 } - t _ { 1 } } , } & { t _ { 1 } < x \leq t _ { 2 } } \\ { \frac { t _ { 3 } - x } { t _ { 3 } - t _ { 2 } } , } & { t _ { 2 } < x \leq t _ { 3 } } \\ { 0 , } & { x \geq t _ { 3 } . } \end{array} \right. } \end{array}
 $$
 
-where $k _ { 1 u } > 0$ , $k _ { 2 u } > 0$ , $c _ { 1 u } > 0$ and $c _ { 2 u } > 0$ . Meanwhile, $\lambda _ { 1 u } > 1$ and $0 < \lambda _ { 2 u } < 1$ .
-
-Finally, the necessary control input $\tau _ { u }$ for the system is derived by combining the $\hat { d } _ { u }$ obtained from the observer in (7), the equivalent control input $\tau _ { e q u }$ from (14), and the switching control input $\tau _ { s u }$ from (16). The expression for $\tau _ { u }$ is as follows:
+Different assumptions and constraints lead to various versions of the fuzzy JSSP. In this article, we make the following assumptions: 1) each job can only be processed once on each machine; 2) at any given time, each machine can process only one operation, and each job can be processed by only one machine; and 3) the processing of each operation of a job can only start after the completion of the preceding operation. The objective of the problem is to minimize the maximum fuzzy completion time $C$ . The mathematical model is as follows:
 
 $$
-\tau _ { u } = \tau _ { e q u } + \tau _ { s u } - \hat { d } _ { u } .
-$$
-
-The design process of the AUV controller will not be discussed in further detail due to parallels in design methodology and system. The equivalent control input $\tau _ { e q a }$ is obtained as follows:
-
-$$
-\tau _ { e q a } = M _ { a } J ^ { - 1 } \left( \psi _ { a } \right) \left( \ddot { \eta } _ { d a } - \Gamma _ { a } - \alpha _ { a } \dot { e } _ { a } - \beta _ { a } \dot { e } _ { I a } \right)
-$$
-
-where $\Gamma _ { a }$ is defined as:
-
-$$
-\Gamma _ { a } = \dot { J } \left( \psi _ { a } \right) \nu _ { a } - J \left( \psi _ { a } \right) M _ { a } ^ { - 1 } \left( C _ { a } \left( \nu _ { a } \right) + D _ { a } \left( \nu _ { a } \right) \right) \nu _ { a }
-$$
-
-The switching control input $\tau _ { s a }$ is as follows:
-
-$$
-\begin{array} { l } { { \tau _ { s a } = M _ { a } J ^ { - 1 } ( \psi _ { a } ) \left( \displaystyle \frac { - 2 k _ { 1 a } } { 1 + e _ { a } ^ { - c _ { 1 a } ( | s _ { a } | - 1 ) } } | s _ { a } | ^ { \lambda _ { 1 a } } \mathrm { s i g n } ( s _ { a } ) \right. } } \\ { { \dis
+\begin{array} { r l } & { \operatorname* { m i n } C = \operatorname* { m i n } \left[ \operatorname* { m a x } \left( \displaystyle \sum _ { i = 1 } ^ { N } C _ { i k } \right) \right] } \\ & { C _ { i k } - P _ { i k } + M \left( 1 - a _ { i h k } \right) \geq C _ { i k } } \\ & { C _ { j k } - C _ { i k } + M \left( 1 - x _ { i h k } \right) \geq P _

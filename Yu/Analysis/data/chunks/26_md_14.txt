@@ -1,0 +1,12 @@
+# 6 RESULTS
+
+In this section the evaluation of the RL-agent described above is presented. For evaluation purposes the RL-agent has been trained for various settings of a gantry robot system. The general production line setup is as described in section 3. Detailed results are presented for a gantry robot system consisting of three work centers and a single gripper. The work centers have two machines without a buffer each. At each work center a single operation is performed and each part has to go through each operation in a fixed order.
+
+In order to take into account the stochastic nature of the problem, the RL-agent’s performance gets evaluated based on 100 validation runs. The simulation model for each run is initialized with a different seed value, and thus the RL-agent sees in each run a different trajectory of the production process it has to deal with. The throughput gained per validation run is compared with either a determined optimal policy or with benchmarks calculated on the heuristic scheduling rule which makes the gripper to take the nearest job first (NJF).
+
+In a first setup the processing times are deterministic and machines do not break down while there is a high probability that a part is available at the input conveyor. In a second setup machines break down randomly. The throughput for both scenarios is presented in Figure 1.
+
+![](images/098e187b22ea53909e5a8444bd00d3d2f53a2b6e2152e347caa7ab77989b3177.jpg)
+Figure 1: Throughput of an RL-agent controlled gantry robot versus a NJF controlled system serving 3 work centers with and without machine outages.
+
+The upper two lines show the reached throughput in the case of deterministic process times. Therein, the purple one is based on the NJF heuristic and the yellow one is achieved by the RL-agent. Both approaches reach an hourly throughput of 82 which is optimal for this setup. The interarrival times and their variance is such that they do not really impact the throughput as the constant throughput lines demonstrate. Just in 2 validation scenarios the RL-agent misses the optimal throughput by 1 part per hour. In those two cases the variance of the input stream causes a delayed part arrival at the inp

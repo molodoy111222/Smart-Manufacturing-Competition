@@ -1,22 +1,22 @@
-# IV. SIMULATIONS
+Mr,k,and O otherwise valued as 1if Oi.j is predecessor of</td></tr></table>
 
-The simulations on four follower ASVs and one leader are done to show the effectiveness of our time-varying formation control scheme. Furthermore, the simulation comparisons are done to show the superiority of our proposed control scheme.
+TABLE 5. The definition of DA state features.
 
-The detailed mathematical parameters of the ASV model can be found in [43]. The directed communication topology of ASVs is shown in Fig. 1.
+<table><tr><td>Definition</td><td>Features</td></tr><tr><td>Total processing time of jobs are in factory Fr at point t</td><td>max(fttr(t)),min(fttr(t))</td></tr><tr><td>The number of jobs in factory Fr at point t</td><td>max(njr(t)),min(njr(t))</td></tr><tr><td>Average processing time of jobs in factoryFr,fatr=fttr/njr</td><td>max(fatr(t)),min(fatr(t))</td></tr><tr><td>Total processing time of unassigned jobji</td><td>max(jpti(t)),min(jpti(t))</td></tr><tr><td>Average processing time of unassigned jobJi, jati= jpti/ni Due date of unassigned jobji</td><td>max(jati(t)),min(jati(t)) max(Di),min(Di)</td></tr></table>
 
-The trajectory of the leader is given by $\begin{array} { r l } { \pmb { \eta } _ { 0 } _ { - } } & { { } = } \end{array}$ $[ 5 0 \sin ( 0 . 0 1 \pi t ) \mathrm { m }$ ; $- 5 0 \sin ( 0 . 0 1 \pi t ) + 5 0 \mathrm { m } ; 0 . 0 1 \pi t \mathrm { r a d } ] ^ { \mathrm { T } }$ ; The desired relative positions are respectively set as
+SA is responsible for determining the sequence of machines and operations within each factory. Following the methodology outlined by paper [1], relevant features of jobs and machines are extracted to define the state, resulting in the design of the following seven states.
 
-![](images/d58bb0fd92bd21cac8260b32bc060652d7f25e01af0c82e6d2bbde66f4398c5b.jpg)
-FIGURE 2. The formation trajectories of the leader and four follower ASVs.
-
-![](images/434c70d17085bdde91b5dc6530977e8032a0697eca4dfd6940d2d058cc1ab01d.jpg)
-FIGURE 3. Formation errors of ASV 1 under $\tau _ { 1 }$ and $\tau _ { \pmb { c } , 1 }$
+1) The average utilization of machines in the factory $F _ { r } , U _ { a \nu e } ^ { r } ( t )$ is shown in (9).
 
 $$
-\left\{ \begin{array} { l l } & { \Delta _ { 1 } = [ 4 + 8 \operatorname { t a n h } ( 0 . 0 2 t ) \mathrm { m } ; 0 \mathrm { m } ; 0 \mathrm { r a d } ] ^ { \mathrm { T } } } \\ & { \Delta _ { 2 } = [ 0 \mathrm { m } ; 4 + 8 \operatorname { t a n h } ( 0 . 0 2 t ) \mathrm { m } ; 0 \mathrm { r a d } ] ^ { \mathrm { T } } } \\ & { \Delta _ { 3 } = [ - 4 - 8 \operatorname { t a n h } ( 0 . 0 2 t ) \mathrm { m } ; 0 \mathrm { m } ; 0 \mathrm { r a d } ] ^ { \mathrm { T } } } \\ & { \Delta _ { 4 } = [ 0 \mathrm { m } ; - 4 - 8 \operatorname { t a n h } ( 0 . 0 2 t ) \mathrm { m } ; 0 \mathrm { r a d } ] ^ { \mathrm { T } } } \end{array} \right.
+\begin{array} { c } { { U _ { a v e } ^ { r } \left( t \right) = \displaystyle \frac { \sum _ { k = 1 } ^ { m } U _ { k } ^ { r } \left( t \right) } { m } } } \\ { { U _ { k } ^ { r } \left( t \right) = \displaystyle \frac { \sum _ { i = 1 } ^ { n _ { r } } \sum _ { j = 1 } ^ { O P _ { i } \left( t \right) } t _ { r , i , j , k } X _ { r , i , j , k } } { C T _ { k } ^ { r } \left( t \right) } } } \end{array}
 $$
 
-The initial states of the four followers are set as
+$C T _ { k } ^ { r } \left( t \right)$ represents the completion time of the last process of machine $M _ { k }$ on point t in (10), and $U _ { k } ^ { r } \left( t \right)$ denotes the utilization of machine $M _ { k }$ within factory $F _ { r }$ .
+
+2) The standard deviation of the utilization rate of factory $F _ { r }$ , $U _ { s t d } ^ { r } \left( t \right)$ . The calculation method of $U _ { s t d } ^ { r } \left( t \right)$ is
+
+shown in (11).
 
 $$
-\left\{ \begin{array} { r l } & { \eta _ { 1 } ( 0 ) = [ 5 \mathrm { m } , - 1 \mathrm { m } , 0 \mathrm { r a d } ] ^ { \mathrm { T } } } \\ & { \eta _ { 2 } ( 0 ) = [ - 1 \mathrm { m } , 5 \mathrm { m } , 0 \mathrm { r a d } ] ^ { \mathrm { T } } } \\ & { \eta _ { 3 } ( 0 ) = [ - 3 \mathrm { m } , 1 \mathrm { m } , 0 \mathrm { r a d } ] ^ { \mathrm { T } } } \\ & { \eta _ { 4 } ( 0 ) = [ 2 \mathrm { m } , - 5 \mathrm
+U _ { s t d } ^ { r } \left( t \right) = \sqrt { \frac { \sum _ { k = 1 } ^ { m } \left( U _ { k } ^ { r } \left( t \right) - U _ { a \nu e } ^ { r } \left( t \right) \right) ^ { 2 } }

@@ -1,0 +1,3 @@
+btained by the DNN. For practical purposes, we have chosen a case study that uses different realistic constraints of the FJSSP.
+
+The rest of the article is organized as follows. After presenting the case study in section 2, The DNN model construction is described in Section 3. In Section 4, the GWO algorithm is presented. The experimental setup and obtained results are presented in Section 5, the conclusion and future work are drawn in Section 6, and references are provided.

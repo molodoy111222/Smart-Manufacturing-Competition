@@ -1,16 +1,4 @@
-# 2.2 Mathematical Model of USV
-
-The motion of USV on the earth level is shown in figure 1. First, the inertial coordinate system and the attached body coordinate system are defined. Among them, $O _ { e } X _ { e } Y _ { e } Z _ { e }$ is the inertial coordinate system, $o _ { b } x _ { b } y _ { b } z _ { b }$ is the attached body coordinate system . The origin $O _ { e }$ of the inertial coordinate system is a fixed point on the horizontal surface of the earth, where the $O _ { e } X _ { e }$ axis points to the true north, and the $O _ { e } Y _ { e }$ axis points to the positive In the east direction, the $O _ { e } Z _ { e }$ axis points to the center of the earth. The far point $o _ { b }$ of the attached body coordinate system is usually selected as the geometric center point of the USV structure, the $o _ { b } x _ { b }$ axis points to the front of the USV, the $o _ { b } y _ { b }$ axis points to the right of the USV, and the $O _ { b } z _ { b }$ axis points directly to the bottom of the USV.
-
-The heave, roll and pitch motions are ignored, and only the longitudinal, lateral and yaw motions of the USV are considered. The USV 3 degree-of-freedom(DOF) kinematic equation is as follows:
-
-$$
-\left\{ \begin{array} { l l } { \dot { x } = u \cos \psi - \nu \sin \psi } \\ { \dot { y } = u \sin \psi + \nu \cos \psi } \\ { \dot { \psi } = r } \end{array} \right.
+\right) X _ { i j k } \geq 0 , \quad \forall i , j , k } & { ( e ) } \\ { \left( C _ { h g } - P _ { h g k } - C _ { i j } - 1 \right) X _ { i j k } X _ { h g k } \left( Y _ { i j h g } + 1 \right) } \\ { + \left( C _ { i j } - P _ { i j k } - C _ { h g } \right) X _ { i j k } X _ { h g k } \left( 1 - Y _ { i j h g } \right) \geq 0 , } \\ { \forall i , j , h , g } & { ( f ) } \end{array} \right.
 $$
 
-where $( x , y , \psi )$ are the abscissa, ordinate and heading of the USV in the inertial coordinate system, $( u , v , r )$ represents the longitudinal, lateral and yaw velocities of the USV in the attachment coordinate system.
-
-Considering the USV has modeling errors, parameter disturbances and external wind, wave and current disturbances, the 3-DOF dynamic equation of the USV is as follows:
-
-$$
-\left\{ \begin{array} { l } { { \dot { u } = \displaystyle \frac { m _ { 2 2 } } { m _ { 1 1 } } v r - \displaystyle \frac { d _ { 1 1 } } { m _ { 1 1 } } u + \displaystyle \frac { \tau _ { u } + \tau _ { w u } + \Delta u } { m _ { 1 1 } } } } \\ { { \dot { v } = - \displaystyle \frac { m _ { 1 1 } } { m _ { 2 2 } } u r - \displaystyle \frac { d _ { 2 2 } } { m _ { 2 2 } } v + \displaystyle \frac { \tau _ {
+Objective (1) is to minimize makespan. (2)(a) assumes that all jobs can potentially start and all machines are available at time 0. (2)(b) indicates that not all machines are necessarily available for each operation. (2)(c) signifies that each operation can be assigned to only one machine. (2)(d) denotes that the complete processing of an operation on a machine is the sum of its start time and processing time. (2)(e) is determined by the process, of enforcing sequential operation orders for the same job. (2)(f) specifies that on the same machine, only one operation can proceed after completing the previous one.

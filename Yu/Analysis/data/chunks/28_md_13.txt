@@ -1,0 +1,12 @@
+# III. PROPOSED MODEL FOR THE MASTER PRODUCTION SCHEDULE (MPS)
+
+The MPS serves as a pivotal component in the manufacturing process, offering a high-level production plan that dictates both the ‘‘what’’ and ‘‘when’’ of product manufacturing to fulfill customer demand, as depicted in Figure 2. MPS relies on a range of critical inputs to effectively plan and coordinate production activities. These include customer demand, which encompasses market forecasts and actual orders, ensuring alignment with market needs. Inventory levels and work in progress (WIP) are essential factors, as they dictate the availability of components and provide visibility into the production pipeline. Lead times are critical for coordinating manufacturing timelines and ensuring materials are on hand when needed.
+
+Moreover, incorporating market forecasts guides proactive planning, while understanding production costs informs cost-effective strategies. Material Requirements Planning (MRP) focuses on ensuring that the right materials are available at the right time, while Capacity Requirements Planning (CRP) concentrates on whether the production capacity can handle the planned workload.
+
+![](images/1d8190a6530374cc1f79b2554271e2a00cb3106782c89f31a593bebd39c79424.jpg)
+FIGURE 3. Two phase IoT-enabled real-time dynamic scheduling framework for FJSS.
+
+Bill of Materials (BOM) serve as a blueprint for production, guiding procurement, assembly, and cost estimation processes by specifying the structure and composition of products. Beyond its role in outlining production requirements, such as quantities and deadlines, the MPS plays a crucial function of connecting planning (MPS) and execution (shop floor) levels. Acting as the primary input to the MES, it channels essential production information to bridge this critical gap. The MES, in turn, transforms this data into actionable tasks for the shop floor, generating job shop schedules. Operating at the granular level of workshops and machines, job shop schedules specify when and how individual tasks or jobs are executed, aligning closely with the production requirements defined by the MPS.
+
+Our research delves into job shop scheduling within manufactur

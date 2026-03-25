@@ -1,0 +1,11 @@
+ocates jobs, each factory functions as a Flexible Job Shop Scheduling Problem (FJSP) with random job arrivals. The Sequencing Agent (SA) employs composite dispatching rules aimed at minimizing total tardiness. These rules prioritize processes based on criteria such as remaining processing time, completion rate, and delay time for each uncompleted job and designate machines according to utilization, load, and earliest availability.
+
+SA Composite Dispatching Rule 1: Detailed in Algorithm 3, this rule starts by calculating $T _ { c u r } ^ { r }$ , the average completion time of the last operation of the machines in factory $F _ { r }$ at time t. Unfinished jobs with due dates earlier than $T _ { c u r } ^ { r }$ are classified as delayed jobs and comprise the set tard ${ \bf \ } _ { j o b } ^ { r } \left( t \right)$ . The set of unfinished jobs at time $t$ is noted as $\bar { U } C _ { j o b } ^ { r } \left( t \right)$ . If $t a r d _ { j o b } ^ { r } ($ is empty, calculate the average slack time of the remaining operations using $( D _ { i } \mathrm { ~ - ~ }$ $T _ { c u r } ^ { r } ) / ( n _ { i } \ - \ O P _ { i } \left( t \right) )$ for the unfinished jobs, and select the next operation with the smallest result for processing. Otherwise, estimate the tardiness of jobs in tard $\begin{array} { r } { T _ { c u r } ^ { r } + \sum _ { j = O P _ { i } ( t ) + 1 } ^ { n _ { i } } t _ { r , i , j , k } - D _ { i } } \end{array}$ job and choose the next operationvalue for processing. Finally, ${ \bf \ \ } _ { j o b } ^ { r } \left( t \right)$ as
+
+Algorithm 1 Procedure to calculate the estimated tardiness rate
+Algorithm 2 Procedure to calculate the actual tardiness rate
+
+<table><tr><td>Input: CTk (t), OPi, Di Output: Tard&#x27;e (t) ∑=1 CT(t） m Net ←0 tard For i= 1: nj,(t) do If OPi(t)&lt;ni</td></tr><tr><td>Nief←Nief +(ni-OPi) Tieft ←0 Forj= OPi(t) +1 : ni tr,ij=meankeM(tr,i,jk) Tieft +tr,ij T left If Tu &gt;Di then cur left +j-ni+1 tard Break End if End for End if End for Niard Tard&#x27;e (t) =</td></tr></table>
+
+$$
+\begin{array} { r l } & { N _ { l e f t } ^ { r }  N _ { l e f t } ^ { r } + ( n _ { i } - O P _ { i } ) } \\ & { I f C _ { i , O P _ { i } ( t ) } > D

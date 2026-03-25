@@ -1,21 +1,7 @@
-# C. Kinematic modeling of USV
+# A. RECENT RESEARCH EFFORTS AND RESEARCH GAP
 
-The water-jet propelled USV model is shown in Fig. 3, which conforms to the modeling principle of MMG separation idea. The MMG separation idea is to decompose the force conditions or moments of the unmanned ship into individual force applying objects. $\{ X , Y , O \}$ denote the global coordinate system and $\{ x _ { s } , y _ { s } , o _ { s } \}$ represent the vessel coordinate system. Force analysis of the USV yields the following kinematic model
+In real-world production scheduling processes, various uncertain events, such as information asymmetry and abnormal disturbances, can lead to execution deviations, impacting scheduling efficiency and quality. Addressing this challenge, authors in [47] put forth a novel job shop scheduling methodology leveraging DT technology to bridge the gap between scheduling plans and actual execution results, especially following the occurrence of dynamic random disturbances triggered by uncertain events. They introduced a multi-objective optimization algorithm based on the nondominated sorting genetic algorithm (NSGA-II) to optimize scheduling outcomes. However, the efficacy of the algorithm still relies on the continuous evolution informed by real-time data collected from the physical workshop.
 
-![](images/5331df80a3d8de216ba63cd1e17c813b63178b7ab959a5ada5fd6eef22969bcb.jpg)
-Fig. 3: Coordinate system of USV
+In [48], a dynamic scheduling methodology enhanced by DT technology is introduced. This methodology employs a five-dimensional DT tailored for a CNC milling machine to forecast machine availability, identify disturbances, and assess system performance. Subsequently, it assesses whether the delay in production completion time (makespan) surpasses a predefined threshold to activate a rescheduling algorithm. The primary objectives of this approach are to uphold efficiency by minimizing makespan and ensure stability by minimizing changes in the starting time of operations.
 
-$$
-\left\{ \begin{array} { l l } { \dot { x _ { s } } = u \mathrm { c o s } ( \psi _ { s } ) - v \mathrm { s i n } ( \psi _ { s } ) + V _ { \theta _ { s } } \mathrm { c o s } ( \theta _ { s } ) } \\ { \dot { y _ { s } } = u \mathrm { s i n } ( \psi _ { S } ) + v \mathrm { c o s } ( \psi _ { s } ) + V _ { \theta _ { s } } \mathrm { s i n } ( \theta _ { s } ) } \\ { \dot { \psi _ { s } } = r } \end{array} \right.
-$$
-
-where $u , \ v$ and $r$ are the components of the USV velocity along the $x , \ y$ and $z$ axes relative to the vessel coordinate system, respectively, $V _ { \theta }$ denotes the water velocity, $\{ \varphi _ { s } , \psi _ { s } \theta _ { s } \}$ are the roll, yaw angle and direction angle of water flow, respectively. Due to the small size of the USV and ignoring the interference of the water surface flow velocity, the simplified kinematic model is as follows:
-
-$$
-\left[ \begin{array} { l } { u } \\ { v } \\ { r } \end{array} \right] = \left[ \begin{array} { c c c } { \cos ( \psi _ { s } ) } & { \sin ( \psi _ { s } ) } & { 0 } \\ { \sin ( \psi _ { s } ) } & { - \cos ( \psi _ { s } ) } & { 0 } \\ { 0 } & { 0 } & { 1 } \end{array} \right] \left[ \begin{array} { l } { \dot { x } _ { s } } \\ { \dot { y } _ { s } } \\ { \dot { \psi } _ { s } } \end{array} \right]
-$$
-
-where $u$ and $v$ are the component of usv velocity with respect to the coordinate axis. According to the MMG separation method, the force exerted on the unmanned ship is decomposed into individual force applying objects, the dynamic model is as follows
-
-$$
-\left\{ \begin{array} { l l } { \dot { x
+Among various artificial intelligence optimization algorithms, GA remains a popular choice due to its simplicity and rapid convergence. In [49], authors utilized GA as one of three candidate optimization algorithms to identify optimal locations for robots within the production process. The other algorithms considered were the Particle Swarm Optimization algorithm (PSO) and the Simulated Annealing algorithm (SA). Although all three algorithms achieved similar results, GA exhibited quicker convergence compared to Particle Swarm Optimization (PSO) and Simulated Annealing (SA). Specifically, GA reached convergence by the third iteration, whereas PSO converged by the seventh iteration and SA by the eleventh iteration. Additionally, in [50], an enhancement to the Non-dominate

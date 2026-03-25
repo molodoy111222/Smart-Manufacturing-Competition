@@ -1,24 +1,14 @@
-^ { * T } \boldsymbol { S } _ { C } \left( \boldsymbol { X } \right) + \boldsymbol { e } _ { N , C } ,
-$$
+<tr><td>200×15</td><td>19.4248</td><td>20.2538</td><td>32.4430</td><td>36.8430</td><td>39.5507</td><td>21.5059</td></tr><tr><td>200×20</td><td>21.6249</td><td>22.0976</td><td>40.2293</td><td>46.5885</td><td>49.9963</td><td>23.8290</td></tr><tr><td>AVG</td><td>8.4994</td><td>8.6648</td><td>12.2907</td><td>13.9321</td><td>15.1293</td><td>9.5279</td></tr></table>
 
-Given (33), the evolution of $\tilde { W } _ { C }$ satisfies
+To show the difference among algorithms in a statistical way, the nonparametric Mann–Whitney test is conducted by setting the significance level as 0.05. The results are shown in Table VI. Fig. 8 illustrates the boxplot of the average $R P D$ value obtained by PFSPNet_NEH and five variants.
 
-$$
-\begin{array} { r l } { \dot { \tilde { W } } _ { C } = } & { - \displaystyle \frac { \frac { \partial \varepsilon _ { C } } { \partial \tilde { W } _ { C } } } { 1 + \| \frac { \partial \varepsilon _ { C } } { \partial \tilde { W } _ { C } } \| ^ { 2 } } \times \left[ \kappa _ { C , 1 } \left( \tilde { W } _ { C } ^ { \mathrm { T } } \frac { \partial \varepsilon _ { C } } { \partial \hat { W } _ { C } } - e _ { H J B } \right) \right. } \\ & { \left. + \kappa _ { C , 2 } \mathbf { s } \mathbf { i g } ^ { \ell _ { C } } \left( \tilde { W } _ { C } ^ { \mathrm { T } } \frac { \partial \varepsilon _ { C } } { \partial \hat { W } _ { C } } - e _ { H J B } \right) \right] . } \end{array}
-$$
+As shown in Tables IV–V and Figs. 7–8, it shows that the PFSPNet_NEH can obtain better results than LPT_NEH on 19 scales, than Rand_NEH on 22 scales in similar computational times. The VAR values of the PFSPNet_NEH are smaller than LPT_NEH and Rand_NEH on almost all scales, which proves that end-to-end generation strategy can improve the robustness of the PFSPNet_NEH. Besides, statistical results also prove that PFSPNet_NEH is significantly better than LPT_NEH and Rand_NEH, which demonstrates the effectiveness of end-to-end generation strategy.
 
-2) Actor NN Design: The feedback admissible control action $\tau _ { E }$ is developed by using the actor NN to approximate τit on a compact subset of $\mathcal { R } ^ { 2 }$ ; that is,
+TABLE VI STATISTICAL RESULTS
 
-$$
-\tau _ { E } = W _ { A } ^ { \ast T } S _ { A } \left( X \right) + e _ { N , A } ,
-$$
+<table><tr><td></td><td>p_value</td><td></td><td>p_value</td></tr><tr><td>(PFSPNet_NEH,LPT_NEH)</td><td>0.000</td><td>(PFSPNet_NEH, Gupta)</td><td>0.000</td></tr><tr><td>(PFSPNet_NEH,Rand_NEH)</td><td>0.000</td><td>(PFSPNet_NEH, CDS)</td><td>0.000</td></tr><tr><td>(PFSPNet_NEH,PFSPNet_LS1)</td><td>0.000</td><td>(PFSPNet_NEH, PFSPNet)</td><td>0.000</td></tr><tr><td>(PFSPNet_NEH,PFSPNet_LS2)</td><td>0.000</td><td>(PFSPNet_NEH,NEH)</td><td>0.000</td></tr><tr><td>(PFSPNet NEH,PFSPNet LS3)</td><td>0.000</td><td>(PFSPNetNEH,NEHFF)</td><td>0.019</td></tr></table>
 
-where $\begin{array} { r l r } { W _ { C } ^ { * } } & { { } \in } & { \mathcal { R } ^ { N _ { C } } } \end{array}$ is the optimal weight, $\begin{array} { r l } { S _ { C } } & { { } = } \end{array}$ $\left[ S _ { C , 1 } ( X ) , \bar { S _ { C , 2 } } ( X ) , \ldots , S _ { C , N _ { C } } ( X ) \right] ^ { \mathrm { \scriptscriptstyle T } }$ is the activation function ,vector, $N _ { C }$ , , . . . , ,is the number of neuron, and $e _ { N , C }$ is the critic NN approximation error.
+![](images/f29bd65692b4932a346d96f473f16aea6324c43badbeb825dc5bed0ecbc2538e.jpg)
+Fig. 8. The boxplot of the average $R P D$ value.
 
-Let $\hat { W } _ { C }$ be the estimate of $W _ { C } ^ { * }$ . It follows from (24) and (27) that the approximate HJB equation is
-
-$$
-H \left( X , \tau _ { E } , \frac { \partial J } { \partial X } \right) = \hat { W } _ { C } ^ { \mathrm { T } } \frac { \partial S _ { C } } { \partial X ^ { \mathrm { T } } } \left( F + G \tau _ { E } + \Delta \right) + \hat { \Delta } ^ { \mathrm { T } } P \hat { \Delta }
-$$
-
-where $W _ { A } ^ { * } ~ \in ~ \mathcal { R } ^ { N _ { A } \times 2 }$ is the optimal weight, $\begin{array} { r l } { S _ { A } \left( X \
+For the improvement strategy, PFSPNet_NEH can get better results than PFSPNet_LS1-3 on all scales in a shorter time. Besides, the VAR values of the PFSPNet_NEH are smaller than PFSPNet_LS1-3 on all scales. That is, the PFSPNet_NEH has better robustness than PFSPNet

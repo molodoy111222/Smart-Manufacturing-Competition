@@ -1,35 +1,3 @@
-partial S _ { C } } { \partial X ^ { \mathrm { T } } } \left( F + G \tau _ { E } + \Delta \right) + \hat { \Delta } ^ { \mathrm { T } } P \hat { \Delta }
-$$
+lot of the average $R P D$ value.
 
-where $W _ { A } ^ { * } ~ \in ~ \mathcal { R } ^ { N _ { A } \times 2 }$ is the optimal weight, $\begin{array} { r l } { S _ { A } \left( X \right) } & { { } = } \end{array}$ $\left[ S _ { A , 1 } ( X ) , \overleftarrow { S } _ { A , 2 } ( X ) , \ldots , S _ { A , N _ { A } } ( X ) \right] ^ { \mathrm { T } }$ is the basis function vector, $N _ { A }$ , , , , . . . , ,is weight number, and $e _ { N , A }$ is the actor NN approximation error. Define the estimate of $W _ { A } ^ { * }$ as $\hat { W } _ { A }$ ; thus, we obtain
-
-$$
-\hat { \tau } _ { E } = \hat { W } _ { A } ^ { \mathrm { T } } S _ { A } \left( X \right) .
-$$
-
-Given [34], the signal $\varepsilon _ { A }$ that is to establish the learning εalgorithm of the actor NN is defined as the difference between
-
-the control action executed on the ASV (1) and the control action minimizing (24), formulated by
-
-$$
-\varepsilon _ { A } = \hat { W } _ { A } ^ { \mathrm { T } } S _ { A } + 0 . 5 R ^ { - 1 } G \frac { \partial S _ { C } ^ { \mathrm { T } } } { \partial X } \hat { W } _ { C } .
-$$
-
-Similar to (30), the target function for the actor NN is chosen as
-
-$$
-e _ { T , A } = \frac { \kappa _ { A , 1 } } { 2 } \varepsilon _ { A } ^ { \mathrm { T } } \varepsilon _ { A } + \frac { \kappa _ { A , 2 } } { ( \ell _ { A } + 1 ) } | \varepsilon _ { A } | ^ { \ell _ { A } + 1 } ,
-$$
-
-where $\kappa _ { A , 1 } \in \mathcal { R } _ { > 0 } , \ \kappa _ { A , 2 } \in \mathcal { R } _ { > 0 } .$ , and $0 < \ell _ { A } < 1$
-
-κ , > , κ , > < \` <Thus, the actor NN updating law is design as
-
-$$
-\dot { \hat { W } } _ { A } = - S _ { A } \frac { \kappa _ { A , 1 } \varepsilon _ { A } ^ { \mathrm { T } } + \kappa _ { A , 2 } \mathrm { s i g } ^ { \ell _ { A } } \left( \varepsilon _ { A } ^ { \mathrm { T } } \right) } { 1 + \| S _ { A } \| ^ { 2 } } .
-$$
-
-It follows from (25), (27), and (35) that
-
-$$
-W _ { A } ^ { \ast T } S _ { A } + e _ { N , A } + 0 . 5 R ^ { - 1 } G \left( \frac { \partial S _ { C } ^ { \mathrm { T } } } { \partial X } W _ { C } ^ { \ast } + \frac { \p
+For the improvement strategy, PFSPNet_NEH can get better results than PFSPNet_LS1-3 on all scales in a shorter time. Besides, the VAR values of the PFSPNet_NEH are smaller than PFSPNet_LS1-3 on all scales. That is, the PFSPNet_NEH has better robustness than PFSPNet_LS1-3. The statistical results in the Table VI also show that the PFSPNet_NEH is significantly better than PFSPNet_LS1-3. Thus, it is concluded that improvement strategy has a positive impact on improving performance of the PFSPNet_NEH.

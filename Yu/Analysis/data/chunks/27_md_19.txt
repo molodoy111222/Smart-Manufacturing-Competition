@@ -1,0 +1,3 @@
+# IV. EXPERIMENTAL RESULTS AND DISCUSSION
+
+To demonstrate the effectiveness of our proposed method, we use static and dynamic environments in the experiments. In the static environment, the evaluations are performed based on generated instances and public JSSP benchmarks. In the dynamic environment, evaluations are performed based on the generated instances with the uncertainties involved in the environment. It is worth mentioning that our proposed method can be applied to static and dynamic environments without changing the model.

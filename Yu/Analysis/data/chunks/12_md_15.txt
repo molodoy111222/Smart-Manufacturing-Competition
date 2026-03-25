@@ -1,12 +1,7 @@
-# 3.1 GWO-GPR Model under Wind Disturbance
+# 2) ACTION SPACE
 
-To fully account for the factors affecting USV speed, this paper incorporates the significant impact of wind interference into the previous Gaussian non-parametric model for USV[15] . Wind speed is considered as an additional input, and based on this, USV motion modeling and prediction were conducted. The prediction results are shown in Figures 4 to 6, and the results indicate that even under wind interference, the GWO-GPR model can still effectively predict the speed information of the USV.
+Since there are eight different SFP types, we define the action space to be discrete, where an action $a$ is an integer with $\stackrel { \cdot } { a } \in \stackrel { \circ } { \tau } = \{ 0 , 1 , \ldots , 7 \}$ . When the RL agent selects an action, a predefined amount $o _ { 1 }$ of the selected SFP type will be produced on PAS 1. In this way, the production schedule is not given from the start, but is built up successively as the agent interacts with the environment. In retrospect, the production plan is then created by stringing together the actions. $o _ { 1 }$ is held constant over the whole planning period and for each SFP type. Since for each SFP type the same processing time is given, a constant $o _ { 1 }$ ensures equidistant time steps for the agent-environment interactions. Otherwise, a more sophisticated approach such as a so-called Semi-MDP would be needed to cope with varying production amounts and therefore non-equidistant time steps [26], [27]. We define $o _ { 1 }$ to be 50 based on domain expertise. Smaller values allow the agent to produce more fine-grained and thus potentially better production plans, but they prolong training because more steps would be required to achieve the same number of episodes.
 
-![](images/0cfb13643d74ee580a3f77f6af09e2fec54d376f04af0142a6187d7e6559020a.jpg)
-Figure 4: Model Prediction of Longitudinal Speed u under Wind Disturbance
+Furthermore, we use action masking to integrate domain knowledge into the agent in order to shorten the training time and increase the probability of successful training. Action masking is a technique known in reinforcement learning approaches for computer games [28] or traffic signal control [29], among others. This involves masking undesirable or non-permissible actions at each decision point of the agent, so that the agent cannot select them. We use action masking to ensure that only SFP types are produced for which there is a need until the end of the planning horizon $( \nu _ { \tau , e n d } > 0 )$ . This restriction ensures that the agent does not select any unrequired SFPs and is therefore not wasting production capacity for required SFPs.
 
-![](images/92b0bb6a5205c7f99450b04e8c537efa7ea7a4c8beea65c225f0eb78d350afb6.jpg)
-Figure 5: Model Prediction of Lateral Speed v under Wind Disturbance
-
-![](images/458d70ff4d8c963c3c2f582c277941a94a41b301def7b944561b17d9321463a1.jpg)
-Figure 6: Model Prediction of Yaw Rate r under Wind Disturbance
+We define the mask as a vector $\begin{array} { r c l } { { { \bf { m } } _ { a } ( t ) } } & { { = } } & { { [ { m _ { a , 0 } ( t ) } } } \end{array}$ , $m _ { a , 1 } ( t ) ,

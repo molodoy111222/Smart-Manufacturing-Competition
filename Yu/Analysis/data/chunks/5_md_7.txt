@@ -1,3 +1,21 @@
-# 3 Controller design and stability analysis
+# A.Problem Description
 
-This paper proposes an FTPPCAF method, divided into two components: a kinematic controller and a dynamic controller. Firstly, we design an INDO with state error feedback based on the NDO to accurately estimate and compensate for UED. Secondly, in accordance with the defined PPF, the trajectory tracking errors of MSVs are transformed using a NPL. The introduction of the transformed error allows for unconstrained control instead of the original error. Finally, combining FT auxiliary functions and dynamic auxiliary functions, the control law is designed.
+Consider a smart job shop with $N$ parts, indexed by $i$ Part $i$ requires an ordered set of $n _ { i }$ operations for completion. Operation $j$ performed on part $i$ is denoted as $o _ { i j } ,$ which requires fixed processing time $p _ { i j }$ .There are $M$ machines in the job shop,indexed by $m$ Let $O _ { m } ^ { M }$ denote the set of parts/operations that can be processed on machine $m$ .There are $R$ mobile robots indexed by $r$ that can move around on the factory floor to transport the parts among the loading area, the stocking area,and the machines.A mobile robot can undertake only one transportation activity at a time. The transportation time from $o _ { i j }$ to $o _ { i ^ { \prime } j ^ { \prime } }$ is denoted by $t _ { i j i ^ { \prime } j ^ { \prime } }$ .For simplicity, the loading and stocking tasks performed by robots are modeled as “dummy” operations with zero processing time.
+
+To capture the machine assignment,a set of binary decision variables $h _ { i j m }$ is used to indicate whether operation $j$ of part $i$ is assigned to machine $m$ to process or not as,
+
+$h _ { i j m } = \left\{ { \begin{array} { l l } { 1 , \mathrm { o p e r a t i o n } j } \\ { 0 , \mathrm { o t h e r w i s e } . } \end{array} } \right.$ of part $i$ is assigned to machine $m$ ；
+
+To capture the processing sequence of parts,a set of binary decision variable $y _ { i j i ^ { \prime } j ^ { \prime } }$ is used to indicate whether the process of $o _ { i j }$ precedes the process of $o _ { i ^ { \prime } j }$ ，
+
+$$
+y _ { i j i ^ { \prime } j ^ { \prime } } = { \left\{ \begin{array} { l l } { 1 , { \mathrm { p r o c e s s ~ o f ~ } } o _ { i j } { \mathrm { ~ p r e c e d } } } \\ { 0 , { \mathrm { o t h e r w i s e } } . } \end{array} \right. }
+$$
+
+To capture the transportation task assignment, a binary decision variable is used to indicate whether the transportation of operation $o _ { i j }$ is performed by arobot $r$ or not,
+
+$$
+x _ { i j r } = { \left\{ \begin{array} { l l } { 1 , { \mathrm { t r a n s p o r t a t i o n ~ o f } } o _ { i j } } \\ { 0 , { \mathrm { o t h e r w i s e . } } } \end{array} \right. }
+$$
+
+To capture the transpor

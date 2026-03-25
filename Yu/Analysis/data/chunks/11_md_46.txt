@@ -1,0 +1,36 @@
+# Algorithm 1 Training Process With PPO
+
+Input: Problem size: $( n , m , \delta , l _ { f , k } )$
+Distribution: $p _ { j , k } \sim U ( l o w _ { 1 } , h i g h _ { 1 } )$ $s t _ { j , j ^ { \prime } , i , k } { \sim } U ( l o w _ { 2 } , h i g h _ { 2 } )$
+Network: HGNN network $\eta$ ,policy network $\omega$ ,and critic network $\phi$
+Output: optimized policy network; optimized critic network;
+1 Generate EDHHFSP instances;
+2 Sample a batch of $B$ EDHHFSP instances;
+3 for iter $= 1$ to $I T$ do
+4 for episode $b = 1$ to $B$ do
+5 Initialize state $s _ { t }$ based on instance $b$
+6 while the episode $b$ is not terminated do
+7 Extract embeddings $( v _ { f } ^ { \prime L } , \varpi _ { f , k , i } ^ { \prime L } , \mu _ { j , k } ^ { \prime L } , h _ { t } ^ { D } )$
+8 if the timestep t is in $K _ { 1 }$ then// $a _ { t } \in ( J _ { j } , F _ { f } )$
+9 Sample $a _ { t } { \sim } { \pi } _ { \omega ^ { 1 } } ( \cdot | s _ { t } )$ ；
+10 else // $a _ { t } \in ( O _ { j , k } , M _ { f , k , i } )$
+11 |Sample $a _ { t } \sim \pi _ { \omega ^ { 2 } } ( \cdot | s _ { t } )$
+12 endif
+13 Calculate reward rt and next state St+1;
+14 State transition;
+15 end while
+16 Calculate the advantages estimator $\widehat { A _ { t } }$ by Eq. (41);
+17 end for
+18 for $e p = 1$ to $R$ do
+19 Calculate the loss $L _ { \omega , \phi }$ by Eq. (42);
+20 Optimize the parameters $\eta$ $\omega$ ,and $\phi$
+21 Update all parameters;
+22 end for
+23 if iter mod $1 0 = 0$ then
+24 | Validate the policy;
+25 end if
+26 if iter mod $2 0 = 0$ then
+27 Break;
+28 end if
+29end for
+Return

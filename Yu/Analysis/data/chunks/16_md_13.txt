@@ -1,0 +1,1 @@
+e. Three agents are trained to perform three decisionmaking tasks: process planning, job sequencing, and machine selection. Moreover, different dispatching rules are set for each decision-making task to fulfill the requirements of the action space in the DRL algorithm. Furthermore, they considered DAG for defining the precedence relationships of operations.

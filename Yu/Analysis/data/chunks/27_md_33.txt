@@ -1,0 +1,5 @@
+# V. CONCLUSION
+
+This article proposes using GAT and DRL to model JSSP in dynamic environments. We use a graph to denote JSSP and use the characteristics of DRL to deal with dynamic events. In particular, the architecture of the proposed method is sizeagnostic, so the model can be trained on instances of smaller size and tested directly on large instances. The proposed method can generate promising results across numerous simulation instances and public benchmarks, regardless of static or dynamic environments. In future research, our focus will involve exploring alternative deep neural network architectures and refining graph attention models to further enhance the performance of our model. Moreover, as part of our future work, we intend to train our model using instances of varying problem sizes. This approach aims to enhance the model’s generalization ability and increase its adaptability to a diverse range of problems.
+
+#

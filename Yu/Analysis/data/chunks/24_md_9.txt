@@ -1,0 +1,12 @@
+efore j&#x27;on machineiat stage k in factory forO otherwise.</td></tr></table>
+
+Generally, DHFSP means a group of $n$ jobs, each of which possesses $s$ stages, have to be completed by a set of machines, which distribute in $F$ different factories. Each job needs to be allotted to one of the factories before processing. As a result, DHFSP can be considered to consist of three subproblems, including factory allocation for each job, machine assignment in each factory, and processing sequence on each machine.
+
+![](images/15a5bb0375b74287b44fe53dd9b0cf7bc2939006e2efb8993a7a144165c03bba.jpg)
+Fig. 1. Fuzzy completion time and fuzzy due date.
+
+On account of the machine wear and the different situation of jobs in real-life manufacturing, the actual processing time may float around the reference value provided by the nameplate. Thus, the processing time can be described by a mathematical model of vague quantitative, namely, fuzzy processing time. Due to the fuzzy processing time, the makespan and total energy consumption cannot be represented as fixed numbers. Therefore, in fuzzy DHFSP, both the makespan and total energy consumption are TFNs, denoted as $\widetilde { M S }$ and $\widetilde { T E C }$ , respectively.
+
+According to the minimum value of makespan, the delivery time provided by costumers, and the maximum earliness allowed by product or storage, a schedule with the latest start time of processing can be obtained, which is capable of minimizing the occupation of machines while maximizing the delivery accuracy. However, in most of the real-life circumstances, both the due dates given by the costumers and the maximum earliness allowed are time horizons rather than exact dates. As a result, due dates can also be represented as TFNs. In this article, the delivery accuracy is calculated on the base of FRE coefficient between fuzzy makespan $\widetilde { M S }$ and fuzzy due date $\widetilde { D }$ . Since both $\widetilde { M S }$ and $\widetilde { T E C }$ are minimal optimization objectives, while a larger value of $I _ { e } ( M S , D )$ means better delivery, the value of $A _ { d }$ is calculated as $A _ { d } = $ $1 - I _ { e } ( M S , D )$ .
+
+For example, the

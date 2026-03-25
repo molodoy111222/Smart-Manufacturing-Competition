@@ -1,0 +1,9 @@
+uling, on-time delivery, $\varrho$ -learning.
+
+Manuscript received 1 August 2023; revised 17 October 2023; accepted 19 November 2023. Date of publication 21 December 2023; date of current version 17 January 2024. This work was supported in part by the National Natural Science Foundation of China under Grant 62176075; in part by the National Key Research and Development Program of China under Grant 2022YFB3304002; and in part by the Natural Science Foundation of Shandong Province, China, under Grant ZR2021MF063. This article was recommended by Associate Editor X. Liu. (Corresponding authors: Libao Deng; Ling Wang.)
+
+Libao Deng and Yuanzhu Di are with the School of Information Science and Engineering, Harbin Institute of Technology, Weihai 264209, China (e-mail: denglibao_paper $@ 1 6 3 . \mathrm { c o m }$ ).
+
+Ling Wang is with the Department of Automation, Tsinghua University, Beijing 100084, China (e-mail: wangling $@$ tsinghua.edu.cn).
+
+Color versions of one or more figures in this article are available at https://doi.org/10.1109/TCYB.2023.3336656. Digital Object Identifier 10.1109/TCYB.2023.3336656

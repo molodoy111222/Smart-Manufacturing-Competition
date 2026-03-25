@@ -1,0 +1,11 @@
+# Else
+
+$$
+\stackrel { \mathrm { R S } } { \quad } J _ { i } = a r g m a x _ { i \in t a r d _ { j o b } ^ { r } ( t ) } ( T _ { c u r } ^ { r } + \sum _ { j = O P _ { i } ( t ) + 1 } ^ { n _ { i } } t _ { r , i , j , k } - D _ { i } )
+$$
+
+$$
+\begin{array} { r l } & { j = O P _ { i } \left( t \right) + 1 } \\ & { M _ { k } = a r g m i n _ { k \in M _ { r , i , j } } ( \operatorname* { m a x } ( C _ { i , j - 1 } , C T _ { k } \left( t \right) , A _ { i } ) ) } \end{array}
+$$
+
+The process for SA Composite Dispatching Rule 2 is detailed in Algorithm 5.

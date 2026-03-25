@@ -1,5 +1,15 @@
-arctan 2 $\mathbf { \sigma } _ { : } \left[ \mathrm { d } y _ { D } ( s ) / \mathrm { d } s , \mathrm { d } x _ { D } ( s ) / \mathrm { d } s \right] \mathbf { \boldsymbol { \mathscr { s } } } / \mathrm { d } s$ is the rate ξ / ,of change of the path’s curvature.
+In the part II, the number of machines $m$ and the vector $p _ { i }$ are integrated by the fully connected layer. The details are described as follows. $\smash { \widetilde { W } } _ { B }$ and $\tilde { h } _ { i }$ are $d$ -dimensional vectors, $\widetilde { W } _ { B } \widetilde { W }$ and $\tilde { b }$ are network parameters, and $\mathbf { \boldsymbol { \mathit { g } } } ( \mathbf { \boldsymbol { \mathit { \Sigma } } } )$ denotes the mapping from the ()input to the output of full connection layer.
 
-Now, this work provides a standard assumption.
+Step 1: Input the number of machines $m$ to the embedding layer, and the output $\widetilde { \pmb { m } } = \widetilde { \pmb { W } } _ { B } \ m$ is obtained;
 
-Assumption 1: [35], [36] The term $\boldsymbol { \eta _ { D } } = \bar { \left[ x _ { D } ( s ) , y _ { D } ( s ) \right] ^ { \mathrm { T } } }$ is η ,a twice differentiable vector function of the path parameter $s$ , whose first and second derivatives are bounded. Furthermore, $\eta _ { D }$ describes a regular curve; that is, it satisfies the condition $\dot { \sqrt { ( \mathrm { d } y _ { D } ( s ) / \mathrm { d } s ) ^ { 2 } + \left( \mathrm { d } x _ { D } ( s ) / \mathrm { d } s \right) ^ { 2 } } } \neq 0 .$
+![](images/d22731fc51b6445ef417d5fa9bab30d6c1faed29a9c2dad0483aba6f62557324.jpg)
+Fig. 2. The encoding network of the PFSPNet.
+
+![](images/d360a7413e9f03cf15661a8b34bf02bdfa03f95cb1d6819eccfe60d7981c6704.jpg)
+Fig. 3. The decoding network of the PFSPNet.
+
+Step 2: Input $\widetilde { m }$ and $p _ { i }$ to the fully connected layer and then obtain the output $\widetilde { \boldsymbol { h } } _ { i } = \boldsymbol { g } ( [ \widetilde { \boldsymbol { m } } , \boldsymbol { p } _ { i } ] ; \widetilde { \boldsymbol { W } } , \widetilde { \boldsymbol { b } } )$ ;
+
+Step 3: Let $\widetilde { \boldsymbol { p } } _ { i } = \mathrm { R e l u } ( \widetilde { \boldsymbol { h } } _ { i } )$ .
+
+=In the part III, $\widetilde { \pmb { p } } _ { i }$ $i \ = \ 1 , 2 , \ldots , n$ are input into one-, i = 1, 2, . . . , ndimensional convolution layer. The final output vector ${ \breve { p } } _ { i }$ , $i = 1 , 2 , \cdots , n$ are obtained after the output of convolutional i = 1, 2, , nlayer goes through the Relu layer.

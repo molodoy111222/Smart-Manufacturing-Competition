@@ -1,0 +1,9 @@
+# III. PROBLEM DESCRIPTION AND MODEL ESTABLISHMENT
+
+A. SYMBOL INTRODUCTION
+
+The scheduling environment in the real world is complex and often involves unexpected events. To ensure the smooth progress of experiments, certain assumptions are made about the scheduling environment. The processing sequence of operations for the jobs is fixed, and each machine can only process one operation at a time. The processing of each operation is non-preemptive, meaning that interruptions do not occur. Additionally, the processing and waiting times for the jobs are non-negative.
+
+Each FJSP instance involves using $m$ machines to process $n$ jobs. The set of jobs to be processed is denoted as $\textbf { J } = ~ \{ J _ { 1 } , J _ { 2 } , \cdot \cdot \cdot ~ , J _ { n } \}$ , and the set of machines is denoted as $\mathbf { M } = \{ M _ { 1 } , M _ { 2 } , \cdots , M _ { m } \}$ . Each job consists of multiple operations, and the $j .$ -th operation of job $J _ { i }$ is denoted as $O _ { i , j }$ . The set of machines that can process operation $O _ { i , j }$ is represented by $\mathcal { N } ( O _ { i , j } )$ . For machine $M _ { k }$ , at the same decision moment $t$ , the set of operations that can be processed on this machine is denoted as $\mathcal { N } ( M _ { k } )$ . The processing time is represented by $p _ { i , j , k }$ , The processing start time is represented by $S _ { i , j , k }$ . Therefore, the number of available machines for operation $O _ { i , j }$ is $| \mathcal N ( O _ { i , j } ) |$ , and similarly, the number of operations processed on machine $M _ { k }$ is $| \mathcal { N } ( M _ { k } ) |$ .
+
+The disjunctive graph represents the relationships and constraints between jobs, operations, and machines in a visual manner using a node-edge diagram. It facilitates the use of graph neural networks and reinforcement learning algorithms to obtain optimal policies. The specific structure is shown in Figure 1.

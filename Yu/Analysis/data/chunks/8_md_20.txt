@@ -1,5 +1,7 @@
-# V. CONCLUSION
+# 3) MACHINE CLASS
 
-This paper has presented a nonlinear control strategy for a quadrotor subjected to wind disturbances. The nonlinear control strategy includes a nonlinear ESO and an integral terminal sliding mode controller to deal with wind disturbances. The effectiveness of the nonlinear ESO and the integral terminal sliding mode controller is proved based on Lyapunov methods. In order to complete the surrounding control experiment, an Ackermann vehicle is selected as the ground moving target. By reasonable design and implementation of the airground experiment, the nonlinear control strategy has achieved satisfactory results for the quadrotor in surrounding control.
+The machine class encompasses various attributes, some of which the same as those of the sensor and queue classes (such as name, description, and position). Additionally, it includes attributes specific to machine functionality:
 
-#
+• Type: Specifies the operation conducted by the machine.
+• Processing Time: Indicates the duration required to complete an operation.
+• Sensor: Identifies the name and type of sensor connected to the machine, facilitating data acquisition and monitoring.

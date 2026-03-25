@@ -1,0 +1,13 @@
+strategies are categorized into greedy strategies and stochastic strategies, with the calculation method for the greedy strategy outlined as Equation 10.
+
+$$
+a ^ { * } = \arg \operatorname* { m a x } _ { a } \mathcal { Q } \left( s , a \right)
+$$
+
+where $a ^ { * }$ represents the optimal action selected under a given state $s$ based on the current policy or value function $Q \left( s , a \right)$ . In essence, within any given state, the greedy strategy invariably selects the action with the highest expected return. The calculation method for the stochastic strategy is as Equation 11.
+
+$$
+\pi \left( a | s \right) = \frac { \exp \left( P \left( a , s \right) \right) } { \sum _ { a \prime \in A } \exp \left( P \left( a \prime , s \right) \right) }
+$$
+
+where $P \left( a , s \right)$ represents the transition probability of taking action $a$ in state $s$ . This sampling strategy enables the algorithm to explore non-greedy strategies, particularly during the early stages of training when the agent’s understanding of the environment is still superficial. The stochastic sampling approach aids in preventing the agent from prematurely converging to local optima.

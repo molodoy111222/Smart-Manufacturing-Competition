@@ -1,5 +1,0 @@
-# 5 Conclusion
-
-In this paper, a trajectory tracking strategy based on a disturbance observer is proposed to realize the trajectory tracking control of USVs with unknown time-variant disturbance. In this method, input quantization is considered and hysteresis quantizer is introduced to avoid chattering caused by unknown input interference and a disturbance observer is designed to observe unknown time-variant disturbance, which greatly improves the adaptability and robustness of the system. Simulation results further show that this strategy has good performance of disturbance observation and trajectory tracking. Future research will further expand the method, focusing on solving the complex disturbance suppression problem under the model uncertainty and external unknown disturbance coupling, so as to improve the dynamic performance and robustness of the closed-loop system.
-
-#

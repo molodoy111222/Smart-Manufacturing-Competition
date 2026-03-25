@@ -1,17 +1,11 @@
-ntegrating (37) from $\begin{array} { r c l } { t } & { = } & { T _ { x , 1 , i } } \end{array}$ to $\begin{array} { r l r } { t } & { { } = } & { T _ { x , i } } \end{array}$ with $V _ { e x , i } ( e _ { x , i } ( T _ { x , i } ) ) = 0$ , we have
+# A. DEFINITION OF STATE FEATURE
 
-$$
-T _ { x , i } \leq \frac { 2 p _ { 2 } } { \hbar _ { 2 , i } ( p _ { 2 } - p _ { 1 } ) } + T _ { x 1 , i }
-$$
+In practical production environments characterized by variable information and large scales, using direct indicators such as job counts and operation details as state indicators could overload the system, potentially reducing DQN performance and generalizability. To boost the agent’s generalization capabilities, abstract features independent of information scale are employed as input states for both DA and SA. The DA’s role is to allocate pending jobs to suitable factories. Referencing Huang et al., the state for DA considers relevant features of both allocated and unallocated jobs within each factory. Twelve such features are detailed in Table 5.
 
-where $\hbar _ { 2 , i } = \mu _ { 1 , i } ^ { \frac { 1 } { p _ { 2 } } } 2 ^ { \frac { p _ { 1 } + p _ { 2 } } { 2 p _ { 2 } } }$
+TABLE 4. The definition of parameters.
 
-For $e _ { x , i } ~ \leq ~ 1$ , $V _ { e x , i }$ converges to zero within $T _ { x , i } ~ \leq$ $\displaystyle \frac { 2 p _ { 2 } } { \hbar _ { 2 , i } ( p _ { 2 } - p _ { 1 } ) }$ .
+<table><tr><td>Nomenclature</td><td>Meaning</td></tr><tr><td>i,h</td><td>indices of jobs</td></tr><tr><td>j,g</td><td>indices of operations of job Ji and Jn</td></tr><tr><td>f</td><td>the number of factories</td></tr><tr><td>n</td><td>the number of jobs</td></tr><tr><td>m</td><td>the number of machines</td></tr><tr><td>Fr</td><td>the rth factory</td></tr><tr><td>Ji</td><td>the ith job</td></tr><tr><td>ni</td><td>the number of operations of jobJi</td></tr><tr><td>Ai</td><td>the arrive time of jobli</td></tr><tr><td>Di</td><td>the due date of jobJi</td></tr><tr><td>Zri</td><td>valuedas1ifJi if assigned to factory</td></tr><tr><td>Mr,k</td><td>Fr,and O otherwise the available machine set of operation</td></tr><tr><td>Mr,i</td><td>Oi,j in factoryFr the available machine set of operation</td></tr><tr><td>Sri</td><td>Oi,j in factoryFr the start time of processing of Oi,j in</td></tr><tr><td>Crij</td><td>factoryFr the actual completion time of</td></tr><tr><td>tr,i,jk</td><td>operation Oi.j in factoryFr the processing time of Oi,j on machine</td></tr><tr><td>Xrijk</td><td>Mr,k in factoryFr valued as 1 if Oi,j is processed on</td></tr><tr><td>Yi,j,ng</td><td>Mr,k,and O otherwise valued as 1if Oi.j is predecessor of</td></tr></table>
 
-Thus, it is concluded that $e _ { x , i }$ converges to zero within $\begin{array} { r } { T _ { x , i } \leq \frac { 2 p _ { 2 } } { \hbar { 2 } , i \left( p _ { 2 } - p _ { 1 } \right) } + \frac { 2 p _ { 2 } } { \hbar _ { 1 , i } \left( p _ { 3 } - p _ { 2 } \right) } } \end{array}$ .
+TABLE 5. The definition of DA state features.
 
-Similarly, it is concluded that $e _ { y , i }$ and $e _ { z , i }$ also converge to zero within $T _ { e , i } = T _ { x , i }$ .
-
-The above analysis can be summarized as the following theorem.
-
-Theorem 3: For the multiple ASVs described by (3) subject to model uncertainties and unknown ocean environment disturbances under Assumptions 1-3, if the distributed FxTNTSM time-varying formation control law (30) is designed based on the DFxTEO (6)-(7), the FxTISMDO (18) and the FxTNTSM surface (28), then the multiple ASVs can move in the desired formation pattern, and the formation error vector (23) can converge to the origin within a fixed settling time.
+<table><tr><td>Definition</td><td>Features</td></tr><tr><td>Total processing time of jobs are in factory Fr at point t</td><td>max(fttr(t)),min(fttr(t))</td></tr><tr><td>The nu

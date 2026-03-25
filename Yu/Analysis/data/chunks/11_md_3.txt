@@ -1,35 +1,5 @@
-# A. Basic Lemma
+# I. INTRODUCTION
 
-Lemma $I$ : Consider the system:
+HE Hybrid flow-shop scheduling problem (HFSP), also known as the flexible flow-shop scheduling problem, is an extension of the classical flow-shop scheduling problem (FSP). In HFSP, multiple machines can operate simultaneously in at least one stage of the process, which minimizes bottlenecks and enhances both flexibility and reliability [1]. This unique parallel machine structure makes HFSP highly relevant in the manufacturing industry, drawing considerable interest from researchers. Despite this, practical investigations indicate that budget constraints or specific process limitations often prevent the immediate replacement of these parallel machines with new ones [2]. Consequently, the machines in HFSP vary in technology levels and are not interchangeable, with newer machines typically offering higher processing speeds than older ones [3]. The advanced processing capabilities of these newer machines incentivize production managers to allocate as many tasks as possible to them [4], [5], [6]. However, these machines typically require special nonproductive operations—such as skilled technicians, tools, and industrial robots—before they can begin processing. These operations, often referred to as setup time, are essential for efficient job processing and are sequencedependent based on the tasks being processed. Therefore, these setups are termed sequence-dependent setup times (SDSTs) [7].
 
-$$
-\begin{array} { l } { { \dot { x } ( t ) = f ( x ( t ) ) } } \\ { { { x } ( 0 ) = 0 , \quad f ( 0 ) = 0 } } \end{array}
-$$
-
-where $x \in \mathbb { R } ^ { n }$ is the state variable of the system, and $f ( \cdot )$ is a smooth nonlinear function. Equation (1) is Lyapunov stable. If there exists a convergence time $T ( x _ { 0 } )$ such that for all $t \geq T$ , $x ( t ) = 0$ holds constantly, and the convergence time $T$ is a bounded constant independent of the initial state of the system, then the system is fixed - time stable. [9]
-
-Lemma 2: For the system (1), if there exists a continuous positive - definite function $V ( x )$ , the following inequality holds [10]:
-
-$$
-\begin{array} { r } { \dot { V } ( x ) \le - ( \mu _ { 1 } V ^ { \alpha } ( x ) + \mu _ { 2 } V ^ { \beta } ( x ) ) ^ { \gamma } + \delta } \end{array}
-$$
-
-where $\mu _ { 1 }$ , $\mu _ { 2 }$ , $\alpha$ , $\beta$ and $\gamma$ are all positive real numbers and satisfy $\alpha \gamma \in ( 0 , 1 )$ , $\beta \gamma \in ( 1 , \infty )$ , $\delta > 0$ . Then the system (1) is practically fixed - time stable. In addition, the inequality:
-
-$$
-\{ \operatorname* { l i m } _ { t \to T } x | V ( x ) \leq \operatorname* { m i n } \{ \mu _ { 1 } ^ { - { \frac { 1 } { \alpha } } } ( { \frac { \delta } { 1 - \omega ^ { \gamma } } } ) ^ { \frac { 1 } { \alpha ^ { \gamma } } } , \ \mu _ { 2 } ^ { - { \frac { 1 } { \alpha } } } ( { \frac { \delta } { 1 - \omega ^ { \gamma } } } ) ^ { \frac { 1 } { \beta ^ { \gamma } } } \} \} _ { \mathrm { { I } } }
-$$
-
-It is used to represent the residual set of system (1), where $0 < \omega \leq 1$ . The convergence time satisfies:
-
-$$
-T \leq \frac { 1 } { \mu _ { 1 } ^ { \gamma } \omega ^ { \gamma } ( 1 - \alpha \gamma ) } + \frac { 1 } { \mu _ { 2 } ^ { \gamma } \omega ^ { \gamma } ( \beta \gamma - 1 ) }
-$$
-
-Lemma 3: For $x _ { i } \in R$ , $i = 1 , \cdots , n$ , and $a _ { i } \in ( 0 , 1 )$ , the following inequality holds [11]:
-
-$$
-\left( \sum _ { i = 1 } ^ { n } | x _ { i } | \right) ^ { a _ { 1 } } \leq \sum _ { i = 1 } ^ { n } | x _ { i } | ^ { a _ { 1 } }
-$$
-
-Lemma $^ { 4 }$ : For $x _ { i } \in R _ { + }$ , $i = 1
+Moreover, the traditional centralized production model exhibits limitations within the context of HFSP. Transitioning to a distributed production model can boost production capacity while mitigating associated risks. With globalization, an increasing number of enterprises are establishing factories across various regions, cities, and countries. These widespread factories, often constrained by financial and other factors, typically feature heterogeneous machinery, leading to the development of heterogeneous factories [5], [8]. This heterogeneity introduces new challenges in efficiently assigning and scheduling tasks across multiple factories. While distributed production systems and advanced machines improve overall productivity, they also raise concerns about

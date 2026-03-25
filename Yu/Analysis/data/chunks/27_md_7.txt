@@ -1,0 +1,11 @@
+# A. Problem Specification
+
+JSSP aims to optimize one or more objectives, such as minimizing production costs or reducing makespan, by assigning $n$ jobs to $m$ machines with limited resources. DJSSP is an extension of JSSP, which considers unexpected events during production and is more frequently encountered in actual production than JSSP. The problem under consideration can be expressed as follows: Successive arrival of $n$ jobs $J = \{ J _ { 1 } , \ldots , J _ { n } \}$ that need to be processed on $m$ machines $M = \{ M _ { 1 } , \dots , M _ { m } \}$ . Each job $J _ { i }$ comprises multiple operations $O _ { i } = \{ O _ { i 1 } , . . . , O _ { i j , . . . } \}$ . The $j$ th operation of job $J _ { i }$ , $O _ { i j }$ =, can only be processed on a specific machine. During production, a variety of dynamic events may take place. The unexpected events in this article are machine breakdowns and job arrival times are uncertain. Furthermore, the following assumptions must be satisfied in DJSSP.
+
+1) Each machine can only process at most an operation at one time.
+2) An operation can only be processed by one machine at a time.
+3) Once an operation has begun, it cannot be interrupted unless there is a machine breakdown.
+4) The processing time for each operation remains consistent throughout the entire scheduling process, except in the event of machine breakdown.
+5) An operation can only be processed after its preceding operations have been completed.
+6) Machine breakdown: During production, machines may fail, leading to a certain likelihood of breakdowns that require a repair period.
+7) Stochastic job arrival: Tasks arrive incrementally on the shop floor, which means that they are not all available at the beginning of the scheduling but instead emerge progressively over time.

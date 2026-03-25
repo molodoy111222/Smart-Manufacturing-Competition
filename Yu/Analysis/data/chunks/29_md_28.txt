@@ -1,0 +1,15 @@
+# 1) GENERATED DATASETS
+
+We conducted training using the 1005, 1510, 2005, and 2010 datasets. In Figure 5, we compared the training curves of our model and the models from the literature [18] on different datasets under the same training set.
+
+In Figure 5(a), the model from the literature [18] not only converges faster but also achieves higher performance after convergence compared to the model proposed in this paper. However, this situation changes in the 1510, 2005, and 2010 training datasets, where the model proposed in this paper shows significantly better convergence speed and performance than the model from the literature. This is because in smaller training datasets, the agent can effectively observe the graph features processed by the graph neural network, and the introduction of attention actually slows down the overall convergence speed. However, in larger datasets, the performance of GGCT is better utilized as it can effectively extract key information while suppressing other information, thereby accelerating the convergence process. This further demonstrates that GGCT has a smaller parameter size and complexity.
+
+We used the model trained on the 1005 dataset to test the FJSP instances in the remaining datasets. Each dataset contains 100 instances, and we took the average of these instances for comparison. The comparison results are shown in Table 1.
+
+The gap in Table $^ { 1 }$ can be calculated using the Equation 12.
+
+$$
+\varepsilon = { \frac { C _ { \mathrm { m a x } } - C { \prime } _ { \mathrm { m a x } } } { C { \prime } _ { \mathrm { m a x } } } } \times 1 0 0 \%
+$$
+
+where $C \prime _ { \mathrm { { m a x } } }$ is the best solution (not necessarily optimal). Here, $C \prime _ { \mathrm { { m a x } } }$ refers to the results obtained after solving with OR-Tools, which is suited for addressing problems that have well-defined objectives and constraints, essentially those with a clear mathematical model. In contrast, reinforcement learning involves agents continuously interacting with an environment and its dynamic changes, which are challenging to fully model, to learn strategies. Therefore, the experimental performance of OR-Tools is superior to t

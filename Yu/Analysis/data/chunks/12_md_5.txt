@@ -1,16 +1,9 @@
-r conditions, only the hydrodynamic forces and moments acting on the USV are considered. Based on the integral model proposed by ABKOWITZ, the dynamic equations can be as:
+# II. PROBLEM FORMULATION
 
-$$
-\left\{ \begin{array} { c } { { ( m - X _ { \dot { u } } ) { \dot { u } } = f _ { 1 } ( u , v , r , \delta ) } } \\ { { ( m - Y _ { \dot { v } } ) { \dot { v } } + ( m x _ { G } - Y _ { \dot { r } } ) { \dot { r } } = f _ { 2 } ( u , v , r , \delta ) } } \\ { { ( m x _ { G } - N _ { \dot { v } } ) { \dot { v } } + ( I _ { z } - N _ { \dot { r } } ) { \dot { r } } = f _ { 3 } ( u , v , r , \delta ) } } \end{array} \right.
-$$
+The real-world problem can be defined as a non-linear Mixed Integer Program (MIP) that precisely formalizes all relevant constraints and objectives. It is a two-stage PFSSP with multiple second stage assembly stations, finite buffers, sequence-dependent setup efforts and station-related shift windows. Each production job comprises two sequential operations, corresponding to the two consecutive stages, for manufacturing one product. As displayed in Figure 5, a single pre-assembly station (PAS) in the first stage fills a central buffer with semi-finished products (SFP). The SFP are limited to a small set of generic types, which are afterward converted to specific products. At the following order penetration point, each SFP must be assigned to a predefined non-identical final assembly station (FAS) in the second stage. Under consideration of a static buffer capacity limit, it is possible that the buffer initially contains a number of SFP of different types. Thus, some jobs can skip the first stage by directly assigning a SFP from the buffer to them. As a further complication, the PAS must be suitably set up for each SFP type, which leads to sequencedependent setup efforts. Moreover, the stations can have different shift windows, which can have an effect on the material flows. On the FAS, some jobs have predecessor relationships to other jobs on the same FAS. This means that they cannot be released until the predecessor jobs have been completed. Johnson [1] demonstrated that a specialization of the problem for makespan minimization without sequencedependent setup efforts, finite buffers, work shifts and release conditions can be solved exactly and efficiently in polynomial time. However, the approach in this form cannot be applied to our extended problem, nor were we able to identify suitable efficient algorithms in the existing literature. Considering the given conflicting objectives and further constraints, we assume that the problem is complex and that traditional algorithms are unlikely to solve it within an acceptable runtime.
 
-Where $X _ { \dot { u } } , Y _ { \dot { v } } , N _ { \dot { v } } , Y _ { \dot { r } }$ and $N _ { \dot { r } }$ are the hydrodynamic coefficients, $m$ is the mass of the USV, $\delta$ is the rudder angle, and $f _ { 1 } ( u , v , r , \delta ) , f _ { 2 } ( u , v , r , \delta )$ and $f _ { 3 } ( u , v , r , \delta )$ are nonlinear functions related to the ship's maneuvering motion. Therefore, ${ \dot { u } } , { \dot { v } } , { \dot { r } }$ can be expressed as functions of $u , v , r , \delta$ :
+The problem consists of the following parameters:
 
-$$
-\left\{ \begin{array} { l } { \dot { u } = \mathcal { F } _ { 1 } ( u , v , r , \delta ) } \\ { \dot { v } = \mathcal { F } _ { 2 } ( u , v , r , \delta ) } \\ { \dot { r } = \mathcal { F } _ { 3 } ( u , v , r , \delta ) } \end{array} \right.
-$$
+TABLE 2. MIP constants.
 
-The non-parametric model in this paper is constructed based on Equation (3).
-
-![](images/094414fee294b8cbf414af2db6a6ec9bc97039699cc18cc9e9cb049a4976b925.jpg)
-Figure 1. Coordinate System of the "Jiuhang $7 5 0 "$ USV
+<table><tr><td>Parameter</td><td

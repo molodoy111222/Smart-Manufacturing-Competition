@@ -1,20 +1,11 @@
-psi _ { i j } ) ( \bar { \pi } _ { i 1 } - \alpha _ { i \ell } ) \Big ) } \\ & { \le \displaystyle \sum _ { i = 1 } ^ { n } \left\{ \begin{array} { r l } { - \pi _ { 1 } ^ { \mathrm { T } } K _ { i n } \pi _ { i 1 } + \alpha _ { i i } R ( \psi _ { i j } ) ( \bar { \pi } _ { i 1 } - \alpha _ { i \ell } ) \quad } & \\ { - \pi _ { 1 } ^ { \mathrm { T } } K _ { i n } \pi _ { i 1 } - \alpha _ { i } R ( \psi _ { i j } ) ( \bar { \pi } _ { i 1 } - \alpha _ { i \ell } ) \quad } & \end{array} \right\} } \\ & { \le \displaystyle \sum _ { i = 1 } ^ { n } \left\{ - \frac { \alpha _ { i i } } { 2 } ( \bar { \alpha } _ { i 1 } - \alpha _ { i \ell } ) ^ { T } ( \bar { \alpha } _ { i 1 } - \alpha _ { i \ell } ) \right\} } \\ & { \le \displaystyle \sum _ { i = 1 } ^ { n } \left\{ - \Big ( \lambda _ { \operatorname* { m i n } } ( K _ { i 1 } ) - \frac { \alpha _ { i i } } { 2 } \Big ) \pi _ { i } ^ { \mathrm { T } } \pi _ { i 1 } \pi _ { i 1 } + \frac { \alpha _ { i i } } { 2 } \parallel \infty \parallel ^ { 2 } \right\} } \\ & { \le \displaystyle \sum _ { i = 1 } ^ { n } \left\{ - \gamma V _ { i \ell } + C _ { i \alpha } \right\} } \end{array}
-$$
+# 4.2 Experimental Results
 
-where $\begin{array} { r } { \vert \bar { \alpha } _ { i 1 } - \alpha _ { i c } \vert \le \varpi , \gamma _ { i } = 2 \lambda _ { \operatorname* { m i n } } ( k _ { i 1 } ) - a _ { i d } > 0 , } \end{array}$
+The evaluation of the DRL agent’s performance in JSSP instances was conducted focusing on two principal KPIs: makespan and machine utilization. A reduction in makespan directly indicates an enhancement in scheduling efficiency, suggesting that the system can process jobs more rapidly. This increase in throughput also potentially improves customer satisfaction through quicker order fulfillment. Additionally, measuring machine utilization, which indicates the proportion of time machines are actively processing jobs, serves as a critical metric for assessing productivity and minimizing downtime.
 
-$C _ { i \pi } = \frac { a _ { i d } } { 2 } \parallel \varpi \parallel ^ { 2 }$ Solving the inequality gives:
+Given the widespread utilization of heuristic PDRs for JSSP due to their simplicity and effectiveness under certain scenarios, we conducted a comparative analysis between the performance of the DRL agent and most commonly used PDRs, namely FIFO, SPT, LIFO, LPT, LTWR, MTWR, STPT, LTPT. This comparison is crucial in demonstrating the superior capabilities of the DRL agent over conventional scheduling approaches.
 
-$$
-0 \leq V _ { i \pi } ( t ) \leq \frac { c _ { i \pi } } { \gamma _ { i } } + \left( V _ { i \pi } ( 0 ) - \frac { c _ { i \pi } } { \gamma _ { i } } \right) e ^ { - \gamma _ { i } t }
-$$
+We conducted training and validation experiments on the generated instances $6 \times 6$ , $1 0 \times 1 0$ , $1 5 \times 1 5$ , $2 0 \times 2 0$ , and $3 0 \times 2 0$ ). For each instance size, we randomly generated 100 instances and reported the average objective (makespan) and gap compared to the OR-Tools solutions for our method and various baselines. The gap is calculated using the following formula: $\mathrm { G a p } ( \mathcal { H } ) = \left( \frac { \mathrm { O b j e c t i v e ~ V a l u e { \mathrm { - } } O p t i m a l ~ V a l u e } } { \mathrm { O p t i m a l ~ V a l u e } } \right) \times 1 0 0$ In these experiments, our DDQN agent was utilized to allocate jobs to machines across different problem instances. The results are tabulated in Table 1, which demonstrates that the DDQN agent consistently outperformed all baseline PDRs across various JSSP instances. It is noteworthy that as the size of the instance increased, the performance of the baseline PDRs diminished significantly, whereas the DDQN agent maintained a stable and relatively superior performance.
 
-From the inequality, $V _ { i \pi } ( t )$ is uniformly and ultimately bounded; according to the Lyapunov function of the filtered error compensated signal, $\pi _ { i 1 }$ is bounded:
+Table 1: Computational Results.
 
-$$
-\| \pi _ { i 1 } \| \leq \sqrt { \frac { 2 c _ { i \pi } } { \gamma _ { i } } }
-$$
-
-Define the absolute error of trajectory tracking as:
-
-$\begin{array} { r l } & { e _ { i } = \eta _ { i } - \varDelta _ { i } - \eta _ { r } } \\ { \mathrm { w h e r e } \quad e = [ e _ { 1 } ^ { T } , e _ { 2 } ^ { T } , . . . , e _ { n } ^ { T } ] ^ { T } , s _ {
+<table><tr><td>Instance</td><td></

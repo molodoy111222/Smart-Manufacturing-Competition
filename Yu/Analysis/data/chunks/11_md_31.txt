@@ -1,0 +1,8 @@
+style G = \sum _ { t = 0 } ^ { | O | } r \left( s _ { t } , a _ { t } , s _ { t + 1 } \right) = w _ { 1 } \left( C _ { m a x } \left( s _ { 0 } \right) - C _ { m a x } \right) } } \\ { { \displaystyle + w _ { 2 } \left( T E C \left( s _ { 0 } \right) - T E C \right) . } } & { { ( 2 } } \end{array}
+$$
+
+For a given problem instance, $C _ { m a x } ( s _ { 0 } )$ and $T E C ( s _ { 0 } )$ represent the $C _ { m a x }$ and $T E C$ values of the environment in the initial state $s _ { 0 }$ , respectively, and they are both estimated constants. The method details are as follows: $C _ { m a x } \left( s _ { 0 } \right) \ =$ $\underset { j \epsilon J } { \operatorname* { m a x } } C T _ { j } , T E C \left( s _ { 0 } \right) = \sum _ { j \epsilon J , k \in K } e c _ { j , k }$
+
+Therefore, maximizing the cumulative reward $G$ aligns with minimizing $C _ { m a x }$ and $T E C$ , which constitutes the primary objective of this paper.
+
+5) Policy: For state $s _ { t }$ , a stochastic policy $\pi ( a _ { t } | s _ { t } )$ provides a distribution of the actions in $A _ { t }$ π. In Section IV-E, we design a DRL algorithm in which $\pi$ is parameterized as a neural πnetwork, and it is optimized to maximize the anticipated cumulative reward. This approach facilitates the learning of effective dispatching rules and allows for size-agnostic generalization.

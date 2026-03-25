@@ -1,0 +1,21 @@
+ess value of the individual at the 0th position in the 0th grade be $R a \mathrm { \mathcal { F } } i t _ { 0 , 0 } = \mathrm { S i z e \mathrm { _ { - p o p } } }$ , then the relative fitness value of each individual in each grade $R a \ : F i t _ { z , x }$ (where $x = 1 , 2 , \cdots , ( f _ { z } - 1 ) )$ is calculated as follows:
+
+$$
+R a . F i t _ { z , x } = R a . F i t _ { z , ( x - 1 ) } - S i z e . p o p / R / f _ { z } + \varepsilon
+$$
+
+$$
+\begin{array} { r } { \begin{array} { c } { R a . F i t _ { ( z - 1 ) , 0 } = R a . F i t _ { z , ( f _ { x } - 1 ) } } \\ { - S i z e . p o p / R / f _ { ( z - 1 ) } + \varepsilon } \end{array} } \end{array}
+$$
+
+Therefore, the calculation method of crossover and mutation probability of the ith individual is updated as follows:
+
+$$
+C P _ { i } = C P _ { \operatorname* { m i n } } - \frac { \left( R a . F i t _ { i } - R a . F i t _ { \operatorname* { m i n } } \right) \times C Z _ { 1 } } { \left( \varepsilon + \left( R a . F i t _ { \operatorname* { m a x } } - R a . F i t _ { \operatorname* { m i n } } \right) \right) }
+$$
+
+$$
+M P _ { i } = M P _ { \operatorname* { m i n } } - \frac { \left( R a . F i t _ { i } - R a . F i t _ { \operatorname* { m i n } } \right) \times C Z _ { 2 } } { \left( \varepsilon + \left( R a . F i t _ { \operatorname* { m a x } } - R a . F i t _ { \operatorname* { m i n } } \right) \right) }
+$$
+
+Where $C P _ { m a x } = 0 . 9$ , $C P _ { m i n } = 0 . 6$ , $M P _ { m a x } = 0 . 2 5$ and $M P _ { m i n } = 0 . 0 6$ are set. As shown in formulas (10) and (11), if an individual has a high fitness, then it will have a small crossover and mutation probability value through calculation, that is, it is difficult for crossover and mutation to occur, so that excellent individuals have a high probability of being directly saved to the next generation.

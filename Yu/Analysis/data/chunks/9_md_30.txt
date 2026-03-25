@@ -1,14 +1,29 @@
-athrm { T } } } \\ & { \eta _ { 2 } ( 0 ) = [ - 1 \mathrm { m } , 5 \mathrm { m } , 0 \mathrm { r a d } ] ^ { \mathrm { T } } } \\ & { \eta _ { 3 } ( 0 ) = [ - 3 \mathrm { m } , 1 \mathrm { m } , 0 \mathrm { r a d } ] ^ { \mathrm { T } } } \\ & { \eta _ { 4 } ( 0 ) = [ 2 \mathrm { m } , - 5 \mathrm { m } , 0 \mathrm { r a d } ] ^ { \mathrm { T } } } \end{array} \right.
+{ r } \left( t \right)$ . The calculation method of $U _ { s t d } ^ { r } \left( t \right)$ is
+
+shown in (11).
+
+$$
+U _ { s t d } ^ { r } \left( t \right) = \sqrt { \frac { \sum _ { k = 1 } ^ { m } \left( U _ { k } ^ { r } \left( t \right) - U _ { a \nu e } ^ { r } \left( t \right) \right) ^ { 2 } } { m } }
 $$
 
-. The environmental disturbance vector is set as $\begin{array} { r l } { \pmb { d } _ { i } } & { { } = } \end{array}$ $[ 2 \sin ( 0 . 0 1 t ) \mathrm { { N } ; 2 \cos { ( 0 . 0 1 \it { t } ) ^ { 2 } } \mathrm { { N } ; 2 \sin { ( 0 . 0 1 t ) ^ { 2 } } \mathrm { { N } \cdot \mathrm { { m } ] ^ { T } } } } }$ ; The uncertain part of model parameter matrix is assumed to be $\Delta M _ { i } = 1 0 \% M _ { i }$ .
+3) In factory $F _ { r }$ , the average completion rate of operations is $C R O _ { s t d } ^ { r } \left( t \right)$ , as defined in (12).
 
-![](images/390ad8944322ec93c88579c3bd45931790f4faefdd0390105f28b86cb333a289.jpg)
-FIGURE 4. Formation errors of ASV 2 under $\tau _ { 2 }$ and $\tau _ { \pmb { c } , 2 }$
+$$
+C R O _ { a \nu e } ^ { r } \left( t \right) = \frac { \sum _ { i = 1 } ^ { n } O P _ { i } Z _ { r , i } } { \sum _ { i = 1 } ^ { n } n _ { i } Z _ { r , i } }
+$$
 
-![](images/bea2ad127f73a7ff62371ff8a74440657fffcefd437c8ef51d36ffc73f2564c2.jpg)
-FIGURE 5. Formation errors of ASV 3 under τ3 and τ c,3.
+4) The average completion rate of jobs $C R J _ { a \nu e } ^ { r } \left( t \right)$ in factory $F _ { r }$ is defined in (13).
 
-The parameters of the DFxTEO are set as $\textstyle p = { \frac { 7 } { 9 } }$ , $\begin{array} { r } { q = \frac { 9 } { 7 } } \end{array}$ , $\boldsymbol { \kappa } _ { 1 , i } = \mathrm { d i a g } ( 5 , 5 , 5 ) ,$ $\pmb { \kappa } _ { 2 , i } = \mathrm { d i a g } ( 5 , 5 , 5 )$ , $\kappa _ { 3 , i } = \mathrm { d i a g } ( 5 , 5 , 5 )$ , $\kappa _ { 4 , i } ~ = ~ \mathrm { d i a g } ( 5 , 5 , 5 )$ and $\Gamma _ { i } ~ = ~ \mathrm { d i a g } ( 0 . 5 , 0 . 5 , 0 . 5 )$ . The parameters of the FxTISMDO are $\pmb { c } _ { 1 , i } = \mathrm { d i a g } ( 5 , 5 , 5 )$ , $\mathbf { \delta } _ { c _ { 2 , i } } =$ diag(5, 5, 5), $\pmb { c } _ { 3 , i } = \mathrm { d i a g } ( 5 , 5 , 5 )$ , $\pmb { c } _ { 4 , i } = \mathrm { d i a g } ( 5 , 5 , 5 )$ and $\kappa _ { d o , i } = \mathrm { d i a g } ( 0 . 5 , 0 . 5 , 0 . 5 )$ ); The parameters of the control law are chosen as $p _ { 1 } = 1 . 1$ , $p _ { 2 } = 1 . 3$ , $p _ { 5 } ~ = ~ 1 . 5$ , $\mu _ { 1 , i } = 0 . 5$ , $\mu _ { 2 , i } = 1 . 5$ , $\mu _ { 3 , i } = 1 . 5$ and $\mu _ { 4 , i } = 1 . 5$ .
+$$
+C R J _ { a \nu e } ^ { r } \left( t \right) = \frac { O P _ { i } \left( t \right) } { n _ { i } \times n j _ { r } \left( t \right) }
+$$
 
-Simulation results under pr
+5) $C R J _ { s t d } ^ { r } \left( t \right)$ represents the standard deviation of the utilization rate in factory $F _ { r }$ and is defined in (14).
+
+$$
+C R J _ { s t d } ^ { r } \left( t \right) = \sqrt { \frac { \sum _ { k = 1 } ^ { m } \left( \frac { O P _ { i } \left( t \right) } { n _ { i } } - C R J _ { a \nu e } ^ { r } \left( t \right) \right) } { n j _ { r } \left( t \right) } }
+$$
+
+6) The expected tardiness rate $T a r d _ { e } ^ { r } ( t )$ in factory $F _ { r }$ is calculated as the ratio of delayed operations to the total number of unprocessed operations. The detailed calculation process is presented in Algorithm 1. $T _ { c u r } ^ { r } ( t )$ represents the average completion time of the final operation across all machines in factory $F _ { r }$ at time t. Jobs for which the sum of the remaining processing time and $T _ { c u r } ^ { r } \left( t \right)$ exceeds their due dates are classified as tardy jobs. $N _ { l e f t } ^ { r }$ counts the number of uncompleted operations for all jobs, while $N _ { t a r d } ^ { r }$ indicates the number of operations expected to be delayed for all jobs.
+
+7) The actual tardiness rate $T a r d _ { a } ^ { r } ( t )$ is calculated based on jobs that fail to meet their deadlines, thereby categorizing them as actual tardy jobs.

@@ -1,3 +1,26 @@
-tting the partial derivatives equal to zero, the optimal hyperparameters for GPR can be obtained.
+# A. REINFORCEMENT LEARNING
 
-While maximum marginal likelihood estimation is statistically well-founded and can directly provide the most likely hyperparameters for the training data, it often relies on gradient-based optimization algorithms. This can lead to local optima, particularly when the marginal likelihood function is complex or contains multiple local minima. Moreover, the method is sensitive to the initial values of the hyperparameters, making it difficult to find the global optimum if the initial guesses are poor.
+Reinforcement Learning is a type of Machine Learning, where an agent is trained to behave optimally in an environment [22]. At each time step $t$ , the agent selects an action $a _ { t }$ based on a representation of the relevant information about the environment called state $s _ { t }$ . When taking an action, the agent receives a reward $r _ { t + 1 }$ , which represents the desirability of the action taken in terms of the optimization goal. The behavior of the agent is determined by its policy $\pi ( a _ { t } | s _ { t } )$ , which maps states to actions. Policies are often modelled as neural networks which are parameterized with $\theta$ . RL problems are typically formulated as a Markov decision process (MDP), which is a 5-tuple that encompasses:
+
+1) A set of states $s$ ,
+2) a set of actions $\mathcal { A }$ ,
+3) a transition probability function $\mathscr { T } ( s _ { t + 1 } | s _ { t } , a _ { t } )$ ,
+4) a reward function $R ( s _ { t } , a _ { t } )$ determining the reward $r _ { t + 1 }$
+5) and a discount factor $\gamma \in [ 0 , 1 )$ for discounting future
+rewards.
+
+Over the last decade, several RL algorithms have been developed. One of the most widespread is the Proximal Policy Optimization (PPO) algorithm developed by OpenAI [23], which is a so-called policy-based method. We select PPO as basis for our RL solution, as it has been shown in preliminary experiments to be more robust and less hyperparameter sensitive than other RL algorithms (see also [24]).
+
+The goal of PPO is to learn parameters $\theta$ that maximize the expected cumulative discounted reward:
+
+$$
+\theta \gets \mathrm { a r g m a x } _ { \theta } \mathbb { E } [ \Sigma _ { t } \gamma ^ { t } R ( s _ { t } , a _ { t } ) | \pi _ { \theta } ]
+$$
+
+PPO achieves this by maximizing a clipped surrogate objective:
+
+$$
+L _ { t } ^ { C L I P } ( \theta ) = \hat { \mathbb { E } } _ { t } [ \operatorname* { m i n } ( r _ { t } ( \theta ) \hat { A } _ { t } , \operatorname { c l i p } ( r _ { t } ( \theta ) , 1 - \epsilon , 1 + \epsilon ) \hat { A } _ { t } ) ] ,
+$$
+
+where $\hat { \boldsymbol A } _ { t }$ is the estimated advantage at time step $t$ (calculated by a

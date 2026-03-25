@@ -1,0 +1,9 @@
+# VI. CONCLUSION AND FUTURE WORK
+
+This paper introduces an end-to-end DRL approach designed to develop high-quality scheduling policies for the EDHHFSP. At the heart of this approach is an MDP framework that seamlessly integrates factory and machine allocation within a unified decision-making structure. We introduce a heterogeneous graph structure to represent the scheduling state, comprising diverse node types interconnected by various arcs. To process this complex graph, a novel HGNN model is employed. Building on this foundation, we developed an actorcritic architecture, which is trained using the PPO algorithm. Comprehensive experiments were conducted to assess the proposed method across multiple performance dimensions, including training efficiency, robustness, generalizability, and runtime analysis. The results indicate strong performance across all these dimensions, validating the effectiveness of our approach.
+
+We adopted a weighted sum approach to scalarize multiple objectives into a single reward function. While this method is computationally efficient and aligns with the cumulative reward maximization objective of the PPO algorithm, it may not fully capture the trade-offs between objectives or preserve the entire Pareto front, particularly in non-convex regions. In future work, we aim to explore more advanced multi-objective RL techniques to overcome this limitation.
+
+Scheduling is a complex and challenging task in real-world applications. Future work aims to incorporate additional realworld constraints into the environment, such as transportation times of workpieces between machines, batching processes, and system uncertainties including order cancellations and emergency orders. Furthermore, the end-to-end DRL approach should be refined to better extract scheduling state features and integrate advanced search mechanisms, ultimately improving training performance and robustness.
+
+#

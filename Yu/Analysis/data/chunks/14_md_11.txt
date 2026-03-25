@@ -1,27 +1,21 @@
-# III. CONTINUOUSLY DIFFERENTIABLE VECTOR FIELD GUIDANCE LAW
+# B. Decoding Network of PFSPNet
 
-This study develops a continuously differentiable VF
+The decoding network is designed to generate the processing sequence $\pi ~ = ~ ( \pi _ { 1 } , \pi _ { 2 } , \cdot \cdot \cdot , \pi _ { n } )$ . Fig. 3 shows the details of the decoding network, which is constructed by RNN and attention mechanism. The specific decoding process is described as follows, where ptr is a $k$ -dimensional parameter vector representing the input of the first decoding RNN, and $\mathbf { \Phi } _ { d _ { 0 } ^ { * } } ^ { d _ { 0 } ^ { * } }$ is a $k$ -dimensional parameter vector representing the input of the second decoding RNN.
 
-$$
-\psi _ { V F } \left( e _ { C } \right) = - \psi _ { V F } ^ { \infty } \frac { e ^ { 2 \kappa _ { V F } e _ { C } } - 1 } { e ^ { 2 \kappa _ { V F } e _ { C } } + 1 } ,
-$$
+Step $O$ : Let $i \ = \ 1$
 
-where $\psi _ { V F } ^ { \infty } \in ( 0 , \pi / 2 ]$ and $\kappa _ { V F } \in \mathcal { R } _ { > 0 }$ decides the converging ψspeed of $e _ { C }$ , π/ κ >. Notice from (5) that $\begin{array} { l l } { e _ { C } } & {  } & { + \infty } \end{array}$ products $\psi _ { V F } ( e _ { C } ) \ :  \ : - \psi _ { V F } ^ { \infty }$ , $e _ { C } \ \to \ - \infty$ gives $\psi _ { V F } ( e _ { C } ) \ :  \ : \psi _ { V F } ^ { \infty }$ , and $e _ { C } = 0$ yields $\psi _ { V F } ( e _ { C } ) = 0$ .
+Step $I$ i = 1: Input ptr and $p _ { \pi _ { i - 1 } j }$ to the first decoding RNN. After pπthe integration of $m$ and the hidden layer output, $d _ { i }$ is obtained. $p _ { \pi _ { 0 } j } = 0 , j = 1 , 2 , \cdot \cdot , m$ ;
 
-ψIn the VF guidance architecture, $\psi _ { A , D } = \psi - \psi _ { D } + \beta$ , which ψ , ψ ψ βdenote the yaw angle difference, requires decaying to the VF (5). Thus, a large cross-track error $e _ { C }$ drives the ASV towards the path at an angle $\psi _ { V F } ^ { \infty }$ . As both $e _ { C }$ and the mismatch angle $\psi _ { A , D } - \psi _ { V F }$ ψapproach zero, the yaw angle $\psi$ converges to $\psi _ { D } -$ $\beta _ { D }$ , where $\beta _ { D } =$ arctan $2 ( \nu , u _ { D } )$ .
+Step 2: Input $d _ { i }$ and $d _ { i - 1 } ^ { * }$ = 0, j = 1, 2, , mto the second decoding RNN and then obtain the hidden layer output $\mathbf { \Delta } d _ { i } ^ { * }$ and RNN output rnn_outi
 
-β ,Summarizing the above analysis gives Lemma 1.
-
-Lemma $^ { l }$ : The adaptation law of the path parameter $s$
+Step 3: Input $r n n \_ o u t _ { i }$ and $\breve { P }$ into the attention module, and then obtain $\tilde { u } _ { i }$ according to equations (6)–(9);
 
 $$
-\dot { s } = \frac { \kappa _ { A } e _ { A } + U \cos \psi _ { A , D } } { \zeta \left( s \right) }
+\begin{array} { r l } & { u _ { i } ^ { j } = v ^ { T } \mathrm { t a n h } \left( W _ { 1 } \left[ \breve { p } _ { j } ; r n n _ { - } o u t _ { i } \right] \right) } \\ & { } \\ & { \mathbf { \delta } \mathbf { { a } } _ { i } = s o f t m a x \left( \mathbf { \delta } u _ { i } \right) } \end{array}
 $$
 
-and the reference yaw angle $\psi _ { C }$
-
 $$
-\begin{array} { l } { { \dot { \psi } _ { C } = r _ { C } , ~ r _ { C } = ~ - \kappa _ { B } \psi _ { V F , A , D } + \xi \left( s \right) \dot { s } - \dot { \beta } + \dot { \psi } _ { V F } } } \\ { { { } } } \\ { { - U e _ { C } \operatorname { t a n h } \left( \frac { U e _ { C } \psi _ { V F , A , D } } { \epsilon } \right) , } } \end{array}
+\begin{array} { l } { { \displaystyle c _ { i } = \sum _ { j } a _ { i } \breve { p } _ { j } } } \\ { ~ } \\ { { \displaystyle \widetilde { u } _ { i } ^ { j } = v _ { c } ^ { T } \operatorname { t a n h } \left( W _ { C } \left[ \breve { p } _ { j } ; c _ { i } \right] \right) } } \end{array}
 $$
 
-ensure the exponential convergence of $e _ { A } , e _ { C }$ , and $\psi _ { V F , A , D }$ to ψ , ,a small enough residual set around the equilibrium point. In (6) and (7), $\kappa _ { A } \in \mathcal { R } _ { > 0 }$ $\kappa _ { B } \in \mathcal { R } _ { > 0 }$ an
+Step 4: According to $\widetilde { \boldsymbol { u } } _ { i }$ , calculate $p ( \pi _ { i } | \pi _ { < i } , s ) =$ softmaa $\widehat { \mathbf { \Omega } } ( \widetilde { \mathbf { \textit { u } } } _ { i } )$ . If the job $j$ (πi π<i, s) =has been arranged, softmathen set $\widetilde { u } _ { i } ^ { \ j } = \ - \infty$ j. Finally, $\pi _ { i }$ is determined

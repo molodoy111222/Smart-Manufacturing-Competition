@@ -1,0 +1,15 @@
+# D. CALCULATION OF ENERGY CONSUMPTION
+
+The second algorithm uses the optimization results from the first algorithm as input. Subsequently, the total energy consumption for all machines in the optimal solution for each mode is calculated. The results are displayed on the user dashboard, providing a comparison between the makespan and energy consumption for each mode, alongside the deadline for completing all current jobs.
+
+Once the user selects the preferred operation mode, the optimal scheduling plan is loaded and sent back to the DT.
+
+To validate the second algorithm for calculating the energy consumption, we utilized a dataset from [71], which includes measurements from a Brazilian poultry feed factory. This dataset comprises readings of active power, reactive power, apparent power, current, and voltage for milling machines, pelletizers, and other appliances within the factory. For this evaluation, data was used specifically for three milling machines, three pelletizers, and three exhausting fans (coolers). The energy consumption was calculated for all production lines, considering that all other machines of the same type (mixing, liquid addition, scaling, and sewing machines) are consuming the same amount of energy. Additionally, the standby energy consumption of machines in idle status was neglected.
+
+The steps to calculate the total energy consumption for all machines in the factory are:
+
+1) For each mode of operation, the optimal makespan is determined using the enhanced GA and GWO. Based on the Gantt chart for those solutions, the running time for each machine is calculated. Note that there may be multiple Gantt charts representing the same optimized solution.
+2) The energy consumption for each machine is calculated by multiplying its average power by its running time. The average power is determined using the apparent power for each machine.
+3) The total energy consumption is then calculated by summing the energy consumption of all machines.
+
+As mentioned earlier, Energy consumption is determined specifically for milling machines (M1, M8, M15), pelletizers (M4, M11, M18), and coolers (M5, M12, M19). For mode 1, the operational times are as follows: M1 a

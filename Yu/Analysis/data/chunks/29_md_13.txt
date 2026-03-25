@@ -1,0 +1,3 @@
+# 2) ACTIONS
+
+FJSP involves two sub-problems, namely, operation sequencing and machine selection. In this paper, these two sub-problems are combined into a single composite decision. Specifically, the agent selects the operation to be scheduled based on the critical information obtained in the first stage, and then selects an available machine from $\mathcal { N } \left( O _ { i , j } \right)$ .

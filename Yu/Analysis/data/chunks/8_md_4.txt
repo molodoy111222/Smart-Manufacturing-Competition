@@ -1,17 +1,5 @@
-in{array} { r } { x _ { G } = x _ { l } = x _ { r } = - \frac { v _ { y } } { \omega _ { Z } } } \end{array}$ , $\omega _ { z }$ represents the angular velocity of the rotation centers. The UGV is a symmetric model about the $\mathbf { X }$ -axes and y-axes, the instantaneous centers (2) can be simplified as follows
+n a manner akin to human perception, providing a comprehensive 360-degree view of the system. Additionally, knowledge graphs afford greater flexibility in effecting changes within the system. The authors in [30] introduced an architecture for a DT network founded on a knowledge graph, which embodies entity attributes. Conversely, the authors in [31] proposed an architecture enhanced with Knowledge Graphs, outlining potential application fields.
 
-$$
-\left\{ \begin{array} { l l } { v _ { x g } = \frac { v _ { l } + v _ { r } } { 2 } } \\ { v _ { y g } = 0 } \\ { \omega _ { z g } = \frac { - v _ { l } + v _ { r } } { 2 y _ { 0 } } } \end{array} \right.
-$$
+Scheduling stands out as a paramount tool in the manufacturing process, exerting a substantial influence on production efficiency. Its primary objective is to optimize the utilization of available resources, minimize costs, and uphold predetermined deadlines within specified time frames, all while navigating a series of constraints. In [32], the authors view the scheduling process as an optimization problem. Their approach aims to ascertain the optimal sequence of operations, with the optimization problem encompassing various factors such as inventories, workforce, raw materials, and machinery, among others, all treated as constraints. In accordance with [33], the production scheduling problem can be categorized into several variants, including the single/multimachine scheduling problem, flexible job shop scheduling problem (FJSSP), open shop scheduling problem (OSSP), and job shop scheduling problem (JSSP). Among these, the JSSP stands out as the most intricate, and it has been formally established as an NP-Hard problem within manufacturing. Nevertheless, it finds extensive application across diverse industrial sectors [34], [35].
 
-where $v _ { l } = \omega _ { l } r$ , $v _ { r } = \omega _ { r } r$ , The lateral velocity of UGV $v _ { y g } =$ 0, The turning radius of trajectory can be expressed as
-
-$$
-R = \frac { v _ { l } + v _ { r } } { - v _ { l } + v } y _ { 0 }
-$$
-
-The 4WD wheeled robot kinematic model can be reduced to a 2WD differential model by introducing a virtual wheelbase $d _ { L R } = \lambda d _ { w b }$ , where $\lambda$ is a scale factor, $d _ { w } b$ denotes the actual wheelbase. Let actual velocity vector be $\eta _ { g } = [ v _ { g } , \omega _ { g } ] ^ { \top }$ , the kinematic model of the UGV is shown as
-
-$$
-\left[ \begin{array} { c } { v _ { g } } \\ { \omega _ { g } } \end{array} \right] = \left[ \begin{array} { c c } { 0 . 5 } & { 0 . 5 } \\ { \frac { - 1 } { \lambda d _ { w b } } } & { \frac { 1 } { \lambda d _ { w b } } } \end{array} \right] \left[ \begin{array} { c } { \omega _ { l } r } \\ { \omega _ { r } r } \end{array} \right]
-$$
+With the advent of the Industry 4.0 revolution in 2011, the concept of cyber-physical systems expanded to encompass the production process, giving rise to the notion of cyber-physical production systems within the realm of smart manufacturing [36], [37]. These systems represent optimized and integrated processes that leverage recent technological advancements such as big data algorithms [38]. As industries embraced Industry 4.0 technologies, the emergence of Industry 5.0 aimed to ensure the sustainability of production and services [39]. While Industry 4.0 focused on integrating data with aut

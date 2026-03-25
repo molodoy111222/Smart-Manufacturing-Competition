@@ -1,0 +1,14 @@
+# F. Loss Function
+
+Due to the high-dimensional features in the large-scale JSSP and the continuous change in the state space, we employ a promising policy gradient method, PPO, to train our proposed model. One of the main advantages of PPO is its simplicity and stability, as it does not require complex hyperparameter tuning or sophisticated optimization techniques and can be easily implemented. We propose a loss function that considers three elements to stabilize model training. The first is the clipped surrogate objective function, as shown in (9), where $\rho _ { t } ( \Theta ) = \pi _ { \Theta } \big ( a _ { t } \big | s _ { t } \big ) \big / \pi _ { \Theta _ { \mathrm { o l d } } } \big ( a _ { t } \big | s _ { t } \big )$ and $G _ { t }$ is the return, which (Θ) = ( ) (means cumulative reward and $A _ { \Theta _ { \mathrm { o l d } } }$ is the advantage of the old policy, which is derived from $G _ { t } - V _ { \Theta } ( s _ { t } )$ and both will be used ( )in the following equations. The surrogate objective function can constrain the change in policy in a small range $[ 1 - \epsilon , 1 + \epsilon ]$ to [ + ]avoid the dramatic change in parameters between the previous and the new policy. Besides the surrogate objective function, the remaining two elements are the entropy bonus function and the error of the value function, as listed in (10) and (11), respectively. The entropy bonus function can motivate our agent to perform more exploration during the training process, and the error of the value function can enable the model to toward the correct direction to update the parameters. Based on these three elements, the proposed loss function is the sum of these elements, as shown in (12)
+
+$$
+L ^ { \mathrm { C L I P } } ( \Theta )
+$$
+
+$$
+= \sum _ { t = 0 } ^ { | O | } \operatorname* { m i n } \left( \rho _ { t } ( \Theta ) A _ { \Theta _ { \mathrm { o l d } } } , \mathrm { c l i p } \left( \rho _ { t } ( \Theta ) , 1 - \epsilon , 1 + \epsilon \right) A _ { \Theta _ { \mathrm { o l d } } } \right)
+$$
+
+$$
+L ^ { \mathrm { E } } ( \Theta ) = - \sum _ { t = 0 } ^ { | O | } \sum _ { a \in \mathcal { A } _ { s _ { t } } } \pi _ { \Theta } ( a _ { t } | s _ { t } )

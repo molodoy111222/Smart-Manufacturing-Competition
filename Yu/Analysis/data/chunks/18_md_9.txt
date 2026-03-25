@@ -1,0 +1,16 @@
+# D. Crossover and mutation
+
+In this paper, partially-matched crossover (PMX) operator is used to perform crossover operation, as shown in Fig. 2. The specific steps of the operation are as follows:
+
+![](images/623099447a009fb5dd16ad6631e11254d29da0cca8fdce90a82d28a17358bd2a.jpg)
+Fig. 2. Schematic of PMX.
+
+Step 1: Randomly select two crossover points in the two parent chromosome.
+Step 2: Exchanging the gene codes between the two crossover points.
+Step 3: Conflict detection, keeping the exchanged chromosome segments unchanged, finding the duplicate gene code in the segments without exchange, and then finding the corresponding gene code in the swapped part for replacement.
+Step 4: Repeating step 3 if there are duplicate gene codes.
+
+The exchange mutation operator is used for mutation operation. Two mutation points are randomly selected and the gene codes at the positions of the two mutation points are exchanged, as shown in Fig. 3.
+
+![](images/6f1cc92f41f5a1b40a7fc1088c2ccbe6a45b1e8dc3ec5e6b8202f5dd7273a025.jpg)
+Fig. 3. Schematic of exchange mutation.

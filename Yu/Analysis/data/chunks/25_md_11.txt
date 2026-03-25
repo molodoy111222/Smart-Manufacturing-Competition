@@ -1,0 +1,3 @@
+# C. Comparison With Dispatch Rules
+
+In 27 different test scenarios, a comparison is conducted between the trained scheduling agent and the dispatch rules employed within the action space. The metric defined as $A T _ { a v g }$ represents the average value of $T _ { a v g }$ cross all scenarios. As illustrated in Figure 2, certain outcomes indicate that PPO outperforms the dispatch rules with an average improvement of $2 0 . 3 \%$ . It demonstrates that PPO can maintain certain performance even without the need for retraining.

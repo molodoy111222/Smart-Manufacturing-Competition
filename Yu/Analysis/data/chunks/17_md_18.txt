@@ -1,0 +1,17 @@
+e original GAT is for homogeneous graphs only and does not consider arc features. Therefore, it is modified, here, to satisfy the need of this article, which is to calculate the importance of a neighboring operation to a machine. First, it can be observed that for each machine $M _ { k }$ , there is only one $\mathrm { O - M }$ arc connects it with a neighboring operation. Therefore, the raw feature vector of each $O _ { i j } \in \mathcal { N } _ { t } ( M _ { k } )$ is extended by concatenating its original raw features with that of the corresponding $\mathrm { O - M }$ arc as $\mu _ { i j k } = [ \mu _ { i j } | | \lambda _ { i j k } ] \in \mathbb { R } ^ { 7 }$ . Next, instead of using a shared one, here, two linear transformations ${ \bf W } ^ { M } \in \mathbb { R } ^ { d \times 3 }$ and $\mathbf { W } ^ { O } \in \mathbb { R } ^ { d \times 7 }$ are used for the machine and operation nodes, respectively. Then, for a machine $M _ { k }$ , the attention coefficients $e _ { i j k }$ , i.e., the importance of each neighboring operation $O _ { i j } \in \mathcal { N } _ { t } ( M _ { k } )$ , can be calculated as
+
+$$
+e _ { i j k } = \mathrm { L e a k y R e L U } \left( \mathbf { a } ^ { \top } \left[ \mathbf { W } ^ { M } \nu _ { k } | | \mathbf { W } ^ { O } \mu _ { i j k } \right] \right)
+$$
+
+where $\mathbf { a } \in \mathbb { R } ^ { 2 d }$ . In this way, information from heterogeneous nodes and $\mathrm { O - M }$ arcs can be effectively incorporated in the attention computation.
+
+One thing not considered in (4) is the attention coefficient of machine $M _ { k }$ to itself, which is involved in the original GAT [see (1)]. Here, $e _ { k k }$ is computed using the machine specific weights $\mathbf { W } ^ { M }$ as follows:
+
+$$
+e _ { k k } = \mathrm { L e a k y R e L U } \left( \mathbf { a } ^ { \top } \left[ \mathbf { W } ^ { M } \nu _ { k } | | \mathbf { W } ^ { M } \nu _ { k } \right] \right) .
+$$
+
+Then, all $e _ { i j k } \ \forall O _ { i j } \in \mathcal { N } _ { t } ( M _ { k } )$ are normalized together with $e _ { k k }$ using a softmax function to obtain the normalized attention coefficients $\alpha _ { i j k }$ and $\alpha _ { k k }$ .
+
+Finally,

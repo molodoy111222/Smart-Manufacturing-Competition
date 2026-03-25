@@ -1,0 +1,9 @@
+able><tr><td>Notation</td><td>Description</td></tr><tr><td>n</td><td>Number of jobs</td></tr><tr><td>m</td><td>Number of machines</td></tr><tr><td>l</td><td>Number of operations in a single job</td></tr><tr><td>Jj</td><td>the jth job where1≤j≤n</td></tr><tr><td>Oji</td><td>The ith operation of the Jj where 1≤i≤ l</td></tr><tr><td>Mk</td><td>the kth machine where 1≤k≤m</td></tr><tr><td>Pji</td><td>The processing time of Oji</td></tr><tr><td>Pjik</td><td>The processing time of Oji on machine k</td></tr><tr><td>ECk</td><td>The energy consumption of machine k where 1≤ k≤ m</td></tr><tr><td>STji</td><td>The starting time of operation Oji</td></tr><tr><td>ETj</td><td>The ending time of operation Oji</td></tr><tr><td>CTj</td><td>The completion time of the Jj</td></tr><tr><td>CTK</td><td>The completion time of the Mk (1</td></tr><tr><td>Xjik</td><td>if operation Oji is assigned to machine k otherwise</td></tr><tr><td>Xjikt</td><td>if operation Oji is assigned to machinekon time t</td></tr></table>
+
+$$
+\begin{array} { l r } { \displaystyle M i n \left( M a x _ { 1 \leq j \leq n } \left( C T _ { j } \right) \right) } & { \mathrm { ( 1 ) } } \\ { \displaystyle \mathrm { S u b j e c t ~ t o : ~ } \sum _ { k = 1 } ^ { m } x _ { j i k } = 1 \forall j \in \{ 1 , 2 , \ldots , n \} , \forall i \in \{ 1 , 2 , \ldots , l \} } \\ { \displaystyle } & { \displaystyle } \end{array}
+$$
+
+$$
+\begin{array} { l } { \displaystyle \sum _ { j = 1 } ^ { n } \sum _ { i = 1 } ^ { l } x _ { j i k t } \le 1 \forall k \in \{ 1 , 2 , \ldots , m \} } \\ { S T _ { j i } + P _ { j i } \le S T _ { j ( i + 1 ) } \forall j \in \{ 1 , 2 , \ldots , n \} , \forall i \in \{ 1 , 2 , \ldots , l \} . } \end{array}
+$$

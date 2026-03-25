@@ -1,0 +1,15 @@
+# 1) CHROMOSOME REPRESENTATION
+
+To exemplify the chromosome representation, let’s consider two jobs: the first job comprising three operations and the second job consisting of two operations. Each operation is associated with a set of available machines for processing. The two parts of the chromosome can be illustrated in Fig. 7, as follows:
+
+![](images/b93656f67a28067cf3cda6a26c2d654143670f2e28858566a2203635158abf26.jpg)
+FIGURE 7. Chromosome representation, (a) Machine selection part (b) Operation sequence part.
+
+• Machine Selection Part (Fig. 7(a)): This part indicates the index of the assigned machine from the alternative machine set for each operation. • Operation Sequence Part (Fig. 7(b)): This part delineates the proposed order for the jobs and operations.
+
+In Fig. 7(a), representing the machine selection part, the array comprises five genes, each representing an index referencing the alternate machine set. The first gene corresponds to the first operation of the first job, denoted by the number 3. This indicates index number 3 in the alternate machine set, representing machine number three. The second gene corresponds to the second operation of the first job, designated by the number 2. This refers to index number two in the alternate machine set, representing machine number three, and so forth.
+
+In Fig. 7(b), representing the operation sequence part, the array likewise comprises five genes, each representing the proposed sequence for all the given operations. The first gene denotes that the first operation of the first job is processed initially. The second gene signifies the second operation of the first job, followed by the first operation of the second job, indicated by the third gene. The fourth gene represents the second operation of the second job. Finally, the last gene represents the third operation of the first job, thereby establishing the proposed sequence for all operations. The value within the gene corresponds to the index of the job, considering the precedence rule of the operations, ensuring that operations are sequenced appropriately within the jobs.
+
+![](images/8ebc59fb7e989bab635225928098e4adeab4389d726291b2bd2da4ec4769f6cb.jpg)
+FIGURE

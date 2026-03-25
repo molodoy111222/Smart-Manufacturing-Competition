@@ -1,21 +1,7 @@
-# Cooperative Trajectory Tracking Control for USV-AUV Based Integral Terminal Sliding Mode Control
+# A Reinforcement Learning Control Framework Based on Scalable Graph Transformer for Large-Scale Fuzzy Job Shop Scheduling Problems
 
-Ruilin Hu
-School of Marine Engineering
-Jimei University
-Xiamen, China
-hrlxds01@163.com
-Defeng Wu\*
-School of Marine Engineering
-Jimei University
-Xiamen, China
-defeng@jmu.edu.cn
-Zheng You
-School of Marine Engineering
-Jimei University
-Xiamen, China
-youzheng@jmu.edu.cn
+Wenquan Zhang , Fei Zhao , Member, IEEE, Bo Feng , and Xuesong Mei
 
-Abstract—This paper addresses the cooperative control of surface-underwater heterogeneous systems comprising an unmanned surface vehicle (USV) and an autonomous underwater vehicle (AUV) under unknown environmental disturbances. An integral terminal sliding mode controller is designed to enhance convergence speed and steady-state performance. Meanwhile, a disturbance observer is constructed to estimate external disturbances, thereby improving control precision and system robustness. Numerical simulations demonstrate that the proposed cooperative system control strategy achieves finite-time convergence and maintains robustness against disturbances.
+Abstract—The job shop scheduling problem (JSSP) is a classic NP-hard problem. This article focuses on a realistic variant of the JSSP incorporating fuzzy processing times, with the objective of minimizing the maximum completion time. We propose a proximal policy optimization with graph transformer (GT-PPO) algorithm, which leverages proximal policy optimization (PPO) as the foundational framework, to address this problem for the first time. First, the intricate variability in states and actions often leads to suboptimal scheduling outcomes. To address this, we refine the representation of states and actions for improved performance. Second, to overcome inherent limitations of conventional graph neural networks (GNNs)—including difficulty in handling heterogeneity, over-squashing, and limited ability to capture long-range dependencies—we employ a graph transformer (GT) architecture for the first time in this study. These transformers effectively capture both the topological relationships in fuzzy disjunctive graph models and the long-range dependencies in large-scale JSSP instances. Additionally, we also reduce the computational complexity of the GT to $O ( n )$ , enabling the agent to derive optimal scheduling solutions for large disjunctive graphs more efficiently, with reduced memory usage. Finally, the testing results demonstrate the strong robustness of our model across various scales of generated instances and public datasets after a single training session. Notably, on large-scale DMU and Taillard public datasets, the model exhibited exceptional robustness, further validating its effectiveness in addressing largescale fuzzy JSSP.
 
-Index Terms—Integral terminal sliding mode control (ITSMC), unmanned surface vehicle (USV), autonomous underwater vehicle (AUV), heterogeneous cooperative control, trajectory tracking.
+Index Terms—Deep reinforcement learning (DRL), fuzzy job shop scheduling problem (fuzzy JSSP), graph isomorphic network (GIN), graph transformer (GT).

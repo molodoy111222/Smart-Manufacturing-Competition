@@ -1,15 +1,5 @@
-# Fixed-time Fault-tolerant Formation Control for Unmanned Surface Vehicles with Actuator Faults
+# EVALUATION CONCEPT FOR ORDER RELEASE BASED ON SIMULATION AND REINFORCEMENT LEARNING AGAINST CHANGES TO THE PRODUCTION CONFIGURATION
 
-Dezhi Yang², Wenzhao $\mathrm { Y u } ^ { 1 , 2 , 3 ^ { * } }$ ,Zhe $\mathrm { D u } ^ { 1 , 2 }$ ,Chaoyi $\mathrm { L i } ^ { 2 }$ ,Haixiang $\mathrm { X u } ^ { 1 , 2 , 3 }$ .KeyLaboratoryofHighPerformance ShipTechnology(Wuhan UniversityofTechnology),MinistryofEducation,Wuhan43063 China
+Tim Jankea , Michael Riesenera , Seth Schmitza , Judith Fulterera , Hendrik Eisbeina
 
-E-mail: wzyu@whut.edu.cn
-
-School of Naval Architecture,Oceanand Engine Power Engineering, Wuhan Universityof Technology, Wuhan 43063, Chir
-
-3.Hainan Institute of Wuhan University of Technology, Sanya 572024,Hainan, China
-
-Corresponding author: Wenzhao $\mathrm { Y u }$ (E-mail: wzyu@whut.edu.cn)
-
-Abstract:Afixed-timefault-tolerant formationcontrolmethodisproposedtoachieverapid formationconvergenceformultiple unmanned surfacevehicles (USVs) in the presence of actuator faults and unknown environmental disturbances.Firstly,a fixed-time disturbance observer (FxDO)is designed to estimate andcompensate forunknown environmental disturbances and actuator faults.Secondly,afixed-timeconvergent estimatoris proposed toobserve the time-varyingsideslipangle.Finaly fixed-time sliding mode controller $\operatorname { \mathrm { ( F x S M C ) } }$ is presented to ensure the fixed-time convergence for the error of the kinematic. The effectiveness of the proposed methods is validated through comparative simulation results of three USVs.
-
-Key Words: Unmanned surface vehicle,Formation control, Fixed-time disturbance observer,Actuator faults
+a Laboratory for Machine Tools and Production Engineering (WZL), RWTH Aachen University, Germany {t.janke,m.riesener,s.schmitz,j.fulterer,h.eisbein}@wzl.rwth-aachen.de

@@ -1,9 +1,4 @@
-# C. The control objective
+within a unified framework.
+3) Extension of Song et al.’s heterogeneous graph structure [13] to a multi-factory setting, enabling an integrated representation of factory, operation, and machine information, while optimizing graph density to ensure scalable and efficient learning.
 
-Based on the above - mentioned preliminary knowledge, the control objective of this chapter is for all followers in the formation system to enter the convex hull area formed by the virtual leaders as shown in Figure 1 within a fixed time, that is:
-
-$$
-\operatorname* { l i m } _ { t  T _ { i 1 } } \| \bar { \eta } _ { i } - \sum _ { f = M + 1 } ^ { N } a _ { f } \bar { \eta } _ { f } ( \psi _ { f } ) \| \leq \sigma _ { f }
-$$
-
-where $\sigma _ { f }$ represents a very small positive number; $\begin{array} { r l } { i } & { { } = } \end{array}$ $1 , \cdots , M$ , $f = M + 1 , \cdots , N ;$ ; $T _ { i 1 }$ is the upper bound of the fixed - time convergence; af ≥ 0 and satisfies Nf=M+1 af = 1.
+These contributions collectively advance the capabilities of DRL in addressing the complexities of the EDHHFSP, offering a robust solution to the scheduling challenges posed by modern manufacturing environments. The remainder of this paper is organized as follows. Section II presents a review of closely related literature. Section III introduces and defines the EDHHFSP. Section IV outlines the proposed DRL approach. Section V reports the experimental results and analysis. Finally, Section VI concludes with directions for further research.

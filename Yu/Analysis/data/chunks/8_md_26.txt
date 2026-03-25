@@ -1,0 +1,3 @@
+# 3) EXPLOITATION OF THE AVAILABLE RESOURCES
+
+To fully utilize the available resources across all three production lines, operations within a single job can be flexibly processed among the production lines based on the availability of time slots. For instance, the first operation (milling) of a job could be executed on the milling machine in the second production line, followed by the second operation (mixing) on the mixing machine in the first production line, and so forth. This flexible allocation of operations across production lines maximizes resource utilization and enhances overall production efficiency.

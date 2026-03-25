@@ -1,0 +1,18 @@
+rray} { r } { \boldsymbol { e } _ { j , f , \boldsymbol { k } , i } = \mathrm { L e a k y R e L U } \left( \mathrm { a } ^ { \mathrm { T } } \left[ \mathbf { W } ^ { \boldsymbol { M } } \boldsymbol { \varpi } _ { f , \boldsymbol { k } , i } | | \mathbf { W } ^ { \boldsymbol { o } } \lambda _ { j , f , \boldsymbol { k } , i } \right] \right) . } \end{array}
+$$
+
+We also consider the self-loops of machine nodes.
+
+$$
+\begin{array} { r } { \boldsymbol { e } _ { f , k , i , f , k , i } = \mathrm { L e a k y R e L U } \left( \mathrm { a } ^ { \mathrm { T } } \left[ \mathbf { W } ^ { M } \boldsymbol { \varpi } _ { f , k , i } \lVert \mathbf { W } ^ { M } \boldsymbol { \varpi } _ { f , k , i } \right] \right) . } \end{array}
+$$
+
+These coefficients are then normalized through the procedures in Eq. (29) and Eq. (30) to obtain the normalized coefficients $\alpha _ { j , f , k , i }$ and $\alpha _ { f , k , i , f , k , i }$ .
+
+, , , α , , , , ,Ultimately, the machine embedding $\varpi _ { f , k , i } ^ { \prime }$ is calculated by \$ , ,aggregating features from neighboring operations and its own features. Given the significance of processing time and EC, the augmented raw feature vector $\lambda _ { j , f , k , i }$ is employed for each neighboring operation node $O _ { j , k }$ λ , , ,. The aggregation function employed to obtain $\varpi _ { f , k , i } ^ { \prime }$ ,is as follows:
+
+$$
+\boldsymbol { \varpi } _ { f , k , i } ^ { \prime } = \sigma \left( \alpha _ { f , k , i , f , k , i } \mathbf { W } ^ { M } \boldsymbol { \varpi } _ { f , k , i } + \sum _ { O _ { j , k } \in N _ { f , k , i } ^ { t } } \alpha _ { j , f , k , i } \mathbf { W } ^ { O } \lambda _ { j , f , k , i } \right) .
+$$
+
+3) Operation Node Embedding: Unlike factory nodes and machine nodes, operation nodes in $\mathcal { H } _ { t } ^ { D }$ have fewer neighbors but a greater diversity of connection types. For an operation node $O _ { j , k }$ , its neighbors include a predecessor operation node $O _ { j , k - 1 }$ ,, a successor operation node $O _ { j , k + 1 }$ , machine nodes $\mathcal { M } _ { j , k } { \in } \mathcal { N } _ { j , k } ^ { t }$ ,, and the node itself. Operation nodes are connected

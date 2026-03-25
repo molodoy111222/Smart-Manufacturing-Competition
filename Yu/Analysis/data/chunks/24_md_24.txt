@@ -1,0 +1,13 @@
+s impacting the quality of solutions. An importance vector with fixed value may guide the population toward a monotonous evolutionary direction, hence the algorithm is more likely to be trapped in the local optimum. Therefore, an importance vector with the ability of adjusting numeric value according to the status of the evolutionary process is expected. In order to address the issues above, a self-adaptive strategy based on RL is designed for importance vectors.
+
+Model: In RL, the agent selects an action $A _ { g }$ based on the current state $S _ { g }$ in generation $g$ first. Then, the importance vector updates according to the chosen action and is utilized in the next generation $g + 1$ . Next, the state changes into $S _ { g + 1 }$ after evolving over generation $g + 1$ , a reward $R _ { g }$ is calculated according to changes of evolutionary state and given to the agent. Finally, the $Q$ -table is updated as $Q ( S _ { g } , A _ { g } ) =$ $Q ( S _ { g } , A _ { g } ) + \alpha \times [ R _ { g } + \gamma \cdot \operatorname * { m a x } _ { a } Q ( S _ { g + 1 } , a ) - Q ( S _ { g } , A _ { g } ) ] .$ , where $\alpha$ and $\gamma$ denote learning rate and discount factor, respectively [50].
+
+State: In this article, the evolutionary rates of $\widetilde { M S }$ and $\widetilde { T E C }$ , denoted as $\Delta _ { M S }$ and $\Delta _ { T E C }$ , along with the HV indicator, are employed to represent the state. The evolutionary rate $\Delta _ { o b j }$ reflects the numerical change of the objective between two adjacent generations, which can be calculated as
+
+$$
+\Delta _ { o b j } = \frac { \sum _ { p = 1 } ^ { N P } o b j _ { p } ^ { 3 } ( g ) - \sum _ { p = 1 } ^ { N P } o b j _ { p } ^ { 3 } ( g - 1 ) } { \sum _ { p = 1 } ^ { N P } o b j _ { p } ^ { 3 } ( g - 1 ) }
+$$
+
+Algorithm 4: Local Intensification
+
+<table><tr><td>non-dominated sorting; fore=1,2,.,NE do</td><td>Input: The current population Pop,population size NP; Output: A new population PopNew. Select all the non-dominated solutions from Pop through</td></tr><tr><td>3 4 5 6</td><td>Select the factory fc with the maximum completion time; Select the factory fe with the minimum completion time; Ran

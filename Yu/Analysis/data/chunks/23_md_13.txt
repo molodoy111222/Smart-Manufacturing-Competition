@@ -1,0 +1,11 @@
+# V. CONCLUSION
+
+Our research provides an overview of the state-of-the art in the combined application of DES-AI. The breakdown according to typical decision problems in the context of manufacturing planning and control can support practitioners in the selection of methods as well as scientists in the identification of further research needs.
+
+In this study, a wide range of application examples could only be found on the operational level, especially for the solution of job-shop scheduling problems. Since the search term was very specific and the literature review refers to only three databases, the created overview of manufacturing problems and their solution approaches in the field of DES and AI likely represents only a part of the possibilities offered by DES-AI.
+
+For further research, other AI methods could be applied to the problem statements. In addition, many authors pointed out that some methods are very sensitive to minor changes in parameters and thus can negatively affect the results. They also highlighted the explainability of AI as another important research need.
+
+Furthermore, the analysis showed that the use of the method combinations has so far primarily pursued economic goals. The research project AKzentE4.0 therefore focuses on investigating the potentials of DES-AI for the human-centered design of socially sustainable manufacturing systems.
+
+#

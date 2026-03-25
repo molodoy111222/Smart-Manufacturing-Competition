@@ -1,0 +1,11 @@
+hod against baseline PDRs on $2 0 \times 5$ is relatively small than on other sizes. This may be caused by the graph structure of the $2 0 \times 5$ instances. For this distribution, each job tends to have fewer operations and fewer compatible machines, which may affect the effectiveness of the HGNN.
+
+TABLE II RESULTS ON SYNTHETIC INSTANCES OF TRAINING SIZE
+
+<table><tr><td colspan="2">Size</td><td>OR-Tools1</td><td>DRL-G</td><td>DRL-S</td><td>MOR</td><td>SPT</td><td>FIFO</td><td>MWKR</td></tr><tr><td rowspan="2">10×5</td><td>Cmax Gap</td><td>96.59 (15%)</td><td>111.67</td><td>105.61</td><td>116.69</td><td>129.06</td><td>119.62</td><td>115.29</td></tr><tr><td></td><td>1</td><td>15.71%</td><td>9.38%</td><td>20.89%</td><td>33.57%</td><td>23.94%</td><td>19.44%</td></tr><tr><td>20×5</td><td>Cmax Gap</td><td>188.45 (0%) -</td><td>211.22 12.10%</td><td>207.50 10.13%</td><td>217.17 15.29%</td><td>229.89 22.08%</td><td>216.13 14.73%</td><td>216.98 15.17%</td></tr><tr><td rowspan="2">15×10</td><td>Cmax Gap</td><td>145.42 (5%)</td><td>166.92</td><td>160.36</td><td>173.40</td><td>198.20</td><td>185.08</td><td>169.18</td></tr><tr><td></td><td>■</td><td>14.80%</td><td>10.31%</td><td>19.29%</td><td>36.30%</td><td>27.27%</td><td>16.34%</td></tr><tr><td rowspan="2">20×10</td><td>Cmax</td><td>197.24 (0%)</td><td>215.78</td><td>214.87</td><td>221.86</td><td>254.59</td><td>234.21</td><td>220.85</td></tr><tr><td>Gap</td><td>-</td><td>9.43%</td><td>8.97%</td><td>12.53%</td><td>29.09%</td><td>18.82%</td><td>11.99%</td></tr></table>
+
+$^ { 1 } ( . \% )$ : percentage of instances solved optimally within 1800 s.
+
+TABLE III RESULTS ON THE LARGE-SIZED SYNTHETIC INSTANCES
+
+<table><tr><td colspan="2">Size</td><td>OR-Tools1</td><td>DRL-G</td><td>DRL-S</td><td>MOR</td><td>SPT</td><td>FIFO</td><td>MWKR</td></tr><tr><td rowspan="2">30×10</td><td>Cmax</td><td>294.10 (0%)</td><td>313.04</td><td>312.20</td><td>320.18</td><td>347.40</td><td>328.50</td><td>319.89</td></tr><tr><td>Gap</td><td>-</td><td>6.46%</td><td>6.18%</td><td>8.90%</td><td>18.12%</td><td>11.74%</td><td>8.79%</td></tr><tr><td rowspan="2">40×10</td><td>Cmax</td><td>397.36 (0%)</td><td>416.18</td><td>415.14</td><td>425.19</td><td>443.

@@ -1,0 +1,13 @@
+# D. Lower Bounds
+
+Reference points are widely used in the calculation of evaluation metrics of multiobjective optimization algorithms, such as generational distance (GD), inverted generational distance (IGD), convergence metric, and hypervolume (HV). The presetting method of reference points plays a significant role in algorithm design. In this article, lower bounds of three objectives are combined and used as the reference point.
+
+According to the calculation of global makespan lower bounds on HFSP proposed in [47] and the mathematical proof of the connection between the lower bounds on DHFSP and HFSP presented in [44], the global fuzzy makespan lower bounds of FDHFSP,can be calculated as $\widetilde { L B } _ { M S } = ( \bar { L B } _ { M S } ^ { 1 } , \bar { L B _ { M S } ^ { 2 } } , \bar { L B _ { M S } ^ { 3 } } )$ $\widetilde { L B } _ { M S } = \operatorname* { m a x } \{ \widetilde { L B } ( 0 ) , \operatorname* { m a x } _ { k } \widetilde { L B } ( k ) \}$ $\widetilde { L B } ( 0 )$ is the longest total fuzzy processing time of each job. Besides, $\widetilde { L B } ( k )$ denotes the local fuzzy makespan lower bound of each stage $k$ , which is obtained via
+
+$$
+\widetilde { L B } ( k ) = \frac { 1 } { M ( k ) } \left[ \sum _ { y = 1 } ^ { M ( k ) } \widetilde { L S A } ( y , k ) + \sum _ { j = 1 } ^ { n } \widetilde { P } _ { j , k } + \sum _ { y = 1 } ^ { M ( k ) } \widetilde { R S A } ( y , k ) \right]
+$$
+
+where $M ( k )$ is the total number of available machines at stage $k$ in all factories. For each stage $k$ $, \widetilde { L S A } ( y , k )$ is the yth element in $\widetilde { L S A } ( k )$ , which denotes the $\widetilde { L S } ( j , k )$ values sorting in ascending order. $\widetilde { L S } ( j , k )$ is the sum of fuzzy processing times for job $j$ from stage 1 up through stage $( \dot { k } - 1 ) . \widetilde { R S A } ( y , k )$ is defined in the same manner and $\widetilde { R S } ( j , k )$ means the sum of fuzzy processing times for job $j$ starting from stage $( k + 1 )$ .
+
+The global lower bounds of $T E C$ , indicated as $\widetilde { T E C } \ =$ $( L B _ { T E C } ^ { 1 } , L B _ { T E C } ^ { 2 } , L B _ { T E C } ^ { 3 } )$

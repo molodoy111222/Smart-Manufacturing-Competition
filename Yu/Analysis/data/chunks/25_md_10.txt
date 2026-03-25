@@ -1,0 +1,6 @@
+# B. Reward Scale Analysis
+
+As rewards directly influence the policy learning, five cases with $\beta \in \left\{ 0 . 0 0 1 , 0 . 0 0 5 , 0 . 0 1 , 0 . 0 5 , 0 . 1 \right\}$ values have been conducted to explore the impact of reward scaling on training. Each case undergoes training iterations spanning 5000 episodes. As illustrated in Figure 1, it becomes evident that for $\beta \in \left\{ 0 . 0 0 5 , 0 . 0 1 , 0 . 0 5 \right\}$ , the final training performances exhibit minimal variations, and the convergence trends become apparent at approximately 3000 episodes. However, when $\beta = 0 . 1$ or $\beta = 0 . 0 0 1$ , the training outcomes are significantly inferior, with the average tardiness at convergence notably higher compared to $\beta = 0 . 0 5$ . It can be discerned that reward scaling can effectively optimize performance within a specific range. Deviating from this range, with either excessively low or high $\beta$ values, adversely impacts both convergence speed and final performance.
+
+![](images/900e7d0661b7f025f75262f2b51ff2bb7dc5f4e4cb438e08d23c39e82727df42.jpg)
+Fig. 2. Comparison results between PPO and dispatch rules

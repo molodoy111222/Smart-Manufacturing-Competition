@@ -1,15 +1,7 @@
-# IV. OBSERVER
-
-This section builds an observer to reconstruct $\tau _ { \iota , d } ~ ( \iota = u , r )$ . Lemma 2 details its structure.
-
-Lemma 2: The observer
+r objective between $b _ { \pmb \theta _ { v } } \left( s _ { i } \right)$ and the actual $C _ { m a x }$ sampled by the most recent policy. The objective is formulated as:
 
 $$
-\begin{array} { r l } & { ( \dot { \varsigma } _ { \iota } = \kappa _ { \iota , O , 1 } \varsigma _ { \iota } + { \cal F } _ { \iota } + \frac { \tau _ { \iota } } { m _ { \iota } }  } \\ & {  \{ \vartheta _ { \iota } = \iota - \varsigma _ { \iota }   } \\ & {   \dot { \hat { \vartheta } } _ { \iota } = \dot { \vartheta } _ { \iota } + \kappa _ { \iota , O , 2 } | \vartheta _ { \iota } - \hat { \vartheta } _ { \iota } | ^ { \ell _ { \iota , O } } \operatorname { t a n h } ( \vartheta _ { \iota } - \hat { \vartheta } _ { \iota } )   } \\ & {   \hat { \tau } _ { \iota , d } = \dot { \vartheta } _ { \iota } + \kappa _ { \iota , O , 1 } ( \iota - \hat { \vartheta } _ { \iota } ) ,  } \end{array}
+L o s s \ ( \pmb \theta _ { v } ) = \frac { 1 } { B } \sum _ { i \ = 1 } ^ { B } \| b _ { \pmb \theta _ { v } } \left( s _ { i } \right) - C _ { m a x } \left( \pi ^ { i } | s _ { i } \right) \| _ { 2 } ^ { 2 }
 $$
 
-ensures the finite-time convergence of the observer errors $\tilde { \tau } _ { u , d } ~ = ~ \tau _ { u , d } - \hat { \tau } _ { u , d }$ and $\tilde { \tau } _ { r , d } ~ = ~ \tau _ { r , d } - \hat { \tau } _ { r , d }$ , i.e., $\tilde { \tau } _ { u , d }$ and $\tilde { \tau } _ { u , d }$ decay to a small residual set within a finite settling time, where $\kappa _ { \iota , O , 1 } \in \mathcal { R } _ { > 0 }$ $\kappa _ { \iota , O , 2 } \in \mathcal { R } _ { > 0 }$ and $\ell _ { \iota , O } \in \mathcal { R } _ { > 0 }$ are observer parameters with $0 < \ell _ { \iota , O } < 1$ , $F _ { u } \left( u , \nu , r \right) = m _ { \nu } / m _ { u } \nu r - d _ { u } / m _ { u } u ,$ $F _ { r } \left( u , \nu , r \right) = ( m _ { u } - m _ { \nu } ) / m _ { r } u \nu - d _ { r } / m _ { r } r .$ .
-
-, , / /Proof: This proof is composed of three steps. To proceed, define $\mathcal { \tilde { \vartheta } } _ { \iota } = \vartheta _ { \iota } - \hat { \vartheta } _ { \iota }$ .
-
-ϑı ϑı ϑStep 1. When $| \tilde { \vartheta } _ { \iota } | > 1$ , $\operatorname { t a n h } ( 1 ) < | \operatorname { t a n h } ( \tilde { \vartheta } _ { \iota } ) |$ holds. Notice ϑı >from (12) that the evolution of $\hat { \vartheta } _ { \iota }$ < ϑıcan be rewritten as $\dot { \hat { \vartheta } } _ { \iota } =$ $\dot { \varthe
+The training process is shown in Algorithm 1. First, it initializes the parameters $\pmb { \theta }$ and $\theta _ { v }$ of the PFSPNet and the critic network randomly. Then, the actor-critic method of RL is used to train the PFSPNet. After generating $B$ problems and sampling the processing sequence $\pi ^ { i }$ for each problem, it calculates $\nabla _ { \pmb { \theta } } J ( \pmb { \theta } )$ and $L o s s ( \pmb { \theta } _ { \pmb { v } } )$ πaccording equation (13) and equation J( ) Loss( )(14). Then, the parameters of PFSPNet and critic network are optimized by using Adam optimization algorithm [54].

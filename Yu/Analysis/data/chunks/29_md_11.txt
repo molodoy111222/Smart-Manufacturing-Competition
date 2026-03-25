@@ -1,0 +1,5 @@
+# B. MARKOV DECISION PROBLEM MODEL
+
+Solving FJSP using DRL involves two main stages: Firstly, the disjunctive graph is used to represent the complex scheduling environment of FJSP and extract the most critical information at the current decision moment. Then, the obtained important information is used as the state observation for the agent, which is fed into the Action network and Critic network. Through iteration, the optimal scheduling strategy is obtained. The specific process is shown in Figure 2.
+
+In this paper, the setting of states, actions, transition probabilities, and rewards in the MDP model is as follows:

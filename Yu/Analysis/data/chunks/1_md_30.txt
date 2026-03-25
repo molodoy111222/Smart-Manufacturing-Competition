@@ -1,0 +1,7 @@
+# D. VALIDATION OF NEIGHBORHOOD SEARCHOPERATORS
+
+To verify the validity of the neighborhood search operators, the IMA is compared with the IMA without neighborhood search operators(denoted as IMA1). Table 6 presents the average C-metric values of the 8 cases (each one runs 20 times) and the $p$ -values obtained from the Wilcoxon signed rank test with a confidence level of $9 5 \%$ .
+
+As can be seen from Table 6, $C ( I M A , I M A I )$ is greater than $C ( I M A I , I M A )$ in all cases, and all $p$ -values are less than 0.05.
+
+Therefore, most of the non-dominated solutions obtained by the IMA1 algorithm are dominated by the non-dominated solutions obtained by the IMA algorithm, indicating that the four neighborhood search operators proposed in this paper help to improve the local search capability of the algorithm.

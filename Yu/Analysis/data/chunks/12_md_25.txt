@@ -1,0 +1,28 @@
+# Algorithm 1 Parallelized PPO With Action Masking and Curriculum Learning
+
+1: Initialize parameters $\theta$ .
+2: Initialize $T a s k = 1$ and Queue $D$ with length 100.
+3: for each iteration do
+4: for each actor do
+{parallelized across CPUs}
+5: Collect set of trajectories by running policy $\pi _ { \theta }$ in
+the environment
+6: end for
+7: for each trajectory do
+8: At the end of the episode, append sum of idle times
+$\textstyle \sum _ { t } d ( t )$ to $D$
+9: end for
+10: Update $\theta$ to maximize $L ( \theta )$
+11: if mean $( D ) < 1 0 0 $ then
+12: $T \gets T + 1$
+13: end if
+14: if $T = = 1$ then
+15: Use $m _ { e a s y }$ and $r _ { 2 }$ ,easy
+16: else if $T = = 2$ then
+17: Use $m _ { a }$ and $r _ { 2 }$ ,easy
+18: else if $T \geq 3$ then
+19: Use $m _ { a }$ and $r _ { 2 }$
+20: end if
+21: end for
+
+individual and to determine its fitness, the simulation model introduced in Section IV-A1 is utilized. Upon completing the full simulation of the SFP sequence, the individual’s fitness value, which corresponds to the objective function value (see Eq. 1 and 2), can be calculated by obtained simulation metrics.

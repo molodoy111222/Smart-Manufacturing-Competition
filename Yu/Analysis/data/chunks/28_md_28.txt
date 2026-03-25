@@ -1,0 +1,25 @@
+lues assumed for the illustrative example currently under examination.
+
+![](images/c70c7d8e83ab4a1e7c559a184245ba01859e5e77faf52e6e0fd962a9e1d146fe.jpg)
+FIGURE 9. Gaussian distribution for the example under discussion.
+
+![](images/d93ff589f40f682f9dbe0442261a98a74efff37db80fc22de118ffdd148439b2.jpg)
+FIGURE 10. Schedule after applying right shift.
+
+![](images/ad0de8f0bd6053e53407480dcd2399603928b85aac95e13fc3925ac980952d02.jpg)
+FIGURE 11. Schedule after applying route change.
+
+A Gaussian fit of values generated using the breakdown simulation model for the initial schedule generated from the Pre-scheduling phase is illustrated for this particular example in Figure 9.
+
+We then proceeded to analyze a stochastic breakdown event, specifically focusing on machine 5 as the selected breakdown machine. The breakdown duration was determined to be 10 time units, with an anticipated repair time of 10 time units. Consequently, machine 5 was rendered unavailable for utilization during the interval from time unit 5 to time unit 15. If we simply right shift the operations affected by given machine breakdown scenario the makespan will increase drastically as a result an increase in the robustness, stability and compound effectiveness. Gantt chart is shown in Figure 10 with a makespan of 32.
+
+A better approach is to reroute the affected operations on alternative machines if the alternative machine is free. The choice of machine from a subset of eligible machines is made with the help of a cost function in eq. 3. Figure 11 shows the resulting schedule after applying route changing technique and the makespan is minimized to 22.
+
+Then, we applied the RCSGR by integrating SGR with route changing which further optimizes the schedule and reduced the makespan to 20 as shown in Figure 12.
+
+![](images/8a4e9dddb3191274aec525e7282f4def3a143e694b1ace2ae1925b69268f3a78.jpg)
+FIGURE 12. Schedule after applying RCSGR.
+
+TABLE 4. Results comparison.
+
+<table><tr><td>Technique</td><td>Makespan</td><td>Robustness Measure</td><td>Stability Measure</td><td>Compound Effectiveness</td></tr><tr><td>RSS</td><td>32</td><td>45.45</td><td>1.67</td><td>27.94</td></tr><tr><td>RC</td><td>22</td><td>0.00</td><td>0

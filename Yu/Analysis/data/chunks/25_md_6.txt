@@ -1,0 +1,20 @@
+# B. Scheduling Agent
+
+The following MDP model design is founded on[15]. 1) action space
+
+Due to the continuously changing number of jobs within the system, the decision space is also changing. Meanwhile, the output of the neural network layers remains constant. To avoid this conflict, this paper employs dispatch rules as the action space, including SPT, LPT, FIFO, LOR, LWR, MS, EDD, CR, STOP, LWRSPT, and CRSPT.
+
+2) state space
+
+The information presented below pertains to variables at decision point ????, defining two sets: $J o b _ { s y s t e m }$ , which consists of jobs remaining in the system, and $J o b _ { q u e u e }$ , representing jobs awaiting scheduling. The following relevant details for each jo $\ u _ { \ u } > J _ { i } \in J o b _ { q u e u e }$ are provided.
+
+a) $R O P _ { i }$ : the remaining operation number for job $J _ { i }$
+b) $N P T _ { i }$ : the processing time required for the next operation of job $J _ { i }$
+c) $T T D _ { i }$ : the remaining time for job $J _ { i }$ until the due date $D _ { i }$ $R P T _ { i }$ : the remaining processing time for job $J _ { i }$ $S T _ { i }$ : the slack time for job $J _ { i }$ $N T Q _ { i }$ : the number of jobs in the current waiting queue for the machine where $\mathrm { j o b } J _ { i }$ is scheduled to be processed next.
+g) $W T Q _ { i }$ : the total processing time of all jobs in the current waiting queue for the machine where job $J _ { i }$ is scheduled to be processed next.
+
+The above features constitute a set with a length corresponding to the size of $J o b _ { q u e u e }$ . To create a stable state input, four common statistical measures, namely maximum, minimum, mean, and variance, are selected to represent the feature information. Consequently, in addition to the counts of jobs in $J o b _ { s y s t e m }$ and $J o b _ { q u e u e }$ . the input dimension of the neural network layers is calculated as $7 { \times } 4 { + } 2 { = } 3 0$ .
+
+3) reward function
+
+the tardiness $T _ { i }$ of job $J _ { i }$ serves as a form of sparse reward, and it is only obtained when a job experiences a delay. To address this, the slack time is employed as a reward proxy instead of tardiness. The pa

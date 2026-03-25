@@ -1,13 +1,17 @@
-# A. Kinematic controller
+# B. Multihead Attention Mechanism
 
-The primary goal of this section is to estimate the unmeasured components of the ocean current velocity, thus creating a virtual velocity $\upsilon _ { c }$ that allows the USV to follow the desired position. In the outer-loop control structure, an ocean current estimator is developed by combining the back stepping technique with Lyapunov stability theory. The following assumptions are necessary for the controller's development
+By improving the Ptr-Net algorithm and transformer architecture, we design an attention scheduling model for solving the JSSP. After feature extraction, some of the correlations and dependencies that exist in the disjunctive graph (e.g., precedence constraints and overlap constraints) have been extracted into the input sequence. The scheduling model analyzes these correlations and dependencies and then formulates a schedule through them. This model overcomes the disadvantages of traditional neural sequence transduction models (such as recurrent and convolutional NNs) and can better learn the long-range dependencies in a sequence, which makes it superior when solving large-scale problems. At the same time, it also makes no assumptions about the temporal/spatial relationships across the data, in line with the independence requirement of the operation features.
 
-Assumption 1 [17,18] The component of the velocity vector of the USV $\nu$ along the $Y _ { b } -$ axis is constrained by an unknown positive real value, so that su $\| \nu ( t ) \| \leq S _ { w }$ .
+The attention mechanism can be described as mapping queries $Q$ and key–value pairs $K \ – V$ (the dimension of the keys is $d _ { k }$ ) to an output matrix through an attention function
 
-Assumption 2 [17,18] The lumped of the external disturbances $d _ { i } \left( i = u , ~ \nu , ~ r \right)$ are limited by positive real value $d _ { i \mathrm { \ m a x } } \ ;$ i.e., $\left\| d _ { i } \right\| \le d _ { i { \mathrm { ~ m a x } } }$ ,where $d _ { i \operatorname* { m a x } } \big ( i = u , ~ \nu , ~ r \big )$ are positive constants with unspecified values.
+$$
+{ \mathrm { A t t e n t i o n } } ( Q , K , V ) = { \mathrm { S o f t m a x } } \left( { \frac { Q K ^ { T } } { \sqrt { d _ { k } } } } \right) V
+$$
 
-Assumption 3 [17,18] The velocity of the ocean currents is considered time-varying and is bounded by a positive limit $\nu _ { c \mathrm { \ m a x } } \sim 0$ . Such that $\left. \nu _ { c } \right. = \sqrt { \nu _ { c x } ^ { 2 } + \nu _ { c y } ^ { 2 } } \leq \nu _ { c \mathrm { \ m a x } }$ .
+where $\begin{array} { r } { \mathrm { S o f t m a x } ( x _ { i } ) = e ^ { x _ { i } } / { \sum _ { C } e ^ { x _ { j } } } , ~ x _ { i } \in C . } \end{array}$ This output can be seen as a weighted sum of the values $V$ , where the weight assigned to each value is the compatibility between the query and the corresponding key. Following Vaswani et al. [28], we use the multihead attention instead of the single-head one
 
-Assumption 4 [19] The desired posture $\boldsymbol { \eta _ { d } } = \left[ \boldsymbol { x _ { d } } \quad \boldsymbol { y _ { d } } \quad \boldsymbol { \psi _ { d } } \right] ^ { T }$ and its first derivative are smooth and time-varying bounded; i.e., for all $t \succ 0$ , there exist positive constants $\rho _ { _ i }$ , $i = 1$ , 2 such that $\left\| \eta _ { d } \right\| \le \rho _ { 1 }$ and $\left\| \dot { \eta } _ { d } \right\| \leq \rho _ { 2 }$
+$$
+\begin{array} { r } { \mathrm { M u t i H e a d } ( Q , K , V ) = \left[ \mathrm { h e a d } _ { 1 } , . . . , \mathrm { h e a d } _ { \mathcal { M } } \right] W ^ { O } } \\ { \mathrm { w h e r e ~ h e a d } _ { i } = \mathrm { A t t e n t i o n } \left( Q W _ { i } ^ { Q } , K W _ { i } ^ { K } , V W _ { i } ^ { V } \right) } \end{array}
+$$
 
-Assumption 5 All unknown variables, including the components of current velocities $\nu _ { c x } \mathrm { ~ , ~ } \nu _ { c y }$ , the components of the vector of uncertainties of the USV parameters $\Theta$ , as well as the components of the vector of external disturbances $\tau _ { d }$ which will subsequently be estimated and compensated by the estimation laws , are assumed to be constant or
+where $W _ { i } ^ { Q } , W _ { i } ^ { K } , W _ { i } ^ { V }$ , and $W ^ { O }$ are learnable matrices. This allows our model to jointly attend to information from differe

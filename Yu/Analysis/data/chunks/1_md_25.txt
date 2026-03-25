@@ -1,0 +1,3 @@
+# B. PERFORMANCE EVALUATION INDICATORS
+
+In this paper, the two evaluation indicators IGD and C-metric in [22] are used to measure the convergence and coverage of the algorithm. Among them, the smaller the IGD value is, the better the algorithm performance is, and the larger the Cmetric value is, the better the algorithm performance is. At the same time, each objective function is normalized and then calculated. In addition, since the optimal Pareto front (OPF) of the case is unknown, approximate Pareto front (APF) is used to replace OPF. For each example, APF can combine the non-dominated solutions obtained by all algorithms into a set, and then remove the dominated solution from the set.

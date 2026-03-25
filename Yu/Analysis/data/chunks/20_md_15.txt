@@ -1,0 +1,11 @@
+# V. CONCLUSIONS
+
+In this paper, an improved NSGAII based on the new decoding mechanism is proposed to solve FJSP.We introduce opposite-based learning strategy, adaptive crossover and mutation probability strategy, new decoding mechanism to expand the search space of population diversity and solution, improve the convergence speed, and make it get a better solution faster. We verify the feasibility and effectiveness of the algorithm through three examples of Kacem. In the future work, flexible job-shop scheduling under dynamic time can be considered, such as better rescheduling in case of machine failure and emergency bill insertion.
+
+TABLE I HV VALUE AND AVERAGE HV VALUE CALCULATED BY FOUR ALGORITHMS ON $\mathrm { K A } 8 \times 8$ EXAMPLE.
+
+<table><tr><td>Serial number</td><td>NSGAII</td><td>NSGAII_OBL</td><td>NSGAII_ACAMP</td><td>NSGAII_NDM</td></tr><tr><td>1</td><td>40932.0</td><td>44755.0</td><td>48304.0</td><td>51616.0</td></tr><tr><td>2</td><td>34173.0</td><td>42766.0</td><td>42766.0</td><td>55329.0</td></tr><tr><td>3</td><td>45485.0</td><td>43876.0</td><td>49908.0</td><td>47427.0</td></tr><tr><td>4</td><td>44241.0</td><td>46480.0</td><td>52120.0</td><td>49058.0</td></tr><tr><td>5</td><td>41626.0</td><td>44625.0</td><td>47742.0</td><td>48070.0</td></tr><tr><td>6</td><td>38026.0</td><td>47927.0</td><td>41904.0</td><td>52694.0</td></tr><tr><td>7</td><td>43467.0</td><td>40532.0</td><td>42630.0</td><td>54498.0</td></tr><tr><td>8</td><td>36302.0</td><td>41041.0</td><td>44248.0</td><td>55859.0</td></tr><tr><td>9</td><td>37978.0</td><td>47001.0</td><td>49654.0</td><td>52739.0</td></tr><tr><td>10</td><td>41315.0</td><td>48599.0</td><td>46593.0</td><td>48383.0</td></tr><tr><td>average value</td><td>40354.5</td><td>44760.2</td><td>46850.8</td><td>51567.3</td></tr></table>
+
+TABLE II COMPARISON OF KACEM EXAMPLES.
+
+<table><tr><td rowspan="2">Example</td><td rowspan="2">F</td><td colspan="3">NBHA</td><td colspan="2">MOPSO+LS 1</td><td colspan="2">HTSA</td><td colspan="3">MOGA</td><td colspan="5">NSGAII_NDM 2</td></tr><tr><td>1</td><td>2</td><td>3</td><td>4</td><td></td><td></td><td>1 2</td><td></td><td>1</td><td>2</td><td>3</td><td>1</td><td>3</td><td></td><td>5</td></

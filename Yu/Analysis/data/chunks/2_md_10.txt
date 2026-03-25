@@ -1,29 +1,3 @@
-{ { d _ { 2 2 } ( \nu ) } } & { { d _ { 2 3 } ( \nu ) } } \\ { { 0 } } & { { - d _ { 2 3 } ( \nu ) } } & { { - d _ { 3 3 } ( \nu ) } } \end{array} \right]
-$$
+# III. METHODOLOGY
 
-Assumption 1 In the ship trajectory tracking control system, Assuming that there is a lumped uncertain term $\Lambda$ in the system, And satisfy continuous differentiable and bounded, $\| \Lambda \| \leq \Gamma$ , $\Gamma$ is a normal number.
-
-Introduce auxiliary variables $\Theta = v - \varrho$ , where
-
-$$
-\begin{array} { r } { \dot { \varrho } = M ^ { - 1 } \left\{ \mu _ { 1 } \Theta + \mu _ { 2 } s i g n ( \Theta ) + \mu _ { 3 } s i g ^ { a } ( \Theta ) \right. } \\ { \left. + \mu _ { 4 } s i g ^ { b } ( \Theta ) - [ C ( v ) v + D ( v ) v - \tau ] \right\} } \end{array}
-$$
-
-where $\mu _ { 1 } , \mu _ { 2 } , \mu _ { 3 } , \mu _ { 4 }$ are the positive parameters of the lumped disturbance observer, $\mu _ { 2 } < \Gamma$ , $a , b$ are normal numbers, satisfying: $0 < a < 1 , b > 1$ .
-
-Under the condition of satisfying assumption 1, Design the following Fixed-time Disturbance Observer(FTDO):
-
-$$
-\hat { \Lambda } = \mu _ { 1 } \Theta + \mu _ { 2 } s i g n ( \Theta ) + \mu _ { 3 } s i g ^ { a } ( \Theta ) + \mu _ { 4 } s i g ^ { b } ( \Theta )
-$$
-
-Choose the following Lyapunov function:
-
-$$
-V _ { f } = \frac { 1 } { 2 } \Theta ^ { T } M \Theta
-$$
-
-Derivation of the above equation :
-
-$$
-\begin{array} { r l } { \dot { V } _ { f } = \Theta ^ { T } , M \Theta } & { } \\ & { = \Theta ^ { T } ( M \bar { \nu } - M \bar { \rho } ) } \\ & { = \Theta ^ { T } ( \Lambda \bar { \rho } + \mu _ { 0 } \bar { \nu } - \mu _ { 0 } z \bar { \sigma } m ( \Theta ) - \bar { \rho } \bar { \alpha } \bar { s } \bar { s } \bar { z } ^ { \alpha } ( \Theta ) } \\ & { \quad - \mu _ { 0 } z \bar { \nu } \bar { s } \bar { s } ^ { \alpha } ( \Theta ) ) } \\ & { \quad - \Theta \bar { \alpha } \bar { s } \bar { s } \bar { s } \bar { s } ^ { \beta } ( \Theta ) \biggr \{ \Theta } \biggr \}  \\ & { = \Theta \bar { \alpha } \bar { s } - \mu _ { 1 } | \Theta | | ^ { 2 } - \mu _ { 2 } | | \Theta | | - \bar { \rho } \bar { s } \bar { s } \bar { s } \bar { z } ^ { \alpha + \bar { \sigma } m ^ { - 1 } } ( \Theta ) } \\ & { \quad - \mu _ { 0 } z \bar
+A TS reinforcement learning framework is presented to tackle FJSP, as shown in Fig.3, which first establishes the FJSP environment. This framework introduces a TS action space for MS to select {operation, machine}. Then, the comprehensive transition process within the framework is elucidated and the TSPPO training process is outlined.

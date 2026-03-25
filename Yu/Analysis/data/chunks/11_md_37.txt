@@ -1,0 +1,18 @@
+ining its ,intrinsic raw features with those of the corresponding $( J , F )$ arc as $\mu _ { j , k , f } = \left[ \mu _ { j , k } | | \xi _ { j , k , f } \right] \in \mathbb { R } ^ { 9 }$ ,. In contrast to the shared linear µ , , µ , ξ , ,transformation commonly applied in traditional GNNs, we employ two separate linear transformations $( \mathbf { W } ^ { \mathbf { F } } { \in } \mathbb { R } ^ { \mathbf { d } \times 2 }$ and $\mathbf { W } ^ { J } { \in } \mathbb { R } ^ { \mathbf { d } \times 9 } )$ for factory nodes and operation nodes, respectively. Ultimately, for a factory $F _ { f }$ , the attention coefficient is given by:
+
+$$
+\boldsymbol { e } _ { j , \boldsymbol { k } , f } = \mathrm { L e a k y R e L U } \left( \mathrm { a } ^ { \mathrm { T } } \left[ \mathbf { W } ^ { F } \nu _ { f } | | \mathbf { W } ^ { J } \mu _ { j , \boldsymbol { k } , f } \right] \right)
+$$
+
+where a $\mathbf { \epsilon } \in \mathbb { R } ^ { 2 d }$ , $d$ denotes the embedding dimensionality. We use $^ { \bullet } | | ^ { \bullet }$ to represent the concatenation of feature vectors. In this manner, information from the factory nodes and $( J , F )$ arcs is ,effectively integrated into the attention computation.
+
+The attention coefficient of the factory $F _ { f }$ to itself is omitted in Eq. (27). As factory nodes lack self-loop arc information, the attention coefficient for $F _ { f }$ to itself is calculated as follows:
+
+$$
+\boldsymbol { e } _ { f , f } = \mathrm { L e a k y R e L U } \left( \mathrm { a } ^ { \mathrm { T } } \left[ \mathbf { W } ^ { \mathrm { F } } \boldsymbol { \nu } _ { f } | | \mathbf { W } ^ { \mathrm { F } } \boldsymbol { \nu } _ { f } \right] \right) .
+$$
+
+Therefore, the attention coefficients for all neighboring nodes of $F _ { f }$ along the connected arcs (including self-loops) can be calculated. These coefficients are then normalized according to Eq. (28), yielding the normalized coefficients $\alpha _ { j , k , f }$ and $\alpha _ { f , f }$ .
+
+$$
+\begin{array} { r } { \alpha _ { j , k , f } = \frac { \exp { ( e _ { j , k , f } ) } } { \sum _ { u \in \mathcal { N } _ { p } } \exp { ( e _ { j , k , f } ) } } . } \\ { \alpha _ { f , f } = \frac { \

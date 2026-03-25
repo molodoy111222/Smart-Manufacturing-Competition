@@ -1,0 +1,8 @@
+# A. Solution Representation
+
+According to the description of FDHFSP-OTD, its solution should cover the allocation of factory for each job, the processing sequence of jobs in each factory, and the machine selection for each stage of each job. In this article, the permutation encoding method is adopted to represent the allocation of factory for each job and the processing sequence of jobs in each factory, while the machine selection is obtained during decoding operation, which is proposed in Section III-E. The solution of FDHFSP-OTD can be represented as $\left\{ { { n } _ { 1 } } , . ~ . ~ . ~ , { { n } _ { F } } , \pi _ { 1 } , . ~ . ~ . ~ , \pi _ { F } \right\}$ , where $n _ { f } , f \in$ $\{ 1 , 2 , \ldots , F \}$ denotes the number of jobs allocated to factory $f$ , while $\pi _ { f } , f \in \{ 1 , 2 , \ldots , F \}$ represents the processing sequence of jobs in factory $f$ .
+
+For example, a feasible solution of an instance with three factories and nine jobs can be represented as a set of numbers: $\textbf { 2 4 3 9 1 3 6 4 8 2 7 5 }$ , from which can be seen that job 9 and job 1 are processed in factory 1 sequentially, while job 3, job 6, job 4, and job 8 are assigned to factory 2 sequentially, and the first job processed in factory 3 is job 2, followed by job 7 and job 5.
+
+![](images/34de70c41ec2d365aaf139aa85d1ee6a99c1a3896403aeae846ddccc46aa4cd6.jpg)
+Fig. 2. Structure of 3-D probability matrix. (a) Whole 3-D version. (b) 2-D version of a certain factory.

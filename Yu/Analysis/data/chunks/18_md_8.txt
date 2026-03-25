@@ -1,0 +1,5 @@
+# $C .$ Selective operation
+
+In this paper, the classical roulette wheel selection strategy is employed, in which the probability of the population individual being inherited to the next generation is proportional to its fitness value.
+
+In order to prevent high-quality individuals from being eliminated and to speed up the convergence of algorithm, the elitism strategy is introduced to retain the individuals with the highest fitness value in each generation of the population.

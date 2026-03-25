@@ -1,0 +1,9 @@
+d>299</td><td>297</td><td>297</td><td>297</td><td>298</td><td>297</td></tr><tr><td>7</td><td>299</td><td>297</td><td>297</td><td>298</td><td>297</td><td>297</td></tr><tr><td>8</td><td>298</td><td>297</td><td>298</td><td>297</td><td>297</td><td>297</td></tr><tr><td>9</td><td>298</td><td>298</td><td>297</td><td>297</td><td>297</td><td>297</td></tr><tr><td>10</td><td>299</td><td>297</td><td>297</td><td>297</td><td>297</td><td>297</td></tr></table>
+
+![](images/68f9c0ee9ebdc4aedbe38451db8f9a18530fa7a8e883adc76d44376319e6aeb4.jpg)
+Fig. 9. Iteration process for solving instance 3.
+
+For instance 1, compared to GA and OABC, NSAGA, IFOA, and IDE achieve the optimal solution of $1 3 . 5 \mathrm { m i n }$ in 10 runs with an optimization rate of $100 \%$ . For instance 2, GA and IDE failed to find the optimal solution of $2 3 \mathrm { ~ s ~ }$ with an optimization rate of $0 \%$ , IFOA with an optimization rate of $40 \%$ and IDCS with an optimization rate of $60 \%$ , while NSAGA only failed to find the optimal solution only once with an optimization rate of $9 0 \%$ . For instance 3, GA, IFOA, IDE, IDCS, and OABC can all find the optimal solution of $2 9 7 \mathrm { m i n }$ , but the optimization rate is less than $100 \%$ , while the optimization rate of NSAGA is $100 \%$ .
+
+![](images/123c18e99a863b4976f6d7c44d82bcf6e17b56446798a657915178371cd7cc20.jpg)
+Fig. 10. Scheduling Gantt chart for instance 3.

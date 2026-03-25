@@ -1,0 +1,3 @@
+.000</td></tr></table>
+
+By comparing the $K R L$ with $A C$ and REIN from Table II, the $R P D$ obtained by KRL is better than $A C$ and REIN on nearly all scales. The Vars of $K R L$ and $A C$ are similar and both of them are better than the REIN. The statistical results in Table III also indicate that the $K R L$ significantly outperforms $A C$ and REIN. Therefore, the positive impact of the improved policy-based RL on the optimization performance and training efficiency has been verified.

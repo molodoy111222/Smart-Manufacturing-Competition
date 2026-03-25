@@ -1,0 +1,13 @@
+# C. SIMULATION ENVIRONMENT
+
+The factory class incorporates a run method designed to simulate the production line(s) within the factory, applying optimization methods and subsequently transmitting the results to the dashboard.
+
+![](images/c014b12ae32bce95d361a765a94dcc8cefdbd0b7f6b3dccb428664b6a43019aa.jpg)
+FIGURE 1. DT framework architecture.
+
+![](images/c1b6d3d3a904c470d2d6e8a1ad92deb87f9aec45e05e26283780aaa9e3de9327.jpg)
+FIGURE 2. Factory DT classes.
+
+The proposed framework is constructed utilizing the Python programming language, leveraging the discrete event simulation capabilities. In this framework, active components are represented as processes. These processes are defined by function generators, typically yielding events that can be triggered. Upon event activation, the associated process is suspended until the event concludes or an interruption occurs. This methodology facilitates the dynamic modeling of complex systems, ensuring accurate representation and analysis of system behavior.
+
+Therefore, the simulation environment can be contextualized within an industrial factory scenario, where the active components are machines residing within the DT. These machines are subject to modeling using the optimization method, specifically the genetic algorithm. This modeling process enables the generation of machine statuses, distinguishing between idle and active states. In the event of activity, the current running operation of the machine is displayed, providing real-time insights into factory operations and facilitating decision-making processes.

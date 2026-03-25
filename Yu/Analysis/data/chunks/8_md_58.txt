@@ -1,0 +1,5 @@
+# 3) MODE 3: TWO PRODUCTION LINES (LINES 1 AND 3)
+
+In this mode, the factory operates with two production lines, specifically line 1 and line 3.
+
+The optimization algorithms consider machines from number 1 to number 8 and from number 15 to number 21. Fig. 15(e) and Fig. 16(e) demonstrate a Gantt chart for an initial solution (the first iteration of GA and GWO respectively) with a makespan of 115- and 116-time units respectively. Fig. 15(f) and Fig. 16(f) display the Gantt chart of the optimal solution obtained from GA and GWO respectively, both with a makespan of 99-time units, achieved both at the twelfth iteration respectively.

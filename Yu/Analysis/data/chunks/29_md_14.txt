@@ -1,0 +1,3 @@
+# 3) TRANSITION
+
+The transition $p \left( { { s } _ { t + 1 } } \left| { { s } _ { t } } , { { a } _ { t } } \right. \right)$ represents the probability distribution of the agent transiting to the next state $s _ { t + 1 }$ given the current state $s _ { t }$ and action $a _ { t }$ . The transition function has the Markov property, meaning that the future states in the scheduling environment depend only on the current state and are independent of past states. In this paper, the PPO algorithm is selected to optimize the scheduling strategy. The PPO algorithm uses the Actor network to obtain actions and the Critic network to evaluate the quality of actions in order to obtain the optimal action.

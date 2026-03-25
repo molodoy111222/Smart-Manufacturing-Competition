@@ -1,0 +1,23 @@
+# B. Graph Attention Network
+
+Graph attention networks (GATs) [33] are one of the most popular and effective architectures in the field of GNNs. The graph attention layer (GAL) is the core block of GATs which uses attention mechanisms to aggregate neighboring information and compute node embeddings. Roughly speaking, a GAL accepts as input a graph with a set $\mathcal { H } = \bar { \{ h _ { i } \ \in \mathbb { R } ^ { F } \} } _ { i = 1 } ^ { N }$ of nodal feature vectors and outputs for each node a new feature vector $\vec { h } _ { i } ^ { \prime } \in \mathbb { R } ^ { F ^ { \prime } }$ .
+
+Letting $\mathcal { N } _ { i }$ collect the first-hop neighbors of node $i$ (including node $i$ itself), a GAL first computes the attention coefficients $e _ { i j }$ for each node $i$ and $j \in \mathcal N _ { i }$ as follows:
+
+$$
+e _ { i j } = \mathrm { L e a k y R e L U } \big ( \vec { \mathbf { a } } ^ { \top } \big [ ( \mathbf { W } \vec { h } _ { i } ) \| ( \mathbf { W } \vec { h } _ { j } ) \big ] \big )
+$$
+
+where $\textbf { W } \in \mathbb { R } ^ { F ^ { \prime } \times F }$ is a linear transformation shared by all nodes, the operation $[ \cdot \| \cdot ]$ concatenates two vectors to form a larger vector, and $\vec { \textbf { a } } \in \mathbb { R } ^ { 2 F ^ { \prime } \times 1 }$ is the weight vector of a single-layer neural network with leaky rectified linear unit (LeakyReLU) as the activation function [34]. These attention coefficients are further normalized using the softmax function as follows:
+
+$$
+\alpha _ { i j } = \mathrm { s o f t m a x } _ { j } ( e _ { i j } ) = \frac { \exp ( e _ { i j } ) } { \sum _ { k \in \mathcal { N } _ { i } } \exp ( e _ { i k } ) } \quad \forall i .
+$$
+
+Finally, the weighted sum of transformed neighboring features using the normalized attention coefficients is computed, which is then fed into a nonlinear activation function $\sigma : \mathbb { R }  \mathbb { R }$ (e.g., the exponential linear unit [ELU]) to yield a new feature vector
+
+$$
+\vec { h } _ { i } ^ { \prime } = \sigma \bigg ( \sum _ { j \in \mathcal { N } _ { i } } \alpha _ { i j } \mathbf { W } \vec { h } _ { j } \bigg ) \quad \forall i .
+$$
+
+A GAT can have multipl

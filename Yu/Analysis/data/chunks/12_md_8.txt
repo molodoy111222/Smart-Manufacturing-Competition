@@ -1,3 +1,37 @@
-# 2.3 Gaussian Hyperparameter Optimization Based on Grey Wolf Optimizer
+yle \operatorname* { m i n } _ { i \in J } \left( ( 1 - \beta _ { i } ) \sum _ { j \in J \backslash i } \zeta _ { j , i } ^ { * } ~ q _ { \tau _ { j } , \tau _ { i } } \right) } \end{array}
+$$
 
-A Gaussian process is completely characterized by its mean function and covariance function, and the accuracy of GPR predictions is also influenced by the hyperparameters of these functions. For example, when using the SE covariance function, the hyperparameters are represented as $\theta = [ l , \sigma _ { f } , \sigma _ { n } ]$ . Therefore, prior to constructing the GPR model, it is necessary to perform hyperparameter optimization to ensure that the model exhibits good predictive performance[1] .The commonly used method for optimizing GPR hyperparameters is Maximum Marginal Likelihood Estimation. However, this approach is prone to getting trapped in local optima, especially in high-dimensional parameter spaces. The GWO algorithm adopted in this paper is a population-based global optimization algorithm that can effectively search for the global optimum, avoid local optima, and reduce sensitivity to initial values.
+The first constraint (3) ensures that a station can process only one job at a time:
+
+$$
+\begin{array} { r l } & { \zeta _ { i , j , k } + \zeta _ { j , i , k } > 0 } \\ & { \quad \forall i \in J , \forall j \in J \setminus i , \forall k \in K : k = 1 \vee m _ { i , k } m _ { j , k } = 1 } \end{array}
+$$
+
+The assigned FAS can only start when the job is available in the buffer:
+
+$$
+\begin{array} { r l } & { \alpha _ { i , k } \geq \left( \alpha _ { i , 1 } + \lambda _ { i } \right) \left( 1 - \beta _ { i } \right) } \\ & { \quad \forall i \in J , \forall k \in K : k > 1 \wedge m _ { i , k } = 1 } \end{array}
+$$
+
+Only those jobs can directly start on the FAS, if their types are initially available in the buffer:
+
+$$
+\sum _ { i \in J : \tau _ { i } = \tau } \beta _ { i } \leq b _ { \tau , 0 } \quad \forall \tau \in \stackrel { \circ } { \tau }
+$$
+
+Jobs assigned to stations must be realized in exactly one shift:
+
+$$
+\begin{array} { r l } & { 1 = \Big ( \displaystyle \sum _ { \hat { s } \in S _ { k } } \gamma _ { i , \hat { s } _ { 1 } } \Big ) + \left\{ \begin{array} { l l } { \beta _ { i } , \mathrm { i f } k = 1 } \\ { 0 } \end{array} \right. } \\ & { ~ \forall i \in J , \forall k \in K : k = 1 \vee m _ { i , k } = 1 } \end{array}
+$$
+
+The start time of a job must be after the shift’s begin timestamp:
+
+$$
+\begin{array} { r l r } & { } & { \alpha _ { i , k } \geq \displaystyle \sum _ { \hat { s } \in S _ { k } } \gamma _ { i , \hat { s } _ { 1 } } \hat { s } _ { 2 } \left\{ \begin{array} { l } { ( 1 - \beta _ { i } ) , \mathrm { i f } k = 1 } \\ { 1 } \end{array} \right. } \\ & { } & { \forall i \in J , \forall k \in K : k = 1 \vee m _ { i , k } = 1 } \end{array}
+$$
+
+The completion time of a job must be before the shift’s end timestamp:
+
+$$
+\begin{array} { r l } { C _ { i , k } } & { \left\{ \begin{array} { l l } { ( 1 - \beta _ { i } ) , \mathrm { i f } k = 1 } \\ { 1 } \end{array} \right. \le \displaystyle \sum _ { \hat { s } \in S _ { k } } \gamma _ { i , \hat { s } _ { 1 }

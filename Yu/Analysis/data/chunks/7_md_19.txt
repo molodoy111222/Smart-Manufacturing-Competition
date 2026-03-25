@@ -1,26 +1,30 @@
-\pi \bar { U } _ { 4 } \bar { U } _ { 5 } + \bar { U } _ { 4 } } { 2 } \frac { \bar { U } _ { 6 } \bar { U } _ { 5 } } { 2 4 } z \bar { U } _ { 5 } ^ { 2 }  } \end{array} \right) } \\ { \right)\leq } &  \frac { 3 } { 8 \pi } \left( \begin{array} { c } { - \frac { 3 } { 4 } \alpha _ { 3 } \alpha _ { 1 } \bar { U } _ { 4 } z \bar { U } _ { 5 } } \\ { - \frac { 1 } { 4 } \alpha _ { 3 } ( \bar { U } _ { 4 } z ) ^ { - 2 } \alpha _ { 2 } \bar { U } _ { 5 } ^ { 2 } \bar { U } _ { 4 } } \\  - \frac { 3 } { 4 } \alpha _ { 3 } ( \bar { U } _ { 4 } \end{array} \end{array}
-$$
+# 2613
 
-$$
-\begin{array} { l } { { \mathrm { ~ / h e r e ~ } \lambda _ { \operatorname* { m i n } } ( K _ { i 1 } ) > 0 , \lambda _ { \operatorname* { m i n } } ( K _ { i 2 } ) - \frac { 1 } { 2 } > 0 , } } \\ { { \lambda _ { \operatorname* { m i n } } ( L _ { i 1 } ) - \displaystyle \frac { a _ { i d } } { 2 } > 0 , \lambda _ { \operatorname* { m i n } } ( L _ { i 2 } ) - \displaystyle \frac { a _ { i d } + \lambda _ { \operatorname* { m a x } } ( M _ { i } ^ { - 1 } ) } { 2 } > 0 } } \end{array}
-$$
-
-According to Theorem 1,the disturbance error $\dot { \varOmega } _ { i } = \tau _ { i w } -$ ${ \hat { \tau } } _ { i w } ( t )$ can converge to O in finite time,so the upper bound on the constant term is:
-
-$$
-C _ { i 1 } = \sum _ { i = 1 } ^ { n } \left\{ \frac { \lambda _ { \operatorname* { m a x } } ( M _ { i } ^ { - 1 } ) } { 2 } \left. \bar { \Delta } _ { i } \right. ^ { 2 } + \frac { 1 } { 2 } \left. \dot { \mathcal { \Omega } } _ { i } \right. ^ { 2 } \right\}
-$$
-
-Equation (44) can be written as:
-
-$$
-{ \dot { V } } _ { i } \leq - \sum _ { i = 1 } ^ { n } \left\{ \mu _ { i } V _ { i } \right\} + C _ { i 1 }
-$$
-
-where
-
-$$
-\mu _ { i } = \operatorname* { m i n } \left( { 2 \lambda _ { \operatorname* { m i n } } ( K _ { i 1 } ) , 2 \lambda _ { \operatorname* { m i n } } ( K _ { i 2 } ) - 1 , 2 \lambda _ { \operatorname* { m i n } } ( L _ { i 1 } ) - a _ { i d } , } \right)
-$$
-
-In response to the above analysis, the theorem is summarized as follows:
+1: Initialize replay buffer $D$ to capacity $N$
+2: Initialize action-value function $Q$ with random weights $\theta$
+3: Initialize target action-value function $\hat { Q }$ with weights $\theta ^ { - } = \theta$
+4: Observe and preprocess initial state $s _ { 0 }$ to $\phi _ { 0 } = \phi ( s _ { 0 } )$
+5: Initialize target update frequency $C$
+6: for episode $= 1 , M$ do
+7: Initialize sequence with preprocessed state $\phi _ { 1 } = \phi ( s _ { 0 } )$
+8: for $\mathbf { t } = 1 , T$ do
+9: With probability $\varepsilon$ select a random action $a _ { t }$
+10: otherwise select $a _ { t } = \arg \operatorname* { m a x } _ { a } Q ( \phi ( s _ { t } ) , a ; \theta )$ using the current $\mathrm { Q }$ network
+11: Execute action $a _ { t }$ in emulator and observe reward $r _ { t }$ and next state $s _ { t + 1 }$
+12: Preprocess $s _ { t + 1 }$ to obtain $\phi _ { t + 1 } = \phi \left( s _ { t + 1 } \right)$
+13: Store transition $\left( \phi _ { t } , a _ { t } , r _ { t } , \phi _ { t + 1 } \right)$ in $D$
+14: Sample random minibatch of transitions $\left( \phi _ { j } , a _ { j } , r _ { j } , \phi _ { j + 1 } \right)$ from $D$
+15: if $\phi _ { j + 1 }$ is terminal then
+16: Set $y _ { j } = r _ { j }$
+17: else
+18: Set $y _ { j } = r _ { j } + \gamma \hat { Q } ( \phi _ { j + 1 } , \mathrm { a r g m a x } _ { a } Q ( \phi _ { j + 1 } , a ; \theta ) ; \theta ^ { - } )$
+19: end if
+20: Perform a gradient descent step on $( y _ { j } - Q ( \phi _ { j } , a _ { j } ; \theta ) ) ^ { 2 }$ with respect to the parameters $\theta$
+21: if $t$ mod $C = = 0$ then
+22: Update the weights of the target network: $\theta ^ { - } = \theta$
+23: end if
+24: end for
+25: if mean reward over last $N$ episodes $\geq$ specified threshold then
+26: Break and report success
+27: end if
+28: end for

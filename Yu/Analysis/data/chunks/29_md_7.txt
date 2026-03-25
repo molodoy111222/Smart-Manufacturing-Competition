@@ -1,0 +1,3 @@
+s (GNN) was proposed to mine state embeddings in the problem-solving process.
+
+Rule-based methods lack adaptability, while metaheuristic methods have higher complexity and require longer time to obtain scheduling solutions. On the other hand, DRL-based approaches aim to strike a balance between adaptive scheduling and model complexity, proposing suitable scheduling methods.

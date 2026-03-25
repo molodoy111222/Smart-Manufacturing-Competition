@@ -1,29 +1,24 @@
-# 2.1 Key Lemma
+f operations belonging to job $J _ { i }$
+$J _ { i }$ : the ???? ℎ job
+$M _ { k }$ : the $k t h$ machine
+$O _ { i j }$ : the $j t h$ operation of job $J _ { i }$
+$M _ { i j }$ : the available machine set of operation $O _ { i j }$
+$P _ { i j k }$ : processing time of operation $O _ { i j }$ on machine $M _ { k }$
+$C _ { i }$ : completion time of job $J _ { i }$
+$B _ { i j }$ : beginning time of operation $O _ { i j }$
+$C _ { i j }$ : completion time of operation $O _ { i j }$
+$S _ { i j k }$ : start time of operation $O _ { i j }$ on machine $M _ { k }$
+$E _ { i j k }$ : end time of operation $O _ { i j }$ on machine $M _ { k }$
+$i , h$ : index of jobs, $i , h = 1 , 2 , \ldots , n$
+$j , g$ : index of operations $O _ { i }$ $\mathbf { \Phi } _ { i } , j , g = 1 , 2 , \ldots , L _ { i }$
+$X _ { i j k } = \left\{ \begin{array} { l } { { 1 } } \\ { { 0 } } \end{array} \right.$ if ot $O _ { i j }$ is assigned on machine ise $M _ { k }$
+$Y _ { i j h g } = \left\{ \begin{array} { l l } { { 1 } } \\ { { - 1 } } \end{array} \right.$ if if $O _ { i j }$ is a predecessor is a successor of $O _ { h , g }$ $M _ { k }$ $O _ { i j }$ $O _ { h g }$ $M _ { k }$
 
-Lemma $\mathbf { 1 } ^ { [ 1 4 ] }$ If the positive definite function $V ( t , x )$ satisfies $\dot { V } = - a V + b$ , Where $0 \leq a < \infty , 0 < b < \infty , a$ and $b$ are both bounded constants, then
-
-$$
-V ( t , x ) \leq ( V ( t _ { 0 } ) - \frac { b } { a } ) e ^ { - a ( t - t _ { 0 } ) } + \frac { b } { a }
-$$
-
-According to the Lyapunov stability theory, all the state variables in the closed-loop system $V ( t , x )$ are consistent and ultimately bounded, And when $t \to \infty$ , $\begin{array} { r } { V ( t ) \to \frac { b } { a } } \end{array}$
-
-Lemma $\pmb { 2 } ^ { [ 1 5 ] }$ Consider the following scalar system:
-
-$$
-\dot { x } = - \beta _ { 1 } x ^ { a _ { 1 } / a _ { 2 } } - \beta _ { 2 } x ^ { b _ { 1 } / b _ { 2 } } , x ( 0 ) = x _ { 0 }
-$$
-
-In the formula, $\beta _ { 1 } , \beta _ { 2 } > 0 ; a _ { 1 } , a _ { 2 } , b _ { 1 } , b _ { 2 }$ are all positive odd numbers, and satisfy $a _ { 1 } > a _ { 2 } , b _ { 1 } < b _ { 2 }$ . Then the system (2) converges in a fixed time, and the convergence time is not affected by the initial state of the system, and its convergence time T satisfies:
-
-$$
-T < = T _ { m a x } ( x _ { 0 } ) = \frac { 1 } { \beta _ { 1 } } \cdot \frac { a _ { 2 } } { a _ { 1 } - a _ { 2 } } + \frac { 1 } { \beta _ { 2 } } \cdot \frac { b _ { 2 } } { b _ { 2 } - b _ { 1 } }
-$$
-
-Lemma $\mathbf { 3 } ^ { [ 1 6 ] }$ If there is a continuous radially bounded function $V : R ^ { n } \to R _ { + } \cup \{ 0 \}$ , This function satisfies:
-
-2) For any $x ( t )$ , the inequality $\dot { V } ( x ) ~ \leq ~ - \lambda _ { 1 } V ^ { c _ { 1 } } ( x ) ~ -$ $\lambda _ { 2 } V ^ { c _ { 2 } } ( x )$ are all established, $\lambda _ { 1 } , \lambda _ { 2 } , c _ { 1 } , c _ { 2 }$ are all positive numbers and $0 < c _ { 1 } < 1 , c _ { 2 } > 1$ , Then the system converges in a fixed time, and its convergence time $\mathrm { T }$ satisfies:
+Based on the notations above, the FJSP addressed in this paper can be described mathematically as follows.
 
 $$
-T < = T _ { m a x } = \frac { 1 } { \lambda _ { 1 } ( 1 - c _ { 1 } ) } + \frac { 1 } { \lambda _ { 2 } ( c _ { 2 } - 1 ) }
+m i n \left( C _ { \operatorname* { m a x } } \right) = \operatorname* { m i n } \left( \operatorname* { m a x } _ { 1 \leq i \leq n } \left( C _ { i } \right) \right)
 $$
+
+$$
+\mathrm { s . t . } \left\{ \begin{array} { l l } { B _ { i 0 } \geq 0 , C _ { i j } > 0 , \quad \forall i , j } & { ( a ) } \\ { \sum _ { i = 1 } ^ { n } \sum _ { j = 1 } ^ { m } X _ { i j k } \leq 1 , \quad \forall k } & { ( b ) } \\ { \sum _ { k \in M _ { i , j } } X _ { i , j , k } = 1 , \quad \forall i , j } & { ( c ) } \\ { S _ { i j k } + P _ { i j k } = E _ { i j k } } & { ( d ) } \\ { \left( C _ { i j } - P _ { i j k } - C _ { i j - 1 } \right) X _ { i j k } \geq 0 , \quad \forall i , j , k } & { ( e ) } \\ { \left( C _ { h g } - P _ { h g k } - C _ { i j } - 1 \right) X _ { i j k } X _ { h g k } \left( Y _ { i j h g } + 1 \right) } \\ { + \left( C _ { i j } - P _ { i j k } - C _ { h g } \right) X _ { i j k } X _ { h g k } \left( 1

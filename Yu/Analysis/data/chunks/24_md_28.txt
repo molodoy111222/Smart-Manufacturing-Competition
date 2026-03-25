@@ -1,0 +1,3 @@
+# G. Framework of 3D-EDA/RL
+
+The framework of 3D-EDA/RL is illustrated in Fig. 4. A 3-D probability matrix is employed in the EDA to take full advantage of the scheduling information carried by elite solutions, and a self-adaptive biased decoding mechanism is designed to adjust the direction of evolution on the basis of the exploration and learning abilities of RL. Moreover, problemspecific strategies, including hybrid initialization, updating of the probability matrix, and local intensification, are implemented in a cooperative method. The performance of such a properly designed algorithm in solving FDHFSP-OTD is highly expected.

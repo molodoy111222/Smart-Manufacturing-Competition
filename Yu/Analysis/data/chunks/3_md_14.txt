@@ -1,32 +1,15 @@
-# IV. SPEED REGULATION BASED ON CONSENSUS THEORY
+# 3.2 Federated Knowledge Transfer Module
 
-In this paper, a distributed multi-USV model is used, i.e. each USV plans its path separately based on the environment or detected obstacle information. In this paper, the navigation speed of each USV is adjusted according to the global and local paths so that the estimated time of arrival (ETA) of each USV converges to satisfy the constraint of simultaneous arrival.
-
-In this paper, a first-order dynamic model of a stable control system is used to determine each control input:
+The method proposed in this paper adaptively sets the client network aggregation weight coefficients by assessing the quality of client training data, thereby facilitating efficient knowledge transfer. The process includes the following steps. First, Initialize the server model parameters $W _ { s }$ and distribute the global model to the clients. After multiple rounds of local training, clients upload their model feature vectors $V _ { i } ^ { l }$ and model parameters $w _ { t } ^ { l }$ back to the server. Second, the server sends its model parameters $W _ { s }$ , the source client’s model feature vectors $V _ { i } ^ { l }$ , and model parameters $w _ { t } ^ { l }$ to the target clients. The target clients use these models to obtain the feature vectors of their unlabeled data, $\hat { V } _ { i } ^ { l }$ . And then, calculate the distance between the feature vectors of the source (multiple) and target clients using Equation (20),
 
 $$
-\dot { \tau _ { i } } = - \frac { k ( u _ { i } ^ { d } - u _ { i } ) } { u _ { i } } \tau _ { i }
+D i s t a n c e _ { j } = \left. \kappa \left. V _ { i } ^ { l } , \cdot \right. - \kappa \left. \hat { V _ { i } ^ { l } } , \cdot \right. \right. _ { 2 }
 $$
 
-![](images/a4d4edb37772d2534172df98aa06d77d3037531a7afa75d4cc446b1232942052.jpg)
-Fig. 2. DRL framework.
-
-Since the USV arrival time is to be regulated consistently in this paper, $s _ { i }$ is the estimated time of arrival for the USV $\tau _ { i }$ , i.e. $s _ { i } = \tau _ { i }$ . The $\dot { s } _ { i } = y _ { i }$ is known from (15), so the control input $y _ { i }$ is therefore obtained from (18) in the following form:
+where $\kappa \left. \cdot , \cdot \right.$ represents the reproducing kernel hilbert space function. Based on this, compute the adaptive aggregation weight coefficients using Equation (15),
 
 $$
-y _ { i } = - \frac { k ( u _ { i } ^ { d } - u _ { i } ) } { u _ { i } } \tau _ { i }
+\varpi _ { j } = \frac { D i s t a n c e _ { j } } { \sum _ { j = 1 } ^ { u } D i s t a n c e _ { j } } ,
 $$
 
-Combining (16) with (19) yields:
-
-$$
-u _ { i } ^ { d } = u _ { i } + \frac { u _ { i } } { k \tau _ { i } } \sum _ { j = 1 } ^ { N } a _ { i , j } ( \tau _ { i } - \tau _ { j } )
-$$
-
-$$
-\boldsymbol { a } = \boldsymbol { k } ( \boldsymbol { u } ^ { d } - \boldsymbol { u } )
-$$
-
-where $u ^ { d }$ denotes the desired speed of the USV; $k$ is the inverse of the time constants of each state, respectively.
-
-The information exchange relationship between $N$ USVs can be represented by a weighted directed graph $G \ =$ $( V , E , A )$ , where $V = \{ 1 , 2 , \dots , N \}$ is the set of vertices, each of which represents a USV; $E \subseteq \{ ( i , j ) : i , j \in V , i \neq j \}$ is the set of edges in the directed graph, where $e _ { i j } = ( i , j ) \in E$ denotes the direction of information transfer from the USV $v _ { i }$ to the USV $v _ { j }$ ; $\pmb { A } = [ a _ { i j } ] \in \mathbf { R } ^ { N \times N }$ is a weighted adjacency matrix, where each element $a _ { i j }$ denotes the weight of the communication conne
+Upload the calculated weight coefficients to the server. Through this iterative process, a more adaptive global model can be trained.

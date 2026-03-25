@@ -1,35 +1,46 @@
-where $0 < \rho < 1$ , $c _ { 3 } > 0$ , $c _ { 4 } > 0$ , $c _ { 5 } > R$ .
+# B. MATHEMATICAL MODEL
 
-The following analysis shows the tracking error $e _ { 1 } ( t )$ decreases to zero in a finite time.
+Objectives functions:
 
-Theorem 1: Considering the unmanned surface vehicle model(4), Select a non-singular fast TSM surface (7), SMC is (10),(11), then $e _ { 1 }$ will decrease to zero in finite time.
-
-Proof: The whole proof process is divided into arrival stage and sliding stage.
-
-Arrival stage: Select Lyapunov function as following:
+Minimize the maximum completion time, i.e. makespan, as shown in Formula (1).
 
 $$
-V _ { 1 } = \frac { 1 } { 2 } S ^ { T } S
+m i n i m i z e C _ { m a x } = m a x E _ { l K } , \forall l
 $$
 
-Differentiating $V _ { 1 } ( t )$ yields that
+The total energy consumption $T E$ is mainly composed of the total energy consumption $T E ^ { m a c h i n e }$ in the processing state, the total energy consumption $T E ^ { w a i t }$ in the idling state, the total energy consumption $T E ^ { t p }$ in the transportation state and the total energy consumption $T E ^ { s e t u p }$ in the setup state, as shown in Formula (2).
 
 $$
-\begin{array} { l c l } { { \dot { V } _ { 1 } } } & { { = } } & { { S ^ { T } \dot { S } } } \\ { { } } & { { = } } & { { S ^ { T } ( \dot { e } _ { 2 } + k _ { 1 } f _ { 1 } d i a g ( e _ { 1 } { } ^ { f _ { 1 } - 1 } ) e _ { 2 } } } \\ { { } } & { { } } & { { + k _ { 2 } \dot { S } _ { a u } ) } } \\ { { } } & { { = } } & { { S ^ { T } ( - M _ { 0 } { } ^ { - 1 } M T \dot { \eta } - \ddot { \eta } _ { d } } } \\ { { } } & { { } } & { { + M _ { 0 } { } ^ { - 1 } ( \tau + \tau _ { d } ) } } \\ { { } } & { { } } & { { + k _ { 1 } f _ { 1 } d i a g ( e _ { 1 } { } ^ { f _ { 1 } - 1 } ) e _ { 2 } + k _ { 2 } \dot { S } _ { a u } ) } } \end{array}
+m i n i m i z e T E = T E ^ { m a c h i n e } + T E ^ { w a i t } + T E ^ { t p } + T E ^ { s e t u p }
 $$
 
-Uniting equation (10),(11) into (13), it is seen that
+$T E ^ { m a c h i n e }$ is the total energy consumption when all machines are in processing state, as shown in Formula (3).
 
 $$
-\begin{array} { c } { { \dot { V } _ { 1 } = S ^ { T } ( - ( c _ { 3 } S + c _ { 4 } s i g n ^ { \rho } ( S ) } } \\ { { - { M _ { 0 } } ^ { - 1 } c _ { 5 } s i g n ( S ) + { M _ { 0 } } ^ { - 1 } \tau _ { d } ) } } \end{array}
+T E ^ { m a c h i n e } = \sum _ { m = 1 } ^ { Q } \sum _ { t = B _ { m } } ^ { W _ { m } } e ^ { m a c h i n e } \alpha _ { m t } , \forall q
 $$
 
-By combining (9) and (14), it is seen that,
+$T E ^ { w a i t }$ is the total energy consumption when machines are in the idle state. It mainly refers to the energy consumption during the period when the machine completes the current job
+
+and waits for the next job to arrive, as shown in Formula (4).
 
 $$
-\begin{array} { r l } { \dot { V } _ { 1 } \leq } & { S ^ { T } ( - ( c _ { 3 } S + c _ { 4 } s i g n ^ { \rho } ( S ) } \\ { \leq } & { - c _ { 3 } \| S \| ^ { 2 } - c _ { 4 } \| S \| ^ { \rho + 1 } } \\ { = } & { - 2 c _ { 3 } V _ { 1 } - 2 ^ { \frac { \rho + 1 } { 2 } } c _ { 4 } V _ { 1 } ^ { \frac { \rho + 1 } { 2 } } } \end{array}
+T E ^ { w a i t } = \sum _ { m = 1 } ^ { Q } \sum _ { t = B _ { m } } ^ { W _ { m } } e ^ { w a i t } \lambda _ { m t }
 $$
 
-where $\textstyle { \frac { 1 } { 2 } } \ < \ { \frac { \rho + 1 } { 2 } } \ < \ 1$ , in finite time, state $e _ { 1 }$ can reach the SMC surface.
+$T E ^ { t p }$ is the transportation energy consumption, which is the total energy consumption when all jobs are transported between different machines by AGV, as shown in Equation (5).
 
-Sliding stage: When the tracking error state is stabilized to the SMC surface, $S \equiv 0$ and ${ \dot { S } } \equi
+$$
+T E ^ { t p } = \sum _ { l = 1 } ^ { N } \sum _ { k = 1 } ^ { K - 1 } e ^ { t p } t _ { l k }
+$$
+
+$T E ^ { s e t u p }$ is the total energy consumption in the setup state, which mainly refers to the energy consumption when the same machine processes two adjacent operations (such as tool replacement, mold, fixture, loading and unloading, debugging, etc.), as shown in Formula (6).
+
+$$
+T E ^ { s e t u p } = \sum _ { m = 1 } ^ { Q } \sum _ { t = B _ { m } } ^ { W _ { m } } e ^ { s e t u p } \beta _ { m t }
+$$
+
+Constraints:
+
+$$
+\begin{array} { r l } & { \quad \sum _ { \substack { \mathbf { x } \neq \mathbf { x } , \mathbf { y } ^ { T } , \mathbf { k } ^ {

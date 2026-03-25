@@ -1,0 +1,12 @@
+# B. BENCHMARK WITH GENETIC ALGORITHM
+
+In this experiment, the RL approach is benchmarked against GA in III-D. The hyperparameters for the RL algorithm were determined in preliminary experiments (Table 4). RL is trained with $7 0 0 k$ steps, where one step is defined as producing $o _ { 1 }$ SFPs. To ensure fair comparison, GA is stopped after the same number of steps. Both algorithms search for the optimal sequence of SFPs to be produced for five realistic data sets in order to lexicographically minimize idle times first and subsequently setup efforts. In this process, each trial is repeated 10 times to evaluate the stability and variance of the performance of the algorithms. The results are shown in Table 5. Here, an attempt is evaluated as failed if the algorithm was not able to minimize the idle time to 0. The average of the setup efforts $\overline { { S E } }$ refers only to the successful attempts of a week. For a more detailed evaluation of the setup efforts see Figure 7.
+
+The results show that RL is significantly more robust in finding feasible solutions than GA. In fact, with RL all trials were successful, whereas with GA $38 \%$ of all trials failed. However, there is a significant fluctuation here between weeks. For example, the number of failed trials for week 1 is 8, whereas for week 2 it is 0. A possible explanation for this could be different complexity of the problem instances, where it might be more difficult to minimize the conflicting objectives. Further research should be undertaken to investigate the impact of the instance’s structure on the problem’s complexity.
+
+![](images/e14569058bb539e3ca334315d2f839500b0469aad66c3c0943e842d83daf4d9e.jpg)
+FIGURE 6. Software Architecture for training and inference of Ray RLlib RL agents with FlexSim.
+
+TABLE 4. Hyperparameter for PPO algorithm. Nomenclature follows Ray RLlib.
+
+<table><tr><td>Parameter</td><td>Value</td></tr><tr><td>lambda</td><td>0.95</td></tr><tr><td>clip_param</td><td>0.1</td></tr><tr><td>lr</td><td>1.7 × 10-4</td></tr><tr><td>gamma</td><td>0.95</td></tr><tr><td>train_batch_size</td><td>1024</td></tr><tr><td>sgd_minibatch_size</td><td>32</td></tr><tr><td>num_sgd_iter</td><td>15</td></t

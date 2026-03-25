@@ -1,0 +1,7 @@
+# B. Hybrid Initialization
+
+In the past few decades, the Nawaz–Enscore–Ham (NEH) heuristic proposed in [49] has been proven to be effective for solving FSPs, and its variants have been frequently used for solving DFSPs and DHFSPs recently [16], [17], [43], [44]. Therefore, the NEH heuristic is used as the basis of the two proposed initialization methods.
+
+A NEH heuristic with biased optimization (NEHBO) is designed to produce initial solutions with lower $\widetilde { M S }$ and $\widetilde { T E C }$ . First, insert each job in the initial job sequence, which is randomly generated, into all positions in all factories. Then, the $\widetilde { M S }$ and $\widetilde { T E C }$ of each insertion are calculated according to the biased decoding method. Finally, the insertion with the lowest $\widetilde { M S }$ and $\widetilde { T E C }$ is selected. Another NEH heuristic based on lower bounds (NEHLBs) aims at balancing the production pressure among different factories. For each job, the current lower bounds of each factory are calculated, and the certain one with the smallest value is chosen. Then, a possible position in a certain factory is randomly selected for the job.
+
+The whole population is divided into three equal parts, which are generated through NEHBO, NEHLB and random methods, respectively. The proposed hybrid initialization method is expected to balance the diversity and quality of the initial population.

@@ -1,0 +1,3 @@
+n=1 colspan=1>512</td><td rowspan=1 colspan=1>2.34</td><td rowspan=1 colspan=1>600</td></tr></table>
+
+The tardiness of the job shop scheduling problem is much reduced by the addition of the two sets of tightened constraints. The results demonstrate the efficiency and effectiveness of the tightened formulation on the complex job shop scheduling problem involving mobile robotsas transportation resources.

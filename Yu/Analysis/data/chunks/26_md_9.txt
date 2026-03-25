@@ -1,0 +1,7 @@
+on approximators, shown by Mnih (2015). The prediction and the target network have an identical network structure and are initialized with equal parameters (weights) $\theta$ and $\theta ^ { - }$ , respectively. The prediction network’s $\theta$ is updated per time step whereby $\theta ^ { - }$ is used to provide the target value for the update step. On a regular basis the parameter set $\theta ^ { - }$ gets replaced by $\theta$ . This yields to the update procedure
+
+$$
+\theta _ { t } \gets \theta _ { t } - \alpha \nabla L _ { t } , \mathrm { ~ w i t h ~ } L _ { t } = \left( Q ( S _ { t } , A _ { t } ; \theta ) - ( R _ { t + 1 } + \gamma \mathrm { m a x } Q ( S _ { t + 1 } , a ; \theta ^ { - } ) ) \right) ^ { 2 }
+$$
+
+Further details about RL can be found in Sutton and Barto (2018).

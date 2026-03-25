@@ -1,0 +1,16 @@
+# C. ABLATION STUDIES
+
+In the following, we examine the impact of reward shaping (RS), action masking (AM), and curriculum learning (CRCL) on the performance of the RL solution. For this purpose, we conducted several experiments with modified variants of our algorithm, in which we successively disabled some of these elements to quantify their impact on the success rate of the training. We tested the following variants:
+
+• $\mathtt { A M + C R C L + R S }$ : Original variant, serving as baseline.
+• $\mathrm { C R C I } { + } \mathrm { R S }$ : Here, no AM was used, i.e., the agent could choose any action at any decision point. Accordingly, the curriculum learning protocol was adapted so that the first task was skipped.
+• $\mathtt { A M } + \mathtt { R S }$ : In this case, no Curriculum Learning was used. However, the action space of the agent has been restricted to the extent that only those SFPs may be produced for which there is a need until the end of the planning horizon (see Eq. 12). RS: No use of action masking or curriculum learning. $\mathtt { A M + C R C L }$ : The natural approach using idle time and setup effort directly as punishment is chosen as the reward function (see Eq. 13).
+
+Each variant is thereby trained 10 times each for week 1 and 2. According to the success rate of GA, week 1 and 2 represent a difficult and a rather easy planning problem, respectively. The results are shown in Figure 8.
+
+Omitting AM or CRCL leads to a $40 \%$ reduction in the successful training rate at week 1. This highlights the ability of AM and CRCL to enable the agent to find better policies in challenging planning problems. For week 2, omitting CRCL leads to a reduction of only $20 \%$ due to the lower problem complexity, while omitting AM has no effect on the success rate at all. The success rate for the RS variant is also noteworthy. Here, omitting both AM and CRCL at week
+
+![](images/bde7f175c7281d4dff0b46d21c6f891348929daec24e92998e13542f6d962d58.jpg)
+FIGURE 7. Setup efforts as boxplots for all successful trials. The results for GA at week 1 are not shown here because they are significantly larger than the other values.
+
+![](images/ff65ed3701c5ae76bc68b0fe9b982896

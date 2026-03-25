@@ -1,26 +1,16 @@
-# A. Modified Guidance Vector Field
+o express these relationships and constraints, as presented below.
 
-In this paper, a global path is pre-planned using Glasius Bio-inspired Neural Network (GBNN) [12]. We utilize a modified guidance vector field (MGVF) based local path planning algorithm to simulate the flow field in two-dimensional environment to obtain smooth local paths.
+Table 1: Symbols and Descriptions for Scheduling Problem
 
-The steps of the MGVF algorithm are as follows: after the target position is determined, the initial guidance vector field is first established without considering the obstacle environment. Then the influence of the obstacle on the initial guidance vector field is quantified and a modulation matrix is established. Then the initial guidance vector field is modified by the modulation matrix to obtain the MGVF in the obstacle environment. Finally, the planned path of the USV is obtained by iterative integration in the MGVF.
-
-First, the initial guidance vector field is established using the target location as the sink point, and its guidance vector $\pmb { u } ( p )$ is defined as follows:
+<table><tr><td rowspan=1 colspan=1>Symbol</td><td rowspan=1 colspan=1>Description</td></tr><tr><td rowspan=1 colspan=1>J</td><td rowspan=1 colspan=1>set of jobs,{J1,J2,..,Jn}</td></tr><tr><td rowspan=1 colspan=1>M</td><td rowspan=1 colspan=1>set of machines,{M1,M2,...,Mm}</td></tr><tr><td rowspan=1 colspan=1>0</td><td rowspan=1 colspan=1>set of operation,{O1,1,O1,2,.,On,p}</td></tr><tr><td rowspan=1 colspan=1>Cmax</td><td rowspan=1 colspan=1>Maximum completion time for the lastprocess in the final job</td></tr><tr><td rowspan=1 colspan=1>Ki</td><td rowspan=1 colspan=1>Arrival time of the i-th job</td></tr><tr><td rowspan=1 colspan=1>Oi,j，k</td><td rowspan=1 colspan=1>Processing of the j-th operation of thei-th job on the k-th machine</td></tr><tr><td rowspan=1 colspan=1>ti,j,k</td><td rowspan=1 colspan=1>Processing time of the j-th operation ofthe i-th job on the k-th machine</td></tr><tr><td rowspan=1 colspan=1>Si,j,k</td><td rowspan=1 colspan=1>Start time of the j-th operation of thei-th job on the k-th machine</td></tr><tr><td rowspan=1 colspan=1>fi,jk</td><td rowspan=1 colspan=1>Finish time of the j-th operation of thei-th job on the k-th machine</td></tr><tr><td rowspan=1 colspan=1>sWi,j,k,i&#x27;,j&#x27;</td><td rowspan=1 colspan=1>Setup time required for the k-thmachine to switch from the j-thoperation of the i-th job to the j&#x27;-thoperation of the i&#x27;-th job</td></tr><tr><td rowspan=1 colspan=1>tri,j,k,j+1,k&#x27;</td><td rowspan=1 colspan=1>Transition time for switching from the joperation of the i job on the k-thmachine to the j&#x27;-the operation of thesame job on the k&#x27;-th machine</td></tr><tr><td rowspan=1 colspan=1>bvi,j,k,tc</td><td rowspan=1 colspan=1>bUi,j,k,tc =1 if and only if the j-thoperation of the i-th job beingprocessed on the k-th machine at time tc</td></tr></table>
 
 $$
-\boldsymbol { \mathbf { \mathit { u } } } ( p ) = - \left[ \frac { V _ { 0 } ( x - x _ { d } ) } { d ( p , p _ { d } ) } \ \frac { V _ { 0 } ( y - y _ { d } ) } { d ( p , p _ { d } ) } \right] ^ { \mathrm { T } }
+O _ { i , j } > O _ { i , j - 1 } + t _ { i , j , k } , \forall i \in J , \forall j \in O , \forall k \in M
 $$
 
-where $V _ { 0 }$ denotes the navigation speed of the USV, $d ( p , p d )$ denotes the Euclidean distance between the USV’s current position $\boldsymbol { p } = [ x , y ] ^ { \mathrm { T } }$ and the target position $\boldsymbol { p _ { d } } = [ x _ { d } , y _ { d } ] ^ { \mathrm { T } }$ .
-
-Then, assuming the presence of $K$ obstacles in the environment, the perturbation of the initial guidance vector field by the obstacles is quantified by the modulation matrix:
-
 $$
-M ( p ) = \sum _ { k = 1 } ^ { K } \omega _ { k } ( p ) M _ { k } ( p )
+\sum _ { l } b v _ { i , j , k , t c } = 1 , \quad \forall i \in J , \forall j \in O , \forall k \in M
 $$
 
-where $\omega _ { k } ( p )$ denotes the weight coefficient of the k-th obstacle, and its value depends on the distance of the USV from the obstacle. In general, the further the USV is from an obstacle, the smaller the weight coefficient of that obstacle.
-
-$M _ { k } ( p )$ denotes the modulation matrix for the k-th obstacle:
-
 $$
-\begin{array} { r } { M _ { k } ( p ) = I - \frac { n _ { k } ( p ) n _ { k } ( p ) ^ {
+s _ { i ,

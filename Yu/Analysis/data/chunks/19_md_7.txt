@@ -1,0 +1,9 @@
+t types of information are incorporated as inputs to the policy network to ensure high-quality decision-making. These two types of information are the deep features extracted by the DAN and raw features of compatible operation–machine pairs. Experiment results show that our approach outperforms traditional PDRs and the state-of-the-art DRL method by a considerable margin on two synthetic data with different distributions. The performance is even comparable to exact methods (with time limits) on some tasks. Moreover, it exhibits favorable generalization ability, as models trained on small-scale instances achieve high-quality solutions when directly applied to solve large-scale or out-of-distribution instances.
+
+The contributions of this work are summarized as follows.
+
+1) A tight state representation for describing operations and machines in FJSP that is minimal and sufficient for downstream decision-making with the state space decreasing as scheduling proceeds.
+2) A DAN consisting of several operation and machine message attention blocks for deep feature extraction of operations and machines.
+3) A size-agnostic DRL-based approach with (markedly) improved performance and generalization capability compared to conventional PDRs and the state-of-the-art DRL method.
+
+The remainder of this article is structured as below. Section II introduces the necessary basics and the FJSP. Section III provides the detailed formulation of the proposed method. Section IV reports the experimental results with Section V concluding this article.

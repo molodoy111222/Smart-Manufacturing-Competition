@@ -1,34 +1,5 @@
-# III. CONTROLLER DESIGN
+# 2.2 Deep Reinforcement Learning
 
-In this section, the control objective of the USV leaderfollower cooperative formation is to design a distributed formation control law for each vessel based on its own state $( \eta _ { i } , \nu _ { i } )$ and the neighbor position vectors $\eta _ { j \vert _ { j \in N i } }$ ， given a cluster of multiple vessels,an unmanned surface vessel model, and a communication topology modeled as an undirected graph. The aim is to achieve a pre-specified formation for the cluster. i.e.
+RL is a sub-field of ML where an agent acquires decision-making skills by executing actions and evaluating the results through a process of trial and error (Sutton and Barto 2018). The core idea of RL is for an agent to take actions within a defined space, receive feedback in the form of rewards or penalties, and use this feedback to learn optimal behavior or decision-making strategies over time. A fundamental algorithm in traditional RL is Q-learning, which enables an agent to learn the value of taking certain actions in specific states, thereby guiding the development of optimal policies over time without requiring a model of the environment. It serves as a key method upon which many RL strategies are built upon (Watkins and Dayan 1992). This field has seen substantial growth with the advent of deep learning, leading to the inception of DRL. DRL combines the decision-making framework of traditional RL with the powerful feature extraction capabilities of deep neural networks (DNNs) (Arulkumaran et al. 2017). This convergence enables agents to learn optimal strategies in environments characterized by high-dimensional state spaces, which were previously infeasible with classic RL approaches alone. DRL algorithms can be broadly classified into value-based and policy-based. Value-based DRL, such as Deep Q-Learning, focuses on estimating the expected total reward for each action in a given state. On the other hand, policy-based DRL algorithms aim to learn and optimize the policy directly (Sutton, Singh, and McAllester 2000).
 
-$$
-\operatorname* { l i m } _ { t \to \infty } \| \eta _ { i } - \Delta _ { i } - \eta _ { r } \| \le \delta , \quad i = 1 , \cdots , N
-$$
-
-where $\Delta _ { i }$ is the formation shape of the ith follower relative to the virtual leader.
-
-A. Design ofa double-layer adaptive finite-time sliding mode disturbance observer.
-
-Lemma $1 ^ { \left[ 5 \right] }$ . Consider the dynamic system as follows:
-
-$$
-\begin{array} { r } { \sigma ( t ) = a ( t ) + u _ { s } ( t ) } \end{array}
-$$
-
-where $\sigma$ is the sliding mode variable, $u _ { s } ( t )$ denotes the control input, and $a ( t )$ denotes the uncertainty term satisfying $| a ( t ) | < a _ { 1 }$ ， where $a _ { 1 }$ is an unknown constant. The control input is selected as:
-
-$$
-\boldsymbol { u } _ { s } ( t ) = - ( k _ { s } ( t ) + \eta _ { s } ) s g n \big ( \sigma ( t ) \big )
-$$
-
-where $\eta _ { s } > 0$ ,and the adaptive law is:
-
-$$
-\begin{array} { r } { \left\{ \begin{array} { c } { k _ { s } \dot { ( } t ) = - [ R _ { s } + r _ { s } ( t ) ] s g n ( \delta _ { s } ) } \\ { \dot { r _ { s } } ( t ) = \left\{ \gamma _ { s } | \delta _ { s } ( t ) | , i f | \delta _ { s } ( t ) | > \Delta _ { s } \right. } \\ { \left. 0 , o t h e r w i s e \right. } \end{array} \right. } \end{array}
-$$
-
-where $\begin{array} { r } { \delta _ { s } ( t ) = k _ { s } ( t ) - \frac { | \overline { { u } } _ { s } | } { \alpha _ { s } } - \epsilon _ { s } , \overline { { u } } _ { s } } \end{array}$ is the filtered estimate of the equivalent control. If there exists a positive number $0 <$ $\alpha _ { s } < 1 , \ \epsilon _ { s } > 0 , \ \Delta _ { s } > 0 , \ \gamma _ { s } > 0$ satisfying the following condition:
-
-$$
-\frac { 1 } {
+DRL has demonstrated remarkable success across various domains. In gaming, agents trained via DRL have achieved human-level performance in complex games like Go and various Atari games, showcasing their strategic depth and decision-making abilities (Mnih et al. 2013). In robotics, DRL has been used to teach robots to perform tasks such as walking, grasping, and cooperative manipulation with precision and adaptability (Gu et al. 2017). Also, in autonomous vehicles, it contributes to developing sophisticated decision-making algorithms that help navigate complex and dynamic road environments safely (Kiran et al.

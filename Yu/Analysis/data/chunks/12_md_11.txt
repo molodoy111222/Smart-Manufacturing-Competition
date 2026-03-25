@@ -1,21 +1,4 @@
-# 2.3.2 Grey Wolf Optimizer (GWO)
-
-The Grey Wolf Optimizer (GWO) is a heuristic optimization algorithm based on the social hierarchy and hunting behavior of grey wolves, proposed by S. Mirjalili et al. in 2014. GWO simulates the leadership and pack behavior of grey wolves during hunting, encircling prey, and pursuing prey in the natural world to perform global optimization[14] .
-
-The GWO classifies the individuals in the population into four categories, each with different social ranks and roles:
-
- $\alpha :$ The leader of the pack, guiding the optimization.
-$\beta$ : Subordinate wolves that assist the $\alpha$ wolves in decision-making.
-d: The third tier in the hierarchy, these wolves obey the $\alpha$ wolves and $\beta$ wolves and typically represent the third-best solutions.
-$\omega$ : The followers, which explore the solution space based on the guidance of the higher-ranking wolves.
-
-Grey wolves can identify the location of prey and surround them. Once the wolves recognize the prey's position, the $\beta$ and $\gamma$ wolves, guided by the $\alpha$ , instruct the pack to encircle it. The mathematical model describing the individual grey wolves' tracking of the prey's position is as follows:
-
-$$
-\left\{ \begin{array} { l l } { D _ { \alpha } = | C _ { 1 } \cdot X _ { \alpha } - X | } \\ { D _ { \beta } = | C _ { 2 } \cdot X _ { \beta } - X | } \\ { D _ { \gamma } = | C _ { 3 } \cdot X _ { \gamma } - X | } \end{array} \right.
+bb { E } } _ { t } [ \operatorname* { m i n } ( r _ { t } ( \theta ) \hat { A } _ { t } , \operatorname { c l i p } ( r _ { t } ( \theta ) , 1 - \epsilon , 1 + \epsilon ) \hat { A } _ { t } ) ] ,
 $$
 
-Where $D _ { \alpha }$ , $D _ { \beta }$ , and $\mathcal { D } _ { \gamma }$ represent the distances between the $\alpha ~ , ~ \beta$ , and $\gamma$ wolves and other individuals, respectively. $X _ { \alpha }$ , $X _ { \beta }$ , and $X _ { \gamma }$ denote the current positions of the $\alpha , ~ \beta$ , and $\gamma$ wolves, respectively. The variables $C _ { 1 }$ $C _ { 2 }$ , and $C _ { 3 }$ are random variables that help introduce variability in the wolves' movements, while $X$ represents the current position of an individual grey wolf.
-
-$$
-\begin{array} { r } { \{ { { X } _ { 1 } } = { { X } _ { \alpha } } - { { A } _ { 1 } } \cdot ( { { D } _ { \alpha } } )  } \\ {  \{ { { X } _ { 2 } } = { { X } _ { \beta } } - { { A } _ { 2
+where $\hat { \boldsymbol A } _ { t }$ is the estimated advantage at time step $t$ (calculated by a generalized advantage estimator [25]), $r _ { t } ( \theta )$ is the likelihood ratio $r _ { t } ( \theta ) = \pi _ { \theta } ( a _ { t } | s _ { t } ) / \pi _ { \theta _ { \mathrm { o l d } } } ( a _ { t } | s _ { t } )$ , and $\epsilon$ is a small positive scalar that limits the update step size. This objective ensures moderate updates of $\theta$ , so that $\pi _ { \theta }$ is not deviating too much from πθold .

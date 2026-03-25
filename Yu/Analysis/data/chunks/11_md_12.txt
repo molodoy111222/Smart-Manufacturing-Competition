@@ -1,31 +1,5 @@
-# B. Design of fixed-time disturbance observer
+# B. DRL-Based Scheduling Methods
 
-For the convenience of the design of the observer, the mathematical model of the unmanned surface vehicle can also be written in the following form:
+A key challenge in DRL-based scheduling is the extraction of state features. In the context of the JSPs and their extensions, some researchers have manually curated and designed state vectors as inputs for deep neural networks (DNNs), employing DNNs and DRL to extract state features [54]. This approach is constrained by fixed vector dimensions, limiting its adaptability to varying instance sizes and relying on human expertise for scheduling rule design. Unlike JSP, the HFSP requires maintaining a consistent processing order for jobs across different stages due to process constraints, presenting a distinct problem structure. Kwon et al. [55] addressed the dimensional limitations of HFSP using a variable-sized structure for state vectors, partially mitigating this issue, although the model remains bound to a fixed number of HFSP instances. Ni et al. [56] employed DRL to derive heuristics for HFSP, introducing a graph convolutional network that uses a multigraph structure to represent each search step and tackles dimensionality constraints with attention-based pooling across multiple stages. Pan et al. [57] developed a recurrent neural network architecture to manage permutation FSPs of varying scales but focused solely on a single objective and did not account for distributed factory settings.
 
-$$
-\begin{array} { r } { \left\{ \dot { \pmb { \eta } } _ { i } = \pmb { R } _ { i } ( \psi ) \pmb { v } _ { i } \right. } \\ { \pmb { \dot { v } } _ { i } = \pmb { M } _ { i } ^ { - 1 } ( \pmb { \tau } _ { i } - \pmb { C } _ { i } \pmb { v } _ { i } - \pmb { D } _ { i } \pmb { v } _ { i } + \pmb { \tau } _ { w i } ) } \end{array}
-$$
-
-Introduce the auxiliary variable $\pmb { { \cal E } } = { \pmb { M } } { \pmb v } - { \pmb { M } } { \pmb \vartheta }$ , where
-
-$$
-\dot { \pmb { \vartheta } } _ { i } = \pmb { M } _ { i } ^ { - 1 } \left( \begin{array} { l } { \pmb { K } _ { f 1 } \pmb { E } _ { i } + \pmb { K } _ { f 2 } s i g n ( \pmb { E } _ { i } ) } \\ { + \pmb { K } _ { f 3 } s i g n ^ { w f } \big ( \pmb { E } _ { i } \big ) + \pmb { K } _ { f 4 } s i g n ^ { r f } \pmb { E } _ { i } ) } \\ { - \big [ \pmb { C } _ { i } \pmb { v } _ { i } - \pmb { D } _ { i } \pmb { v } _ { i } + \pmb { \tau } _ { w i } \big ] } \end{array} \right) _ { \pmb { \tau } }
-$$
-
-$K _ { f 1 } , K _ { f 2 } , K _ { f 3 } , K _ { f 4 }$ are design parameters, where $K _ { f 1 } , K _ { f 3 } , K _ { f 4 } > 0 , \ K _ { f 2 } > \tau _ { w , m a x }$ , $w _ { f }$ and $r _ { f }$ are positive constants, and satisfy $0 { < } w _ { f } { < } 1$ , $r _ { f } { > } 1$ .
-
-Design $\hat { \tau } _ { w }$ is the following equation.
-
-$$
-\begin{array} { r l } & { \hat { \boldsymbol { \tau } } _ { w } = \boldsymbol { K } _ { f 1 } \boldsymbol { E } _ { i } + \boldsymbol { K } _ { f 2 } s i g n ( \boldsymbol { E } _ { i } ) \boldsymbol { K } _ { f 3 } s i g ^ { w _ { f } } ( \boldsymbol { E } _ { i } ) } \\ & { \qquad + \boldsymbol { K } _ { f 4 } s i g ^ { r _ { f } } ( \boldsymbol { E } _ { i } ) } \end{array}
-$$
-
-C. Design of the auxiliary dynamic system.
-
-It can be obtained according to(8) :
-
-$$
-\dot { \pmb v } _ { i } = \bar { \pmb f } _ { i } + \bar { M } ^ { - 1 } ( \bar { \pmb \tau } _ { i } + \bar { \pmb \tau } _ { w _ { i } } )
-$$
-
-where $\begin{array} { r c l } { \bar { \pmb { f } } _ { i } }
+Fortunately, Graph Neural Networks (GNNs), with their capability to manage graphs of varying sizes, present a promising solution to the scheduling challenges previously outlined. Zhang et al. [58] successfully integrated DRL and GNN to develop effective PDRs, modeling states as disjunctive graphs with diverse connections and encoding these using GNNs. Similarly, Park et al. [59] employed this approach to address the JSP, highlighting GNNs’ ability to capture complex node relationships during message passing. Song et al. [13] proposed an end-to-end method that integrates a heterogeneous graph neural network with deep reinforcement learning to address the FJSP. In their model, operations and machines are represented as different types of nodes, while edges capture various relationships such as precedence and resource constraints. This heterog

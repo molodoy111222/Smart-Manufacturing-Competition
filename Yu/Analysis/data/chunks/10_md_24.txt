@@ -1,0 +1,13 @@
+# C. Decision-Making Module
+
+Additionally, we employ a decoder layer to process the information extracted from the graph embedding features $h _ { \nu } ^ { ( K ) }$ and $h _ { \mathcal { G } }$ and the all-pair message passing $\mathbf { Z } ^ { \prime }$ . Through the decoder layer, we generate a probability distribution $P ( a _ { t } )$ over the action space, and then sample actions from these probabilities to enhance the exploratory nature of RL during training. The decoder is constructed using an MLP, with the following settings. Here, [,] denotes the concatenation, and all input features are transformed to the same dimension
+
+$$
+\begin{array} { r } { \mathrm { s c r } \left( a _ { t } \right) = \mathbf { M } \mathbf { L } \mathbf { P } _ { \theta _ { \pi } } \left( \left[ \mathbf { h } _ { \nu } ^ { \left( K \right) } , \mathbf { h } _ { \mathcal { G } } , \mathbf { Z } ^ { \prime } \right] \right) . } \end{array}
+$$
+
+After obtaining scalar scores for each action $a _ { t }$ , we apply a masking mechanism to filter out infeasible operations. Specifically, we set the probabilities of unavailable operations to negative infinity. Then, we apply the softmax function to generate a probability distribution, as shown in the following formula. Finally, we train the model using the PPO algorithm [42] based on this sampling method, ensuring that during training, the agent focuses solely on feasible actions. During testing, we employ a greedy policy to select the operation with the highest probability for execution, ensuring that the generated results are applicable to real-world production processes
+
+$$
+P \left( a _ { t } \right) = \mathrm { S o f t m a x } \left( \operatorname* { m a s k } \left( \mathrm { s c r } \left( a _ { t } \right) \right) \right) .
+$$

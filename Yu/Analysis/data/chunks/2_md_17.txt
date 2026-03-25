@@ -1,21 +1,3 @@
-# 3.4 Proof of Stability
+# A. Optimization rate
 
-Choose the following Lyapunov function:
-
-$$
-V _ { r } = { \frac { 1 } { 2 } } m _ { 1 1 } S _ { u } ^ { 2 } + { \frac { 1 } { 2 } } m _ { 2 2 } m _ { 3 3 } S _ { v } ^ { 2 } + { \frac { 1 } { 2 } } { \pmb y } ^ { T } { \pmb y }
-$$
-
-Then the derivative of $V _ { r }$ with respect to time is:
-
-$$
-\begin{array} { r l } & { \dot { V } _ { r } = m _ { 1 1 } S _ { u } \dot { S } _ { u } + m _ { 2 2 } m _ { 3 3 } S _ { v } \dot { S } _ { v } + y ^ { T } \dot { y } } \\ & { \quad = S _ { u } ( - m _ { 1 1 } k _ { 1 } S _ { u } - m _ { 1 1 } w _ { 1 } \operatorname { t a n h } ( 0 . 5 S _ { u } ) + \tilde { \Lambda } _ { u } ) + } \\ & { \quad \quad S _ { v } [ m _ { 2 2 } m _ { 3 3 } ( - k _ { 2 } S _ { v } - w _ { 2 } \operatorname { t a n h } ( 0 . 5 S _ { v } ) ) + b _ { 1 } \tilde { \Lambda } _ { r } ] } \\ & { \quad \quad + y ^ { T } \dot { y } } \\ & { \quad \le - m _ { 1 1 } k _ { 1 } S _ { u } ^ { 2 } - m _ { 2 2 } m _ { 3 3 } k _ { 2 } S _ { v } ^ { 2 } + S _ { u } \tilde { \Lambda } _ { u } + b _ { 1 } S _ { v } \tilde { \Lambda } _ { r } } \\ & { \quad \quad + y ^ { T } \dot { y } } \end{array}
-$$
-
-For $\boldsymbol { y } ^ { T } \dot { \boldsymbol { y } }$
-
-$$
-\begin{array} { l } { { \displaystyle { \dot { y } = \dot { D } - \dot { d } } } } \\ { { \displaystyle \quad = - \frac { y } { T } + \hbar ( { \dot { x } _ { d } } , { \ddot { x } _ { d } } , { \dot { y } _ { d } } , { \ddot { y } _ { d } } , { x _ { e } } , { \dot { x } _ { e } } , { y _ { e } } , { \dot { y } _ { e } } , \psi , { \dot { \psi } } ) } } \end{array}
-$$
-
-$\hbar ( \cdot )$ is a nonlinear continuous function, the specific expansion is see the formula ( 17 ). Consider compact sets $\Omega _ { d } =$ $\left\{ \left( x _ { d } , \dot { x } _ { d } , \ddot { x } _ { d } , y _ { d } , \dot { y } _ { d } , \ddot { y _ { d } } \right) : x _ { d } ^ { 2 } + \dot { x } _ { d } ^ { 2 } + \ddot { x } _ { d } ^ { 2 } + y _ { d } ^ { 2 } + \dot { y } _ { d } ^ { 2 } + \ddot { y } _ { d } ^ { 2 } \leq B _ { 0 } \right\}$ $\Omega _ { 1 } \ = \ \{ ( s _ { 1 } , y _ { 1 } , s _ { 2 } ) : L _ { 1 } \leq \omega _ { 0 } \}$ Where $B _ { 0 } , \omega _ { 0 }$ is a given positive numbe
+The paper assesses the algorithm’s optimization performance on the Hurink benchmark [17]. The scheduling score is defined as $C _ { o p t i m a l } / C _ { a l g o r i t h m }$ . Test results are presented in Table II, which only shows the results for the top four PDRs. The scheduling scores for all instances are depicted in Fig.4 where the label “Best rule” represents the best result among

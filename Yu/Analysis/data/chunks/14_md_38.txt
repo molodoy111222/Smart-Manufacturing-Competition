@@ -1,28 +1,7 @@
-\tilde { W } _ { C } } \\ { - \operatorname { t r } \left\{ \tilde { W } _ { A } ^ { \mathrm { T } } \sigma _ { \tilde { W } _ { A } , A } \tilde { W } _ { A } \right\} + \delta _ { 5 } + \delta _ { C } + \delta _ { A } , } \end{array}
-$$
+# VI. CONCLUSION
 
-where
+By fusing deep reinforcement learning and improvement strategy, an optimization framework is present for solving PFSP. The designed policy network (PFSPNet) can achieve the endto-end output without limitation of problem sizes. The PFSPNet trained by actor-critic method of RL does not need the collection of high-quality labelled data. The improvement strategy can refine the output results of the PFSPNet efficiently. Extensive comparative results demonstrate the effectiveness of both the designed PFSPNet and the improvement strategy. Moreover, the proposed optimization algorithm can obtain better results than the existing methods in similar computational time.
 
-$$
-\begin{array} { r l r } {  { \sigma _ { \tilde { W } _ { A } , A } = \sigma _ { \tilde { W } _ { A } } - \sigma _ { A } \frac { S _ { A } S _ { A } ^ { \mathrm { T } } } { ( 1 + \| S _ { A } \| ^ { 2 } ) ^ { 2 } } , } } \\ & { } & { \ \sigma _ { A } = \{ \begin{array} { l l } { \displaystyle 0 . 5 , \quad \quad \quad \quad \mathrm { i f } \ \| \tilde { W } _ { A , \jmath } ^ { \mathrm { T } } S _ { A } + e _ { \tilde { W } , C , A } \| \leq 1 } \\ { \displaystyle 0 . 5 + \frac { K _ { A , 2 } } { 2 } , \quad \mathrm { o t h e r w i s e } , } \end{array}  } \end{array}
-$$
+However, the proposed framework is not an end-to-end algorithm. It still needs external strategy to boost the performance. Meanwhile, the performances of the end-to-end model need to be further improved. The Future work is to design pure end-to-end learning based algorithms and extend the algorithms to solve other types of machine scheduling problems, such as parallel machines scheduling and distributed shop scheduling. It is also interesting to study multi-objective optimization for energy-efficient scheduling by using DRL. In addition, to develop powerful optimization algorithms, we will focus on improving meta-heuristics for combinatorial optimization problems enhanced by DRL with efficient learning mechanisms and feedback mechanisms in parameter adjusting and search operator selection.
 
-and
-
-$$
-\delta _ { A } = \left\{ \begin{array} { l l } { \kappa _ { A , 2 } \displaystyle \frac { \delta _ { 4 } } { 1 + \| S _ { A } \left( S \right) \| ^ { 2 } } , \hfill ~ \mathrm { i f } ~ \| \tilde { W } _ { A , J } ^ { \mathrm { T } } S _ { A } + e _ { \tilde { W } , C , A } \| \leq 1 } \\ { \displaystyle \frac { \kappa _ { A , 2 } } { 2 } \displaystyle \frac { \delta _ { 4 } ^ { 2 } } { \left( 1 + \| S _ { A } \left( S \right) \| ^ { 2 } \right) ^ { 2 } } + \kappa _ { A , 2 } \displaystyle \frac { \delta _ { 4 } ^ { 2 } } { 1 + \| S _ { A } \left( S \right) \| ^ { 2 } } , \hfill } \\ { \quad \quad \quad \quad \quad \quad \quad \quad \quad \mathrm { o t h e r w i s e } . } \end{array} \right.
-$$
-
-It can be found from (58) that if the control parameters $P$ , $Q , R , \kappa _ { C , 1 }$ , and $\boldsymbol { \kappa } _ { A , 1 }$ are chosen properly to meet the Lyapunov κ , κ ,stability principle, the ultimate convergence sets of the yaw
-
-angle error $\psi _ { E }$ , the surge velocity error $u _ { E }$ , the yaw angular ψvelocity error $r _ { E }$ , the critic NN weight error $\tilde { W } _ { C }$ , and the actor NN weight error ${ \tilde { W } } _ { A }$ are sufficiently small.
-
-For the whole control framework, consider the following Lyapunov function:
-
-$$
-V = V _ { V F } + V _ { D } .
-$$
-
-Its time-derivative along (11) and (57) satisfies
-
-$
+#

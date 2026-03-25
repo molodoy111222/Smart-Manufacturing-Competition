@@ -1,0 +1,4 @@
+osed method performs better than other comparison methods, including Random and PDRs. Furthermore, the results on the Ta benchmarks indicate that the proposed method can achieve promising results and perform better than other DRL-based methods on average. These two experimental results can empirically show that our proposed method is relatively robust in most benchmark instances compared to other methods. It is worth mentioning that the proposed method is size-agnostic, meaning that it can be applied to problems of different sizes from the training instances
+
+![](images/cbe6225fed49db9f04c0c9bf09f7f23814a305df9e37df32fd15ef1b3282a2bf.jpg)
+Fig. 5. Average makespan for simulation instances.

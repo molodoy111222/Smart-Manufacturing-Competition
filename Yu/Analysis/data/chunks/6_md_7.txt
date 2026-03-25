@@ -1,7 +1,1 @@
-3 , i } } } \end{array} \right.
-$$
-
-where ${ \pmb M } _ { i } = d i a g ( m _ { 1 1 , i } , m _ { 2 2 , i } , m _ { 3 3 , i } )$ is the inertia matrix of thevessel. $D _ { i } = d i a g ( d _ { 1 1 , i } , d _ { 2 2 , i } , d _ { 3 3 , i } )$ representsthe hydrodynamic damping matrix. $\pmb { \tau } _ { i } = \left[ \tau _ { u i } , 0 , \tau _ { r i } \right] ^ { T }$ isthe controlforce. $\pmb { d } _ { w i } = \left[ d _ { w u i } , d _ { w o i } , d _ { w r i } \right] ^ { T }$ representsthe time-varying external disturbances.
-
-![](images/69ce2c64a8fe0e59f605e7787d159d62f1be064da4ca58481c7b09faef7b5b16.jpg)
-Fig.1: Multi-path-guided formation control system for USVs
+lthough the utilization of artificial or open-source data sets aids in meeting training data requirements, it falls short of providing solutions to real-world challenges. Additionally, the prevalent objective of minimizing makespan overlooks considerations such as adherence to delivery dates or capacity utilization. Finally, the absence of a well-defined application setup impedes the development of algorithms, lacking considerations for realistic shop floor conditions and a pronounced emphasis on logistical target values. [14]

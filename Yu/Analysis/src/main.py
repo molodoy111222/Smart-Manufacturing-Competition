@@ -1,33 +1,31 @@
 """
-学术论文自动生成系统 - 主入口
+学术报告自动生成系统 - 主入口
 
-用法：
-  python -m src.main                    # 完整流程：复制论文 → 构建索引 → 生成论文
-  python -m src.main --skip-copy        # 跳过复制，直接构建索引 → 生成论文
-  python -m src.main --skip-index       # 跳过索引，直接生成论文（前提是索引已存在）
-  python -m src.main --chapters 1,2,3   # 只生成大纲中第1、2、3章
+当前版本固定只生成三部分：
+1. Introduction
+2. Related Work
+3. Multiple Viewpoints
+
+以后换主题时，只需要修改：configs/topic.yaml
 """
 from __future__ import annotations
 
 import argparse
 import shutil
 from pathlib import Path
-from typing import List, Dict
+from typing import Dict, List
+
 from tqdm import tqdm
 
-from .settings import load_settings
-from .ingest.load_texts import load_raw_texts
-from .ingest.clean import basic_clean, truncate_references
 from .ingest.chunk import make_chunks
-from .rag.build_index import build_faiss_index
+from .ingest.clean import basic_clean, truncate_references
+from .ingest.load_texts import load_raw_texts
 from .llm.generate_report import generate_full_report
+from .rag.build_index import build_faiss_index
+from .settings import load_settings
 
 
-# =========================
-# 论文自动复制
-# =========================
-
-def _copy_papers_to_raw():
+def _copy_papers_to_raw() -> None:
     """自动从 mineru_out 目录复制论文到 data/raw"""
     s = load_settings()
     source_base = s.root.parent / "DownloadPDF" / "Paper_test" / "mineru_out"
@@ -38,22 +36,17 @@ def _copy_papers_to_raw():
 
     md_files = list(source_base.rglob("txt/*.md"))
     if not md_files:
-        print(f"⚠️ 未找到任何论文文件")
+        print("⚠️ 未找到任何论文文件")
         return
 
     s.raw_dir.mkdir(parents=True, exist_ok=True)
     print(f"\n📥 发现 {len(md_files)} 篇论文，正在复制...")
     for src in tqdm(md_files, desc="复制论文", unit="篇"):
-        filename = src.name
-        dst = s.raw_dir / filename
+        dst = s.raw_dir / src.name
         shutil.copy2(src, dst)
 
     print(f"✅ 已复制 {len(md_files)} 篇论文到 {s.raw_dir}")
 
-
-# =========================
-# 索引构建
-# =========================
 
 def _build_one_index(
     raw_dir: Path,
@@ -67,7 +60,6 @@ def _build_one_index(
     truncate_refs: bool = True,
     label: str = "evidence",
 ) -> None:
-    """构建单个索引"""
     cleaned_dir.mkdir(parents=True, exist_ok=True)
     chunks_dir.mkdir(parents=True, exist_ok=True)
     index_dir.mkdir(parents=True, exist_ok=True)
@@ -78,10 +70,9 @@ def _build_one_index(
         return
 
     all_chunks: List[Dict] = []
-
-    # 步骤1: 清洗文本
-    print(f"  🧹 清洗文本...")
     cleaned_items = []
+
+    print("  🧹 清洗文本...")
     for path, text in tqdm(raw_items, desc=f"清洗{label}", unit="篇"):
         cleaned = basic_clean(text)
         if truncate_refs:
@@ -93,39 +84,39 @@ def _build_one_index(
         out_clean.parent.mkdir(parents=True, exist_ok=True)
         out_clean.write_text(cleaned, encoding="utf-8")
 
-    # 步骤2: 分块
-    print(f"  ✂️  文本分块...")
+    print("  ✂️  文本分块...")
+    s = load_settings()
     for path, cleaned in tqdm(cleaned_items, desc=f"分块{label}", unit="篇"):
         rel = path.relative_to(raw_dir)
         chunks = make_chunks(
             source=str(rel).replace("\\", "/"),
             text=cleaned,
-            max_chars=load_settings().max_chars,
-            overlap=load_settings().overlap_chars,
-            min_chars=load_settings().min_chars,
-            split_on_headings=load_settings().split_on_headings,
+            max_chars=s.max_chars,
+            overlap=s.overlap_chars,
+            min_chars=s.min_chars,
+            split_on_headings=s.split_on_headings,
         )
 
         for c in chunks:
             (chunks_dir / f"{c.chunk_id}.txt").write_text(c.text, encoding="utf-8")
-            all_chunks.append({
-                "chunk_id": c.chunk_id,
-                "source": c.source,
-                "title": c.title,
-                "start_char": c.start_char,
-                "end_char": c.end_char,
-                "text": c.text,
-                "library": label,
-            })
+            all_chunks.append(
+                {
+                    "chunk_id": c.chunk_id,
+                    "source": c.source,
+                    "title": c.title,
+                    "start_char": c.start_char,
+                    "end_char": c.end_char,
+                    "text": c.text,
+                    "library": label,
+                }
+            )
 
     if not all_chunks:
         print(f"⚠️ {label} 切块为空，跳过索引构建。")
         return
 
     print(f"  📊 共 {len(all_chunks)} 个文本块")
-
-    # 步骤3: 生成向量
-    print(f"  🔢 生成向量...")
+    print("  🔢 生成向量...")
     build_faiss_index(
         chunks=all_chunks,
         index_dir=index_dir,
@@ -137,8 +128,7 @@ def _build_one_index(
     print(f"  ✅ {label} 索引构建完成。")
 
 
-def build_index_pipeline():
-    """构建索引流程"""
+def build_index_pipeline() -> None:
     s = load_settings()
 
     print("\n📦 构建证据材料索引...")
@@ -173,85 +163,49 @@ def build_index_pipeline():
         print("\n📦 跳过风格参考索引（目录为空）")
 
 
-def generate_report_pipeline():
-    """生成报告流程"""
-    print("\n✍️  开始生成论文（Markdown 格式）...")
+def generate_report_pipeline() -> None:
+    print("\n✍️  开始生成三部分报告（Markdown 格式）...")
     s = load_settings()
     generate_full_report(s)
 
 
-def main():
-    """主入口"""
-    parser = argparse.ArgumentParser(description="学术论文自动生成系统")
-    parser.add_argument(
-        "--skip-copy",
-        action="store_true",
-        help="跳过复制论文步骤（raw 目录已有论文时使用）",
-    )
-    parser.add_argument(
-        "--skip-index",
-        action="store_true",
-        help="跳过构建索引步骤（索引已存在时使用）",
-    )
-    parser.add_argument(
-        "--chapters",
-        type=str,
-        default="",
-        help="指定要生成的章节编号，用逗号分隔，例如：1,2,3",
-    )
-    parser.add_argument(
-        "--min-sections",
-        type=int,
-        default=0,
-        help="大纲最小章节数（覆盖配置文件中的设置）",
-    )
+def main() -> None:
+    parser = argparse.ArgumentParser(description="学术报告自动生成系统（三部分固定版）")
+    parser.add_argument("--skip-copy", action="store_true", help="跳过复制论文步骤")
+    parser.add_argument("--skip-index", action="store_true", help="跳过构建索引步骤")
     args = parser.parse_args()
 
+    s = load_settings()
+
     print("=" * 60)
-    print("📚 学术论文自动生成系统")
+    print("📚 学术报告自动生成系统")
+    print("📌 固定生成：Introduction / Related Work / Multiple Viewpoints")
+    print(f"📌 当前主题文件：{s.topic_config_path}")
+    print(f"📌 当前主题：{s.paper_topic}")
     print("=" * 60)
 
-    # 处理命令行参数
-    if args.chapters:
-        import yaml
-        cfg_path = Path(__file__).resolve().parents[1] / "configs" / "config.yaml"
-        cfg = yaml.safe_load(cfg_path.read_text(encoding="utf-8"))
-        chapter_list = [int(x.strip()) for x in args.chapters.split(",") if x.strip()]
-        cfg["paper"]["generate_chapters"] = chapter_list
-        cfg_path.write_text(yaml.dump(cfg, allow_unicode=True, indent=2), encoding="utf-8")
-        print(f"\n🎯 已设置仅生成章节：{chapter_list}")
-
-    if args.min_sections > 0:
-        import yaml
-        cfg_path = Path(__file__).resolve().parents[1] / "configs" / "config.yaml"
-        cfg = yaml.safe_load(cfg_path.read_text(encoding="utf-8"))
-        cfg["paper"]["min_outline_sections"] = args.min_sections
-        cfg_path.write_text(yaml.dump(cfg, allow_unicode=True, indent=2), encoding="utf-8")
-        print(f"\n📋 已设置最小章节数：{args.min_sections}")
-
-    # 步骤0: 复制论文（可选）
     if not args.skip_copy:
         print("\n📥 第一步：复制论文到 data/raw...")
         _copy_papers_to_raw()
     else:
         print("\n📥 跳过复制步骤（--skip-copy）")
 
-    # 步骤1: 构建索引（可选）
     if not args.skip_index:
         print("\n📦 第二步：构建向量索引...")
         build_index_pipeline()
     else:
         print("\n📦 跳过索引构建步骤（--skip-index）")
 
-    # 步骤2: 生成论文
-    print("\n✍️  第三步：生成论文...")
+    print("\n✍️  第三步：生成三部分报告...")
     generate_report_pipeline()
 
     print("\n" + "=" * 60)
     print("✅ 完成！输出文件在 outputs/ 目录下")
-    print("   - 章节骨架: outputs/skeleton_sections/")
-    print("   - 各章节正文: outputs/markdown_sections/sections/")
-    print("   - 完整论文: outputs/paper.md")
+    print("   - 写作计划: outputs/skeleton_sections/")
+    print("   - 各部分正文: outputs/markdown_sections/sections/")
+    print("   - 引用映射: outputs/markdown_sections/citation_maps/")
+    print("   - 检索上下文快照: outputs/markdown_sections/retrieved_context/")
+    print("   - 合并结果: outputs/paper.md")
     print("=" * 60)
 
 

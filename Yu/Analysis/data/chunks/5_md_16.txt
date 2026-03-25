@@ -1,16 +1,35 @@
-d \quad } \\ & & { \quad \quad \quad \quad \quad \quad \quad \quad \quad \quad \quad \quad \quad \quad \quad \quad \quad \quad \quad \quad \quad \quad \quad \quad \quad \quad \quad \quad \quad \quad \quad \quad \quad \quad \quad \quad \quad \quad \quad \quad \quad \quad \quad \quad \quad } \\ & &  \quad \quad \quad \quad \quad \quad \quad \quad \quad \quad \quad \quad \quad \quad \end{array}
-$$
+# B. Tightened constraints
 
-Let $\begin{array} { r } { \frac { 1 } { T _ { d } } = \frac { 1 } { 2 } \| R \| ^ { 2 } + \ell } \end{array}$ , we can obtain,
+Using the systematic approach described in Subsection A, two sets of operation and transportation sequence-related tightened constraints are obtained by using a small example involving two parts, two machines,and one mobile robot for transportation.The formulation tightening results will be discussed later in Section V.
 
-$$
-\dot { V } \le - \iota _ { 1 } V - \iota _ { 2 } V ^ { \gamma }
-$$
+a) Operation and transportation sequence related tightened constraints
 
-where, $\iota _ { 1 } \ = \ \operatorname* { m i n } \left\{ 2 \lambda _ { \operatorname* { m i n } } \left( P _ { 1 } \right) , 2 \lambda _ { \operatorname* { m i n } } \left( P _ { 2 } \right) , 2 \lambda _ { \operatorname* { m i n } } \left( \pi , \ell \right) \right\}$ . $\iota _ { 2 } \ = \ \operatorname* { m i n } \left\{ 2 \lambda _ { \operatorname* { m i n } } \left( Z _ { 1 } \right) , 2 \lambda _ { \operatorname* { m i n } } \left( Z _ { 2 } \right) \right\}$ . And $\lambda _ { \mathrm { m i n } } \left( \cdot \right)$ is the smallest eigenvalue of the matrix.
-
-According to (30) and Lemma 1, it can be obtained that, in finite time, it can converge to the tiny domain near the zero with radius $\mu _ { j }$ , and time $T$ is
+To illustrate the process of parametrization, consider the following tightened constraint obtained through vertex-toconstraint conversion for the small problem,
 
 $$
-T \leq \frac { 1 } { \iota _ { 1 } \left( 1 - \gamma \right) } I n \frac { \iota _ { 1 } V ^ { 1 - \gamma } \left( 0 \right) - \iota _ { 2 } } { \iota _ { 2 } }
+y _ { 1 1 2 1 } - z _ { 1 1 2 2 } \leq 0 .
 $$
+
+Eqn. (21) implies that if $y _ { 1 1 2 1 } = 1$ then $z _ { 1 1 2 2 } = 1$ and if $z _ { 1 1 2 2 } = 0$ then $y _ { 1 1 2 1 } = 0$ . The above two logical requirements are valid for the small example with two parts and two operations. However,when generalizing Eqn. (21） for problems with more parts and operations,only the first logical requirement is valid because if operation $o _ { i j }$ is processed before $o _ { i ^ { \prime } j } { \mathrm { , } }$ then the transportation of $o _ { i j }$ must precede the transportation of any subsequent operation on part $i ^ { \prime }$ ,but not vice versa.
+
+Therefore, the constraint is generalized for more parts and operations as given below,
+
+if $y _ { i j i ^ { \prime } j ^ { \prime } } = 1$ ,then $z _ { i j i ^ { \prime } l } = 1$
+
+$$
+\forall i , i ^ { \prime } \in N , i \neq i ^ { \prime } , j = 1 , . . . , n _ { i } , j ^ { \prime } = 1 , . . . , n _ { i ^ { \prime } } , l > j ^ { \prime } .
+$$
+
+b) Transportation sequence related tightened constraints
+
+The second set of tightened constraints is,
+
+$$
+\begin{array} { r } { z _ { 1 2 2 1 } - z _ { 1 2 2 2 } \leq 0 , } \\ { z _ { 1 2 2 2 } - z _ { 1 1 2 2 } \leq 0 . } \end{array}
+$$
+
+Since the above constraints contain only binary variables, the physical meanings of Eqn.(23) under different combinations of the binary variables are analyzed in Table I.
+
+TABLE I CONSTRAINT ANALYSIS FOR EQN. (23)
+
+<table><tr><td rowspan=1 colspan=1>Case</td><td rowspan=1 colspan=1>Z1221</td><td rowspan=1 colspan=1>Z1222</td><td rowspan=1 colspan=1>Eqn. (23)</td><td

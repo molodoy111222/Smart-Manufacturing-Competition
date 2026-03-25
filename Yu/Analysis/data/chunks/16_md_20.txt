@@ -1,0 +1,25 @@
+of the task DAG (see Sect. IV-B). In contrast to most traditional models, an operation can have any number of predecessor and successor operations, which comes closer to realistic circumstances.
+
+$$
+\lambda _ { i , j , s , i ^ { \prime } , j ^ { \prime } , s ^ { \prime } } = \left\{ \begin{array} { l l } { { 1 , } } & { { \mathrm { i f ~ t h e ~ o p e r a t i o n } \left( i , j , s \right) } } \\ { { } } & { { \mathrm { p r e c e e d s ~ o p e r a t i o n } \left( i ^ { \prime } , j ^ { \prime } , s ^ { \prime } \right) } } \\ { { 0 , } } & { { \mathrm { e l s e } } } \end{array} \right.
+$$
+
+$\psi$ is a sequencing variable to determine the sequencedependent setup time of an operation, taking into account the setup state of a machine and the worker assigned.
+
+$$
+V _ { i , j , s , i ^ { \prime } , j ^ { \prime } , s ^ { \prime } , k , w } = \left\{ \begin{array} { l l } { 1 , } & { \mathrm { i f ~ o p e r a t i o n } \ ( i , j , s ) } \\ & { \mathrm { p r e c e e d s ~ o p e r a t i o n } \ ( i ^ { \prime } , j ^ { \prime } , s ^ { \prime } ) } \\ & { \mathrm { d i r e c t l y ~ o n ~ s t a t i o n } \ k \ \mathrm { a n d } \ \mathrm { i f } \ ( i ^ { \prime } , j ^ { \prime } , s } \\ & { \mathrm { i s ~ d o n e ~ b y ~ w o r k e r } \ w } \\ { 0 , } & { \mathrm { e l s e } } \end{array} \right.
+$$
+
+Two objective functions are defined to minimize MS and TT synchronously:
+
+$$
+\begin{array} { c } { \displaystyle \operatorname* { m i n } { C _ { m a x } = \underset { ( i , j , s ) \in X } { \operatorname* { m a x } } \{ \ \beta _ { i , j , s } \mathrm { ~ } \} } } \\ { \displaystyle \operatorname* { m i n } { T } = \underset { i \in I \mid c _ { i } \mathrm { ~ i s ~ s e t ~ } } { \sum } \sigma _ { i } } \end{array}
+$$
+
+The following constraints ensure that the tardiness is calculated correctly and always positive:
+
+$$
+\begin{array} { r l } & { \sigma _ { i } \geq \beta _ { i , l _ { i } , 0 } - c _ { i } \quad \forall i \in I \mid c _ { i } \mathrm { i s ~ s e t } } \\ & { \sigma _ { i } \geq 0 \quad \forall i \in I \mid c _ { i } \mathrm { i s ~ s e t } } \end{array}
+$$
+
+It must be ensured that processing operations can only start, when the assigned raw material

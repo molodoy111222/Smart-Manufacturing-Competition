@@ -1,16 +1,9 @@
-# 3.2 Modeling and Prediction of Different Models
+es that the agent does not select any unrequired SFPs and is therefore not wasting production capacity for required SFPs.
 
-To compare the predictive accuracy of different models, this study set up a contrast test in which various models used the same set of sea trial data to perform motion modeling and predictions for the USV. The parameters for the BP Neural Network were set as follows: number of hidden layer nodes $m \ : = 5$ , number of trainings $e p o c h s = 5 0 0$ , and learning rate $\eta = 0 . 0 1$ . The modeling and prediction results for the three different models are shown in Figures 7 to 9, while the MSE of each model's prediction set is presented in Table 1:
+We define the mask as a vector $\begin{array} { r c l } { { { \bf { m } } _ { a } ( t ) } } & { { = } } & { { [ { m _ { a , 0 } ( t ) } } } \end{array}$ , $m _ { a , 1 } ( t ) , \hdots , m _ { a , 7 } ( t ) ]$ , where each element is defined as
 
-![](images/ee556aaf4c91164c10a57b2a87584b9814d67afa90141056c98f2754f604dc41.jpg)
-Figure 7: Model Prediction of Longitudinal Speed u
+$$
+m _ { a , \tau } ( t ) = \left\{ { \begin{array} { l l } { 1 , } & { { \mathrm { i f } } \nu _ { \tau , e n d } ( t ) > 0 } \\ { 0 } \end{array} } \right.
+$$
 
-![](images/0ada03f758e37bf559d15ae6b06ac5c2a490e3bc65dd9c8279ed7a56dfae5a5a.jpg)
-Figure 8: Model Prediction of Lateral Speed v
-
-![](images/c08b74f2f5e7a38c5315b7332fc37842d60ec0d7102e8f0354cf4e977bb307d9.jpg)
-Figure 9: Model Prediction of Yaw Rate r
-
-Figure 7 shows the model prediction results for the longitudinal velocity $u$ from three different models. It can be observed that both GPR and GWO-GPR perform well in terms of prediction accuracy. However, the BP neural network's prediction accuracy drops significantly after approximately 220 test sample points, which may be due to sudden changes in the longitudinal velocity that the BP neural network is unable to quickly adapt to in terms of updating the data distribution characteristics. As shown in Table 1, GWO-GPR achieves higher prediction accuracy compared to GPR. The Mean Squared Error (MSE) of the GWO-optimized model is 4 orders of magnitude smaller than that of the original GPR model.
-
-Figure 8 presents the prediction results of the lateral velocity $\nu$ from three different models. Between approximately the $1 0 0 \mathrm { { t h } }$ and $1 8 0 \mathrm { { t h } }$ sample points in the test set, the lateral velocity continuously increases. Due to the BP neural network's inability to fully capture the data characteristics, the prediction accuracy during this period is relatively low when viewed across the entire test set. However, both GPR and GWO-GPR demonstrate high predict
+The values for the mask are computed immediately before each decision point of the agent. For undesirable actions, the probability that the agent will choose that action is set to 0.
