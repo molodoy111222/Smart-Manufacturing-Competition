@@ -1,0 +1,36 @@
+M \dot { \chi } _ { 1 } ] + \tilde { \delta } ^ { T } \dot { \tilde { \delta } } } } \\ { { \ \quad = - \eta _ { e } ^ { T } C _ { 1 } \eta _ { e } + \eta _ { e } ^ { T } R ( \psi ) \chi _ { e } + \chi _ { e } ^ { T } [ - C ( v ) v } } \\ { { \quad \ } } \\ { { \quad \qquad - D ( v ) v + q ( \tau ) + \delta - M \dot { \chi } _ { 1 } ] } } \\ { { \ \qquad \quad + \tilde { \delta } ^ { T } \dot { \delta } - \tilde { \delta } ^ { T } K _ { 0 } \tilde { \delta } . } } \end{array}
+$$
+
+Let
+
+$$
+\begin{array} { c } { { g = R ^ { T } ( \psi ) \eta _ { e } - C ( v ) v - D ( v ) v - M \dot { \chi } _ { 1 } } } \\ { { \qquad + \hat { \delta } + C _ { n } \chi _ { e } + Q \chi _ { e } , } } \end{array}
+$$
+
+where $Q = d i a g [ k _ { 1 } , k _ { 2 } , k _ { 3 } ]$ and $C _ { n }$ is a 3-dimensional positive matirx.
+
+By substituting (34) into (33), we have
+
+$$
+\begin{array} { r } { \dot { V } _ { 2 } = - \eta _ { e } ^ { T } C _ { 1 } \eta _ { e } + \chi _ { e } ^ { T } g + \chi _ { e } ^ { T } ( \tau + d ) - \chi _ { e } ^ { T } \hat { \delta } + \tilde { \delta } ^ { T } \dot { \delta } } \\ { - \tilde { \delta } ^ { T } K _ { 0 } \tilde { \delta } + \chi _ { e } ^ { T } \delta - \chi _ { e } ^ { T } C _ { n } \chi _ { e } - \chi _ { e } ^ { T } Q \chi _ { e } , \qquad ( } \end{array}
+$$
+
+where
+
+$$
+\begin{array} { c } { { \chi _ { e } ^ { T } d = [ \chi _ { e 1 } , \chi _ { e 2 } , \chi _ { e 3 } ] [ d _ { 1 } , d _ { 2 } , d _ { 3 } ] ^ { T } } } \\ { { = \chi _ { e 1 } d _ { 1 } + \chi _ { e 2 } d _ { 2 } + \chi _ { e 3 } d _ { 3 } . } } \end{array}
+$$
+
+Then, we can get
+
+$$
+\begin{array} { r l r } {  { \chi _ { e i } d _ { i } \leq \alpha _ { i } | \chi _ { e i } \tau _ { i } | + \tau _ { i , m i n } | \chi _ { e i } | } } \\ & { } & { \leq - \alpha _ { i } \chi _ { e i } \tau _ { i } + \frac { 1 } { 4 k _ { i } } \tau _ { i , m i n } ^ { 2 } + k _ { i } \chi _ { e i } ^ { 2 } , } \end{array}
+$$
+
+so, we have
+
+$$
+\chi _ { e } ^ { T } d \leq - \chi _ { e } ^ { T } K \tau + \tau _ { m i n } ^ { T } P \tau _ { m i n } + \chi _ { e } ^ { T } Q \chi _ { e } ,
+$$
+
+$\begin{array} { r } { P = d i a g [ \frac { 1 } { 4 k _ { 1 } } } \end{array}$ , $\frac { 1 } { 4 k _ { 2 } }$ , $\t

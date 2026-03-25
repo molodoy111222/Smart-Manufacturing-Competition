@@ -1,0 +1,7 @@
+3 , i } } } \end{array} \right.
+$$
+
+where ${ \pmb M } _ { i } = d i a g ( m _ { 1 1 , i } , m _ { 2 2 , i } , m _ { 3 3 , i } )$ is the inertia matrix of thevessel. $D _ { i } = d i a g ( d _ { 1 1 , i } , d _ { 2 2 , i } , d _ { 3 3 , i } )$ representsthe hydrodynamic damping matrix. $\pmb { \tau } _ { i } = \left[ \tau _ { u i } , 0 , \tau _ { r i } \right] ^ { T }$ isthe controlforce. $\pmb { d } _ { w i } = \left[ d _ { w u i } , d _ { w o i } , d _ { w r i } \right] ^ { T }$ representsthe time-varying external disturbances.
+
+![](images/69ce2c64a8fe0e59f605e7787d159d62f1be064da4ca58481c7b09faef7b5b16.jpg)
+Fig.1: Multi-path-guided formation control system for USVs

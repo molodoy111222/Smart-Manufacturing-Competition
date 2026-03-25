@@ -1,0 +1,16 @@
+S } _ { u } = - k _ { 1 } S _ { u } - w _ { 1 } \operatorname { t a n h } ( S _ { u } ) } \\ & { \dot { S } _ { v } = - k _ { 2 } S _ { v } - w _ { 2 } \operatorname { t a n h } ( S _ { v } ) } \end{array}
+$$
+
+where $k _ { 1 } , k _ { 2 } \ge 0 , w _ { 1 } , w _ { 2 } > 0$
+
+Therefore, the trajectory tracking surge and yaw control laws are chosen such that:
+
+$$
+\begin{array} { l } { { \tau _ { u } = \tau _ { u e q } + \tau _ { u v s s } } } \\ { { \quad } } \\ { { \tau _ { r } = \tau _ { r e q } + \tau _ { r v s s } } } \end{array}
+$$
+
+where
+
+$$
+\begin{array} { l } { \tau _ { u e q } = - m _ { 2 2 } v r + d _ { 1 1 } u - \hat { \Lambda } _ { u } + m _ { 1 1 } \dot { D } _ { 1 } - m _ { 1 1 } \lambda _ { 1 } e _ { u } } \\ { \tau _ { u v s s } = m _ { 1 1 } ( - k _ { 1 } S _ { u } - w _ { 1 } \operatorname { t a n h } ( 0 . 5 S _ { u } ) ) } \\ { \tau _ { r e q } = - \displaystyle \frac { b _ { 2 } } { b _ { 1 } } m _ { 3 3 } - ( m _ { 1 1 } - m _ { 2 2 } ) u v + d _ { 3 3 } r - \hat { \Lambda } _ { r } } \\ { \tau _ { r v s s } = \displaystyle \frac { m _ { 2 2 } m _ { 3 3 } ( - k _ { 2 } S _ { v } - w _ { 2 } \operatorname { t a n h } ( 0 . 5 S _ { v } ) ) } { b _ { 1 } } } \end{array}
+$$

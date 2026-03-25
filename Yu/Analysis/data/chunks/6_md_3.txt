@@ -1,0 +1,3 @@
+xed-time sideslip angle observer is designed to enhance the tracking accuracy.
+
+(2） Based on the proposed fixed-time cooperative guidance law, a fixed-time sliding mode control scheme is integrated into the distributed cooperative control scheme to improve tracking performance significantly. By ensuring fast convergence of the kinematic error for each USV, the effectiveness of the developed kinematic control law and the dynamic control law is validated successfully through comparative simulation results.

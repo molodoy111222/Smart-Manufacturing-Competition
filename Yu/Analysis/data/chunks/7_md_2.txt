@@ -1,0 +1,3 @@
+ectly improves the performance of the controller; b) A USVs formation control method based on the leader-follower method is proposed. For the formation control problem in the presence of unknown external environmental perturbations,a second-order sliding-mode disturbance observer is applied to estimate the perturbations,and a controller based on the auxiliary dynamic system and dynamic surface method is designed
+
+The paper is structured as follows. Section II introduces the model of USV and some related definitions and citations. Section III introduced the adaptive sliding mode disturbance observer and the formation controller.In Section IV, simulation examples verified the effectiveness of the proposed method. Conclusions are presented in Section V.

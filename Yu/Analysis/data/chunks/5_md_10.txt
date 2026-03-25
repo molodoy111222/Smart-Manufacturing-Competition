@@ -1,0 +1,26 @@
+# 3.2 Controller design
+
+Step 1: To transform the constraint problem related to the trajectory tracking position error $x _ { 1 }$ into a bounded problem concerning the new error variable $H _ { 1 }$ , it is essential to define the upper and lower bounds for the PPF as follows:
+
+$$
+\left\{ \begin{array} { l } { \Omega _ { 1 } \left( t \right) = + \hbar _ { \operatorname* { m a x } } \varpi _ { i } \left( t \right) } \\ { \Omega _ { 2 } \left( t \right) = - \hbar _ { \operatorname* { m i n } } \varpi _ { i } \left( t \right) } \end{array} \right.
+$$
+
+Then, a suitable nonlinear error conversion function is designed as follows:
+
+$$
+H _ { 1 } = f \left( x _ { 1 } , \Omega _ { 1 } , \Omega _ { 2 } \right) = \frac { x _ { 1 } } { \left( \Omega _ { 1 } - x _ { 1 } \right) \left( x _ { 2 } + \Omega _ { 2 } \right) }
+$$
+
+In this context, $H _ { 1 }$ represents the updated error variable following the application of the error conversion function. Equation (14) fulfills the following three conditions:
+
+• $H _ { 1 } \ = \ f ( x _ { 1 } , \Omega _ { 1 } , \Omega _ { 2 } )$ is a strictly monotonically decreasing function of time $t$ .
+· $e = 0$ if and only if $H _ { 1 } = 0$ .
+• When the trajectory tracking error is closer to the upper and lower bound of the PPF (13), the error variable undergoes a transformation such that, after conversion, it tends to approach infinity.
+
+Lemma 3 [15] A logarithmic performance function has been utilized to constrain the system tracking error variable within the PPF. However, the complexity arises from the requirement to utilize the corresponding logarithmic inverse function in the error conversion process, potentially causing computational challenges and the singularity problem in the designed control law.
+
+The derivative of formula (14) can be obtained:
+
+$$
+\begin{array} { r } { \dot { x } _ { 1 } \left( \Omega _ { 1 } - x _ { 1 } \right) \left( x _ { 1 } + \Omega _ { 2 } \right) - \hphantom { x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x } } \\ { \dot { H } _ { 1 } = \frac { x _ { 1 } } { \hphantom { x x x x x x x x x x x x x x x x } + \left( \Omega _ { 1 } - x _ { 1 } \right) ^ { 2 } \left( x _ { 1 } + \Omega _ { 2

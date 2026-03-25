@@ -1,0 +1,3 @@
+# III. MAIN RESULTS
+
+For the nonlinear dynamics of USV-AUV system and unknown external disturbances, an ITSMC method is designed for USV-AUV cooperative control, enabling the USV-AUV system to achieve fast and accurate cooperative trajectory tracking. Simultaneously, a disturbance observer is adopted to cope with external unknown environmental disturbances.

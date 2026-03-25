@@ -1,0 +1,36 @@
+, d _ { 2 } , d _ { 3 } \right] ^ { T } ,$ .
+
+Define observation errors:
+
+$$
+e = \hat { V } - V
+$$
+
+Where, $\boldsymbol { e } = \left[ e _ { 1 } , e _ { 2 } , e _ { 3 } \right] ^ { T }$ , $\boldsymbol { V } = \left[ \hat { u } , \hat { \nu } , \hat { r } \right] ^ { T } , \hat { u } , \hat { \nu } , \hat { r }$ are the estimated values of $u , \nu , r$ respectively.
+
+The dynamic equation of $\hat { V }$ can be expressed as follows:
+
+$$
+\dot { \hat { V } } = M ^ { - 1 } \tau - K _ { o 1 } S _ { g } \left| e \right| ^ { \alpha _ { 1 d } } - K _ { o 2 } S _ { g } \left| e \right| ^ { \alpha _ { 2 d } } + \hat { \zeta }
+$$
+
+Where, $K _ { o 1 } , K _ { o 2 } \in R ^ { 3 \times 3 }$ are matrices that exhibit positive definiteness. $\alpha _ { 1 d }$ and $\alpha _ { 2 d }$ are positive constant. And $\begin{array} { l l } { { S _ { g } = d i a g \left\{ s i g n ( e _ { 1 } ) , s i g n ( e _ { 2 } ) , s i g n ( e _ { 3 } ) \right\} ~ , ~ \alpha _ { _ { 1 d } } < 1 } } \\ { { \alpha _ { _ { 2 d } } > 1 . \hat { \zeta } ~ \mathrm { i s ~ t h e ~ e s t i m a t e ~ o f } ~ \zeta ~ . } } \end{array}$ ,
+
+Suppose that there is a positive constant $\zeta ^ { * }$ satisfying $\left| \dot { \zeta } \right| \leq \zeta ^ { * }$ and $\left\| \zeta ^ { * } \right\| \leq L _ { 1 }$ , where $L _ { 1 }$ is a known constant.
+
+The finite time observer estimates the uncertainty and environmental disturbance of the model, and reconstructs the speed information. The disturbance observer is designed as follows:
+
+$$
+\dot { \hat { \zeta } } = - ( K _ { o 3 } + K _ { o 4 } ) s i g n ( \tilde { \zeta } )
+$$
+
+$$
+\widetilde { \zeta } = \dot { e } + K _ { o 1 } s i g n ( e ) \left| e \right| ^ { \alpha _ { 1 d } } + K _ { o 2 } s i g n ( e ) \left| e \right| ^ { \alpha _ { 2 d } }
+$$
+
+Where, $K _ { o 3 }$ is positive definite matrix. $K _ { o 4 }$ matrix satisfies $\lambda _ { \operatorname* { m i n } } ( K _ { o 4 } ) > L _ { 1 }$ and $\hat { \zeta } ( 0 ) = 0$ . The variable $e$ attains convergence towards zero within a finite time period.
+
+It is proved that: first of all, the derivative of $e$ can be obtained:
+
+$$
+\dot { e } = \dot { \hat { V } } - \dot { V } = - K _ { o 1 } S _ { g } \left| e \r

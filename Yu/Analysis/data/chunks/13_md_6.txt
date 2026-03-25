@@ -1,0 +1,14 @@
+{ d _ { i } ^ { 2 } \leq \tau _ { i , m i n } ^ { 2 } , \quad \forall | \tau _ { i } | \leq \tau _ { i , m i n } . } \end{array}
+$$
+
+Assumption $I$ : The rate of change of disturbances is constrained, such that we have the following condition
+
+$$
+\lVert \dot { \boldsymbol { \delta } } ( t ) \rVert \leq C _ { z } < \infty ,
+$$
+
+where $C _ { z }$ is a nonnegative constant.
+
+Assumption 2: The reference trajectory $\eta _ { d }$ is smooth, and its first time derivative $\dot { \eta } _ { d }$ and second time derivative ${ \ddot { \eta } } _ { d }$ are all bounded.
+
+The control objective of this paper is to design a quantitative control law $\tau$ such that the position and yaw angle $\eta ( t )$ of the USV with unknown time-variant disturbances and quantized control inputs can track the desired trajectory $\eta _ { d } ( t )$ .

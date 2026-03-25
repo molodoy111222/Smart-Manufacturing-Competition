@@ -1,0 +1,5 @@
+# V. CONCLUSION
+
+This study presents a cooperative control framework for surface-underwater heterogeneous systems composed of an USV and an AUV under unknown environmental disturbances. By ITSMC with a disturbance observer, a robust cooperative control strategy is proposed to address the challenges of finitetime convergence, steady-state precision, and disturbance rejection. The ITSMC-based controller ensures rapid trajectory tracking and improved steady-state performance, while the disturbance observer effectively estimates and compensates for environmental disturbances, thereby enhancing system robustness. Numerical simulations validate the proposed method, demonstrating its capability to achieve finite-time convergence and maintain high control accuracy even under external disturbances.
+
+#

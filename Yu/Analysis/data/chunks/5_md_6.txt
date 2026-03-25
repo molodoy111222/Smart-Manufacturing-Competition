@@ -1,0 +1,11 @@
+# 2.3 Dynamic auxiliary functions design
+
+In practical marine engineering, it is usually challenging to achieve a large control law value due to the limitation of actuators. To address the input saturation issue, a adaptive auxiliary system is devised as follows:
+
+$\lambda _ { 1 }$ and $\lambda _ { 2 }$ are auxiliary vectors. $q _ { 1 }$ and $q _ { 1 }$ are positive definite parameter vectors, and it is necessary to assure they are large enough. Actual control input $\tau _ { a }$ can be described as
+
+$$
+\tau _ { a } = \left\{ \begin{array} { l l } { \tau _ { a } ^ { + } , \tau > \tau _ { a } ^ { + } > 0 } \\ { \tau , \tau _ { a } ^ { - } \leq \tau < \tau _ { a } ^ { + } ( i = 1 , 2 , 3 ) } \\ { \tau _ { a } ^ { - } , \tau < \tau _ { a } ^ { - } < 0 } \end{array} \right.
+$$
+
+where, $\tau _ { a } ^ { + }$ and $\tau _ { a } ^ { - }$ are respectively the maximum and minimum control moment provided by MSVs system. $\tau =$ $\left[ \tau _ { u } , \tau _ { v } , \tau _ { r } \right] ^ { T }$ and ${ \tau _ { a } } = [ \bar { \tau _ { a u } } , \tau _ { a v } , \tau _ { a r } ] ^ { T }$ are the control inputs before and after the restriction respectively.

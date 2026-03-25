@@ -1,0 +1,26 @@
+\pi \bar { U } _ { 4 } \bar { U } _ { 5 } + \bar { U } _ { 4 } } { 2 } \frac { \bar { U } _ { 6 } \bar { U } _ { 5 } } { 2 4 } z \bar { U } _ { 5 } ^ { 2 }  } \end{array} \right) } \\ { \right)\leq } &  \frac { 3 } { 8 \pi } \left( \begin{array} { c } { - \frac { 3 } { 4 } \alpha _ { 3 } \alpha _ { 1 } \bar { U } _ { 4 } z \bar { U } _ { 5 } } \\ { - \frac { 1 } { 4 } \alpha _ { 3 } ( \bar { U } _ { 4 } z ) ^ { - 2 } \alpha _ { 2 } \bar { U } _ { 5 } ^ { 2 } \bar { U } _ { 4 } } \\  - \frac { 3 } { 4 } \alpha _ { 3 } ( \bar { U } _ { 4 } \end{array} \end{array}
+$$
+
+$$
+\begin{array} { l } { { \mathrm { ~ / h e r e ~ } \lambda _ { \operatorname* { m i n } } ( K _ { i 1 } ) > 0 , \lambda _ { \operatorname* { m i n } } ( K _ { i 2 } ) - \frac { 1 } { 2 } > 0 , } } \\ { { \lambda _ { \operatorname* { m i n } } ( L _ { i 1 } ) - \displaystyle \frac { a _ { i d } } { 2 } > 0 , \lambda _ { \operatorname* { m i n } } ( L _ { i 2 } ) - \displaystyle \frac { a _ { i d } + \lambda _ { \operatorname* { m a x } } ( M _ { i } ^ { - 1 } ) } { 2 } > 0 } } \end{array}
+$$
+
+According to Theorem 1,the disturbance error $\dot { \varOmega } _ { i } = \tau _ { i w } -$ ${ \hat { \tau } } _ { i w } ( t )$ can converge to O in finite time,so the upper bound on the constant term is:
+
+$$
+C _ { i 1 } = \sum _ { i = 1 } ^ { n } \left\{ \frac { \lambda _ { \operatorname* { m a x } } ( M _ { i } ^ { - 1 } ) } { 2 } \left. \bar { \Delta } _ { i } \right. ^ { 2 } + \frac { 1 } { 2 } \left. \dot { \mathcal { \Omega } } _ { i } \right. ^ { 2 } \right\}
+$$
+
+Equation (44) can be written as:
+
+$$
+{ \dot { V } } _ { i } \leq - \sum _ { i = 1 } ^ { n } \left\{ \mu _ { i } V _ { i } \right\} + C _ { i 1 }
+$$
+
+where
+
+$$
+\mu _ { i } = \operatorname* { m i n } \left( { 2 \lambda _ { \operatorname* { m i n } } ( K _ { i 1 } ) , 2 \lambda _ { \operatorname* { m i n } } ( K _ { i 2 } ) - 1 , 2 \lambda _ { \operatorname* { m i n } } ( L _ { i 1 } ) - a _ { i d } , } \right)
+$$
+
+In response to the above analysis, the theorem is summarized as follows:

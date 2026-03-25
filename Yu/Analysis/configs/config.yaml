@@ -1,0 +1,73 @@
+# 路径配置
+paths:
+  raw_dir: "data/raw"
+  example_dir: "data/example"
+  cleaned_dir: "data/cleaned"
+  example_cleaned_dir: "data/example_cleaned"
+  chunks_dir: "data/chunks"
+  example_chunks_dir: "data/example_chunks"
+  index_dir: "index"
+  style_index_dir: "style_index"
+  outputs_dir: "outputs"
+  skeleton_path: "outputs/skeleton.md"
+
+# 文本分块配置
+chunking:
+  max_chars: 2200
+  overlap_chars: 300
+  min_chars: 300
+  split_on_headings: true
+
+# 检索配置
+retrieval:
+  top_k: 10
+  style_top_k: 4
+  context_max_chars: 12000
+  style_context_max_chars: 5000
+
+# ========== 论文生成核心配置（修改论文主题只需改这里）==========
+paper:
+  # 论文主题（用于生成大纲、章节内容的方向指引）
+  # ⚠️ 这是唯一需要修改的地方，其他配置保持通用
+  topic: "无人艇轨迹跟踪控制"
+  # 论文全标题（用于封面、摘要页）
+  title: "基于有限时间控制的无人艇轨迹跟踪方法研究"
+  # 作者
+  authors: ""
+  # 关键词（用逗号分隔）
+  keywords: "无人艇, 轨迹跟踪, 有限时间控制, 滑模控制, 观测器"
+  # 摘要（不填则自动根据正文生成）
+  abstract: ""
+  # 摘要字数上限
+  abstract_max_chars: 500
+  # 生成哪些章节（空列表=生成全部，填[1,2,3]=只生成前三章）
+  generate_chapters: []
+  # 大纲最少章节数（低于此数报错，0=不限制）
+  min_outline_sections: 3
+  # 正文最少字数（每章）
+  min_section_chars: 1200
+  # 是否自动生成摘要
+  auto_abstract: true
+
+# 骨架生成模式
+skeleton:
+  mode: "from_raw"
+
+# LLM 配置（MiniMax）
+llm:
+  base_url: "https://api.minimaxi.com/v1"
+  model: "MiniMax-M2.5-highspeed"
+  temperature: 0.3
+  max_tokens_section: 4200
+  max_tokens_outline: 1400
+  max_tokens_summary: 900
+  max_tokens_skeleton_section: 2200
+  max_tokens_skeleton_summary: 700
+  max_tokens_front_matter: 600
+  timeout_s: 180
+
+# Embedding 配置
+embedding:
+  model: "text-embedding-v4"
+  dimensions: 1024
+  batch_size: 10

@@ -1,0 +1,22 @@
+\\ { { \lambda _ { m i n } ( C _ { 1 } ) , \lambda _ { m i n } ( K _ { 0 } ) - \displaystyle \frac { 1 } { 4 \varepsilon _ { 2 } } - \varepsilon _ { 1 } \} , } } \\ { { { } } } \\ { { \sigma = 3 \varpi + \displaystyle \frac { C _ { z } ^ { 2 } } { 4 \varepsilon _ { 1 } } + \tau _ { m i n } ^ { T } P \tau _ { m i n } . } } \end{array}
+$$
+
+Remark 2: The nonlinear terms of the quantizer in (44) can be eliminated by employing inequalities, thereby mitigating their impact on the system’s stability and achieving enhanced robustness.
+
+Theorem 2: The quantized trajectory control law based on Assumption 2 can ensure that all signals of the controlled system are globally bounded, the actual trajectory can track the desired trajectory and the position tracking error converges to a small neighborhood of zero.
+
+Proof: By solving the inequality (48), we obtain
+
+$$
+0 \leq V _ { 2 } ( t ) \leq \frac { \sigma } { 2 \mu } + [ V _ { 2 } ( 0 ) - \frac { \sigma } { 2 \mu } ] e ^ { - 2 \mu t } .
+$$
+
+From (49), it is evident that $V _ { 2 } ( t )$ is globally uniformly ultimately bounded. Therefore, $\eta _ { e }$ , $\chi _ { e }$ , and $\tilde { \delta }$ are globally uniformly bounded, as shown in (32). As a result, $\chi _ { 1 }$ and $\upsilon$ are also globally uniformly ultimately bounded. Given that $\eta _ { d }$ and $\delta$ are bounded, it follows that both $\eta$ and $\hat { \delta }$ are also bounded.
+
+By (32) and (49), we have
+
+$$
+\| z _ { 1 } \| \leq \sqrt { \frac { \sigma } { \mu } + 2 [ V _ { 2 } ( 0 ) - \frac { \sigma } { 2 \mu } ] e ^ { - 2 \mu t } } .
+$$
+
+It follows that for any $\mu _ { z _ { 1 } } > { \sqrt { \sigma / \mu } }$ , there exists a constant $T _ { z _ { 1 } } ~ > ~ 0$ such that $\| z _ { 1 } \| ~ \le ~ \mu _ { z _ { 1 } }$ for all $t ~ > ~ T _ { z _ { 1 } }$ . Consequently, the trajectory tracking error $z _ { 1 }$ of the vehicle will eventually converge to the compact set $\Omega _ { z e } : = \{ z _ { 1 } \in$ $R ^ { 3 } | \| z _ { 1 } \| \leq \mu _ { z _ { 1 } } \}$ . The vehicle’s actual trajectory can accurately track any specified reference trajectory with the desired level of precision. This is achieved by appropriately tuning the design paramet

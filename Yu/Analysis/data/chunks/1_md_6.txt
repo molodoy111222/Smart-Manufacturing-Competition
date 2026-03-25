@@ -1,0 +1,43 @@
+1 } { 2 } < k _ { 2 } < 1 , c _ { 1 } \overset { \cdots } { = } ( 2 - k _ { 2 } ) \varepsilon ^ { k _ { 2 } - 1 } , c _ { 2 } = ( k _ { 2 } - 1 ) \varepsilon ^ { k _ { 2 } - 2 } . } \end{array}$ .
+
+The derivative of Equation (7) is
+
+$$
+\dot { S } = \dot { e } _ { 2 } + k _ { 1 } f _ { 1 } d i a g ( e _ { 1 } ^ { \ f _ { 1 } - 1 } ) e _ { 2 } + k _ { 2 } \dot { S } _ { a u }
+$$
+
+where $\dot { S } _ { a u } = \left[ \begin{array} { l l l } { \dot { S } _ { a u 1 } } & { \dot { S } _ { a u 2 } } & { \dot { S } _ { a u 3 } } \end{array} \right] ^ { T } .$
+
+$$
+\dot { S } _ { a u i } = \left\{ \begin{array} { c } { { f _ { 2 } e _ { 1 i } { } ^ { f _ { 2 } - 1 } e _ { 2 i } , \bar { S } _ { i } = 0 \mathrm { o r } \bar { S } _ { i } \not = 0 , | e _ { 1 i } | \geq \varepsilon } } \\ { { c _ { 1 } \dot { e } _ { 1 i } + 2 c _ { 2 } s i g n ( e _ { 1 i } ) e _ { 2 i } { } ^ { 2 } , \mathrm { o t h e r } } } \end{array} \right.
+$$
+
+Remark $1 . \ c _ { 1 }$ and $c _ { 2 }$ are chosen to ensure that $S _ { a u i }$ and its derivative are continuous.
+
+Assumption 1. The perturbation $\tau _ { d }$ is a bounded function that satisfies the following conditions:
+
+$$
+\| \tau _ { d } \| \le R
+$$
+
+where $R$ represents the upper limit of the disturbance.
+
+The design controller is
+
+$$
+\tau = \tau _ { e q } + \tau _ { s w }
+$$
+
+where $\tau _ { e q }$ is the equivalent control rate, $\tau _ { s w }$ is the switching control rate.
+
+$\tau _ { e q }$ and $\tau _ { s w }$ are respectively expressed as:
+
+$$
+\begin{array} { l } { { \tau _ { e q } ~ = ~ M _ { 0 } T \dot { \eta } + M _ { 0 } \ddot { \eta } _ { d } } } \\ { { \qquad - k _ { 1 } f _ { 1 } M _ { 0 } d i a g ( e _ { 1 } { } ^ { f _ { 1 } - 1 } ) e _ { 2 } - k _ { 2 } M _ { 0 } \dot { S } _ { a u } } } \\ { { \tau _ { s w } ~ = ~ - M _ { 0 } ( c _ { 3 } S + c _ { 4 } s i g n ^ { \rho } ( S ) - c _ { 5 } s i g n ( S ) } } \end{array}
+$$
+
+where $0 < \rho < 1$ , $c _ { 3 } > 0$ , $c _ { 4 } > 0$ , $c _ { 5 } > R$ .
+
+The following analysis shows the tracking error $e _ { 1 } ( t )$ decreases to zero in a finite time.
+
+Theorem 1: Considering the unmanned surface vehicle model(4), Select a non-singular fast TSM surface (7), SMC is (10),

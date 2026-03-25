@@ -1,0 +1,21 @@
+# II. DYNAMIC MODE OF UNMANNED SURFACE VEHICLE
+
+Two coordinate systems are commonly used to describe a vehicle’s motion at sea level: inertial coordinate system and vehicle coordinate system. Vehicles generally have six degrees of freedom when moving at sea, which are pitch, roll, heave, pitch, roll and yaw. For the motion problem of surface vehicles, pitch, roll and heave can be ignored, and only the other three degrees of freedom, namely the horizontal motion, can be studied. In this context, the mathematical model of unmanned surface vehicle motion and dynamics can be presented as follows:
+
+$$
+\left\{ \begin{array} { c } { \dot { \eta } = J v } \\ { M \dot { v } + C v + D v = \tau + \tau _ { w } } \end{array} \right.
+$$
+
+Namely,
+
+$$
+\left[ \begin{array} { c } { \dot { x } } \\ { \dot { y } } \\ { \dot { \psi } } \end{array} \right] = \left[ \begin{array} { c c c } { \cos ( \psi ) } & { - \sin ( \psi ) } & { 0 } \\ { \sin ( \psi ) } & { \cos ( \psi ) } & { 0 } \\ { 0 } & { 0 } & { 1 } \end{array} \right] \left[ \begin{array} { c } { u } \\ { v } \\ { r } \end{array} \right] ,
+$$
+
+and
+
+$$
+\begin{array} { r l } & { \begin{array} { r } { M = \left[ \begin{array} { c c c } { m _ { 1 1 } } & { 0 } & { 0 } \\ { 0 } & { m _ { 2 2 } } & { 0 } \\ { 0 } & { 0 } & { m _ { 3 3 } } \end{array} \right] , } \end{array} } \\ & { \begin{array} { r } { C + D = \left[ \begin{array} { c c c } { D _ { 1 1 } } & { 0 } & { - m _ { 2 2 } v } \\ { 0 } & { D _ { 2 2 } } & { m _ { 1 1 } u } \\ { m _ { 2 2 } v } & { - m _ { 1 1 } u } & { D _ { 3 3 } } \end{array} \right] , } \end{array} } \\ & { \begin{array} { r } { \tau + \tau _ { w } = \left[ \begin{array} { c c c } { \tau _ { u } + \tau _ { w u } } & & \\ { \tau _ { u v } } & \\ { \tau _ { r } + \tau _ { w r } } \end{array} \right] } \end{array} } \end{array}
+$$
+
+where $( x , y )$ is the coordinate shipboard coordinate system (CS) in global CS, $\psi$ is the bow angle of unmanned craft, the angle between the direction of the combined velocity and the axis of the shipboard CS is called the drift angle, and its components are respectively $u$ and $v , r$ is the heading angular velocity, $\eta$ is the coordinate of the origin shipboard

@@ -1,0 +1,12 @@
+king error, and exhibits a faster convergence rate as highlighted in the enlarged local graph. Once the tracking is stable, the error is significantly reduced compared to that under the NDO control scheme.
+
+Fig. 5 illustrates the interference estimation error of INDO. The adaptive rate, when appropriately parameterized, demonstrates strong capabilities for estimating and compensating for the upper bound of disturbance observation errors. Fig. 6 compares the UED under two sea conditions with the disturbance observations obtained under each control scheme, demonstrating that the INDO-FTPPC scheme effectively estimates and precisely compensates for UED across varying sea conditions, with enhanced accuracy and without drift errors.
+
+![](images/211170af789bea67593967e13d0b25a1a6d9223fbe0d851593d3cbc6082b8725.jpg)
+Fig. 3: System control input
+
+![](images/bcd8bcdf86120225cda868d9b7b21edd6023f291e7113d3b3429b8751ce8ff6e.jpg)
+Fig. 4: Output tracking errors of vessels
+
+![](images/a72edba5a746400154402dcb431445b8be8ba2ec86e66f94ad660c319c36ad02.jpg)
+Fig. 5: INDO error and upper bound estimation

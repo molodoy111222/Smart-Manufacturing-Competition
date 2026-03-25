@@ -1,0 +1,7 @@
+# Backstepping Sliding Mode Control of Underactuated Unmanned Surface Vehicle Based on Finite Time Observer
+
+Jianniang Qiu1, Yanjuan Wu1\* , Qing $L i ^ { 1 }$ Tianjin Key Laboratory for Control Theory & Applications in Complicated Systems Tianjin Key Laboratory of New Energy Power Conversion, Transmission and Intelligent Control Tianjin University of Technology Binshui Xidao 391, Tianjin, China Wuyanjuan12 $@$ 126.com \*Corresponding author
+
+Abstract - Addressing the challenge of the unmanned ship's susceptibility to external environmental disturbances and the impact of model parameter uncertainty on its control system is paramount. Herein, leveraging the motion characteristics of the unmanned vessel, we establish both its kinematic and dynamic models for a three-degree-of-freedom underactuated system. A finite-time observer-based backstepping sliding mode control approach is crafted to anticipate model uncertainties and environmental perturbations. Incorporating the LOS (line-ofsight) guidance law into the controller design aims to mitigate controller input chatter and enhance convergence speed and tracking precision. Furthermore, a first-order filter signal is employed as a substitute for the virtual control law, thereby circumventing differential explosions triggered by its derivative. Validation of the control algorithm's feasibility and practicality is achieved through rigorous simulation experiments.
+
+Index Terms - Underactuated unmanned vehicle;Finite time observer; Controller design; LOS line of sight guidance law; Virtual control law.

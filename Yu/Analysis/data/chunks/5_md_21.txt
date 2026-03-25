@@ -1,0 +1,12 @@
+# 4.2 Simulation comparative analysis
+
+The simulation results are presented in Fig. 2 to Fig. 6 illustrates the actual MSV trajectories under two simulated sea conditions, comparing the reference trajectory with two control strategies. It is noticeable that both strategies enable the MSV to track the preset reference trajectory after a brief initial turn. This is because the initial position of the reference trajectory differs from that of the actual trajectory at certain times.
+
+The blue line indicates the preset reference trajectory, with the purple dotted line and green dashed line depicting the NDO-FTPPC scheme using traditional disturbance observers for Disturbance Cases One and Two, respectively. The yellow dotted line and red dashed line show the tracking curves for the improved disturbance observer INDO-FTPPC under various sea conditions. Three distinct observations can be made from the enlarged views: first, the INDO control strategy outperforms the NDO control scheme at sharp turns; second, the INDO curve exhibits superior tracking capabilities where the expected trajectory curvature is relatively gradual; third, under Disturbance Case One, the tracking performance is superior to that of Disturbance Case Two, but the INDO control scheme’s performance is not as good as that of the NDO control scheme, indicating that INDO possesses improved self-regulation and disturbance estimation capabilities.
+
+![](images/d3383849ca4a7d6348642b3c77d092077f7b6c175fda84193040dd72796ba7e7.jpg)
+Fig. 2: Actual and reference trajectories
+
+Fig. 3 shows the system control input. Fig. 4 illustrates the output tracking error curves for both control schemes, with the blue solid line indicating the symmetric time-varying constraint boundary. It is evident that the FTPPC control scheme, developed using INDO, successfully meets symmetric time-varying constraints on the ship’s output tracking error, and exhibits a faster convergence rate as highlighted in the enlarged local graph. Once the tracking is stable, the error is significantly reduced compared to that under the NDO control scheme.
+
+Fig. 5 illustrates the interference estimation error of INDO. The adaptive rate, when appropr

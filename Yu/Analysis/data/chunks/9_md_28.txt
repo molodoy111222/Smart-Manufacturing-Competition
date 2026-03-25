@@ -1,0 +1,17 @@
+ntegrating (37) from $\begin{array} { r c l } { t } & { = } & { T _ { x , 1 , i } } \end{array}$ to $\begin{array} { r l r } { t } & { { } = } & { T _ { x , i } } \end{array}$ with $V _ { e x , i } ( e _ { x , i } ( T _ { x , i } ) ) = 0$ , we have
+
+$$
+T _ { x , i } \leq \frac { 2 p _ { 2 } } { \hbar _ { 2 , i } ( p _ { 2 } - p _ { 1 } ) } + T _ { x 1 , i }
+$$
+
+where $\hbar _ { 2 , i } = \mu _ { 1 , i } ^ { \frac { 1 } { p _ { 2 } } } 2 ^ { \frac { p _ { 1 } + p _ { 2 } } { 2 p _ { 2 } } }$
+
+For $e _ { x , i } ~ \leq ~ 1$ , $V _ { e x , i }$ converges to zero within $T _ { x , i } ~ \leq$ $\displaystyle \frac { 2 p _ { 2 } } { \hbar _ { 2 , i } ( p _ { 2 } - p _ { 1 } ) }$ .
+
+Thus, it is concluded that $e _ { x , i }$ converges to zero within $\begin{array} { r } { T _ { x , i } \leq \frac { 2 p _ { 2 } } { \hbar { 2 } , i \left( p _ { 2 } - p _ { 1 } \right) } + \frac { 2 p _ { 2 } } { \hbar _ { 1 , i } \left( p _ { 3 } - p _ { 2 } \right) } } \end{array}$ .
+
+Similarly, it is concluded that $e _ { y , i }$ and $e _ { z , i }$ also converge to zero within $T _ { e , i } = T _ { x , i }$ .
+
+The above analysis can be summarized as the following theorem.
+
+Theorem 3: For the multiple ASVs described by (3) subject to model uncertainties and unknown ocean environment disturbances under Assumptions 1-3, if the distributed FxTNTSM time-varying formation control law (30) is designed based on the DFxTEO (6)-(7), the FxTISMDO (18) and the FxTNTSM surface (28), then the multiple ASVs can move in the desired formation pattern, and the formation error vector (23) can converge to the origin within a fixed settling time.

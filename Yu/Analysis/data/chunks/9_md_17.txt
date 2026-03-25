@@ -1,0 +1,20 @@
+# B. DESIGN OF THE FXTISMDO
+
+For the purpose of estimating the compound disturbance vector $F _ { i }$ , an FxTISMDO is designed
+
+$$
+\left\{ \begin{array} { l l } { \varepsilon _ { o , i } = \eta _ { 2 , i } - q _ { i } } \\ { \bar { s } _ { o , i } = \varepsilon _ { o , i } + \displaystyle \int _ { 0 } ^ { t } [ c _ { 1 , i } \mathrm { s i g } ^ { p } ( \varepsilon _ { o , i } ( s ) ) + c _ { 2 , i } \mathrm { s i g } ^ { q } ( \varepsilon _ { o , i } ( s ) ) ] \mathrm { d } s } \\ { \dot { q } _ { i } = J _ { i } ( \psi _ { i } ) M _ { 0 , i } ^ { - 1 } \tau _ { i } + \hat { F } _ { i } } \\ { \hat { F } _ { i } = c _ { 1 , i } \mathrm { s i g } ^ { p } ( \varepsilon _ { o , i } ) + c _ { 2 , i } \mathrm { s i g } ^ { q } ( \varepsilon _ { o , i } ) + c _ { 3 , i } \mathrm { s i g } ^ { p } ( \bar { s } _ { o , i } ) } \\ { \qquad + c _ { 4 , i } \mathrm { s i g } ^ { q } ( \bar { s } _ { o , i } ) + \kappa _ { d o , i } \mathrm { s g n } ( \bar { s } _ { o , i } ) } \end{array} \right.
+$$
+
+where $\mathbf { \varepsilon } _ { \mathbf { \varepsilon } _ { o , i } } = [ \varepsilon _ { o , 1 , i } , \varepsilon _ { o , 2 , i } , \varepsilon _ { o , 3 , i } ] ^ { \mathrm { T } }$ , $\pmb q _ { i } \in \mathbb { R } ^ { 3 }$ is an auxiliary state vector of the FxTISMDO, $\overline { { s } } _ { o , i }$ is an integral sliding mode variable, $\hat { { \cal F } } _ { i } ~ = ~ [ \hat { F } _ { 1 , i } , \hat { F } _ { 2 , i } , \hat { F } _ { 3 , i } ] ^ { \mathrm { T } }$ is the estimate of the compound disturbance vector $F _ { i } , c _ { 1 , i } , c _ { 2 , i } , c _ { 3 , i } , c _ { 4 , i }$ and $\pmb { \kappa } _ { d o , i } ~ \in ~ \mathbb { R } ^ { 3 \times 3 }$ are positive definite diagonal matrixes and $\lambda _ { \operatorname* { m i n } } ( \kappa _ { d o , i } ) > \Omega _ { i }$ with $\Omega _ { i }$ being a positive constant satisfying $\| F _ { i } \| \le \Omega _ { i }$ .
+
+According to (5) and (18), the derivative of $\pmb { \varepsilon } _ { o , i }$ is
+
+$$
+\pmb { \dot { \varepsilon } } _ { o , i } = \pmb { F } _ { i } - \pmb { \hat { F } } _ { i } = \pmb { \tilde { F } } _ { i }
+$$
+
+Consider the Lyapunov function
+
+$$
+V _ { d o , i } = \frac { 1 }

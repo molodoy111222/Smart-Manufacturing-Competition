@@ -1,0 +1,3 @@
+method can drive the cooperative system to rapidly approach the desired trajectory under complex ocean disturbances, while maintaining tracking errors within a small range, thus improving operational reliability in complex marine environments.
+
+Based on the above discussion. An ITSMC approach is put forward to deal with the USV-AUV cooperative trajectory tracking problem, achieving finite-time convergence and disturbance robustness of the system.

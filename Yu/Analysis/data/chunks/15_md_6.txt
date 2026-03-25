@@ -1,0 +1,29 @@
+_ { \textit { b } }$ can be represented by the vector $ { \boldsymbol \upsilon } = \left[ {  { \boldsymbol \mu } } _ { \mathrm { ~  ~ { ~ \boldsymbol ~ \nu ~ } ~ } } \ r \right] ^ { T } \in \mathfrak { R } ^ { 3 \times 1 }$ , where $u$ and $\nu$ represent the surge and sway velocities, and $r$ denotes the yaw velocity.
+
+The general kinematic model of the USV is described by the ordinary differential equation.
+
+$$
+\begin{array} { r } { \dot { \eta } = \left[ \begin{array} { c c c } { \cos \psi } & { - \sin \psi } & { 0 } \\ { \sin \psi } & { \cos \psi } & { 0 } \\ { 0 } & { 0 } & { 1 } \end{array} \right] \left[ \begin{array} { c } { u } \\ { \nu } \\ { r } \end{array} \right] = R ( \psi ) \upsilon } \end{array}
+$$
+
+$R \left( \psi \right) \in \Re ^ { 3 \times 3 }$ represents the yaw rotation matrix and satisfies the following relationships
+
+$$
+\begin{array} { r l } & { \left\| R ( \psi ) \right\| = 1 ; R ^ { - 1 } \left( \psi \right) = R ^ { T } \left( \psi \right) ; \dot { R } \left( \psi \right) = R ( \psi ) S \left( r \right) ; } \\ & { \mathrm { w h e r e } S \left( r \right) = \left[ \begin{array} { l l l } { 0 } & { - r } & { 0 } \\ { r } & { 0 } & { 0 } \\ { 0 } & { 0 } & { 0 } \end{array} \right] . } \end{array}
+$$
+
+Considering the impact of unknown marine currents, equation (Eq. 1) is expressed in the following form:
+
+$$
+\dot { \eta } = R \left( \psi \right) \upsilon + \nu _ { _ c }
+$$
+
+In this study, the ocean currents are considered to be timevarying. As a result, the vector $\nu _ { c }$ representing these currents takes the following form: $\nu _ { c } = \left[ \nu _ { c x } \quad \nu _ { c y } \quad 0 \right] ^ { T } \in \Re ^ { 3 \times 1 }$ Where $\nu _ { c x }$ and $\nu _ { c y }$ correspond to the active components of the velocity vector of the ocean current.
+
+![](images/3f07879e71c0786ab729f0c2180ec455ea23627338c5744f988a8581a4f558e2.jpg)
+Fig. 1. The USV frames and Coordinate systems.
+
+The kinematic equation (Eq. 3) governing the motion of the USV is derived from the following system of equations:
+
+$$
+\dot { \eta } = \left[ \begin{array} { c c c } { \cos \psi } & { - \sin \psi } & { 0 } \\ { \sin \psi } & { \cos \psi } & { 0 } \\ { 0 } & { 0 }

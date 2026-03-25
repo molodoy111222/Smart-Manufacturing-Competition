@@ -1,0 +1,12 @@
+, i } , \mu _ { 2 , i }$ and $1 < p _ { 1 } < p _ { 2 } < p _ { 3 } < 2$ are positive constants.
+
+According to (24) and (25), the derivative of $s _ { i }$ is
+
+$$
+\begin{array} { r l } & { \dot { s } _ { i } = p _ { 2 } \mathrm { d i a g } ( \left| e _ { 2 , i } \right| ^ { p _ { 2 } - 1 } ) \dot { e } _ { 2 , i } + \mu _ { 1 , i } p _ { 1 } \mathrm { d i a g } ( \left| e _ { 1 , i } \right| ^ { p _ { 1 } - 1 } ) e _ { 2 , i } } \\ & { \phantom { \dot { s } _ { i } = p _ { 2 } \mathrm { d i a g } ( \left| e _ { 2 , i } \right| ^ { p _ { 2 } - 1 } ) } + \mu _ { 2 , i } p _ { 3 } \mathrm { d i a g } ( \left| e _ { 1 , i } \right| ^ { p _ { 3 } - 1 } ) e _ { 2 , i } } \\ & { \phantom { \dot { s } _ { i } = p _ { 2 } \mathrm { d i a g } ( \left| e _ { 2 , i } \right| ^ { p _ { 2 } - 1 } ) } = p _ { i } ( \psi _ { i } ) M _ { 0 , i } ^ { - 1 } \tau _ { i } + F _ { i } } \\ & { \phantom { \dot { s } _ { i } = p _ { 2 } \mathrm { d i a g } ( \left| e _ { 2 , i } \right| ^ { p _ { 2 } - 1 } ) } - \dot { \hat { \xi } } _ { 0 , i } - \ddot { \Delta } _ { i } ) + \mu _ { 1 , i } p _ { 1 } \mathrm { d i a g } ( \left| e _ { 1 , i } \right| ^ { p _ { 1 } - 1 } ) e _ { 2 , i } } \\ & { \phantom { \dot { s p a c } ( \left| e _ { 2 , i } \right| ^ { p _ { 3 } - 1 } ) \dot { e } _ { 2 , i } } + \mu _ { 2 , i } p _ { 3 } \mathrm { d i a g } ( \left| e _ { 1 , i } \right| ^ { p _ { 3 } - 1 } ) e _ { 2 , i } } \end{array}
+$$
+
+Then, the distributed FxTNTSM time-varying formation control law for the ith follower ASV is designed as
+
+$$
+\begin{array} { l } { \displaystyle \tau _ { i } = M _ { 0 , i } J _ { i } ^ { - 1 } \{ \frac { 1 } { p _ { 2 } } [ - \mu _ { 3 , i } \mathrm { s i g } ^ { p } ( s _ { i } ) - \mu _ { 4 , i } \mathrm { s i g } ^ { q } ( s _ { i } )  } \\ { \displaystyle \qquad -  \mu _ { 1 , i } p _ { 1 } \mathrm { d i a g } ( | e _ { 1 , i } | ^ { p _ { 1 } - 1 } ) \mathrm { s i g } ^ { 2 - p _ { 2 } } ( e _ { 2 , i } )  } \\ { \displaystyle \qquad -  \mu _ { 2 , i } p _ { 3 } \mathrm { d i a g } ( | e _ { 1 , i } | ^ { p _ { 3 } - 1 } ) \mathrm { s i g } ^ { 2 - p _ { 2 } } ( e _ { 2 , i } ) ] } \\ { \displaystyle \qquad - \hat { F } _ { i } + \dot { \hat { \xi } } _

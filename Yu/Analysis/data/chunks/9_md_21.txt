@@ -1,0 +1,42 @@
+# C. DESIGN OF THE DISTRIBUTED FIXED-TIME SLIDING MODE FORMATION CONTROL LAW
+
+Benefiting from the DFxTEO (6)-(7) and the FxTISMDO (18), in the following, a distributed FxTNTSM time-varying formation control law is designed for each follower ASV.
+
+The formation error vector of the ith follower ASV is defined as
+
+$$
+\pmb { e } _ { i } = \pmb { \eta } _ { 1 , i } - \pmb { \eta } _ { 0 } - \Delta _ { i }
+$$
+
+where $\Delta _ { i } \in \mathbb { R } ^ { 3 }$ is the desired time-varying relative position vector of the ith ASV and the leader.
+
+According to (4), we have
+
+$$
+\pmb { \dot { e } } _ { i } = \pmb { \eta } _ { 2 , i } - \pmb { \xi } _ { 0 } - \dot { \Delta } _ { i }
+$$
+
+Based on the analysis for DFxTEO, we know $\hat { \eta } _ { 0 , i } = \eta _ { 0 }$ and $\hat { \pmb { \xi } } _ { 0 , i } = \pmb { \xi } _ { 0 }$ for $t > T _ { D }$ . Thus, when $t > T _ { D }$ , we have
+
+$$
+\begin{array} { r } { e _ { i } = \pmb { \eta } _ { 1 , i } - \hat { \pmb { \eta } } _ { 0 , i } - \Delta _ { i } } \\ { \dot { e } _ { i } = \pmb { \eta } _ { 2 , i } - \hat { \pmb { \xi } } _ { 0 , i } - \dot { \Delta } _ { i } } \end{array}
+$$
+
+According to (5), we further get
+
+$$
+\ddot { \pmb { e } } _ { i } = \pmb { J } _ { i } ( \psi _ { i } ) \pmb { M } _ { 0 , i } ^ { - 1 } \pmb { \tau } _ { i } + \pmb { F } _ { i } - \dot { \hat { \xi } } _ { 0 , i } - \ddot { \Delta } _ { i }
+$$
+
+Notate $\begin{array} { r l r } { \pmb { e } _ { 1 , i } } & { { } = } & { \pmb { e } _ { i } } \end{array}$ and $\begin{array} { l c l } { { { \bf { e } } _ { 2 , i } } } & { { = } } & { { { \bf { \dot { e } } } _ { i } } } \end{array}$ , then the following FxTNTSM surface is given
+
+$$
+s _ { i } = \mathrm { s i g } ^ { p _ { 2 } } ( e _ { 2 , i } ) + \mu _ { 1 , i } \mathrm { s i g } ^ { p _ { 1 } } ( e _ { 1 , i } ) + \mu _ { 2 , i } \mathrm { s i g } ^ { p _ { 3 } } ( e _ { 1 , i } )
+$$
+
+where $\mu _ { 1 , i } , \mu _ { 2 , i }$ and $1 < p _ { 1 } < p _ { 2 } < p _ { 3 } < 2$ are positive constants.
+
+According to (24) and (25), the derivative of $s _ { i }$ is
+
+$$
+\begin{array} { r l } & { \dot { s } _ { i } = p _ { 2 } \mathrm { d i a g } ( \left| e _ { 2 , i } \right| ^ { p _ { 2 } - 1 } ) \dot {

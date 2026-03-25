@@ -1,0 +1,3 @@
+# II. PROBLEM FORMULATION
+
+The multi-USV assembly process requires single USVs to be able to navigate autonomously and avoid dynamic and static obstacles in the environment at all times while meeting inter-USV collision avoidance. In this paper, the problem is divided into two sub-problems: single-USV local path planning and multi-USV assembly.

@@ -1,0 +1,24 @@
+^ { * T } \boldsymbol { S } _ { C } \left( \boldsymbol { X } \right) + \boldsymbol { e } _ { N , C } ,
+$$
+
+Given (33), the evolution of $\tilde { W } _ { C }$ satisfies
+
+$$
+\begin{array} { r l } { \dot { \tilde { W } } _ { C } = } & { - \displaystyle \frac { \frac { \partial \varepsilon _ { C } } { \partial \tilde { W } _ { C } } } { 1 + \| \frac { \partial \varepsilon _ { C } } { \partial \tilde { W } _ { C } } \| ^ { 2 } } \times \left[ \kappa _ { C , 1 } \left( \tilde { W } _ { C } ^ { \mathrm { T } } \frac { \partial \varepsilon _ { C } } { \partial \hat { W } _ { C } } - e _ { H J B } \right) \right. } \\ & { \left. + \kappa _ { C , 2 } \mathbf { s } \mathbf { i g } ^ { \ell _ { C } } \left( \tilde { W } _ { C } ^ { \mathrm { T } } \frac { \partial \varepsilon _ { C } } { \partial \hat { W } _ { C } } - e _ { H J B } \right) \right] . } \end{array}
+$$
+
+2) Actor NN Design: The feedback admissible control action $\tau _ { E }$ is developed by using the actor NN to approximate τit on a compact subset of $\mathcal { R } ^ { 2 }$ ; that is,
+
+$$
+\tau _ { E } = W _ { A } ^ { \ast T } S _ { A } \left( X \right) + e _ { N , A } ,
+$$
+
+where $\begin{array} { r l r } { W _ { C } ^ { * } } & { { } \in } & { \mathcal { R } ^ { N _ { C } } } \end{array}$ is the optimal weight, $\begin{array} { r l } { S _ { C } } & { { } = } \end{array}$ $\left[ S _ { C , 1 } ( X ) , \bar { S _ { C , 2 } } ( X ) , \ldots , S _ { C , N _ { C } } ( X ) \right] ^ { \mathrm { \scriptscriptstyle T } }$ is the activation function ,vector, $N _ { C }$ , , . . . , ,is the number of neuron, and $e _ { N , C }$ is the critic NN approximation error.
+
+Let $\hat { W } _ { C }$ be the estimate of $W _ { C } ^ { * }$ . It follows from (24) and (27) that the approximate HJB equation is
+
+$$
+H \left( X , \tau _ { E } , \frac { \partial J } { \partial X } \right) = \hat { W } _ { C } ^ { \mathrm { T } } \frac { \partial S _ { C } } { \partial X ^ { \mathrm { T } } } \left( F + G \tau _ { E } + \Delta \right) + \hat { \Delta } ^ { \mathrm { T } } P \hat { \Delta }
+$$
+
+where $W _ { A } ^ { * } ~ \in ~ \mathcal { R } ^ { N _ { A } \times 2 }$ is the optimal weight, $\begin{array} { r l } { S _ { A } \left( X \

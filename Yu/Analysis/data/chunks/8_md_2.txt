@@ -1,0 +1,11 @@
+# I. INTRODUCTION
+
+In recent years, with the continuous development of informatization and intelligence, air-water-ground systems are being gradually integrated [1]. The cooperative system is composed by an UAV, UGV and USV. As the communication relay between the USV and the UGV, the UAV can ensure the communication quality of the entire air-water-ground inspection platform [2]. Additionally, due to its flight characteristics, the UAV provides the USV and UGV with a broad field of view [3] and can perceive complex conditions in advance [4]. With advancements in control theory, various control methods have been employed to achieve accurate trajectory tracking and attitude disturbance rejection, including backstepping control [5], model predictive control (MPC) [6], sliding mode control (SMC) [7], and active disturbance rejection control (ADRC) [8]. To provide an open field of view for the UGV and USV in
+
+![](images/051752b43e86b6a6d428389b0f6a8d21ff5ca1fbd8dc2a90eaf9b2007ab6e72b.jpg)
+Fig. 1: Structure of the sliding-steering wheeled robot
+
+The structure of the sliding-steering wheeled robot is shown in Figure 1, where $X _ { g } , Y _ { g } , O$ represents the global coordinate system, and $x _ { g } , y _ { g } , o$ denotes the vehicle body coordinate system. Assuming that the UGV moves in a plane, the linear velocity in the vehicle body coordinate system is given as $\boldsymbol { v } _ { g } = [ v _ { x g } , v _ { y g } , 0 ] ^ { T }$ , and the angular velocity is represented as $\boldsymbol { \omega } _ { g } = [ 0 , 0 , \omega _ { z g } ] ^ { T }$ . Define $q _ { g } = [ X _ { g } , Y _ { g } , \theta _ { g } ] ^ { T }$ as the state vector describing the UGV in the global coordinate system, where $X$ and $Y$ are the positions of the UGV, and $\theta _ { g }$ is the yaw angle of the UGV. $\dot { q } _ { g } = [ \dot { X } _ { g } , \dot { Y } _ { g } , \dot { \theta } _ { g } ] ^ { T }$ denotes the generalized velocity vector in the global coordinate system. The coordinate transformation matrix is obtained as
+
+$$
+\left[ \begin{array} { c } { \dot { X } _ { g } } \\ { \dot { Y } _ { g } } \\ { \dot { \theta } _ { g } } \end{array} \right] = \left[ \begin{arra

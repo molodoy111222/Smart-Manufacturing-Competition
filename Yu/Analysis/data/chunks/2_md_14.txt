@@ -1,0 +1,46 @@
+# 3.3 Sliding Mode Controller Design
+
+In order to design the trajectory tracking sliding mode controller, the first-order integral sliding mode surface of the forward error $e _ { u }$ and the first-order differential sliding mode surface of the lateral drift velocity $e _ { v }$ are given:
+
+$$
+S _ { u } ( t ) = e _ { u } + \lambda _ { 1 } \int _ { 0 } ^ { t } e _ { u } ( \tau ) d \tau ,
+$$
+
+$$
+\begin{array} { r } { S _ { v } ( t ) = \dot { e } _ { v } + \lambda _ { 2 } e _ { v } , } \end{array}
+$$
+
+In the formula, $\lambda _ { 1 } , \lambda _ { 2 } > 0$ is the design parameter.
+
+The traditional backstepping control method tends to produce a ”differential explosion” problem when deriving the desired velocity ${ \dot { u } } _ { d } , { \dot { v } } _ { d }$ , which leads to a sharp increase in the amount of calculation and complexity, In order to solve this problem, a dynamic surface control algorithm is introduced, the new state vector $D = [ D _ { 1 } \mathrm { ~  ~ \Gamma ~ } \bar { D _ { 2 } } ] ^ { T } \in R ^ { 3 }$ is the output of the first-order low-pass filter of $\dot { d } = \left[ u _ { d } \quad v _ { d } \right] ^ { T }$ whose mathematical expression is :
+
+$$
+T \dot { \cal D } + { \cal D } = d , { \cal D } ( 0 ) = d ( 0 ) ,
+$$
+
+where $\mathrm { T }$ is the filter time constant, which can be obtained from the above formula:
+
+$$
+{ \dot { D } } = { \frac { ( d - D ) } { T } }
+$$
+
+Define system filter tracking error vector $\boldsymbol { y } \in R ^ { 3 }$
+
+$$
+\pmb { y } = \pmb { D } - \pmb { d }
+$$
+
+combined (4) and (8), The time derivative of the sliding surface (18)(19) is:
+
+$$
+\dot { S } _ { u } = \frac { m _ { 2 2 } } { m _ { 1 1 } } v r - \frac { d _ { 1 1 } } { m _ { 1 1 } } u + \frac { \tau _ { u } + \tau _ { w u } + \Delta u } { m _ { 1 1 } } - \dot { D } _ { 1 } + \lambda _ { 1 } e _ { u }
+$$
+
+$$
+\begin{array} { r l } { \dot { S } _ { v } = \ddot { v } - \ddot { v } _ { d } + \lambda _ { 2 } ( \dot { v } - \dot { v } _ { d } ) } & { { } } \\ { = \ddot { v } - F + u _ { d } \dot { r } + \lambda _ { 2 } ( \dot { v } - \dot { D } _ { 2 } ) } & { { } } \end{array}
+$$
+
+where the following definitions are made
+
+$$
+\begin{array} { l } { { \displays

@@ -1,0 +1,13 @@
+} { m _ { a } } } \\ { \ddot { y } _ { a } = ( \cos ( \varphi ) \mathrm { s i n } ( \theta ) \mathrm { s i n } ( \psi ) - \mathrm { s i n } ( \varphi ) \mathrm { c o s } ( \psi ) ) \frac { U _ { 1 } } { m _ { a } } } \\ { \ddot { z } _ { a } = ( \cos ( \varphi ) \mathrm { c o s } ( \theta ) ) \frac { U _ { 1 } } { m _ { a } } - g } \\ { \ddot { \varphi } _ { a } = ( q r ( I _ { y } - I _ { z } ) + U _ { 2 } ) / I _ { x } } \\ { \ddot { \theta } _ { a } = ( p r ( I _ { z } - I _ { x } ) + U _ { 3 } ) / I _ { y } } \\ { \ddot { \psi } _ { a } = ( p q ( I _ { x } - I _ { y } ) + U _ { 4 } ) / I _ { z } } \end{array} \right.
+$$
+
+where $p , q , r$ are the angular velocities of rotation of the quadrotor UAV around the axes $x , y$ and $z$ of the global coordinate system, $I _ { x } x , I _ { y } y , I _ { z } z$ are the moment of inertia of the quadrotor UAV rotating around the axes, $m _ { a }$ denotes the mass of the UAV, $g$ is the acceleration of gravity, $U _ { 1 } , U _ { 2 } , U _ { 3 } , U _ { 4 }$ are the control quantities
+
+$$
+\left[ \begin{array} { c } { { U _ { 1 } } } \\ { { U _ { 2 } } } \\ { { U _ { 3 } } } \\ { { U _ { 4 } } } \end{array} \right] = \left[ \begin{array} { c } { { F _ { 1 } + F _ { 2 } + F _ { 3 } + F _ { 4 } } } \\ { { M _ { 4 } - M _ { 2 } } } \\ { { M _ { 3 } - M _ { 1 } } } \\ { { M _ { 1 } - M _ { 2 } + M _ { 3 } - M _ { 4 } } } \end{array} \right]
+$$
+
+where $F$ is the lift force provided by the motor and propeller, and $M$ is the motor lift torque. Introducing the gust interference $d$ , simplify the model so that the UAV arms are of equal length and symmetrically distributed, then $I _ { x } x = I _ { y } y$ . Neglecting the effect of gusts on height, the simplified dynamics model are as follows
+
+$$
+\left\{ \begin{array} { l l } { \ddot { x } _ { a } = ( \cos ( \varphi ) \mathrm { s i n } ( \theta ) \mathrm { c o s } ( \psi ) + \mathrm { s i n } ( \varphi ) \mathrm { s i n } ( \psi ) ) \frac { U _ { 1 } } { m _ { a } } + \frac { d _ { x } } { m _ { a } } } \\ { \ddot { y } _ { a } = ( \cos ( \varphi ) \mathrm { s i n } ( \theta ) \mathrm { s i n } ( \psi ) - \mathrm { s i n } ( \varphi ) \mathrm { c o s } ( \psi ) ) \frac { U _ {

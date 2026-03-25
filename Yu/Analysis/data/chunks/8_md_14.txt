@@ -1,0 +1,29 @@
+$L _ { 1 }$ is expressed as
+
+$$
+\dot { L } _ { 1 } = \left\{ \begin{array} { l l } { \omega _ { 1 } \sqrt { \frac { l _ { 1 } } { 2 } } \mathrm { s i g n } ( | \hat { e } _ { x 1 } | - \eta ) , } & { L _ { x 1 } > L _ { x m } } \\ { \mu , } & { L _ { x 1 } \leq L _ { x m } } \end{array} \right.
+$$
+
+let $L _ { 2 } \ = \ 2 \varepsilon \dot { L } _ { 1 }$ , where $\omega _ { 1 } , l _ { 1 } , \eta , \varepsilon , \mu$ are adjustable positive parameters. Let $\hat { e } _ { x 1 } = z _ { x 2 } - d _ { x }$ , $\hat { e } _ { x 2 }$ denotes the estimation
+
+error of $d _ { x }$ , the observation error system is obtained
+
+$$
+\left\{ \begin{array} { l } { \dot { \hat { e } } _ { x 1 } = \hat { e } _ { x 2 } - L _ { 1 } \left| \hat { e } _ { x 1 } \right| ^ { \frac { 1 } { 2 } } \mathrm { s i g n } ( \hat { e } _ { x 1 } ) } \\ { \dot { \hat { e } } _ { x 2 } = - h - \frac { 1 } { 2 } L _ { 2 } \mathrm { t a n h } ( \beta \hat { e } _ { x 1 } ) } \end{array} \right.
+$$
+
+Lemma 1. The estimation error system is stable for any initial estimation error if the following inequality holds
+
+$$
+L _ { 1 } > \frac { \varepsilon ( 1 + 2 \sigma _ { 2 } ) } { \vartheta } + \frac { \vartheta - \sigma _ { 2 } + 4 \varepsilon ^ { 2 } } { 4 \varepsilon \vartheta }
+$$
+
+where $\vartheta$ and $\sigma _ { 2 }$ are any positive number and satisfy the inequality $t > t _ { f }$ , $| \hat { e } _ { 1 } | \le \mu$
+
+Adaptive gains $L _ { 1 } , L _ { 2 }$ satisfy the following inequality
+
+$$
+\left\{ \begin{array} { l l } { L _ { 1 } \leq L _ { m } + \omega _ { 1 } t _ { f } \sqrt { \frac { l _ { 1 } } { 2 } } } \\ { L _ { 2 } \leq 2 \varepsilon ( L _ { m } + \omega _ { 1 } t _ { f } \sqrt { \frac { l _ { 1 } } { 2 } } ) } \end{array} \right.
+$$
+
+Let $\gamma _ { 1 } = | \hat { e } _ { x 1 } | ^ { \frac { 1 } { 2 } } \operatorname { s i g n } ( \hat { e } _ { x 1 } )$ , $\gamma _ { 2 } = \hat { e } _ { x 2 }$ , it can be concluded that $\hat { e } _ { x 1 } , \hat { e } _ { x 2 }$ converge in finite time if in finite time $\gamma _ { 1 } , \gamma _ { 2 }$ , and there are equations $\left| \gamma _ { 1 } \right| ^ { 2 } = \left| \hat { e } _ { x 1 } \right|$ , $\mathrm { s i g n } ( \gamma _ { 1 } ) =

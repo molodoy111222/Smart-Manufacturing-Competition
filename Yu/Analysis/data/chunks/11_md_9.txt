@@ -1,0 +1,28 @@
+# III. DESIGN OF DISTRIBUTED CONTAINMENT CONTROL SYSTEM FOR MULTIPLE USVS
+
+A. Design of Distributed containment Virtual Control Law
+
+![](images/b9b0496a63229090f444d65ad33892eb53bc8773c6b162c84e438f2970b9fe85.jpg)
+Fig. 1. The Diagram of Multi-USVs Containment Control Guided by Multivirtual Leaders
+
+In this section, the cooperative containment position error is initially defined. Subsequently, a distributed virtual control law is devised in accordance with the cooperative containment error, thereby enabling the follower vehicles to track the corresponding desired target point and ultimately fulfill the objective of containment control. Definition of the Cooperative containment Position Error:
+
+$$
+e _ { c i 1 } = \bar { \pmb { R } } _ { i } ^ { T } \left( \psi _ { i } \right) \left[ \sum _ { j = 1 } ^ { M } a _ { i j } \left( \bar { \eta } _ { i } - \bar { \eta } _ { j } \right) + \sum _ { l = M + 1 } ^ { N } a _ { i l } \left( \bar { \eta } _ { i } - \bar { \eta } _ { l } \right) \right]
+$$
+
+where $e _ { c i 1 }$ represents the cooperative containment position error of the $i$ -th follower vehicle in the body - fixed coordinate system, which consists of two parts: the position error with the adjacent follower vehicles and the position error with the virtual leader ships.
+
+Taking the derivative of $e _ { c i 1 }$ with respect to time, we get:
+
+$$
+\begin{array} { c } { { \displaystyle { { \dot { e } } } _ { c i 1 } = - S ( r _ { i } ) { e } _ { c i 1 } + \sum _ { j = 1 } ^ { N } a _ { i j } \left[ { u } _ { i } \right] } } \\ { { - { \bar { \pmb { R } } } _ { i } ^ { T } ( \psi _ { i } ) \left( \sum _ { j = 1 } ^ { M } a _ { i j } { \bar { \eta } } _ { j } + \sum _ { l = M + 1 } ^ { N } a _ { i l } { \bar { \eta } } _ { l } \right) } } \end{array}
+$$
+
+Since virtual control laws cannot be designed in the v - direction to stabilize $e _ { c _ { 1 } }$ , an auxiliary variable $\sigma$ is introduced to solve the under - actuated problem at the kinematic level. After introducing $\sigma$ , the coordinated position error is re - defined as:
+
+$$
+e _ { c i 2 } = e _ { c i 1 } + \left[ \sigma \right]
+$$
+
+Similarly, the derivative of $e _ { c i 2 }$ with respect to time is o

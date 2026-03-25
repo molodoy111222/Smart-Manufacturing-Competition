@@ -1,0 +1,23 @@
+# 2.2 Preliminary knowledge
+
+Lemma 1 [12] For any real number $\vartheta _ { I } > 0 , \vartheta _ { 2 } > 0 , 0 <$ $\gamma < 1$ , assuming that there is a positive definite function $V \left( x \right)$ satisfied $\dot { V } ( x ) + \vartheta _ { I } V ( x ) + \vartheta _ { 2 } V ^ { \gamma } ( x ) \leq 0$ , then the stable time can be estimated by T ≤ 1ϑ (1 γ) $\begin{array} { r } { T \le \frac { I } { \vartheta _ { I } ( I - \gamma ) } \ln \frac { \vartheta _ { I } V ^ { 1 - \gamma } ( x ) + \vartheta _ { 2 } } { \vartheta _ { 2 } } } \end{array}$ .
+
+Lemma 2 [13] The error performance function can be expressed in the following form:
+
+$$
+F = \{ ( t , e _ { i } ) | - \delta _ { \operatorname* { m i n } } \varpi _ { i } ( t ) < e _ { i } ( t ) < \delta _ { \operatorname* { m a x } } \varpi _ { i } ( t ) \}
+$$
+
+where, $i = ( 1 , 2 , 3 )$ , $x _ { 1 }$ is the trajectory tracking error, $\lambda _ { 1 }$ is one of the auxiliary vectors of auxiliary system.
+
+$$
+x _ { 1 } = \eta - \eta _ { d } - \lambda _ { 1 }
+$$
+
+The expression of conventional performance function is:
+
+$$
+\varpi ( t ) = ( \varpi _ { 0 } - \varpi _ { \infty } ) e ^ { - k _ { i } t } + \varpi _ { \infty }
+$$
+
+In this way, the corresponding constraints on the transient and steady-state performance of trajectory tracking errors can be simultaneously achieved.

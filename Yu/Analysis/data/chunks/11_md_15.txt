@@ -1,0 +1,26 @@
+{ 2 } } \\ & { \quad - \left. E \right. ^ { { w _ { f } } + 1 } - K _ { f 4 } \left. E \right. ^ { { r _ { f } } + 1 } } \\ & { \quad \le C _ { 3 } V _ { 2 } ^ { \frac { { w _ { f } } + 1 } { 2 } } - C _ { 4 } V _ { 2 } ^ { \frac { { r _ { f } } + 1 } { 2 } } } \end{array}
+$$
+
+where $0 ~ < ~ ( w _ { f } ~ + ~ 1 ) / 2 ~ < ~ 1$ , $( r _ { f } \ + \ 1 ) / 2 > 1 , C _ { 3 } =$ $2 ^ { ( w _ { f } + 1 ) / 2 } K _ { f 3 }$ , $\bar { C } _ { 4 } \ = \ 2 ^ { ( r _ { f } + 1 ) / 2 } K _ { f 4 }$ . According to Lemma 2, the FTDO designed in this paper is fixed - time convergent, and the convergence time $T _ { 1 }$ satisfies the following inequality:
+
+$$
+T _ { f } \le - \frac { 2 } { C _ { 3 } ( w _ { f } - 1 ) } + \frac { 2 } { C _ { 4 } ( r _ { f } - 1 ) }
+$$
+
+Construct the following Lyapunov function:
+
+$$
+V _ { 3 } = \frac { 1 } { 2 } \sum _ { i = 1 } ^ { M } e _ { v _ { i } } ^ { T } e _ { v _ { i } }
+$$
+
+Taking the derivative of both sides of the above equation with respect to time and according to Lemma 3 and Lemma 4, we obtain expressions similar to those in the proof of equation (27). Therefore, the detailed derivation process will not be repeated here.We can directly conclude that the coordinated containment position error $e _ { v _ { i } }$ converges to zero within a fixed time $T _ { e _ { v } }$ , and the convergence time $T _ { e _ { v } }$ satisfies the following inequality:
+
+$$
+T _ { e { v } } \le - \frac { 2 } { C _ { 5 } ( w _ { v } - 1 ) } + \frac { 2 } { C _ { 6 } ( r _ { v } - 1 ) }
+$$
+
+$$
+\begin{array} { r l r l r l } & { \mathrm { w h e r e } } & { C _ { 5 } } & { = } & { 2 ^ { ( w _ { v } + 1 ) / 2 } \lambda _ { \mathrm { m i n } } ( K _ { v 1 } ) , \quad C _ { 6 } } & & { = } \\ & { M ( 2 / M ) ^ { ( r _ { v } + 1 ) / 2 } \lambda _ { \mathrm { m i n } } ( K _ { v 2 } ) . } \end{array}
+$$
+
+In the multi - unmanned - surface - vehicle (USV) containment control system with the controlled objects (7) and (8), by designing the distributed containment virtual control law, the finite - time disturbance observer (FTDO) and the auxiliary saturation system, a fixed - time controller is designed. All the tracking errors in the entire closed - loop system can b

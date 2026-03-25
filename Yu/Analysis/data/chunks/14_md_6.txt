@@ -1,0 +1,11 @@
+ptotic convergence. Faster convergence is desirable, as it can further reduce control energy consumption and enhance real-time performance. However, compared to the extensive focus on ensuring excitation conditions, comparatively less research has addressed the convergence speed problem. This reveals a significant gap in the current literature and highlights the need for more effective and efficient ADP frameworks.
+
+Given the theoretical importance and the practical need, this paper proposes a novel near-optimal path-following control algorithm for uncertain ASVs with a rapid learning capability. The key contributions of this work are as follows.
+
+1) This article presents a novel cross-track-error-dependent VF guidance logic designed within the Frenet-Serret frame. It enables the ASV to converge smoothly to a parameterized curved path, a capability that most existing VF guidance techniques cannot achieve (see [35], [36] for reference). The proposed VF guidance law is applicable not only to ASVs, but also to other unmanned systems, such as airships [35] and quadrotors [32].
+
+2) This article explores the use of ADP for energy optimization, aiming to maximize the navigation duration of the ASV. Specifically, it proposes a learning policy for the critic and actor neural networks (NNs) that incorporates a terminal attractor. This design enables the feedback control signal to converge to its approximate optimal value within a finite time, which remains a challenge for most existing ADP algorithms (see [27], [29], [30], [31], [32], [33], [34] for reference).
+
+3) To address the adverse effects of external disturbances and model inaccuracies commonly encountered in ASVs, this work introduces a novel FTUO. The proposed FTUO achieves high real-time performance and accuracy in disturbance and uncertainty reconstruction and compensation, while also eliminating undesirable behaviors such as system chattering and observer peaking (see [25] for reference).
+
+The rest of this paper is organized as follows. Section II gives the ASV model and the path-following error system. Section III develops a continuouslyA di ˆ fferentiable VF guidance module. Section IV describes the uncertai

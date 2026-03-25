@@ -1,0 +1,5 @@
+arctan 2 $\mathbf { \sigma } _ { : } \left[ \mathrm { d } y _ { D } ( s ) / \mathrm { d } s , \mathrm { d } x _ { D } ( s ) / \mathrm { d } s \right] \mathbf { \boldsymbol { \mathscr { s } } } / \mathrm { d } s$ is the rate ξ / ,of change of the path’s curvature.
+
+Now, this work provides a standard assumption.
+
+Assumption 1: [35], [36] The term $\boldsymbol { \eta _ { D } } = \bar { \left[ x _ { D } ( s ) , y _ { D } ( s ) \right] ^ { \mathrm { T } } }$ is η ,a twice differentiable vector function of the path parameter $s$ , whose first and second derivatives are bounded. Furthermore, $\eta _ { D }$ describes a regular curve; that is, it satisfies the condition $\dot { \sqrt { ( \mathrm { d } y _ { D } ( s ) / \mathrm { d } s ) ^ { 2 } + \left( \mathrm { d } x _ { D } ( s ) / \mathrm { d } s \right) ^ { 2 } } } \neq 0 .$

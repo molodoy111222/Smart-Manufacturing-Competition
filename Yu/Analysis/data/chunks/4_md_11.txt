@@ -1,0 +1,53 @@
+# C. Controller design
+
+To streamline the controller design process, the kinematics formula pertaining to the USV is reformulated as follows:
+
+$$
+\dot { p } = R z
+$$
+
+$$
+\begin{array} { r } { R = \left[ \begin{array} { l l } { \cos ( \psi ) } & { - \sin ( \psi ) } \\ { \sin ( \psi ) } & { \cos ( \psi ) } \end{array} \right] , p = \left[ x , y \right] ^ { T } , } \end{array}
+$$
+
+$$
+z = \left[ u , \nu \right] ^ { T } .
+$$
+
+Step 1: define the error function as:
+
+$$
+p _ { e } = \left[ p _ { e 1 } , p _ { e 2 } \right] ^ { T } = R ^ { T } ( p - p _ { 0 } )
+$$
+
+To ensure stability in the position error, the virtual input for formula (15) is chosen as $\beta = \left[ \beta _ { 1 } , \beta _ { 2 } \right] ^ { T }$ ， subsequently allowing the establishment of the kinematics control law $\beta$ as follows:
+
+$$
+\beta = - K _ { 1 } p _ { e } + R ^ { T } R _ { 0 } z _ { 0 }
+$$
+
+Where, ${ \cal K } _ { 1 } \in { \cal R } ^ { 2 \times 2 }$ is a diagonal matrix. ${ z } _ { 0 } = \big [ u _ { 0 } , \nu _ { 0 } \big ] ^ { T }$ .
+
+Step 2: define the heading error as:
+
+$$
+\psi _ { e } = \psi - \psi _ { a }
+$$
+
+Where $\psi _ { a }$ is the LOS guidance law, which is expressed as:
+
+$$
+\begin{array} { r l } & { \psi _ { a } = \psi _ { 0 } - f } \\ & { \quad = \psi _ { 0 } - ( a \tan ( \nu / u _ { 0 } ) - a \tan ( p _ { e 2 } / \Delta ) ) } \end{array}
+$$
+
+$\Delta$ indicates forward-looking distance. To enhance the system's tracking capabilities and mitigate the chattering associated with sliding mode control, one should consider refining the control strategy. The heading error is not directly defined by the expected heading angle $\psi _ { 0 }$ , but the LOS guidance law is designed.
+
+In order to stabilize the heading angle error, $\beta _ { 3 }$ is taken as the virtual angular velocity control law:
+
+$$
+\beta _ { 3 } = - k _ { 2 } \psi _ { e } + r _ { 0 } + \dot { f }
+$$
+
+Where $k _ { 2 }$ is a positive constant.
+
+Provided that the speed attains convergence to the prescribed virtual speed control law, and similarly, the angular velocity converges to the designated virtual angular velocity control law, both these virtual control laws jointly guarantee the convergence of pose error, thus

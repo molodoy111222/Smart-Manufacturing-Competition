@@ -1,0 +1,12 @@
+\sin ( \psi _ { i } - \psi _ { d i } ) \hat { \beta } _ { i } \right. } \\ { \left\{ \psi _ { d i } = \gamma _ { d i } - \arctan ( \frac { k _ { p } \hat { \gamma } _ { e i } } { \Delta } + \tan \hat { \beta } _ { i } ) \right. \qquad } \\ { \left. r _ { d i } = \dot { \psi } _ { d i } - k _ { i \nu 1 } s i g ^ { \varepsilon _ { 1 } } ( \psi _ { e i } ) - k _ { i \nu 2 } s i g ^ { \varepsilon _ { 2 } } ( \psi _ { e i } ) , \right. } \end{array}
+$$
+
+where $\nu _ { i s }$ represents the reference velocity,and $\hat { \beta } _ { i }$ is the estimated value of $\beta _ { i } \lrcorner \psi _ { e i } = \psi _ { i } - \psi _ { d i } , k _ { i 1 } , k _ { i 2 } , k _ { p } , k _ { i \psi 1 }$ ， $k _ { i \psi 2 }$ are positive constant, $0 < \varepsilon _ { \mathrm { 1 } } < 1$ ， $\varepsilon _ { 2 } > 1$
+
+To compensate for the unknown sideslip angle caused by environmental disturbances,a fixed-time sideslip angle observer is designed as follows
+
+$$
+\begin{array}{c} \begin{array} { r } { \left\{ \dot { \hat { x } } _ { e i } = U _ { i } \cos ( \psi _ { i } - \gamma _ { d i } ) - U _ { i } \sin ( \psi _ { i } - \gamma _ { d i } ) \hat { \beta } _ { i } + \dot { \gamma } _ { d i } \hat { y } _ { e i } \right.} \\ { - u _ { d i } ^ { * } \dot { \theta } - k _ { x 1 } \sin \psi ^ { m } ( \tilde { x } _ { e i } ) - k _ { x 2 } \sin ^ { n } ( \tilde { x } _ { e i } ) } \\ { \dot { \hat { y } } _ { e i } = U _ { i } \sin ( \psi _ { i } - \gamma _ { d i } ) + U _ { i } \cos ( \psi _ { i } - \gamma _ { d i } ) \hat { \beta } _ { i } - \dot { \gamma } _ { d i } \hat { x } _ { e i } } \\ { - k _ { y 1 } \sin ^ { m } ( \tilde { y } _ { e i } ) - k _ { y 2 } \sin ^ { n } ( \tilde { y } _ { e i } ) } \\ { \dot { \hat { \beta } } _ { i } = C ( U _ { i } \sin ( \psi _ { i } - \gamma _ { d i } ) \tilde { x } _ { i e } - U _ { i } \cos ( \psi _ { i } - \gamma _ { d i } ) \tilde { y } _ { e i } ) } \end{array}   \end{array}
+$$
+
+where $\tilde { x } _ { e i } = \hat { x } _ { e i } - x _ { e i } , \tilde { y } _ { e i } = \hat { y } _ { e i } - y _ { e i }$ represent the estimator error, $k _ { x 1 } \ , \ k _ { x 2 } \ , \ k _ { y 1 } \ , \ k _ { y 2 } \ , \ C$ are positive constants, $0

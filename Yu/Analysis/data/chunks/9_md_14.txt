@@ -1,0 +1,20 @@
+, that is to say, there is a constant $\bar { x } _ { 0 } > 0$ such that $\| X _ { 0 } \| ~ \le ~ \bar { x } _ { 0 }$ , then using Lemma 3, we have
+
+$$
+\begin{array} { r l } & { \dot { V } _ { D , 1 } \leq - \lambda _ { \operatorname* { m i n } } ( \kappa _ { 3 } ) 2 ^ { \frac { p + 1 } { 2 } } ( \frac { 1 } { 2 } \vartheta _ { 2 } ^ { \mathrm { T } } \vartheta _ { 2 } ) ^ { \frac { p + 1 } { 2 } } } \\ & { \qquad - \lambda _ { \operatorname* { m i n } } ( \kappa _ { 4 } ) ( 3 N ) ^ { \frac { 1 - q } { 2 } } 2 ^ { \frac { q + 1 } { 2 } } ( \frac { 1 } { 2 } \vartheta _ { 2 } ^ { \mathrm { T } } \vartheta _ { 2 } ) ^ { \frac { q + 1 } { 2 } } } \\ & { \qquad - ( \lambda _ { \operatorname* { m i n } } ( \Gamma ) - \| X _ { 0 } \| ) \| \vartheta _ { 2 } \| } \\ & { \qquad \quad \leq - \hbar _ { 1 } V _ { D , 1 } ^ { \frac { p + 1 } { 2 } } - \hbar _ { 2 } V _ { D , 1 } ^ { \frac { q + 1 } { 2 } } } \end{array}
+$$
+
+where $\hbar _ { 1 } = \lambda _ { \mathrm { m i n } } ( \pmb { \kappa } _ { 3 } ) 2 ^ { \frac { p + 1 } { 2 } }$ , $\hbar _ { 2 } = \lambda _ { \mathrm { m i n } } ( \kappa _ { 4 } ) ( 3 N ) ^ { \frac { 1 - q } { 2 } } 2 ^ { \frac { q + 1 } { 2 } }$ with $\lambda _ { \operatorname* { m i n } } ( \Gamma ) \geq \| X _ { 0 } \|$ .
+
+From Lemma 2, there exists a fixed time TD,1 = 2h¯1(1−p) $\frac { 2 } { \hbar _ { 2 } ( { \underline { { q } } } _ { - } 1 ) }$ such that $\pmb { \vartheta } _ { 2 } = 0$ for all $t \geq T _ { D , 1 }$ .
+
+Then, consider the Lyapunov function
+
+$$
+V _ { D , 2 } = \frac { 1 } { 2 } \pmb { \vartheta } _ { 1 } ^ { \mathrm { T } } \pmb { \vartheta } _ { 1 }
+$$
+
+From (10), the time derivative of (15) is
+
+$$
+\begin{array} { r l } & { \dot { V } _ { D , 2 } = \pmb { \vartheta } _ { 1 } ^ { \mathrm { T } } \dot { \pmb { \vartheta } } _ { 1 } } \\ & { \qquad = \pmb { \vartheta } _ { 1 } ^ { \mathrm { T } } ( \pmb { \vartheta } _ { 2 } - \kappa _ { 1 } \mathrm { s i g } ^ { p } ( \pmb { \vartheta } _ { 1 } ) - \kappa _ { 2 } \mathrm { s i g } ^ { q } ( \pmb { \vartheta } _ { 1 } ) ) } \\ & { \qquad = - \pmb { \vartheta } _ { 1 } ^ { \mathrm { T } } \kappa _ { 1 } \mathrm { s i g } ^ { p } ( \pmb { \vartheta } _ { 1 } ) - \pmb { \vartheta } _

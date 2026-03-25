@@ -1,0 +1,29 @@
+# 2.1 Key Lemma
+
+Lemma $\mathbf { 1 } ^ { [ 1 4 ] }$ If the positive definite function $V ( t , x )$ satisfies $\dot { V } = - a V + b$ , Where $0 \leq a < \infty , 0 < b < \infty , a$ and $b$ are both bounded constants, then
+
+$$
+V ( t , x ) \leq ( V ( t _ { 0 } ) - \frac { b } { a } ) e ^ { - a ( t - t _ { 0 } ) } + \frac { b } { a }
+$$
+
+According to the Lyapunov stability theory, all the state variables in the closed-loop system $V ( t , x )$ are consistent and ultimately bounded, And when $t \to \infty$ , $\begin{array} { r } { V ( t ) \to \frac { b } { a } } \end{array}$
+
+Lemma $\pmb { 2 } ^ { [ 1 5 ] }$ Consider the following scalar system:
+
+$$
+\dot { x } = - \beta _ { 1 } x ^ { a _ { 1 } / a _ { 2 } } - \beta _ { 2 } x ^ { b _ { 1 } / b _ { 2 } } , x ( 0 ) = x _ { 0 }
+$$
+
+In the formula, $\beta _ { 1 } , \beta _ { 2 } > 0 ; a _ { 1 } , a _ { 2 } , b _ { 1 } , b _ { 2 }$ are all positive odd numbers, and satisfy $a _ { 1 } > a _ { 2 } , b _ { 1 } < b _ { 2 }$ . Then the system (2) converges in a fixed time, and the convergence time is not affected by the initial state of the system, and its convergence time T satisfies:
+
+$$
+T < = T _ { m a x } ( x _ { 0 } ) = \frac { 1 } { \beta _ { 1 } } \cdot \frac { a _ { 2 } } { a _ { 1 } - a _ { 2 } } + \frac { 1 } { \beta _ { 2 } } \cdot \frac { b _ { 2 } } { b _ { 2 } - b _ { 1 } }
+$$
+
+Lemma $\mathbf { 3 } ^ { [ 1 6 ] }$ If there is a continuous radially bounded function $V : R ^ { n } \to R _ { + } \cup \{ 0 \}$ , This function satisfies:
+
+2) For any $x ( t )$ , the inequality $\dot { V } ( x ) ~ \leq ~ - \lambda _ { 1 } V ^ { c _ { 1 } } ( x ) ~ -$ $\lambda _ { 2 } V ^ { c _ { 2 } } ( x )$ are all established, $\lambda _ { 1 } , \lambda _ { 2 } , c _ { 1 } , c _ { 2 }$ are all positive numbers and $0 < c _ { 1 } < 1 , c _ { 2 } > 1$ , Then the system converges in a fixed time, and its convergence time $\mathrm { T }$ satisfies:
+
+$$
+T < = T _ { m a x } = \frac { 1 } { \lambda _ { 1 } ( 1 - c _ { 1 } ) } + \frac { 1 } { \lambda _ { 2 } ( c _ { 2 } - 1 ) }
+$$

@@ -1,0 +1,14 @@
+# V. SIMULATION VERIFICATION
+
+The USVs’ model adopted the ”Lan Xin”, and the interference was modeled with the real sea wave interference. The specific data was shown in [13]. The initial states of the five follower vehicles are set respectively as shown in Table 1 and the controller parameters are shown in Table 2. Where ${ \pmb I } _ { 2 } = d i a g ( 1 , 1 ) , { \pmb I } _ { 3 } = d i a g ( 1 , 1 , 1 )$ .
+
+TABLE I INITIAL POSITIONS AND VELOCITIES OF USVS
+
+<table><tr><td rowspan=1 colspan=1></td><td rowspan=1 colspan=1>Initial position no</td><td rowspan=1 colspan=1>Initial velocity vo</td></tr><tr><td rowspan=1 colspan=1>USV1</td><td rowspan=1 colspan=1>-30m,-10m,0rad]T</td><td rowspan=1 colspan=1>[0m/s,0m/s,0rad/s]T</td></tr><tr><td rowspan=1 colspan=1>USV2</td><td rowspan=1 colspan=1>[-16m,0m,0rad]T</td><td rowspan=1 colspan=1>[0m/s,0m/s,0rad/s]T</td></tr><tr><td rowspan=1 colspan=1>USV3</td><td rowspan=1 colspan=1>[-15m,15m,0rad]T</td><td rowspan=1 colspan=1>[0m/s,0m/s,0rad/s]T</td></tr><tr><td rowspan=1 colspan=1>USV4</td><td rowspan=1 colspan=1>[-18m,10m,0rad]T</td><td rowspan=1 colspan=1>[0m/s,0m/s,0rad/s]T</td></tr><tr><td rowspan=1 colspan=1>USV5</td><td rowspan=1 colspan=1>-23m,17m,0radT</td><td rowspan=1 colspan=1>[0m/s,0m/s,0rad/s]T</td></tr></table>
+
+![](images/d5115cd3e76e0bff6ba675b565deaeeb0d237e6f6375fa11c47ccaa58968f69a.jpg)
+Fig. 2. Communication topology diagram
+
+TABLE II TABLE OF PARAMETERS AND VALUES
+
+<table><tr><td rowspan=1 colspan=1>Parameter</td><td rowspan=1 colspan=1>Value</td><td rowspan=1 colspan=1>Parameter</td><td rowspan=1 colspan=1>Value</td><td rowspan=1 colspan=1>Parameter</td><td rowspan=1 colspan=1>Value</td></tr><tr><td rowspan=1 colspan=1>0</td><td rowspan=1 colspan=1>0.8</td><td rowspan=1 colspan=1>Ku1</td><td rowspan=1 colspan=1>2.512</td><td rowspan=1 colspan=1>Ku2</td><td rowspan=1 colspan=1>3.612</td></tr><tr><td rowspan=1 colspan=1>Kf1</td><td rowspan=1 colspan=1>2000I3</td><td rowspan=1 colspan=1>Kf2</td><td rowspan=1 colspan=1>2500I3</td><td rowspan=1 colspan=1>Kf3</td><td rowspan=1 colspan=1>2300I3</td></tr><tr><td rowspan=1 colspan=1>Kf4</td><td rowspan=1 colspan=1>230013</td><td rowspan=1 colspan=1>Ku1</td><td

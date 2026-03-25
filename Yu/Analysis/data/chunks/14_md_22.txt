@@ -1,0 +1,27 @@
+# B. Near-Optimal Feedback Control
+
+Given the advantages of sliding mode control, including its simple structure and ease of implementation, as well as its ability to achieve effective convergence of the yaw angle tracking error $\psi _ { E }$ and angular velocity tracking error $r _ { E }$ ψwithout relying on analytical derivative computations or introducing filters, this paper introduces the following sliding mode manifold:
+
+$$
+S = r _ { E } + \kappa _ { S } \psi _ { E } ,
+$$
+
+where $\kappa _ { S } \in \mathcal { R } _ { > 0 }$ is a sliding mode manifold parameter. Notice κ >from (20) that the achievement of $\vert S \vert \le \varepsilon _ { S }$ with $\varepsilon _ { S }$ of a small ε εconstant guarantees the convergence of the yaw angle error $\psi _ { E }$ and the yaw angular velocity error $r _ { E }$ to a small residual ψset.
+
+By defining an augmented state $X = [ S , u _ { E } ] ^ { \mathrm { T } }$ and using (19) and (20), we get
+
+$$
+\dot { X } = F + G \tau _ { E } + \Delta ,
+$$
+
+where $\boldsymbol { F } = [ F _ { r , E } + \kappa _ { S } r _ { E } , F _ { u , E } ] ^ { \mathrm { T } }$ , $G = \mathrm { d i a g } ( 1 / m _ { r } , 1 / m _ { u } )$ , $\tau _ { E } =$ $[ \tau _ { r , E } , \tau _ { u , E } ] ^ { \mathrm { T } }$ ,, and $\Delta = [ \tau _ { u , d } , \tau _ { r , d } ] ^ { \mathrm { T } }$ .
+
+, , τ , τ , , τ ,Given the nominal system of (21), i.e., $\dot { X } = F + G \tau _ { E }$ , the infinite horizon value function is constructed as
+
+$$
+\begin{array} { r l } & { J ( X ) = \displaystyle \int _ { t } ^ { \infty } \left[ \hat { \Delta } ^ { \mathrm { T } } ( \varsigma ) P \hat { \Delta } ( \varsigma ) + { X } ^ { \mathrm { T } } ( \varsigma ) Q X ( \varsigma ) \right. } \\ & { \qquad \left. + \tau _ { E } ^ { \mathrm { T } } ( \varsigma ) R \tau _ { E } ( \varsigma ) \right] d \varsigma , } \end{array}
+$$
+
+$P \in \mathcal { R } _ { > 0 } ^ { 2 \times 2 } , \ Q \in \mathcal { R } _ { > 0 } ^ { 2 \times 2 }$ , and $R \in \mathcal { R } _ { > 0 } ^ { 2 \times 2 }$
+
+> , > >Now, it is necessary to seek the optimal control action $\tau _ { E } ^ { * }$ that minimizes the cost function (22). Technically, $\tau _ { E } ^ { * }$ is τregarded as a

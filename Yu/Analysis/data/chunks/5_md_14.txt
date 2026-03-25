@@ -1,0 +1,4 @@
+- q _ { 2 } \lambda _ { 2 } - \hat { \omega } + M \dot { v } _ { d } } } \end{array}
+$$
+
+Lemma 4 The previously designed $_ { D O }$ serves the purpose of estimating and compensating for disturbances. However, the presence of $_ { D O }$ errors can impact the control effectiveness. Hence, the adaptive law in formula (28) is incorporated to estimate the upper bound of disturbance observation. The inclusion of the hyperbolic tangent function aims to mitigate chattering and enhance control accuracy.

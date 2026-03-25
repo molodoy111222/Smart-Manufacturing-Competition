@@ -1,0 +1,26 @@
+( v ) } } & { { 0 } } \end{array} \right] ,
+$$
+
+$$
+D ( v ) = \left[ \begin{array} { c c c } { d _ { 1 1 } ( v ) } & { 0 } & { 0 } \\ { 0 } & { d _ { 2 2 } ( v ) } & { d _ { 2 3 } ( v ) } \\ { 0 } & { d _ { 3 2 } ( v ) } & { d _ { 3 3 } ( v ) } \end{array} \right] .
+$$
+
+In (4)-(5)
+
+$$
+\begin{array} { r l } & { m _ { 1 1 } = m - X _ { \dot { u } } , m _ { 2 2 } = m - Y _ { \dot { v } } , m _ { 2 3 } = m x _ { g } - Y _ { \dot { r } } , } \\ & { m _ { 3 2 } = m x _ { g } - N _ { \dot { v } } , m _ { 3 3 } = I _ { z } - N _ { \dot { r } } , } \\ & { c _ { 1 3 } ( v ) = - m _ { 2 2 } v - m _ { 2 3 } r , c _ { 2 3 } ( v ) = m _ { 1 1 } u , } \\ & { d _ { 1 1 } ( u ) = - X _ { \dot { u } } - X _ { | | u | } | u | , } \\ & { d _ { 2 2 } ( v , r ) = - Y _ { v } - Y _ { | v | } | v | - Y _ { | r | v } | r | , } \\ & { d _ { 2 3 } ( v , r ) = - Y _ { r } - Y _ { | v | } | v | - Y _ { | r | r } | r | , } \\ & { d _ { 3 2 } ( v , r ) = - N _ { v } - N _ { | v | } | v | - N _ { | r | v } | r | r | , } \\ & { d _ { 3 3 } ( v , r ) = - N _ { r } - N _ { | v | r } | v | - N _ { | r | r } | r | , } \end{array}
+$$
+
+$$
+{ \cal M } = \left[ \begin{array} { c c c } { { m _ { 1 1 } } } & { { 0 } } & { { 0 } } \\ { { 0 } } & { { m _ { 2 2 } } } & { { m _ { 2 3 } } } \\ { { 0 } } & { { m _ { 3 2 } } } & { { m _ { 3 3 } } } \end{array} \right] ,
+$$
+
+where $m$ is the mass of the vehicle, $I _ { z }$ is the moment of inertia, $Y _ { \dot { r } } ~ = ~ N _ { \dot { v } } , X _ { * } , Y _ { * } , N _ { * }$ represent the hydrodynamic parameters acting on the USV.
+
+The reference frame associated with the USV is depicted in Fig 1. Here, design the hysteretic quantizer as follows
+
+![](images/7d97e901fdc7105dfa374e003370e6712265d64876b836cbdc5f583f0f69d37b.jpg)
+Fig. 1: Reference frame
+
+$$
+\begin{array} { r } { {  { \mathcal { I } } } _ { i s } ( \tau _ { i } ) = \left\{ \begin{array} { l l } { \tau _ { i k } \mathrm { s g n } ( \tau _ { i } ) , } & { \frac { \tau _ { i k } } { 1 + \alpha _ { 1 } } < | \tau _ { i } | \leq \tau _ { k } , } \\ & { \tau _ { i } < 0 , \mathrm { o r } \tau _ { i } > 0 } \\ & { \tau _ { i k } < 0 , \mathrm { o r } \tau _ { i } > 0 } \\ & { \tau _ { i k } < | \tau _ { i

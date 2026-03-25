@@ -1,0 +1,12 @@
+$\lambda _ { \operatorname* { m i n } } ( P ) - \lambda _ { \operatorname* { m a x } } ( R G ^ { - 2 } )$ , $\sigma _ { \tilde { W } _ { c } } = \kappa _ { C , 1 } \partial \varepsilon _ { C } / \partial \hat { W } _ { C } ( \partial \varepsilon _ { C } / \partial \hat { W } _ { C } ) ^ { \mathrm { T } } / ( 1 +$ $| | \partial \varepsilon _ { C } / \partial \hat { W } _ { C } | | ^ { 2 } ) - 0 . 5 \partial \varepsilon _ { C } / \partial \hat { W } _ { C } ( \partial \varepsilon _ { C } / \partial \hat { W } _ { C } ) ^ { \mathrm { T } } / ( 1 + | | \partial \varepsilon _ { C } / \partial \hat { W } _ { C } | | ^ { 2 } ) ^ { 2 } -$ $0 . 1 2 5 \partial S _ { C } / \partial X ^ { \mathrm { T } } G ( R ^ { - 1 } ) ^ { 2 } G \partial S _ { C } ^ { \mathrm { T } } / \partial X$ ∂ /, W˜ A = ( A 1 − $0 . 2 5 ) S _ { A } S _ { 4 } ^ { \mathrm { T } } / ( 1 ~ + ~ \Vert S _ { A } \Vert ^ { 2 } ) ~ - ~ 1 . 2 5 S _ { A } S _ { 4 } ^ { \mathrm { T } } / ( 1 ~ + ~ \Vert S _ { A } \Vert ^ { 2 } ) ^ { 2 } , ~ \delta _ { 5 }$ = $0 . 2 5 \mathrm { t r } \left\{ W _ { A } ^ { \ast T } [ S _ { A } S _ { A } ^ { \mathrm { T } } / ( 1 + \Vert S _ { A } \Vert ^ { 2 } ) + S _ { A } \dot { S } _ { A } ^ { \mathrm { T } } / ( 1 + \Vert S _ { A } \Vert ^ { 2 } ) ^ { 2 } ] \ W _ { A } ^ { \ast } \right\} +$ $\lambda _ { \operatorname* { m a x } } ( R G ^ { - 2 } ) ( 2 \delta _ { 1 } + \delta _ { 2 } ) \delta _ { 2 } + 0 . 5 ( \delta _ { 1 } ^ { 2 } + \delta _ { 3 } ^ { 2 } + \delta _ { 4 } ^ { 2 } )$ , and the fact
+
+$$
+\frac { - \left( \tilde { W } _ { C } ^ { \mathrm { T } } \frac { \partial \varepsilon _ { C } } { \partial \hat { W } _ { C } } - e _ { H J B } \right) } { 1 + \parallel \frac { \partial \varepsilon _ { C } } { \partial \hat { W } _ { C } \parallel ^ { 2 } } } \mathrm { s i g } ^ { \ell _ { C } } \left( \tilde { W } _ { C } ^ { \mathrm { T } } \frac { \partial \varepsilon _ { C } } { \partial \hat { W } _ { C } } - e _ { H J B } \right) < 0
+$$
+
+has been used.
+
+Now we analyze the fourth term in (45). If
+
+$$
+| \tilde { W } _ { C } ^ { \mathrm { T } } \frac { \partial \varepsilon _ { C } } { \partial \hat { W } _ { C } } - e _ { H J B } | \leq | \tilde { W } _ { C } ^ { \mathrm

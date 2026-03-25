@@ -1,0 +1,10 @@
+{ \pmb { \bar { T } } } ( \psi _ { i } ) \bar { \pmb R } ( \psi _ { i } ) = I _ { 2 \times 2 } , \| \bar { \pmb R } ( \psi _ { i } ) \| = 1 , \bar { \pmb R } ^ { T } ( \psi _ { i } ) = - \bar { \pmb R } ( \psi _ { i } ) } \\ & { \dot { \pmb R } ( \psi _ { i } ) = \bar { \pmb R } ( \psi _ { i } ) \pmb S ( r _ { i } ) . \mathrm { W h e r e } \pmb S ( r _ { i } ) = \left[ 0 \begin{array} { c c } { - r _ { i } } \\ { r _ { i } } & { 0 } \end{array} \right] . } \end{array}
+$$
+
+In the cooperative formation control of multiple unmanned surface vehicles (USVs), the communication topology is modeled as a directed graph $G \ = \ \{ V , \varepsilon \}$ , where the node set $V = \{ 1 , 2 , \dots , N \}$ includes $M$ follower USVs and $N - M$ virtual leader USVs, and the edge set $\varepsilon$ represents information flow (if $\mathrm { U S V } _ { j }$ transmits data to $\mathrm { U S V } _ { i }$ , then $( j , i ) \in \varepsilon )$ . The adjacency matrix $A = [ a _ { i j } ] \in \mathbb { R } ^ { N \times N }$ is defined as $a _ { i j } = 1$ if $( j , i ) \in \varepsilon$ , otherwise 0 (with no self-edges: $a _ { i i } = 0 ,$ ). The degree matrix $D = \mathrm { d i a g } ( d _ { 1 } , \ldots , d _ { N } )$ satisfies $\begin{array} { r } { d _ { i } = \sum _ { j = 1 } ^ { N } a _ { i j } } \end{array}$ , and the Laplacian matrix $\pmb { L } = \pmb { D } - \pmb { A }$ is partitioned as:
+
+$$
+{ \pmb { L } } = \left[ \begin{array} { c c } { { { \pmb { L } } _ { 1 } } } & { { { \pmb { L } } _ { 2 } } } \\ { { { \bf 0 } } } & { { { \pmb { L } } _ { 4 } } } \end{array} \right] ,
+$$
+
+where $\pmb { L } _ { 1 } \in \mathbb { R } ^ { M \times M }$ describes follower-to-follower communication, $\pmb { L } _ { 2 } \in \mathbb { R } ^ { M \times ( N - M ) }$ represents leader-to-follower links, $\pmb { L } _ { 4 } \in \mathbb { R } ^ { ( N - M ) \times ( N - M ) }$ captures leader-to-leader interactions, and the zero block 0 indicates no communication from followers to leaders.

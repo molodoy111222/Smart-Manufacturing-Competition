@@ -1,0 +1,19 @@
+ht) ^ { 2 } } \tilde { W } _ { C } + \frac { \kappa _ { C , 2 } } { 2 } \frac { \delta _ { 3 } ^ { 2 } } { \left( 1 + \| \frac { \partial \varepsilon _ { C } } { \partial \tilde { W } _ { c } } \| ^ { 2 } \right) ^ { 2 } } } \\ & { + \kappa _ { C , 2 } \frac { \delta _ { 3 } ^ { 2 } } { 1 + \| \frac { \partial \varepsilon _ { C } } { \partial \tilde { W } _ { c } } \| ^ { 2 } } . } \end{array}
+$$
+
+Thus, (45) satisfies
+
+$$
+\begin{array} { r l } { \Dot { V } _ { D } \leq } & { - X ^ { \mathrm { T } } \sigma _ { X } X - \sigma _ { \hat { \Delta } } \| \hat { \boldsymbol { \Delta } } \| ^ { 2 } - \tilde { W } _ { C } ^ { \mathrm { T } } \sigma _ { \tilde { W } _ { C } , C } \tilde { W } _ { C } } \\ & { - \operatorname { t r } \left\{ \tilde { W } _ { A } ^ { \mathrm { T } } \sigma _ { \tilde { W } _ { A } } \tilde { W } _ { A } \right\} - \operatorname { t r } \left[ \kappa _ { A , 2 } \frac { \tilde { W } _ { A } ^ { \mathrm { T } } S _ { A } } { 1 + \| S _ { A } \| ^ { 2 } } \mathrm { s i g } ^ { \ell _ { A } } \right. } \\ & { \times \left. \left( \tilde { W } _ { A } ^ { \mathrm { T } } S _ { A } + 0 . 5 R ^ { - 1 } G \frac { \partial S _ { C } ^ { \mathrm { T } } } { \partial X } \tilde { W } _ { C } + e _ { N , C , A } \right) ^ { \mathrm { T } } \right] + \delta _ { 5 } + \delta _ { C } . } \end{array}
+$$
+
+where
+
+$$
+\begin{array} { r l } & { \sigma _ { \tilde { W } _ { c } , C } = \sigma _ { \tilde { W } _ { C } } - \sigma _ { C } \frac { \frac { \partial \varepsilon _ { C } } { \partial \tilde { W } _ { c } } \left( \frac { \partial \varepsilon _ { C } } { \partial \tilde { W } _ { c } } \right) ^ { \mathrm { T } } } { \left( 1 + \| \frac { \partial \varepsilon _ { C } } { \partial \tilde { W } _ { c } } \| ^ { 2 } \right) ^ { 2 } } , } \\ & { \sigma _ { C } = \left\{ \begin{array} { l l } { 0 . 5 , } & { \mathrm { i f ~ } | \tilde { W } _ { C } ^ { \Gamma } \frac { \partial \varepsilon _ { C } } { \partial \tilde { W } _ { C } } - e _ { H J B } | \leq 1 } \\ { 0 . 5 + \frac { K _ { C , 2 } } { 2 } , } & { \mathrm { o t h e r w i s e } , } \end{array} \right. } \end{array}
+$$
+
+and
+
+$$
+\delta _ { C } = \left\{ \begin{array} { l l } { \kappa _ { C , 2 } \disp

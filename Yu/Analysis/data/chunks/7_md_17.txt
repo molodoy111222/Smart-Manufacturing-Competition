@@ -1,0 +1,19 @@
+\dot { s } _ { i 1 } = s _ { i 1 } ^ { T } ( - \sum _ { j \in N _ { i } } a _ { i j } R \big ( \psi _ { j } \big ) v _ { j } + a _ { i d } R ( \psi _ { i } ) s _ { i 2 } } } \\ { ~ + a _ { i d } R ( \psi _ { i } ) \alpha _ { i c } - a _ { i 0 } \dot { \eta } _ { d } + L _ { i 1 } \xi _ { i 1 } + K _ { i 1 } \dot { \pi } _ { i 1 } ) }  \\ { { \displaystyle ~ = s _ { i 1 } ^ { T } ( a _ { i d } R ( \psi _ { i } ) s _ { i 2 } - K _ { i 1 } z _ { i 1 } + K _ { i 1 } \pi _ { i 1 } ^ { \prime } ) } } \\ { ~ = a _ { i d } R ( \psi _ { i } ) s _ { i 1 } ^ { T } s _ { i 2 } - s _ { i 1 } ^ { T } K _ { i 1 } s _ { i 1 } } \end{array}
+$$
+
+According to (34) (35) and Young's inequality, the second term in (37) is as follows:
+
+$$
+\begin{array} { r l } & { s _ { i 2 } ^ { T } M \dot { s } _ { i 2 } = s _ { i 2 } ^ { T } ( - K _ { i 2 } s _ { i 2 } - \hat { \tau } _ { i w } ( t ) - a _ { i d } R ^ { T } ( \psi _ { i } ) s _ { i 1 } + \tau _ { i w } ) } \\ & { \quad \quad = - s _ { i 2 } ^ { T } K _ { i 2 } s _ { i 2 } - a _ { i d } R ^ { T } ( \psi _ { i } ) s _ { i 2 } ^ { T } s _ { i 1 } } \\ & { \quad \quad \quad + s _ { i 2 } ^ { T } \big ( \tau _ { i w } - \hat { \tau } _ { i w } ( t ) \big ) } \\ & { \quad \quad \quad \leq - s _ { i 2 } ^ { T } K _ { i 2 } s _ { i 2 } - a _ { i d } R ^ { T } ( \psi _ { i } ) s _ { i 2 } ^ { T } s _ { i 1 } + \displaystyle \frac { 1 } { 2 } s _ { i 2 } ^ { T } s _ { i 2 } } \\ & { \quad \quad \quad \quad + \displaystyle \frac { 1 } { 2 } \big ( \tau _ { i w } - \hat { \tau } _ { i w } ( t ) \big ) ^ { T } \big ( \tau _ { i w } - \hat { \tau } _ { i w } ( t ) \big ) } \end{array}
+$$
+
+Based on (27) and Young's inequality, the third term in (37) is as follows:
+
+$$
+\begin{array} { r l } & { \xi _ { i 1 } ^ { T } \xi \cdot \underline { { \cdot } } _ { i 1 } = \xi _ { i 1 } ^ { T } ( - L _ { i 1 } \xi _ { i 1 } + a _ { i d } R ( \psi _ { i } ) \xi _ { i 2 } ) } \\ & { \qquad \leq - \xi _ { i 1 } ^ { T } L _ { i 1 } \xi _ { i 1 } + \displaystyle \frac { a _ { i d } } { 2 } \xi _ { i 1 } ^ { T } \xi _ { i 1 } + \frac { a _ { i d } } { 2 } \xi _ { i 2 } ^ { T } \xi _ { i 2 } } \end{array}
+$$
+
+The fourth item of the ditto is as follows:
+
+$$
+\begin{a

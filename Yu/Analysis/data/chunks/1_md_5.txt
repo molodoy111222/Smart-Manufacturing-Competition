@@ -1,0 +1,29 @@
+\eta } _ { d } , } } \end{array}
+$$
+
+where $\boldsymbol { \eta _ { d } } = \left[ \begin{array} { l l l } { x _ { d } } & { y _ { d } } & { \psi _ { d } } \end{array} \right] ^ { T }$ is the designed trajectory.
+
+The dynamic equation of tracking error is
+
+$$
+\begin{array} { r l } & { { \dot { e } } _ { 1 } = e _ { 2 } , } \\ & { { e } _ { 2 } = { \ddot { \eta } } - { \ddot { \eta } _ { d } } } \\ & { \quad = - M _ { 0 } { } ^ { - 1 } M T { \dot { \eta } } - { \ddot { \eta } _ { d } } + M _ { 0 } { } ^ { - 1 } ( \tau + \tau _ { d } ) } \end{array}
+$$
+
+The terminal sliding surface is
+
+$$
+{ \boldsymbol { S } } = { \dot { \boldsymbol { e } } } _ { 1 } + k _ { 1 } { \boldsymbol { e } } _ { 1 } ^ { \ f _ { 1 } } + k _ { 2 } { \boldsymbol { S } } _ { a u }
+$$
+
+where $\begin{array} { r l r } { S } & { { } \mathrm { ~  ~ { ~ \ b ~ = ~ \ b ~ } ~ } } & { \left[ \begin{array} { c c c } { S _ { 1 } } & { S _ { 2 } } & { S _ { 3 } } \end{array} \right] ^ { T } , } \end{array}$ $S _ { a u }$ $[ \begin{array} { c c c } { S _ { a u 1 } } & { S _ { a u 2 } } & { S _ { a u 3 } } \end{array} ] ^ { T } . \stackrel {  } { k } _ { 1 } ~ > ~ 0 , k _ { 2 } ~ > ~ 0 , ~ j $ $f _ { 1 } ~ \geq ~ 1$ are sliding mode surface parameters. $S _ { a u i }$ is as follows, $i = { 1 , 2 , 3 }$
+
+$$
+S _ { a u i } = \left\{ \begin{array} { c } { { e _ { 1 i } { } ^ { f _ { 2 } } , \bar { S } _ { i } = 0 \mathrm { o r } \bar { S } _ { i } \neq 0 , | e _ { 1 i } | \geq \varepsilon } } \\ { { c _ { 1 } e _ { 1 i } + c _ { 2 } s i g n ( e _ { 1 i } ) e _ { 1 i } { } ^ { 2 } , \mathrm { o t h e r } } } \end{array} \right.
+$$
+
+where $\varepsilon$ is a positive number, $\bar { S } _ { i } ~ = ~ \dot { e } _ { 1 i } + k _ { 1 } ( e _ { 1 i } ) ^ { f _ { 1 } } ~ +$ $k _ { 2 } e _ { 1 i } { } ^ { f _ { 2 } } , f _ { 2 } \ = \ \frac { n } { m } , n$ and $m$ both are positive odd numbers, $\begin{array} { r } { \frac { 1 } { 2 } < k _ { 2 } < 1 , c _ { 1 } \overset { \cdots } { = } ( 2 - k _ { 2 } ) \varepsilon ^ { k _ { 2 } - 1 } , c _ { 2 } = ( k _ { 2 } - 1 ) \varepsilon ^ { k _ { 2 } - 2 } . } \end{array}$ .
+
+The derivative of Equation (7) is
+
+$$
+\dot { S } = \dot { e } _ { 2 } + k _ { 1 } f _ { 1 } d i a g (

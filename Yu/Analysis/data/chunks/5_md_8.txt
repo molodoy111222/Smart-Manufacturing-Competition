@@ -1,0 +1,32 @@
+# 3.1 Design of INDO
+
+For the general first-order nonlinear system in [14]:
+
+$$
+M \dot { \boldsymbol { v } } = \boldsymbol { f } ( \boldsymbol { v } ) + \boldsymbol { \tau } + \boldsymbol { \omega }
+$$
+
+The general structure of the NDO takes the following form:
+
+$$
+\left\{ \begin{array} { l } { { \hat { \omega } = \alpha + K M v } } \\ { { \dot { \alpha } = - K \alpha - K \left[ f \left( v \right) + \tau + K M v \right] } } \end{array} \right.
+$$
+
+where, $\hat { \omega } = \left[ \hat { \omega } _ { 1 } \quad \hat { \omega } _ { 2 } \quad \hat { \omega } _ { 3 } \right] ^ { T } \in R ^ { 3 }$ is the vector composed of the UED value. $K \in R ^ { \vec { 3 } \times 3 }$ is the designed diagonal matrix with positive definite parameters. $\alpha$ is the intermediate auxiliary state vector of the NDO.
+
+In order to improve the estimation ability of NDO for time-varying disturbance, INDO is designed based on the state error feedback. $\hat { v }$ is defined as the estimated value of the state variable $\upsilon$ , and its estimated error is $\tilde { v } = v - \hat { v }$ . The design INDO form is as follows:
+
+$$
+\left\{ \begin{array} { l } { \dot { \omega } = \alpha + I M v } \\ { \dot { \alpha } = - I \alpha - I \left[ f \left( v \right) + \tau + I M v \right] + G M \tilde { v } } \\ { M ( \hat { v } ) ^ { \prime } = f \left( v \right) + \tau + \hat { \omega } } \end{array} \right.
+$$
+
+where, $G$ is a design parameter. And the derivative of disturbance estimation error and velocity estimation error are expressed as:
+
+$$
+\left\{ \begin{array} { l } { ( \tilde { \omega } ) ^ { \prime } = \dot { \omega } - I \tilde { \omega } - G M \tilde { v } } \\ { M ( \tilde { v } ) ^ { \prime } = M \dot { v } - M ( \hat { v } ) ^ { \prime } = \tilde { \omega } } \end{array} \right.
+$$
+
+Applying Laplace transformation to the above equation, we can obtain the transfer function where the interference is the input and the estimation error is the output as follows:
+
+$$
+\left\{ \begin{array} { l } { \dot { \lambda } _ { 1 } = - q _ { 1 } \lambda _ { 1 } + J \left( \varphi \right) \lambda _ { 2 } } \\ { \dot { \lambda } _ { 2 } = - q _ { 2 } M ^ { - 1 } \lambda _ { 1 } + M ^ { - 1 } \tau

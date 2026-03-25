@@ -1,0 +1,7 @@
+# Trajectory Tracking Control for Unmanned Surface Vehicles with Input Quantization
+
+Jie Zheng, Ying Liu, Songyan Yao, Wuquan Li School of Mathematics and Statistics Science, Ludong University, Yantai 264025, P. R. China E-mail: jeeiz77@126.com, lying94 $@$ 126.com, ysy772978438@126.com, sea81 $@$ 126.com
+
+Abstract: In this paper, a trajectory tracking control strategy for unmanned surface vehicles (USVs) with unknown time-variant disturbances is proposed. Firstly, in order to avoid the chattering phenomenon caused by unknown input interference, a hysteresis quantizer is introduced to quantize the input signals to filter out the influence of small fluctuations. Secondly, a disturbance observer is designed to estimate the unknown time-variant disturbances, and a quantized trajectory tracking control strategy based on the disturbance observer is proposed according to the Backstepping technique. Then, the stability of the closed-loop system is proved by using Lyapunov stability theory. Finally, the simulation results verify that the proposed control strategy can make the USV track the desired trajectory.
+
+Key Words: Disturbance observer, Hysteretic quantizer, Backstepping, Unmanned surface vehicle, Trajectory tracking

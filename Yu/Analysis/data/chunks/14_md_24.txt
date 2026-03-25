@@ -1,0 +1,11 @@
+^ { * } = - 0 . 5 R ^ { - 1 } G \frac { \partial J ^ { * } } { \partial X } .
+$$
+
+Now, regarding $J ^ { * }$ and $\tau _ { E } ^ { * }$ , this paper presents a lemma that τplays a crucial role in the stability and convergence analysis.
+
+Lemma 3: The optimal value function $J ^ { * }$ , which is continuously differentiable of the nominal system of (21), serves as a Lyapunov function if the matrices $P$ and $R$ satisfy $\lambda _ { \operatorname* { m i n } } ( P ) - \lambda _ { \operatorname* { m a x } } \left( R G ^ { - 2 } \right) \geq 0$ . Furthermore, the optimal control λaction $\tau _ { E } ^ { * }$ λensures the convergence of $X$ to the residual set $\begin{array} { r } { \mathcal { B } _ { X } : = \left\{ { \cal X } \in \mathcal { R } ^ { 2 } | | | X | | \leq \ \sqrt { \frac { \lambda _ { \operatorname* { m a x } } \left( R G ^ { - 2 } \right) ( 2 \delta _ { 1 } + \delta _ { 2 } ) \delta _ { 2 } } { \lambda _ { \operatorname* { m i n } } ( Q ) } } \right\} . } \end{array}$
+
+Proof: Notice from (22) that $J ^ { * } \left( X \right) > 0$ for all $X \neq 0$ and $J ^ { * } \left( X \right) = 0$ when $X = 0$ >. This implies that $J ^ { * } \left( X \right)$ is a positively definite function. Taking the time-derivative of $J ^ { * } ( X )$ and using (21), (24), and (25) yields
+
+$$
+\begin{array} { r l } { \boldsymbol { j } ^ { * } = \displaystyle \frac { \partial \boldsymbol { J } ^ { * } } { \partial X ^ { T } } \tilde { \boldsymbol { x } } = \displaystyle \frac { \partial \boldsymbol { J } ^ { * } } { \partial X ^ { \top } } \big ( \boldsymbol { r } + G { \boldsymbol { \tau } } _ { E } ^ { * } + \boldsymbol { \Delta } \big ) } \\ { = } & { - \mathbb { \Delta } ^ { \mathrm { T } } \boldsymbol { P } \hat { \boldsymbol { \Delta } } - X ^ { \top } \boldsymbol { Q } X - \boldsymbol { \tau } _ { E } ^ { * T } \boldsymbol { R } { \boldsymbol { \tau } } _ { E } ^ { * } + \displaystyle \frac { \partial \boldsymbol { J } ^ { * } } { \partial X ^ { \top } } \boldsymbol { \Delta } } \\ { = } & { - \mathbb { \Delta } ^ { \mathrm { T } } \boldsymbol { P } \hat { \boldsymbol { \Delta } } - X ^ { \top } \boldsymbol { Q } X - \boldsymbol { \tau } _ { E } ^ { * T } \boldsymbol {

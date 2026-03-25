@@ -1,0 +1,35 @@
+# A. Basic Lemma
+
+Lemma $I$ : Consider the system:
+
+$$
+\begin{array} { l } { { \dot { x } ( t ) = f ( x ( t ) ) } } \\ { { { x } ( 0 ) = 0 , \quad f ( 0 ) = 0 } } \end{array}
+$$
+
+where $x \in \mathbb { R } ^ { n }$ is the state variable of the system, and $f ( \cdot )$ is a smooth nonlinear function. Equation (1) is Lyapunov stable. If there exists a convergence time $T ( x _ { 0 } )$ such that for all $t \geq T$ , $x ( t ) = 0$ holds constantly, and the convergence time $T$ is a bounded constant independent of the initial state of the system, then the system is fixed - time stable. [9]
+
+Lemma 2: For the system (1), if there exists a continuous positive - definite function $V ( x )$ , the following inequality holds [10]:
+
+$$
+\begin{array} { r } { \dot { V } ( x ) \le - ( \mu _ { 1 } V ^ { \alpha } ( x ) + \mu _ { 2 } V ^ { \beta } ( x ) ) ^ { \gamma } + \delta } \end{array}
+$$
+
+where $\mu _ { 1 }$ , $\mu _ { 2 }$ , $\alpha$ , $\beta$ and $\gamma$ are all positive real numbers and satisfy $\alpha \gamma \in ( 0 , 1 )$ , $\beta \gamma \in ( 1 , \infty )$ , $\delta > 0$ . Then the system (1) is practically fixed - time stable. In addition, the inequality:
+
+$$
+\{ \operatorname* { l i m } _ { t \to T } x | V ( x ) \leq \operatorname* { m i n } \{ \mu _ { 1 } ^ { - { \frac { 1 } { \alpha } } } ( { \frac { \delta } { 1 - \omega ^ { \gamma } } } ) ^ { \frac { 1 } { \alpha ^ { \gamma } } } , \ \mu _ { 2 } ^ { - { \frac { 1 } { \alpha } } } ( { \frac { \delta } { 1 - \omega ^ { \gamma } } } ) ^ { \frac { 1 } { \beta ^ { \gamma } } } \} \} _ { \mathrm { { I } } }
+$$
+
+It is used to represent the residual set of system (1), where $0 < \omega \leq 1$ . The convergence time satisfies:
+
+$$
+T \leq \frac { 1 } { \mu _ { 1 } ^ { \gamma } \omega ^ { \gamma } ( 1 - \alpha \gamma ) } + \frac { 1 } { \mu _ { 2 } ^ { \gamma } \omega ^ { \gamma } ( \beta \gamma - 1 ) }
+$$
+
+Lemma 3: For $x _ { i } \in R$ , $i = 1 , \cdots , n$ , and $a _ { i } \in ( 0 , 1 )$ , the following inequality holds [11]:
+
+$$
+\left( \sum _ { i = 1 } ^ { n } | x _ { i } | \right) ^ { a _ { 1 } } \leq \sum _ { i = 1 } ^ { n } | x _ { i } | ^ { a _ { 1 } }
+$$
+
+Lemma $^ { 4 }$ : For $x _ { i } \in R _ { + }$ , $i = 1

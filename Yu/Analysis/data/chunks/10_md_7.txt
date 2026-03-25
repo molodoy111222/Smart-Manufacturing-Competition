@@ -1,0 +1,31 @@
+# A. Disturbance observer design
+
+In this section, a disturbance observer is introduced to estimate unknown environmental disturbances. The detailed design of the disturbance observer for the USV is as follows:
+
+$$
+\begin{array} { l } { \displaystyle \int \hat { d } _ { u } = \beta _ { u } + K _ { u 0 } M _ { u } \nu _ { u } } \\ { \displaystyle \dot { \beta } _ { u } = - K _ { u 0 } \beta _ { u } - K _ { u 0 } G _ { u } } \end{array}
+$$
+
+where the vector $\hat { d } _ { u } ~ = ~ \left[ \hat { d } _ { u 1 } , \hat { d } _ { u 2 } , \hat { d } _ { u 3 } \right] ^ { T } ~ \in ~ \mathbb { R } ^ { 3 }$ represents the estimated disturbance values derived from the observer. Additionally, $K _ { u 0 } \in \mathbb { R } ^ { 3 \times 3 }$ denotes a diagonal matrix that is uniformly positive definite and must be appropriately configured.
+
+In (7), $G _ { u }$ is defined as:
+
+$$
+G _ { u } = - C ( \nu _ { u } ) \nu _ { u } - D ( \nu _ { u } ) \nu _ { u } + \tau _ { u } + K _ { u 0 } M _ { u } \nu _ { u } .
+$$
+
+Similarly, the design of the disturbance observer for the AUV is as follows:
+
+$$
+\begin{array} { l } { { \displaystyle \int \hat { d } _ { a } = \beta _ { a } + K _ { a 0 } M _ { a } \nu _ { a } } } \\ { { \displaystyle \dot { \beta } _ { a } = - K _ { a 0 } \beta _ { a } - K _ { a 0 } G _ { a } } } \end{array}
+$$
+
+where the vector $\begin{array} { r } { \hat { d } _ { a } = \left[ \hat { d } _ { a 1 } , \hat { d } _ { a 2 } , \hat { d } _ { a 3 } , \hat { d } _ { a 4 } \right] ^ { T } \in \mathbb { R } ^ { 4 } } \\ { . } \end{array}$ represents the estimated disturbance values derived from the observer. Additionally, $K _ { a 0 } \in \mathbb { R } ^ { 4 \times 4 }$ denotes a diagonal matrix that is uniformly positive definite and must be appropriately configured.
+
+In (9), $G _ { a }$ is defined as:
+
+$$
+G _ { a } = - C ( \nu _ { a } ) \nu _ { a } - D ( \nu _ { a } ) \nu _ { a } - g ( \eta _ { a } ) + \tau _ { a } + K _ { a 0 } M _ { a } \nu _ { a } .
+$$
+
+Choosing suitable parameters can improve the robustness of the disturbance observer. A detailed proof can be found in [10].

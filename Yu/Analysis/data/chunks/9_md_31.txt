@@ -1,0 +1,13 @@
+d i a g } ( 0 . 5 , 0 . 5 , 0 . 5 )$ ); The parameters of the control law are chosen as $p _ { 1 } = 1 . 1$ , $p _ { 2 } = 1 . 3$ , $p _ { 5 } ~ = ~ 1 . 5$ , $\mu _ { 1 , i } = 0 . 5$ , $\mu _ { 2 , i } = 1 . 5$ , $\mu _ { 3 , i } = 1 . 5$ and $\mu _ { 4 , i } = 1 . 5$ .
+
+Simulation results under proposed control law $\pmb { \tau } _ { i }$ are shown in Figs. 2-11. Fig. 2 shows the formation pattern of the leader and the four follower ASVs, and it can be seen that the ASVs move from different initial positions and form a desired formation pattern. The formation errors of four follower ASVs under $\pmb { \tau } _ { i }$ are plotted in Figs. 3-6 by dot-dashed lines, it shows that all the formation errors converge to zero within about 10s. Figs. 7-8 respectively show the position estimation performance and the velocities estimation performance of the DFxTEOs, which illustrate that the leader’s state can be well estimated by DFxTEOs. Fig. 9 shows the FxTNTSM surfaces of four ASVs under the control law $\pmb { \tau } _ { i }$ . Fig. 10 shows the compound disturbance estimation errors of four follower ASV, it shows that the proposed FxTISMDO can estimate compound disturbances. Fig. 11 shows control inputs of four follower ASVs.
+
+![](images/12fa5646e7ed1f7ce27ffe1d087a7be8c2c3d8960075e7308e61a7fbf980b601.jpg)
+FIGURE 6. Formation errors of ASV 4 under τ4 and τ c,4.
+
+![](images/30745cd56e049a615ebf2b4d652b53f8492c9e0b522b698895187e553becd997.jpg)
+FIGURE 7. Position estimates of the DFxTEOs.
+
+Further, to illustrate the superiority of our control scheme, the comparisons are done with the following finite-time nonsingular TSMC law $\pmb { \tau } _ { c , i }$ based on [44]. The comparison results are plotted in Figs. 3-6. Both control schemes exhibit good control performance; however, in terms of convergence speed, the proposed fixed-time formation control scheme has a faster convergence rate.
+
+Remark 4: To realize the desired control performance in the simulations, firstly, parameters $p _ { 1 } , \ p _ { 2 }$ and $p _ { 3 }$ should be carefully selected to avoid the singularity issue. The gains $\mu _ { 1 , i } , \mu _ { 2 , i } , \mu _ { 3 , i }$ and $\mu _ { 4 , i }$ are

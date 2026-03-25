@@ -1,0 +1,9 @@
+# 2.1 Models of MSVs
+
+A 3-DOF kinematic model for MSVs has been established, as shown in formula (1)
+
+$$
+\left\{ \begin{array} { l } { \dot { \eta } = J \left( \varphi \right) v } \\ { M \dot { v } = f \left( v \right) + \tau + \omega } \end{array} \right.
+$$
+
+where, $f ( v ) \ = \ - C ( v ) v \ - \ D v$ . $\eta ~ = ~ \left[ x , y , \psi \right] ^ { T }$ and $\eta _ { d } = \left[ x _ { d } , y _ { d } , \psi _ { d } \right] ^ { T }$ represent the actual and desired position information of the MSVs, respectively. $J \left( { \varphi } \right)$ is the coordinate transformation matrix, C is Coriolis term, $\mathrm { D }$ is the damping matrix, ${ \boldsymbol { \tau } } = \left[ \tau _ { u } , \tau _ { v } , \tau _ { r } \right] ^ { T }$ is the system control input, $\omega$ represents UED, and $\| \dot { \boldsymbol { \omega } } \left( t \right) \| \le E _ { d } < \infty$ .

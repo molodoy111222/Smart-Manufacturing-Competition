@@ -1,0 +1,7 @@
+ystyle \frac { d _ { 1 1 } } { m _ { 1 1 } } u + \displaystyle \frac { \tau _ { u } + \tau _ { w u } + \Delta u } { m _ { 1 1 } } } } \\ { { \dot { v } = - \displaystyle \frac { m _ { 1 1 } } { m _ { 2 2 } } u r - \displaystyle \frac { d _ { 2 2 } } { m _ { 2 2 } } v + \displaystyle \frac { \tau _ { w v } + \Delta v } { m _ { 2 2 } } } } \\ { { \dot { r } = \displaystyle \frac { m _ { 1 1 } - m _ { 2 2 } } { m _ { 3 3 } } u v - \displaystyle \frac { d _ { 3 3 } } { m _ { 3 3 } } r + \displaystyle \frac { \tau _ { r } + \tau _ { w r } + \Delta r } { m _ { 3 3 } } } } \end{array} \right.
+$$
+
+where $\tau _ { u }$ and $\tau _ { r }$ are the longitudinal and steering moments of the USV; $m _ { 1 1 }$ , $m _ { 2 2 }$ , $m _ { 3 3 }$ are the inertia components composed of USV inertia and hydrodynamic additional inertia; $d _ { 1 1 } , d _ { 2 2 } , d _ { 3 3 }$ are the hydrodynamic damping coefficients of USV; $( \Delta u , \Delta v , \Delta r )$ and $( \tau _ { w u } , \tau _ { w v } , \tau _ { w r } )$ are ship model errors and external environmental disturbances caused by wind, wave and current acting on the hull in the direction of $u , v , r$ .
+
+![](images/5982544fbc12b38d6577714412428356873f81f58cbc925e41f198de15ab6bce.jpg)
+Fig. 1: USV coordinate system

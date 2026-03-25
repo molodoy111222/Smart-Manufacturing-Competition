@@ -1,0 +1,23 @@
+{ \pi } e _ { C } \psi _ { V F } \leq 0$ . ψThis, together with the fact that $\psi _ { V F }$ ψ π ψis globally Lipschitz function, yields that $B _ { \psi _ { V F } } \in \mathcal { R } _ { > 0 }$ ψexists so that $e _ { C } \sin \psi _ { V F } \ \leq$ − 2BψVF e2C ≤ 0.
+
+πThen, exploiting two inequalities
+
+$$
+\left| \sin \psi _ { A , D } - \sin \psi _ { V F } \right| \leq \left| \psi _ { A , D } - \psi _ { V F } \right| = \left| \psi _ { V F , A , D } \right|
+$$
+
+and
+
+$$
+\begin{array} { r l } & { U \left| e _ { C } \right| \left| \psi _ { V F , A , D } \right| - U e _ { C } \psi _ { V F , A , D } \operatorname { t a n h } \left( \frac { U e _ { C } \psi _ { V F , A , D } } { \epsilon } \right) } \\ & { \quad \leq - 0 . 2 8 7 5 \epsilon } \end{array}
+$$
+
+rewrites (8) as
+
+$$
+\dot { V } _ { V F } \leq - \kappa _ { A } e _ { A } ^ { 2 } - \frac { 2 B _ { \psi _ { V F } } } { \pi } e _ { C } ^ { 2 } - \kappa _ { B } \psi _ { V F , A , D } ^ { 2 } + 0 . 2 8 7 5 \epsilon .
+$$
+
+Given Lyapunov stability theory and (11), the equilibrium point of $e _ { A } , e _ { C }$ , and $\psi _ { V F , A , D }$ is uniformly asymptotically stable. ψ , ,This completes the proof.
+
+Remark 2: This paper first constructs the continuously differentiable VF (5) based on the hyperbolic tangent function and, in conjunction with the Frenet–Serret frame, proposes the VF-based guidance module (6) and (7) applicable to various types of courses, including straight lines, circular paths, B-spline curves, and other smooth, differentiable, and regular curves. This module exhibits adaptability comparable to the LOS and DSV methods, indicating its suitability for diverse path types. In terms of path following accuracy, it outperforms the DSV method (see [11], [12] for example). Compared with the LOS method (see [14] for example), the proposed approach enables smoother convergence of the ASV to the reference path, thereby improving overall path following performance. It is worth noting that in (7), the term $\dot { \boldsymbol { \beta } }$ serves as a sideslip angle βcompensation component. Existing studies have shown that the sideslip angle observer can provide an accurate estimate of this term. Since t

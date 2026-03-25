@@ -1,0 +1,7 @@
+-2 is closer to USV-1 as it approaches its target point and therefore generates a leftward avoidance behavior according to NSGVF to avoid collision with USV-1. USV-6 also generates a leftward avoidance behavior to avoid USV-4. In addition, each USV also avoids unknown obstacles based on point cloud data through the NSGVF algorithm.
+
+![](images/0a4f163250836061bb96f8e359121a8d9de323ba7791d4c3b11b5731473bfb29.jpg)
+Fig. 4. Paths planned for 6 USVs.
+
+![](images/125bba833dfac69f9b3083fb925f90f17db92d628c7b45ff113e716f1d15d820.jpg)
+Fig. 5. Multi-USV assembly results.

@@ -1,0 +1,26 @@
+# 1) Design of Kinematic Controller
+
+To guarantee the tracking of the USV position, a stability analysis of the outer loop controller is conducted using the following Lyapunov candidate function:
+
+$$
+V = \frac { 1 } { 2 } { \eta _ { e } } ^ { T } . \eta _ { e } + \frac { 1 } { 2 k _ { c x } } \tilde { \nu } _ { c x } ^ { 2 } + \frac { 1 } { 2 k _ { c y } } \tilde { \nu } _ { c y } ^ { 2 }
+$$
+
+Where $k _ { c x }$ and $k _ { c y }$ are positive constant. $\tilde { \nu } _ { _ { c x } } = \nu _ { _ { c x } } - \hat { \nu } _ { _ { c x } }$ and $\tilde { \nu } _ { { } _ { c y } } = \nu _ { { } _ { c y } } - \hat { \nu } _ { { } _ { c y } }$ are the estimation errors of the ocean current velocities.
+
+The first time derivative of Lyapunov candidate function can be written as follows:
+
+$$
+\dot { V } = x _ { e } \dot { x } _ { e } + y _ { e } \dot { y } _ { e } + \psi _ { e } \dot { \psi } _ { e } + \frac { 1 } { k _ { c x } } \tilde { \nu } _ { c x } \dot { \tilde { V } } _ { c x } + \frac { 1 } { k _ { c y } } \tilde { \nu } _ { c y } \dot { \tilde { V } } _ { c y }
+$$
+
+When we replace (17) into the above equation, we obtain:
+
+$$
+\begin{array} { l } { \dot { V } = x _ { e } \left( u _ { d } \cos \psi _ { e } - \nu _ { d } \sin \psi _ { e } - u - \hat { \nu } _ { c x } \cos \psi - \hat { \nu } _ { c y } \sin \psi \right) } \\ { + \tilde { \nu } _ { c x } ( - x _ { e } \cos \psi + y _ { e } \sin \psi + \displaystyle { \frac { 1 } { k _ { c x } } } \dot { \tilde { \nu } } _ { c x } ) } \\ { + y _ { e } \left( u _ { d } \sin \psi _ { e } + \nu _ { d } \cos \psi _ { e } - \nu + \hat { \nu } _ { c x } \sin \psi - \hat { \nu } _ { c y } \cos \psi \right) } \\ { + \tilde { \nu } _ { c y } ( - x _ { e } \sin \psi - y _ { e } \cos \psi + \displaystyle { \frac { 1 } { k _ { c y } } } \dot { \tilde { \nu } } _ { c y } ) + \psi _ { e } \left( r _ { d } - r \right) } \end{array}
+$$
+
+Now, considering the adaptive kinematic control law:
+
+$$
+\boldsymbol { \upsilon } _ { c } = \left[ \begin{array} { c } { u _ { c } } \\ { \nu _ { c } } \\ { r _ { c } } \end{array} \right] = \left[ \begin{array} { c } { k _ { 1 } x _ { e } + u _ { d } \cos \psi _ { e } - \nu _ { d } \sin \psi _ { e } -

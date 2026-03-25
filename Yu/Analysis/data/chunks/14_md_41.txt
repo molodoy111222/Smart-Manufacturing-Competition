@@ -1,0 +1,15 @@
+all enough residual set around this attractor is finite.
+
+Define $\bar { \tilde { W } } _ { A , \iota , \jmath }$ as the element in the $\imath$ -th row and $J ^ { \cdot }$ -th column ,ıof the matrix ${ \tilde { W } } _ { A }$ ı. For the actor NN, we have
+
+$$
+\begin{array} { r l } & { \frac { \partial \hat { W } _ { A , \iota , j } } { \partial \tilde { W } _ { A , \iota , j } } } \\ & { = - \frac { S _ { A , \iota } S _ { A , \iota } } { 1 + \Vert S _ { S } \Vert ^ { 2 } } } \\ & { \quad \times \left( \kappa _ { A , 1 } + \frac { K _ { A , 2 } } { \left( \tilde { W } _ { A } ^ { \mathrm { T } } S _ { A } + 0 . 5 R ^ { - 1 } G \frac { \partial S _ { C } ^ { \mathrm { T } } } { \partial X } \tilde { W } _ { C } + e _ { N , C , A } \right) _ { \iota } } \right) . } \end{array}
+$$
+
+Therefore, we can arrive at a conclusion similar to the critic NN, namely, the actor NN weight error $\tilde { W } _ { A }$ decays to an arbitrarily small ball around zero in a finite time.
+
+The above deduction demonstrates that $\hat { W } _ { C }$ and $\hat { W } _ { A }$ converge to their respective optimal weights $W _ { C } ^ { * }$ and $W _ { A } ^ { * }$ with small enough approximation errors in a finite time. Given (25), (27), (35), (36) and (40), it can be concluded from that $\hat { \tau } _ { E }$ approaches to the optimal control action $\tau _ { E } ^ { * }$ with a small τbound in a finite time.
+
+Remark 4: It should be stressed that this work proposes two new target functions (30) and (38) to shorten the training time of ADP for the first time by using the idea of terminal attractors, and consequently, offer a control solution with lower energy consumption when compared to other ADP-based controllers. This is a significant accomplishment as existing learning mechanisms only ensure the ADP-based algorithms are asymptotic convergence (see [27], [29], [30], [31], [32], [33], [34] for reference).
+
+Remark 5: In brief, the control signal $\tau _ { \iota } \ ( \iota = u , r )$ proposed τı ı ,in this study consists of two components: the first is a feedforward control action $\tau _ { \iota , C }$ derived from the nominal dynamics τı,of the ASV (2), the reference yaw angle $\psi _ {

@@ -1,0 +1,17 @@
+# 2.3Mathematical Model of USV
+
+There are two types of coordinate frames for the USV mathematical model: the world frame and the body-fixed frame. Asshown in Fig. 1， the targetpoints $\pmb { \eta } _ { d k } ( k = 0 , 1 , . . . , n )$ are located on the reference path $\boldsymbol { P } _ { k }$
+
+Consider a network of multiple USVs,labeled as 1 to $N$ the mathematical model for the ith USV can be described as follow
+
+$$
+\begin{array} { r } { \left\{ \dot { x } _ { i } = U _ { i } \cos \psi _ { w i } \right. } \\ { \dot { y } _ { i } = U _ { i } \sin \psi _ { w i } } \\ { \left. \dot { \psi } _ { w i } = r _ { i } + \dot { \beta } _ { i } \right. } \end{array}
+$$
+
+where $\pmb { \eta } _ { i } = \left[ x _ { i } , y _ { i } , \psi _ { i } \right] ^ { T }$ denotes the position and attitude vector of the ith USV. $\pmb { \nu } _ { i } = \left[ u _ { i } , \upsilon _ { i } , r _ { i } \right] ^ { T }$ denotes the velocity vector. $\beta _ { i } = \arctan ( \upsilon _ { i } / u _ { i } )$ isthe sideslip angle,and $U _ { i } = \sqrt { u _ { i } ^ { 2 } + \upsilon _ { i } ^ { 2 } }$ is the total speed of the ith USV.The dynamic model for the ith USV is given as follows:
+
+$$
+\left\{ \begin{array} { l l } { \dot { u } _ { i } = \frac { m _ { 2 2 , i } } { m _ { 1 1 , i } } v _ { i } r _ { i } - \frac { d _ { 1 1 , i } } { m _ { 1 1 , i } } u _ { i } + \frac { \tau _ { u i } } { m _ { 1 1 , i } } + \frac { d _ { w u i } } { m _ { 1 1 , i } } } \\ { \dot { v } _ { i } = - \frac { m _ { 1 1 , i } } { m _ { 2 2 , i } } u _ { i } r _ { i } - \frac { d _ { 2 2 , i } } { m _ { 3 3 , i } } v _ { i } + \frac { d _ { w v i } } { m _ { 2 2 , i } } } \\ { \dot { r } _ { i } = \frac { m _ { 1 1 } - m _ { 2 2 } } { m _ { 3 3 , i } } u _ { i } v _ { i } - \frac { d _ { 3 3 , i } } { m _ { 3 3 , i } } r _ { i } + \frac { \tau _ { r i } } { m _ { 3 3 , i } } + \frac { d _ { w r i } } { m _ { 3 3 , i } } } \end{array} \right.
+$$
+
+where ${ \pmb M } _ { i } = d i a g ( m _ { 1 1 , i } , m _ { 2 2 , i } , m _ { 3 3 , i } )$ is the inertia matrix of thevessel. $D _ { i } = d i a g ( d _ { 1 1 , i } , d _ { 2 2 , i } , d _ { 3 3 , i } )$ representsthe hydrodynamic damping matrix. $\pmb { \tau }

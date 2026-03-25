@@ -1,0 +1,21 @@
+le $\sigma$ is introduced to solve the under - actuated problem at the kinematic level. After introducing $\sigma$ , the coordinated position error is re - defined as:
+
+$$
+e _ { c i 2 } = e _ { c i 1 } + \left[ \sigma \right]
+$$
+
+Similarly, the derivative of $e _ { c i 2 }$ with respect to time is obtained as:
+
+$$
+\begin{array} { c } { { e _ { c i 2 } = - S ( r _ { e } ) e _ { c _ { i 2 } } + { \varpi _ { i } } v _ { i } + \displaystyle \sum _ { j = 1 } ^ { N } a _ { i j } \left[ \begin{array} { c } { { 0 } } \\ { { v _ { j } } } \end{array} \right] } } \\ { { - \bar { \pmb { R } } _ { i } ^ { T } ( \psi _ { i } ) \displaystyle \left( \sum _ { j = 1 } ^ { M } a _ { i j } \dot { \bar { \eta } } _ { j } + \sum _ { l = M + 1 } ^ { N } a _ { i l } \dot { \bar { \eta } } _ { l } \right) } } \end{array}
+$$
+
+$\begin{array} { r } { \varpi _ { i } = d i a g \{ \sum _ { j = 1 } ^ { N } a _ { i j } , \sigma \} } \end{array}$ and $\pmb { v } _ { i } = [ u _ { i } , r _ { i } ] ^ { T }$
+
+For the $i$ -th ship, design the following fixed - time distributed containment virtual control law:
+
+$$
+\boldsymbol { \alpha _ { v i } } = \boldsymbol { \varpi _ { i } ^ { - 1 } } \left( \begin{array} { l } { \bar { \pmb { R } } _ { i } ^ { T } ( \psi _ { i } ) \left( \displaystyle \sum _ { j = 1 } ^ { M } a _ { i j } \dot { \pmb { \eta } } _ { j } + \displaystyle \sum _ { l = M + 1 } ^ { N } a _ { i l } \dot { \pmb { \eta } } _ { l } \right) } \\ { - \pmb { K } _ { c 1 } s i g ^ { w _ { v } } ( \pmb { e } _ { c _ { i 2 } } ) - \pmb { K } _ { c 2 } s i g ^ { r _ { v } } ( \pmb { e } _ { c _ { i 2 } } ) } \\ { - \displaystyle \sum _ { j = 1 } ^ { N } a _ { i j } \left[ \boldsymbol { 0 } _ { j } \right] } \end{array} \right) _ { \mathcal { L } }
+$$
+
+where $\begin{array} { r } { s i g ( e ) = s i g n ( e ) | e | , \alpha _ { v i } = [ \alpha _ { u i } , \alpha _ { r i } ] ^ { T } \in \mathbb { R } ^ { 2 \times 1 } } \end{array}$ is the virtual control law, and $K _ { c i } \in \mathbb { R } ^ { 2 \times 2 } ( i = 1 , 2 )$ is the diagonal matrix. Combining equations (16) and (17), when $u _ { i } - \alpha _ { u i }  0$ and $r _ { i } - \alpha _ { r i }  0$ , the following equation holds true.

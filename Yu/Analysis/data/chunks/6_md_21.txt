@@ -1,0 +1,14 @@
+g of the three USVs under two methods. It can be observed that throughout the entire process, the proposed scheme enables the USVs to quickly track the desired values.Fig.8 demonstrates the performance of the sideslip angle observer，while Fig. 9 illustratesthe observation effectiveness of the disturbance observer for USV1 in terms of total disturbance. $t _ { 0 }$ is the start time, $t _ { 0 } = 3 0 0 \mathrm { s }$ ， $t _ { f }$ is the final time, $t _ { f } = 1 2 0 0 \mathrm { s }$ . In order to quantitatively compare the estimation performance of the two observers, Table 2 presents the performance metrics of the USV1 observers.It is evident that the MRT and lumped disturbance cumulative error of $\mathrm { F x D O }$ are significantly lower.
+
+Table 2 Performance comparison of observer for USV1
+
+<table><tr><td>Observer</td><td>FxDO</td><td>DO</td></tr><tr><td>MRT(s)</td><td>28</td><td>55</td></tr><tr><td>l-a(N-s)</td><td>4.07</td><td>8.99</td></tr><tr><td>-ad · s)</td><td>0.18</td><td>1.09</td></tr><tr><td>| -anldr(N·m· s)</td><td>3.00</td><td>4.18</td></tr></table>
+
+$$
+\begin{array} { l } { \displaystyle \{ \mathrm { M A E } = \frac { 1 } { t _ { f } - t _ { 0 } } \int _ { t _ { 0 } } ^ { t _ { f } }  e ( t )  d t } \\ { \displaystyle \{ \mathrm { E C } = \int _ { t _ { 0 } } ^ { t _ { f } }  \tau _ { h ^ { 2 } } ( t )  d t \} } \\ { \displaystyle \{ \mathrm { M T V } = \frac { 1 } { t _ { f } - t _ { 0 } } \int _ { t _ { 0 } } ^ { t _ { f } }  \tau _ { h 1 } ( t + 1 ) - \tau _ { h 1 } ( t )  d t } \end{array}
+$$
+
+Table 3 Performance indicators for the USV1 controller
+Fig.10 presents the actual controller output, where an actuator fault occurs at 30Os.As the fault evolves,the desired control force value increases,resulting from the compensation effect of the disturbance observer.For the
+
+<table><tr><td colspan="2">Indexes</td><td>Items</td><td>FxD0-FxSMC</td><td>DO-SMC</td></tr><tr><td rowspan="3">EC</td><td>Tm1(N²·s)</td><td>982.32</td><td>1001.16</td><td rowspan="3"></td></tr><tr><td>Tm1 (N²· m²·s)</td><td>78.76</td><td>79.01</td></tr><tr><td>Tmu (N)</td><td>0.2033</td><td>0.2341</td></tr><tr><td rowspan="2">MTV</td><td></td><td></td><td></td><td></td></tr>

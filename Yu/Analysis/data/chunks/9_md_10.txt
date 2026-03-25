@@ -1,0 +1,11 @@
+S _ { i } ( r _ { i } ) { \pmb { \upsilon } } _ { i } \ + \ J _ { i } ( \psi _ { i } ) { \pmb { M } } _ { 0 , i } ^ { - 1 } ( - { \pmb { C } } _ { i } ( { \pmb { \upsilon } } _ { i } ) { \pmb { \upsilon } } _ { i } \ - } } \end{array}$ $\pmb { { D } } _ { i } ( \pmb { \upsilon } _ { i } ) \pmb { \upsilon } _ { i } - \Delta \pmb { M } _ { i } \pmb { \dot { \upsilon } } _ { i } + \pmb { d } _ { i } )$ is compound disturbance vector with
+
+$$
+S _ { i } ( r _ { i } ) = { \left[ \begin{array} { l l l } { 0 } & { - r _ { i } } & { 0 } \\ { r _ { i } } & { 0 } & { 0 } \\ { 0 } & { 0 } & { 0 } \end{array} \right] }
+$$
+
+The virtual leader’s trajectory is $\pmb { \eta } _ { 0 } ( t ) ~ = ~ [ x _ { 0 } ( t ) , y _ { 0 } ( t )$ , $\psi _ { 0 } ( t ) ] ^ { \mathrm { T } }$ with $x _ { 0 } ( t ) , y _ { 0 } ( t )$ and $\psi _ { 0 } ( t )$ being three components in surge, sway and heave, respectively, which is planned according to some certain mission.
+
+Assumption 3: The three components of $\eta _ { 0 } ( t )$ and their first two time derivatives are bounded.
+
+The control objective is to propose a distributed FxT time-varying formation control scheme for ASVs under Assumptions 1-3 aimed at maintaining a desired relative position between each follower and the leader, which ensures that all ASVs move in a specific formation pattern with formation errors converging to the origin within a fixed settling time.

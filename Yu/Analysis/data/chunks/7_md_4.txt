@@ -1,0 +1,13 @@
+tor for ith follower in the earth-frame,consisting of the longitudinal and transverse displacement $( x _ { i } , y _ { i } )$ , and the heading angle $\psi _ { i } \in [ 0 , 2 \pi ] ; \nu _ { i } = [ u _ { i } , v _ { i } , r _ { i } ] ^ { T } \in \mathbb { R } ^ { 3 }$ is the velocity vector for ith follower in the body-fixed frame,consisting of the surge velocity $u _ { i }$ , the sway velocity $v _ { i }$ , and the yaw rate $r _ { i } . R ( \psi _ { i } )$ is the rotation matrix expressed as:
+
+$$
+R ( \psi _ { i } ) = \left[ \begin{array} { c c c } { \cos ( \psi _ { i } ) } & { - \sin ( \psi _ { i } ) } & { 0 } \\ { \sin ( \psi _ { i } ) } & { \cos ( \psi _ { i } ) } & { 0 } \\ { 0 } & { 0 } & { 1 } \end{array} \right]
+$$
+
+where the property $\| R ( \psi _ { i } ) \| = 1 . ~ M _ { i }$ is the inertial matrix including the added mass, which is invertible,symmetric and positive definite. $C _ { i } ( \nu _ { i } )$ is the Coriolis and centripetal matrix; $D _ { i } ( \nu _ { i } )$ is the damping matrix.
+
+$$
+\begin{array} { r } { M _ { i } = \left[ \begin{array} { c c c } { m _ { i ( 1 1 ) } } & { 0 } & { 0 } \\ { 0 } & { m _ { i ( 2 2 ) } } & { m _ { i ( 2 3 ) } } \\ { 0 } & { m _ { i ( 3 2 ) } } & { m _ { i ( 3 3 ) } } \end{array} \right] } \\ { C _ { i } ( \nu _ { i } ) = \left[ \begin{array} { c c c } { 0 } & { 0 } & { c _ { i ( 1 3 ) } } \\ { 0 } & { 0 } & { c _ { i ( 2 3 ) } } \\ { c _ { i ( 3 1 ) } } & { c _ { i ( 3 2 ) } } & { 0 } \end{array} \right] } \\ { D _ { i } ( \nu _ { i } ) = \left[ \begin{array} { c c c } { d _ { i ( 1 1 ) } } & { 0 } & { 0 } \\ { 0 } & { d _ { i ( 2 2 ) } } & { d _ { i ( 2 3 ) } } \\ { 0 } & { d _ { i ( 3 2 ) } } & { d _ { i ( 3 3 ) } } \end{array} \right] } \end{array}
+$$
+
+where $m _ { i ( 1 1 ) } = m _ { i } - X _ { \dot { u } _ { i } }$ ， $m _ { i ( 2 2 ) } = m _ { i } - Y _ { \dot { v } _ { i } }$ ， $m _ { i ( 2 3 ) } =$ $m _ { i ( 3 2 ) } = m _ { i } x _ { g _ { i } } - Y _ { \dot { r } _ { i } } , m _ { i ( 3 3 ) } = I _ { z _ { i } } - N _ { \dot { r } _ { i } } , c _ { i ( 3 1 ) } = -$ $c _ { i ( 3 1 ) } = - c _ { i ( 1 3 ) } =$ $m _ { i ( 2 2 ) } v _ { i } + m _ { i ( 2 3 ) } r _ { i } , c _ { i ( 3 2 ) } = - c _ { i

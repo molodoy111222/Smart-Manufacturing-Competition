@@ -1,0 +1,15 @@
+ergence rate.
+
+Remark 4: To realize the desired control performance in the simulations, firstly, parameters $p _ { 1 } , \ p _ { 2 }$ and $p _ { 3 }$ should be carefully selected to avoid the singularity issue. The gains $\mu _ { 1 , i } , \mu _ { 2 , i } , \mu _ { 3 , i }$ and $\mu _ { 4 , i }$ are selected to guarantee the convergence speed of formation errors. Specifically, larger values of $\mu _ { 1 , i } , \mu _ { 2 , i } , \mu _ { 3 , i }$ and $\mu _ { 4 , i }$ can improve the convergence rates but may also amplify the amplitudes of control input signals. For the DFxTEO and FxTISMDO, appropriate selections of $\Gamma _ { i }$ and $\kappa _ { d o , i }$ are critical to balancing estimation accuracy and mitigating chattering phenomena. Additionally, since the control performance depends on all parameters collectively, a systematic tuning approach is essential rather than adjusting parameters individually.
+
+![](images/df2eac119df9fa5d21a1e3242a1bdff94ec235a1bce76e6ac823a5db84b8e929.jpg)
+FIGURE 8. Velocity estimates of the DFxTEOs.
+
+![](images/05d96d9a4d7bd95aa981b3d5281af750c5e6e966f5f89de6ea93ce747fe6fe6a.jpg)
+FIGURE 9. The FxTNTSM surfaces under the control law $\tau _ { j }$ .
+
+![](images/3b9e400af89052e640196894c2eca48b47344a6b5b63c74fa4eeb13453c40b9d.jpg)
+FIGURE 10. Compound disturbance estimation errors of four follower ASVs.
+
+![](images/18ae644625c9a78aa90e615566a9e0248b6e74fa8e1b62a55d35edb0c1d33943.jpg)
+FIGURE 11. Control inputs of four follower ASVs.

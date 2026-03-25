@@ -1,0 +1,24 @@
+# C. Stability analysis
+
+According to Equations (27), (33), (34), the Lyapunov function is chosen:
+
+$$
+\dot { V _ { i } } = \Sigma _ { \mathrm { i = 1 } } ^ { n } \left\{ \frac { 1 } { 2 } s _ { \mathrm { i 1 } } ^ { T } s _ { \mathrm { i 1 } } + \frac { 1 } { 2 } s _ { \mathrm { i 2 } } ^ { T } \mathsf { M } s _ { \mathrm { i 2 } } + \frac { 1 } { 2 } \xi _ { i 1 } ^ { T } \xi _ { i 1 } + \frac { 1 } { 2 } \xi _ { i 2 } ^ { T } \xi _ { i 2 } \right\}
+$$
+
+Derivation of the above equation gives:
+
+$$
+\dot { V } _ { i } = \Sigma _ { \mathrm { i = } 1 } ^ { n } \big \{ { s _ { i 1 } ^ { T } \dot { s } _ { i 1 } + s _ { i 2 } ^ { T } M \dot { s } _ { i 2 } + \xi _ { i 1 } ^ { T } \dot { \xi } _ { i 1 } + \xi _ { i 2 } ^ { T } \dot { \xi } _ { i 2 } } \big \}
+$$
+
+According to Equations (27) and (33),the first term of (34) is:
+
+$$
+\begin{array} { r l } { s _ { i 1 } ^ { T } \dot { s } _ { i 1 } = s _ { i 1 } ^ { T } ( z _ { i 1 } - \pi _ { i 1 } ) } \\ { = } & { s _ { i 1 } ^ { T } ( - \displaystyle { \sum _ { j \in M _ { i } } a _ { j } R ( \psi _ { j } ) } v _ { j } } \\ { \quad } & { \quad + a _ { i d 1 } R ( \psi _ { i } ) ( s _ { i 2 } + \bar { \alpha } _ { i 1 } + \xi _ { i 2 } ) } \\ { \quad } & { \quad - a _ { i 0 } \eta _ { r } - \bar { \xi } _ { i 1 } - \bar { \pi } _ { i 1 } ) } \\ { = } & { s _ { i 1 } ^ { T } ( - \displaystyle { \sum _ { j \in M _ { i } } a _ { i j } R ( \psi _ { j } ) } v _ { j } } \\ { \quad } & { \quad + a _ { i d } R ( \psi _ { i } ) ( s _ { i 2 } + \xi _ { i 2 } ) + a _ { i d } R ( \psi _ { i } ) ( \bar { \alpha } _ { i 1 } - \alpha _ { i 1 } ) } \\ { \quad } & { \quad + a _ { i d } R ( \psi _ { i } ) \alpha _ { i 1 } - a _ { i 0 } \bar { \eta } _ { r } - \bar { \xi } _ { i 1 } - \bar { \pi } _ { i 1 } ) } \end{array}
+$$
+
+Substituting (27) and (32) into the above equation gives:
+
+$$
+\begin{array} { l } { { \displaystyle s _ { i 1 } ^ { T } \dot { s } _ { i 1 } = s _ { i 1 } ^ { T } ( - \sum _ { j \in N _ { i } } a _ { i j } R \big ( \psi _ { j } \big ) v _ { j } + a _ { i d } R ( \psi _ { i } ) s _ { i 2 } } } \\ { ~ + a _ { i d } R ( \psi _ { i } ) \alpha _ { i c } - a _ { i 0 } \dot { \eta } _ { d } + L _ { i 1 } \xi _ { i 1 } + K _

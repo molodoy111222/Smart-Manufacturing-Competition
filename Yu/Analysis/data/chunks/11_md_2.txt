@@ -1,0 +1,7 @@
+e contributions of this paper are as follows:
+
+1) Introduce graph theory to design virtual control laws for follower ships, achieve USV formation transformation by changing topology, and enhance flexibility.
+2) Design relevant controllers and disturbance observers based on fixed - time theory.
+3) Introduce a smooth saturation function and design an auxiliary function for compensation.
+
+The rest of this paper is organized as follows. In Section 2, mathematical model and problem formulation are given. Section 3 is devoted to a systematic procedure for the proposed controller. In Section 4, analysis of system stability and performance of the controller are formulated. In Section 5, some numerical simulations are given to illustrate the effectiveness of the proposed approach. Section 6 contains the conclusion.

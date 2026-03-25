@@ -1,0 +1,13 @@
+# A. Kinematic controller
+
+The primary goal of this section is to estimate the unmeasured components of the ocean current velocity, thus creating a virtual velocity $\upsilon _ { c }$ that allows the USV to follow the desired position. In the outer-loop control structure, an ocean current estimator is developed by combining the back stepping technique with Lyapunov stability theory. The following assumptions are necessary for the controller's development
+
+Assumption 1 [17,18] The component of the velocity vector of the USV $\nu$ along the $Y _ { b } -$ axis is constrained by an unknown positive real value, so that su $\| \nu ( t ) \| \leq S _ { w }$ .
+
+Assumption 2 [17,18] The lumped of the external disturbances $d _ { i } \left( i = u , ~ \nu , ~ r \right)$ are limited by positive real value $d _ { i \mathrm { \ m a x } } \ ;$ i.e., $\left\| d _ { i } \right\| \le d _ { i { \mathrm { ~ m a x } } }$ ,where $d _ { i \operatorname* { m a x } } \big ( i = u , ~ \nu , ~ r \big )$ are positive constants with unspecified values.
+
+Assumption 3 [17,18] The velocity of the ocean currents is considered time-varying and is bounded by a positive limit $\nu _ { c \mathrm { \ m a x } } \sim 0$ . Such that $\left. \nu _ { c } \right. = \sqrt { \nu _ { c x } ^ { 2 } + \nu _ { c y } ^ { 2 } } \leq \nu _ { c \mathrm { \ m a x } }$ .
+
+Assumption 4 [19] The desired posture $\boldsymbol { \eta _ { d } } = \left[ \boldsymbol { x _ { d } } \quad \boldsymbol { y _ { d } } \quad \boldsymbol { \psi _ { d } } \right] ^ { T }$ and its first derivative are smooth and time-varying bounded; i.e., for all $t \succ 0$ , there exist positive constants $\rho _ { _ i }$ , $i = 1$ , 2 such that $\left\| \eta _ { d } \right\| \le \rho _ { 1 }$ and $\left\| \dot { \eta } _ { d } \right\| \leq \rho _ { 2 }$
+
+Assumption 5 All unknown variables, including the components of current velocities $\nu _ { c x } \mathrm { ~ , ~ } \nu _ { c y }$ , the components of the vector of uncertainties of the USV parameters $\Theta$ , as well as the components of the vector of external disturbances $\tau _ { d }$ which will subsequently be estimated and compensated by the estimation laws , are assumed to be constant or

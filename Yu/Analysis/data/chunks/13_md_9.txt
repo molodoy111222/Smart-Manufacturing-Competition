@@ -1,0 +1,41 @@
+we obtain
+
+$$
+0 \leq V _ { e } ( t ) \leq \frac { c } { \gamma } + [ V _ { e } ( 0 ) - \frac { c } { \gamma } ] e ^ { - \gamma t } .
+$$
+
+From equation (23), it is evident that $V _ { e }$ will exponentially converge to a region $\Omega _ { Q }$ around the origin and ultimately be bounded. The radius of this region is given by
+
+$R _ { Q } = C _ { z } ^ { 2 } / [ 8 \varepsilon ( \lambda _ { m i n } ( K _ { 0 } ) - \varepsilon _ { 1 } ) ]$ . Furthermore, using the definition of $V _ { e }$ , the disturbance estimation error will also exponentially converge to a region $\Omega _ { n }$ ,which is centered at the origin, with a radius $R _ { m } = C _ { z } / [ 2 \sqrt { \varepsilon ( \lambda _ { m i n } ( K _ { 0 } ) - \varepsilon _ { 1 } ) } ]$ .
+
+Remark $^ { l }$ : When $C _ { z } = 0$ , the disturbance is unknown constant disturbance, the disturbance observer exhibits exponential stability. As a result, $\tilde { \delta }$ will decay exponentially to zero. At this time, the disturbance is unknown constant disturbance.
+
+We define the desired trajectory of the vehicle as $\eta _ { d } =$ $[ x _ { d } , y _ { d } , \psi _ { d } ] ^ { T }$ and introduce the following error vectors:
+
+$$
+\begin{array} { r } { \eta _ { e } = \eta - \eta _ { d } , } \\ { \chi _ { e } = v - \chi _ { 1 } , } \end{array}
+$$
+
+where $\chi _ { 1 }$ represents the stabilization function vector.
+
+The design of the control law will proceed through the subsequent two stages.
+
+Step $^ { l }$ : We design the Lyapunov function candidate as follows:
+
+$$
+V _ { 1 } = \frac { 1 } { 2 } \eta _ { e } ^ { T } \eta _ { e } .
+$$
+
+The time derivative of $\eta _ { e }$ is given by
+
+$$
+\begin{array} { r l } & { \dot { \eta } _ { e } = \dot { \eta } - \dot { \eta } _ { d } } \\ & { \quad = R ( \psi ) v - \dot { \eta } _ { d } } \\ & { \quad = R ( \psi ) \chi _ { e } + R ( \psi ) \chi _ { 1 } - \dot { \eta } _ { d } . } \end{array}
+$$
+
+By (27), we get
+
+$$
+\begin{array} { r l } & { \dot { V } _ { 1 } = \eta _ { e } ^ { T } \dot { \eta } _ { e } } \\ & { \qquad = \eta _ { e } ^ { T } [ R ( \psi ) \chi _ { 1 } - \dot { \eta } _ { d } ] + \eta _ { e } ^ { T } R ( \psi ) \chi _ { e } . } \end{array}
+$$
+
+The vector of s

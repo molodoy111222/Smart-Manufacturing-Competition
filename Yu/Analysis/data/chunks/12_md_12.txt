@@ -1,0 +1,23 @@
+iability in the wolves' movements, while $X$ represents the current position of an individual grey wolf.
+
+$$
+\begin{array} { r } { \{ { { X } _ { 1 } } = { { X } _ { \alpha } } - { { A } _ { 1 } } \cdot ( { { D } _ { \alpha } } )  } \\ {  \{ { { X } _ { 2 } } = { { X } _ { \beta } } - { { A } _ { 2 } } \cdot ( { { D } _ { \beta } } )  } \\ {  { { X } _ { 3 } } = { { X } _ { \gamma } } - { { A } _ { 1 } } \cdot ( { { D } _ { \gamma } } )  } \\ {   ( t + 1 ) = \frac { { { X } _ { 1 } } + { { X } _ { 2 } } + { { X } _ { 3 } } } { 3 }  } \end{array}
+$$
+
+Where $X _ { 1 } , ~ X _ { 2 }$ and $X _ { 3 }$ represent the step lengths and directions of the $\omega$ wolf towards the $\alpha , ~ \beta$ and $\gamma$ wolves, respectively. Equation (14) defines the final position of the $\omega$ wolf.
+
+In the hunting process, the behavior of the grey wolves is defined as follows:
+
+$$
+\begin{array} { l } { { D = | C _ { 1 } \cdot X _ { p } ( t ) - X ( t ) | } } \\ { { X ( t + 1 ) = X _ { p } ( t ) - A \cdot C } } \end{array}
+$$
+
+Equation (13) represents the distance between the individual and the prey, while Equation (14) is the position update formula for the grey wolves. Here, $t$ is the current iteration count, $A$ and $C$ are coefficient vectors, and $X _ { p }$ and $X$ denote the position vectors of the prey and the grey wolf, respectively. The calculations for $A$ and $C$ are as follows:
+
+$$
+\begin{array} { l } { A = 2 a \cdot r _ { 1 } - a } \\ { C = 2 \cdot r _ { 2 } } \end{array}
+$$
+
+Where $a$ is the convergence factor, which decreases linearly from 2 to 0 as the number of iterations increases. When $| { \cal A } | > 1$ , the algorithm performs global search, and when $| A | < 1$ , the algorithm performs local search. The magnitudes of $r _ { 1 }$ and $r _ { 2 }$ are random numbers between [0,1].
+
+The GWO parameters are set as follows: population size $N _ { p o p } = 2 0$ and the maximum number of iterations $M A X _ { i t e r } = 1 0 0$ . Additionally, to narrow the search range and reduce the hyperparameter optimization time, the upper and lower bounds of the hyperparameters, $U _ { b }$ and $L _ { b }$ , are set as follows: $\boldsymbol { U _ { b } } = \left( C _ { u

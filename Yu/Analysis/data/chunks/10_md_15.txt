@@ -1,0 +1,23 @@
+# IV. SIMULATION RESULTS
+
+To assess the effectiveness of the proposed control method, this section presents numerical simulations. The parameters for the USV were derived from the work of [6], while those for the AUV were sourced from [11].
+
+In the simulation, a curve was selected as the reference trajectory for USV-AUV cooperative control, denoted as $\eta _ { d }$ .
+
+$$
+\left\{ \begin{array} { l } { { x _ { d } = 0 . 2 5 t } } \\ { { y _ { d } = \sin { \left( 0 . 2 5 t \right) } + 0 . 2 5 t } } \\ { { \psi _ { d } = 0 . 0 1 t } } \end{array} \right. \ .
+$$
+
+Particularly, the reference depth of the AUV is $z _ { d } = - 2$ . The disturbance for the USV is set as follows:
+
+$$
+\begin{array}{c} \mathbf { d } _ { u } = \left[ - 0 . 9 + 2 \sin \left( 0 . 0 2 t \right) + 1 . 5 \sin \left( 0 . 1 t \right) \right.  \\ { \left. - 0 . 9 + 2 \sin \left( 0 . 0 2 t - \frac { \pi } { 6 } \right) + 1 . 5 \sin \left( 0 . 3 t \right) \right] . } \end{array}
+$$
+
+The disturbance for the AUV is set as follows:
+
+$$
+\mathbf { d } _ { a } = \left[ \begin{array} { c } { - 1 0 + 5 \sin \left( 0 . 2 t \right) + 2 \cos \left( 0 . 1 t \right) } \\ { 8 + 5 \sin \left( 0 . 2 t \right) + 2 \cos \left( 0 . 0 5 t \right) } \\ { 5 + 2 \sin \left( 0 . 1 t \right) + \cos \left( 0 . 0 5 t \right) } \\ { 5 + \sin \left( 0 . 1 t \right) + 2 \cos \left( 0 . 2 t \right) } \end{array} \right] .
+$$
+
+The controller parameters for the USV-AUV can be found in the following: $q _ { u } \ = \ 3$ , $p _ { u } ~ = ~ 5$ , $k _ { 1 u } ~ = ~ 5 \times 1 0 ^ { - 3 }$ , $k _ { 2 u } = 5 \times 1 0 ^ { - 3 }$ , $\alpha _ { u } = 1$ , $\beta _ { u } = 2$ , $c _ { 1 u } = 1 . 2$ , $c _ { 2 u } = 1 . 4$ $\lambda _ { 1 u } = 1 . 0 2$ , $\lambda _ { 2 u } = 0 . 9$ , $K _ { u 0 } = \mathrm { d i a g } \{ 2 , 2 , 2 \}$ . $q _ { a } = 3$ , $p _ { a } = 5$ $k _ { 1 a } = 5 \times 1 0 ^ { - 3 }$ , $k _ { 2 a } = 5 \times 1 0 ^ { - 3 }$ , $\alpha _ { a } = 1$ , $\beta _ { a } = 2$ , $c _ { 1 a } = 1 . 2$ $c _ { 2 a } = 1 . 4$ , $\lambda _ { 1 a } = 1 . 0 2$ , $\lambda _ { 2 a } = 0 . 9 , K _ { a 0 } = \mathrm { d i a g } \{ 2 , 2 , 2 , 2 \}$ . The initial state of USV-AUV are as follows: $\eta _ { u } ( 0 ) \ =$ $[ 0 . 5 , 0 .

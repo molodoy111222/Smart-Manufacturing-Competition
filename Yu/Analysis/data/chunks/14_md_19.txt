@@ -1,0 +1,4 @@
+oth $T _ { O , 1 }$ and $T _ { O , 2 }$ , thus strengthenκı, , , ,ing the finite-time convergence effect. Therefore, in terms of the convergence speed, a smaller $\ell _ { \iota , O }$ and a larger √ $\kappa _ { \iota , O , 2 }$ are preferable. Since $\operatorname { t a n h } ( 1 ) ~ \approx ~ 0 . 7 6 1 5$ and $\sqrt { 2 } \approx 1 . 4 1 4 2$ , . .the upper bounds of the convergence time can be further simplified as $T _ { O , 1 } \leq 1 . 8 5 7 1 \times [ V ( \bar { 0 } ) ] ^ { ( 1 - \ell _ { 2 , O } ) / 2 } / \left[ { K _ { \iota , O , 2 } \left( 1 - \ell _ { \iota , O } \right) } \right]$ and $T _ { O , 2 } \leq 1 . 4 1 4 2 \left[ V \left( T _ { O , 1 } \right) \right] ^ { 1 / 2 } / \left[ \kappa _ { \iota , O , 2 } \left( 1 + \bar { \ell _ { \iota , O } } \right) \iota \right]$ .
+
+![](images/2b9594bcba9e0ad1cd079228d90de21cc9732db46ae4bd67c136d97ea8030483.jpg)
+Fig. 1. The overall structure diagram.

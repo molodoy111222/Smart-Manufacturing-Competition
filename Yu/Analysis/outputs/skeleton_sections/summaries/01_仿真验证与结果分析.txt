@@ -1,0 +1,47 @@
+<think>
+The user has provided a detailed skeleton of Chapter 5 ("仿真验证与结果分析"), and has asked me to compress it into a "skeleton summary" of 120-250 words.
+
+Let me analyze the content:
+
+The chapter covers:
+1. 仿真实验设置 (Simulation Experiment Setup)
+2. 控制参数配置 (Control Parameter Configuration)
+3. 轨迹跟踪性能对比 (Trajectory Tracking Performance Comparison)
+4. 误差收敛与稳态性能分析 (Error Convergence and Steady-State Performance Analysis)
+5. 环境扰动估计与鲁棒性验证 (Environmental Disturbance Estimation and Robustness Verification)
+6. 本章小结 (Chapter Summary)
+
+The "defined content table" is empty, meaning there are no previously defined terms, symbols, or rules that need to be checked.
+
+Let me compress this into 120-250 words with 3-6 bullet points:
+
+Key points to include:
+- What logical tasks this chapter undertakes
+- What key definitions, symbols, or formula relationships are arranged
+- What content subsequent chapters should avoid repeating
+
+Let me write the summary:
+
+1. 仿真实验设置 - Two sea state cases using first-order Markov process and Torsethaugen spectrum
+2. 参数配置 - Controller parameters K_o1, K_o2, k_2-k_5, α_1d, α_2d, LOS guidance parameters
+3. 性能对比 - Convergence time data (1.71s vs 5.87s), trajectory tracking comparison
+4. 误差分析 - Average steady-state error reduced from 0.0419m to 0.018m, 70.87% improvement in convergence speed
+5. 扰动估计 - Disturbance observer verification, robustness under noise and wave disturbances
+
+
+6. 小结 - 主要结论总结
+
+Let me make sure the word count is between 120-250 words.
+
+Now I need to condense this further into a clean, high-density summary that captures the essential findings and methodological approach. The summary should emphasize the key performance improvements—the 70.87% convergence speed gain and error reduction from 0.0419m to 0.018m—while noting the parameter configurations and robustness validation across different sea conditions. I'll focus on what this chapter establishes for subsequent analysis rather than restating the experimental setup details.
+</think>
+
+仿真验证与结果分析
+
+仿真场景涵盖两种典型海况：案例一采用一阶马尔可夫过程模拟，案例二采用Torsethaugen双峰谱描述真实海浪环境。控制器参数包括观测器增益矩阵K_o1、K_o2，滑模增益k_2至k_5，以及积分滑模面参数α_1d、α_2d，自适应律增益矩阵同步配置完成。
+
+轨迹跟踪性能对比给出收敛时间数据：所提方法误差收敛耗时1.71秒，传统反步滑模控制需5.87秒。误差收敛与稳态性能分析章节量化平均稳态跟踪误差从0.0419米降至0.018米，收敛速度提升70.87%，并结合LOS制导律说明振荡抖振抑制机理。
+
+扰动观测器估计曲线与实际扰动值对比验证观测精度，区分估计值平滑与实际扰动剧烈变化的差异。鲁棒性测试在白噪声干扰和海浪扰动条件下进行。
+
+本章承担验证理论设计有效性的逻辑任务，提供了

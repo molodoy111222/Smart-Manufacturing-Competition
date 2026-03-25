@@ -1,0 +1,9 @@
+# B. Formation controller design
+
+An auxiliary dynamic system is applied to deal with the problem of actuator saturation constraints. The auxiliary dynamic system is designed as:
+
+$$
+\begin{array} { r } { \left\{ \dot { \xi } _ { i 1 } = - L _ { i 1 } \xi _ { i 1 } + a _ { i d } R ( \psi _ { i } ) \xi _ { i 2 } \right. } \\ { \left. \dot { \xi } _ { i 2 } = - L _ { i 2 } \xi _ { i 2 } + M _ { i } ^ { - 1 } \Delta \tau _ { i } \right. \qquad } \end{array}
+$$
+
+where $a _ { i d } = d _ { i } + a _ { i 0 }$ ， $\begin{array} { r } { d _ { i } = \sum _ { j \in N _ { i } } a _ { i j } } \end{array}$ ， $\varDelta \tau _ { i } = \tau _ { i } - \tau _ { i c }$ is the difference between the actual control input and the theoretical control input, $L _ { i 1 } , L _ { i 2 } \in \mathbb { R } ^ { 3 }$ is a positive definite diagonal matrix, $\xi _ { i 1 } , \xi _ { i 2 }$ is the auxiliary state vector.

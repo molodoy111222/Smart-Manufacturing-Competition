@@ -1,0 +1,19 @@
+# 4 Simulation Results
+
+In order to verify the effectiveness of the trajectory tracking control algorithm for underactuated ships based on fixed time observers designed in this paper, The ”LanXin” USV of Dalian Maritime University is used for simulation verification, and the model parameters are: $m _ { 1 1 } =$ 2652. $5 2 k g , m _ { 2 2 } = 2 8 2 5 . 5 7 k g , m _ { 3 3 } = 4 2 0 1 . 6 8 k g , d _ { 1 1 } =$ $8 4 8 . 1 3 k g / s , d _ { 2 2 } = 1 0 1 6 2 . 4 4 k g / s , d _ { 3 3 } = 2 2 7 2 1 . 6 3 k g / s$ . The other parameters of the control law are selected as: $\mu _ { 1 } =$ $2 . 5 8 M , \mu _ { 2 } = 6 M , \mu _ { 3 } = 3 . 4 M , \mu _ { 4 } = 2 . 9 M , a = 0 . 7 4 , b =$ 1.1, λ1 $= 0 . 5 , \lambda _ { 2 } = 1 , T = 0 . 3 , l _ { x } = 3 , l _ { y } = 1 . 5 , k _ { x } =$ $1 . 5 , k _ { y } = 3$ , $k _ { 1 } = 1 . 1 , k _ { 2 } = 0 . 9 5 , w _ { 1 } = 1 . 1 , w _ { 2 } = 0 . 9 5$ .
+
+It is assumed that the external wind and wave disturbances and model uncertainties are as follows :
+
+$$
+\left\{ \begin{array} { l l } { \tau _ { w u } = 4 0 0 \sin ( 0 . 2 t + \pi / 6 ) + 5 0 \cos ( 0 . 5 t ) + 3 v r - 0 . 4 u } \\ { \tau _ { w v } = 2 0 \sin ( 0 . 0 7 t + \pi / 5 ) + 1 0 \cos ( 0 . 3 t ) - 2 u r - 3 . 5 v } \\ { \tau _ { w r } = 1 0 \sin ( 0 . 1 t + \pi / 4 ) + 1 5 \cos ( 0 . 4 t ) + 0 . 3 u v - 5 r } \end{array} \right.
+$$
+
+The reference trajectory is set to:
+
+$$
+\left\{ \begin{array} { l } { { x _ { d } = 1 5 0 \sin ( 2 \pi t / 1 3 0 ) } } \\ { { y _ { d } = 1 5 0 \cos ( 2 \pi t / 1 3 0 ) } } \end{array} \right. \mathrm { ~ }
+$$
+
+The initial position of the USV is set to: $\begin{array} { r l r } { [ x ( 0 ) , y ( 0 ) , \psi ( 0 ) ] ^ { T } } & { { } = } & { [ 0 m , 1 0 0 m , 0 r a d ] ^ { T } } \end{array}$ The initial speed is set to: $[ u ( 0 ) , v ( 0 ) , r ( 0 ) ] ^ { T } = [ 0 m , 0 m , 0 r a d ] ^ { T }$ .
+
+The simulation results are as follows: Figure (2) shows the expected trajectory and actual driving trajectory of the USV; Figure (3) shows the position tracking error of USV in the direction of $x , y$ in the inertial coordinate system; Figure (4) shows the velocity of USV in the direction of $u , v , r$ in the attached coordinate system; Figur

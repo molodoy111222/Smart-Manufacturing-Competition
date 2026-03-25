@@ -1,0 +1,7 @@
+# Finite-Time Prescribed Performance Trajectory Tracking Control of MSVs with An Improved Disturbance Observer
+
+Yi Nie1, Zixuan Zheng1, Zhipeng Shen $^ { 1 , * }$ , Ning Zhang2, Haomiao Yu1 $^ { 1 }$ CollegeofMarineElectricalEngineering, DalianMaritimeUniversity, Dalian116026, P. R. China 2CollegeofF oreignLanguages, DalianMaritimeUniversity, Dalian116026, P. R. China E-mail: shenbert@dlmu.edu.cn
+
+Abstract: In order to achieve finite-time (FT) control for trajectory tracking of marine surface vehicles, a control scheme based on an improved nonlinear disturbance observer (INDO) and prescribed performance is proposed. Firstly, an INDO is designed using state estimation error feedback, and an adaptive law is employed to estimate the upper bound of its error, accurately estimating and compensating for unknown disturbances. Secondly, a non-logarithmic performance function is introduced to simplify computations effectively, enabling prescribed performance control for trajectory tracking. Finally, combining FT auxiliary functions with dynamic auxiliary functions, the negative impacts resulting from nonlinear saturation factors have been successfully mitigated. The effectiveness and superiority of the proposed control scheme are validated through simulation comparisons.
+
+Key Words: Prescribed Performance, Finite-Time, Input Saturation, Disturbance Observer, Trajectory Tracking Control

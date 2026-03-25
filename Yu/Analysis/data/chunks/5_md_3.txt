@@ -1,0 +1,11 @@
+control algorithm. Therefore, it is necessary to combine computationally efficient PPC with an IDO to bolster the robustness of the system.
+
+Taking inspiration from the above literature, we propose a finite-time prescribed performance control scheme combining FT auxiliary functions with dynamic auxiliary functions (FTPPCAF) based on INDO. The main content is as follows:
+
+• To enhance the MSV system’s capability in estimating time-varying disturbances, we have devised a novel
+
+INDO for accurate estimation and compensation of UED, eliminating the need for prior knowledge of system disturbances.
+To further conserve computational resources, we implemented PPC through a NLF.
+• In order to compensate for the adverse effects caused by nonlinear saturation factors, we combine FT auxiliary function with dynamic auxiliary function to develop FTPPCAF control scheme.
+
+The remaining sections are outlined as follows: Section 2 introduces the dynamic model and background knowledge of MSVs. Section 3 proposes the FTPPCAF scheme based on INDO and conducts stability analysis. Section 4 provides comparative simulation results, demonstrating the effectiveness and superiority of the proposed scheme. Finally, Section 5 concludes the paper.

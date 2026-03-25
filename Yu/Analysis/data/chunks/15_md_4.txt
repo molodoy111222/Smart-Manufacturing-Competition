@@ -1,0 +1,9 @@
+orque and the uncertain parameters of the system. Utilizing the information from the virtual velocity signal $\upsilon _ { c }$ obtained from the ocean currents estimator in the outer loop, the dynamic controller generates a control torque input. This control torque enables the USV to converge in realtime velocity to the desired virtual velocity already established by the outer loop. The proposed control method in this work offers several significant contributions, which are detailed as follows:
+
+(i) In this study, we introduce an ocean currents estimator designed to establish accurate update laws for real-time computation of the unmeasured velocity components, and of ocean currents. Unlike previous works [14-15], our developed ocean currents estimator is versatile enough to handle all types of ocean currents.
+
+(ii) By employing the regressor dynamics formulation, we propose a unified approach that allows adaptive updating laws to estimate both unknown dynamic parameters and external disturbances online.
+
+Consequently, we can obtain estimates of external torque disturbances solely based on the USV's position and velocity information, eliminating the need to install a torque sensor in its navigation system.
+
+This paper presents a comprehensive analysis of the USV's navigation in the presence of ocean currents and marine disturbances. In Section 2, we analyze the USV's behavior under these challenging environmental conditions. In Section 3, we define the problem statement, present the results of the adaptive controller, analyze the stability of the control system, and assess the convergence of the tracking errors. To demonstrate the effectiveness of the proposed controller, we perform numerical simulations in Section 4. Finally, Section 5 presents the conclusions of the study and outlines potential directions for future research.

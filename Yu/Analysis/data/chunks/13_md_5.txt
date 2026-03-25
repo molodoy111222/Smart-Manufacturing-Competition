@@ -1,0 +1,23 @@
+{ i k } \mathrm { s g n } ( \tau _ { i } ) , } & { \frac { \tau _ { i k } } { 1 + \alpha _ { 1 } } < | \tau _ { i } | \leq \tau _ { k } , } \\ & { \tau _ { i } < 0 , \mathrm { o r } \tau _ { i } > 0 } \\ & { \tau _ { i k } < 0 , \mathrm { o r } \tau _ { i } > 0 } \\ & { \tau _ { i k } < | \tau _ { i } | \leq \frac { \tau _ { i k } } { 1 - \alpha _ { i } } , } \\ { \tau _ { i k } ( 1 + \alpha _ { i } ) \mathrm { s g n } ( \tau _ { i } ) , } & { \tau _ { i k } < | \tau _ { i } | \leq \frac { \tau _ { i k } } { 1 - \alpha _ { i } } , } \\ & { \tau _ { i } < 0 , \mathrm { o r } \tau _ { i } > 0 } \\ & { \frac { \tau _ { i k } } { 1 - \alpha _ { i } } < | \tau _ { i } | \leq \frac { \tau _ { i k } ( 1 + \alpha _ { i } ) } { 1 - \alpha _ { i } } , } \\ { 0 , } & { 0 \leq | \tau _ { i } | < 1 + \alpha _ { i } , } \\ & { \tau _ { i k } < 0 , \mathrm { o r } \tau _ { i } > 0 } \\ & { \frac { \tau _ { i k } } { \alpha _ { i } } \leq | \tau _ { i } | < \tau _ { s , \mathrm { m i n } } , } \end{array} \right. } \end{array}
+$$
+
+where $\tau _ { i k } = \rho _ { i } ^ { 1 - k } \tau _ { i , m i n }$ with integer $k = 1 , 2 , \cdots$ , $i \ =$ $1 , 2 , 3$ and $\tau _ { i , m i n } > 0$ denotes the size of the dead-zone for $q _ { i } ( \tau _ { i } )$ and $0 < \rho _ { i } < 1 , \alpha _ { i } = ( 1 - \rho _ { i } ) / ( 1 + \rho _ { i } )$ .
+
+First of all, note that the hysteretic quantizer $q _ { i } ( \tau _ { i } )$ can be expressed as the sum of two separate parts as follows:
+
+$$
+q _ { i } ( \tau _ { i } ) = \tau _ { i } + d _ { i } ,
+$$
+
+where $d _ { i }$ represents the nonlinear term, for which, the following lemma holds.
+
+Lemma 1[15]: The nonlinearity $d _ { i }$ satisfies the following inequalities:
+
+$$
+\begin{array} { r l r } & { } & { d _ { i } ^ { 2 } \leq \alpha _ { i } ^ { 2 } \tau _ { i } ^ { 2 } , \quad \forall | \tau _ { i } | \geq \tau _ { i , m i n } , } \\ & { } & { d _ { i } ^ { 2 } \leq \tau _ { i , m i n } ^ { 2 } , \quad \forall | \tau _ { i } | \leq \tau _ { i , m i n } . } \end{array}
+$$
+
+Assumption $I$ : The rate of change of disturbances is constrained, such that we have the following condition
+
+$$
+\lVert \dot { \boldsymbol { \delta } } ( t ) \rVert \

@@ -1,0 +1,25 @@
+# C. Soft Actor Critic
+
+As mentioned above, the repulsive response coefficient $\rho$ , tangential response coefficient $\varepsilon$ , and tangential direction coefficient $\theta$ largely determine the merit of the planning results. To improve the quality of the planned paths and to enhance the generalizability of the NSGVF algorithm, we use deep reinforcement learning method to achieve adaptive adjustment of the key coefficients of the NSGVF algorithm.
+
+In this paper, the deep reinforcement learning framework of Soft Actor-Critic (SAC) is used, as shown in Fig. 2, with the pose of the USV and the sampled point cloud data as the state space, which is sampled at $5 ^ { \circ }$ intervals over a range of $1 0 0 ^ { \circ }$ in front of the USV. The state space is therefore defined as:
+
+$$
+\pmb { \mathcal { S } } = \left[ p ^ { \mathrm { T } } , \varphi ( p ) , ( p _ { d } - p ) ^ { \mathrm { T } } , d _ { 1 } , d _ { 2 } , \dots , d _ { 2 1 } \right]
+$$
+
+where $\varphi ( p )$ is the current heading angle of the USV, and $d _ { 1 } , d _ { 2 } , \ldots , d _ { 2 1 }$ denotes the distance information of point cloud of 21 groups.
+
+The NSGVF’s obstacle avoidance coefficients corresponding to the 21 point cloud data are taken as the action space:
+
+$$
+\pmb { \mathcal { A } } = \left[ \rho _ { 1 } , \varepsilon _ { 1 } , \theta _ { 1 } , \rho _ { 2 } , \varepsilon _ { 2 } , \theta _ { 2 } , \dots , \rho _ { 2 1 } , \varepsilon _ { 2 1 } , \theta _ { 2 1 } \right]
+$$
+
+The reward function is defined as follows:
+
+$$
+\pmb { \mathcal { R } } = \omega _ { o b s } r _ { o b s } + \omega _ { a n g } r _ { a n g } + \omega _ { l e n } r _ { l e n }
+$$
+
+where $r _ { o b s }$ characterizes the distance of the USV to the surface of the obstacle, and the further the USV is from the obstacle, the greater the reward value will be. $r _ { a n g }$ indicates the amount of change in USV heading angle after performing NSGVF according to the current action, and the smaller the change in heading angle, the larger the reward can be. $r _ { l e n }$ indicates that the distance between the next waypoint planned after the execution of NSGVF and the target location, with smaller distance and gr

@@ -1,0 +1,3 @@
+re work will generalize the proposed control framework to multiple ASVs. Compared to single-vessel application scenarios, cooperative control of multiple ASVs introduces greater complexity, particularly in handling collision avoidance, network connectivity, and communication delays. To address these issues, we plan to exploit a barrier function to modify the VF guidance module and the cost function to achieve safe cooperative motion. In addition, we will integrate the Lyapunov-Krasovskii function with the ADP algorithm to ensure robustness to communication delays.
+
+Index Terms—Autonomous surface vessel, path following, vector field guidance, optimal control, adaptive dynamic programming, uncertainty/disturbance observer.

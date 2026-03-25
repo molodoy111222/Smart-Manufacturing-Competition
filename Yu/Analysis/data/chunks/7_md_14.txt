@@ -1,0 +1,13 @@
+filter is $\alpha _ { i 1 } = 0 , \bar { \alpha } _ { i 1 } = 0 , \alpha _ { i 2 } = 0$
+
+In order to eliminate the filtering error $( \bar { \alpha } _ { i 1 } - \alpha _ { i 1 } )$ ，the filtering compensation signal is designed as follows:
+
+$$
+\dot { \pi } _ { i 1 } = K _ { i 1 } \pi _ { i 1 } + a _ { i d } R ( \psi ) ( \dot { \bar { \alpha } } _ { i 1 } - \alpha _ { i 1 } )
+$$
+
+Define the position compensation error as:
+
+$$
+s _ { \mathrm { i } 1 } = z _ { i 1 } - \pi _ { i 1 }
+$$

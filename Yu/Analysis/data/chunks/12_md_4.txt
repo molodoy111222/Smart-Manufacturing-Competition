@@ -1,0 +1,20 @@
+# 2.1 USV Motion Model
+
+Classic ship motion models can be divided into overall models, separated models, and response models. The overall model was first proposed by ABKOWITZ at the Massachusetts Institute of Technology in 1964. This model treats the hydrodynamic forces acting on the ship-propeller-rudder system as a whole and expresses these forces as functions of the motion and control parameters. Given the high precision requirements for modeling and predicting the motion of USVs, this study selects the overall model as the motion model for USVs.
+
+To describe the ship's motion, this paper adopts a right-handed coordinate system, as shown in Figure 1. For the USV body-fixed coordinate system $O - x y z$ , $O$ is the center of the ship, $O - x$ points towards the bow, and $O - z$ is vertical and upward, perpendicular to the hull. Additionally, to align with sea trial data, the northeast coordinate system is selected. The ship's dynamics can be described using six degrees of freedom (DOF), including surge, sway, yaw, roll, pitch, and heave. However, to reduce the model’s complexity and simplify the computation, only the ship's motion in the horizontal plane is typically considered, focusing on the three degrees of freedom: surge, sway, and yaw.
+
+A kinematic description based on a 3-DOF mathematical model for ship maneuvering is as follows[13] .
+
+$$
+\dot { \eta } = R ( \psi ) v
+$$
+
+$$
+\begin{array} { r } { R ( \psi ) = \left[ \begin{array} { c c c } { \cos \psi } & { - \sin \psi } & { 0 } \\ { \sin \psi } & { \cos \psi } & { 0 } \\ { 0 } & { 0 } & { 1 } \end{array} \right] } \end{array}
+$$
+
+Where $\boldsymbol { v } = [ u , v , r ] ^ { T }$ , with $u , v , r$ representing the surge velocity, sway velocity, and yaw angular velocity, respectively. $\eta = [ x _ { 0 } , y _ { 0 } , \psi ]$ is the position vector of the USV in the earth-fixed coordinate system. In calm water conditions, only the hydrodynamic forces and moments acting on the USV are considered. Based on the integral model proposed by ABKOWITZ, the dynamic equations can be as:
+
+$$
+\left\{ \begin{array} { c } { { ( m - X _ { \dot { u } } ) { \dot { u } } = f _ { 1 } ( u , v , r , \delta ) } } \\ { { ( m

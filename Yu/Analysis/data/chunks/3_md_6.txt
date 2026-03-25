@@ -1,0 +1,3 @@
+# B. Multi-USV Assembly
+
+In this paper, a multi-USV system $V = \{ v _ { 1 } , v _ { 2 } , \ldots , v _ { n } \}$ based on a distributed framework is utilized. It is assumed that each USV must plan its own path according to the information from the environment or the detected obstacles. In addition, each USV should avoid other USVs as obstacles in the environment. It is also assumed that there is no communication delay between USVs since they can communicate with each other and share their positions in real-time. To achieve the assembly task, each USV must be regulated to navigate at a speed that satisfies the constraint of simultaneous arrival.

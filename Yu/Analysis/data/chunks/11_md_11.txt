@@ -1,0 +1,5 @@
+{ 2 \times 1 } } \end{array}$ is the virtual control law, and $K _ { c i } \in \mathbb { R } ^ { 2 \times 2 } ( i = 1 , 2 )$ is the diagonal matrix. Combining equations (16) and (17), when $u _ { i } - \alpha _ { u i }  0$ and $r _ { i } - \alpha _ { r i }  0$ , the following equation holds true.
+
+$$
+\dot { \pmb { e } } _ { c i 2 } = - \pmb { S } ( r _ { i } ) \pmb { e } _ { c i 2 } - \pmb { K } _ { c 1 } s i g ^ { w 1 } ( \pmb { e } _ { c i 2 } ) - \pmb { K } _ { c 2 } s i g ^ { r 1 } ( \pmb { e } _ { c i 2 } )
+$$

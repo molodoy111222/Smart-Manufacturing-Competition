@@ -1,0 +1,23 @@
+s i g } ^ { 2 - p _ { 2 } } ( e _ { 2 , i } )  } \\ { \displaystyle \qquad -  \mu _ { 2 , i } p _ { 3 } \mathrm { d i a g } ( | e _ { 1 , i } | ^ { p _ { 3 } - 1 } ) \mathrm { s i g } ^ { 2 - p _ { 2 } } ( e _ { 2 , i } ) ] } \\ { \displaystyle \qquad - \hat { F } _ { i } + \dot { \hat { \xi } } _ { 0 , i } + \ddot { \Delta } _ { i } \} } \end{array}
+$$
+
+where $\mu _ { 3 , i }$ and $\mu _ { 4 , i }$ are positive design constants.
+
+Remark 3: The existing fixed-time sliding mode control schemes (e.g., [34], [36] and [37]) employ piecewise sliding mode surfaces and piecewise control laws to avoid singularities. While these schemes successfully eliminate singularity risks, they inevitably increase the computational complexity and implementation challenges. In contrast, our proposed FxTNTSM surface (28) achieves singularity-free operation through a continuous non-piecewise architecture, which guarantees fixed-time convergence of system states to the sliding mode. This design eliminates state detection requirements and avoids piecewise control formulations, thereby reducing the computational burden of the system and making it easier to implement.
+
+Select the Lyapunov function
+
+$$
+V _ { i } = \frac { 1 } { 2 } \pmb { s } _ { i } ^ { \operatorname { T } } \pmb { s } _ { i }
+$$
+
+According to (29), we have
+
+$$
+\begin{array} { r l } & { \dot { V } _ { i } = s _ { i } ^ { \mathrm { T } } \dot { s } _ { i } } \\ & { \quad = s _ { i } ^ { \mathrm { T } } [ p _ { 2 } \mathrm { d i a g } ( \left| e _ { 2 , i } \right| ^ { p _ { 2 } - 1 } ) ( J _ { i } { M } _ { 0 , i } ^ { - 1 } \pmb { \tau } _ { i } + F _ { i } } \\ & { \quad - \dot { \hat { \xi } } _ { 0 , i } - \ddot { \Delta } _ { i } ) + \mu _ { 1 , i } p _ { 1 } \mathrm { d i a g } ( \left| e _ { 1 , i } \right| ^ { p _ { 1 } - 1 } ) \pmb { e } _ { 2 , i } } \\ & { \quad \quad + \mu _ { 2 , i } p _ { 3 } \mathrm { d i a g } ( \left| e _ { 1 , i } \right| ^ { p _ { 3 } - 1 } ) \pmb { e } _ { 2 , i } ] } \end{array}
+$$
+
+Substituting (30) into (32), we obtain
+
+$$
+\begin{array}{c} \begin{array} { l } { { \displaystyle \dot { V } _ { i } = s _ { i } ^ { \operatorname { T } } \left\{ p _ { 2 } \mathrm { d i a g } ( \big | { e

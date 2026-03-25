@@ -1,0 +1,25 @@
+# IV. SIMULATION ANALYSIS
+
+In order to analyze the observation performance of the NESO and the control performance of the SMC proposed in this thesis, path tracking simulations are performed in MATLAB for UAV. Assuming that the UGV and USV in the air-water-ground system are well controlled by default, and the midpoints of their positions are used as reference positions for the UAV, in the form of lemniscate lines. The controller parameters of UAV are given in Table I.
+
+The cascade PID controller is used as the attitude loop controller of the UAV and the trajectory tracking effect and error of the UAV are shown in Fig. 4 and Fig. 5 respectively.
+
+As shown in fig. 5, precise position control is realized in the $\mathbf { X }$ and y directions, with a maximum error of only $0 . 0 7 m$ in the y direction. For the simulation in the $\mathbf { X }$ -direction, the external perturbation is set to be $d _ { x } ( t ) = 1 . 5 \mathrm { s i n } ( 0 . 0 1 5 t ) +$ $2 . 5 \mathrm { t a n h } ( 0 . 0 1 t )$ , and the external perturbation in the y-direction is set to be $d _ { y } ( t ) = 0 . 5 \mathrm { s i n } ( 0 . 0 1 3 t ) + 0 . 5 \mathrm { c o s } ( 0 . 0 1 t )$ . The system control period is 0.01s. The estimated results of ESO are shown in Fig. 6 and Fig. 7.
+
+![](images/59a02fa3888a060bc41d2a1736a1c7deab3efb5688e98b10802456fa4f7dccdc.jpg)
+Fig. 4: Trajectory tracking result of UAV
+
+![](images/e83f55e26630d1bb1469b9060a79100ec50111e02fcfa91c8f158ff538eedee8.jpg)
+Fig. 5: Tracking error result of UAV
+
+![](images/89e569fa065c4cf904f46c41122eb62c9b76ae46bd1481a631407b7aee41fedd.jpg)
+Fig. 6: X-direction disturbance estimation result
+
+TABLE I: Parameters of the integral terminal SMC
+
+<table><tr><td></td><td>Parameter|k1 k2 k3 k4 k5 λ1 λ2</td></tr><tr><td></td><td>X-direction|1.30 4.50 0.70 2.90 3.30 1.40 1.29</td></tr><tr><td></td><td>Y-direction|1.30 4.50 0.70 2.90 3.30 1.40 1.29</td></tr></table>
+
+![](images/14f487c1082517e0a0c38bb7dae2feba8c8fba73e7ef56672671d4e148780716.jpg)
+Fig. 7: Y-direction disturbance estimation result
+
+It can be seen from Fig. 6 and Fig. 7 that with the ESO estimates the gust disturbance during the simulation process, the terminal integral SMC overc

@@ -1,0 +1,28 @@
+\tilde { W } _ { C } } \\ { - \operatorname { t r } \left\{ \tilde { W } _ { A } ^ { \mathrm { T } } \sigma _ { \tilde { W } _ { A } , A } \tilde { W } _ { A } \right\} + \delta _ { 5 } + \delta _ { C } + \delta _ { A } , } \end{array}
+$$
+
+where
+
+$$
+\begin{array} { r l r } {  { \sigma _ { \tilde { W } _ { A } , A } = \sigma _ { \tilde { W } _ { A } } - \sigma _ { A } \frac { S _ { A } S _ { A } ^ { \mathrm { T } } } { ( 1 + \| S _ { A } \| ^ { 2 } ) ^ { 2 } } , } } \\ & { } & { \ \sigma _ { A } = \{ \begin{array} { l l } { \displaystyle 0 . 5 , \quad \quad \quad \quad \mathrm { i f } \ \| \tilde { W } _ { A , \jmath } ^ { \mathrm { T } } S _ { A } + e _ { \tilde { W } , C , A } \| \leq 1 } \\ { \displaystyle 0 . 5 + \frac { K _ { A , 2 } } { 2 } , \quad \mathrm { o t h e r w i s e } , } \end{array}  } \end{array}
+$$
+
+and
+
+$$
+\delta _ { A } = \left\{ \begin{array} { l l } { \kappa _ { A , 2 } \displaystyle \frac { \delta _ { 4 } } { 1 + \| S _ { A } \left( S \right) \| ^ { 2 } } , \hfill ~ \mathrm { i f } ~ \| \tilde { W } _ { A , J } ^ { \mathrm { T } } S _ { A } + e _ { \tilde { W } , C , A } \| \leq 1 } \\ { \displaystyle \frac { \kappa _ { A , 2 } } { 2 } \displaystyle \frac { \delta _ { 4 } ^ { 2 } } { \left( 1 + \| S _ { A } \left( S \right) \| ^ { 2 } \right) ^ { 2 } } + \kappa _ { A , 2 } \displaystyle \frac { \delta _ { 4 } ^ { 2 } } { 1 + \| S _ { A } \left( S \right) \| ^ { 2 } } , \hfill } \\ { \quad \quad \quad \quad \quad \quad \quad \quad \quad \mathrm { o t h e r w i s e } . } \end{array} \right.
+$$
+
+It can be found from (58) that if the control parameters $P$ , $Q , R , \kappa _ { C , 1 }$ , and $\boldsymbol { \kappa } _ { A , 1 }$ are chosen properly to meet the Lyapunov κ , κ ,stability principle, the ultimate convergence sets of the yaw
+
+angle error $\psi _ { E }$ , the surge velocity error $u _ { E }$ , the yaw angular ψvelocity error $r _ { E }$ , the critic NN weight error $\tilde { W } _ { C }$ , and the actor NN weight error ${ \tilde { W } } _ { A }$ are sufficiently small.
+
+For the whole control framework, consider the following Lyapunov function:
+
+$$
+V = V _ { V F } + V _ { D } .
+$$
+
+Its time-derivative along (11) and (57) satisfies
+
+$

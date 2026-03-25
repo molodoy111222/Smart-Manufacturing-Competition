@@ -1,0 +1,36 @@
+verified that
+
+$$
+( 1 - \alpha _ { i } ) \chi _ { e i } \tau _ { i } = - \frac { \chi _ { e i } g _ { i } ^ { 2 } } { \sqrt { \chi _ { e i } ^ { 2 } g _ { i } ^ { 2 } + \varpi _ { i } ^ { 2 } } } \leq \varpi _ { i } - \chi _ { e i } g _ { i } .
+$$
+
+Indeed, the above inequality holds since
+
+$$
+\begin{array} { c } { \displaystyle - \frac { \chi _ { e i } ^ { 2 } g _ { i } ^ { 2 } } { \sqrt { \chi _ { e i } ^ { 2 } g _ { i } ^ { 2 } + \varpi _ { i } ^ { 2 } } } \leq - \frac { ( \chi _ { e i } g _ { i } ) ^ { 2 } } { | \chi _ { e i } g _ { i } | + \varpi _ { i } } } \\ { < - \frac { ( \chi _ { e i } g _ { i } ) ^ { 2 } - \varpi _ { i } ^ { 2 } } { | \chi _ { e i } g _ { i } | + \varpi _ { i } } } \\ { \leq \varpi _ { i } - \chi _ { e i } g _ { i } , } \end{array}
+$$
+
+so we can obtain that
+
+$$
+\begin{array} { r } { \chi _ { e } ^ { T } ( I - K ) \tau \leq 3 \varpi - \chi _ { e } ^ { T } g , } \end{array}
+$$
+
+where $\varpi = m a x \{ \varpi _ { 1 } , \varpi _ { 2 } , \varpi _ { 3 } \}$
+
+By substituting (43) into (39), it follows that
+
+$$
+\begin{array} { r l } & { \dot { V } _ { 2 } \leq - \eta _ { e } ^ { T } C _ { 1 } \eta _ { e } + 3 \varpi + \tau _ { m i n } ^ { T } P \tau _ { m i n } + \tilde { \delta } ^ { T } \dot { \delta } } \\ & { \qquad - \tilde { \delta } ^ { T } K _ { 0 } \tilde { \delta } + \chi _ { e } ^ { T } \tilde { \delta } - \chi _ { e } ^ { T } C _ { n } \chi _ { e } . } \end{array}
+$$
+
+Considering (18) and the following complete square inequalities:
+
+$$
+\begin{array} { c } { { \displaystyle \chi _ { e } ^ { T } \tilde { \delta } \leq \varepsilon _ { 2 } \chi _ { e } ^ { T } \chi _ { e } + \frac { 1 } { 4 \varepsilon _ { 2 } } \tilde { \delta } ^ { T } \tilde { \delta } , } } \\ { { - \chi _ { e } ^ { T } C _ { n } \chi _ { e } \leq - \lambda _ { m i n } ( C _ { n } M ^ { - 1 } ) \chi _ { e } ^ { T } M \chi _ { e } , } } \end{array}
+$$
+
+where $\varepsilon _ { 2 } > 0$ , (44) can be expressed as
+
+$$
+\begin{array} { l } { { \displaystyle \dot { V } _ { 2 } \leq - \eta _ { e } ^ { T } C _ { 1 } \eta _ { e } + 3 \varpi + \tau _ { m i n } ^ { T } P _ { T m i n } } } \\ { { \displaystyle ~ - \chi _ { e } ^ { T } C _ { n } \chi _ { e } + \varepsilon _ {

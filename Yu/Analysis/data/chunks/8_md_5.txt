@@ -1,0 +1,15 @@
+# B. Kinematic modeling of UAV
+
+The coordinate system of the UAV is shown in Fig. 2, as shown in Fig. 2, let $\{ X , Y , Z , O \}$ be the global coordinate system, $\{ x _ { a } , y _ { a } , z _ { a } , o _ { a } \}$ be the airframe coordinate system, $\varphi$ $\theta$ and $\psi$ correspond to the roll angle, the pitch angle and the yaw angle of the quadrotor, respectively. The external perturbation caused by gusts of wind is denoted as $d$ . It is necessary to complete the transformation of the variables between the two coordinate systems, a coordinate transformation matrix is expressed as
+
+$$
+J = \left[ \begin{array} { c c c c } { C _ { \theta } C _ { \varphi } } & { S _ { \theta } C _ { \varphi } S _ { \psi } - S _ { \varphi } C _ { \psi } } & { S _ { \theta } C _ { \varphi } C _ { \psi } + S _ { \varphi } S _ { \psi } } \\ { C _ { \theta } S _ { \varphi } } & { S _ { \theta } S _ { \varphi } S _ { \psi } + C _ { \varphi } C _ { \psi } } & { S _ { \theta } S _ { \varphi } C _ { \psi } - C _ { \varphi } S _ { \psi } } \\ { - S _ { \theta } } & { C _ { \theta } S _ { \psi } } & { C _ { \theta } C _ { \psi } } \end{array} \right]
+$$
+
+![](images/28d6dab2ce7c94ce317a0a7c5a6d84e6b2db473152c73876938b8711145afd6a.jpg)
+Fig. 2: Coordinate system of UAV
+
+where $C _ { \theta } = \cos ( \theta )$ , $S _ { \theta } = \sin ( \theta )$ , $C _ { \varphi } = \cos ( \varphi )$ , $S _ { \varphi } = \sin ( \varphi )$ , $C _ { \psi } = \cos ( \psi )$ , $S _ { \psi } = \sin ( \psi )$ . Through the coordinate transformation matrix (6), the mechanical analysis of the UAV in the ground coordinate system and airframe coordinate system can obtain the following Newton-Euler equations
+
+$$
+\left\{ \begin{array} { l l } { \ddot { x } _ { a } = ( \cos ( \varphi ) \mathrm { s i n } ( \theta ) \mathrm { c o s } ( \psi ) + \mathrm { s i n } ( \varphi ) \mathrm { s i n } ( \psi ) ) \frac { U _ { 1 } } { m _ { a } } } \\ { \ddot { y } _ { a } = ( \cos ( \varphi ) \mathrm { s i n } ( \theta ) \mathrm { s i n } ( \psi ) - \mathrm { s i n } ( \varphi ) \mathrm { c o s } ( \psi ) ) \frac { U _ { 1 } } { m _ { a } } } \\ { \ddot { z } _ { a } = ( \cos ( \varphi ) \mathrm { c o s } ( \theta ) ) \frac

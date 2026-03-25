@@ -1,0 +1,23 @@
+# Trajectory Tracking of Unmanned Surface Vehicle based on Terminal Sliding Mode
+
+$1 ^ { \mathrm { s t } }$ Yue Xie School of Automation Chongqing University Chongqing, China xieyue $@$ stu.cqu.edu.cn
+
+$2 ^ { \mathrm { n d } }$ Yunfei Dai School of Automation Chongqing University Chongqing, China yfdai15 $@$ 163.com
+
+$3 ^ { \mathrm { r d } }$ Xin Li School of Automation Chongqing University Chongqing, China lixin971115@163.com
+
+$4 ^ { \mathrm { t h } }$ Qing Chen School of Electrical Engineering Chongqing University of Science and Technology Chongqing, China 2021049@cqust.edu.cn
+
+$5 ^ { \mathrm { t h } }$ Jiemin Yuan
+School of Electrical Information
+Southwest Petroleum University
+Chengdu, China
+jiemyuan@swpu.edu.cn
+$6 ^ { \mathrm { { t h } } }$ Zhipeng Lu
+Xinhua News Agency
+Beijing,China
+luzhipeng25@hotmail.com
+
+Abstract—The tracking problem of the unmanned surface vehicle system is considered in the paper. First, we propose a sliding mode controller (SMC) with nonsingular terminal method to reject the external disturbance. Then, a disturbance observer (DO) is designed to improve the accuracy of the trajectory tracking. Furthermore, the trajectory tracking of the unmanned surface vehicle is realized, then we use Lyapunov stability method to analyze the stability of the tracking error system. Finally, we use simulation to prove the superiority of the proposed method.
+
+Index Terms—Unmanned surface vehicle, terminal sliding mode, disturbance observer

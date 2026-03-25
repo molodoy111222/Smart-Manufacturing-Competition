@@ -1,0 +1,9 @@
+, and the regression function from the test sample set $X _ { * }$ is $f _ { * }$ , the joint Gaussian distribution of $f$ and $f _ { * }$ can be expressed as:
+
+In the equation, $k ( X , X ) , \quad k ( X , X _ { * } )$ $k ( X _ { * } , X ) , \ k ( X _ { * } , X _ { * } )$ represent the covariance matrices, with the property that $k ( X , X _ { * } ) = k ( X _ { * } , X ) ^ { T }$ . In practical experimental data obtained from sensors, noise is inevitable, expressed as $y = f ( x ) + \varepsilon$ , where we assume the noise $\varepsilon$ follows a Gaussian distribution $\varepsilon { \sim } N ( 0 , \sigma _ { n } ^ { 2 } )$ . Therefore, the joint Gaussian distribution of $y$ and $f _ { * }$ can be expressed as:
+
+$$
+\left[ { \overset { y } { f _ { * } } } \right] \sim N \left( \left[ { \overset { \mu _ { x } } { \mu _ { * } } } \right] , \left[ { \overset { k ( X , X ) + \sigma _ { n } ^ { 2 } I } { k ( X _ { * } , X ) } } \right. \ \left. k ( X , X _ { * } ) \right] \right)
+$$
+
+The dataset used in this study consists of real sea trial data from the "Jiuhang $7 5 0 "$ USV in the marine area of Qingdao, Shandong Province. The motion of the USV is characterized by time series features. In time series modeling, the system is typically regarded as a Nonlinear Autoregressive model with Exogenous Input (NARX), meaning that the current state variables of the ship's motion depend on the previous state of the ship and the control information.

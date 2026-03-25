@@ -1,0 +1,20 @@
+-SMC</td></tr><tr><td rowspan="3">EC</td><td>Tm1(N²·s)</td><td>982.32</td><td>1001.16</td><td rowspan="3"></td></tr><tr><td>Tm1 (N²· m²·s)</td><td>78.76</td><td>79.01</td></tr><tr><td>Tmu (N)</td><td>0.2033</td><td>0.2341</td></tr><tr><td rowspan="2">MTV</td><td></td><td></td><td></td><td></td></tr><tr><td>Thr1 (N·s)</td><td>0.0096</td><td>0.0556</td><td></td></tr></table>
+
+purpose of conducting a more comprehensive quantitative comparison, the energy consumption (EC） and the mean total input variation (MTV) have been introduced to assess control performance.MTV is employed to describe the extent of control force oscillation. The detailed evaluation data can be found in Table 3.It is evident that the proposed algorithm possesses the advantages of fast convergence, high precision，and low energy consumption. It can be observed from the figure that the fixed-time sliding mode controller exhibits significantly faster convergence speed than the DO-SMC scheme,and the DO-SMC scheme shows more severe control force oscillation.
+
+![](images/4c2af35781aeadb3695a1bd1bc13f00fb5a96b8b369235a0c74f8a68e5daddb1.jpg)
+Fig.4: The longitudinal and cross error of FxDO-FxSMC
+
+![](images/10b92ece01b7c9aa0ceddb90532634602bd0df106073ea8e339f16bcd9439d05.jpg)
+Fig.5: The longitudinal and cross error of DO-SMC
+
+![](images/d181be197947bd96c2b92568880cf335ef070d76eddd2cfbccf228902016c4bd.jpg)
+Fig. 6: Velocity and heading angle tracking performance of FxDO-FxSMC
+
+![](images/78b2e22b579eed7385b450ef6d63e0a848b29c39bf6b5e66e1f8f7f169b94e70.jpg)
+Fig.7: Velocity and heading angle tracking performance of DO-SMC
+
+![](images/ecd18121b4206d5166d996a0e0b7fc5dce9ced1bfef90dbc14ae96857b597d9f.jpg)
+Fig. 8: Sideslip angle estimation results of FxDO-FxSMC
+
+This paper proposes a fixed-time sliding mode control method based on the fixed-time disturbance observer to solve the cooperative fault-tolerant control problem of USVs.A fixed-time disturbance observer is designed to estimate unknown environmental disturbances and actuator faults,enhancing the robustness of the control system and ensuring the convergence of estimation errors within a fixed time. Considering the time-varying sideslip angle，a fixed-time s

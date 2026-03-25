@@ -1,0 +1,13 @@
+_ { u _ { 6 } } \delta _ { u _ { 7 } u _ { 6 } } } \\ & { \quad = \Gamma _ { u _ { 4 } } + J ( \psi _ { u _ { 3 } } ) \hat { \mathcal { A } } _ { u _ { 1 } } ^ { u _ { 1 } } \overline { { \gamma } } _ { u _ { 2 } } ^ { u _ { 2 } } \left( \overline { { \psi } } _ { u _ { 3 } } \overline { { \gamma } } ^ { u _ { 1 } } + \Gamma _ { u _ { 4 } } ^ { u _ { 2 } } - \Gamma _ { u _ { 3 } } ^ { u _ { 3 } } \right. } \\ & { \quad \quad \quad - \alpha _ { u _ { 6 } } \delta _ { u _ { 7 } } \delta _ { u _ { 7 } } \overline { { \psi } } _ { u _ { 1 } } ^ { u _ { 1 } } + \frac { - 2 \beta _ { 1 1 } \alpha _ { u _ { 6 } } } { 1 + \epsilon _ { 2 } \epsilon _ { 3 } ^ { u _ { 1 } - 1 / ( 1 0 , u _ { 1 } - 1 ) } } | \psi _ { u _ { 1 } } | ^ { 3 } u _ { 1 } ^ { 1 / 3 } \mathrm { s i g n } ( \psi _ { u _ { 3 } } ) } \\ &  \quad \quad \quad + \frac { - 2 \beta _ { 2 2 } \alpha _ { u _ { 7 } } \overline { { \psi } } _ { u _ { 2 } } ^ { u _ { 2 } } \alpha _ { u _ { 1 } } \left( | u _ { 1 } - 1 \right) } { 1 + \epsilon _ { 3 } \epsilon _ { u _ { 1 } } \alpha _ { u _ { 1 } } \left( | u _ { 1 } - 1 \right) } | \psi _ { u _ { 1 } } | ^ { 3 } \mathrm { s i g n } ( \psi _ { u _ { 3 } } ) \end{array}
+$$
+
+where $\widetilde { d } _ { u }$ is defined as:
+
+$$
+\widetilde { d } _ { u } = \ J \left( \psi _ { u } \right) M _ { u } ^ { - 1 } ( d _ { u } - \hat { d } _ { u } ) .
+$$
+
+Finally, substituting (11) and (26) into (22) yields:
+
+$$
+\begin{array} { r l } { \left. \mathbf { x } ^ { \prime } - \mathbf { x } ^ { \prime } \right. _ { \mathbf { x } ^ { \prime } } } & { = \delta _ { x , 0 } ^ { \prime } , } \\ { = \delta _ { x , 1 } ^ { \prime } \frac { \partial } { \partial x } \delta _ { x , 0 } ^ { \prime \prime } \Delta \mathbf { y } _ { 0 , 0 } ^ { \prime \prime } } \\ & { = \delta _ { x , 0 } ^ { \prime \prime } \frac { \partial } { \partial x } \delta _ { x , 0 } ^ { \prime \prime } \Delta \mathbf { y } _ { 0 , 0 } ^ { \prime \prime } } \\ & { \phantom { = } \frac { \partial } { \partial x } \delta _ { x , 0 } ^ { \prime \prime } \frac { \partial } { \partial x } \delta _ { x , 0 } ^ { \prime \prime } \Delta \mathbf { y } _ { 0 , 0 } ^ { \prime \prime } \delta _ { x , 0 } ^ { \prime \prime } } \

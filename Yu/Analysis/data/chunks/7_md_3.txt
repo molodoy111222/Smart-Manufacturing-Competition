@@ -1,0 +1,11 @@
+# II.MATHEMATICAL MODEL
+
+The formation system studied in this paper is composed of a leader and $N$ followers. $N$ followers are represented by a vertex set $V = \{ 1 , 2 , \cdots , N \}$ ，and an undirected graph $G =$ $( V , E , A )$ is used to describe the communication connection between the followers.Here, $E \subseteq V \times V$ is the edge set, $A =$ $\left[ a _ { i j } \right] \in \mathbb { R } ^ { N \times N }$ represents the adjacency matrix, and $a _ { i j } > 0$ if the ith follower can receive position information from the jth follower,otherwise $a _ { i j } = 0$ . The degree diagonal matrix is $D = d i a g \{ d _ { 1 } , d _ { 2 } , \cdots , d _ { N } \}$ with $\begin{array} { r } { d _ { i } = \sum _ { j = 1 } ^ { N } a _ { i j } } \end{array}$ for $i =$ $1 , 2 , \cdots , N$ . The Laplacian matrix is $L = D - A$
+
+In addition this paper used an augmented graph to describe the communication relationship between the reference signal and the follower,where the reference signal is regarded as a virtual leader that can only send state information to the follower and cannot receive the state information. The adjacency matrix of the leader is $A _ { 0 } = d i a g \{ a _ { i 0 } \}$ ,If the ith follower is able to receive a message from the leader $a _ { i 0 } = 1$ ， otherwise $a _ { i 0 } = 0$ . Define the information exchange matrix as $H = L + A _ { 0 }$ . The follower in the formation system is a fully actuated device and the model is expressed as:
+
+$$
+\begin{array} { r } { \left\{ \begin{array} { l l } { \dot { \eta } _ { i } = R ( \psi _ { i } ) v _ { i } } \\ { M _ { i } \dot { \nu } _ { i } + C _ { i } ( \nu _ { i } ) \nu _ { i } + D _ { i } ( \nu _ { i } ) \nu _ { i } = \tau _ { i w } + \tau _ { i } } \end{array} \right. } \end{array}
+$$
+
+where $\eta _ { i } = [ x _ { i } , y _ { i } , \psi _ { i } ] ^ { T } \in \mathbb { R } ^ { 3 }$ is the position vector for ith follower in the earth-frame,consisting of the longitudinal and transverse displacement $( x _ { i } , y _ { i } )$ , and the heading angle $\psi _ { i } \in [ 0 , 2 \pi ] ; \nu _ { i } = [ u _ { i } , v _ { i } , r _ { i } ] ^ { T } \in \mathbb { R } ^ { 3 }$ is the velocity vector for i

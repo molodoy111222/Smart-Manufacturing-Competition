@@ -1,0 +1,16 @@
+r conditions, only the hydrodynamic forces and moments acting on the USV are considered. Based on the integral model proposed by ABKOWITZ, the dynamic equations can be as:
+
+$$
+\left\{ \begin{array} { c } { { ( m - X _ { \dot { u } } ) { \dot { u } } = f _ { 1 } ( u , v , r , \delta ) } } \\ { { ( m - Y _ { \dot { v } } ) { \dot { v } } + ( m x _ { G } - Y _ { \dot { r } } ) { \dot { r } } = f _ { 2 } ( u , v , r , \delta ) } } \\ { { ( m x _ { G } - N _ { \dot { v } } ) { \dot { v } } + ( I _ { z } - N _ { \dot { r } } ) { \dot { r } } = f _ { 3 } ( u , v , r , \delta ) } } \end{array} \right.
+$$
+
+Where $X _ { \dot { u } } , Y _ { \dot { v } } , N _ { \dot { v } } , Y _ { \dot { r } }$ and $N _ { \dot { r } }$ are the hydrodynamic coefficients, $m$ is the mass of the USV, $\delta$ is the rudder angle, and $f _ { 1 } ( u , v , r , \delta ) , f _ { 2 } ( u , v , r , \delta )$ and $f _ { 3 } ( u , v , r , \delta )$ are nonlinear functions related to the ship's maneuvering motion. Therefore, ${ \dot { u } } , { \dot { v } } , { \dot { r } }$ can be expressed as functions of $u , v , r , \delta$ :
+
+$$
+\left\{ \begin{array} { l } { \dot { u } = \mathcal { F } _ { 1 } ( u , v , r , \delta ) } \\ { \dot { v } = \mathcal { F } _ { 2 } ( u , v , r , \delta ) } \\ { \dot { r } = \mathcal { F } _ { 3 } ( u , v , r , \delta ) } \end{array} \right.
+$$
+
+The non-parametric model in this paper is constructed based on Equation (3).
+
+![](images/094414fee294b8cbf414af2db6a6ec9bc97039699cc18cc9e9cb049a4976b925.jpg)
+Figure 1. Coordinate System of the "Jiuhang $7 5 0 "$ USV

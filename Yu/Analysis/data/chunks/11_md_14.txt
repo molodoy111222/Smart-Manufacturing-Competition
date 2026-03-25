@@ -1,0 +1,33 @@
+# IV. STABILITY ANALYSIS
+
+Construct the following Lyapunov function:
+
+$$
+V _ { 1 } = \frac { 1 } { 2 } \sum _ { i = 1 } ^ { M } e _ { c _ { i 2 } } ^ { T } \pmb { e } _ { c _ { i 2 } }
+$$
+
+Take the derivative with respect to time on both sides of the above equation,and according to Lemma 3 and Lemma 4, we get:
+
+$$
+\begin{array} { r l } { \displaystyle } & { \dot { V _ { 1 } } = \sum _ { i = 1 } ^ { M } e _ { c _ { i 2 } } ^ { T } e _ { c _ { i 2 } } } \\ { \displaystyle } & { \le - \sum _ { i = 1 } ^ { M } ( K _ { c 1 } ( e _ { c _ { i 2 } } ) ^ { w _ { c } + 1 } + K _ { c 2 } ( e _ { c _ { i 2 } } ) ^ { r _ { c } + 1 } ) } \\ { \displaystyle } & { \le - C _ { 1 } V _ { 1 } ^ { \frac { w _ { c + 2 } } { 2 } } - C _ { 2 } V _ { 1 } ^ { \frac { r _ { c } + 2 } { 2 } } } \end{array}
+$$
+
+where $\begin{array} { r l r } { C _ { 1 } } & { { } \dots } & { = } \end{array} \qquad 2 ^ { ( w _ { c } + 1 ) / 2 } \lambda _ { \operatorname* { m i n } } ( K _ { c 1 } )$ , $\begin{array} { r l } { C _ { 2 } } & { { } = } \end{array}$ $M ( 2 / M ) ^ { ( r _ { c } + 1 ) / 2 } \lambda _ { \mathrm { m i n } } ( K _ { c 2 } )$ . According to Lemma3, the cooperative containment position error $e _ { c i 2 }$ can converge to 0 within a fixed time $T _ { e c }$ , and the convergence time $T _ { e c }$ satisfies the following inequality:
+
+$$
+T _ { e _ { c } } \leq \frac { 2 } { C _ { 1 } ( w _ { c } - 1 ) } + \frac { 2 } { C _ { 2 } ( r _ { c } - 1 ) }
+$$
+
+Construct the following Lyapunov function:
+
+$$
+V _ { 2 } = \frac { 1 } { 2 } \pmb { { \cal E } } ^ { T } \pmb { { \cal E } }
+$$
+
+Derive the above equation:
+
+$$
+\begin{array} { r l } & { \dot { V } _ { 2 } = E ^ { T } \dot { E } = E ^ { T } ( M \dot { \boldsymbol { v } } - M \dot { \hat { \boldsymbol { \vartheta } } } ) } \\ & { \quad \le ( \tau _ { w , \mathrm { m a x } } - K _ { f 2 } ) \left\| E \right\| - K _ { f 1 } \left\| E \right\| ^ { 2 } } \\ & { \quad - \left. E \right. ^ { { w _ { f } } + 1 } - K _ { f 4 } \left. E \right. ^ { { r _ { f } } + 1 } } \\ & { \quad \le C _ { 3 } V _ { 2 } ^ { \frac { { w _ { f } } + 1 } { 2 } } - C _ { 4 } V _ { 2 } ^ { \frac { { r _ { f } } + 1 } { 2 } } } \end{array}
+$$
+
+where $0 ~ < ~ ( w _ {

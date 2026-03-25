@@ -1,0 +1,25 @@
+# 2.3.1 Maximum Marginal Likelihood Estimation
+
+Maximum marginal likelihood estimation is a commonly used method for optimizing the hyperparameters of a GPR model. First, we construct the likelihood function for the training sample set:
+
+$$
+\hat { p ( y | X , \theta ) } { \sim } N ( K ( X , X ) + \sigma _ { n } ^ { 2 } I )
+$$
+
+Then, the log marginal likelihood function is constructed as:
+
+$$
+\begin{array} { r } { l o g p ( y | X , \theta ) = - \frac { 1 } { 2 } y ^ { T } K _ { y } ^ { - 1 } y - \frac { 1 } { 2 } l o g \big | K _ { y } \big | - \frac { n } { 2 } l o g 2 \pi } \end{array}
+$$
+
+Where $K _ { y } = K ( X , X ) + \sigma _ { n } ^ { 2 } I$ .
+
+For the SE covariance function, the partial derivatives of the log marginal likelihood with respect to the hyperparameters are as follows:
+
+$$
+\left\{ \begin{array} { l l } { \frac { \partial l o g p ( y | X , \theta ) } { \partial l } = - \frac { 1 } { 2 } y ^ { T } K _ { y } ^ { - 1 } \frac { \partial K _ { y } } { \partial l } K _ { y } ^ { - 1 } y - \frac { 1 } { 2 } t r \left( K _ { y } ^ { - 1 } \frac { \partial K _ { y } } { \partial l } \right) } \\ { \frac { \partial l o g p ( y | X , \theta ) } { \partial \sigma _ { f } } = - \frac { 1 } { 2 } y ^ { T } K _ { y } ^ { - 1 } \frac { \partial K _ { y } } { \partial \sigma _ { f } } K _ { y } ^ { - 1 } y - \frac { 1 } { 2 } t r \left( K _ { y } ^ { - 1 } \frac { \partial K _ { y } } { \partial \sigma _ { f } } \right) } \\ { \frac { \partial l o g p ( y | X , \theta ) } { \partial \sigma _ { n } } = - \frac { 1 } { 2 } y ^ { T } K _ { y } ^ { - 1 } \frac { \partial K _ { y } } { \partial \sigma _ { n } } K _ { y } ^ { - 1 } y - \frac { 1 } { 2 } t r \left( K _ { y } ^ { - 1 } \frac { \partial K _ { y } } { \partial \sigma _ { n } } \right) } \end{array} \right.
+$$
+
+Here, $t r ( \cdot )$ denotes the trace of a matrix, which is the sum of all diagonal elements. By setting the partial derivatives equal to zero, the optimal hyperparameters for GPR can be obtained.
+
+While maximum marginal likelihood estimation is statistically well-founded and can directly provide the most likely hyperparameters for the training data, it often relies on gradient-based optimization

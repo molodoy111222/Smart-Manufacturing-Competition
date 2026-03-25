@@ -1,0 +1,7 @@
+# V. NEAR-OPTIMAL PATH-FOLLOWING CONTROL WITH FAST LEARNING
+
+The purpose of this section is to ensure that the yaw angle $\psi$ and the surge velocity $u$ track their respective references, $\psi _ { C }$ and $u _ { C }$ , in a near-optimal manner. However, 1) the ψnonautonomous nature of ASVs poses a technical difficulty in applying the ADP to path-following problem; and 2) directly introducing $\tau _ { \iota }$ $\dot { \mathbf { \Omega } } _ { t } \left( t = u , r \right)$ into the value function makes the cost τı ı ,index ill-defined, since $\tau _ { \iota }$ may be persistently exciting during path following [33]. Following the idea in [33], this paper first designs a feedforward control signalAˆ $\tau _ { \iota , C }$ to solve this issue. τı,Then, a near-optimal feedback control signal $\tau _ { \iota , E }$ is developed τı,using the ADP algorithm (see Figure 1 for the overall structure diagram). In summary, the control signal $\tau _ { \iota }$ is composed of two components and is expressed as
+
+$$
+\tau _ { \iota } = \tau _ { \iota , C } + \tau _ { \iota , E } , \iota = u , r .
+$$

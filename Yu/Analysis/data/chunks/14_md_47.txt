@@ -1,0 +1,10 @@
+# East
+
+![](images/2de5d74627ad94a45e7cc859a1fcf1529c0525641ed9f0ec119f488c1b1adaa9.jpg)
+Fig. 11. Surge, sway, and yaw velocities in the experiment.
+
+TABLE III PERFORMANCE INDEX COMPARISONS
+
+<table><tr><td>Controller</td><td>Indices</td></tr><tr><td>Jo TF Controller 1 1 J TF TF</td><td>|xE (t)|dt=110.94; TF lye (t) |dt =19.26; 0 |Tu (t)|dt = 9.46; TF TF |Tr (t) |dt = 16.12. J0</td></tr><tr><td>Controller 2 1 TFJO</td><td>lxE (t) |dt = 101.85; TF lye (t)|dt = 22.74; Jo TF J0 TF |Tu (t)|dt =14.31; TF 1 |Tr (t) |dt = 28.42. Jo</td></tr></table>
+
+To test the performance of the VF guidance module (6) and (7) on different paths, we further conduct a circular pathfollowing simulation. We also study the effect of guidance parameters by increasing $\kappa _ { V F } , ~ \kappa _ { A }$ , and $\displaystyle { \cal K } _ { B }$ . The circular path is $[ 5 0 \sin ( s / 5 0 ) , - 5 0 \cos ( s / 5 0 ) ] ^ { \mathrm { T } }$ κand the initial position is $\boldsymbol { \eta } ( 0 ) = [ 0 , - 4 0 ] ^ { \mathrm { T } }$ /, while keeping other parameters and simulaη ,tion conditions fixed. Figure 8 presents the simulation results. It can be observed that the VF guidance module also achieves satisfactory performance in the simple circular path scenario. Moreover, as the parameters above gradually increase, the convergence speed of the ASV toward the reference path is significantly improved.

@@ -1,0 +1,13 @@
+nce vector field:
+
+$$
+\overline { { { \pmb u } } } ( p ) = { \pmb M } ( p ) { \pmb u } ( p )
+$$
+
+Finally, the next way point of the USV is obtained by integrating the guidance vector:
+
+$$
+p _ { n e x t } = p + \overline { { { \bf u } } } ( p ) \Delta T
+$$
+
+where $\Delta T$ is the step length. A series of discrete waypoints are obtained by iteratively solving the above steps, and the lines are connected to form the path of the USV.

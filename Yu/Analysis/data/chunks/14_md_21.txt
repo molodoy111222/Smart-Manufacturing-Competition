@@ -1,0 +1,15 @@
+# A. Feedforward Control
+
+The ASV model (1) suggests that the feedforward control signalsAˆ $\tau _ { u , C }$ and $\tau _ { r , C }$ take the form
+
+$$
+\begin{array} { l } { { \dot { u } _ { C } = F _ { u } \left( u _ { C } , \nu , r _ { C } \right) + \displaystyle \frac { \tau _ { u , C } } { m _ { u } } , \dot { \psi } _ { C } = r _ { C } } } \\ { { \dot { r } _ { C } = F _ { r } \left( u _ { C } , \nu , r _ { C } \right) + \displaystyle \frac { \tau _ { r , C } } { m _ { r } } . } } \end{array}
+$$
+
+This leads to the error system
+
+$$
+\begin{array} { r l } & { \dot { u } _ { E } = F _ { u , E } \left( u _ { C } , r _ { C } , u , \nu , r \right) + \frac { \tau _ { u , E } } { m _ { u } } + \tau _ { u , d } , \dot { \psi } _ { E } = r _ { E } } \\ & { \dot { r } _ { E } = F _ { r , E } \left( u _ { C } , r _ { C } , u , \nu , r \right) + \frac { \tau _ { r , E } } { m _ { r } } + \tau _ { r , d } , } \end{array}
+$$
+
+where $\begin{array} { r l r } { u _ { E } } & { { } = } & { u \mathrm { ~ - ~ } u _ { C } } \end{array}$ , $\begin{array} { r c l } { \psi _ { E } } & { = } & { \psi - \psi _ { C } } \end{array}$ , $\begin{array} { r l r } { \tau _ { \iota , E } } & { { } = } & { \tau _ { \iota } \mathrm { ~ - ~ } } \end{array}$ $\tau _ { \iota , C }$ $\begin{array} { r l r } { ( \imath } & { { } = } & { u , r ) } \end{array}$ , $\begin{array} { r l r } { F _ { u , E } \left( u _ { C } , r _ { C } , u , \nu , r \right) } & { { } = } & { F _ { u } \left( u _ { C } , \nu , r _ { C } \right) \ - \ } \end{array}$ $F _ { u } \left( u , \nu , r \right)$ ,with $F _ { r } ( u _ { C } , \nu , r _ { C } ) = ( m _ { u } - m _ { \nu } ) / m _ { r } u _ { C } \nu - d _ { r } / m _ { r } r _ { C }$ , and $\begin{array} { r c l } { F _ { r , E } \left( u _ { C } , r _ { C } , u , \nu , r \right) } & { = } & { F _ { r } \left( u _ { C } , \nu , r _ { C } \right) - F _ { r } \left( u , \nu , r \right) } \end{array}$ with $F _ { r } \left( u _ { C } , \nu , r _ { C } \right) = m _ { \nu } / m _ { u } \nu r _ { C } - d _ { u } / m _ { u } u _ { C }$ .

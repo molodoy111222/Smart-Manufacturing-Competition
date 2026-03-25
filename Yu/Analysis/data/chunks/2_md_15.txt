@@ -1,0 +1,28 @@
+{ v } - \ddot { v } _ { d } + \lambda _ { 2 } ( \dot { v } - \dot { v } _ { d } ) } & { { } } \\ { = \ddot { v } - F + u _ { d } \dot { r } + \lambda _ { 2 } ( \dot { v } - \dot { D } _ { 2 } ) } & { { } } \end{array}
+$$
+
+where the following definitions are made
+
+$$
+\begin{array} { l } { { \displaystyle { \ddot { w } = - \frac { m _ { 1 1 } } { m _ { 2 2 } } \dot { u } r - \frac { m _ { 1 1 } } { m _ { 2 2 } } u \dot { r } - \frac { d _ { 2 2 } } { m _ { 2 2 } } \dot { v } + \frac { \dot { \Delta } v + \dot { \tau } _ { w v } } { m _ { 2 2 } } } } } \\ { { \dot { r } = ( \tau _ { r } + \tau _ { w r } + \Delta _ { r } - d _ { 3 3 } r - ( m _ { 2 2 } - m _ { 1 1 } ) u v ) / m _ { 3 3 } } } \\ { { \dot { F } = - \dot { u } _ { d } r + ( r ( \gamma _ { x } - \ddot { x } _ { d } ) + ( \ddot { y } _ { d } - \dot { \gamma } _ { y } ) ) c o s ( \psi ) } } \\ { { \quad \quad + ( r ( \gamma _ { y } - \ddot { y } _ { d } ) - ( \ddot { x } _ { d } - \dot { \gamma } _ { x } ) ) s i n ( \psi ) } } \\ { { \gamma _ { x } = l _ { x } k _ { x } \dot { x } _ { e } \mathrm { s e c h } ^ { 2 } ( - k _ { x } x _ { e } ) } } \\ { { \gamma _ { y } = l _ { y } k _ { y } \dot { y } _ { e } \mathrm { s e c h } ^ { 2 } ( - k _ { y } y _ { e } ) } } \end{array}
+$$
+
+combining the above to get
+
+$$
+{ \dot { s } } _ { v } = { \frac { b _ { 1 } } { m _ { 2 2 } } } { \dot { r } } + { \frac { b _ { 2 } } { m _ { 2 2 } } }
+$$
+
+$$
+\begin{array} { l } { { b _ { 1 } = m _ { 2 2 } u _ { d } - m _ { 1 1 } u } } \\ { { { } } } \\ { { b _ { 2 } = - m _ { 1 1 } \dot { u } r - d _ { 2 2 } \dot { v } + m _ { 2 2 } ( - F + \lambda _ { 2 } ( \dot { v } - \dot { D } _ { 2 } ) ) } } \end{array}
+$$
+
+In order to ensure that the sliding mode surface can converge to zero within a finite time and weaken the chattering of the actuator, the following sliding mode reaching law is selected:
+
+$$
+\begin{array} { r l } & { \dot { S } _ { u } = - k _ { 1 } S _ { u } - w _ { 1 } \operatorname { t a n h } ( S _ { u } ) } \\ & { \dot { S } _ { v } = - k _ { 2 } S _ { v } - w _ { 2 } \operatorname { t a n h } ( S _ { v } ) } \end{array}
+$$
+
+where $k _ { 1 } , k _ { 2 } \ge 0 , w _ { 1 } , w _ { 2 } > 0$
+
+Therefore, the trajector

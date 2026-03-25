@@ -1,0 +1,26 @@
+# A. Modified Guidance Vector Field
+
+In this paper, a global path is pre-planned using Glasius Bio-inspired Neural Network (GBNN) [12]. We utilize a modified guidance vector field (MGVF) based local path planning algorithm to simulate the flow field in two-dimensional environment to obtain smooth local paths.
+
+The steps of the MGVF algorithm are as follows: after the target position is determined, the initial guidance vector field is first established without considering the obstacle environment. Then the influence of the obstacle on the initial guidance vector field is quantified and a modulation matrix is established. Then the initial guidance vector field is modified by the modulation matrix to obtain the MGVF in the obstacle environment. Finally, the planned path of the USV is obtained by iterative integration in the MGVF.
+
+First, the initial guidance vector field is established using the target location as the sink point, and its guidance vector $\pmb { u } ( p )$ is defined as follows:
+
+$$
+\boldsymbol { \mathbf { \mathit { u } } } ( p ) = - \left[ \frac { V _ { 0 } ( x - x _ { d } ) } { d ( p , p _ { d } ) } \ \frac { V _ { 0 } ( y - y _ { d } ) } { d ( p , p _ { d } ) } \right] ^ { \mathrm { T } }
+$$
+
+where $V _ { 0 }$ denotes the navigation speed of the USV, $d ( p , p d )$ denotes the Euclidean distance between the USV’s current position $\boldsymbol { p } = [ x , y ] ^ { \mathrm { T } }$ and the target position $\boldsymbol { p _ { d } } = [ x _ { d } , y _ { d } ] ^ { \mathrm { T } }$ .
+
+Then, assuming the presence of $K$ obstacles in the environment, the perturbation of the initial guidance vector field by the obstacles is quantified by the modulation matrix:
+
+$$
+M ( p ) = \sum _ { k = 1 } ^ { K } \omega _ { k } ( p ) M _ { k } ( p )
+$$
+
+where $\omega _ { k } ( p )$ denotes the weight coefficient of the k-th obstacle, and its value depends on the distance of the USV from the obstacle. In general, the further the USV is from an obstacle, the smaller the weight coefficient of that obstacle.
+
+$M _ { k } ( p )$ denotes the modulation matrix for the k-th obstacle:
+
+$$
+\begin{array} { r } { M _ { k } ( p ) = I - \frac { n _ { k } ( p ) n _ { k } ( p ) ^ {

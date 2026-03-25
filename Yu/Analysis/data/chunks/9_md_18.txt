@@ -1,0 +1,22 @@
+\Omega _ { i }$ .
+
+According to (5) and (18), the derivative of $\pmb { \varepsilon } _ { o , i }$ is
+
+$$
+\pmb { \dot { \varepsilon } } _ { o , i } = \pmb { F } _ { i } - \pmb { \hat { F } } _ { i } = \pmb { \tilde { F } } _ { i }
+$$
+
+Consider the Lyapunov function
+
+$$
+V _ { d o , i } = \frac { 1 } { 2 } \bar { \mathbf { s } } _ { o , i } ^ { \mathrm { T } } \bar { \mathbf { s } } _ { o , i }
+$$
+
+Taking the time derivative of (20) along (18) and (19) and applying Lemma 3, we have
+
+$$
+\begin{array} { r l } & { \dot { V } _ { d o , i } = \bar { s } _ { o , i } ^ { \mathrm { T } } \dot { \bar { s } } _ { o , i } = \bar { s } _ { o , i } ^ { \mathrm { T } } [ \dot { \bar { \varepsilon } } _ { o , i } + c _ { 1 , i } \mathrm { s i g } ^ { p } ( \varepsilon _ { o , i } ) + c _ { 2 , i } \mathrm { s i g } ^ { q } ( \varepsilon _ { o , i } ) ] } \\ & { \qquad = \bar { s } _ { o , i } ^ { \mathrm { T } } [ F _ { i } - \hat { F } _ { i } + c _ { 1 , i } \mathrm { s i g } ^ { p } ( \varepsilon _ { o , i } ) + c _ { 2 , i } \mathrm { s i g } ^ { q } ( \varepsilon _ { o , i } ) ] } \\ & { \qquad = \bar { s } _ { o , i } ^ { \mathrm { T } } [ F _ { i } - c _ { 3 , i } \mathrm { s i g } ^ { p } ( \bar { s } _ { o , i } ) } \\ & { \qquad - c _ { 4 , i } \mathrm { s i g } ^ { q } ( \bar { s } _ { o , i } ) - \kappa _ { d o , i } \mathrm { s g n } ( \bar { s } _ { o , i } ) ] } \\ & { \qquad \leq - \lambda _ { \operatorname* { m i n } } ( c _ { 3 , i } ) \bar { s } _ { o , i } ^ { \mathrm { T } } \mathrm { s i g } ^ { p } ( \bar { s } _ { o , i } ) - \lambda _ { \operatorname* { m i n } } ( c _ { 4 , i } ) \bar { s } _ { o , i } ^ { \mathrm { T } } \mathrm { s i g } ^ { q } ( \bar { s } _ { o , i } ) } \end{array}
+$$
+
+$$
+\begin{array} { r l } & { \quad - ( \lambda _ { \operatorname* { m i n } } ( \kappa _ { d \omega , i } ) - \| F _ { i } \| ) \left\| \bar { s } _ { o , i } \right\| } \\ & { \le - \lambda _ { \operatorname* { m i n } } ( c _ { 3 , i } ) 2 ^ { \frac { 1 + p } { 2 } } ( \frac { 1 } { 2 } \bar { s } _ { o , i } ^ { \top } \bar { s } _ { o , i } ) ^ { \frac { 1 + p } { 2 } } } \\ & { \quad - \lambda _ { \operatorname* { m i n } } ( c _ { 4 , i } ) 3 ^ { \frac { 1 -

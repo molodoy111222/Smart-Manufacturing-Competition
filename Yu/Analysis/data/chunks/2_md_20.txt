@@ -1,0 +1,15 @@
+# 3.5 Yaw Stability Analysis
+
+Choose the following Lyapunov function:
+
+$$
+V _ { 1 } = { \frac { 1 } { 2 } } m _ { 3 3 } r ^ { 2 }
+$$
+
+The derivative of $V _ { 1 }$ to time is:
+
+$$
+\dot { V } _ { 3 } = r ( \tau _ { r } + \tau _ { w r } + \Delta _ { r } - ( m _ { 2 2 } - m _ { 1 1 } ) u v - d _ { 3 3 } r )
+$$
+
+If $| \tau _ { r } + \tau _ { w r } + \Delta _ { r } - ( m _ { 2 2 } - m _ { 1 1 } ) u v | < | d _ { 3 3 } r | \ \dot { V } _ { 3 } < 0 \dot { V } _ { 3 }$ is a decreasing function, so $r$ is a decreasing function under condition $| \tau _ { r } + \tau _ { w r } + \Delta _ { r } - ( m _ { 2 2 } - m _ { 1 1 } ) u v | < | d _ { 3 3 } r |$ , and $\tau _ { r } , \tau _ { w r } , \Delta _ { r } , u , v$ is bounded, so $r$ is also bounded.

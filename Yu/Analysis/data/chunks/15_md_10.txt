@@ -1,0 +1,31 @@
+duced by actuators or control mechanisms.
+
+$\begin{array} { r l } { \boldsymbol { \tau } _ { d } = \left[ \boldsymbol { d } _ { \boldsymbol { u } } ^ { } \quad \boldsymbol { d } _ { \boldsymbol { \nu } } ^ { } \quad \boldsymbol { d } _ { \boldsymbol { r } } ^ { } \right] ^ { T } \in \Re ^ { n \times 1 } } \end{array}$ is the vector that characterizes external disturbance forces and moments within the same coordinate system.
+
+The dynamic model of the fully actuated USV fulfills the following properties:
+
+Property 1: The inertia matrix is described as symmetric, positive-definite, and non-singular.
+
+Furthermore, it satisfies the following inequality.
+
+$$
+m _ { \operatorname* { m i n } } \left\| \zeta \right\| ^ { 2 } \leq \zeta ^ { T } M \zeta \leq m _ { \operatorname* { m a x } } \left\| \zeta \right\| ^ { 2 } ; \forall \xi \in \mathfrak { R } ^ { n \times 1 }
+$$
+
+Where mmin and mmax are known positive scalar constants.
+
+Property 2: $\dot { M } - 2 C ( \upsilon )$ is antisymmetric and fulfills the subsequent equation:
+
+$$
+X ^ { T } \left( { \dot { M } } \ - 2 C ( \upsilon ) \right) X = 0 ; \ \forall X \in \ \mathfrak { R } ^ { n \times 1 }
+$$
+
+Property 3: The hydrodynamic damping matrix $D ( \upsilon )$ is asymmetrical and strictly positive.
+
+Property 4: In order to create a robust adaptive control scheme to modeling errors, it is essential to express the dynamics of the system in a linear manner, using the dynamic formulation of the regressor as presented in the following equation:
+
+$$
+M \dot { \boldsymbol { \upsilon } } + C \big ( \boldsymbol { \upsilon } \big ) \boldsymbol { \upsilon } + D \big ( \boldsymbol { \upsilon } \big ) \boldsymbol { \upsilon } = \boldsymbol { Y } \big ( \boldsymbol { \upsilon } , \dot { \boldsymbol { \upsilon } } \big ) \Theta
+$$
+
+Where $\Theta \in \Re ^ { p \times 1 }$ represents the vector of uncertain parameters associated with a system. It includes properties such as mass, moment of inertia, friction coefficients, and other characteristics of the system. $Y \left( \upsilon , \dot { \upsilon } \right) \in \Re ^ { n \times p }$ is the dynamic regressor matrix. The variable $\operatorname { \prime p } ^ { \phantom { \prime } }$ signi

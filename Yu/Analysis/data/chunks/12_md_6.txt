@@ -1,0 +1,27 @@
+# 2.2 Gaussian Process Regression Model
+
+Gaussian Process Regression (GPR) fits a corresponding Gaussian process using a finite set of high-dimensional data to predict function values for any random variable. It is a typical nonparametric probabilistic model. A Gaussian process is a collection of random variables, any finite number of which have a joint Gaussian distribution. The Gaussian process is completely characterized by its mean function and covariance function. The mean function $m ( x )$ and covariance function $k ( x , x ^ { \prime } )$ for a given process $f ( x )$ are defined as follows:
+
+$$
+\overset { \quad } { \left\{ \begin{array} { l } { m ( x ) = E [ f ( x ) ] } \\ { k ( x , x ^ { \prime } ) = E [ \bigl ( f ( x ) - m ( x ) \bigr ) \bigl ( f ( x ^ { \prime } ) - m ( x ^ { \prime } ) \bigr ) ] } \end{array} \right. }
+$$
+
+The Gaussian process can then be represented as:
+
+$$
+{ \bar { f ( x ) } } { \sim } g p ( m ( x ) , k ( x , \bar { x ^ { \prime } } ) )
+$$
+
+There are many kinds of common covariance functions, such as the squared exponential covariance function, rational quadratic covariance function, Matern covariance function, neural network covariance function, linear covariance function, and periodic covariance function.
+
+The squared exponential (SE) covariance function is selected in this paper, which is given by,
+
+$$
+\begin{array} { r } { k _ { S E } \big ( x _ { i } , \dot { x } _ { j } \big ) = \sigma _ { f } ^ { 2 } \exp { ( - \frac { 1 } { 2 l ^ { 2 } } \| \ x _ { i } - x _ { j } \ \| ^ { 2 } ) } } \end{array}
+$$
+
+, where $\sigma _ { f } ^ { 2 }$ is the signal variance that adjusts the value of the covariance function. $x _ { i } \ , x _ { j }$ are two arbitrary input points, $\mathbf { \xi } , \mathbf { \xi } \vert$ is called the characteristic length-scale.
+
+Assuming that the regression function derived from the training sample set $X$ is $f$ , and the regression function from the test sample set $X _ { * }$ is $f _ { * }$ , the joint Gaussian distribution of $f$ and $f _ { * }$ can be expressed as:
+
+In the equation, $k ( X , X ) , \quad k ( X , X _ { * } )$ $k ( X _ { * } , X ) , \ k ( X _ { * } , X _ { * } )$ represent the covariance

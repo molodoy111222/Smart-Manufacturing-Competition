@@ -1,0 +1,10 @@
+^ { 2 } + \frac { 1 } { 2 } e _ { \theta } ^ { \tau } P e _ { \theta }
+$$
+
+The differentiation of(19) is given as follows
+
+$$
+\begin{array} { r l } & { \gamma _ { \xi _ { - } } ^ { \xi _ { - } } - \gamma _ { k _ { 1 } } | x _ { \xi _ { + } } ^ { \xi _ { + } , \xi _ { - } } - k _ { \xi _ { - } } | \kappa _ { \xi _ { + } } | \kappa _ { \xi _ { - } } ^ { \xi _ { + } , \xi _ { + } , \xi _ { - } } - \kappa _ { \xi _ { + } } \frac { U _ { \xi _ { - } } } { \sqrt { \kappa _ { \xi _ { - } } ^ { 2 } + ( \xi _ { + } \kappa _ { \xi } \Delta \phi ) ^ { 2 } } }  \qquad U _ { \xi _ { - } } ^ { \xi _ { + } }  } \\ & {  ( \lambda _ { \xi _ { + } } | \kappa _ { \xi _ { - } } ^ { \xi _ { + } , \xi _ { - } } | \kappa _ { \xi _ { - } } ^ { \xi _ { + } , \xi _ { - } } ) \kappa _ { \xi _ { - } } ^ { \xi _ { - } , \xi _ { - } } | \kappa _ { \xi _ { - } } ^ { \xi _ { + } , \xi _ { - } , \xi _ { - } } | \kappa _ { \xi _ { - } } ^ { \xi _ { + } , \xi _ { + } , \xi _ { - } } - k _ { \xi _ { + } } | \kappa _ { \xi _ { - } } ^ { \xi _ { + } , \xi _ { - } } - k _ { \xi _ { + } } | \kappa _ { \xi _ { - } } ^ { \xi _ { + } , \xi _ { - } } | ^ { \kappa _ { \xi _ { - } } ^ { \xi _ { + } , \xi _ { - } } }   } \\ &   - \lambda _ { \xi _ { - } } | \kappa _ { \xi _ { - } } ^ { \xi _ { + } , \xi _ { - } } - | \kappa _ { \xi _ { - } } ^ { \xi _ { + } , \xi _ { - } } - | \kappa _ { \xi _ { - } } ^  \xi _ { + } , \xi _  \end{array}
+$$
+
+By applying Lemma 1, the error $x _ { e i } , y _ { e i } , \tilde { \beta } _ { i }$ and $e _ { \theta i }$ will converge in a fixed time.

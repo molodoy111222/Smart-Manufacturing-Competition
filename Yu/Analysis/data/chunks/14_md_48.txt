@@ -1,0 +1,15 @@
+# B. Experiment on an ASV
+
+This work employs a small rigid ASV, designed and constructed by the School of Mechatronic Engineering and
+
+Automation at Shanghai University, as the experimental platform. It includes six parts as follows.
+
+1) Single hull: Material is carbon fiber, and length, width, and height are $1 . 2 5 \ m , \ 0 . 6 \ m$ , and $0 . 3 6 ~ m$ , respectively. . . .2) Propeller: The ASV has two propellers. Each propeller has an optical encoder and provides a $- ( 7 \pm 0 . 5 ) \sim + ( 8 \pm 0 . 5 ) \ k g f$ propulsion force. Its safe . .working voltage, peak working current, output power, and speed are $1 1 . 1 \sim 2 0 V , 2 5 A , 3 5 0 \pm 2 5 W$ , and $3 0 0 \sim 3 8 0 0 ~ R P M$ ., respectively. Input voltage and rated current of its speed regulator are $7 \sim 2 6 ~ V$ and $3 0 \ A$ , respectively.a standard Intel i7 processor $( 2 . 6 ~ \mathrm { G H z } )$
+3) Navigation and control unit: A Holybro Pixhawk4 autopilot housing a $2 1 6 ~ \mathrm { M H z }$ ARM Cortex processor servers as the control unit. An inertial measurement unit and a global positioning system receiver make up the navigation unit.
+4) Communication unit: This ASV uses a radio modem to transfer data wirelessly.
+5) Battery: A Lithium-Polymer battery with $2 4 \mathrm { ~ \ } V$ and $1 6 0 0 0 \ m A H$ .
+6) Ground station: The ground station changes control modes, configures parameters, and collects and saves real-time data.
+
+The ASV’s parameters are: $m _ { u } = 0 . 4$ , $m _ { \nu } = 2 . 0$ , $m _ { r } = 0 . 2 7$ , $d _ { u } = 0 . 5 2$ , $d _ { \nu } = 7 2$ , $d _ { r } = 1 . 0 8$ .
+
+. .The experimental test was performed at Shanghai University’s outdoor lake, in mid-May 2024. Although the weather conditions on the day of the experiment were relatively calm, the wind nonetheless generated noticeable wave disturbances. Figure 9 gives a snapshot taken in the test. The reference path and surge velocity are $\eta _ { D } ~ = ~ [ 1 0 \sin ( 0 . 1 s ) + $ $s , s ] ^ { \mathrm { T } }$ and $U _ { D } ~ = ~ 2 m / s$ η, and the initial are chosen $\eta ( 0 ) ~ =$ $[ - 5 m , - 5 m ] ^ { \mathrm { T } }$ , $\psi ( 0 ) = 0 r a d$ , $u ( 0 ) = 0 m / s$ , $\nu ( 0 ) = 0 m / s$ , and $r

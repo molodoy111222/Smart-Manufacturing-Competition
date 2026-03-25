@@ -1,0 +1,21 @@
+considering the adaptive kinematic control law:
+
+$$
+\boldsymbol { \upsilon } _ { c } = \left[ \begin{array} { c } { u _ { c } } \\ { \nu _ { c } } \\ { r _ { c } } \end{array} \right] = \left[ \begin{array} { c } { k _ { 1 } x _ { e } + u _ { d } \cos \psi _ { e } - \nu _ { d } \sin \psi _ { e } - \hat { \nu } _ { c x } \cos \psi - \hat { \nu } _ { c y } \sin \psi } \\ { k _ { 2 } y _ { e } + u _ { d } \sin \psi _ { e } + \nu _ { d } \cos \psi _ { e } + \hat { \nu } _ { c x } \sin \psi - \hat { \nu } _ { c y } \cos \psi } \\ { k _ { 3 } \psi _ { e } + r _ { d } } \end{array} \right]
+$$
+
+where $k _ { 1 } , k _ { 2 }$ and $k _ { 3 }$ are positive constant.
+
+The update laws governing the unknown current velocities is given by:
+
+$$
+\begin{array} { r } { \left\{ \dot { \hat { V } } _ { c x } = k _ { c x } ( - x _ { e } \cos \psi + y _ { e } \sin \psi ) \right. } \\ { \left. \dot { \hat { V } } _ { c y } = k _ { c y } \left( - x _ { e } \sin \psi - y _ { e } \cos \psi \right) \right. } \end{array}
+$$
+
+Finally, the expression of time derivative of $V$ is reduced to:
+
+$$
+\dot { V } = - k _ { 1 } x _ { e } ^ { 2 } - k _ { 2 } y _ { e } ^ { 2 } - k _ { 3 } \psi _ { e } ^ { 2 }
+$$
+
+Based on the above equations, it is clear that $V \geq 0$ and $\dot { V } \leq 0$ . Hence, according to the Lyapunov criteria, we can assert that the Lyapunov function $V$ a monotonically decreasing function within the closed-loop system and remains bounded bellows by zero. According to hypothesis 4, based on the boundedness of the desired posture $\eta _ { d }$ , we can assume two significant assertions based on the corresponding equations. Similarly, by examining Eq. (5), we can conclude that the components of the desired velocity vectors $u _ { d } ~ , ~ \nu _ { d }$ and $r _ { d }$ are also bounded. Likewise, based on assumption (3) and given that the actual ocean currents $\nu _ { c x }$ and $\nu _ { c y }$ , as well as the estimation errors $\tilde { \nu } _ { c x }$ and $\tilde { \nu } _ { { } _ { c y } }$ , are bounded, it can be inferred that the estimated ocean currents $\hat { \nu } _ { c x }$ and $\hat { \nu } _ { c y }$ are bounded. Based on this above analysis, using Eq.(16) it is

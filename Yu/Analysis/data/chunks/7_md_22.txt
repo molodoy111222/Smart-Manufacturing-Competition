@@ -1,0 +1,20 @@
+psi _ { i j } ) ( \bar { \pi } _ { i 1 } - \alpha _ { i \ell } ) \Big ) } \\ & { \le \displaystyle \sum _ { i = 1 } ^ { n } \left\{ \begin{array} { r l } { - \pi _ { 1 } ^ { \mathrm { T } } K _ { i n } \pi _ { i 1 } + \alpha _ { i i } R ( \psi _ { i j } ) ( \bar { \pi } _ { i 1 } - \alpha _ { i \ell } ) \quad } & \\ { - \pi _ { 1 } ^ { \mathrm { T } } K _ { i n } \pi _ { i 1 } - \alpha _ { i } R ( \psi _ { i j } ) ( \bar { \pi } _ { i 1 } - \alpha _ { i \ell } ) \quad } & \end{array} \right\} } \\ & { \le \displaystyle \sum _ { i = 1 } ^ { n } \left\{ - \frac { \alpha _ { i i } } { 2 } ( \bar { \alpha } _ { i 1 } - \alpha _ { i \ell } ) ^ { T } ( \bar { \alpha } _ { i 1 } - \alpha _ { i \ell } ) \right\} } \\ & { \le \displaystyle \sum _ { i = 1 } ^ { n } \left\{ - \Big ( \lambda _ { \operatorname* { m i n } } ( K _ { i 1 } ) - \frac { \alpha _ { i i } } { 2 } \Big ) \pi _ { i } ^ { \mathrm { T } } \pi _ { i 1 } \pi _ { i 1 } + \frac { \alpha _ { i i } } { 2 } \parallel \infty \parallel ^ { 2 } \right\} } \\ & { \le \displaystyle \sum _ { i = 1 } ^ { n } \left\{ - \gamma V _ { i \ell } + C _ { i \alpha } \right\} } \end{array}
+$$
+
+where $\begin{array} { r } { \vert \bar { \alpha } _ { i 1 } - \alpha _ { i c } \vert \le \varpi , \gamma _ { i } = 2 \lambda _ { \operatorname* { m i n } } ( k _ { i 1 } ) - a _ { i d } > 0 , } \end{array}$
+
+$C _ { i \pi } = \frac { a _ { i d } } { 2 } \parallel \varpi \parallel ^ { 2 }$ Solving the inequality gives:
+
+$$
+0 \leq V _ { i \pi } ( t ) \leq \frac { c _ { i \pi } } { \gamma _ { i } } + \left( V _ { i \pi } ( 0 ) - \frac { c _ { i \pi } } { \gamma _ { i } } \right) e ^ { - \gamma _ { i } t }
+$$
+
+From the inequality, $V _ { i \pi } ( t )$ is uniformly and ultimately bounded; according to the Lyapunov function of the filtered error compensated signal, $\pi _ { i 1 }$ is bounded:
+
+$$
+\| \pi _ { i 1 } \| \leq \sqrt { \frac { 2 c _ { i \pi } } { \gamma _ { i } } }
+$$
+
+Define the absolute error of trajectory tracking as:
+
+$\begin{array} { r l } & { e _ { i } = \eta _ { i } - \varDelta _ { i } - \eta _ { r } } \\ { \mathrm { w h e r e } \quad e = [ e _ { 1 } ^ { T } , e _ { 2 } ^ { T } , . . . , e _ { n } ^ { T } ] ^ { T } , s _ {

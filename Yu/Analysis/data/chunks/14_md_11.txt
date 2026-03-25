@@ -1,0 +1,27 @@
+# III. CONTINUOUSLY DIFFERENTIABLE VECTOR FIELD GUIDANCE LAW
+
+This study develops a continuously differentiable VF
+
+$$
+\psi _ { V F } \left( e _ { C } \right) = - \psi _ { V F } ^ { \infty } \frac { e ^ { 2 \kappa _ { V F } e _ { C } } - 1 } { e ^ { 2 \kappa _ { V F } e _ { C } } + 1 } ,
+$$
+
+where $\psi _ { V F } ^ { \infty } \in ( 0 , \pi / 2 ]$ and $\kappa _ { V F } \in \mathcal { R } _ { > 0 }$ decides the converging ψspeed of $e _ { C }$ , π/ κ >. Notice from (5) that $\begin{array} { l l } { e _ { C } } & {  } & { + \infty } \end{array}$ products $\psi _ { V F } ( e _ { C } ) \ :  \ : - \psi _ { V F } ^ { \infty }$ , $e _ { C } \ \to \ - \infty$ gives $\psi _ { V F } ( e _ { C } ) \ :  \ : \psi _ { V F } ^ { \infty }$ , and $e _ { C } = 0$ yields $\psi _ { V F } ( e _ { C } ) = 0$ .
+
+ψIn the VF guidance architecture, $\psi _ { A , D } = \psi - \psi _ { D } + \beta$ , which ψ , ψ ψ βdenote the yaw angle difference, requires decaying to the VF (5). Thus, a large cross-track error $e _ { C }$ drives the ASV towards the path at an angle $\psi _ { V F } ^ { \infty }$ . As both $e _ { C }$ and the mismatch angle $\psi _ { A , D } - \psi _ { V F }$ ψapproach zero, the yaw angle $\psi$ converges to $\psi _ { D } -$ $\beta _ { D }$ , where $\beta _ { D } =$ arctan $2 ( \nu , u _ { D } )$ .
+
+β ,Summarizing the above analysis gives Lemma 1.
+
+Lemma $^ { l }$ : The adaptation law of the path parameter $s$
+
+$$
+\dot { s } = \frac { \kappa _ { A } e _ { A } + U \cos \psi _ { A , D } } { \zeta \left( s \right) }
+$$
+
+and the reference yaw angle $\psi _ { C }$
+
+$$
+\begin{array} { l } { { \dot { \psi } _ { C } = r _ { C } , ~ r _ { C } = ~ - \kappa _ { B } \psi _ { V F , A , D } + \xi \left( s \right) \dot { s } - \dot { \beta } + \dot { \psi } _ { V F } } } \\ { { { } } } \\ { { - U e _ { C } \operatorname { t a n h } \left( \frac { U e _ { C } \psi _ { V F , A , D } } { \epsilon } \right) , } } \end{array}
+$$
+
+ensure the exponential convergence of $e _ { A } , e _ { C }$ , and $\psi _ { V F , A , D }$ to ψ , ,a small enough residual set around the equilibrium point. In (6) and (7), $\kappa _ { A } \in \mathcal { R } _ { > 0 }$ $\kappa _ { B } \in \mathcal { R } _ { > 0 }$ an

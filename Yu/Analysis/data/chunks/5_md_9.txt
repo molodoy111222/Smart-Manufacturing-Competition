@@ -1,0 +1,17 @@
+terference is the input and the estimation error is the output as follows:
+
+$$
+\left\{ \begin{array} { l } { \dot { \lambda } _ { 1 } = - q _ { 1 } \lambda _ { 1 } + J \left( \varphi \right) \lambda _ { 2 } } \\ { \dot { \lambda } _ { 2 } = - q _ { 2 } M ^ { - 1 } \lambda _ { 1 } + M ^ { - 1 } \tau _ { \Delta } } \end{array} \right.
+$$
+
+$$
+G _ { \omega } ^ { \tilde { \omega } } \left( s \right) = \frac { s ^ { 2 } } { s ^ { 2 } + l s + k }
+$$
+
+It can be obtained that when $\omega$ is a time variable, if its second derivative $\ddot { \omega }$ exists and is bounded, then the estimation error is bounded, and its boundary is
+
+$$
+| \tilde { \omega } | < \frac { 1 } { k } | \ddot { \omega } | _ { \mathrm { m a x } }
+$$
+
+When $\omega$ is constant or the slope input, the estimation error $\tilde { \omega }$ can converge to 0. Therefore, the design parameters of INDO should satisfy: $l > 0$ , $k > 0$ . Compared with traditional NDO, INDO can estimate time-varying disturbance better.

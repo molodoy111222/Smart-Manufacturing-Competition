@@ -1,0 +1,7 @@
+\epsilon _ { s } , \overline { { u } } _ { s } } \end{array}$ is the filtered estimate of the equivalent control. If there exists a positive number $0 <$ $\alpha _ { s } < 1 , \ \epsilon _ { s } > 0 , \ \Delta _ { s } > 0 , \ \gamma _ { s } > 0$ satisfying the following condition:
+
+$$
+\frac { 1 } { 4 } \epsilon ^ { 2 } > \Delta _ { s } ^ { 2 } + \frac { 1 } { \gamma _ { s } } \bigg ( \frac { q _ { s } a _ { 1 } } { \alpha _ { s } } \bigg ) ^ { 2 }
+$$
+
+where $q _ { s } > 1$ satisfying $q _ { s } a _ { 1 } > | \dot { \bar { u } } _ { s } | ,$ ，then the system will reach the sliding mold surface in a finite time and produce a sliding mold motion.

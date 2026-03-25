@@ -1,0 +1,33 @@
+nd right side motors be $\omega _ { l K }$ and $\omega _ { r K }$ , the motor speed error system is expressed as
+
+$$
+\left\{ \begin{array} { l l } { e _ { i } = \omega _ { i K } - \omega _ { i } } \\ { \dot { e } _ { i } = \dot { \omega } _ { i K } - \tau _ { i } / I _ { i } } \end{array} \right.
+$$
+
+where $I _ { i }$ are the moment of inertia of each wheel, $\tau _ { i }$ are the drive motor torque for each wheel, $i \in \{ 1 , 2 , 3 , 4 \}$ . Based on the fal function, the following integral sliding mode surface is chosen as
+
+$$
+s _ { i g } = e _ { i } + \xi _ { 1 i } \int _ { 0 } ^ { t } \mathrm { f a l } ( e _ { \epsilon } ) d _ { \epsilon }
+$$
+
+where $\xi _ { 1 i }$ is an adjustable parameter, the fal function takes the following form
+
+$$
+\mathsf { f a l } ( \varrho ( t ) , \vartheta , \delta ) = \left\{ \begin{array} { l l } { \varrho ( t ) / \delta ^ { 1 - \vartheta } , } & { | \varrho ( t ) | \leq \delta } \\ { | \varrho ( t ) | ^ { \vartheta } \operatorname { s i g n } ( \varrho ( t ) ) , } & { | \varrho ( t ) | > \delta } \end{array} \right.
+$$
+
+The convergence rate of the sliding mode surface (17) is chosen as $\begin{array} { r } { \dot { s _ { i } } = - \xi _ { 2 i } \mathrm { s i g n } ( s _ { i } ) } \end{array}$ , where $\xi _ { 2 i } > 0$ is an adjustable parameter, the integral sliding mode controller is as follows
+
+$$
+\tau _ { i g } = I _ { i } ( \dot { \omega } _ { i K } + \xi _ { 1 i } \mathrm { f a l } ( e _ { i } ) + \xi _ { 2 i } \mathrm { s i g n } ( s _ { i } ) )
+$$
+
+B. Dual closed-loop control of USV
+
+Similar to the UGV, the dual closed-loop control strategy is also designed for the USV. According to (12), the error system of USV in the vessel coordinate system is obtained as
+
+$$
+\left\{ \begin{array} { l l } { \dot { e } _ { x s } = - u ( t ) + u _ { r } \mathrm { c o s } ( e _ { \theta s } ) - v _ { r } \mathrm { s i n } ( e _ { \theta s } ) + w e _ { y s } } \\ { \dot { e } _ { y s } = - v ( t ) + u _ { r } \mathrm { s i n } ( e _ { \theta s } ) - v _ { r } \mathrm { c o s } ( e _ { \theta s } ) - w e _ { x s } } \\ { \dot { e } _ { \theta s } = w _ { r } - w } \end{array} \right.
+$$
+
+Based on the error system, the kinematic control

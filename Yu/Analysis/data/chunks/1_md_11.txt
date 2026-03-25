@@ -1,0 +1,18 @@
+s i g n ^ { \frac { 1 } { 2 } } ( z _ { 2 } - v _ { 1 } ) + z _ { 3 } - { M _ { 0 } } ^ { - 1 } \dot { \tau } _ { d } } \\ & { \quad = - \lambda _ { 2 } L ^ { \frac { 1 } { 2 } } s i g n ^ { \frac { 1 } { 2 } } ( \theta _ { 2 } - \dot { \theta } _ { 1 } ) + \theta _ { 3 } } \\ & { \dot { \theta } _ { 3 } = z _ { 3 } - M _ { 0 } - \dot { \tau } _ { d } ^ { - 1 } } \\ & { \quad = - \lambda _ { 3 } L s i g n ( \theta _ { 3 } - \dot { \theta } _ { 2 } ) - { M _ { 0 } } ^ { - 1 } \dot { \tau } _ { d } } \end{array}
+$$
+
+By [11], using the observation error $\theta _ { 1 } , \theta _ { 2 } , \theta _ { 3 } , \theta _ { 4 }$ can be stabilized in a finite time, as shown below
+
+$$
+\begin{array} { l } { { z _ { 0 } \equiv e _ { 2 } , z _ { 1 } \equiv M _ { 0 } { } ^ { - 1 } \tau _ { d } , } } \\ { { z _ { 2 } \equiv M _ { 0 } { } ^ { - 1 } \dot { \tau } _ { d } , z _ { 3 } \equiv M _ { 0 } { } ^ { - 1 } \ddot { \tau } _ { d } , \forall t \geq T _ { 1 } } } \end{array}
+$$
+
+where $0 < T _ { 1 } < \infty$ . Combining (23) and (26), we can get
+
+$$
+\begin{array} { c } { { \dot { V } _ { 2 } \leq S ^ { T } ( - ( c _ { 3 } S + c _ { 4 } s i g n ^ { \rho } ( S ) } } \\ { { \leq - c _ { 3 } \| S \| ^ { 2 } - c _ { 4 } \| S \| ^ { \rho + 1 } } } \\ { { = - 2 c _ { 3 } V _ { 2 } - 2 ^ { \frac { \rho + 1 } { 2 } } c _ { 4 } V _ { 2 } ^ { \frac { \rho + 1 } { 2 } } } } \end{array}
+$$
+
+where $\textstyle { \frac { 1 } { 2 } } < { \frac { \rho + 1 } { 2 } } < 1$ . The tracking error state can approach the SMC surface in a finite time.
+
+In the sliding stage, the tracking error state will approach zero along the non-singular fast TSM surface. The CS can approach to the reference trajectory in a finite time. The proof is completed.

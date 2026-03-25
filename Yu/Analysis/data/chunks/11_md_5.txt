@@ -1,0 +1,15 @@
+# B. Problem Formulation
+
+Consider a cluster system composed of $N$ underactuated USVs, and the unmanned boat numbers range from $U S V _ { 1 }$ to $U S V _ { N }$ .The kinematic and dynamic model expressions of the $i$ -th unmanned boat are as follows:
+
+$$
+\begin{array} { r } { \left\{ \dot { x } _ { i } = u _ { i } \cos ( \psi _ { i } ) - v _ { i } \sin ( \psi _ { i } ) \right. } \\ { \dot { y } _ { i } = u _ { i } \sin ( \psi _ { i } ) + v _ { i } \cos ( \psi _ { i } ) } \\ { \dot { \psi } _ { i } = r _ { i } } \end{array}
+$$
+
+$$
+\left\{ \begin{array} { l l } { { \dot { u } } _ { i } = f _ { u i } + \frac { \tau _ { u i } + \tau _ { w u i } } { m _ { 1 1 } } } \\ { { \dot { v } } _ { i } = f _ { v i } + \frac { \tau _ { w v i } } { m _ { 2 2 } } } \\ { { \dot { r } } _ { i } = f _ { r i } + \frac { \tau _ { r i } + \tau _ { w r i } } { m _ { 3 3 } } } \end{array} \right.
+$$
+
+where $M = d i a g ( m 1 1 , m 2 2 , m 3 3 )$ ,represents the positive definite symmetric inertia matrix of USV.
+
+$C ( v ) \ = \ \left[ \begin{array} { c c c } { { 0 } } & { { 0 } } & { { c _ { 1 3 } } } \\ { { 0 } } & { { 0 } } & { { c _ { 2 3 } } } \\ { { c _ { 3 1 } } } & { { c _ { 3 2 } } } & { { 0 } } \end{array} \right]$ represents the Coriolis force matrix of $\mathrm { U S V } , c _ { 1 3 } ~ = ~ - c _ { 3 1 } ~ = ~ - m _ { 2 2 } v , c _ { 2 3 } ~ = ~ - c _ { 3 2 } ~ = ~ - c _ { 3 3 } ~ = ~ - c _ { 3 4 } ~$ $m _ { 1 1 } u$ , $D \ = \ d i a g ( d _ { 1 1 } , d _ { 2 2 } , d _ { 3 3 } )$ , $\begin{array} { r } { f _ { u i } \ = \ \frac { m _ { 2 2 } } { m _ { 1 1 } } v _ { i } r _ { i } \ - \ \frac { d _ { 1 1 } } { m _ { 1 1 } } u _ { i } } \end{array}$ $\begin{array} { r } { f _ { v i } = - \frac { m _ { 1 1 } } { m _ { 2 2 } } u _ { i } r _ { i } - \frac { d _ { 2 2 } } { m _ { 2 2 } } v _ { i } } \end{array}$ , $\begin{array} { r } { f _ { r i } = - \frac { m _ { 1 1 } m _ { 2 2 } } { m _ { 3 3 } } u _ { i } v _ { i } - \frac { d _ { 3 3 } } { m _ { 3 3 } } r _ { i } , \tau = } \end{array}$ $[ \tau _ { u i } , 0 , \tau _ { r i } ] ^ { T }$ represents the input force and moment of the USV, ${ \tau _ { w i } } ~ = ~ [ \tau _ { w u i } , \tau _ { w v i } , \tau _ { w r i } ] ^ { T

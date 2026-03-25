@@ -1,0 +1,5 @@
+ath and surge velocity are $\eta _ { D } ~ = ~ [ 1 0 \sin ( 0 . 1 s ) + $ $s , s ] ^ { \mathrm { T } }$ and $U _ { D } ~ = ~ 2 m / s$ η, and the initial are chosen $\eta ( 0 ) ~ =$ $[ - 5 m , - 5 m ] ^ { \mathrm { T } }$ , $\psi ( 0 ) = 0 r a d$ , $u ( 0 ) = 0 m / s$ , $\nu ( 0 ) = 0 m / s$ , and $r ( 0 ) = 0 r a d / s$ .
+
+/During the experiment, the host computer based on the NVIDIA Jetson AGX Orin hardware maintained an average
+
+CPU utilization of approximately $20 \%$ . Figures 10 and 11 provide the experimental results. Figure 10 indicates the ASV’s ability to follow a curved path with reasonable errors in a real-world scenario with natural environmental disturbances and system uncertainties. Figure 11 plots the time history of surge, sway, and yaw velocities. Clearly, the ASV continues to move forward steadily, with the surge velocity staying close to its target value and the sway velocity and the yaw angular rate keeping within a reasonable range. Thus, the practical application demonstrates the effectiveness of this paper’s theoretical findings.

@@ -1,0 +1,13 @@
+# 3 Non-Parametric Modeling of Gaussian Process Regression Based on GWO Hyperparameter Optimization
+
+To verify the feasibility of the proposed optimization method, simulation experiments were conducted using real sea trial data of the "Jiuhang $7 5 0 "$ USV in the Qingdao marine area. The experimental scenario is shown in Figure 2. 791 data sets were selected in this paper, after applying
+
+Kalman filtering, the data were divided into a training set with 499 data sets and a test set with 292 data sets. Each data set includes the longitudinal velocity $u$ , lateral velocity $v$ , yaw angular velocity $r$ , and rudder angle $\delta$ as model inputs. In the model with wind interference, the dataset consists of 300 training sets and 178 test sets. Each data set not only includes the longitudinal velocity $u$ , lateral velocity $v$ , yaw angular velocity $r$ , and rudder angle $\delta$ , but also incorporates wind speed as an input to the model. The model outputs are the longitudinal velocity $u$ lateral velocity $v$ , and yaw angular velocity $r$ .
+
+![](images/f27a42e5b9a21b3f88a59eb43f4b84bdbb99dbd05d5603cfe0ed6247c52a05ad.jpg)
+Figure 2: Experimental Scene of "Jiuhang 750"
+
+The flowchart for optimizing GPR hyperparameters using GWO is shown in Figure 3:
+
+![](images/d9a3f4e19a15604ad693f4bef3a9e3e8001e873adba3a4e013e28f41d89961d0.jpg)
+Figure 3: Flowchart of USV Motion Modeling and Prediction Based on GWO-GPR.

@@ -1,0 +1,22 @@
+m _ { 3 3 } } u _ { i } v _ { i } - \frac { d _ { 3 3 } } { m _ { 3 3 } } r _ { i } , \tau = } \end{array}$ $[ \tau _ { u i } , 0 , \tau _ { r i } ] ^ { T }$ represents the input force and moment of the USV, ${ \tau _ { w i } } ~ = ~ [ \tau _ { w u i } , \tau _ { w v i } , \tau _ { w r i } ] ^ { T }$ denotes the external environmental disturbances acting on the USV. In practice, the torque that the actuator can provide is often limited. Therefore, this chapter will consider the actuator saturation situation. The saturation function expression is as follows:
+
+$$
+\pmb { \tau } _ { j i } = \pmb { \tau } _ { j i M } \times \mathrm { e r f } \left( \frac { \sqrt { \pi } } { 2 \tau _ { j i M } } \tau _ { c j i } \right) , j = u , r
+$$
+
+where $\begin{array} { r } { \tau _ { j i M } = \frac { \tau _ { j i , m a x } + \tau _ { j i , m i n } } { 2 } + \frac { \tau _ { j i , m a x } - \tau _ { j i , m i n } } { 2 } \mathrm { s i g n } ( \tau _ { c j i } ) } \end{array}$ , and $\operatorname { e r f } ( * )$ represents a real - valued continuous and differentiable Gaussian error function. Its specific expression is shown in the following equation:
+
+$$
+\operatorname { e r f } ( x ) = { \frac { 2 } { \sqrt { \pi } } } \int _ { 0 } ^ { x } \exp ( - t ^ { 2 } ) d t
+$$
+
+For the convenience of designing subsequent control laws, ewrite equation (7) into the following form:
+
+$$
+\left\{ \begin{array} { l l } { \dot { \boldsymbol { \eta } } _ { i } = \bar { \mathbf { R } } _ { i } ( \psi _ { i } ) \left[ \begin{array} { l } { u _ { i } } \\ { v _ { i } } \end{array} \right] } \\ { \dot { \psi } _ { i } = r _ { i } } \end{array} \right.
+$$
+
+where $\bar { \pmb { \eta } } _ { i } ~ = ~ [ x _ { i } , y _ { i } ] ^ { T }$ , and $\bar { \mathbf { R } } _ { i } ( \psi _ { i } )$ is a two - dimensional rotation matrix, which is expressed as follows:
+
+$$
+\begin{array} { r l } & { \bar { \pmb R } ^ { \pmb { \bar { T } } } ( \psi _ { i } ) \bar { \pmb R } ( \psi _ { i } ) = I _ { 2 \times 2 } , \| \bar { \pmb R } ( \psi _ { i } ) \| = 1 , \bar { \pmb R } ^ { T } ( \psi _ { i } ) = - \bar { \pmb R } ( \psi _ { i } ) } \\ & { \dot { \pmb R } ( \psi _ { i } ) = \bar { \pmb R } ( \psi _ { i } ) \p

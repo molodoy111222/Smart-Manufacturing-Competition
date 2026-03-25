@@ -1,0 +1,31 @@
+of the USV from the obstacle. In general, the further the USV is from an obstacle, the smaller the weight coefficient of that obstacle.
+
+$M _ { k } ( p )$ denotes the modulation matrix for the k-th obstacle:
+
+$$
+\begin{array} { r } { M _ { k } ( p ) = I - \frac { n _ { k } ( p ) n _ { k } ( p ) ^ { \mathrm { T } } } { | I _ { k } ( p ) | ^ { \frac { 1 } { \rho _ { k } } } n _ { k } ( p ) ^ { \mathrm { T } } n _ { k } ( p ) } } \\ { + \frac { t _ { k } ( p ) n _ { k } ( p ) ^ { \mathrm { T } } } { | I _ { k } ( p ) | ^ { \frac { 1 } { \varepsilon _ { k } } } | t _ { k } ( p ) | | n _ { k } ( p ) | } } \end{array}
+$$
+
+where $\pmb { I }$ is a 2-order unit matrix; $T _ { k } ( p )$ is the surface equation of the k-th obstacle, ${ \pmb n } _ { k } ( p ) \ { \pmb t } _ { k } ( p )$ are the normal and tangential vectors to the surface of the obstacle respectively. The direction of $\scriptstyle t _ { k } ( p )$ is determined by the tangential direction $\theta _ { k }$ coefficient and there are two possibilities $\theta _ { k } = 0$ or $\theta _ { k } = \pi$
+
+In (3), $\rho _ { k }$ and $\varepsilon _ { k }$ are defined as follows:
+
+$$
+\begin{array} { l } { \rho _ { k } = \rho _ { k } ^ { 0 } \cdot e x p \big [ 1 - \frac { 1 } { d ( p , p _ { d } ) d ( p , o _ { k } ) } \big ] } \\ { \varepsilon _ { k } = \varepsilon _ { k } ^ { 0 } \cdot e x p \big [ 1 - \frac { 1 } { d ( p , p _ { d } ) d ( p , o _ { k } ) } \big ] } \end{array}
+$$
+
+where $d ( p , o _ { k } )$ denotes the distance between the USV and the surface of the $\mathrm { k \Omega }$ -th obstacle. $\rho _ { k } ^ { 0 }$ and $\varepsilon _ { k } ^ { 0 }$ are constants greater than 0. $\rho _ { k }$ and $\varepsilon _ { k }$ represent the repulsive and tangential response coefficients for the $\mathrm { k \Omega }$ -th obstacle
+
+The obtained modulation matrix $M ( p )$ is then used to obtain the desired modified guidance vector field:
+
+$$
+\overline { { { \pmb u } } } ( p ) = { \pmb M } ( p ) { \pmb u } ( p )
+$$
+
+Finally, the next way point of the USV is obtained by integrating the guidance vector:
+
+$$
+p _ { n e x t } = p + \overline { { { \bf u } } } ( p ) \Delta T
+$$
+
+where $\Delta T$ is the step length. A seri

@@ -1,0 +1,27 @@
+USV frames and Coordinate systems.
+
+The kinematic equation (Eq. 3) governing the motion of the USV is derived from the following system of equations:
+
+$$
+\dot { \eta } = \left[ \begin{array} { c c c } { \cos \psi } & { - \sin \psi } & { 0 } \\ { \sin \psi } & { \cos \psi } & { 0 } \\ { 0 } & { 0 } & { 1 } \end{array} \right] \left[ \begin{array} { c c c } { u } \\ { \nu } \\ { r } \end{array} \right] + \left[ \begin{array} { c c c } { \nu _ { c x } } \\ { \nu _ { c y } } \\ { 0 } \end{array} \right]
+$$
+
+The trajectory that the virtual USV aims to follow can be represented by the following equation.
+
+$$
+\left\{ \begin{array} { l l } { \dot { x } _ { d } = \cos \psi _ { d } . u _ { d } - \sin \psi _ { d } . \nu _ { d } } \\ { \dot { y } _ { d } = \sin \psi _ { d } . u _ { d } + \cos \psi _ { d } . \nu _ { d } } \\ { \dot { \psi } _ { d } = r _ { d } } \end{array} \right.
+$$
+
+$\eta _ { d } = \left[ x _ { d } \quad y _ { d } \quad \psi _ { d } \right] ^ { T } \in \mathfrak { R } ^ { 3 \times 1 } \quad \mathrm { ~ a n d ~ } \quad \upsilon _ { d } = \left[ u _ { d } \quad \nu _ { d } \quad r _ { d } \right] ^ { T } \in \mathfrak { R } ^ { 3 \times 1 }$ are the desired posture and velocity vectors respectively. Equation (5) can be expressed in the following form:
+
+$$
+\left\{ \begin{array} { l } { { u _ { d } = \dot { x } _ { d } \cos \psi _ { d } + \dot { y } _ { d } \sin \psi _ { d } } } \\ { { \nu _ { d } = \dot { y } _ { d } \cos \psi _ { d } - \dot { x } _ { d } \sin \psi _ { d } } } \\ { { r _ { d } = \dot { \psi } _ { d } } } \end{array} \right.
+$$
+
+The dynamic model of the fully actuated USV is given by:
+
+$$
+M \ddot { \eta } + C ( \upsilon ) \dot { \eta } + D ( \upsilon ) \dot { \eta } = \tau + \tau _ { d }
+$$
+
+Where the inertia matrix $M$ , is a $3 \mathrm { x } 3$ matrix belonging to $\Re ^ { 3 \times 3 }$ , incorporates both the rigid-body mass $M _ { R B } \in \mathfrak { R } ^ { 3 \times 3 }$ and the hydrodynamic added mass $M _ { \mathit { A } } ; \mathit { C } ( \nu ) \in \Re ^ { 3 \times 3 }$ is the matrix representing Coriolis and centripetal forces, which can be divided into two components $C _ { _ { R B } } ( \upsilon )$ and $C _ { A } \left( \upsilo

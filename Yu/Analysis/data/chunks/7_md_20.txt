@@ -1,0 +1,3 @@
+# Theorem 2
+
+For the kinematic and dynamic models of USVs (1), under the assumption that the conditions are valid, the USVs formation control law designed according to the second-order sliding-mode interference observer (25)， the auxiliary dynamic system (27),and the filter (31),and the selection of the appropriate parameters can make all the signals in the closed-loop control system consistent with the eventual boundedness,realizing that the USVs form formations in accordance with the desired relative positions and keep the formation to follow the movement of the desired trajectories.

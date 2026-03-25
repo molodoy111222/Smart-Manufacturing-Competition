@@ -1,0 +1,21 @@
+ta _ { 2 } ) - X _ { 0 }
+$$
+
+where ${ \cal X } _ { 0 } = \Xi ( 1 _ { N } \otimes \dot { \pmb { \xi } } _ { 0 } )$ , $\kappa _ { \gamma } = \mathrm { d i a g } \{ \kappa _ { \gamma , 1 , } . \cdot \cdot , \kappa _ { \gamma , N } \}$ and $\boldsymbol { \Gamma } = \operatorname { d i a g } ( \boldsymbol { \Gamma } _ { 1 } , \dots , \boldsymbol { \Gamma } _ { N } )$ .
+
+Selecting the following Lyapunov function
+
+$$
+V _ { D , 1 } = \frac { 1 } { 2 } \pmb { \vartheta } _ { 2 } ^ { \mathrm { T } } \pmb { \vartheta } _ { 2 }
+$$
+
+Taking the derivative of (12) along (11), we have
+
+$$
+\begin{array} { r l r } { \dot { V } _ { D , 1 } = \vartheta _ { 2 } ^ { \mathrm { T } } \dot { \vartheta } _ { 2 } } & { } & \\ { = \vartheta _ { 2 } ^ { \mathrm { T } } ( - \kappa _ { 3 } \mathrm { s i g } ^ { p } ( \vartheta _ { 2 } ) - \kappa _ { 4 } \mathrm { s i g } ^ { q } ( \vartheta _ { 2 } ) - \Gamma \mathrm { s g n } ( \vartheta _ { 2 } ) - X _ { 0 } ) } & \\ { } & { } & { = - \vartheta _ { 2 } ^ { \mathrm { T } } \kappa _ { 3 } \mathrm { s i g } ^ { p } ( \vartheta _ { 2 } ) - \vartheta _ { 2 } ^ { \mathrm { T } } \kappa _ { 4 } \mathrm { s i g } ^ { q } ( \vartheta _ { 2 } ) } \\ { } & { } & { - \vartheta _ { 2 } ^ { \mathrm { T } } \Gamma \mathrm { s g n } ( \vartheta _ { 2 } ) - \vartheta _ { 2 } ^ { \mathrm { T } } X _ { 0 } } \\ { } & { } & { \leq - \lambda _ { \operatorname* { m i n } } ( \kappa _ { 3 } ) \vartheta _ { 2 } ^ { \mathrm { T } } \mathrm { s i g } ^ { p } ( \vartheta _ { 2 } ) - \lambda _ { \operatorname* { m i n } } ( \kappa _ { 4 } ) \vartheta _ { 2 } ^ { \mathrm { T } } \mathrm { s i g } ^ { q } ( \vartheta _ { 2 } ) - } \\ { } & { } & { - \lambda _ { \operatorname* { m i n } } ( \Gamma ) \left. \vartheta _ { 2 } \right. + \left. \vartheta _ { 2 } \right. \left. X _ { 0 } \right. } & { ( 1 3 ) } \end{array}
+$$
+
+According to Assumption 3, $\| X _ { 0 } \|$ is bounded, that is to say, there is a constant $\bar { x } _ { 0 } > 0$ such that $\| X _ { 0 } \| ~ \le ~ \bar { x } _ { 0 }$ , then using Lemma 3, we have
+
+$$
+\begin{array} { r l } & { \dot { V } _ { D , 1 } \leq - \lambda _ { \operatorname* { m i n } } ( \kappa _ { 3 } ) 2 ^ { \frac { p + 1 } { 2 } } ( \f

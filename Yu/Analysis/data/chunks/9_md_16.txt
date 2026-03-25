@@ -1,0 +1,5 @@
+above analyses can be summarized as follows.
+
+Theorem 1: Under Assumptions 1 and 3, the DFxTEO (6)-(7) can estimate the leader’s positions and velocities within a fixed settling time, and the settling time of the DFxTEO is upper bounded by $T _ { D }$ .
+
+Remark 1: On the basis of the above discussions, the DFxTEO (6)-(7) can be used to obtain the estimates of the leader’s positions and velocities for each follower ASV within the fixed settling time $T _ { D }$ , i.e., $\hat { \pmb { \eta } } _ { 0 , i } = \pmb { \eta } _ { 0 }$ and $\hat { \pmb { \xi } } _ { 0 , i } = \pmb { \xi } _ { 0 }$ hold for $t \ > \ T _ { D }$ , $( i = 1 , \dots , N )$ , and the settling time $T _ { D }$ is irrelevant to the initial states. Therefore, in the following, we can propose a distributed fixed-time formation control law for each follower ASV based on the estimates of the DFxTEO.

@@ -1,0 +1,15 @@
+0 , n }$ is a fixed number of normal. Obviously, the first layer of the adaptive law (20) directly determines the amplitude of the switching signal $k _ { i 0 , n }$ in (18).The variation of $k _ { i 0 , n }$ is also influenced by the adaptive parameters $\gamma _ { i 0 , n }$ of the second layer. The specific, parameters $\delta _ { i 0 , n } ( t )$ and $\bar { u } _ { \mathrm { i e q , n } }$ are given by the following equation:
+
+$$
+\delta _ { i 0 , n } ( t ) = k _ { i 0 , n } ( t ) - \frac { 1 } { \alpha _ { i 0 , n } } \big | \bar { u } _ { i e q , n } \big | - \epsilon _ { i 0 , n } , n = 1 , 2 , 3
+$$
+
+$$
+\begin{array} { r } { \bar { u } _ { i e q , n } = \frac { 1 } { \tau _ { i o , n } } \left[ - \left( \eta _ { i 0 , n } + k _ { i 0 , n } ( t ) \right) s g n ( \varOmega _ { i } ) - \bar { u } _ { i e q , n } \right] , } \end{array}
+$$
+
+$$
+n = 1 , 2 , 3
+$$
+
+where $\tau _ { i o , n }$ is time constant, $\alpha _ { i 0 , n } , \epsilon _ { i 0 , n }$ is the parameter to be designed.

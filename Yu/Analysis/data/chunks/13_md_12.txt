@@ -1,0 +1,35 @@
+} \end{array}
+$$
+
+so, we have
+
+$$
+\chi _ { e } ^ { T } d \leq - \chi _ { e } ^ { T } K \tau + \tau _ { m i n } ^ { T } P \tau _ { m i n } + \chi _ { e } ^ { T } Q \chi _ { e } ,
+$$
+
+$\begin{array} { r } { P = d i a g [ \frac { 1 } { 4 k _ { 1 } } } \end{array}$ , $\frac { 1 } { 4 k _ { 2 } }$ , $\textstyle { \frac { 1 } { 4 k _ { 3 } } } ]$ , $K = d i a g [ \alpha _ { 1 } , \alpha _ { 2 } , \alpha _ { 3 } ]$
+
+By substituting (38) into (35), we get
+
+$$
+\begin{array} { r l } & { \dot { V } _ { 2 } \leq - \eta _ { e } ^ { T } C _ { 1 } \eta _ { e } + \chi _ { e } ^ { T } g + \chi _ { e } ^ { T } \tau - \chi _ { e } ^ { T } K \tau } \\ & { \qquad + \tau _ { m i n } ^ { T } P \tau _ { m i n } + \chi _ { e } ^ { T } Q \chi _ { e } - \chi _ { e } ^ { T } \hat { \delta } } \\ & { \qquad + \tilde { \delta } ^ { T } \dot { \delta } - \tilde { \delta } ^ { T } K _ { 0 } \tilde { \delta } + \chi _ { e } ^ { T } \delta } \\ & { \qquad - \chi _ { e } ^ { T } C _ { n } \chi _ { e } - \chi _ { e } ^ { T } Q \chi _ { e } } \\ & { \leq - \eta _ { e } ^ { T } C _ { 1 } \eta _ { e } + \chi _ { e } ^ { T } g + \chi _ { e } ^ { T } ( I - K ) \tau } \\ & { \qquad + \tau _ { m i n } ^ { T } P \tau _ { m i n } + \chi _ { e } ^ { T } Q \chi _ { e } - \chi _ { e } ^ { T } \hat { \delta } } \\ & { \qquad + \tilde { \delta } ^ { T } \dot { \delta } - \tilde { \delta } ^ { T } K _ { 0 } \tilde { \delta } + \chi _ { e } ^ { T } \delta } \\ & { \qquad - \chi _ { e } ^ { T } C _ { n } \chi _ { e } - \chi _ { e } ^ { T } Q \chi _ { e } , } \end{array}
+$$
+
+where matrix $I$ is an identity matrix.
+
+So, every component of the control vector $\tau$ is designed as
+
+$$
+\tau _ { i } = - \frac { \chi _ { e i } g _ { i } ^ { 2 } } { ( 1 - \alpha _ { i } ) \sqrt { \chi _ { e i } ^ { 2 } g _ { i } ^ { 2 } + \varpi _ { i } ^ { 2 } } } ,
+$$
+
+where $\varpi _ { i }$ is a positive design parameter, in which it can be verified that
+
+$$
+( 1 - \alpha _ { i } ) \chi _ { e i } \tau _ { i } = - \frac { \chi _ { e i } g _ { i } ^ { 2 } } { \sqrt { \chi _ { e i } ^ { 2 } g _ { i } ^ { 2 } + \varpi _ { i } ^ { 2 } } } \leq \varpi _ { i } - \chi _ { e i } g _ { i } .
+$$
+
+Indeed, the above inequality holds since
+
+$$
+\begi

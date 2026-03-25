@@ -1,0 +1,39 @@
+K _ { o 4 } ) > L _ { 1 }$ and $\hat { \zeta } ( 0 ) = 0$ . The variable $e$ attains convergence towards zero within a finite time period.
+
+It is proved that: first of all, the derivative of $e$ can be obtained:
+
+$$
+\dot { e } = \dot { \hat { V } } - \dot { V } = - K _ { o 1 } S _ { g } \left| e \right| ^ { \alpha _ { 1 d } } - K _ { o 2 } S _ { g } \left| e \right| ^ { \alpha _ { 2 d } } + \hat { \zeta } - \zeta
+$$
+
+The derivatives of combinations (6), (7), (8) and $\tilde { \zeta }$ can be written as follows:
+
+$$
+\dot { \tilde { \zeta } } = \dot { \hat { \zeta } } - \dot { \zeta } = - ( K _ { o 3 } + K _ { o 4 } ) s i g n ( \tilde { \zeta } ) - \dot { \zeta }
+$$
+
+Consider defining the Lyapunov function in the following manner:
+
+$$
+V _ { o } = \frac { 1 } { 2 } \tilde { \zeta } ^ { T } \tilde { \zeta }
+$$
+
+$V _ { o }$ derivation of time is:
+
+$$
+\begin{array} { r l } & { \dot { V _ { o } } = \tilde { \xi } ^ { T } \left[ - ( K _ { o 3 } + K _ { o 4 } ) s i g n ( \tilde { \zeta } ) - \zeta \right] } \\ & { \quad \leq ( L _ { 1 } - \lambda _ { \operatorname* { m i n } } ( K _ { o 4 } ) ) ( \left| \tilde { \zeta } _ { 1 } \right| + \left| \tilde { \zeta } _ { 2 } \right| + \left| \tilde { \zeta } _ { 3 } \right| ) } \\ & { \qquad - \lambda _ { \operatorname* { m i n } } ( K _ { o 3 } ) ( \left| \tilde { \zeta } _ { 1 } \right| + \left| \tilde { \zeta } _ { 2 } \right| + \left| \tilde { \zeta } _ { 3 } \right| ) } \end{array}
+$$
+
+From $\lambda _ { \operatorname* { m i n } } ( K _ { o 4 } ) > L _ { 1 }$ , it can be concluded that:
+
+$$
+\widetilde { \zeta } ^ { T } \dot { \widetilde { \zeta } } \leq - \lambda _ { \operatorname* { m i n } } ( K _ { o 3 } ) ( \left| \widetilde { \zeta } _ { 1 } \right| + \left| \widetilde { \zeta } _ { 2 } \right| + \left| \widetilde { \zeta } _ { 3 } \right| )
+$$
+
+The error associated with the observer can achieve convergence towards zero within a finite time frame. According to formula (8):
+
+$$
+\dot { e } = - K _ { o 1 } S _ { g } \left. e \right. ^ { \alpha _ { 1 d } } - K _ { o 2 } S _ { g } \left. e \right. ^ { \alpha _ { 2 d } }
+$$
+
+According to Lemma 1, when $e = 0$ , the equilibrium point of equation (13) is stable in finite tim

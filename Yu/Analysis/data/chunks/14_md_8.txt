@@ -1,0 +1,17 @@
+# A. Underactuated ASV Model
+
+The underactuated ASV model is given by [27]
+
+$$
+\begin{array} { r l } & { \dot { \boldsymbol { x } } = \boldsymbol { u } \cos \psi - \nu \sin \psi } \\ & { \dot { \boldsymbol { y } } = \boldsymbol { u } \sin \psi + \nu \cos \psi } \\ & { \dot { \boldsymbol { \psi } } = \boldsymbol { r } } \end{array}
+$$
+
+and
+
+$$
+\begin{array} { l } { \displaystyle { \dot { u } = \frac { m _ { \nu } } { m _ { u } } \nu r - \frac { d _ { u } } { m _ { u } } u + \frac { \tau _ { u } } { m _ { u } } + \tau _ { u , d } } } \\ { \displaystyle { \dot { \nu } = \frac { m _ { u } } { m _ { \nu } } u r - \frac { d _ { \nu } } { m _ { \nu } } \nu + \tau _ { \nu , d } } } \\ { \displaystyle { \dot { r } = \frac { m _ { u } - m _ { \nu } } { m _ { r } } u \nu - \frac { d _ { r } } { m _ { r } } r + \frac { \tau _ { r } } { m _ { r } } + \tau _ { r , d } , } } \end{array}
+$$
+
+where ${ \boldsymbol { \eta } } ~ = ~ [ x , y ] ^ { \mathrm { { T } } }$ defines the position and $\psi$ denotes the η ,yaw angle in the inertial reference frame; $u , \nu ,$ ψ, and $r$ signify the surge velocity, sway velocity, and yaw rate in the bodyfixed reference frame, respectively; $m _ { \iota }$ describes the mass; $d _ { \iota }$ depicts the damping term; $\tau _ { t }$ is the control input; $\tau _ { \iota , d }$ denotes τı τı,the bounded uncertainty and consists of modeling errors and environmental disturbances, i.e., $B _ { \tau _ { \iota , d } } \ \in \ { \mathcal R } _ { > 0 }$ exists so that $| \tau _ { \iota , d } | \leq B _ { \tau _ { \iota , d } }$ ; and $\iota = u , \nu , r$ .
+
+, τı, ı , ,Remark 1: The sway velocity of ASVs is passively bounded, and [4] details its reason. In this work, the bound $B _ { \tau _ { t , d } }$ is used τı,solely for stability analysis and not for control design.

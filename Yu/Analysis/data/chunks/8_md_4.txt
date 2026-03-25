@@ -1,0 +1,17 @@
+in{array} { r } { x _ { G } = x _ { l } = x _ { r } = - \frac { v _ { y } } { \omega _ { Z } } } \end{array}$ , $\omega _ { z }$ represents the angular velocity of the rotation centers. The UGV is a symmetric model about the $\mathbf { X }$ -axes and y-axes, the instantaneous centers (2) can be simplified as follows
+
+$$
+\left\{ \begin{array} { l l } { v _ { x g } = \frac { v _ { l } + v _ { r } } { 2 } } \\ { v _ { y g } = 0 } \\ { \omega _ { z g } = \frac { - v _ { l } + v _ { r } } { 2 y _ { 0 } } } \end{array} \right.
+$$
+
+where $v _ { l } = \omega _ { l } r$ , $v _ { r } = \omega _ { r } r$ , The lateral velocity of UGV $v _ { y g } =$ 0, The turning radius of trajectory can be expressed as
+
+$$
+R = \frac { v _ { l } + v _ { r } } { - v _ { l } + v } y _ { 0 }
+$$
+
+The 4WD wheeled robot kinematic model can be reduced to a 2WD differential model by introducing a virtual wheelbase $d _ { L R } = \lambda d _ { w b }$ , where $\lambda$ is a scale factor, $d _ { w } b$ denotes the actual wheelbase. Let actual velocity vector be $\eta _ { g } = [ v _ { g } , \omega _ { g } ] ^ { \top }$ , the kinematic model of the UGV is shown as
+
+$$
+\left[ \begin{array} { c } { v _ { g } } \\ { \omega _ { g } } \end{array} \right] = \left[ \begin{array} { c c } { 0 . 5 } & { 0 . 5 } \\ { \frac { - 1 } { \lambda d _ { w b } } } & { \frac { 1 } { \lambda d _ { w b } } } \end{array} \right] \left[ \begin{array} { c } { \omega _ { l } r } \\ { \omega _ { r } r } \end{array} \right]
+$$

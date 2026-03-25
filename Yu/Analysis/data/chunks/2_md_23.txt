@@ -1,0 +1,17 @@
+# 5 Conclusion
+
+In this paper, the problem of USV trajectory tracking with model parameter uncertainty and ocean wind, wave and current disturbance is studied. Combining fixed-time control, synovial film control, dynamic surface control techniques and disturbance observers, A USV trajectory tracking control strategy under complex disturbances is proposed. By constructing a fixed-time observer to accurately estimate the aggregate disturbance caused by the USV internal model uncertainty and external unknown disturbance, The hyperbolic tangent reaching law is used to avoid the chattering problem of the controller, And the dynamic surface control technology is introduced to avoid direct derivation of the desired velocity variable. Through simulation experiments, it is fully verified that the designed tracking control scheme can accurately track the preset trajectory.
+
+![](images/a339ccd8538379d9285301c68299cb28260db71dc93704bc2c3c2e63c441b6f2.jpg)
+Fig. 3: USV position error curve
+
+![](images/a4680f4437ca736d54c0a3ad8f0a9c7b6568604ad452e5731567b6826812ce8a.jpg)
+Fig. 4: USV real-time speed curve
+
+![](images/8c2625f5e3c22ee9054f0981fe2767bbef6c05be2dbc8af3a39f45ac4bb08f5f.jpg)
+Fig. 5: USV control input curve
+
+![](images/be738027739051cc8173ea226c063b5c0f86e7c11559062823fe2487cbba2e2f.jpg)
+Fig. 6: Comparison of FTDO observations and actual lumped disturbances
+
+#

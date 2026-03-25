@@ -1,0 +1,30 @@
+settling time $T _ { s , i } = T _ { o } +$ $\begin{array} { r } { T _ { d o , i } + \frac { 2 } { \hbar _ { s 1 , i } ( 1 - p ) } + \frac { 2 } { \hbar _ { s 2 , i } ( q - 1 ) } } \end{array}$ $\hbar _ { s 2 , i } = \lambda _ { \operatorname* { m i n } } ( \underline { { \mu } } _ { 4 , i } ) 3 ^ { \frac { 1 - q } { 2 } } 2 ^ { \frac { 1 + q } { 2 } }$ s. When $\hbar _ { s 1 , i } = \lambda _ { \mathrm { m i n } } ( \underline { { \mu } } _ { 3 , i } ) 2 ^ { \frac { 1 + p } { 2 } }$ $s _ { i } = 0$ min 3,i  , (28) is written as follows
+
+$$
+\mathrm { s i g } ^ { p _ { 2 } } ( \dot { \pmb { e } } _ { 1 , i } ) = - \mu _ { 1 , i } \mathrm { s i g } ^ { p _ { 1 } } ( \pmb { e } _ { 1 , i } ) - \mu _ { 2 , i } \mathrm { s i g } ^ { p _ { 3 } } ( \pmb { e } _ { 1 , i } )
+$$
+
+In order to illustrate that $e _ { 1 , i }$ converge to origin within a fixed settling time, without loss of generality, we prove that $e _ { x , i }$ is fixed-time convergent.
+
+Suppose that $e _ { x , i }$ is positive, then according to (35), we have
+
+$$
+\left\{ \begin{array} { l l } { \mathrm { s i g } ^ { p _ { 2 } } ( { \dot { e } } _ { x , i } ) \leq - \mu _ { 1 , i } \mathrm { s i g } ^ { p _ { 1 } } ( e _ { x , i } ) } \\ { \mathrm { s i g } ^ { p _ { 2 } } ( { \dot { e } } _ { x , i } ) \leq - \mu _ { 2 , i } \mathrm { s i g } ^ { p _ { 3 } } ( e _ { x , i } ) } \end{array} \right.
+$$
+
+Further, we get
+
+$$
+\left\{ \begin{array} { l l } { \dot { e } _ { x , i } \leq - \mu _ { 1 , i } ^ { \frac { 1 } { p _ { 2 } } } \mathrm { s i g } ^ { \frac { p _ { 1 } } { p _ { 2 } } } ( e _ { x , i } ) } \\ { \dot { e } _ { x , i } \leq - \mu _ { 2 , i } ^ { \frac { 1 } { p _ { 2 } } } \mathrm { s i g } ^ { \frac { p _ { 3 } } { p _ { 2 } } } ( e _ { x , i } ) } \end{array} \right.
+$$
+
+Consider the following Lyapunov function
+
+$$
+V _ { e x , i } = \frac { 1 } { 2 } e _ { x , i } ^ { 2 }
+$$
+
+For $e _ { x , i } > 1$ , in the light of (37), we obtain
+
+$$
+\begin{array} { l } { { \dot { V } _ { e x , i } = e _ { x , i } \dot { e } _ { x , i } \le - \mu _ { 2 , i } ^ { \frac { 1 } { p _ { 2 } } } e _ { x , i } ( e _ { x , i } ) ^ { \frac { p _ { 3 } } { p _ { 2 } } } } } \\ { { \qquad = - \mu _ { 2 , i } ^ {

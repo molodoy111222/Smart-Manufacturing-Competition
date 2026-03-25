@@ -1,0 +1,34 @@
+# III. CONTROLLER DESIGN
+
+In this section, the control objective of the USV leaderfollower cooperative formation is to design a distributed formation control law for each vessel based on its own state $( \eta _ { i } , \nu _ { i } )$ and the neighbor position vectors $\eta _ { j \vert _ { j \in N i } }$ ， given a cluster of multiple vessels,an unmanned surface vessel model, and a communication topology modeled as an undirected graph. The aim is to achieve a pre-specified formation for the cluster. i.e.
+
+$$
+\operatorname* { l i m } _ { t \to \infty } \| \eta _ { i } - \Delta _ { i } - \eta _ { r } \| \le \delta , \quad i = 1 , \cdots , N
+$$
+
+where $\Delta _ { i }$ is the formation shape of the ith follower relative to the virtual leader.
+
+A. Design ofa double-layer adaptive finite-time sliding mode disturbance observer.
+
+Lemma $1 ^ { \left[ 5 \right] }$ . Consider the dynamic system as follows:
+
+$$
+\begin{array} { r } { \sigma ( t ) = a ( t ) + u _ { s } ( t ) } \end{array}
+$$
+
+where $\sigma$ is the sliding mode variable, $u _ { s } ( t )$ denotes the control input, and $a ( t )$ denotes the uncertainty term satisfying $| a ( t ) | < a _ { 1 }$ ， where $a _ { 1 }$ is an unknown constant. The control input is selected as:
+
+$$
+\boldsymbol { u } _ { s } ( t ) = - ( k _ { s } ( t ) + \eta _ { s } ) s g n \big ( \sigma ( t ) \big )
+$$
+
+where $\eta _ { s } > 0$ ,and the adaptive law is:
+
+$$
+\begin{array} { r } { \left\{ \begin{array} { c } { k _ { s } \dot { ( } t ) = - [ R _ { s } + r _ { s } ( t ) ] s g n ( \delta _ { s } ) } \\ { \dot { r _ { s } } ( t ) = \left\{ \gamma _ { s } | \delta _ { s } ( t ) | , i f | \delta _ { s } ( t ) | > \Delta _ { s } \right. } \\ { \left. 0 , o t h e r w i s e \right. } \end{array} \right. } \end{array}
+$$
+
+where $\begin{array} { r } { \delta _ { s } ( t ) = k _ { s } ( t ) - \frac { | \overline { { u } } _ { s } | } { \alpha _ { s } } - \epsilon _ { s } , \overline { { u } } _ { s } } \end{array}$ is the filtered estimate of the equivalent control. If there exists a positive number $0 <$ $\alpha _ { s } < 1 , \ \epsilon _ { s } > 0 , \ \Delta _ { s } > 0 , \ \gamma _ { s } > 0$ satisfying the following condition:
+
+$$
+\frac { 1 } {

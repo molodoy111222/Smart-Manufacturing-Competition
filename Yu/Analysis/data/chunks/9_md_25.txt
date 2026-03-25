@@ -1,0 +1,12 @@
+s _ { i } ^ { \top } \mathrm { d i a g } ( | e _ { 2 , i } | ^ { p _ { 2 } - 1 } ) \tilde { F } _ { i } } & { ( 3 } \end{array}
+$$
+
+where µ3,i $\begin{array} { r l r } { \underline { { \pmb { \mu } } } _ { 3 , i } } & { { } = } & { \mu _ { 3 , i } \mathrm { d i a g } ( \left. \begin{array} { l } { | \pmb { e } _ { 2 , i } | ^ { p _ { 2 } - 1 } ) } \end{array} \right. } \end{array}$ and $\underline { { \pmb { \mu } } } _ { 4 , i } \quad =$ µ4,idiag(e2,ip2−1).
+
+For $\begin{array} { r l r } { t } & { { } \ge } & { T _ { d o , i } , \tilde { { \cal F } } _ { i } } \end{array}$ converges to origin, then applying Lemma 3, (33) becomes
+
+$$
+\begin{array} { r l } & { \dot { V } _ { i } \le - \lambda _ { \operatorname* { m i n } } ( \underline { { \mu } } _ { 3 , i } ) s _ { i } ^ { \Gamma } \mathrm { s i g } ^ { p } ( s _ { i } ) - \lambda _ { \operatorname* { m i n } } ( \underline { { \mu } } _ { 4 , i } ) s _ { i } ^ { \Gamma } \mathrm { s i g } ^ { q } ( s _ { i } ) } \\ & { \quad \le - \lambda _ { \operatorname* { m i n } } ( \underline { { \mu } } _ { 3 , i } ) ^ { 2 \frac { 1 + p } { 2 } } ( \frac { 1 } { 2 } s _ { i } ^ { \Gamma } s _ { i } ^ { \Gamma } ) } \\ & { \quad \quad - \lambda _ { \operatorname* { m i n } } ( \underline { { \mu } } _ { 4 , i } ) ^ { 3 \frac { 1 - q } { 2 } } 2 ^ { \frac { 1 + q } { 2 } } ( \frac { 1 } { 2 } s _ { i } ^ { \Gamma } s _ { i } ^ { \Gamma } ) ^ { \frac { 1 + q } { 2 } } } \\ & { \quad = - \lambda _ { \operatorname* { m i n } } ( \underline { { \mu } } _ { 3 , i } ) ^ { 2 \frac { 1 + p } { 2 } } V _ { i } ^ { \frac { 1 + p } { 2 } } } \\ & { \quad \quad - \lambda _ { \operatorname* { m i n } } ( \underline { { \mu } } _ { 4 , i } ) ^ { 3 \frac { 1 - q } { 2 } } 2 ^ { \frac { 1 + q } { 2 } } V _ { i } ^ { \frac { 1 + q } { 2 } } } \end{array}
+$$
+
+According to Lemma 2, FTNTSM surface (28) will converge to origin within the fixed settling time $T _ { s , i } = T _ { o } +$ $\begin{array} { r } { T _ { d o , i } + \frac { 2 } { \hbar _ { s 1 , i } ( 1 - p ) } + \frac { 2 } { \hbar _ { s 2 , i } ( q - 1 ) } } \end{array}$ $\hbar _ { s 2 , i } = \lambda _ { \operatorname* { m i n } } ( \underline { { \mu } } _ { 4 , i } ) 3 ^ {

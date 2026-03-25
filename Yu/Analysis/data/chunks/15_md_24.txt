@@ -1,0 +1,5 @@
+# V. CONCLUSIONS
+
+This paper presents an adaptive double-loop controller for trajectory tracking of an unmanned surface vehicle, addressing dynamic uncertainties, external disturbances, and ocean currents. The control scheme includes update laws to estimate and compensate for unknown parameters and disturbances. Stability is proven using Lyapunov theory, and simulation results validate the controller's robustness.
+
+#

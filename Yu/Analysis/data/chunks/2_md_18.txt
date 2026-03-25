@@ -1,0 +1,15 @@
+{ 2 } + \ddot { x } _ { d } ^ { 2 } + y _ { d } ^ { 2 } + \dot { y } _ { d } ^ { 2 } + \ddot { y } _ { d } ^ { 2 } \leq B _ { 0 } \right\}$ $\Omega _ { 1 } \ = \ \{ ( s _ { 1 } , y _ { 1 } , s _ { 2 } ) : L _ { 1 } \leq \omega _ { 0 } \}$ Where $B _ { 0 } , \omega _ { 0 }$ is a given positive number, we know that $\Omega _ { d } \times \Omega _ { 1 }$ is also a compact set, And the nonlinear continuous function $\hbar ( \cdot )$ has a maximum value $M _ { u }$ in the $\Omega _ { d } \times \Omega _ { 1 }$ compact set. so
+
+$$
+\begin{array} { c } { { \displaystyle y ^ { T } \dot { \boldsymbol y } = - \frac { \boldsymbol y ^ { T } \boldsymbol y } { T } + \frac { \boldsymbol y ^ { T } \boldsymbol y } { T } + \boldsymbol y ^ { T } \dot { \boldsymbol y } } } \\ { { = - \frac { \boldsymbol y ^ { T } \boldsymbol y } { T } + \boldsymbol y ^ { T } ( \frac { \boldsymbol y } { T } + \dot { \boldsymbol y } ) } } \\ { { \le - \frac { \boldsymbol y ^ { T } \boldsymbol y } { T } + a _ { 2 } \boldsymbol y ^ { T } \boldsymbol y + \frac { M _ { u } ^ { 2 } } { 4 a _ { 2 } } } } \end{array}
+$$
+
+$a _ { 2 }$ is a normal number.
+
+Combined with the above formula, and according to $\mathrm { Y } \mathrm { \mathrm { - } }$ oung’s inequality, the formula (28) can be written as:
+
+$$
+\begin{array} { r l } & { \dot { V } _ { r } \leq - ( m _ { 1 1 } k _ { 1 } - 0 . 5 ) S _ { u } ^ { 2 } + 0 . 5 ( \tilde { \Lambda } _ { u } ) ^ { 2 } + 0 . 5 ( \tilde { \Lambda } _ { r } ) ^ { 2 } } \\ & { \hphantom { \frac { \dot { V } _ { r } } { \mu _ { 1 } \mu _ { 2 } } } - \bigl ( m _ { 2 2 } m _ { 3 3 } k _ { 2 } - 0 . 5 ( b _ { 1 } ) ^ { 2 } \bigr ) S _ { v } ^ { 2 } } \\ & { \hphantom { \frac { \dot { V } _ { r } } { \mu _ { 2 } \mu _ { 3 } } } - ( \frac { 1 } { T } - a _ { 2 } ) { \pmb y } ^ { T } { \pmb y } + \frac { M _ { u } ^ { 2 } } { 4 a _ { 2 } } } \\ & { \leq - 2 \kappa V _ { r } + c } \end{array}
+$$
+
+where $\tilde { \Lambda } _ { u } = \Lambda _ { u } - \hat { \Lambda } _ { u }$ , $\tilde { \Lambda } _ { r } = \Lambda _ { r } - \hat { \Lambda } _ { r }$ , $c = 0 . 5 ( \tilde { \Lambda } _ { v m a x } ) ^ { 2 } +$ $\begin{array} { r } { 0 . 5 ( \tilde { \Lambda } _ { r m a x } ) ^ { 2 } + \fr

@@ -1,0 +1,31 @@
+# B. Dynamic controller
+
+The objective of this section is to evaluate in real time the external disturbances and the parametric uncertainties of the system in order to compensate them. The designed controller generates a control torque input $\tau$ able to conduct the actual vehicle with real-time velocity $\upsilon$ to converge to the virtual velocity $\upsilon _ { c }$ already developed by the outer loop, To ensure the velocity tracking error converges to zero, it is regulated as follows: $e _ { \upsilon } ( t ) = \upsilon _ { c } ( t ) - \upsilon ( t )$
+
+The appropriate control input $\tau$ is given as follows:
+
+$$
+\tau = M \dot { \upsilon } _ { c } + C \big ( \upsilon \big ) \upsilon _ { c } + D \big ( \upsilon \big ) \upsilon + K _ { p } e _ { \upsilon } - \hat { \tau } _ { d }
+$$
+
+Where $K _ { p } > 0$ is a diagonal positive definite matrix,
+
+Using the property 4, the Eq. (23) can be written as follows:
+
+$$
+\tau = Y ( \nu , \upsilon _ { c } , \dot { \upsilon } _ { c } ) \ \hat { \Theta } + K e _ { \upsilon } - \ \hat { \tau } _ { d }
+$$
+
+Where $\hat { \Theta } \in \mathfrak { R } ^ { 9 \times 1 }$ represents the estimated vector of the parameter uncertainties of the USV, and is given by:
+
+$$
+\Theta = \left[ m _ { 1 1 } \quad m _ { 2 2 } \quad m _ { 2 3 } \quad m _ { 3 3 } \quad d _ { 1 1 } \quad d _ { 2 2 } \quad d _ { 2 3 } \quad d _ { 3 2 } \quad d _ { 3 3 } \right] ^ { T }
+$$
+
+$Y \left( \nu , \nu _ { { c } } , \dot { \nu } _ { { c } } \right) \in \mathfrak { R } ^ { 3 \times 9 }$ is the dynamic regressor matrix. The terms of the regressor matrix are calculated as following : $Y _ { i \textit { j } } = \frac { \partial Y _ { i } } { \partial \theta _ { \boldsymbol { J } } }$
+
+$$
+Y _ { i } = \sum _ { j = 1 } ^ { 3 } \textit { \textbf { m } } _ { i j } \cdot \frac { \partial \textit { \textbf { \textit { v } } _ { c \textit { j } } } } { \partial t } + \sum _ { j = 1 } ^ { 3 } \textit { \textbf { c } } _ { i j } \cdot \textit { \textbf { \textit { v } } _ { c \textit { j } } } + \sum _ { j = 1 } ^ { 3 } \textit { \textbf { d } } _ { i j } . \textit { \textbf { \textit { v } } _ { c \textit { j } } }
+$$
+
+The dynamic behavior of the closed loop system is giv

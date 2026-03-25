@@ -1,0 +1,17 @@
+- \pmb { \eta } _ { 0 }$ and $\tilde { \pmb { \xi } } _ { 0 , i } =$ $\hat { \pmb { \xi } } _ { 0 , i } - \pmb { \xi } _ { 0 }$ , and then the error dynamics of the DFxTEO are
+
+$$
+\begin{array} { r l } & { \dot { \tilde { \eta } } _ { 0 , i } = \xi _ { 0 , i } - \kappa _ { 1 , i } \mathrm { s i g } ^ { p } ( \pmb { \Pi } _ { 1 , i } ) - \kappa _ { 2 , i } \mathrm { s i g } ^ { q } ( \pmb { \Pi } _ { 1 , i } ) } \\ & { \dot { \tilde { \xi } } _ { 0 , i } = - \kappa _ { 3 , i } \mathrm { s i g } ^ { p } ( \pmb { \Pi } _ { 2 , i } ) - \kappa _ { 4 , i } \mathrm { s i g } ^ { q } ( \pmb { \Pi } _ { 2 , i } ) } \\ & { \qquad - \pmb { \Gamma } _ { i } \mathrm { s g n } ( \pmb { \Pi } _ { 2 , i } ) - \dot { \xi } _ { 0 } } \end{array}
+$$
+
+$\tilde { \pmb { \eta } } _ { 0 } = [ \tilde { \pmb { \eta } } _ { 0 , 1 } ^ { \mathrm { T } } , \dots , \tilde { \pmb { \eta } } _ { 0 , N } ^ { \mathrm { T } } ] ^ { \mathrm { T } }$ Let $\pmb { \vartheta } _ { 1 } = \Xi \tilde { \pmb { \eta } } _ { 0 }$ and $\vartheta _ { 2 } = \Xi \tilde { \xi } _ { 0 }$ 2  and $\tilde { { \pmb \xi } } _ { 0 } = [ \tilde { { \pmb \xi } } _ { 0 , 1 } ^ { \mathrm { T } } , \dots , \tilde { { \pmb \xi } } _ { 0 , N } ^ { \mathrm { T } } ]$ with $\Xi = ( \mathcal { L } + \mathcal { B } ) \otimes _ { \mathcal { I } _ { \mathrm { ~ w ~ } } }$ 3 T , then according to (8) and (9), we have
+
+$$
+\begin{array} { r l } & { \dot { \pmb { \vartheta } } _ { 1 } = \pmb { \vartheta } _ { 2 } - \pmb { \kappa } _ { 1 } \mathrm { s i g } ^ { p } ( \pmb { \vartheta } _ { 1 } ) - \pmb { \kappa } _ { 2 } \mathrm { s i g } ^ { q } ( \pmb { \vartheta } _ { 1 } ) } \\ & { \dot { \pmb { \vartheta } } _ { 2 } = - \pmb { \kappa } _ { 3 } \mathrm { s i g } ^ { p } ( \pmb { \vartheta } _ { 2 } ) - \pmb { \kappa } _ { 4 } \mathrm { s i g } ^ { q } ( \pmb { \vartheta } _ { 2 } ) } \end{array}
+$$
+
+$$
+- \operatorname { r s g n } ( \vartheta _ { 2 } ) - X _ { 0 }
+$$
+
+where ${ \cal X } _ { 0 } = \Xi ( 1 _ { N } \otimes \dot { \pmb { \xi } } _ { 0 } )$ , $\kappa _ { \gamma } = \mathrm { d i a g } \{ \kappa _ { \gamma , 1 , } . \cdot \cdot , \kappa _ { \gamma , N } \}$ and $\boldsymbol { \Gamma } = \operatorname { d i a g } ( \boldsymbo

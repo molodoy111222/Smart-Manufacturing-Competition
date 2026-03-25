@@ -1,0 +1,5 @@
+# V. CONCLUSIONS
+
+In this paper, a formation control for the multi-USVs sub-ject to unknown environmental disturbances has been studied. The proposed observer can quickly estimate external disturbances within a finite time. The proposed controller can force the formation system to move in accordance with the formation and the desired trajectory. The proposed controller enables the formation system to move in accordance with the formation and the desired trajectory. Simulations are conducted to validate the theoretical results.
+
+#

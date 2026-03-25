@@ -1,0 +1,22 @@
+{ 1 } \mathrm { s i g } ^ { p } ( \pmb { \vartheta } _ { 1 } ) - \kappa _ { 2 } \mathrm { s i g } ^ { q } ( \pmb { \vartheta } _ { 1 } ) ) } \\ & { \qquad = - \pmb { \vartheta } _ { 1 } ^ { \mathrm { T } } \kappa _ { 1 } \mathrm { s i g } ^ { p } ( \pmb { \vartheta } _ { 1 } ) - \pmb { \vartheta } _ { 1 } ^ { \mathrm { T } } \kappa _ { 2 } \mathrm { s i g } ^ { q } ( \pmb { \vartheta } _ { 1 } ) - \pmb { \vartheta } _ { 1 } ^ { \mathrm { T } } \pmb { \vartheta } _ { 2 } } \end{array}
+$$
+
+Since $\vartheta _ { 2 } = 0$ for all $t \geq T _ { D , 1 }$ , then (16) can be further written as
+
+$$
+\dot { V } _ { D , 2 } \leq - \lambda _ { \operatorname * { m i n } } ( \kappa _ { 1 } ) 2 ^ { \frac { p + 1 } { 2 } } ( \frac { 1 } { 2 } \pmb { \vartheta } _ { 1 } ^ { \operatorname { T } } \pmb { \vartheta } _ { 1 } ) ^ { \frac { p + 1 } { 2 } }
+$$
+
+$$
+\begin{array} { r l } & { \quad - \lambda _ { \operatorname* { m i n } } ( \kappa _ { 2 } ) ( 3 N ) ^ { \frac { 1 - q } { 2 } } 2 ^ { \frac { q + 1 } { 2 } } ( \frac { 1 } { 2 } \pmb { \vartheta } _ { 1 } ^ { \mathrm { T } } \pmb { \vartheta } _ { 1 } ) ^ { \frac { q + 1 } { 2 } } } \\ & { = - \hbar _ { 3 } V _ { D , 2 } ^ { \frac { p + 1 } { 2 } } - \hbar _ { 4 } V _ { D , 2 } ^ { \frac { q + 1 } { 2 } } } \end{array}
+$$
+
+where $\hbar _ { 3 } = \lambda _ { \mathrm { m i n } } ( \pmb { \kappa } _ { 1 } ) 2 ^ { \frac { p + 1 } { 2 } }$ and $\hbar _ { 4 } = \lambda _ { \mathrm { m i n } } ( \kappa _ { 2 } ) ( 3 N ) ^ { \frac { 1 - q } { 2 } } 2 ^ { \frac { q + 1 } { 2 } }$ .
+
+By applying Lemma 2, $\pmb { \vartheta } _ { 1 }$ converges to zero within the fixed settling time TD = TD,1 + $\begin{array} { r } { T _ { D } = T _ { D , 1 } + \frac { \tilde { 2 } } { \hbar _ { 3 } ( 1 - p ) } + \frac { 2 } { \hbar _ { 4 } ( q - 1 ) } } \end{array}$ 2h¯ (q−1) , i.e., for $\forall t \geq T _ { D , 2 }$ , $\pmb { \vartheta } _ { 1 } = 0$ .
+
+The above analyses can be summarized as follows.
+
+Theorem 1: Under Assumptions 1 and 3, the DFxTEO (6)-(7) can estimate the leader’s positions and velocities within a fixed settling time, and the settling time of the DFxTEO is upper bounded by $T _ { D }$ .
+
+Remark 1: On the basis of the above discussio

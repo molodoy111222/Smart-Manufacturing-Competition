@@ -1,0 +1,16 @@
+# A. CONSTRUCTION OF DFXTEO
+
+Since the leader’s state information is only available to a subset of followers, this subsection aims at constructing a $\mathrm { D F x T E O }$ for the distributed estimation layer to obtain the estimate information of the leader’s position and velocity.
+
+Notate $\dot { \pmb { \eta } } _ { 0 } = \pmb { \xi } _ { 0 }$ with $\pmb { \xi } _ { 0 }$ being the leader’s velocity vector, then the DFxTEO for the ith ASV is constructed as
+
+$$
+\begin{array} { r l } & { \dot { \hat { \eta } } _ { 0 , i } = \hat { \xi } _ { 0 , i } - \kappa _ { 1 , i } \mathrm { s i g } ^ { p } ( \pmb { \Pi } _ { 1 , i } ) - \kappa _ { 2 , i } \mathrm { s i g } ^ { q } ( \pmb { \Pi } _ { 1 , i } ) } \\ & { \dot { \hat { \xi } } _ { 0 , i } = - \kappa _ { 3 , i } \mathrm { s i g } ^ { p } ( \pmb { \Pi } _ { 2 , i } ) - \kappa _ { 4 , i } \mathrm { s i g } ^ { q } ( \pmb { \Pi } _ { 2 , i } ) - \pmb { \Gamma } _ { i } \mathrm { s g n } ( \pmb { \Pi } _ { 2 , i } ) } \end{array}
+$$
+
+where $\widehat { \pmb { \eta } } _ { 0 , i }$ and $\hat { \pmb { \xi } } _ { 0 , i }$ respectively represent the estimates of $\pmb { \eta } _ { 0 }$ and $\xi _ { \mathrm { 0 } } , \kappa _ { \gamma , i } ~ ( \gamma ~ = ~ 1 , 2 , 3 , 4 )$ and $\Gamma _ { i }$ are positive definite design matrixes, $0 ~ < ~ p ~ < ~ 1$ and $q \ > \ 1$ are positive consta $\begin{array} { r l } { } & { \displaystyle \mathfrak { n } \mathfrak { t s } , \Pi _ { 1 , i } = \sum _ { j = 1 } ^ { N } a _ { i j } ( \hat { \eta } _ { 0 , i } - \hat { \eta } _ { 0 , j } ) + b _ { i } ( \hat { \eta } _ { 0 , i } - \eta _ { 0 } ) } \\ & { \displaystyle : \sum _ { j = 1 } ^ { N } a _ { i j } ( \hat { \xi } _ { 0 , i } - \hat { \xi } _ { 0 , j } ) + b _ { i } ( \hat { \xi } _ { 0 , i } - \xi _ { 0 } ) . } \end{array}$
+
+Notate the estimation error as $\tilde { \pmb { \eta } } _ { 0 , i } = \hat { \pmb { \eta } } _ { 0 , i } - \pmb { \eta } _ { 0 }$ and $\tilde { \pmb { \xi } } _ { 0 , i } =$ $\hat { \pmb { \xi } } _ { 0 , i } - \pmb { \xi } _ { 0 }$ , and then the error dynamics of the DFxTEO are
+
+$$
+\begin{array} { r l } & { \dot { \tilde { \eta } } _ { 0 , i } = \xi _ { 0 , i } - \kappa _ { 1 , i } \mathrm { s i g }

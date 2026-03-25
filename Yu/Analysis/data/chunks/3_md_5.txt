@@ -1,0 +1,6 @@
+# A. Single-USV Local Path Planning
+
+For the path planning of a single USV, assume that the USV $v$ has obtained a global path $P = \{ p _ { 1 } , p _ { 2 } , . . . , p _ { k - 1 } , p _ { k } \}$ from the start point to the target point in the known sea as shown in Fig. 1. The USV $v$ follows a straight line segment $p _ { i } p _ { i + 1 } ( i = 1 , 2 , \dots , k - 1 )$ . However, considering factors such as possible unknown dynamic obstacles in the environment, additional local path planning is required to ensure that the generated path can be applied in USV path tracking.
+
+![](images/3d5964932fd4104691442d180e5a2d1d78ec3dd120c52334db76a4ffc4d733fa.jpg)
+Fig. 1. Global Sea Map.

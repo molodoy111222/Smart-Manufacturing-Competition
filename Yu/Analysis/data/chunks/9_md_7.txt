@@ -1,0 +1,12 @@
+# B. ASV KINEMATIC AND DYNAMIC MODELS
+
+Consider the DTFC system including $_ \mathrm { N }$ follower ASVs and one leader, the mathematical model of the ith ASV is given by [40]
+
+$$
+\left\{ \begin{array} { l l } { \dot { \boldsymbol { \eta } } _ { i } = \boldsymbol { J } ( \psi _ { i } ) \boldsymbol { \upsilon } _ { i } } \\ { \boldsymbol { M } _ { i } \dot { \boldsymbol { \upsilon } } _ { i } + \boldsymbol { C } _ { i } ( \boldsymbol { \upsilon } _ { i } ) \boldsymbol { \upsilon } _ { i } + \boldsymbol { D } _ { i } ( \boldsymbol { \upsilon } _ { i } ) \boldsymbol { \upsilon } _ { i } = \boldsymbol { d } _ { i } + \boldsymbol { \tau } _ { i } } \end{array} \right.
+$$
+
+where $\pmb { \eta } _ { i } = [ x _ { i } , y _ { i } , \psi _ { i } ] ^ { \operatorname { T } } \left( i = 1 , \ldots , N \right)$ denotes the position and yaw angle vector of the ith ASV in the north-east frame; $\mathbf { \nu } _ { i } ~ = ~ [ u _ { i } , \nu _ { i } , r _ { i } ] ^ { \mathrm { T } }$ is the velocity vector in the body-fixed frame; ${ \boldsymbol { \tau } } _ { i } ~ = ~ [ \tau _ { u , i } , \tau _ { \nu , i } , \tau _ { r , i } ] ^ { \mathrm { T } }$ represents the control input vector; $\pmb { d } _ { i } = [ d _ { u , i } , d _ { \nu , i } , d _ { r , i } ] ^ { \mathrm { T } }$ is unknown disturbance vector; $\pmb { J } ( \psi _ { i } )$ is rotation matrix; $M _ { i }$ is the positive-definite inertia matrix; $c _ { i } ( \upsilon _ { i } )$ is the Coriolis and centripetal matrix; $D _ { i } ( \upsilon _ { i } )$ is the damping matrix. They are respectively given by
+
+$$
+\begin{array} { r l } & { J ( \psi _ { i } ) = [ \begin{array} { c c c } { \cos \psi _ { i } } & { - \sin \psi _ { i } } & { 0 } \\ { \sin \psi _ { i } } & { \cos \psi _ { i } } & { 0 } \\ { 0 } & { 0 } & { 1 } \\ { 0 } & { 0 } & { 0 } \end{array} ] } \\ & { M _ { i } = [ \begin{array} { c c c } { m _ { 1 1 , i } } & { 0 } & { 0 } \\ { 0 } & { m _ { 2 2 , i } } & { m _ { 2 3 , i } } \\ { 0 } & { m _ { 3 2 , i } } & { m _ { 3 3 , i } } \end{array} ] } \\ & { C _ { i } = [ \begin{array} { c c c c } { 0 } & { 0 } & { - m _ { 2 2 , i } \nu _ { i } - m _ { 2 3 , i } \nu _ { i } ^ { - } } \\ { 0 } & { 0 } & { 0 } &

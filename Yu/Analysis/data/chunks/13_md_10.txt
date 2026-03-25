@@ -1,0 +1,39 @@
+\end{array}
+$$
+
+By (27), we get
+
+$$
+\begin{array} { r l } & { \dot { V } _ { 1 } = \eta _ { e } ^ { T } \dot { \eta } _ { e } } \\ & { \qquad = \eta _ { e } ^ { T } [ R ( \psi ) \chi _ { 1 } - \dot { \eta } _ { d } ] + \eta _ { e } ^ { T } R ( \psi ) \chi _ { e } . } \end{array}
+$$
+
+The vector of stabilization function is chosen as
+
+$$
+\chi _ { 1 } = R ^ { - 1 } ( \psi ) ( - C _ { 1 } \eta _ { e } + \dot { \eta } _ { d } ) ,
+$$
+
+where $C _ { 1 }$ is a 3-dimensional positive matrix.
+
+By substituting (29) into (28), we obtain
+
+$$
+\begin{array} { r l } & { \dot { V } _ { 1 } = \eta _ { e } ^ { T } [ ( - C _ { 1 } \eta _ { e } + \dot { \eta } _ { d } ) - \dot { \eta } _ { d } ] + \eta _ { e } ^ { T } R ( \psi ) \chi _ { e } } \\ & { \qquad = - \eta _ { e } ^ { T } C _ { 1 } \eta _ { e } + \eta _ { e } ^ { T } R ( \psi ) \chi _ { e } . } \end{array}
+$$
+
+Step 2: By combining (2) and (25), we derive
+
+$$
+\begin{array} { r c l } { { } } & { { } } & { { \dot { \chi } _ { e } = \dot { v } - \dot { \chi } _ { 1 } } } \\ { { } } & { { } } & { { = M ^ { - 1 } [ - C ( v ) v - D ( v ) v + q ( \tau ) } } \\ { { } } & { { } } & { { + \delta - M \dot { \chi } _ { 1 } ] . } } \end{array}
+$$
+
+The candidate for the augmented Lyapunov function is to be considered:
+
+$$
+V _ { 2 } = V _ { 1 } + \frac { 1 } { 2 } \chi _ { e } ^ { T } M \chi _ { e } + \frac { 1 } { 2 } \tilde { \delta } ^ { T } \tilde { \delta } .
+$$
+
+The time derivative of $V _ { 2 }$ is expressed using (15), (30), and (31)
+
+$$
+\begin{array} { l } { { \dot { V } _ { 2 } = \dot { V } _ { 1 } + \chi _ { e } ^ { T } M \dot { \chi _ { e } } + \tilde { \delta } ^ { T } \dot { \tilde { \delta } } } } \\ { { \ } } \\ { { \quad = - \eta _ { e } ^ { T } C _ { 1 } \eta _ { e } + \eta _ { e } ^ { T } R ( \psi ) \chi _ { e } + \chi _ { e } ^ { T } [ - C ( v ) v } } \\ { { \quad \ } } \\ { { \quad \quad - D ( v ) v + q ( \tau ) + \delta - M \dot { \chi } _ { 1 } ] + \tilde { \delta } ^ { T } \dot { \tilde { \delta } } } } \\ { { \ \quad = - \eta _ { e } ^ { T } C _ { 1 } \eta _ { e } + \eta _ { e } ^ { T } R ( \psi ) \chi _ { e } + \chi _ { e } ^ { T } [ - C ( v ) v } } \\ { { \quad \ } } \\ { { \quad \qquad - D ( v ) v + q ( \tau )

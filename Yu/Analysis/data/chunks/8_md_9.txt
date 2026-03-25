@@ -1,0 +1,7 @@
+where $u$ and $v$ are the component of usv velocity with respect to the coordinate axis. According to the MMG separation method, the force exerted on the unmanned ship is decomposed into individual force applying objects, the dynamic model is as follows
+
+$$
+\left\{ \begin{array} { l l } { \dot { x } _ { s } = u { \cos } ( \psi _ { s } ) - v { \sin } ( \psi _ { s } ) + V _ { \theta _ { s } } { \cos } ( \theta _ { s } ) } \\ { \dot { y } _ { s } = u { \sin } ( \psi _ { s } ) + v { \cos } ( \psi _ { s } ) + V _ { \theta _ { s } } { \sin } ( \theta _ { s } ) } \\ { \dot { \psi } _ { s } = r } \\ { \dot { u } = ( X _ { p } + X _ { i } + X _ { q } + X _ { w } ) / m _ { s } + r } \\ { \dot { v } = ( Y _ { p } + Y _ { i } + Y _ { q } + Y _ { w } ) / m _ { s } - u r } \\ { \dot { r } = ( N _ { p } + N _ { i } + N _ { q } + N _ { w } ) / I } \end{array} \right.
+$$
+
+where $\{ X _ { p } , Y _ { p } , N _ { p } \}$ are the longitudinal thrust, lateral thrust and vertical thrust torque of the USV, $\{ X _ { i } , Y _ { i } , N _ { i } \}$ denote the inertial hydrodynamics, $\{ X _ { p } , Y _ { p } , N _ { p } \}$ represent the viscous hydrodynamics and $\{ X _ { p } , Y _ { p } , N _ { p } \}$ are the environmental disturbance force, respectively, $m _ { s }$ is the mass of USV.

@@ -1,0 +1,30 @@
+a discontinuous switching control input is introduced. $\tau _ { s u }$ is designed as follows:
+
+$$
+\begin{array} { l } { \tau _ { s u } = M _ { u } J ^ { - 1 } ( \psi _ { u } ) \left( \frac { - 2 k _ { 1 u } } { 1 + e _ { u } ^ { - c _ { 1 u } ( | s _ { u } | - 1 ) } } | s _ { u } | ^ { \lambda _ { 1 u } } \mathrm { s i g n } ( s _ { u } ) \right. } \\ { \displaystyle \left. + \frac { - 2 k _ { 2 u } e _ { u } ^ { - c _ { 2 u } ( | s _ { u } | - 1 ) } } { 1 + e _ { u } ^ { - c _ { 2 u } ( | s _ { u } | - 1 ) } } | s _ { u } | ^ { \lambda _ { 2 u } } \mathrm { s i g n } ( s _ { u } ) \right) } \end{array}
+$$
+
+where $k _ { 1 u } > 0$ , $k _ { 2 u } > 0$ , $c _ { 1 u } > 0$ and $c _ { 2 u } > 0$ . Meanwhile, $\lambda _ { 1 u } > 1$ and $0 < \lambda _ { 2 u } < 1$ .
+
+Finally, the necessary control input $\tau _ { u }$ for the system is derived by combining the $\hat { d } _ { u }$ obtained from the observer in (7), the equivalent control input $\tau _ { e q u }$ from (14), and the switching control input $\tau _ { s u }$ from (16). The expression for $\tau _ { u }$ is as follows:
+
+$$
+\tau _ { u } = \tau _ { e q u } + \tau _ { s u } - \hat { d } _ { u } .
+$$
+
+The design process of the AUV controller will not be discussed in further detail due to parallels in design methodology and system. The equivalent control input $\tau _ { e q a }$ is obtained as follows:
+
+$$
+\tau _ { e q a } = M _ { a } J ^ { - 1 } \left( \psi _ { a } \right) \left( \ddot { \eta } _ { d a } - \Gamma _ { a } - \alpha _ { a } \dot { e } _ { a } - \beta _ { a } \dot { e } _ { I a } \right)
+$$
+
+where $\Gamma _ { a }$ is defined as:
+
+$$
+\Gamma _ { a } = \dot { J } \left( \psi _ { a } \right) \nu _ { a } - J \left( \psi _ { a } \right) M _ { a } ^ { - 1 } \left( C _ { a } \left( \nu _ { a } \right) + D _ { a } \left( \nu _ { a } \right) \right) \nu _ { a }
+$$
+
+The switching control input $\tau _ { s a }$ is as follows:
+
+$$
+\begin{array} { l } { { \tau _ { s a } = M _ { a } J ^ { - 1 } ( \psi _ { a } ) \left( \displaystyle \frac { - 2 k _ { 1 a } } { 1 + e _ { a } ^ { - c _ { 1 a } ( | s _ { a } | - 1 ) } } | s _ { a } | ^ { \lambda _ { 1 a } } \mathrm { s i g n } ( s _ { a } ) \right. } } \\ { { \dis

@@ -1,0 +1,5 @@
+# VI. CONCLUSIONS
+
+This paper studies the distributed containment control problem of multiple unmanned surface vehicles (USVs) guided by multiple virtual leaders. Firstly, graph theory knowledge is introduced to design virtual control laws to achieve formation, and the formation is preset and changed. A fixed - time disturbance observer and a new - type auxiliary saturation system are designed, and a controller is designed and stability is proved.Finally, use simuNPS to simulate the corresponding effects.
+
+#

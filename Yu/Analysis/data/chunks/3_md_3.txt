@@ -1,0 +1,1 @@
+position of the problem into two parts: single USV local path planning and multi-USV assembly. Section III presents local path planning based on the null-space guidance vector field. Section IV provides speed regulation based on average consensus theory. In Section V, we run simulations and give experimental results and analysis. Finally, Section VI concludes the paper.

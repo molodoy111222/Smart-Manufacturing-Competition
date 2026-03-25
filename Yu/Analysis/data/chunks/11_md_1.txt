@@ -1,0 +1,15 @@
+# I. INTRODUCTION
+
+The ocean covers $7 1 \%$ of the Earth’s surface [1], vital for global trade and energy. As China’s maritime power building speeds up, there’re achievements in marine Scientific and Technical. USVs are useful for marine development. In trajectory tracking, especially underactuated Unmanned Surface Vehicle formation control, there are challenges like external disturbances and actuator saturation. This research targets these issues and presents a formation control strategy for flexible formation change and better application in resource surveys and mission execution.
+
+USVs, new marine equipment, are small and light. Their stability is affected by waves and wind at sea, influencing navigation accuracy and mission execution. So, accurately estimating and compensating external time-varying disturbances is key. Fan et al [2] used a finite-time observer, Peng [3] proposed a DADO (Disturbance Adaptive Disturbance Observer), and Zhao et al [4] designed an APESO (Adaptive Parameter Estimation and State Observer). The fixed-time observer has benefits like fast convergence and is more adaptable than the finite-time one.
+
+In multi-agent systems, formation control is a crucial research area, and multiple methods have been extensively studied and applied. These include the leader-follower method [5] [6], the virtual structure method [7], the behavior-based method [8], and the graph theory-based method. The containment control concept combines multiple methods’ advantages, similar to the graph theory-based method in distributed coordination and handling changes, while dealing with complex factors and advancing the development of USV formation
+
+control.
+
+This paper proposes a set of fixed - time distributed containment control algorithms for USV formation control to address the problems of formation shape, stability, and input saturation in USV formation control. The contributions of this paper are as follows:
+
+1) Introduce graph theory to design virtual control laws for follower ships, achieve USV formation transformation by changing topology, and enhance flexibility.
+2) Design relevant controllers and disturbance observers based on fixed - time theory.
+3) In

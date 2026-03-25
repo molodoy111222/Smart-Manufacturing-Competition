@@ -1,0 +1,3 @@
+# 3 Controller design and stability analysis
+
+This paper proposes an FTPPCAF method, divided into two components: a kinematic controller and a dynamic controller. Firstly, we design an INDO with state error feedback based on the NDO to accurately estimate and compensate for UED. Secondly, in accordance with the defined PPF, the trajectory tracking errors of MSVs are transformed using a NPL. The introduction of the transformed error allows for unconstrained control instead of the original error. Finally, combining FT auxiliary functions and dynamic auxiliary functions, the control law is designed.

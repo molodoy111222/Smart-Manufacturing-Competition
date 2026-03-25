@@ -1,0 +1,16 @@
+d \quad } \\ & & { \quad \quad \quad \quad \quad \quad \quad \quad \quad \quad \quad \quad \quad \quad \quad \quad \quad \quad \quad \quad \quad \quad \quad \quad \quad \quad \quad \quad \quad \quad \quad \quad \quad \quad \quad \quad \quad \quad \quad \quad \quad \quad \quad \quad \quad } \\ & &  \quad \quad \quad \quad \quad \quad \quad \quad \quad \quad \quad \quad \quad \quad \end{array}
+$$
+
+Let $\begin{array} { r } { \frac { 1 } { T _ { d } } = \frac { 1 } { 2 } \| R \| ^ { 2 } + \ell } \end{array}$ , we can obtain,
+
+$$
+\dot { V } \le - \iota _ { 1 } V - \iota _ { 2 } V ^ { \gamma }
+$$
+
+where, $\iota _ { 1 } \ = \ \operatorname* { m i n } \left\{ 2 \lambda _ { \operatorname* { m i n } } \left( P _ { 1 } \right) , 2 \lambda _ { \operatorname* { m i n } } \left( P _ { 2 } \right) , 2 \lambda _ { \operatorname* { m i n } } \left( \pi , \ell \right) \right\}$ . $\iota _ { 2 } \ = \ \operatorname* { m i n } \left\{ 2 \lambda _ { \operatorname* { m i n } } \left( Z _ { 1 } \right) , 2 \lambda _ { \operatorname* { m i n } } \left( Z _ { 2 } \right) \right\}$ . And $\lambda _ { \mathrm { m i n } } \left( \cdot \right)$ is the smallest eigenvalue of the matrix.
+
+According to (30) and Lemma 1, it can be obtained that, in finite time, it can converge to the tiny domain near the zero with radius $\mu _ { j }$ , and time $T$ is
+
+$$
+T \leq \frac { 1 } { \iota _ { 1 } \left( 1 - \gamma \right) } I n \frac { \iota _ { 1 } V ^ { 1 - \gamma } \left( 0 \right) - \iota _ { 2 } } { \iota _ { 2 } }
+$$

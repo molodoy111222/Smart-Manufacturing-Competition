@@ -1,0 +1,18 @@
+cess the state of the USV. Define the tracking errors for the USV and AUV respectively as follows:
+
+$$
+e _ { u } = \eta _ { u } - \eta _ { d u } = { \left[ \begin{array} { l } { x _ { u } - x _ { d u } } \\ { y _ { u } - y _ { d u } } \\ { \psi _ { u } - \psi _ { d u } } \end{array} \right] }
+$$
+
+$$
+e _ { a } = \eta _ { a } - \eta _ { d a } = \left[ \begin{array} { c } { { x _ { a } - x _ { d a } } } \\ { { y _ { a } - y _ { d a } } } \\ { { \psi _ { a } - \psi _ { d a } } } \\ { { z _ { a } - z _ { d a } } } \end{array} \right]
+$$
+
+where $\eta _ { d u }$ is the reference trajectory of USV, and $\eta _ { d a } = \eta _ { u }$ is the reference trajectory of AUV. Since the USV has three degrees of freedom, it is assumed that the depth information of the USV is zero. For the AUV, the depth information $z _ { d a }$ can be set by the operator.
+
+Assumption $^ { l }$ [8]: The external environmental disturbances $d _ { u }$ and $d _ { a }$ affecting USV and AUV are unknown and timevarying yet bounded. Moreover, their first-order derivatives are also bounded.
+
+Assumption 2 [9]: The desired trajectory $\eta _ { d }$ of USV and AUV are smoothly differentiable and bounded, with bounded first-order $\dot { \eta } _ { d }$ and second-order ${ \ddot { \eta } } _ { d }$
+
+![](images/6735a8c60743e2308bd7a8d0ffc23301326881013e962919fe8c87477f2eb8f7.jpg)
+Fig. 1. Cooperative trajectory tracking of USV-AUV.

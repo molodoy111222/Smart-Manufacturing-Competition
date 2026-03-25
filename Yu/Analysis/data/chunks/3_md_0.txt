@@ -1,0 +1,17 @@
+# Cooperative path planning for USVs assembly task
+
+Pen Yao
+College of Engineering
+Ocean University of China
+Qingdao, China
+yp@ouc.edu.cn Yating Lou
+College of Engineering
+Ocean University of China Qingdao, China
+lyt1234@stu.ouc.edu.cn Keqiao Wu
+College of Engineering
+Ocean University of China Qingdao, China
+wukeqiao@stu.ouc.edu.cn
+
+Abstract—In recent years, with the gradual increase of human exploration and development of marine resources, unmanned surface vessel (USV) has shown great application prospects. In this paper, a distributed cooperative path planning method for USVs assembly task is proposed. First, a guidance vector field is constructed for local path planning based on the global path to guide USVs to avoid obstacles, and a reinforcement learning strategy is introduced for adaptive coefficient adjustment of the vector field. Then, the speed of each USV is regulated using the average consensus theory to satisfy the constraint of simultaneous arrival. Finally, simulation experiments are conducted to verify the feasibility and effectiveness of the proposed approach.
+
+Index Terms—guidance vector field, path planning, deep reinforcement learning.

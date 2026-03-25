@@ -1,0 +1,7 @@
+\pi } } { \gamma _ { i } } }
+$$
+
+Define the absolute error of trajectory tracking as:
+
+$\begin{array} { r l } & { e _ { i } = \eta _ { i } - \varDelta _ { i } - \eta _ { r } } \\ { \mathrm { w h e r e } \quad e = [ e _ { 1 } ^ { T } , e _ { 2 } ^ { T } , . . . , e _ { n } ^ { T } ] ^ { T } , s _ { 1 } = [ s _ { 1 1 } ^ { T } , s _ { 1 2 } ^ { T } , . . . , s _ { 1 n } ^ { T } ] ^ { T } \quad \mathrm { a n d } } \\ & { \pi _ { 1 } = [ \pi _ { 1 1 } ^ { T } , \pi _ { 1 2 } ^ { T } , . . . , \pi _ { 1 n } ^ { T } ] ^ { T } , \mathrm { t h e ~  { \mathbb { H } } ~ i ~ \mathrm { b } ~ b o u n d e d } , \ \| e ~  { \mathbb { H } } \| \leq } \\ & { \sqrt { \frac { 2 C _ { i 1 } } { \lambda ( H ) \mu _ { i } } } + \sqrt { \frac { 2 C _ { i \pi } } { \lambda ( H ) \gamma _ { i } } } + \sqrt { \frac { 2 C _ { i 1 } } { \lambda ( H ) l _ { i } } } , \mathrm { ~ T h e ~ f o r m a t i o n ~ t r a c k i n g ~ e r r o r ~ e } } \\ & { \mathrm { c o n v e r g e s ~ t o ~ t h e ~ t i g h t ~ s e t } \varOmega _ { e } = \left\{ \| ~ e ~ \eta \| \leq \sqrt { \frac { 2 C _ { i 1 } } { \lambda ( H ) \mu _ { i } } } + \sqrt { \frac { 2 C _ { i \pi } } { \lambda ( H ) \gamma _ { i } } } + \right. } \end{array}$ $\sqrt { \frac { 2 C _ { i 1 } } { \lambda ( H ) l _ { i } } } \biggr \} ,$ where $\underline { { \lambda } } ( H )$ is the minimum eigenvalue of matrix $H$
+By choosing appropriate parameters, the tight set $\varOmega _ { e }$ can be arbitrarily small, i.e. USVs formation control can be realized. The proof is complete.

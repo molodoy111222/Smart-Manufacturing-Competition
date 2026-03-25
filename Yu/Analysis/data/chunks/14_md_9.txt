@@ -1,0 +1,19 @@
+# B. Path-Following Error System
+
+To enable path following of ASVs, the reference path is defined as $\bar { \eta _ { D } } = \left[ x _ { D } ( s ) , \bar { y _ { D } ( s ) } \right] ^ { \mathrm { T } }$ , where $s$ represents the arc η ,length of the path. Accordingly, the along-track error $e _ { A }$ and the cross-track error $e _ { C }$ are expressed in the path reference frame as
+
+$$
+\left[ \begin{array} { l } { e _ { A } } \\ { e _ { C } } \end{array} \right] = \left[ \begin{array} { l l } { \cos \psi _ { D } } & { \ \sin \psi _ { D } } \\ { - \sin \psi _ { D } } & { \ \cos \psi _ { D } } \end{array} \right] \left[ \begin{array} { l } { x _ { E } } \\ { y _ { E } } \end{array} \right] ,
+$$
+
+where $\psi _ { D } = \arctan 2 \left[ \mathrm { d } y _ { D } ( s ) / \mathrm { d } s , \mathrm { d } x _ { D } ( s ) / \mathrm { d } s \right]$ , and $x _ { E } = x - x _ { D }$ and $y _ { E } = y - y _ { D }$ .
+
+Differentiating (3) and substituting from (1) yields the path-following error system of the form
+
+$$
+\begin{array} { r l } & { \dot { \boldsymbol { e } } _ { A } = U \cos \left( \psi - \psi _ { D } + \beta \right) - \left[ \zeta \left( s \right) - \xi \left( s \right) \boldsymbol { e } _ { C } \right] \dot { s } } \\ & { \dot { \boldsymbol { e } } _ { C } = U \sin \left( \psi - \psi _ { D } + \beta \right) - \xi \left( s \right) \boldsymbol { e } _ { A } \dot { s } , } \end{array}
+$$
+
+where $\begin{array} { r l r l r l } { U } & { { } } & { \ } & { { } = } & { } & { { } \ \sqrt { u ^ { 2 } + \nu ^ { 2 } } } \end{array}$ is the ASV speed, β= arctan $( \nu , u )$ is the sideslip angle, $\begin{array} { r l r l } { \zeta \left( s \right) } & { { } = } & { } \end{array}$ $\sqrt { ( \mathrm { d } y _ { D } ( s ) / \mathrm { d } s ) ^ { 2 } + ( \mathrm { d } x _ { D } ( s ) / \mathrm { d } s ) ^ { 2 } }$ ζis the arc length differential, and $\xi ( s ) = \mathtt { d }$ ˚arctan 2 $\mathbf { \sigma } _ { : } \left[ \mathrm { d } y _ { D } ( s ) / \mathrm { d } s , \mathrm { d } x _ { D } ( s ) / \mathrm { d } s \right] \mathbf { \boldsymbol { \mathscr { s } } } / \mathrm { d } s$ is the rate ξ / ,of change of the path’s curvature.
+
+Now, this work provides a standard

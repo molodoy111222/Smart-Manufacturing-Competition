@@ -1,0 +1,16 @@
+# 5 Conclusion
+
+This paper aims at the MSVs with prescribed performance under the influence of input constraints, UED and model uncertainties. In this paper, a MSV trajectory tracking control scheme based on INDO-FTPPCAF algorithm is proposed for FT trajectory tracking problem. Firstly, a three-degreeof-freedom MSV motion model for trajectory tracking control design is given by reasonable simplification. Secondly,
+
+![](images/6d48045d37c7e792a1e100eb0e7dcd6e2bc79eb14d4dd8bfc2c541160e7c1dad.jpg)
+Fig. 6: UED and observations
+
+time control for robotic manipulators with terminal sliding mode, Automatica, 41(11): 1957–1964, 2005.
+[13] C. Bechlioulis, G. Rovithakis, Robust adaptive control of feedback linearizable MIMO nonlinear systems with prescribed performance, IEEE T. Automat. Contr., 53(9): 2090–2099, 2008.
+[14] J. Du, X. Hu, and H. Liu, Adaptive robust output feedback control for a marine dynamic positioning system based on a high-gain observer, IEEE Trans. Neural Netw. Learn Syst., 26(11): 2775–2786, 2015.
+[15] Y. Wang, H. Wang, M. Li, D. Wang, and M. Fu, Adaptive fuzzy controller design for dynamic positioning ship integrating prescribed performance, Ocean Eng., 219: 107956, 2021.
+[16] T. Fossen, S. Sagatun, and A. Sørensen, Identification of dynamically positioned ships, Control Eng. Prac., 4: 369–376, 1996.
+
+INDO method based on state feedback is used to estimate and compensate UED. In addition, the performance function is introduced to convert the track tracking error of the MSV by the non-logarithmic error conversion function, so that the transient and steady performance of the MSV can meet the preset requirements. Through theoretical analysis, the proposed control scheme can guarantee the tracking error of the closed-loop system FTS. The simulation results verify the effectiveness of the INDO-FTPPC strategy.
+
+#

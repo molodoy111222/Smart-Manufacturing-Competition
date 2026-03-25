@@ -1,0 +1,25 @@
+new error variable $H _ { 2 }$ , defining the error vector $H _ { 2 }$ .
+
+$$
+H _ { 2 } = v - v _ { d } - \lambda _ { 2 }
+$$
+
+Nevertheless, the presence of DO errors may impact the control effectiveness. To mitigate this, an adaptive law is incorporated to estimate the boundary of DO error, thereby reducing chattering and enhancing control accuracy. Consequently, the expression is formulated as follows:
+
+$$
+\begin{array} { r } { ( \hat { \zeta } ) ^ { \prime } = \pi \left[ \Xi \left( H _ { 2 } \right) H _ { 2 } - O \left( \hat { \zeta } - \zeta ^ { 0 } \right) \right] } \end{array}
+$$
+
+In formula (26), let $\pi ~ = ~ \mathrm { d i a g } \left( \pi _ { 1 } , \pi _ { 2 } , \pi _ { 3 } \right)$ and $O \ =$ $\mathrm { d i a g } \left( O _ { 1 } , O _ { 2 } , O _ { 3 } \right)$ be the designed diagonal matrix with positive definite parameters. Also, $\zeta ^ { 0 } = \left[ \zeta _ { 1 } ^ { 0 } , \zeta _ { 2 } ^ { 0 } , \zeta _ { 3 } ^ { 0 } \right] ^ { T } \in R ^ { 3 }$ serves as a initial value for $\hat { \zeta } = \left[ \hat { \zeta } _ { 1 } , \hat { \zeta } _ { 2 } , \hat { \zeta } _ { 3 } \right] ^ { T } \in R ^ { 3 }$ , which is the vector consisting of the estimated upper bound of the unknown uncertainty term, in this case, the upper bound of the DO error.
+
+$$
+\Xi \left( H _ { 2 } \right) = d i a g \left( \operatorname { t a n h } \frac { h _ { 2 1 } } { \wp _ { 1 } } , \operatorname { t a n h } \frac { h _ { 2 2 } } { \wp _ { 2 } } , \operatorname { t a n h } \frac { h _ { 2 3 } } { \wp _ { 3 } } \right)
+$$
+
+$\wp _ { i }$ is the design positive constant. And an adaptive law is designed to estimate the boundary vector of the DO error. Therefore, the optimal control law is as follows:
+
+$$
+\begin{array} { c } { { \tau = - P _ { 2 } H _ { 2 } - Z _ { 2 } \Theta - \Xi \left( H _ { 2 } \right) \hat { \zeta } } } \\ { { - J ^ { T } \left( \varphi \right) \Im H _ { 1 } - q _ { 2 } \lambda _ { 2 } - \hat { \omega } + M \dot { v } _ { d } } } \end{array}
+$$
+
+Lemma 4 The previously designed $_ { D O }$ serves the purpose of estimating and compensating for disturbances. However, the presence of $_ { D O }$ errors can impact the control effectiveness. Hence, the adapt

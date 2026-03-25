@@ -1,0 +1,38 @@
+d } \tilde { \tau } _ { d } = K _ { d } \dot { \tilde { \tau } } _ { d } ^ { T } \tilde { \tau } _ { d }$ and $\tilde { \Theta } ^ { T } \ \Gamma \ \dot { \tilde { \Theta } } = \dot { \tilde { \Theta } } ^ { T } \ \Gamma \ \tilde { \Theta }$ , Then $\dot { V }$ can be expressed as:
+
+$$
+\dot { V } = - e _ { \upsilon } ^ { T } K _ { p } ~ e _ { \upsilon } + ( e _ { \upsilon } ^ { \ T } + K _ { d } ~ \dot { \tilde { \tau } } _ { d } ^ { T } ) . \tilde { \tau } _ { d } + ( - e _ { \upsilon } ^ { \ T } Y + \dot { \tilde { \Theta } } ^ { T } ~ \Gamma ) . \tilde { \Theta }
+$$
+
+To ensure $\dot { V } \leq 0$ we must considered the following system:
+
+$$
+\left\{ \begin{array} { l } { { \dot { \tilde { \tau } } _ { d } = - { e _ { \upsilon } } ^ { T } ( { K _ { d } } ^ { - 1 } ) ^ { T } } } \\ { { \dot { \tilde { \Theta } } ~ = ~ ( \Gamma ^ { - 1 } ) ^ { T } Y ^ { T } e _ { \upsilon } } } \end{array} \right.
+$$
+
+If we choose the law of adaptation of external disturbances forces as follows:
+
+$$
+\dot { \hat { \tau } } _ { d } = e _ { \upsilon } ( K _ { d } ^ { \phantom { } - 1 } ) ^ { T }
+$$
+
+And the following parametric adaptation law:
+
+$$
+\dot { \hat { \Theta } } \ = \ ( \Gamma ^ { - 1 } ) ^ { T } Y ^ { T } e _ { \upsilon }
+$$
+
+Then, Eq. (30) simplifies to $\dot { V } = - e _ { \upsilon } ^ { T } K ~ e _ { \upsilon } < ~ 0$ . We can deduce that $V \geq 0$ and $\dot { V } \leq 0$ . Hence we can further conclude that $V$ is globally uniformly ultimately bordered and converges to a finite limit $l$ and verifies the following condition holds $0 \leq l \leq V \leq V \left( 0 \right) < \infty$ .
+
+The architecture of the proposed controller is shown in Fig. 2.
+
+![](images/05968148333786d1fa7f406360b08129137ae3236146e0d551b80e3a6c1d6477.jpg)
+Fig. 2. Block diagram of the proposed controller
+
+This section presents a computer simulation using a planar model of the experimental marine vehicle, Cyber Ship II [20]. The simulation aims to track a specific desired trajectory, defined as follows:
+
+$$
+\eta _ { d } = \left[ 0 . 5 . \left[ ( 2 0 + \cos ( \frac { 3 6 } { 5 0 } t ) ) . ( \cos ( \frac { 6 } { 5 0 } t ) ) \right] \right]
+$$
+
+The initial location of the marine vehicle is set to: $\

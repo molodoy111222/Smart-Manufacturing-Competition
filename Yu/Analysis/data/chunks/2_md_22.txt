@@ -1,0 +1,4 @@
+(2) shows the expected trajectory and actual driving trajectory of the USV; Figure (3) shows the position tracking error of USV in the direction of $x , y$ in the inertial coordinate system; Figure (4) shows the velocity of USV in the direction of $u , v , r$ in the attached coordinate system; Figure (5) shows the output curve of the controller designed in this paper; The figure (6) shows the observed value and the actual lumped disturbance under the action of the lumped disturbance observer, It can be seen from the figure that the designed observer can realize accurate estimation and compensation of lumped disturbance.
+
+![](images/9577980d5696e50a1411c9418b7af9a1dc1b20d172d010a79523366aefd55bb0.jpg)
+Fig. 2: Comparison chart of USV actual trajectory and expected trajectory

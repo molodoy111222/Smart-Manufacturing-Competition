@@ -1,0 +1,13 @@
+Fig 4 represents the $x , y , \psi$ track tracking image respectively, and it can be seen from the figure that these three components can track the upper reference trajectory respectively. Fig 5 represents the tracking error diagram of the three components, which eventually converges to a small neighborhood of zero with the increase of time, and Fig 6 represents the control inputs $\tau _ { 1 } , \tau _ { 2 } , \tau _ { 3 }$ and quantized control inputs $q _ { 1 } ( \tau _ { 1 } ) , q _ { 2 } ( \tau _ { 2 } ) , q _ { 3 } ( \tau _ { 3 } )$ . From the figures, we can see that the proposed quantized control scheme can save communication resources.
+
+![](images/ba2d2d5bdc3c0b9d9ad33bea76b0e39b1077cb9070e7bf2141f6a8198730e94b.jpg)
+Fig. 3: Unknown time-variant disturbances $\delta _ { 1 } , \delta _ { 2 } , \delta _ { 3 }$ and their estimations $\hat { \delta } _ { 1 } , \hat { \delta } _ { 2 } , \hat { \delta } _ { 3 }$
+
+![](images/723f2bedfc09e3bee88dc2231dc794fd79be58912cc87df10861dc2d5adae2e1.jpg)
+Fig. 4: Position tracking curves
+
+![](images/eb9b81f252549aa499ed71ba7c272ffc24fc449c328ff608c0e623fa7970eb2e.jpg)
+Fig. 5: Position tracking error curves
+
+![](images/5ce0403d68ef442a299cfbd7542b81f595f53867c2639efc3ecc667a2f02e6cc.jpg)
+Fig. 6: Control inputs $\tau _ { 1 } , \tau _ { 2 } , \tau _ { 3 }$ and quantized control inputs $q _ { 1 } ( \tau _ { 1 } ) , q _ { 2 } ( \tau _ { 2 } ) , q _ { 3 } ( \tau _ { 3 } )$ curves

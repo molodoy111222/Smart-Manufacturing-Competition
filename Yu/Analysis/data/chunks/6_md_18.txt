@@ -1,0 +1,11 @@
+# 6.1Thrust Allocation Algorithm
+
+The inputs for the two propellers, $n _ { _ { L i } } ^ { \prime }$ and $n _ { _ { R i } } ^ { ' }$ , are given as follows[12]
+
+$$
+\begin{array} { l } { \displaystyle { \left[ n _ { _ { ^ L _ { i } } } ^ { ' } = K _ { u } \tau _ { h u i } + \frac { K _ { r } } { 2 } \tau _ { h r i } \right. } } \\ { \displaystyle { \left. \left[ n _ { _ { ^ L _ { R ^ { i } } } } ^ { ' } = K _ { u } \tau _ { h u i } - \frac { K _ { r } } { 2 } \tau _ { h r i } \right. \right. } } \end{array}
+$$
+
+where $n _ { { } _ { L i } } ^ { ' } , n _ { { } _ { R i } } ^ { ' }$ represent the commanded rotational speeds of two propellers, while $K _ { u }$ ， $K _ { r }$ represent the propeller gain parameters.
+
+Remark 1. After the occurrence of actuator faults, $n _ { L i } =$ $( 1 - o _ { L i } ) n _ { L i } ^ { ' }$ ， $n _ { R i } = ( 1 - o _ { R i } ) n _ { R i } ^ { ' }$ are the actual rotational speed, $o _ { L i } ~ , ~ o _ { R i }$ are unknown loss of the actuators and satisfies $0 < o _ { L i } < 1 , 0 < o _ { R i } < 1$ .

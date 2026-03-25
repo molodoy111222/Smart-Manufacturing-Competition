@@ -1,0 +1,26 @@
+} & { + \tau _ { E } ^ { \mathrm { T } } R \tau _ { E } . } \end{array}
+$$
+
+To improve the efficiency of online learning and achieve finite-time convergence of the critic NN, this paper introduces a novel target function given by
+
+$$
+e _ { T , C } = { \frac { \kappa _ { C , 1 } } { 2 } } \varepsilon _ { C } ^ { 2 } + { \frac { \kappa _ { C , 2 } } { ( \ell _ { C } + 1 ) } } | \varepsilon _ { C } | ^ { \ell _ { C } + 1 } ,
+$$
+
+where $\kappa _ { C , 1 } \in \mathcal { R } _ { > 0 } , \ \kappa _ { C , 2 } \in \mathcal { R } _ { > 0 }$ , and $0 < \ell _ { C } < 1$ .
+
+κ , > , κ , > < \` <By using the normalized gradient descent approach [32] and the target function (30), we design the training policy for the critic NN as
+
+$$
+\dot { \hat { W } } _ { C } = - \frac { \kappa _ { C , 1 } \varepsilon _ { C } + \kappa _ { C , 2 } \mathrm { s i g } ^ { \ell _ { C } } \left( \varepsilon _ { C } \right) } { 1 + \| \frac { \partial \varepsilon _ { C } } { \partial \hat { W } _ { C } } \| ^ { 2 } } \frac { \partial \varepsilon _ { C } } { \partial \hat { W } _ { C } } ,
+$$
+
+where $\begin{array} { r } { \frac { \partial \varepsilon _ { C } } { \partial \hat { W } _ { C } } = \frac { \partial S _ { C } } { \partial X _ { \ast } ^ { \mathrm { T } } } \left( F + G \tau _ { E } + \hat { \Delta } \right) } \end{array}$
+
+∂ C ∂ τFor a same admissible control action $\tau _ { E }$ , by using the critic τNN (27), we can rewrite the HJB equation (24) as
+
+$$
+\begin{array} { r l } { H \left( X , \tau _ { E } , \frac { \partial J } { \partial X } \right) = } & { W _ { C } ^ { * T } \frac { \partial S _ { C } } { \partial X ^ { \mathrm { T } } } \left( F + G \tau _ { E } + \Delta \right) + \hat { \Delta } ^ { \mathrm { T } } P \hat { \Delta } } \\ & { + X ^ { \mathrm { T } } Q X + \tau _ { E } ^ { \mathrm { T } } R \tau _ { E } + e _ { H J B } , } \end{array}
+$$
+
+where $e _ { H J B } ~ = ~ \partial e _ { N , C } / \partial X ^ { \mathrm { T } } \left( F + G \tau _ { E } + \Delta \right) + { \cal W } _ { C } ^ { * T } \partial S _ { C } / \partial X ^ { \mathrm { T } } \tilde { \Delta }$ with $\tilde { \Delta } = \hat { \Delta } - \Delta$ ∂ , /∂ τ ∂ /∂is the reconstruction error resulting from

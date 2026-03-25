@@ -1,0 +1,9 @@
+# Nonparametric Modeling of High-Speed USV Under Wind Disturbance Based on GWO-GPR
+
+Huiqiang Man1,2 , Jiucai $\mathrm { J i n } ^ { 2 ^ { * } }$ , Deqing Liu2 ,Sumin Guo1
+1. College of Ocean Science and Engineering, Shandong University of Science and Technology, Qingdao Shandong 266590, P. R. China E-mail: mhq727816@163.com
+2. Laboratory of Marine Physics and Remote Sensing, First Institute of Oceanography, Ministry of Natural Resources, Qingdao Shandong 266590, P. R. China E-mail: jinjiucai@fio.org.cn
+
+Abstract: The motion prediction of unmanned surface vehicles (USVs) is crucial to ensuring the safety of their maritime operations. This paper proposes a nonparametric modeling method for high-speed USVs based on Gaussian Process Regression optimized by the Grey Wolf Optimization algorithm (GWO-GPR). Firstly, a nonparametric model is constructed using GPR to account for USV navigation motion under wind disturbance. Secondly, the GWO algorithm is applied to optimize the hyperparameters of the GPR model. Finally, a comparative simulation is conducted to assess the performance of the optimized and non-optimized models. The results demonstrate that the optimized model outperforms the original model in all evaluation metrics, validating the feasibility of the proposed method.
+
+Key Words: Unmanned Surface Vehicle, Nonparametric modeling, GWO-GPR,Wind disturbance

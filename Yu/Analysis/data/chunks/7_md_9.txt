@@ -1,0 +1,32 @@
+c { m c } { n a b } M _ { i } e _ { i 0 } ^ { \frac { m - n } { m } } + \frac { m c b } { n a } M _ { i } e _ { i 0 } ^ { \frac { m + n } { m } }
+$$
+
+The derivation of this is given as:
+
+$$
+\dot { \varOmega } _ { i } = \dot { v } _ { i z } - \dot { \tau } _ { i w }
+$$
+
+Therefore $\dot { v } _ { i z }$ can be designed as follows:
+
+$$
+\begin{array} { r } { \dot { v } _ { i z } = - ( \mathsf { r } k _ { i o } ( t ) \mathsf { \lrcorner } + \mathsf { r } \eta _ { i o } \mathsf { \lrcorner } ) \operatorname { s g n } ( \varOmega _ { i } ) } \end{array}
+$$
+
+where $\eta _ { i 0 } = \left[ \eta _ { i 0 , 1 } , \eta _ { i 0 , 2 } , \eta _ { i 0 , 3 } \right] ^ { T } , k _ { i 0 } = \left[ k _ { i 0 , 1 } , k _ { i 0 , 2 } , k _ { i 0 , 3 } \right] ^ { T }$ ， $\eta _ { i 0 , n }$ is the smaller positive number, $k _ { i 0 , n }$ is the time-varying gain to be designed. According to (17) and (18), it can be obtained that:
+
+$$
+\dot { \Omega } _ { i } = - \left( \eta _ { i 0 , n } + k _ { i 0 , n } ( t ) \right) s g n ( \varOmega _ { i } ) - \dot { \tau } _ { i w , n } , n = 1 , 2 , 3
+$$
+
+It is worth noting that a sufficient condition for generating a sliding mode motion in finite time is that the $k _ { i 0 , n } ( t ) >$ $\left| \dot { \tau } _ { i w , n } \right|$ . To improve the utility of adaptive laws, according to Lemma 1, the gain parameters are given by the double-layer adaptive law:
+
+$$
+\dot { k } _ { i 0 , n } ( t ) = - \big [ R _ { i 0 , n } + r _ { i 0 , n } ( t ) \big ] s g n \big ( \delta _ { i 0 , n } \big ) , n = 1 , 2 , 3
+$$
+
+$$
+\begin{array} { r } { \dot { \gamma } _ { i 0 , n } ( t ) = \Big \{ \gamma _ { i 0 , n } \big | \delta _ { i 0 , n } ( t ) \big | , i f \big | \delta _ { i 0 , n } ( t ) \big | > A _ { i 0 , n } } \\ { 0 , o t h e r w i s e } \end{array}
+$$
+
+where $\varDelta _ { i 0 , n }$ and $\gamma _ { i 0 , n }$ are parameters to be designed, $R _ { i 0 , n }$ is a fixed number of normal. Obviously, the first layer of the adaptive law (20) directly determines the amplitude of the switching signal $k _ { i 0 , n }$ in (18).The variation of $k _ { i 0 , n }$ is also influenced by the adaptive parameters $\gamma _ { i 0 , n }$ of the second layer.

@@ -1,0 +1,6 @@
+u } } _ { j } ( p ) ^ { \operatorname { T } } } { { \pmb { u } } _ { j } ( p ) ^ { \operatorname { T } } { \pmb { u } } _ { j } ( p ) } \Bigr ) \pmb { u } _ { k } ( p ) \biggr )
+$$
+
+As in (6), the next waypoint of the USV is obtained by integrating the guidance vector $\overline { { { \pmb u } } } ( \ b { p } )$ .
+
+From (7), it can be seen that the modulation matrix is closely related to the repulsive response coefficient $\rho$ and tangential response coefficient $\varepsilon$ of each obstacle. Usually, the repulsive response coefficient affects the timing of USV avoidance while the tangential response coefficient affects the magnitude. In addition, the tangential direction coefficient $\theta$ affects the direction of USV avoidance. Therefore, different combinations of the abovementioned avoidance coefficients can be selected to obtain multiple paths. Therefore, these coefficients can be optimized to obtain the final USV path.

@@ -1,0 +1,20 @@
+# II. THREE-DEGREE-OF-FREEDOM MODELING OF UNDERACTUATED UNMANNED VEHICLE
+
+Unmanned craft possess six degrees of freedom, encompassing heave, sway, surge, roll, pitch, and yaw. Given the notable difference in disturbance levels, where shallow waters exhibit reduced interference compared to the open ocean, the control strategy for the USV can be simplified to focus exclusively on horizontal plane motion. This prioritizes control over the forward (surge), lateral (sway), and rotational (yaw) directions. Consequently, the complex six-degree-offreedom model is reduced to a more tractable three-degree-offreedom representation, facilitating efficient and robust control strategies tailored for shallow water environments.
+
+The ship motion parameters involved in this paper are in line with the symbol system recommended by the Association of Shipbuilding and Marine Engineers and the International Pool Conference [9].
+
+![](images/125fd8817d766a86120736cde29e4c93672d94efc147677b65c15c2918dec29f.jpg)
+
+Fig.1 Three-degree-of-freedom motion description of unmanned vehicle By leveraging the mutual transformation between the geodetic coordinate system and the hull coordinate system, the motion of the unmanned ship can be accurately represented through a three-degree-of-freedom motion equation. The resulting kinematic equations are as follows:
+
+$$
+\dot { \eta } = J ( \psi ) V = \left[ \begin{array} { c c c } { { \cos ( \psi ) } } & { { - \sin ( \psi ) } } & { { 0 } } \\ { { \sin ( \psi ) } } & { { \cos ( \psi ) } } & { { 0 } } \\ { { 0 } } & { { 0 } } & { { 1 } } \end{array} \right] \left[ \begin{array} { l } { { u } } \\ { { \nu } } \\ { { r } } \end{array} \right]
+$$
+
+In the form, posture vector matrix $\eta = \left[ x \quad y \quad \psi \right] ^ { T }$ velocity vector ma $\operatorname { t r i x } V = \left[ u \quad \nu \quad r \right] ^ { T } .$
+
+The unmanned ship model selected in this paper is the front-rear symmetry and left-right symmetry model, and the dynamic model of the unmanned vehicle can be written as follows:
+
+$$
+\begin{array} { r l } & { M \dot { V } + C ( V ) V + D ( V ) V + d = \tau } \\ & { M = \left[ \begin{array} { c c c } { m _ { 1 1 } } & { 0 } & { 0 } \\ {

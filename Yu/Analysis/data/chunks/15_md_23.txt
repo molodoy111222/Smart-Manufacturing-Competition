@@ -1,0 +1,11 @@
+860bcbe4112c76b2ead6f29efeca69b4d5b326c8285b326ffd8b911.jpg)
+Figure 6 shows that the USV's actual velocities converge to the commanded velocities set by the adaptive kinematic controller.
+Fig. 6. Control velocities
+
+Also, the estimation of the ocean currents governed by the proposed estimation law (21) are illustrated in Fig.7. Moreover, the time responses of control inputs efforts produced by the proposed controller (24) are shown in Fig. 8.
+
+![](images/e70e1a37e0c73719a4fe7f9809c62e9d210ab8d3941c4f17a5e9662bbf3894b8.jpg)
+Fig. 7. The estimation result of the ocean currents
+
+![](images/1ef05fa95ed6d9400978fff32f7d1af292ef37d5979c8a661731b40114a7dbb6.jpg)
+Fig. 8. Curves of the adaptive control input efforts.

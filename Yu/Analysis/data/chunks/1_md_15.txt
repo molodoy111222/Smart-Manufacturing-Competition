@@ -1,0 +1,5 @@
+# VI. CONCLUSION
+
+In this paper, a control strategy combining non-singular fast TSM control technique and finite-time DO method is designed for unmanned surface vehicle system with external disturbance. The proposed controller can ensure that the unmanned surface vehicle system can track the proposed target trajectory. The simulations show that the unmanned surface vehicle CS can achieve good transient performance and steady-state tracking accuracy under the joint action of the controller and the finite-time DO designed in this paper, while the tracking performance of the system will deteriorate significantly if the observer is not used. This proves the effectiveness of the proposed controller and strategy.
+
+#

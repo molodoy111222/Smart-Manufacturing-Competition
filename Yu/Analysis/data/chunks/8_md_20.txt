@@ -1,0 +1,5 @@
+# V. CONCLUSION
+
+This paper has presented a nonlinear control strategy for a quadrotor subjected to wind disturbances. The nonlinear control strategy includes a nonlinear ESO and an integral terminal sliding mode controller to deal with wind disturbances. The effectiveness of the nonlinear ESO and the integral terminal sliding mode controller is proved based on Lyapunov methods. In order to complete the surrounding control experiment, an Ackermann vehicle is selected as the ground moving target. By reasonable design and implementation of the airground experiment, the nonlinear control strategy has achieved satisfactory results for the quadrotor in surrounding control.
+
+#

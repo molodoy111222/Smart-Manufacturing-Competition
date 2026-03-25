@@ -1,0 +1,34 @@
+# 3.2 Desired Speed Design
+
+In order to facilitate the design of the controller, the desired longitudinal and lateral velocities are designed as follows:
+
+$$
+\left[ { \begin{array} { l } { u _ { d } } \\ { v _ { d } } \end{array} } \right] = \left[ { \begin{array} { l l } { \cos \psi } & { \sin \psi } \\ { - \sin \psi } & { \cos \psi } \end{array} } \right] \left[ { \begin{array} { l } { { \dot { x } } _ { d } + l _ { x } \operatorname { t a n h } ( - k _ { x } x _ { e } ) } \\ { { \dot { y } } _ { d } + l _ { y } \operatorname { t a n h } ( - k _ { y } y _ { e } ) } \end{array} } \right]
+$$
+
+where $k _ { x } , k _ { y } , l _ { x } , l _ { y }$ are design parameters greater than zero.
+
+According to the transformation of the formula (3), the following equation can be obtained:
+
+$$
+{ \left[ { \begin{array} { l } { u } \\ { v } \end{array} } \right] } = { \left[ \begin{array} { l l } { \cos \psi } & { \sin \psi } \\ { - \sin \psi } & { \cos \psi } \end{array} \right] } { \left[ { \begin{array} { l } { { \dot { x } } } \\ { { \dot { y } } } \end{array} } \right] }
+$$
+
+Then put the formula (14) and (15) into the formula (7), and get the following equation:
+
+$$
+{ \left[ { \begin{array} { l } { e _ { u } } \\ { e _ { v } } \end{array} } \right] } = \varpi \left[ { \dot { x } } _ { e } - l _ { x } \operatorname { t a n h } ( - k _ { x } x _ { e } ) \right]
+$$
+
+where
+
+$$
+{ \boldsymbol { \varpi } } = { \left[ \begin{array} { l l } { \cos \psi } & { \sin \psi } \\ { - \sin \psi } & { \cos \psi } \end{array} \right] }
+$$
+
+$| \varpi | = 1$ and $\varpi$ is a non-singular matrix.
+
+The derivative of the formula (14) with respect to time is:
+
+$$
+\begin{array} { r l } & { [ \dot { u } _ { d } ] = r [ - \sin \psi \quad \cos \psi ] [ \dot { x } _ { d } + l _ { x } \operatorname { t a n h } ( - k _ { x } x _ { e } ) ] } \\ & { [ \dot { v } _ { d } ] = r [ - \cos \psi \quad - \sin \psi ] [ \dot { y } _ { d } + l _ { y } \operatorname { t a n h } ( - k _ { y } y _ { e } ) ] } \\ & { ~ + [ \cos \psi \quad \sin \psi ] [ \ddot { x } _ { d } - l _ { x } k _ { x } \dot { x } _ { e } \operatorname { s e c h } ^ { 2 } ( - k _ { x } x _ { e } ) ] } \\ & { ~ - \sin \psi \quad \cos \psi ] [ \d

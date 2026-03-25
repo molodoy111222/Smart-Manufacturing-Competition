@@ -1,0 +1,17 @@
+splaystyle \frac { \partial \boldsymbol { J } ^ { * } } { \partial X ^ { \top } } \boldsymbol { \Delta } } \\ { = } & { - \mathbb { \Delta } ^ { \mathrm { T } } \boldsymbol { P } \hat { \boldsymbol { \Delta } } - X ^ { \top } \boldsymbol { Q } X - \boldsymbol { \tau } _ { E } ^ { * T } \boldsymbol { R } { \boldsymbol { \tau } } _ { E } ^ { * } - 2 \boldsymbol { \tau } _ { E } ^ { * T } \boldsymbol { R } G ^ { - 1 } \boldsymbol { \Delta } } \\ { \leq - X ^ { \top } \boldsymbol { Q } X - \big [ \lambda _ { \operatorname* { m i n } } ( \boldsymbol { P } ) - \lambda _ { \operatorname* { m a x } } \big ( R G ^ { - 2 } \big ) \big ] \| \mathbb { \boldsymbol { \Delta } } \| ^ { 2 } } \\ & { + \lambda _ { \operatorname* { m a x } } \big ( R G ^ { - 2 } \big ) \big ( \| \boldsymbol { \Delta } \| ^ { 2 } - \| \boldsymbol { \Delta } \| ^ { 2 } \big ) } \\ { \leq - X ^ { \top } \boldsymbol { Q } X - \big [ \lambda _ { \operatorname* { m i n } } ( \boldsymbol { P } ) - \lambda _ { \operatorname* { m a x } } \big ( R G ^ { - 2 } \big ) \big ] \| \mathbb { \boldsymbol { \Delta } } \| ^ { 2 } } \\ &  + \lambda _ { \operatorname* { m a x } } \big ( R G ^ { - 2 } \big ) \big ( 2 \| \boldsymbol { \Delta } \| + \| \boldsymbol { \Delta } - \boldsymbol { \Delta } \| \big ) \| \boldsymbol  \Delta  \end{array}
+$$
+
+$$
++ X ^ { \mathrm { T } } Q X + \tau _ { E } ^ { \mathrm { T } } R \tau _ { E } .
+$$
+
+With consideration to any admissible control action $\tau _ { E }$ , it is necessary to update $\hat { W } _ { C }$ τto minimize (28). Thus, the Bellman error $\varepsilon _ { C }$ in this paper is chosen as
+
+$$
+\begin{array} { r l r } {  { \varepsilon _ { C } = \hat { W } _ { C } ^ { \mathrm { T } } \frac { \partial S _ { C } } { \partial X ^ { \mathrm { T } } } ( F + G \tau _ { E } + \hat { \Delta } ) + \hat { \Delta } ^ { \mathrm { T } } P \hat { \Delta } + X ^ { \mathrm { T } } Q X } } \\ & { } & { + \tau _ { E } ^ { \mathrm { T } } R \tau _ { E } . } \end{array}
+$$
+
+To improve the efficiency of online learning and achieve finite-time convergence of the critic NN, this paper introduces a novel target function given by
+
+$$
+e _ { T , C } = { \frac { \kappa _ { C , 1 } } { 2 } } \varepsilo

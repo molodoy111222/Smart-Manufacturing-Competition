@@ -1,0 +1,30 @@
+# 2 Problem formulation
+
+Let $\eta = [ x , y , \psi ] ^ { T }$ denote the position of the USVs in the Earth-fixed coordinate frame $( O X _ { o } Y _ { o } )$ [14], where $( x , y )$ represents the position and $\psi \in [ 0 , 2 \pi ]$ is the yaw angle. The velocity vector $\boldsymbol { v } = [ u , v , r ] ^ { T }$ is expressed in the body-fixed frame $( A X Y )$ , where $( u , v )$ represents the linear velocity, and $r$ represents the angular velocity. Therefore, the mathematical model of the USVs can be formulated as follows.
+
+$$
+\begin{array} { c } { { \dot { \eta } = R ( \psi ) v , } } \\ { { M \dot { v } = - C ( v ) v - D ( v ) v + q ( \tau ) + \delta . } } \end{array}
+$$
+
+where $q ( \tau ) = [ q _ { 1 } ( \tau _ { 1 } ) , q _ { 2 } ( \tau _ { 2 } ) , q _ { 3 } ( \tau _ { 3 } ) ] ^ { T }$ is the quantized control input vector with ${ \boldsymbol { \tau } } = [ \tau _ { 1 } , \tau _ { 2 } , \tau _ { 3 } ] ^ { \mathrm { { T } } }$ the control input vector to be designed, ${ \boldsymbol { \delta } } ( t ) = [ \delta _ { 1 } ( t ) , \delta _ { 2 } ( t ) , \delta _ { 3 } ( t ) ] ^ { T }$ represents the external disturbances.
+
+And $R ( \psi )$ represents the rotation matrix which is defined as
+
+$$
+\begin{array} { r } { R ( \psi ) = \left[ \begin{array} { c c c } { c o s ( \psi ) } & { - s i n ( \psi ) } & { 0 } \\ { s i n ( \psi ) } & { c o s ( \psi ) } & { 0 } \\ { 0 } & { 0 } & { 1 } \end{array} \right] , } \end{array}
+$$
+
+with the property $R ^ { - 1 } ( \psi ) = R ^ { T } ( \psi )$ . Here, $M$ represents the inertia matrix, $C ( \upsilon )$ represents the antisymmetric matrix, and $D ( v )$ is the damping matrix. These matrices are defined in the context as indicated
+
+$$
+C ( v ) = \left[ \begin{array} { c c c } { { 0 } } & { { 0 } } & { { c _ { 1 3 } ( v ) } } \\ { { 0 } } & { { 0 } } & { { c _ { 2 3 } ( v ) } } \\ { { - c _ { 1 3 } ( v ) } } & { { - c _ { 2 3 } ( v ) } } & { { 0 } } \end{array} \right] ,
+$$
+
+$$
+D ( v ) = \left[ \begin{array} { c c c } { d _ { 1 1 } ( v ) } & { 0 } & { 0 } \\ { 0 } & { d _ { 2 2 } ( v ) } & { d _ { 2 3 } ( v ) } \\ { 0 } & { d _ { 3 2 } ( v ) } & { d _ { 3 3 } ( v ) } \end{array} \right] .
+$$
+
+In (4)-(5)
+
+$$
+\begin{array} {

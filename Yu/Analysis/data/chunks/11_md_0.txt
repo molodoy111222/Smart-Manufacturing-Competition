@@ -1,0 +1,38 @@
+# Research on Cooperative Containment Control Strategy of Unmanned Surface Vehicle Formation Based on Fixed Time
+
+$1 ^ { \mathrm { s t } }$ Dongdong Mu College of Marine Electrical Engineering Dalian Maritime University Dalian, China ddmu@dlmu.edu.cn
+
+$2 ^ { \mathrm { n d } }$ Tao Wu College of Marine Electrical Engineering Dalian Maritime University Dalian, China 2461968489@qq.com
+
+$3 ^ { \mathrm { r d } }$ Hao Sun
+Hebei Qinhuangdao Ecological
+Environment Monitoring Cente
+Hebei, China
+1527070377@qq.com
+$4 ^ { \mathrm { t h } }$ Hongbiao Li
+Shanghai Jiao Tong University
+Shanghai, China
+hongbiao.li@keliangtek.com
+$5 ^ { \mathrm { t h } }$ Linlong Shi
+Dalian Maritime University
+City, Country
+linlong.shi@keliangtek.com
+$6 ^ { \mathrm { t h } }$ Shengli Dong
+Shanghai Ship Transport Science
+Research Institute Co., Ltd
+City, Country
+dong.shengli@coscoshipping.com
+
+7th Yao He College of Marine Electrical Engineering Dalian Maritime University Dalian, China heyao dlmu@qq.com
+
+$8 ^ { \mathrm { t h } }$ Yunsheng Fan College of Marine Electrical Engineering Dalian Maritime University Dalian, China yunsheng@dlmu.edu.cn
+
+$9 ^ { \mathrm { t h } }$ Yongwei Lin
+Tianjin Hongtu Aviation
+Technology Group Co., Ltd
+City, Country
+linyongwei7890@dingtalk.com
+
+Abstract—This study focuses on the containment control of Unmanned surface vehicle (USV) formations, aiming to achieve real - time updates of information states between USVs through a distributed system and to ensure that each following USV maintains the predetermined formation within the area defined by the leader. The communication topology is designed to enhance the flexibility of formation shape transformation, and a fixed - time algorithm is introduced to construct the control laws, observers, and controllers to ensure system stability. In response to input saturation, an auxiliary dynamic system solution is proposed. The stability of the control strategy is proven using Lyapunov functions, and the effectiveness and rationality of the strategy are verified through simuNPS simulation.
+
+Index Terms—Unmanned surface vehicles, fixed-time, input saturation, containment control, simuNPS, formation control

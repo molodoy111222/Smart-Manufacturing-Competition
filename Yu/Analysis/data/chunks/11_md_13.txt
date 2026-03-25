@@ -1,0 +1,38 @@
+y}
+$$
+
+C. Design of the auxiliary dynamic system.
+
+It can be obtained according to(8) :
+
+$$
+\dot { \pmb v } _ { i } = \bar { \pmb f } _ { i } + \bar { M } ^ { - 1 } ( \bar { \pmb \tau } _ { i } + \bar { \pmb \tau } _ { w _ { i } } )
+$$
+
+where $\begin{array} { r c l } { \bar { \pmb { f } } _ { i } } & { = } & { [ f _ { u i } , f _ { r i } ] ^ { T } . } \end{array}$ , $\bar { M } = \mathrm { d i a g } \{ m _ { 1 1 } , m _ { 3 3 } \}$ , $\begin{array} { r l } { \bar { \tau } _ { i } } & { { } = } \end{array}$ $[ \tau _ { u i } , \tau _ { r i } ] ^ { T }$ , $\bar { \tau } _ { w i } = [ \tau _ { w u i } , \tau _ { w r i } ] ^ { T }$ .
+
+Define the speed tracking error $e _ { v i }$ of the $i$ -th following ship as:
+
+$$
+e _ { v _ { i } } = { \bar { v } } _ { i } - \alpha _ { v _ { i } } - \delta _ { i }
+$$
+
+where ${ \pmb { \sigma } } _ { i } = [ \sigma _ { u i } , \sigma _ { r i } ] ^ { T }$ is an auxiliary compensation variable introduced to solve the input saturation problem.
+
+Define the following auxiliary dynamic saturation system:
+
+$$
+\dot { \pmb { \delta } } _ { i } = - \pmb { K } _ { \delta _ { i } } \pmb { \sigma } _ { i } + \bar { \pmb { M } } ^ { - 1 } \Delta \bar { \pmb { \tau } } _ { i }
+$$
+
+where ${ K } _ { \delta _ { i } } \in { \cal R } ^ { 2 \times 2 }$ is a positive definite diagonal matrix, and $\Delta \bar { \tau } _ { i } = \bar { \tau } _ { i } - \bar { \tau } _ { c i }$ is the difference between the actual control signal and the input saturation - constrained control signal.
+
+D. Design of the auxiliary dynamic system.
+
+Derive both sides of equation (23), and we get:
+
+$$
+\begin{array} { r l } & { \dot { \pmb { e } } _ { v _ { i } } = \dot { \pmb { v } } _ { i } - \dot { \pmb { \alpha } } _ { v _ { i } } - \dot { \pmb { \delta } } _ { i } } \\ & { \qquad = \bar { \pmb { f } } _ { i } + \bar { \pmb { M } } ^ { - 1 } \bar { \pmb { \tau } } _ { w _ { i } } - \dot { \pmb { \alpha } } _ { v _ { i } } + \pmb { K } _ { \delta _ { i } } \pmb { \delta } _ { i } + \bar { \pmb { M } } ^ { - 1 } \bar { \pmb { \tau } } _ { c _ { i } } } \end{array}
+$$
+
+where ${ K } _ { \delta _ { i } } \in { \cal R } ^ { 2 \times 2 }$ are positive definite diagonal matrices.

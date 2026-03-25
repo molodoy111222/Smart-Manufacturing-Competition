@@ -1,0 +1,15 @@
+sed path-following algorithm.
+
+Note to Practitioners—This study tackles a key challenge in marine engineering: enabling the ASV to follow a curved path smoothly and energy efficiently in real ocean conditions. Most existing VF guidance methods are effective for simple
+
+Received 14 April 2025; revised 30 September 2025; accepted 18 October 2025. Date of publication 27 October 2025; date of current version 7 November 2025. This article was recommended for publication by Associate Editor D. Famularo and Editor G. Fortino upon evaluation of the reviewers’ comments. This work was supported in part by the National Natural Science Foundation of China under Grant 62421004, Grant 62473243, Grant U24A20279, and Grant 62533004; and in part by Shandong Provincial Natural Science Foundation under Grant ZR2024QF114. (Corresponding author: Yueying Wang.)
+
+Yang Wu is with the Institute of Automation, Qilu University of Technology (Shandong Academy of Sciences), Jinan 250353, China (e-mail: yang.huzi.wu@gmail.com).
+
+Hai Wang is with the School of Engineering and Energy, Murdoch University, Perth, WA 6150, Australia (e-mail: hai.Wang@murdoch.edu.au).
+
+Xudong Zhao is with the Faculty of Electronic Information and Electrical Engineering, Dalian University of Technology, Dalian 116024, China (e-mail: xudongzhao $@$ dlut.edu.cn).
+
+Yueying Wang is with the School of Computer Science and Technology, Tongji University, Shanghai 201804, China (e-mail: yueyingwang@ shu.edu.cn).
+
+paths but exhibit degraded performance for curved paths. This research proposes a smooth VF-based guidance strategy that supports general curved paths. An ADP-based control policy with guaranteed finite-time convergence is developed to reduce energy consumption and achieve long-endurance operation. An FTUO is also built to handle ocean disturbances without inducing chattering, simplifying real-world implementation. Future work will generalize the proposed control framework to multiple ASVs. Compared to single-vessel application scenarios, cooperative control of multiple ASVs introduces greater complexity, particularly in handling collision avoidance, network connectivity, and communication delays. To address these

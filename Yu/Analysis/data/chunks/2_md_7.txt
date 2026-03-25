@@ -1,0 +1,27 @@
+# 2.3 Tracking Dynamic Error
+
+Before explaining the trajectory tracking control problem studied in this paper, combined with the USV kinematics model (3) and dynamics model (4), the tracking position error is defined as follows:
+
+$$
+\begin{array} { r } { x _ { e } = x - x _ { d } } \\ { y _ { e } = y - y _ { d } } \end{array}
+$$
+
+In the formula, $x _ { d }$ and $y _ { d }$ are the expected position coordinates. By deriving the formula ( 5 ) and using the formula ( 3 ), the following dynamic tracking position error can be obtained :
+
+$$
+\left[ \dot { x } _ { e } \right] = \left[ \cos \psi \right. \left. - \sin \psi \right] \left[ u \right] - \left[ \dot { x } _ { d } \right]
+$$
+
+Similarly, define the tracking speed error as:
+
+$$
+\begin{array} { r } { e _ { u } = u - u _ { d } } \\ { e _ { v } = v - v _ { d } } \end{array}
+$$
+
+In the formula, $u _ { d }$ and $v _ { d }$ are the expected longitudinal and lateral speeds of the ship, by deriving the formula (7), and then using the formula (4), the following formula can be obtained:
+
+$$
+\begin{array} { l } { { \dot { e } _ { u } = \frac { m _ { 2 2 } } { m _ { 1 1 } } v r - \frac { { d _ { 1 1 } } } { m _ { 1 1 } } u + \frac { \tau _ { u } + \tau _ { w u } + \Delta u } { m _ { 1 1 } } - \dot { u } _ { d } } } \\ { { \dot { e } _ { v } = - \frac { m _ { 1 1 } } { m _ { 2 2 } } u r - \frac { { d _ { 2 2 } } } { m _ { 2 2 } } v + \frac { \tau _ { w v } + \Delta v } { m _ { 2 2 } } - \dot { v } _ { d } } } \end{array}
+$$
+
+The control target of this paper: for the underactuated ship mathematical model (3) and (4), Considering the uncertain part of the ship model, the saturation of the propeller of the ship and complex disturbances such as external wind, wave and current, the design trajectory tracking control laws $\tau _ { u }$ and $\tau _ { r }$ , The position of the USV can keep up with the desired time-varying trajectory within a fixed time.

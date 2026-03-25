@@ -1,0 +1,31 @@
+> 1$ , in the light of (37), we obtain
+
+$$
+\begin{array} { l } { { \dot { V } _ { e x , i } = e _ { x , i } \dot { e } _ { x , i } \le - \mu _ { 2 , i } ^ { \frac { 1 } { p _ { 2 } } } e _ { x , i } ( e _ { x , i } ) ^ { \frac { p _ { 3 } } { p _ { 2 } } } } } \\ { { \qquad = - \mu _ { 2 , i } ^ { \frac { 1 } { p _ { 2 } } } 2 ^ { \frac { p _ { 2 } + p _ { 3 } } { 2 p _ { 2 } } } ( \frac { 1 } { 2 } e _ { x , i } ^ { 2 } ) } } \\ { { \qquad = - \mu _ { 2 , i } ^ { \frac { 1 } { p _ { 2 } } } 2 ^ { \frac { p _ { 2 } + p _ { 3 } } { 2 p _ { 2 } } } V _ { e x , i } ^ { \frac { p _ { 2 } + p _ { 3 } } { 2 p _ { 2 } } } } } \end{array}
+$$
+
+Integrating (37) from $t = T _ { s , i }$ to $t = T _ { x , 1 , i }$ , we have
+
+$$
+T _ { x , 1 , i } \leq \frac { 2 p _ { 2 } } { \bar { h } _ { 1 , i } ( p _ { 3 } - p _ { 2 } ) } ( 1 - V _ { e x , i } ^ { \frac { p _ { 2 } - p _ { 3 } } { 2 p _ { 2 } } } (
+$$
+
+![](images/66048177a09f4a8235838a474d941fca9eee29dd290a20a1dd6d3177bd997cbc.jpg)
+FIGURE 1. The directed communication topology of ASVs.
+
+$$
+< \frac { 2 p _ { 2 } } { \hbar _ { 1 , i } ( p _ { 3 } - p _ { 2 } ) }
+$$
+
+where $\hbar _ { 1 , i } = \mu _ { 2 , i } ^ { \frac { 1 } { p _ { 2 } } } 2 ^ { \frac { p _ { 2 } + p _ { 3 } } { 2 p _ { 2 } } }$
+
+For $e _ { x , i } \leq 1$ , we obtain
+
+$$
+\begin{array} { l } { { \dot { V } _ { e x , i } = e _ { x , i } \dot { e } _ { x , i } \le - \mu _ { 1 , i } ^ { \frac { 1 } { p _ { 2 } } } e _ { x , i } ( e _ { x , i } ) ^ { \frac { p _ { 1 } } { p _ { 2 } } } } } \\ { { \qquad = - \mu _ { 1 , i } ^ { \frac { 1 } { p _ { 2 } } } 2 ^ { \frac { p _ { 1 } + p _ { 2 } } { 2 p _ { 2 } } } ( \frac { 1 } { 2 } e _ { x , i } ^ { 2 } ) } } \\ { { \qquad = - \mu _ { 1 , i } ^ { \frac { 1 } { p _ { 2 } } } 2 ^ { \frac { p _ { 1 } + p _ { 2 } } { 2 p _ { 2 } } } V _ { e x , i } ^ { \frac { p _ { 1 } + p _ { 2 } } { 2 p _ { 2 } } } } } \end{array}
+$$
+
+Integrating (37) from $\begin{array} { r c l } { t } & { = } & { T _ { x , 1 , i } } \end{array}$ to $\begin{array} { r l r } { t } & { { } = } & { T _ { x , i } } \end{array}$ with $V _ { e x , i } ( e _ { x , i } ( T _ { x , i } ) ) = 0$ , we have
+
+$$
+T _ { x , i } \leq \frac { 2 p _ { 2 } } { \hba

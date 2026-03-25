@@ -1,0 +1,19 @@
+c { \partial \varepsilon _ { C } } { \partial \tilde { W } _ { C } } - e _ { H J B } | \leq 1 } \\ { 0 . 5 + \frac { K _ { C , 2 } } { 2 } , } & { \mathrm { o t h e r w i s e } , } \end{array} \right. } \end{array}
+$$
+
+and
+
+$$
+\delta _ { C } = \left\{ \begin{array} { l l } { \kappa _ { C , 2 } \displaystyle \frac { \delta _ { 3 } } { 1 + \| \frac { \partial \varepsilon _ { C } } { \partial \hat { W } _ { C } } \| ^ { 2 } } , \mathrm { ~ i f ~ } | \tilde { W } _ { C } ^ { \mathrm { T } } \frac { \partial \varepsilon _ { C } } { \partial \hat { W } _ { C } } + e _ { H J B } | \leq 1 } \\ { \displaystyle \frac { \kappa _ { C , 2 } } { 2 } \frac { \delta _ { 3 } ^ { 2 } } { \left( 1 + \| \frac { \partial \varepsilon _ { C } } { \partial \hat { W } _ { C } } \| ^ { 2 } \right) ^ { 2 } } + \kappa _ { C , 2 } \frac { \delta _ { 3 } ^ { 2 } } { 1 + \| \frac { \partial \varepsilon _ { C } } { \partial \hat { W } _ { C } } \| ^ { 2 } } , \mathrm { ~ o t h e r } } \end{array} \right.
+$$
+
+From (51), it can be seen that the Lyapunov function $0 . 5 \tilde { W } _ { C } ^ { \mathrm { T } } \tilde { W } _ { C }$ , together with appropriate control parameters, can .prove the boundedness of $\bar { \hat { W } } _ { C }$ . This, combined with Assumption 2, further indicates that $0 . 5 R ^ { - 1 } G \partial S _ { c } ^ { \mathrm { T } } / \partial X \tilde { W } _ { C } + e _ { N , C , A }$ is a bounded vector. By letting $0 . 5 R ^ { - 1 } G \partial S _ { C } ^ { \bar { \mathrm { T } } } / \partial X \tilde { W } _ { C } + e _ { N , C , A } =$ $e _ { \tilde { W } , C , A }$ . ∂ /∂ , ,and following the same procedure to get (51), we get
+
+$$
+\begin{array} { r } { \dot { V } _ { D } \leq \ - { X ^ { \mathrm { T } } } \sigma _ { X } { X } - \sigma _ { \hat { { \Delta } } } \| \hat { { \Delta } } \| ^ { 2 } - \tilde { W } _ { C } ^ { \mathrm { T } } \sigma _ { \tilde { W } _ { C } , C } \tilde { W } _ { C } } \\ { - \operatorname { t r } \left\{ \tilde { W } _ { A } ^ { \mathrm { T } } \sigma _ { \tilde { W } _ { A } , A } \tilde { W } _ { A } \right\} + \delta _ { 5 } + \delta _ { C } + \delta _ { A } , } \end{array}
+$$
+
+where
+
+$$
+\begin{array} { r l r } {  { \sigma _ { \tilde { W

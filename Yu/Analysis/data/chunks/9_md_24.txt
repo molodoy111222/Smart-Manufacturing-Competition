@@ -1,0 +1,14 @@
+\left| e _ { 1 , i } \right| ^ { p _ { 3 } - 1 } ) \pmb { e } _ { 2 , i } ] } \end{array}
+$$
+
+Substituting (30) into (32), we obtain
+
+$$
+\begin{array}{c} \begin{array} { l } { { \displaystyle \dot { V } _ { i } = s _ { i } ^ { \operatorname { T } } \left\{ p _ { 2 } \mathrm { d i a g } ( \big | { e } _ { 2 , i } \big | ^ { p _ { 2 } - 1 } ) ( \frac { 1 } { p _ { 2 } } [ - \mu _ { 3 , i } \mathrm { s i g } ^ { p } ( s _ { i } ) \right.} \qquad } \\ { { \qquad - \mu _ { 4 , i } \mathrm { s i g } ^ { q } ( s _ { i } ) - \mu _ { 1 , i } p _ { 1 } \mathrm { d i a g } ( \big | { e } _ { 1 , i } \big | ^ { p _ { 1 } - 1 } ) \mathrm { s i g } ^ { 2 - p _ { 2 } } ( { e } _ { 2 , i } ) } } \\ { { \qquad - \mu _ { 2 , i } p _ { 3 } \mathrm { d i a g } ( \big | { e } _ { 1 , i } \big | ^ { p _ { 3 } - 1 } ) \mathrm { s i g } ^ { 2 - p _ { 2 } } ( { e } _ { 2 , i } ) ] + \tilde { V } _ { i } ) + } } \end{array}    \end{array}
+$$
+
+$$
+\begin{array} { r l r } & { \mu _ { 1 , i } p _ { 1 } \mathrm { d i a g } ( | e _ { 1 , i } | ^ { p _ { 1 } - 1 } ) e _ { 2 , i } + \mu _ { 2 , i } p _ { 3 } \mathrm { d i a g } ( | e _ { 1 , i } | ^ { p _ { 3 } - 1 } ) e _ { 2 , i } \Big \} } \\ & { = s _ { i } ^ { \top } \left\{ - \mu _ { 3 , i } \mathrm { d i a g } ( | e _ { 2 , i } | ^ { p _ { 2 } - 1 } ) \mathrm { s i g } ^ { p } ( s _ { i } ) - \right. } \\ & { \left. \mu _ { 4 , i } \mathrm { d i a g } ( | e _ { 2 , i } | ^ { p _ { 2 } - 1 } ) \mathrm { s i g } ^ { q } ( s _ { i } ) + p _ { 2 } \mathrm { d i a g } ( | e _ { 2 , i } | ^ { p _ { 2 } - 1 } ) \tilde { F } _ { i } \right\} } \\ & { \leq - \lambda _ { \operatorname* { m i n } } ( \underline { { \mu } } _ { 3 , i } ) s _ { i } ^ { \top } \mathrm { s i g } ^ { p } ( s _ { i } ) - \lambda _ { \operatorname* { m i n } } ( \underline { { \mu } } _ { 4 , i } ) s _ { i } ^ { \top } \mathrm { s i g } ^ { q } ( s _ { i } ) + } \\ & { p _ { 2 } s _ { i } ^ { \top } \mathrm { d i a g } ( | e _ { 2 , i } | ^ { p _ { 2 } - 1 } ) \tilde { F } _ { i } } & { ( 3 } \end{array}
+$$
+
+where µ3,i $\begin{array} { r l r } { \underline { { \pmb { \mu } } } _ { 3 , i } } & { { } = } & { \mu _ { 3 , i } \mathrm { d i a g } ( \left. \begin{array} { l } {

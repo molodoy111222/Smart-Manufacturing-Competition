@@ -1,0 +1,7 @@
+thin a finite time frame. According to formula (8):
+
+$$
+\dot { e } = - K _ { o 1 } S _ { g } \left. e \right. ^ { \alpha _ { 1 d } } - K _ { o 2 } S _ { g } \left. e \right. ^ { \alpha _ { 2 d } }
+$$
+
+According to Lemma 1, when $e = 0$ , the equilibrium point of equation (13) is stable in finite time.

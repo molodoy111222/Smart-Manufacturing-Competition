@@ -1,0 +1,19 @@
+# B. Non-singular fast TSM control
+
+The parameter of the non-singular fast TSM controller is consistent with Simulation A, and the finite-time DO is not applied.
+
+Fig.4–Fig.5 are the simulation results. Comparing the Fig.4 with the Fig.1, it shows that there exists error in trajectory tracking of unmanned surface vehicle without compensation mechanism. Comparing the Fig.5 with the Fig.2, it is clear that the tracking performance of the CS is poor without the disturbance observer. Even if the target trajectory is tracked for a short time, it will be separated after a period of time.
+
+A more serious situation appears in the tracking of direction angle. If the perturbation observer designed in this paper is not used, the error of the USV will be quite huge, and it can almost be regarded as unable to complete the tracking task.
+
+![](images/a96ece22c0012dcccc943f707b5c39eceb91d50fd6526ca8047698659d35fd1c.jpg)
+Fig. 4. The error of the trajectory without disturbance observer.
+
+![](images/3ea74e540ad997a52f01da245f49a50533c6e9006e34c56ca7c86c751fdb889f.jpg)
+(a) Trajectory tracking of $X$ axis without disturbance observer
+
+![](images/e8988419d37ce186a9fa33d49d30596035b23b2a4a1577daf26242aa75b735c0.jpg)
+(b) Trajectory tracking of $Y$ axis without disturbance observer
+
+![](images/508210347d6e86a40a9384bf1c8ea39b61d7c50fe9491188a75dc63ecd26f759.jpg)
+Fig. 5. Trajectory tracking of the USV without disturbance observer.

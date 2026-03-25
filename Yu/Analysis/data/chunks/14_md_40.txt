@@ -1,0 +1,22 @@
+# B. Performance Analysis
+
+Next, we will demonstrate that the critic NN training policy $\dot { \hat { W } } _ { C }$ and the actor NN training policy ${ \dot { \hat { W } } } _ { A }$ successfully realize the finite-time convergence of $\hat { \tau } _ { E }$ to $\tau _ { E } ^ { * }$ with a small bound.
+
+Let $\tilde { W } _ { C , \iota }$ be the $\imath$ τ-th element of $\tilde { W } _ { C }$ τ. Differentiating $\dot { \tilde { W } } _ { C , \iota }$ with ,respect to $\tilde { W } _ { C , \iota }$ ıby using (34) leads to
+
+$$
+\begin{array} { r l r } {  { \frac { \partial \dot { \tilde { W } } _ { C , \iota } } { \partial \tilde { W } _ { C , \iota } } = - \frac { ( \frac { \partial \varepsilon _ { C } } { \partial \tilde { W } _ { C } } ) _ { \iota } ^ { 2 } } { 1 + \| \frac { \partial \varepsilon _ { C } } { \partial \tilde { W } _ { C } } \| ^ { 2 } } } } \\ & { } & { \times ( \kappa _ { C , 1 } + \frac { \kappa _ { C , 2 } } { | \tilde { W } _ { C } ^ { \mathrm { T } } \frac { \partial \varepsilon _ { C } } { \partial \tilde { W } _ { C } } - e _ { H J B } | ^ { 1 - \ell _ { C } } } ) . } \end{array}
+$$
+
+According to Theorem 1, it is easily to see that $\partial \varepsilon _ { C } / \partial { \hat { W } } _ { C }$ is a bounded term. This, together with (61), $1 - \ell _ { C } > 0$ /∂, and the fact that $e _ { H J B }$ \` >can be arbitrarily small, further shows
+
+$$
+{ \frac { \partial \dot { \tilde { W } } _ { C , i } } { \partial \tilde { W } _ { C , \iota } } }  \infty \ \mathrm { w h e n } \ \tilde { W } _ { C , \iota }  0 .
+$$
+
+(62) suggests that the origin $\tilde { W } _ { C } = 0$ acts as an attractor with infinite stability, and the closer $\tilde { W } _ { C }$ to such an attractor, the quicker it converges to $\tilde { W } _ { C } = 0$ . Thus, the time required for a solution starting from the initial condition $\tilde { W } _ { C } ( 0 )$ to reach a small enough residual set around this attractor is finite.
+
+Define $\bar { \tilde { W } } _ { A , \iota , \jmath }$ as the element in the $\imath$ -th row and $J ^ { \cdot }$ -th column ,ıof the matrix ${ \tilde { W } } _ { A }$ ı. For the actor NN, we have
+
+$$
+\begin{array} { r l } & { \frac { \parti

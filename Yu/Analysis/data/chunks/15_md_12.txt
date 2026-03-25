@@ -1,0 +1,19 @@
+# B. Position-Tracking Error Dynamics
+
+The position tracking errors can be defined in the fixed terrestrial reference as follows:
+
+$$
+e _ { \eta } = \eta _ { d } - \eta = { \left[ e _ { x } \atop e _ { y } \right] } = { \left[ \begin{array} { l } { x _ { d } - x } \\ { y _ { d } - y } \\ { \psi _ { d } - \psi } \end{array} \right] }
+$$
+
+The equivalent tracking error is given as follows:
+
+$$
+\eta _ { e } = { \left[ \begin{array} { l } { x _ { e } } \\ { y _ { e } } \\ { \psi _ { e } } \end{array} \right] } = { \left[ \begin{array} { l l l } { \cos \psi } & { \sin \psi } & { 0 } \\ { - \sin \psi } & { \cos \psi } & { 0 } \\ { 0 } & { 0 } & { 1 } \end{array} \right] } { \left[ \begin{array} { l } { e _ { x } } \\ { e _ { y } } \\ { e _ { \psi } } \end{array} \right] } = R ^ { T } ( \psi ) ~ e _ { \eta }
+$$
+
+From Equation (4) and Equation (5), the time derivatives of the equivalent tracking error $\dot { \eta } _ { e }$ can be expressed as follows:
+
+$$
+\left\{ \begin{array} { l l } { \dot { x } _ { e } = r y _ { e } + u _ { d } \cos \psi _ { e } - \nu _ { d } \sin \psi _ { e } - u - \nu _ { c x } \cos \psi - \nu _ { c y } \sin \psi } \\ { \dot { y } _ { e } = - r x _ { e } + u _ { d } \sin \psi _ { e } + \nu _ { d } \cos \psi _ { e } - \nu + \nu _ { c x } \sin \psi - \nu _ { c y } \cos \psi } \\ { \dot { \psi } _ { e } = r _ { d } - r } \end{array} \right.
+$$

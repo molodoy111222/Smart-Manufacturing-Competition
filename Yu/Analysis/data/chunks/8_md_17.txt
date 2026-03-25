@@ -1,0 +1,24 @@
+_ { 2 } \lambda _ { 2 } } | e _ { 2 a } | ^ { 1 - \lambda _ { 2 } } e _ { 1 a } - k _ { 4 } \mathrm { s i g n } ( s _ { a } ) } } \\ { { - k _ { 5 } s _ { a } + \ddot { x } _ { r a } } } \end{array}
+$$
+
+Theorem 1. Consider the tracking error system with the integral terminal sliding mode controller (39). If there exist $k _ { 2 } > 0 , k _ { 4 } > 0$ and $k _ { 5 } > 0$ , then the tracking error system (35) converges to zero.
+
+Proof. The Lyapunov function is given as
+
+$$
+V _ { 2 } = \frac { 1 } { 2 } s _ { a } ^ { 2 }
+$$
+
+the derivation of the Lyapunov function (40) yields to
+
+$$
+\begin{array} { c } { { \dot { V } _ { 2 } ( s _ { a } ) = k _ { 2 } \lambda _ { 2 } | e _ { 2 a } | ^ { \lambda _ { 2 } - 1 } ( h - z _ { 2 } ) s _ { a } - k _ { 2 } \lambda _ { 2 } | e _ { 2 a } | ^ { \lambda _ { 2 } - 1 } k _ { 5 } s _ { a } ^ { 2 } } } \\ { { - k _ { 2 } \lambda _ { 2 } | e _ { 2 a } | ^ { \lambda _ { 2 } - 1 } k _ { 4 } | s _ { a } | } } \end{array}
+$$
+
+the Lyapunov function (41) is rewritten as
+
+$$
+\begin{array} { r } { \dot { V } _ { 2 } ( s _ { a } ) \leq - k _ { 2 } \lambda _ { 2 } | e _ { 2 a } | ^ { \lambda _ { 2 } - 1 } k _ { 4 } | s _ { a } | - k _ { 2 } \lambda _ { 2 } | e _ { 2 a } | ^ { \lambda _ { 2 } - 1 } k _ { 5 } s _ { a } ^ { 2 } \leq 0 } \end{array}
+$$
+
+which implies that $\dot { V } _ { 2 }$ is negative definite, this completes the proof.

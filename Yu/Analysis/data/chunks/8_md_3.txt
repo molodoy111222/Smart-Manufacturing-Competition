@@ -1,0 +1,13 @@
+ta } _ { g } ] ^ { T }$ denotes the generalized velocity vector in the global coordinate system. The coordinate transformation matrix is obtained as
+
+$$
+\left[ \begin{array} { c } { \dot { X } _ { g } } \\ { \dot { Y } _ { g } } \\ { \dot { \theta } _ { g } } \end{array} \right] = \left[ \begin{array} { c c c } { \cos ( \theta ) } & { - \sin ( \theta ) } & { 0 } \\ { \sin ( \theta ) } & { \cos ( \theta ) } & { 0 } \\ { 0 } & { 0 } & { 1 } \end{array} \right] \left[ \begin{array} { c } { v _ { x g } } \\ { v _ { y g } } \\ { \omega _ { z g } } \end{array} \right]
+$$
+
+Let $\omega _ { l }$ and $\omega _ { r }$ represent the speeds of the left and right wheels, respectively. The instantaneous centers of rotation (ICRs) for the left tire, right tire, and the car body are denoted as $I C R _ { l }$ , $I C R _ { r }$ , and $I C R _ { G }$ , respectively. These three rotation centers lie on a line perpendicular to the $\mathbf { X }$ -axis, with coordinates $( x _ { l } , y _ { l } ) , ( x _ { r } , y _ { r } )$ , and $( x _ { g } , y _ { g } )$ in the vehicle coordinate system. It is obtained that
+
+$$
+\left[ \begin{array} { l } { v _ { x g } } \\ { v _ { y g } } \\ { \omega _ { z g } } \end{array} \right] = \left[ \begin{array} { l l } { \frac { - y _ { r } } { y _ { l } - y _ { r } } } & { \frac { y _ { r } } { y _ { l } - y _ { r } } } \\ { \frac { x _ { G } } { y _ { l } - y _ { r } } } & { \frac { - x _ { G } } { y _ { l } - y _ { r } } } \\ { \frac { - 1 } { y _ { l } - y _ { r } } } & { \frac { 1 } { y _ { l } - y _ { r } } } \end{array} \right] \left[ \begin{array} { l } { \omega _ { l } r } \\ { \omega _ { r } r } \end{array} \right]
+$$
+
+where $\begin{array} { r } { y _ { l } = \frac { v _ { x } - \omega _ { l } r } { \omega _ { z } } } \end{array}$ , $\begin{array} { r } { y _ { r } = \frac { v _ { x } - \omega _ { r } r } { \omega _ { z } } } \end{array}$ and $\begin{array} { r } { x _ { G } = x _ { l } = x _ { r } = - \frac { v _ { y } } { \omega _ { Z } } } \end{array}$ , $\omega _ { z }$ represents the angular velocity of the rotation centers. The UGV is a symmetric model about the $\mathbf { X }$ -axes and y-axes, the instantaneous centers (2) can be simp

@@ -1,0 +1,3 @@
+# 2.2 Lemmas and Assumptions
+
+Lemma $\mathbf { 1 } ^ { [ 9 ] }$ . Consider a nonlinear system ${ \dot { x } } ( t ) = f ( x ( t ) ) ~ .$ If there exists a continuously differentiable function $V ( x )$ andsatisfies $\dot { V } ( \xi ) \leq - k _ { 1 } V ^ { \alpha } ( \xi ) - k _ { 2 } V ^ { \beta } ( \xi ) + \mathcal { G }$ for some $k _ { 1 } > 0$ ， $k _ { 2 } > 0$ ， $0 < \alpha < 1$ ， $\beta > 1$ ， $\mathcal { S } > 0$ , it is proven to be globally asymptotically stable with a finite upper bound on the convergence time $T \leq \frac { 1 } { k _ { 1 } \beta ( 1 - \alpha ) } + \frac { 1 } { k _ { 2 } \alpha ( \beta - 1 ) }$

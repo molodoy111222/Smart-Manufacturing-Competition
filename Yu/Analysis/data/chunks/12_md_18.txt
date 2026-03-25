@@ -1,0 +1,5 @@
+# 4 Conclusion
+
+In this paper, to comprehensively account for the factors affecting USV motion, wind interference was incorporated into the inputs of the USV motion model, followed by modeling and prediction. Addressing the issue that GPR's prediction accuracy in non-parametric motion modeling of USVs can be significantly reduced due to improper hyperparameter settings, a Grey Wolf Optimizer (GWO) was proposed to autonomously optimize the Gaussian hyperparameters for USV motion modeling and prediction. Simulations were conducted using real sea trial data from the "Jiuhang 750." The results show that the prediction accuracy of GWO-GPR significantly improves over GPR, providing a more accurate data foundation for speed information, which is crucial for USV path planning and collision avoidance. In the future, incorporating sea wave and wind data are performed to acquire more accurate motion modeling and prediction of USVs under different sea conditions.
+
+#

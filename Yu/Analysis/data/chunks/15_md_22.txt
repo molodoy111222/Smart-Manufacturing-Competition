@@ -1,0 +1,37 @@
+e, Cyber Ship II [20]. The simulation aims to track a specific desired trajectory, defined as follows:
+
+$$
+\eta _ { d } = \left[ 0 . 5 . \left[ ( 2 0 + \cos ( \frac { 3 6 } { 5 0 } t ) ) . ( \cos ( \frac { 6 } { 5 0 } t ) ) \right] \right]
+$$
+
+The initial location of the marine vehicle is set to: $\eta ( 0 ) = \left[ 1 0 \ m \quad 0 \ m \quad \pi / 3 \ r d \right] ^ { T } .$
+
+The disturbance vector is selected similar to [22]:
+
+$$
+d ( t ) = \left[ 1 + 0 . 1 \sin ( 0 . 2 t ) + 0 . 3 \sin ( 0 . 4 t ) + 0 . 3 \cos ( 0 . 2 t ) \right]
+$$
+
+The USV is subjected to unknown time varying ocean currents are given as:
+
+$$
+\nu _ { c } ( t ) = \left[ 1 . 5 \sin ( 0 . 4 t ) 1 . 5 \cos ( 0 . 4 t ) 0 \right] ^ { T }
+$$
+
+The proposed adaptive controller uses control gains set to : $\mathbf { k } _ { 1 } = \mathbf { k } _ { 2 } = \mathbf { k } _ { 3 } = 1 0$ ; ${ \bf k } _ { \mathrm { c x } } { = } { \bf k } _ { \mathrm { c y } } { = } 1 5$ ; ${ \mathrm { K } } { = } 3 0 0$ ; $\Gamma = \ 5 0 0 . \ I _ { 9 \times 9 }$ and $k _ { d } = ~ 3 0 0 . ~ I _ { 3 \times 1 }$ . The simulation runs for 118 seconds to evaluate the controller's performance, with tracking performance and control inputs shown in Figures 3 through 8.
+
+![](images/1a06aa5112adcd5408ef74ef58f31686b49b77c07bf39d299ba64d4073063ccc.jpg)
+Figures 3, 4, and 5 illustrate the USV's trajectory tracking control, time responses, and tracking errors, respectively. These figures demonstrate that the designed controller enables the USV to follow the desired trajectory with high precision.
+
+![](images/794aff61aecbad7a6028462432c37704fba398a2eb17814d86acebbf3567fe91.jpg)
+Fig.3. Position tracking of the Fully- actuated USV
+Fig. 4. Temporal variation of the trajectories.the USV
+
+![](images/4f9b8d2206b070c8524000987df193cac40051d924f257093f509e47ec417411.jpg)
+Fig.5. The posture tracking errors of the fully-actuated USV
+
+![](images/a8ab1badf860bcbe4112c76b2ead6f29efeca69b4d5b326c8285b326ffd8b911.jpg)
+Figure 6 shows that the USV's actual velocities converge to the commanded velocities set by the adaptive kinematic controller.
+Fig. 6. Control velocities
+
+Also, the estimation of the ocean currents governed by the proposed estimation law (

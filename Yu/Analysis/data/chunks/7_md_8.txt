@@ -1,0 +1,43 @@
+# Lemma $2 ^ { [ 6 ] }$ Consider the following scalar system:
+
+$$
+{ \dot { x } } = - { \frac { m c } { n a } } \bigg ( { \frac { 1 } { b } } x ^ { \frac { m - n } { m } } + b x ^ { \frac { m + n } { m } } \bigg )
+$$
+
+where, $a , \ b , \ c$ is positive constant, $n > 0$ is even, $m > n$ is odd. Then, the equilibrium point of the above scalar system is finite time stable and the convergence time is
+
+$$
+T _ { f } = \frac { a } { c } \tan ^ { - 1 } \left( b x ^ { \frac { n } { m } } ( 0 ) \right) < \frac { a \pi } { 2 c }
+$$
+
+The first major work of this section is given next, which is the design of a disturbance observer to estimate the composite disturbance $\tau _ { i w }$ of the system. Firstly, the following auxiliary error vector is introduced:
+
+$$
+e _ { i 0 } = z _ { i } - v _ { i }
+$$
+
+where, $\mathbf { z } _ { \mathrm { i } } = [ z _ { i 1 } , z _ { 2 i } , z _ { 3 i } ] ^ { T }$ is an auxiliary variable the specific dynamics are designed as follows:
+
+$$
+\begin{array} { c } { { M _ { i } \dot { z } _ { i } = - D _ { i } v _ { i } - C _ { i } v _ { i } + \tau _ { i s } } } \\ { { - { \displaystyle \frac { m c } { n a b } } M e _ { i 0 } ^ { \frac { m - n } { m } } - { \displaystyle \frac { m c b } { n a } } M _ { i } e _ { i 0 } ^ { \frac { m + n } { m } } + v _ { i z } } } \end{array}
+$$
+
+where $a , \ b , \ c$ is a positive definite design parameter, $n > 0$ is even, $m > n$ is $\mathrm { o d d } , v _ { i z } = \left[ v _ { i z , 1 } , v _ { i z , 2 } , v _ { i z , 3 } \right] ^ { T }$ is the variable to be designed. Combining (1) and (10) is given as:
+
+$$
+M _ { i } \dot { e } _ { i 0 } = - \frac { m c } { n a b } M _ { i } e _ { i 0 } ^ { \frac { m - n } { m } } - \frac { m c b } { n a } M _ { i } e _ { i 0 } ^ { \frac { m + n } { m } } + v _ { i z } - \tau _ { i w }
+$$
+
+Define sliding mode variable:
+
+$$
+\varOmega _ { i } = M _ { i } \dot { e } _ { i 0 } + \frac { m c } { n a b } M _ { i } e _ { i 0 } ^ { \frac { m - n } { m } } + \frac { m c b } { n a } M _ { i } e _ { i 0 } ^ { \frac { m + n } { m } }
+$$
+
+The derivation of this is given as:
+
+$$
+\dot { \varOmega } _ { i } = \dot { v } _ { i z } - \dot { \tau } _ { i w }
+$$
+
+Therefore $\dot { v } _ { i z

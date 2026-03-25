@@ -1,0 +1,11 @@
+i } \in R$ , $i = 1 , \cdots , n$ , and $a _ { i } \in ( 0 , 1 )$ , the following inequality holds [11]:
+
+$$
+\left( \sum _ { i = 1 } ^ { n } | x _ { i } | \right) ^ { a _ { 1 } } \leq \sum _ { i = 1 } ^ { n } | x _ { i } | ^ { a _ { 1 } }
+$$
+
+Lemma $^ { 4 }$ : For $x _ { i } \in R _ { + }$ , $i = 1 , \cdots , n$ , and $a _ { 2 } \in ( 1 , \infty )$ the following inequality holds [12]:
+
+$$
+\left( \sum _ { i = 1 } ^ { n } x _ { i } \right) ^ { a _ { 2 } } \leq n ^ { a _ { 2 } - 1 } \sum _ { i = 1 } ^ { n } x _ { i } ^ { a _ { 2 } }
+$$

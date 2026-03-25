@@ -1,0 +1,3 @@
+# 6Simulation Results
+
+To validate the effectiveness of the proposed method, simulation experiments are conducted based ona cooperative system consisting of three underactuated USVs in this section. The parameters of each USV used in the simulation are the same as those of the Cybership II developed in [11].

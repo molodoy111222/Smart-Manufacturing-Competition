@@ -1,0 +1,13 @@
+artheta } _ { \iota } | > 1$ , $\operatorname { t a n h } ( 1 ) < | \operatorname { t a n h } ( \tilde { \vartheta } _ { \iota } ) |$ holds. Notice ϑı >from (12) that the evolution of $\hat { \vartheta } _ { \iota }$ < ϑıcan be rewritten as $\dot { \hat { \vartheta } } _ { \iota } =$ $\dot { \vartheta } _ { \iota } + \kappa _ { \iota , O , 2 } | \tilde { \vartheta } _ { \iota } | ^ { \ell _ { \iota , O } } | \operatorname { t a n h } ( \tilde { \vartheta } _ { \iota } ) | \mathrm { s i g n } ( \tilde { \vartheta } _ { \iota } )$ ϑı ϑı. Then, choose the Lyapunov ϑı κı, ,function $V _ { \iota , { \cal O } } = 1 / 2 \tilde { \vartheta } _ { \iota } ^ { 2 }$ ϑı ϑı. Its time-derivative satisfies
+
+$$
+\begin{array} { r l } & { \dot { V } _ { \iota , O } = - \kappa _ { \iota , O , 2 } | \tilde { \vartheta } _ { \iota } | ^ { \ell _ { \iota , O } + 1 } | \operatorname { t a n h } ( \tilde { \vartheta } _ { \iota } ) | } \\ & { \qquad \leq - \kappa _ { \iota , O , 2 } \operatorname { t a n h } ( 1 ) ( \tilde { \vartheta } _ { \iota } ^ { 2 } ) ^ { ( \ell _ { \iota , O } + 1 ) / 2 } } \\ & { \qquad = - \sqrt { 2 } \kappa _ { \iota , O , 2 } \operatorname { t a n h } ( 1 ) ( V _ { \iota , O } ) ^ { ( \ell _ { \iota , O } + 1 ) / 2 } } \end{array}
+$$
+
+Based on finite-time stability theory, the time $T _ { O , 1 }$ of $\tilde { \vartheta } _ { \iota }$ converging to $| \tilde { \vartheta } _ { \iota } | < 1$ , ϑı is finite-time and satisfies the upper bound
+
+$$
+T _ { O , 1 } \leq \frac { \sqrt { 2 } \left[ V ( 0 ) \right] ^ { \frac { 1 - \ell _ { \iota , O } } { 2 } } } { \kappa _ { \iota , O , 2 } ( 1 - \ell _ { \iota , O } ) \operatorname { t a n h } ( 1 ) } .
+$$
+
+Step 2. When $0 < | \tilde { \vartheta } _ { \iota } | \leq 1$ , $| \tilde { \vartheta } _ { \iota } | - | \operatorname { t a n h } ( \tilde { \vartheta } _ { \iota } ) | < 1$ holds and when $1 < \ell _ { \iota , O } + 1 < 2$ <, $| \tilde { \vartheta } _ { \iota } | ^ { \ell _ { \iota , o } + 1 } / ( \ell _ { \iota , O } + 1 ) > | \tilde { \vartheta } _ { \iota } | - ( \ell _ { \iota , O } ) / ( \ell _ { \iota , O } + 1 )$ < \`ı, <holds. In this case, $\dot { V } _ { \iota , O }$ ϑımeets $\dot { V } _ { \iota , O

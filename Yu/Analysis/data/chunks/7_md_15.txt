@@ -1,0 +1,19 @@
+# Step 2
+
+Define the velocity error vector as :
+
+$$
+\mathbf { z } _ { \mathrm { i } 2 } = v _ { i } - \dot { \bar { \alpha } } _ { i 1 } - \xi _ { i 2 }
+$$
+
+Derivation of the above equation gives
+
+$$
+\begin{array} { r } { M _ { i } \dot { z } _ { i 2 } = - C _ { i } ( \nu _ { i } ) \nu _ { i } - D _ { i } ( \nu _ { i } ) \nu _ { i } + \tau _ { i d } } \\ { + \tau _ { i w } - M _ { i } ( \dot { \alpha } _ { i 1 } - L _ { i 2 } \xi _ { i 2 } ) \quad } \end{array}
+$$
+
+Let $s _ { i 2 } = z _ { i 2 }$ and design the following control law for the USVs formation controller:
+
+$$
+\begin{array} { r } { \tau _ { i c } = - K _ { i 2 } s _ { i 2 } + C _ { i } ( \nu _ { i } ) \nu _ { i } + D _ { i } ( \nu _ { i } ) \nu _ { i } \qquad } \\ { + M _ { i } ( \dot { \alpha } _ { i d } - L _ { i 2 } \xi _ { i 2 } ) - \hat { \tau } _ { i w } - a _ { i d } R ^ { T } ( \psi ) s _ { i 1 } } \end{array}
+$$

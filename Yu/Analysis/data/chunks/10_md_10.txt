@@ -1,0 +1,34 @@
+s as follows:
+
+$$
+\begin{array} { l } { { \tau _ { s a } = M _ { a } J ^ { - 1 } ( \psi _ { a } ) \left( \displaystyle \frac { - 2 k _ { 1 a } } { 1 + e _ { a } ^ { - c _ { 1 a } ( | s _ { a } | - 1 ) } } | s _ { a } | ^ { \lambda _ { 1 a } } \mathrm { s i g n } ( s _ { a } ) \right. } } \\ { { \displaystyle \qquad + \left. \frac { - 2 k _ { 2 a } e _ { a } ^ { - c _ { 2 a } ( | s _ { a } | - 1 ) } } { 1 + e _ { a } ^ { - c _ { 2 a } ( | s _ { a } | - 1 ) } } | s _ { a } | ^ { \lambda _ { 2 a } } \mathrm { s i g n } ( s _ { a } ) \right) } } \end{array}
+$$
+
+where $k _ { 1 a } > 0$ , $k _ { 2 a } > 0$ , $c _ { 1 a } > 0$ and $c _ { 2 a } > 0$ . Meanwhile, $\lambda _ { 1 a } > 1$ and $0 < \lambda _ { 2 a } < 1$ .
+
+Finally, the necessary control input $\tau _ { a }$ for the system is derived by combining the $\hat { d } _ { a }$ obtained from the observer in (9), the equivalent control input $\tau _ { e q a }$ from (18), and the switching control input $\tau _ { s a }$ from (20). The expression for $\tau _ { a }$ is as follows:
+
+$$
+\tau _ { a } = \tau _ { e q a } + \tau _ { s a } - \hat { d } _ { a } .
+$$
+
+Theorem $I$ : Consider the USV-AUV hybrid system, the tracking error $e _ { u }$ defined in (5) achieves finite-time convergence to zero via the control law $\tau _ { u }$ in (17).
+
+Proof : Because the control inputs and systems of the USV and AUV are similar, only the proof for the USV is provided below, and the proof for the AUV is omitted.
+
+Define the Lyapunov function $\begin{array} { r } { V = \frac { 1 } { 2 } s _ { u } ^ { T } s _ { u } } \end{array}$ and the derivative of $V$ as:
+
+$$
+\dot { V } = s _ { u } ^ { T } \dot { s } _ { u } = s _ { u 1 } \dot { s } _ { u 1 } + s _ { u 2 } \dot { s } _ { u 2 } + s _ { u 3 } \dot { s } _ { u 3 } .
+$$
+
+Differentiating of (1), $\dot { \eta _ { u } }$ can be obtained:
+
+$$
+\ddot { \eta } _ { u } = \dot { J } \left( \psi _ { u } \right) \nu _ { u } + J \left( \psi _ { u } \right) \dot { \nu } _ { u } .
+$$
+
+Substituting (2) into (23) yields:
+
+$$
+\begin{array} { r l } & { \ddot { \eta } _ { u } = \dot { J } ( \psi _ { u } ) \nu _ { u } + J ( \psi _ { u } ) M _ { u } ^ { - 1 } \Big ( \tau _ { u } + d _ { u } } \\ & { \qqua

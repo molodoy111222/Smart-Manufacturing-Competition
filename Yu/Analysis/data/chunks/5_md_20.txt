@@ -1,0 +1,7 @@
+# 4.1 Description of two case studies
+
+Case Study 1 simulates UED using a first-order Markov process $\dot { \omega } = - T _ { c } ^ { - 1 } \omega + R n$ . Meanwhile, introducing fluctuation factors into the simulation environment will significantly enhance the effectiveness and persuasiveness of the simulation. In Case Study 2, we use the Torsethaugen bimodal spectrum to simulate ocean waves, as illustrated in
+
+![](images/cb1eb7e9f06643a344949e05640c258b6a83aa267643b5c022932fd3a1427388.jpg)
+
+Fig. 1: Wavefront simulation curves

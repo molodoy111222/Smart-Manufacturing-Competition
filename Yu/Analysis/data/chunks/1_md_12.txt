@@ -1,0 +1,22 @@
+# A. Non-singular fast TSM control based on finite-time DO
+
+The physical parameters are set as $m _ { 1 1 } = m _ { 1 2 } = 2 0 0 0 k g$ , $m _ { 3 3 } = 3 2 0 0 k g \cdot m$ , $D _ { 1 1 } \ = \ D _ { 2 2 } \ = \ 1 0 0 N \cdot s / m$ , $D _ { 3 3 } =$ $1 0 0 N \cdot s$ .
+
+The designed trajectory $\eta _ { d } ( t )$ is selected as:
+
+$$
+\begin{array} { l } { x _ { d } = 3 \cos ( 0 . 1 t ) } \\ { y _ { d } = 3 \sin ( 0 . 1 t ) } \\ { \psi _ { d } = \pi / 3 } \end{array}
+$$
+
+The CS starting point is set as $\eta ( 0 ) = \left[ 2 , 1 , \pi / 4 \right] ^ { T }$ , $\dot { \eta } ( 0 ) =$ $[ 0 , 0 , 0 ] ^ { T }$ , and $\ddot { \eta } ( \bar { 0 } ) ~ = ~ { [ 0 , 0 , 0 ] } ^ { T }$ . The perturbation $\tau _ { w }$ is set as $\tau _ { w } = [ 1 + 3 0 \cos ( 0 . 1 t ) , 3 0 \cos ( 0 . 1 t ) , 0 . 1 + \sin ( 0 . 1 t ) ]$ . The parameters of the non-singular fast TSM controller are chosen as follows: $k _ { 1 } ~ = ~ 1$ , $k _ { 2 } ~ = ~ 1$ , $f _ { 1 } = { \frac { 9 } { 7 } }$ , $f _ { 2 } = { \frac { 9 } { 7 } }$ , $\varepsilon \ = \ 0 . 1$ . The parameters of the finite-time DO are chosen as follows: $\lambda _ { 0 } = 2$ , $\lambda _ { 1 } = 2$ , $\lambda _ { 2 } = 1$ , $\lambda _ { 3 } = 1$ , $L = 0 . 0 2$ . Select other parameters as follows: $c _ { 3 } = 0 . 1$ , $c _ { 4 } = 0 . 1$ .
+
+![](images/1abdc8dc0e161f380c29428d66ae63595509224bf4df0700ea7b3c3bf74013b5.jpg)
+Fig. 1. The error of the trajectory.
+
+![](images/a4783fb0e6e647a840ccb1f1f95be50dd3257201660a452d40bf673d8743e710.jpg)
+Fig. 2. Trajectory tracking of the USV.
+
+![](images/0c27cc5aad391c151a71c8371aa2287d404e08f713ead4653a7e56af0e9d2ad6.jpg)
+Fig. 3. The output of the finite-time DO.
+
+Fig.1–Fig.3 are the simulation results. Fig. 1 shows that the tracking error can rapidly converge to zero within 10s, and there is no obvious and sharp fluctuation in the convergence process. This proves that the controller designed in this paper can make the unmanned surface vehicle system obtain excellent dynamic and steady performance. Fig. 2 shows that the controller designed in this paper can make the system have a particularly fast tracking speed, in addition, high tracking accuracy and robustness are also obvious. As

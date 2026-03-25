@@ -1,0 +1,22 @@
+# IV. SIMULATIONS
+
+The simulations on four follower ASVs and one leader are done to show the effectiveness of our time-varying formation control scheme. Furthermore, the simulation comparisons are done to show the superiority of our proposed control scheme.
+
+The detailed mathematical parameters of the ASV model can be found in [43]. The directed communication topology of ASVs is shown in Fig. 1.
+
+The trajectory of the leader is given by $\begin{array} { r l } { \pmb { \eta } _ { 0 } _ { - } } & { { } = } \end{array}$ $[ 5 0 \sin ( 0 . 0 1 \pi t ) \mathrm { m }$ ; $- 5 0 \sin ( 0 . 0 1 \pi t ) + 5 0 \mathrm { m } ; 0 . 0 1 \pi t \mathrm { r a d } ] ^ { \mathrm { T } }$ ; The desired relative positions are respectively set as
+
+![](images/d58bb0fd92bd21cac8260b32bc060652d7f25e01af0c82e6d2bbde66f4398c5b.jpg)
+FIGURE 2. The formation trajectories of the leader and four follower ASVs.
+
+![](images/434c70d17085bdde91b5dc6530977e8032a0697eca4dfd6940d2d058cc1ab01d.jpg)
+FIGURE 3. Formation errors of ASV 1 under $\tau _ { 1 }$ and $\tau _ { \pmb { c } , 1 }$
+
+$$
+\left\{ \begin{array} { l l } & { \Delta _ { 1 } = [ 4 + 8 \operatorname { t a n h } ( 0 . 0 2 t ) \mathrm { m } ; 0 \mathrm { m } ; 0 \mathrm { r a d } ] ^ { \mathrm { T } } } \\ & { \Delta _ { 2 } = [ 0 \mathrm { m } ; 4 + 8 \operatorname { t a n h } ( 0 . 0 2 t ) \mathrm { m } ; 0 \mathrm { r a d } ] ^ { \mathrm { T } } } \\ & { \Delta _ { 3 } = [ - 4 - 8 \operatorname { t a n h } ( 0 . 0 2 t ) \mathrm { m } ; 0 \mathrm { m } ; 0 \mathrm { r a d } ] ^ { \mathrm { T } } } \\ & { \Delta _ { 4 } = [ 0 \mathrm { m } ; - 4 - 8 \operatorname { t a n h } ( 0 . 0 2 t ) \mathrm { m } ; 0 \mathrm { r a d } ] ^ { \mathrm { T } } } \end{array} \right.
+$$
+
+The initial states of the four followers are set as
+
+$$
+\left\{ \begin{array} { r l } & { \eta _ { 1 } ( 0 ) = [ 5 \mathrm { m } , - 1 \mathrm { m } , 0 \mathrm { r a d } ] ^ { \mathrm { T } } } \\ & { \eta _ { 2 } ( 0 ) = [ - 1 \mathrm { m } , 5 \mathrm { m } , 0 \mathrm { r a d } ] ^ { \mathrm { T } } } \\ & { \eta _ { 3 } ( 0 ) = [ - 3 \mathrm { m } , 1 \mathrm { m } , 0 \mathrm { r a d } ] ^ { \mathrm { T } } } \\ & { \eta _ { 4 } ( 0 ) = [ 2 \mathrm { m } , - 5 \mathrm

@@ -1,0 +1,1 @@
+It includes properties such as mass, moment of inertia, friction coefficients, and other characteristics of the system. $Y \left( \upsilon , \dot { \upsilon } \right) \in \Re ^ { n \times p }$ is the dynamic regressor matrix. The variable $\operatorname { \prime p } ^ { \phantom { \prime } }$ signifies the number of parameters in the dynamics of USVs.

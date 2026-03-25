@@ -1,0 +1,16 @@
+} ) } \end{array}   \end{array}
+$$
+
+where $\tilde { x } _ { e i } = \hat { x } _ { e i } - x _ { e i } , \tilde { y } _ { e i } = \hat { y } _ { e i } - y _ { e i }$ represent the estimator error, $k _ { x 1 } \ , \ k _ { x 2 } \ , \ k _ { y 1 } \ , \ k _ { y 2 } \ , \ C$ are positive constants, $0 < m < 1 \ , n > 1 \ , \dot { \theta } _ { i } = \nu _ { { } _ { i s } } - \omega _ { i }$ ,and $\omega _ { i }$ is the parameter to be designed
+
+$$
+e _ { \theta i } = \sum _ { j = 1 } ^ { N } a _ { i j } \left( \theta _ { i } - \theta _ { j } \right)
+$$
+
+The update law for $\omega _ { i }$ is given as follows
+
+$$
+\omega _ { i } = \mu _ { i } e _ { \theta i } - \mu _ { i } u _ { d i } ^ { * } x _ { e i }
+$$
+
+where $\mu _ { i }$ is a positive constant.

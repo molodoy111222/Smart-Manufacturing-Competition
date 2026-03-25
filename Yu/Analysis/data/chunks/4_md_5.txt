@@ -1,0 +1,7 @@
+this paper is the front-rear symmetry and left-right symmetry model, and the dynamic model of the unmanned vehicle can be written as follows:
+
+$$
+\begin{array} { r l } & { M \dot { V } + C ( V ) V + D ( V ) V + d = \tau } \\ & { M = \left[ \begin{array} { c c c } { m _ { 1 1 } } & { 0 } & { 0 } \\ { 0 } & { m _ { 2 2 } } & { 0 } \\ { 0 } & { 0 } & { m _ { 3 3 } } \end{array} \right] , D ( V ) = \left[ \begin{array} { c c c } { d _ { 1 1 } } & { 0 } & { 0 } \\ { 0 } & { d _ { 2 2 } } & { 0 } \\ { 0 } & { 0 } & { d _ { 3 3 } } \end{array} \right] , } \\ & { C ( V ) = \left[ \begin{array} { c c c } { 0 } & { 0 } & { - m _ { 2 2 } \nu } \\ { 0 } & { 0 } & { m _ { 1 1 } u } \\ { m _ { 2 2 } \nu } & { - m _ { 1 1 } u } & { 0 } \end{array} \right] , \tau = \left[ \tau _ { u } , \tau _ { v } , \tau _ { r } \right] ^ { T } . } \end{array}
+$$
+
+Within the context of unmanned surface vehicle (USV) control, the additional mass matrix is represented by $M$ , the centripetal force matrix is denoted as $C ( V )$ , and the hydrodynamic damping parameter matrix is designated as $D ( V )$ . Notably, the focus of this paper centers on the underactuated surface USV, which inherently lacks lateral propulsion, thus resulting in $\tau _ { \nu } { = } 0$ . Additionally, the variable d represents the disturbances induced by external environmental factors such as wind, waves, currents, and other pertinent factors and $\boldsymbol { d } = \left[ d _ { 1 } , d _ { 2 } , d _ { 3 } \right] ^ { T }$ .

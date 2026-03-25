@@ -1,0 +1,31 @@
+} { \partial \hat { W } _ { C } } - e _ { H J B } \right) < 0
+$$
+
+has been used.
+
+Now we analyze the fourth term in (45). If
+
+$$
+| \tilde { W } _ { C } ^ { \mathrm { T } } \frac { \partial \varepsilon _ { C } } { \partial \hat { W } _ { C } } - e _ { H J B } | \leq | \tilde { W } _ { C } ^ { \mathrm { T } } \frac { \partial \varepsilon _ { C } } { \partial \hat { W } _ { C } } | + \delta _ { 3 } \leq 1 ,
+$$
+
+we have
+
+$$
+\begin{array} { l } { - \kappa _ { C , 2 } \displaystyle \frac { e _ { H J B } } { 1 + \| \frac { \partial \varepsilon _ { C } } { \partial \hat { W } _ { C } } \| ^ { 2 } } \mathrm { s i g } ^ { \ell _ { C } } \left( \tilde { W } _ { C } ^ { \mathrm { T } } \frac { \partial \varepsilon _ { C } } { \partial \hat { W } _ { C } } - e _ { H J B } \right) } \\ { \leq \kappa _ { C , 2 } \displaystyle \frac { \delta _ { 3 } } { 1 + \| \frac { \partial \varepsilon _ { C } } { \partial \hat { W } _ { C } } \| ^ { 2 } } ; } \end{array}
+$$
+
+if
+
+$$
+| \tilde { W } _ { C } ^ { \mathrm { T } } \frac { \partial \varepsilon _ { C } } { \partial \hat { W } _ { C } } - e _ { H J B } | > 1 ,
+$$
+
+by considering $0 < \ell _ { C } < 1$ , we have
+
+$$
+\kappa _ { C , 2 } \frac { e _ { H J B } } { 1 + \| \frac { \partial \varepsilon _ { C } } { \partial \hat { W } _ { C } } \| ^ { 2 } } \mathrm { s i g } ^ { \ell _ { C } } \left( \tilde { W } _ { C } ^ { \mathrm { T } } \frac { \partial \varepsilon _ { C } } { \partial \hat { W } _ { C } } - e _ { H J B } \right)
+$$
+
+$$
+\begin{array} { r l } & { \le \displaystyle \frac { \kappa _ { C , 2 } } { 2 } \tilde { W } _ { C } ^ { \mathrm { T } } \frac { \frac { \partial \varepsilon _ { C } } { \partial \tilde { W } _ { c } } \left( \frac { \partial \varepsilon _ { C } } { \partial \tilde { W } _ { c } } \right) ^ { \mathrm { T } } } { \left( 1 + \| \frac { \partial \varepsilon _ { C } } { \partial \tilde { W } _ { c } } \| ^ { 2 } \right) ^ { 2 } } \tilde { W } _ { C } + \frac { \kappa _ { C , 2 } } { 2 } \frac { \delta _ { 3 } ^ { 2 } } { \left( 1 + \| \frac { \partial \varepsilon _ { C } } { \partial \tilde { W } _ { c } } \| ^ { 2 } \right) ^ { 2 } } } \\ & { + \kappa _ { C , 2 } \frac { \delta _ { 3 } ^ { 2 } } { 1 + \| \frac
