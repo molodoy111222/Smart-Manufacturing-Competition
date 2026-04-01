@@ -1,0 +1,4 @@
+PaperSimAgent/data/generated_projects/
+PaperSimAgent/data/specs/latest_spec.json
+**/__pycache__/
+*.pyc
