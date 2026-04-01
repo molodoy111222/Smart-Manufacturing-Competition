@@ -1,0 +1,32 @@
+experiment:
+  name: "Quick Verification"
+  output_dir: "outputs/quick"
+
+simulation:
+  dt: 0.1
+  horizon: 50
+  usv_count: 3
+  repetitions: 1
+  seed: 42
+
+environment:
+  disturbance_amp: 0.5
+  noise_std: 0.05
+  saturation_limit: 2.0
+  topology_switch_interval: 10
+
+algorithms:
+  - name: "Full_Controller"
+    use_dob: true
+    use_anti_sat: true
+  - name: "No_DOBC"
+    use_dob: false
+    use_anti_sat: true
+  - name: "No_AntiSat"
+    use_dob: true
+    use_anti_sat: false
+
+metrics:
+  - "tracking_error"
+  - "control_effort"
+  - "convergence_time"

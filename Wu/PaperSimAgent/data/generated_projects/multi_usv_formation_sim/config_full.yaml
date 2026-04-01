@@ -1,0 +1,33 @@
+experiment:
+  name: "Full Experiment"
+  output_dir: "outputs/full"
+
+simulation:
+  dt: 0.1
+  horizon: 200
+  usv_count: 5
+  repetitions: 5
+  seed: 42
+
+environment:
+  disturbance_amp: 1.0
+  noise_std: 0.1
+  saturation_limit: 1.5
+  topology_switch_interval: 20
+
+algorithms:
+  - name: "Full_Controller"
+    use_dob: true
+    use_anti_sat: true
+  - name: "No_DOBC"
+    use_dob: false
+    use_anti_sat: true
+  - name: "No_AntiSat"
+    use_dob: true
+    use_anti_sat: false
+
+metrics:
+  - "tracking_error"
+  - "control_effort"
+  - "convergence_time"
+  - "disturbance_est_error"
