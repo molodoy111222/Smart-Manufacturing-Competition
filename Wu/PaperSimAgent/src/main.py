@@ -1,9 +1,23 @@
+import argparse
+
 from src.pipeline import run_pipeline
 
 
+DEFAULT_PAPER_PATH = "data/input_papers/sample_paper.txt"
+
+
 def main():
-    pdf_path = "data/input_papers/sample_paper.txt"
-    result = run_pipeline(pdf_path)
+    parser = argparse.ArgumentParser(description="PaperSimAgent pipeline runner")
+    parser.add_argument(
+        "--paper",
+        type=str,
+        default=DEFAULT_PAPER_PATH,
+        help=f"Path to the input paper file (.txt or .pdf). Default: {DEFAULT_PAPER_PATH}",
+    )
+    args = parser.parse_args()
+
+    print("Using paper:", args.paper)
+    result = run_pipeline(args.paper)
 
     print("Pipeline finished.")
     print("Spec path:", result.get("spec_path"))
