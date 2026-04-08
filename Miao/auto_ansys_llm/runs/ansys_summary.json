@@ -1,7 +1,0 @@
-{
-  "status": "success",
-  "macro_file": "C:\\Code\\Smart-Manufacturing-Competition\\Miao\\auto_ansys_llm\\runs\\job1.mac",
-  "macro_run_log": "C:\\Code\\Smart-Manufacturing-Competition\\Miao\\auto_ansys_llm\\runs\\job1_input_output.txt",
-  "nodal_results_csv": "C:\\Code\\Smart-Manufacturing-Competition\\Miao\\auto_ansys_llm\\runs\\nodal_results.csv",
-  "node_count": 19404
-}

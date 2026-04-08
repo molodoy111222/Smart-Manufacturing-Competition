@@ -1,9 +1,0 @@
-A 3D tensile simulation specimen is modeled as a cylindrical steel rod.
-
-The specimen length is 100 mm and the radius is 10 mm.
-A suitable element size is 5 mm.
-
-The material is linear elastic steel with Young's modulus 210 GPa and Poisson's ratio 0.30.
-
-The face at x = 0 is fully fixed in UX, UY, and UZ.
-A tensile force of 1000 N is applied on the opposite face at x = 100 mm along the X direction.
