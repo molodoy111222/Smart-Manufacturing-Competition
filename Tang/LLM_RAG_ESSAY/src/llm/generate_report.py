@@ -105,6 +105,54 @@ def _find_first_text_file(folder: Path) -> Path | None:
     return candidates[0] if candidates else None
 
 
+def _collect_style_material_text(example_dir: Path, max_chars: int = 12000) -> str:
+    return _collect_material_text(
+        example_dir,
+        max_chars=max_chars,
+        truncate_refs=False,
+        label="风格文件",
+    )
+
+
+def _extract_first_heading(text: str) -> str:
+    for line in text.splitlines():
+        candidate = line.strip()
+        if not candidate:
+            continue
+        candidate = re.sub(r"^#+\s*", "", candidate)
+        candidate = re.sub(r"^[\-\*\d一二三四五六七八九十]+[\.、\)]\s*", "", candidate)
+        if candidate.startswith(("证据文件：", "实验文件：", "风格文件：", "结构文件：", "[")):
+            continue
+        if 6 <= len(candidate) <= 48:
+            return candidate
+    return ""
+
+
+def _sanitize_generated_title(text: str) -> str:
+    title = _strip_fences(text).replace("\r", "\n")
+    title = next((line.strip() for line in title.splitlines() if line.strip()), "")
+    title = re.sub(r"^#+\s*", "", title)
+    title = re.sub(r"^\d+\s*[\.、]\s*", "", title)
+    title = re.sub(r"^[-*]\s*", "", title)
+    title = title.replace("《", "").replace("》", "")
+    title = title.strip().strip("`").strip("“”\"'")
+    title = re.sub(r"\s+", " ", title)
+    title = re.sub(r"[。；;，,]+$", "", title)
+    return title[:80].strip()
+
+
+def _fallback_report_title(raw_text: str, literature_overview_md: str, derivation_md: str = "") -> str:
+    for candidate in [
+        _extract_first_heading(literature_overview_md),
+        _extract_first_heading(derivation_md),
+        _extract_first_heading(raw_text),
+    ]:
+        title = _sanitize_generated_title(candidate)
+        if len(title) >= 6:
+            return title
+    return "基于多源支撑材料的建模与分析"
+
+
 def _collect_material_text(
     folder: Path,
     *,
@@ -153,6 +201,53 @@ def _collect_experiment_material_text(exp_dir: Path, max_chars: int = 26000) -> 
         truncate_refs=False,
         label="实验文件",
     )
+
+
+def _infer_section_focus(section_title: str, skeleton_brief: str = "") -> List[str]:
+    hay = f"{section_title}\n{skeleton_brief}".lower()
+    tags: List[str] = []
+
+    if any(k in hay for k in ["背景", "引言", "综述", "相关", "现状", "问题", "background", "introduction", "related"]):
+        tags.extend(["research background", "literature synthesis", "research gap"])
+    if any(
+        k in hay
+        for k in [
+            "建模",
+            "形式化",
+            "问题定义",
+            "任务定义",
+            "任务描述",
+            "系统模型",
+            "模型建立",
+            "模型表达",
+            "研究对象",
+            "模型假设",
+            "符号说明",
+            "变量",
+            "约束",
+            "目标函数",
+            "model",
+            "formulation",
+        ]
+    ):
+        tags.extend(["problem formulation", "variables", "objective", "constraints"])
+    if any(k in hay for k in ["方法", "框架", "机制", "策略", "算法", "设计", "method", "framework", "algorithm"]):
+        tags.extend(["method design", "core mechanism", "pipeline"])
+    if any(k in hay for k in ["实验", "仿真", "结果", "评估", "验证", "消融", "experiment", "simulation", "result", "evaluation"]):
+        tags.extend(["experiment", "simulation", "metrics", "results comparison"])
+    if any(k in hay for k in ["结论", "讨论", "展望", "conclusion", "discussion"]):
+        tags.extend(["main findings", "limitations", "future work"])
+
+    if not tags:
+        tags.append("general synthesis")
+
+    ordered: List[str] = []
+    seen = set()
+    for tag in tags:
+        if tag not in seen:
+            seen.add(tag)
+            ordered.append(tag)
+    return ordered
 
 
 def _simple_tokens(text: str) -> List[str]:
@@ -204,20 +299,21 @@ def _split_markdown_units(md_text: str) -> List[Dict[str, str]]:
     return [{"title": f"unit_{i+1}", "text": p} for i, p in enumerate(paras)]
 
 
-def _select_derivation_context(
-    derivation_md: str,
+def _select_markdown_context(
+    markdown_text: str,
     section_title: str,
     skeleton_brief: str,
     max_chars: int,
+    block_label: str,
 ) -> str:
-    units = _split_markdown_units(derivation_md)
+    units = _split_markdown_units(markdown_text)
     if not units:
         return ""
 
     query = f"{section_title}\n{skeleton_brief}"
     q_tokens = set(_simple_tokens(query))
     if not q_tokens:
-        return derivation_md[:max_chars]
+        return markdown_text[:max_chars]
 
     scored = []
     for i, unit in enumerate(units, 1):
@@ -237,20 +333,131 @@ def _select_derivation_context(
             scored.append((score, i, title, text))
 
     if not scored:
-        return derivation_md[:max_chars]
+        return markdown_text[:max_chars]
 
     scored.sort(key=lambda x: (-x[0], x[1]))
 
     parts: List[str] = []
     total = 0
     for rank, (_, _, title, text) in enumerate(scored, 1):
-        block = f"[推导片段{rank}] title={title}\n{text}\n"
+        block = f"[{block_label}{rank}] title={title}\n{text}\n"
         if total + len(block) > max_chars:
             break
         parts.append(block)
         total += len(block)
 
     return "\n---\n".join(parts).strip()
+
+
+def _select_derivation_context(
+    derivation_md: str,
+    section_title: str,
+    skeleton_brief: str,
+    max_chars: int,
+) -> str:
+    return _select_markdown_context(
+        markdown_text=derivation_md,
+        section_title=section_title,
+        skeleton_brief=skeleton_brief,
+        max_chars=max_chars,
+        block_label="推导片段",
+    )
+
+
+def _select_literature_overview_context(
+    overview_md: str,
+    section_title: str,
+    skeleton_brief: str,
+    max_chars: int,
+) -> str:
+    return _select_markdown_context(
+        markdown_text=overview_md,
+        section_title=section_title,
+        skeleton_brief=skeleton_brief,
+        max_chars=max_chars,
+        block_label="综述片段",
+    )
+
+
+def _generate_literature_overview(
+    s: Settings,
+    client: SiliconFlowClient,
+    *,
+    raw_text: str,
+    exp_text: str,
+    derivation_md: str,
+    style_text: str = "",
+) -> str:
+    if not raw_text and not exp_text and not derivation_md:
+        s.literature_overview_path.parent.mkdir(parents=True, exist_ok=True)
+        s.literature_overview_path.write_text("", encoding="utf-8")
+        return ""
+
+    prompt = (s.prompts_dir / "literature_overview_prompt.txt").read_text(encoding="utf-8")
+    user_content = (
+        "data/raw 写作支撑材料：\n"
+        f"{raw_text}\n\n"
+        "实验/建模支撑材料（若为空则忽略）：\n"
+        f"{exp_text}\n\n"
+        "数学与建模推导材料（若为空则忽略）：\n"
+        f"{derivation_md[:12000]}\n\n"
+        "风格参考材料（仅用于组织方式与表达偏好，不作为事实来源；若为空则忽略）：\n"
+        f"{style_text[:6000]}\n"
+    )
+    text = _call_llm(
+        client=client,
+        system_prompt=prompt,
+        user_content=user_content,
+        max_tokens=s.max_tokens_literature_overview,
+        temperature=0.2,
+    )
+    text = _strip_fences(text)
+    s.literature_overview_path.parent.mkdir(parents=True, exist_ok=True)
+    s.literature_overview_path.write_text(text.strip() + "\n", encoding="utf-8")
+    return text
+
+
+def _generate_report_title(
+    s: Settings,
+    client: SiliconFlowClient,
+    *,
+    raw_text: str,
+    exp_text: str,
+    derivation_md: str,
+    literature_overview_md: str,
+    style_text: str = "",
+) -> str:
+    prompt = (s.prompts_dir / "report_title_prompt.txt").read_text(encoding="utf-8")
+    user_content = (
+        "data/raw 写作支撑材料：\n"
+        f"{raw_text[:12000]}\n\n"
+        "论文写作综合概览：\n"
+        f"{literature_overview_md[:8000]}\n\n"
+        "实验/建模支撑材料：\n"
+        f"{exp_text[:8000]}\n\n"
+        "数学与建模推导材料：\n"
+        f"{derivation_md[:8000]}\n\n"
+        "风格参考材料（仅用于题目措辞风格与学术表达偏好，不作为事实来源）：\n"
+        f"{style_text[:4000]}\n"
+    )
+    raw_title = _call_llm(
+        client=client,
+        system_prompt=prompt,
+        user_content=user_content,
+        max_tokens=s.max_tokens_title,
+        temperature=0.2,
+    )
+    title = _sanitize_generated_title(raw_title)
+    if not title:
+        title = _fallback_report_title(
+            raw_text=raw_text,
+            literature_overview_md=literature_overview_md,
+            derivation_md=derivation_md,
+        )
+
+    s.report_title_path.parent.mkdir(parents=True, exist_ok=True)
+    s.report_title_path.write_text(title + "\n", encoding="utf-8")
+    return title
 
 
 # =========================
@@ -318,20 +525,38 @@ def _extract_title_from_section_markdown(text: str, fallback: str = "") -> str:
 # 数学推导文档生成
 # =========================
 
-def _generate_math_derivation_document(s: Settings, client: SiliconFlowClient) -> Path | None:
+def _generate_math_derivation_document(
+    s: Settings,
+    client: SiliconFlowClient,
+    literature_overview_md: str,
+) -> Path | None:
     exp_text = _collect_experiment_material_text(s.experiments_dir, max_chars=30000)
-    if not exp_text:
-        print("⚠️ data/experiments 为空，跳过数学推导文档生成。")
+    raw_text = _collect_raw_material_text(s.raw_dir, max_chars=18000)
+    if not exp_text and not raw_text:
+        print("⚠️ data/experiments 和 data/raw 均为空，跳过数学推导文档生成。")
         return None
 
-    raw_text = _collect_raw_material_text(s.raw_dir, max_chars=12000)
+    primary_support = exp_text if exp_text else raw_text
+    supplementary_support = raw_text[:12000] if exp_text else ""
+    literature_overview_context = (
+        _select_literature_overview_context(
+            overview_md=literature_overview_md,
+            section_title="数学建模与推导",
+            skeleton_brief="变量定义 目标函数 约束条件 评价指标 关键公式",
+            max_chars=s.literature_overview_max_chars,
+        )
+        if literature_overview_md.strip()
+        else ""
+    )
 
     prompt = (s.prompts_dir / "math_derivation_prompt.txt").read_text(encoding="utf-8")
     user_content = (
-        "实验结果与实验支撑材料：\n"
-        f"{exp_text}\n\n"
+        "实验/建模主支撑材料：\n"
+        f"{primary_support}\n\n"
         "补充证据材料（若为空则忽略）：\n"
-        f"{raw_text}\n"
+        f"{supplementary_support}\n\n"
+        "多篇文献综合概览（若为空则忽略）：\n"
+        f"{literature_overview_context}\n"
     )
 
     text = _call_llm(
@@ -350,6 +575,44 @@ def _generate_math_derivation_document(s: Settings, client: SiliconFlowClient) -
     return out_path
 
 
+def _generate_modeling_derivation_document(
+    s: Settings,
+    client: SiliconFlowClient,
+    literature_overview_md: str,
+) -> Path | None:
+    raw_text = _collect_raw_material_text(s.raw_dir, max_chars=26000)
+    exp_text = _collect_experiment_material_text(s.experiments_dir, max_chars=22000)
+    if not raw_text and not exp_text:
+        print("⚠️ data/raw 与 data/experiments 均为空，跳过建模推导文档生成。")
+        return None
+
+    prompt = (s.prompts_dir / "modeling_derivation_prompt.txt").read_text(encoding="utf-8")
+    user_content = (
+        "写作证据摘要（来自 data/raw，可直接支撑正文写作）：\n"
+        f"{raw_text}\n\n"
+        "实验与建模补充材料（若为空则忽略）：\n"
+        f"{exp_text}\n\n"
+        "原始摘要综合概览（若为空则忽略）：\n"
+        f"{literature_overview_md[:10000]}\n\n"
+        "说明：data/refs 中的原始参考论文不直接参与本轮正文写作，只作为后续引用来源预留。"
+    )
+
+    text = _call_llm(
+        client=client,
+        system_prompt=prompt,
+        user_content=user_content,
+        max_tokens=s.max_tokens_derivation,
+        temperature=0.2,
+    )
+    text = _strip_fences(text)
+
+    s.derivations_dir.mkdir(parents=True, exist_ok=True)
+    out_path = s.derivations_dir / "modeling_derivation.md"
+    out_path.write_text(text.strip() + "\n", encoding="utf-8")
+    print(f"✅ 建模方案推导文档已保存：{out_path.resolve()}")
+    return out_path
+
+
 # =========================
 # 骨架阶段
 # =========================
@@ -359,10 +622,11 @@ def _build_skeleton_query(section_title: str, previous_summary: str, definitions
     if len(summary) > 220:
         summary = summary[:220]
 
+    focus = " ".join(_infer_section_focus(section_title))
     terms = definitions.get("defined_terms", [])[:8]
     symbols = definitions.get("defined_symbols", [])[:5]
 
-    return f"{section_title}\n{summary}\n{' '.join(terms)}\n{' '.join(symbols)}".strip()
+    return f"{section_title}\n{summary}\n{focus}\n{' '.join(terms)}\n{' '.join(symbols)}".strip()
 
 
 def _build_skeleton_math_query(
@@ -374,12 +638,14 @@ def _build_skeleton_math_query(
     if len(summary) > 220:
         summary = summary[:220]
 
+    focus = " ".join(_infer_section_focus(section_title))
     terms = definitions.get("defined_terms", [])[:8]
     symbols = definitions.get("defined_symbols", [])[:8]
 
     return (
         f"{section_title}\n"
         f"{summary}\n"
+        f"{focus}\n"
         f"{' '.join(terms)}\n"
         f"{' '.join(symbols)}\n"
         "数学建模 公式推导 变量定义 约束条件 指标定义 目标函数 实验结果"
@@ -392,15 +658,21 @@ def _generate_outline_from_raw(
     raw_text: str,
     exp_text: str,
     derivation_md: str,
+    literature_overview_md: str,
+    style_text: str,
 ) -> List[str]:
     prompt = (s.prompts_dir / "outline_prompt.txt").read_text(encoding="utf-8")
     user_content = (
         "证据材料：\n"
         f"{raw_text}\n\n"
+        "多篇文献综合概览：\n"
+        f"{literature_overview_md[:8000]}\n\n"
         "实验/建模支撑材料：\n"
         f"{exp_text}\n\n"
         "数学推导参考材料：\n"
-        f"{derivation_md[:8000]}\n"
+        f"{derivation_md[:8000]}\n\n"
+        "风格参考材料（仅用于标题命名风格、章节组织与过渡写法，不作为事实来源）：\n"
+        f"{style_text[:6000]}\n"
     )
     resp = _call_llm(
         client=client,
@@ -483,9 +755,11 @@ def _generate_one_skeleton_section(
     previous_summary: str,
     definitions: Dict,
     derivation_md: str,
+    literature_overview_md: str,
 ) -> str:
     query = _build_skeleton_query(section_title, previous_summary, definitions)
     math_query = _build_skeleton_math_query(section_title, previous_summary, definitions)
+    style_query = _build_style_query(section_title, section_title)
 
     evidence_hits = retrieve(
         query=query,
@@ -499,6 +773,19 @@ def _generate_one_skeleton_section(
         faiss_use_gpu=s.faiss_use_gpu,
     )
     evidence_context = format_context(evidence_hits, max_chars=s.context_max_chars) if evidence_hits else ""
+
+    style_hits = retrieve(
+        query=style_query,
+        index_dir=s.style_index_dir,
+        emb_model_name=s.emb_model_name,
+        top_k=s.style_top_k,
+        emb_device=s.emb_device,
+        emb_batch_size=s.emb_batch_size,
+        emb_normalize_embeddings=s.emb_normalize_embeddings,
+        emb_use_fp16=s.emb_use_fp16,
+        faiss_use_gpu=s.faiss_use_gpu,
+    )
+    style_context = format_context(style_hits, max_chars=s.style_context_max_chars) if style_hits else ""
 
     experiment_context = ""
     if s.experiment_index_dir.exists():
@@ -524,6 +811,16 @@ def _generate_one_skeleton_section(
         skeleton_brief=section_title,
         max_chars=s.derivation_context_max_chars,
     ) if derivation_md.strip() else ""
+    literature_overview_context = (
+        _select_literature_overview_context(
+            overview_md=literature_overview_md,
+            section_title=section_title,
+            skeleton_brief=section_title,
+            max_chars=s.literature_overview_max_chars,
+        )
+        if literature_overview_md.strip()
+        else ""
+    )
 
     prompt = (s.prompts_dir / "skeleton_section_prompt.txt").read_text(encoding="utf-8")
     prompt = prompt.replace("{section_title}", section_title)
@@ -533,12 +830,16 @@ def _generate_one_skeleton_section(
         f"{previous_summary}\n\n"
         "已定义内容表（这些内容后文不得重复完整定义）：\n"
         f"{json.dumps(definitions, ensure_ascii=False, indent=2)}\n\n"
+        "多篇文献综合概览（用于识别共性主题、研究缺口与对比维度）：\n"
+        f"{literature_overview_context}\n\n"
         "证据材料：\n"
         f"{evidence_context}\n\n"
         "实验/建模支撑材料：\n"
         f"{experiment_context}\n\n"
         "数学推导参考材料：\n"
-        f"{derivation_context}\n"
+        f"{derivation_context}\n\n"
+        "风格参考材料（仅用于章节组织、过渡表达与公式讲解写法，不作为事实来源）：\n"
+        f"{style_context}\n"
     )
 
     text = _call_llm(
@@ -584,12 +885,14 @@ def _generate_skeleton_sections_from_raw(
     s: Settings,
     client: SiliconFlowClient,
     derivation_md: str,
+    literature_overview_md: str,
 ) -> List[Dict[str, str]]:
     raw_text = _collect_raw_material_text(s.raw_dir)
     if not raw_text:
         raise RuntimeError("❌ from_raw 模式下，data/raw 为空，无法从证据材料生成骨架。")
 
     exp_text = _collect_experiment_material_text(s.experiments_dir, max_chars=20000)
+    style_text = _collect_style_material_text(s.example_dir, max_chars=12000)
 
     titles = _generate_outline_from_raw(
         s=s,
@@ -597,6 +900,8 @@ def _generate_skeleton_sections_from_raw(
         raw_text=raw_text,
         exp_text=exp_text,
         derivation_md=derivation_md,
+        literature_overview_md=literature_overview_md,
+        style_text=style_text,
     )
 
     out_root = s.outputs_dir / "skeleton_sections"
@@ -627,6 +932,7 @@ def _generate_skeleton_sections_from_raw(
             previous_summary=previous_summary,
             definitions=definitions,
             derivation_md=derivation_md,
+            literature_overview_md=literature_overview_md,
         )
 
         sec_md = _repeat_check_skeleton_section(
@@ -690,7 +996,12 @@ def _load_skeleton_sections_from_outputs(s: Settings) -> List[Dict[str, str]]:
     return specs
 
 
-def _prepare_skeleton_sections(s: Settings, client: SiliconFlowClient, derivation_md: str) -> List[Dict[str, str]]:
+def _prepare_skeleton_sections(
+    s: Settings,
+    client: SiliconFlowClient,
+    derivation_md: str,
+    literature_overview_md: str,
+) -> List[Dict[str, str]]:
     mode = s.skeleton_mode
 
     if mode == "direct":
@@ -698,7 +1009,12 @@ def _prepare_skeleton_sections(s: Settings, client: SiliconFlowClient, derivatio
     elif mode == "from_raw":
         raw_text = _collect_raw_material_text(s.raw_dir)
         if raw_text:
-            _generate_skeleton_sections_from_raw(s, client, derivation_md=derivation_md)
+            _generate_skeleton_sections_from_raw(
+                s,
+                client,
+                derivation_md=derivation_md,
+                literature_overview_md=literature_overview_md,
+            )
         else:
             _save_direct_skeleton_sections(s)
     else:
@@ -725,17 +1041,19 @@ def _build_evidence_query(
     if len(summary) > 240:
         summary = summary[:240]
 
+    focus = " ".join(_infer_section_focus(section_title, skeleton_brief))
     terms = definitions.get("defined_terms", [])[:8]
     symbols = definitions.get("defined_symbols", [])[:5]
 
-    return f"{section_title}\n{brief}\n{summary}\n{' '.join(terms)}\n{' '.join(symbols)}".strip()
+    return f"{section_title}\n{brief}\n{summary}\n{focus}\n{' '.join(terms)}\n{' '.join(symbols)}".strip()
 
 
 def _build_style_query(section_title: str, skeleton_brief: str) -> str:
     brief = skeleton_brief.replace("\n", " ").strip()
     if len(brief) > 350:
         brief = brief[:350]
-    return f"{section_title}\n{brief}\n学术论文写法 章节组织 公式解释 段落衔接".strip()
+    focus = " ".join(_infer_section_focus(section_title, skeleton_brief))
+    return f"{section_title}\n{brief}\n{focus}\n学术论文写法 章节组织 公式解释 段落衔接".strip()
 
 
 def _build_math_query(
@@ -752,6 +1070,7 @@ def _build_math_query(
     if len(summary) > 220:
         summary = summary[:220]
 
+    focus = " ".join(_infer_section_focus(section_title, skeleton_brief))
     terms = definitions.get("defined_terms", [])[:8]
     symbols = definitions.get("defined_symbols", [])[:8]
 
@@ -759,6 +1078,7 @@ def _build_math_query(
         f"{section_title}\n"
         f"{brief}\n"
         f"{summary}\n"
+        f"{focus}\n"
         f"{' '.join(terms)}\n"
         f"{' '.join(symbols)}\n"
         "数学建模 公式推导 变量关系 指标定义 目标函数 约束条件 实验结果"
@@ -834,6 +1154,7 @@ def generate_one_section(
     previous_summary: str,
     definitions: Dict,
     derivation_md: str,
+    literature_overview_md: str,
 ) -> str:
     evidence_query = _build_evidence_query(
         section_title=section_title,
@@ -899,6 +1220,16 @@ def generate_one_section(
         skeleton_brief=skeleton_brief,
         max_chars=s.derivation_context_max_chars,
     ) if derivation_md.strip() else ""
+    literature_overview_context = (
+        _select_literature_overview_context(
+            overview_md=literature_overview_md,
+            section_title=section_title,
+            skeleton_brief=skeleton_brief,
+            max_chars=s.literature_overview_max_chars,
+        )
+        if literature_overview_md.strip()
+        else ""
+    )
 
     prompt = (s.prompts_dir / "section_prompt.txt").read_text(encoding="utf-8")
     prompt = prompt.replace("{section_title}", section_title)
@@ -910,6 +1241,8 @@ def generate_one_section(
         f"{previous_summary}\n\n"
         "已定义内容表（这些内容后文不得再次完整定义）：\n"
         f"{json.dumps(definitions, ensure_ascii=False, indent=2)}\n\n"
+        "多篇文献综合概览（用于归纳共性问题、方法谱系、评价维度与研究缺口）：\n"
+        f"{literature_overview_context}\n\n"
         "证据材料（若为空，表示当前未提供 raw 支撑材料，本节应主要依据骨架进行受控展开，不得虚构实验数据或骨架之外的新结论）：\n"
         f"{evidence_context}\n\n"
         "实验/建模支撑材料（用于变量关系、指标定义、目标函数、约束条件、实验结果与公式推导依据）：\n"
@@ -946,12 +1279,63 @@ def generate_full_report(s: Settings) -> Path:
         timeout_s=max(s.timeout_s, 240),
     )
 
-    derivation_path = _generate_math_derivation_document(s, client)
-    derivation_md = ""
-    if derivation_path is not None and derivation_path.exists():
-        derivation_md = derivation_path.read_text(encoding="utf-8")
+    raw_text = _collect_raw_material_text(s.raw_dir)
+    exp_text = _collect_experiment_material_text(s.experiments_dir, max_chars=20000)
+    style_text = _collect_style_material_text(s.example_dir, max_chars=12000)
 
-    skeleton_specs = _prepare_skeleton_sections(s, client, derivation_md=derivation_md)
+    base_literature_overview_md = _generate_literature_overview(
+        s,
+        client,
+        raw_text=raw_text,
+        exp_text=exp_text,
+        derivation_md="",
+        style_text=style_text,
+    )
+
+    derivation_parts: List[str] = []
+
+    derivation_path = _generate_math_derivation_document(
+        s,
+        client,
+        literature_overview_md=base_literature_overview_md,
+    )
+    if derivation_path is not None and derivation_path.exists():
+        derivation_parts.append(derivation_path.read_text(encoding="utf-8").strip())
+
+    modeling_derivation_path = _generate_modeling_derivation_document(
+        s,
+        client,
+        literature_overview_md=base_literature_overview_md,
+    )
+    if modeling_derivation_path is not None and modeling_derivation_path.exists():
+        derivation_parts.append(modeling_derivation_path.read_text(encoding="utf-8").strip())
+
+    derivation_md = "\n\n".join([part for part in derivation_parts if part]).strip()
+    literature_overview_md = _generate_literature_overview(
+        s,
+        client,
+        raw_text=raw_text,
+        exp_text=exp_text,
+        derivation_md=derivation_md,
+        style_text=style_text,
+    )
+    report_title = _generate_report_title(
+        s,
+        client,
+        raw_text=raw_text,
+        exp_text=exp_text,
+        derivation_md=derivation_md,
+        literature_overview_md=literature_overview_md,
+        style_text=style_text,
+    )
+    print(f"✅ 论文标题已保存：{s.report_title_path.resolve()} -> {report_title}")
+
+    skeleton_specs = _prepare_skeleton_sections(
+        s,
+        client,
+        derivation_md=derivation_md,
+        literature_overview_md=literature_overview_md,
+    )
 
     out_dir = s.outputs_dir / "latex_sections"
     sec_dir = out_dir / "sections"
@@ -1011,6 +1395,7 @@ def generate_full_report(s: Settings) -> Path:
                 previous_summary=previous_summary,
                 definitions=definitions,
                 derivation_md=derivation_md,
+                literature_overview_md=literature_overview_md,
             )
 
             sec_text = repeat_check_section(

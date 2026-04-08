@@ -1,12 +1,15 @@
 paths:
   raw_dir: "data/raw"
+  refs_dir: "data/refs"
   example_dir: "data/example"
   structure_dir: "data/structure"
 
   cleaned_dir: "data/cleaned"
+  refs_cleaned_dir: "data/refs_cleaned"
   example_cleaned_dir: "data/example_cleaned"
 
   chunks_dir: "data/chunks"
+  refs_chunks_dir: "data/refs_chunks"
   example_chunks_dir: "data/example_chunks"
 
   experiments_dir: "data/experiments"
@@ -16,9 +19,12 @@ paths:
   index_dir: "index"
   style_index_dir: "style_index"
   experiment_index_dir: "experiment_index"
+  refs_index_dir: "refs_index"
 
   outputs_dir: "outputs"
   derivations_dir: "outputs/derivations"
+  literature_overview_path: "outputs/support_overview.md"
+  report_title_path: "outputs/report_title.txt"
   skeleton_path: "writing_skeleton.md"
 
 chunking:
@@ -34,6 +40,7 @@ retrieval:
   context_max_chars: 12000
   style_context_max_chars: 5000
   experiment_context_max_chars: 7000
+  literature_overview_max_chars: 5000
   derivation_context_max_chars: 6000
 
 skeleton:
@@ -43,6 +50,8 @@ llm:
   base_url: "https://api.siliconflow.cn/v1"
   model: "Pro/deepseek-ai/DeepSeek-V3.2"
   temperature: 0.3
+  max_tokens_title: 160
+  max_tokens_literature_overview: 1800
   max_tokens_section: 4200
   max_tokens_outline: 1400
   max_tokens_summary: 900

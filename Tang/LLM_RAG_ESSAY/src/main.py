@@ -11,6 +11,20 @@ from .rag.build_index import build_faiss_index
 from .llm.generate_report import generate_full_report
 
 
+def _infer_section_role(title: str, source: str) -> str:
+    hay = f"{title} {source}".lower()
+
+    if any(k in hay for k in ["引言", "背景", "综述", "相关工作", "introduction", "background", "related"]):
+        return "background"
+    if any(k in hay for k in ["方法", "模型", "建模", "框架", "算法", "策略", "method", "model", "framework", "algorithm"]):
+        return "method"
+    if any(k in hay for k in ["实验", "仿真", "结果", "评估", "消融", "experiment", "simulation", "result", "evaluation", "ablation"]):
+        return "experiment"
+    if any(k in hay for k in ["讨论", "结论", "展望", "discussion", "conclusion"]):
+        return "discussion"
+    return "general"
+
+
 def _build_one_index(
     raw_dir: Path,
     cleaned_dir: Path,
@@ -58,11 +72,16 @@ def _build_one_index(
 
         for c in chunks:
             (chunks_dir / f"{c.chunk_id}.txt").write_text(c.text, encoding="utf-8")
+            source_id = rel.stem
+            section_role = _infer_section_role(c.title, str(rel))
             all_chunks.append(
                 {
                     "chunk_id": c.chunk_id,
                     "source": c.source,
+                    "source_filename": rel.name,
+                    "source_id": source_id,
                     "title": c.title,
+                    "section_role": section_role,
                     "start_char": c.start_char,
                     "end_char": c.end_char,
                     "text": c.text,
@@ -103,6 +122,21 @@ def build_index_pipeline() -> None:
         faiss_use_gpu=s.faiss_use_gpu,
         truncate_refs=True,
         label="evidence",
+    )
+
+    _build_one_index(
+        raw_dir=s.refs_dir,
+        cleaned_dir=s.refs_cleaned_dir,
+        chunks_dir=s.refs_chunks_dir,
+        index_dir=s.refs_index_dir,
+        emb_model_name=s.emb_model_name,
+        emb_device=s.emb_device,
+        emb_batch_size=s.emb_batch_size,
+        emb_normalize_embeddings=s.emb_normalize_embeddings,
+        emb_use_fp16=s.emb_use_fp16,
+        faiss_use_gpu=s.faiss_use_gpu,
+        truncate_refs=True,
+        label="reference",
     )
 
     _build_one_index(

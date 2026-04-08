@@ -16,11 +16,14 @@ class Settings:
 
     # paths
     raw_dir: Path
+    refs_dir: Path
     example_dir: Path
     structure_dir: Path
     cleaned_dir: Path
+    refs_cleaned_dir: Path
     example_cleaned_dir: Path
     chunks_dir: Path
+    refs_chunks_dir: Path
     example_chunks_dir: Path
 
     experiments_dir: Path
@@ -30,9 +33,12 @@ class Settings:
     index_dir: Path
     style_index_dir: Path
     experiment_index_dir: Path
+    refs_index_dir: Path
 
     outputs_dir: Path
     derivations_dir: Path
+    literature_overview_path: Path
+    report_title_path: Path
     prompts_dir: Path
     skeleton_path: Path
 
@@ -49,6 +55,7 @@ class Settings:
     context_max_chars: int
     style_context_max_chars: int
     experiment_context_max_chars: int
+    literature_overview_max_chars: int
     derivation_context_max_chars: int
 
     # skeleton
@@ -70,6 +77,8 @@ class Settings:
     max_tokens_section: int
     max_tokens_outline: int
     max_tokens_summary: int
+    max_tokens_title: int
+    max_tokens_literature_overview: int
     max_tokens_skeleton_section: int
     max_tokens_skeleton_summary: int
     max_tokens_derivation: int
@@ -98,11 +107,14 @@ def load_settings() -> Settings:
     return Settings(
         root=root,
         raw_dir=root / paths["raw_dir"],
+        refs_dir=root / paths["refs_dir"],
         example_dir=root / paths["example_dir"],
         structure_dir=root / paths["structure_dir"],
         cleaned_dir=root / paths["cleaned_dir"],
+        refs_cleaned_dir=root / paths["refs_cleaned_dir"],
         example_cleaned_dir=root / paths["example_cleaned_dir"],
         chunks_dir=root / paths["chunks_dir"],
+        refs_chunks_dir=root / paths["refs_chunks_dir"],
         example_chunks_dir=root / paths["example_chunks_dir"],
         experiments_dir=root / paths["experiments_dir"],
         experiments_cleaned_dir=root / paths["experiments_cleaned_dir"],
@@ -110,8 +122,11 @@ def load_settings() -> Settings:
         index_dir=root / paths["index_dir"],
         style_index_dir=root / paths["style_index_dir"],
         experiment_index_dir=root / paths["experiment_index_dir"],
+        refs_index_dir=root / paths["refs_index_dir"],
         outputs_dir=root / paths["outputs_dir"],
         derivations_dir=root / paths["derivations_dir"],
+        literature_overview_path=root / paths["literature_overview_path"],
+        report_title_path=root / paths["report_title_path"],
         prompts_dir=root / "prompts",
         skeleton_path=root / paths["skeleton_path"],
         max_chars=int(chunking["max_chars"]),
@@ -124,6 +139,7 @@ def load_settings() -> Settings:
         context_max_chars=int(retrieval["context_max_chars"]),
         style_context_max_chars=int(retrieval.get("style_context_max_chars", 5000)),
         experiment_context_max_chars=int(retrieval.get("experiment_context_max_chars", 7000)),
+        literature_overview_max_chars=int(retrieval.get("literature_overview_max_chars", 5000)),
         derivation_context_max_chars=int(retrieval.get("derivation_context_max_chars", 6000)),
         skeleton_mode=str(skeleton.get("mode", "direct")).strip().lower(),
         emb_model_name=str(emb["model_name"]),
@@ -136,6 +152,8 @@ def load_settings() -> Settings:
         base_url=base_url,
         model=model,
         temperature=float(llm["temperature"]),
+        max_tokens_title=int(llm.get("max_tokens_title", 160)),
+        max_tokens_literature_overview=int(llm.get("max_tokens_literature_overview", 1800)),
         max_tokens_section=int(llm["max_tokens_section"]),
         max_tokens_outline=int(llm["max_tokens_outline"]),
         max_tokens_summary=int(llm["max_tokens_summary"]),

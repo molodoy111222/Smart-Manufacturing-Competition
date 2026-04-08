@@ -1,0 +1,1037 @@
+[
+    {
+        "type": "text",
+        "text": "Multi-scale Attention Convolution Subdomain Adaption Network for Cross-domain Fault Diagnosis of Machine ",
+        "text_level": 1,
+        "bbox": [
+            109,
+            206,
+            887,
+            292
+        ],
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "Zongliang Xie   \nSchool of Mechanical Engineering   \nXi’an Jiaotong University   \nXi’an, China   \nzlxie2021@163.com   \nJinglong Chen   \nSchool of Mechanical Engineering   \nXi’an Jiaotong University   \nXi’an, China   \njlstrive@163.com ",
+        "bbox": [
+            186,
+            319,
+            400,
+            385
+        ],
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "",
+        "bbox": [
+            593,
+            319,
+            806,
+            385
+        ],
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "Abstract—Transfer learning method represented by domain adaptation has achieved great success in cross-domain fault diagnosis of machine. However, there are still some issues to be addressed to further improve diagnostic performance. First, most existing methods extract features from a single scale, which may lose useful multi-scale feature information from vibration signals. Second, most of the existing methods majorly align the source and target distributions from a global perspective to reduce distribution discrepancy across domains, which ignores the relationship of the corresponding subdomains from the same category in different domains and leads to unsatisfying transfer learning results. To solve these issues, a multi-scale attention convolution subdomain adaption network is proposed for mechanical fault diagnosis under cross-domain conditions. Firstly, a multi-scale attention convolution block is built to extract and adaptively fuse multi-scale fault features. Secondly, the local maximum mean discrepancy metric is introduced to align the subdomain distributions of the source and target domains. The proposed method is evaluated based on six different transfer diagnostic tasks under variable speeds in case study, and the experimental results verify its adaptability and advantage over other advanced methods. ",
+        "bbox": [
+            100,
+            410,
+            484,
+            653
+        ],
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "Keywords—fault diagnosis, unsupervised domain adaption, multi-scale feature, attention mechanism, subdomain adaptation ",
+        "bbox": [
+            99,
+            664,
+            484,
+            686
+        ],
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "I. INTRODUCTION ",
+        "text_level": 1,
+        "bbox": [
+            235,
+            695,
+            341,
+            707
+        ],
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "Rotating machinery is essential in modern industry, which usually operates in complex and harsh working environments (such as high speed, heavy load, variable working conditions, etc.). Under long-term operation, the key components of rotating machinery (such as bearings, etc.) inevitably suffer deterioration or failure, which will lead to machinery downtime, economic losses and even cause safety risks. Thus, accurately detecting the fault of rotating machinery is vital to guarantee its reliable and safe operation. ",
+        "bbox": [
+            100,
+            712,
+            484,
+            816
+        ],
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "Recently, data-driven intelligent methods have gained huge success in mechanical fault diagnosis. In particular, deep learning has received widespread attention owing to the strong feature learning capacity and non-dependence on experts and prior knowledge. Xue et al. developed a double-stream convolution neural network (CNN) with feature fusion mechanism, then obtained reliable diagnosis performance for rolling bearings [1]. Zhang et al. put forward an intelligent diagnostic method based on recurrent neural network (RNN) for rotating machinery [2]. In addition, other classic deep learning methods, e.g. auto-encoder, transformer, etc., have also been widely adopted and gained satisfactory results in mechanical fault diagnosis. Most traditional deep learning methods follow two main assumptions: 1) abundant labeled training data are available; 2) the training samples (source domain) and test samples (target domains) follow identical data distribution. However, the above assumptions are not always held in practice. First, it’s difficult, costly, and time-consuming to acquire massive labeled data in real-world industrial scenarios. Moreover, rotating machinery usually works under variable operating conditions in engineering environment, and the collected data will inevitably cause distribution deviation. Therefore, traditional deep learning models trained in a certain domain can’t generalize well when applied to a new domain, leading to poor diagnostic results. ",
+        "bbox": [
+            100,
+            824,
+            484,
+            917
+        ],
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "",
+        "bbox": [
+            517,
+            409,
+            899,
+            607
+        ],
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "Transfer learning is developed to tackle the aforementioned issues, which can apply knowledge learned in one domain (the source domain) to a different but related domain (the target domain). unsupervised domain adaptation (UDA) is an essential branch of transfer learning, which can reduce the distribution discrepancy across domains. Classical UDA method includes feature alignment based UDA method, e.g. maximum mean discrepancy (MMD), correlation alignment (Coral), etc., and adversarial learning based UDA method, e.g. domain adversarial neural network (DANN) [3]. Feature alignment based UDA methods adopt a shared feature extractor to map instances from different domains to a feature space and then reduce the distribution discrepancy with various moment matching techniques. Adversarial learning based UDA method reduces the distribution discrepancy based on an extra domain discriminator. Li et al. developed a transfer diagnosis method for bearing, that combines CNN and MMD [4]. Liu et al. developed a transfer learning approach with adversarial domain adaptive learning to reduce distribution discrepancy and identify fault of gas turbine rotors [5]. Although the existing methods have achieved certain success, there are still some issues to be tackled and further enhance the cross-domain diagnosis performance: 1) The vibration signal of rotating machinery presents complex patterns due to the change of working conditions. Most singlescale designed convolutional networks cannot effectively learn multi-scale feature representations, and extract discriminative features for fault diagnosis. 2) Most existing studies majorly align the source and target distributions from a global perspective and overlook the relationships of the subdomains (samples from the same category in two domains), which may lead to the overlap of classification boundaries of different subdomains and result in misclassification. ",
+        "bbox": [
+            515,
+            613,
+            899,
+            907
+        ],
+        "page_idx": 0
+    },
+    {
+        "type": "discarded",
+        "text": "2024 Prognostics and System Health Management Conference (PHM) ",
+        "bbox": [
+            260,
+            20,
+            737,
+            33
+        ],
+        "page_idx": 0
+    },
+    {
+        "type": "discarded",
+        "text": "2166-5656/24/\\$31.00 ©2024 IEEE 153 DOI 10.1109/PHM61473.2024.00037 Authorized licensed use limited to: TONGJI UNIVERSITY. Downloaded on April 02,2026 at 00:51:24 UTC from IEEE Xplore. Restrictions apply. ",
+        "bbox": [
+            75,
+            946,
+            873,
+            977
+        ],
+        "page_idx": 0
+    },
+    {
+        "type": "discarded",
+        "text": "2024 Prognostics and System Health Management Conference (PHM) | 979-8-3503-6058-5/24/\\$31.00 ©2024 IEEE | DOI: 10.1109/PHM61473.2024.00037 ",
+        "bbox": [
+            5,
+            335,
+            35,
+            951
+        ],
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "",
+        "bbox": [
+            100,
+            82,
+            485,
+            165
+        ],
+        "page_idx": 1
+    },
+    {
+        "type": "text",
+        "text": "To address the aforementioned issues, a multi-scale attention convolution subdomain adaption network (MACSAN) for cross-domain fault diagnosis of machine. The major contributions of the work are summarized below: ",
+        "bbox": [
+            100,
+            171,
+            485,
+            218
+        ],
+        "page_idx": 1
+    },
+    {
+        "type": "text",
+        "text": "1) A multi-scale attention convolutional (MAC) block is designed, which mainly consists of a multi-scale convolution layer and an efficient channel attention module, to learn fault feature information of different scales from vibration signals under different operating conditions, then adaptively fuse multiscale feature information. ",
+        "bbox": [
+            100,
+            224,
+            484,
+            294
+        ],
+        "page_idx": 1
+    },
+    {
+        "type": "text",
+        "text": "2) The local maximum mean discrepancy (LMMD) metric is constructed to learn and utilize fine-grained information in the source and target domains and align the corresponding subdomain distributions, so as to obtain better generalization capacity for cross-domain fault diagnosis. ",
+        "bbox": [
+            99,
+            300,
+            485,
+            361
+        ],
+        "page_idx": 1
+    },
+    {
+        "type": "text",
+        "text": "The rest of the article is arranged as follows: An introduction to MACSAN is given in detail in 6HFWLRQ\u0003 ჟ. In 6HFWLRQ\u0003რ, a case study is conducted. Then, 6HFWLRQ\u0003ს\u0003gives the conclusion of this work. ",
+        "bbox": [
+            100,
+            366,
+            485,
+            413
+        ],
+        "page_idx": 1
+    },
+    {
+        "type": "text",
+        "text": "II. MULTI-SCALE ATTENTION CONVOLUTION SUBDOMAINADAPTION NETWORK",
+        "text_level": 1,
+        "bbox": [
+            112,
+            422,
+            463,
+            447
+        ],
+        "page_idx": 1
+    },
+    {
+        "type": "text",
+        "text": "A. Problem Definition of UDA ",
+        "text_level": 1,
+        "bbox": [
+            100,
+            453,
+            289,
+            466
+        ],
+        "page_idx": 1
+    },
+    {
+        "type": "text",
+        "text": "In a common UDA task, there is a source domain $D _ { s } = \\{ ( x _ { i } ^ { s } , y _ { i } ^ { s } ) \\} _ { i = 1 } ^ { n _ { s } }$ containing $n _ { s }$ labeled samples and a target domain $D _ { s } = \\{ ( x _ { i } ^ { s } ) \\} _ { i = 1 } ^ { n _ { t } }$ with $n _ { t }$ unlabeled samples, the label space remains unchanged for both domains. $D _ { s }$ and $D _ { t }$ follow different probability distributions, i.e. $P$ and $\\mathcal { Q }$ . The aim is to build a model $f ( \\cdot )$ and apply it in target domain to identify the unlabeled samples $x$ : ",
+        "bbox": [
+            100,
+            468,
+            485,
+            574
+        ],
+        "page_idx": 1
+    },
+    {
+        "type": "equation",
+        "img_path": "images/3c92f2ae9552c4cc2c292716fe13904857348211b0f166685b8c95246b64e479.jpg",
+        "text": "$$\n{ \\hat { y } } = f ( x )\n$$",
+        "text_format": "latex",
+        "bbox": [
+            262,
+            587,
+            322,
+            601
+        ],
+        "page_idx": 1
+    },
+    {
+        "type": "text",
+        "text": "where $\\hat { y }$ is the perdition results. UDA aims to minimize the target risk $ { \\varepsilon } _ { t } ( f )$ with the supervision of source data: ",
+        "bbox": [
+            100,
+            615,
+            485,
+            648
+        ],
+        "page_idx": 1
+    },
+    {
+        "type": "equation",
+        "img_path": "images/8fbe8e81c833c0ea3afa2d51c89be4fc5498f7906763c6e7a3c74b37f0e2a211.jpg",
+        "text": "$$\n\\varepsilon _ { t } ( f ) = \\operatorname* { P r } _ { ( x , y ) \\sim Q } [ f ( x ) \\neq y ]\n$$",
+        "text_format": "latex",
+        "bbox": [
+            215,
+            663,
+            371,
+            682
+        ],
+        "page_idx": 1
+    },
+    {
+        "type": "text",
+        "text": "Generally, the total loss for a UDA task is denoted as follows: ",
+        "bbox": [
+            121,
+            695,
+            489,
+            708
+        ],
+        "page_idx": 1
+    },
+    {
+        "type": "equation",
+        "img_path": "images/d112dc6b1e0212d7dd154335ff38303b3af2535a5f53fbf24f487cf1ac2b49d1.jpg",
+        "text": "$$\nL = L _ { c l s } + \\lambda L _ { { \\scriptscriptstyle U D A } }\n$$",
+        "text_format": "latex",
+        "bbox": [
+            242,
+            721,
+            344,
+            737
+        ],
+        "page_idx": 1
+    },
+    {
+        "type": "text",
+        "text": "where $L _ { c l s }$ is the classification loss in source domain as shown in Eq. (4). $L _ { U D A }$ is the domain adaption loss to reduce ",
+        "bbox": [
+            100,
+            752,
+            485,
+            784
+        ],
+        "page_idx": 1
+    },
+    {
+        "type": "text",
+        "text": "domain distribution discrepancy. $\\lambda$ is a trade-off parameter. ",
+        "bbox": [
+            517,
+            83,
+            882,
+            96
+        ],
+        "page_idx": 1
+    },
+    {
+        "type": "equation",
+        "img_path": "images/93c8dc191134436d4242e8ec27d7516b4fe878b5b4da74b670a372be384873b2.jpg",
+        "text": "$$\nL _ { c l c } = \\frac { 1 } { n _ { s } } \\sum _ { i = 1 } ^ { n _ { s } } J _ { c e } ( \\hat { y } _ { i } ^ { s } , y _ { i } ^ { s } )\n$$",
+        "text_format": "latex",
+        "bbox": [
+            636,
+            110,
+            781,
+            143
+        ],
+        "page_idx": 1
+    },
+    {
+        "type": "text",
+        "text": "where $J _ { c e } ( \\cdot , \\cdot )$ is cross-entropy loss. $\\hat { y } _ { i } ^ { s }$ and $y _ { i } ^ { s }$ are the predicted and real labels of the $i .$ -th sample in source domain. ",
+        "bbox": [
+            515,
+            158,
+            902,
+            186
+        ],
+        "page_idx": 1
+    },
+    {
+        "type": "text",
+        "text": "B. Details of the Proposed MACSAN ",
+        "text_level": 1,
+        "bbox": [
+            517,
+            192,
+            744,
+            205
+        ],
+        "page_idx": 1
+    },
+    {
+        "type": "text",
+        "text": "MACSAN is aimed at learning discriminative and domaininvariant features to realize accurate fault transfer diagnosis. Table პ and Fig. 1 give the structure of MACSAN in detail, MACSAN mainly comprises a shared feature extractor, a classifier. The LMMD metric is constructed to achieve domain adaption. ",
+        "bbox": [
+            517,
+            208,
+            900,
+            279
+        ],
+        "page_idx": 1
+    },
+    {
+        "type": "table",
+        "img_path": "images/6956da8d6af5a142a082564568aa906697471be2dc0b370f171d8ac0e8cfa9de.jpg",
+        "table_caption": [
+            "TABLE I. STRUCTURE OF MACSAN. (OC: OUTPUT CHANNEL, KS: KERNEL SIZE, S: STRIDE, PD: PADDING, NC: NUMBER OF FAULT CLASSES) "
+        ],
+        "table_footnote": [],
+        "table_body": "<table><tr><td rowspan=1 colspan=1>Components</td><td rowspan=1 colspan=1>Layersymbol</td><td rowspan=1 colspan=1>Operation</td><td rowspan=1 colspan=1>Outputfeaturesize</td></tr><tr><td rowspan=1 colspan=1></td><td rowspan=1 colspan=1>Input</td><td rowspan=1 colspan=1>=</td><td rowspan=1 colspan=1>1×2048</td></tr><tr><td rowspan=7 colspan=1>Shared featureextractor</td><td rowspan=1 colspan=1>CB</td><td rowspan=1 colspan=1>Convld(oc=4,ks=15,s=4,pd=7)-BN-Relu-Maxpoolingld (ks=2,s=2)</td><td rowspan=1 colspan=1>4×256</td></tr><tr><td rowspan=2 colspan=1>MACblock 1</td><td rowspan=1 colspan=1>Conv1d(oc=4,=3,2,pd=1)-BN-ReluConvld(oc=4,ks=5, s=2,pd=2)-BN-ReluConv1d(oc=4, ks=7,s=2,pd=3)-BN-ReluConvld(oc=4,ks=9,s=2,pd=4)-BN-Relu</td><td rowspan=1 colspan=1>16×128</td></tr><tr><td rowspan=1 colspan=1>ECA module-Maxpoolingld(ks=2,s=2)</td><td rowspan=1 colspan=1>16×64</td></tr><tr><td rowspan=2 colspan=1>MACblock 2</td><td rowspan=1 colspan=1>Convld(oc=8,ks=3,s=2,pd=1)-BN-ReluConv1d(oc=8,ks=5,s=2,pd=2)-BN-ReluConv1d(oc=8,ks=7,s2,pd=3)-BN-ReluConvld(oc=8,ks=9, s=2,pd=4)-BN-Relu</td><td rowspan=1 colspan=1>32×32</td></tr><tr><td rowspan=1 colspan=1>ECA module-Maxpoolingld(ks=2,s=2)</td><td rowspan=1 colspan=1>32×16</td></tr><tr><td rowspan=2 colspan=1>MACblock 3</td><td rowspan=1 colspan=1>Convld(oc=16,ks=3,=2,pd=1)-BN-ReluConvld(oc=16,ks=5,s=2,pd=2)-BN-ReluConvld(oc=16,ks=7,=2,pd=3)-BN-ReluConvld(oc=16,ks=9,s=2,pd=4)-BN-Relu</td><td rowspan=1 colspan=1>64×8</td></tr><tr><td rowspan=1 colspan=1>ECA module-Maxpoolld(ks=2,s=2)</td><td rowspan=1 colspan=1>64×4</td></tr><tr><td rowspan=1 colspan=1>Classifier</td><td rowspan=1 colspan=1>FC</td><td rowspan=1 colspan=1>Flatten-Linear(nc)-softmax()</td><td rowspan=1 colspan=1>nc</td></tr></table>",
+        "bbox": [
+            531,
+            313,
+            887,
+            780
+        ],
+        "page_idx": 1
+    },
+    {
+        "type": "discarded",
+        "text": "",
+        "bbox": [
+            489,
+            947,
+            509,
+            956
+        ],
+        "page_idx": 1
+    },
+    {
+        "type": "discarded",
+        "text": "Authorized licensed use limited to: TONGJI UNIVERSITY. Downloaded on April 02,2026 at 00:51:24 UTC from IEEE Xplore. Restrictions apply. ",
+        "bbox": [
+            122,
+            965,
+            870,
+            977
+        ],
+        "page_idx": 1
+    },
+    {
+        "type": "image",
+        "img_path": "images/82a516617c82c406ce4ab193193ba17b2ac08ef7a7ab0a48675d1c6a0cf3d234.jpg",
+        "image_caption": [
+            "Fig. 1. Overall architecture of the proposed MACSAN. "
+        ],
+        "image_footnote": [],
+        "bbox": [
+            102,
+            83,
+            442,
+            239
+        ],
+        "page_idx": 2
+    },
+    {
+        "type": "text",
+        "text": "1) Shared feature extractor: A shared feature extractor is built to learn deep fault features from the vibrational data. It is mainly composed of a convolution block (CB), and three multiscale attention convolution (MAC) blocks. The CB contains a convolution layer, a batch normalization (BN) layer, a Relu activation layer, and a max pooling layer. It is first used to learn some shallow features from the vibration data. Subsequently, three MAC blocks are built to adaptively extract and fuse multiscale features from vibration data from different operation conditions. Each MAC block contains a multi-scale convolution layer and an efficient channel attention (ECA) module [6]. The multi-scale convolution layer contains four branches with kernels of multiple sizes (the kernel sizes are set to 3, 5, 7, and 9) to learn multi-scale features. Subsequently, the learned multiscale features are concatenated, then processed by the ECA module for adaptive fusion to focus on useful features. The structure of ECA module can be seen in Fig. 1. Let $\\boldsymbol { x } \\in \\mathbb { R } ^ { C \\times W }$ be the input for the ECA module. First, the global average pooling (GAP) layer obtains the global spatial information of each channel as: $z = f _ { G A P } ( x )$ , where $f _ { G A P }$ is the global average pooling operation, $\\boldsymbol { z } \\in \\mathbb { R } ^ { C \\times 1 }$ is a scalar. Afterward, a convolution and a sigmoid activation layer are constructed to learn the channel-wise attention weight vector $w = f _ { s i g } f _ { c o n } ( z )$ , $f _ { c o n v }$ is the convolution operation, $f _ { s i g }$ is the sigmoid function, $\\boldsymbol { w } \\in \\mathbb { R } ^ { C \\times 1 }$ . Finally, the output is $y = x \\otimes w$ , $\\otimes$ is the elementwise multiplication. ",
+        "bbox": [
+            99,
+            265,
+            484,
+            594
+        ],
+        "page_idx": 2
+    },
+    {
+        "type": "text",
+        "text": "Let $G _ { s }$ be the shared feature extractor, $X _ { s } = \\{ x _ { i } ^ { s } \\} _ { i = 1 } ^ { n _ { s } }$ and $X _ { t } = \\{ x _ { j } ^ { t } \\} _ { j = 1 } ^ { n _ { t } }$ be the sample set from source and target domains, $H _ { s } = G _ { s } ( \\boldsymbol { X } _ { s } )$ and $H _ { t } = G _ { t } ( X _ { t } )$ are the learned features from $X _ { s }$ and $X _ { t }$ , where $H _ { s } = \\{ h _ { i } ^ { s } \\} _ { i = 1 } ^ { n _ { s } }$ and $H _ { t } = \\{ h _ { j } ^ { t } \\} _ { j = 1 } ^ { n _ { t } }$ . ",
+        "bbox": [
+            100,
+            601,
+            485,
+            673
+        ],
+        "page_idx": 2
+    },
+    {
+        "type": "text",
+        "text": "2) Classifier: In UDA, the classifier is trained based on the labeled samples from the source domain to minimize the classification loss and guarantee the classification accuracy. After the shared feature extractor is trained to learn domaininvariant features, the classifier can be applied to the target domain. In the proposed MACSAN, the classifier comprises a linear layer and a softmax layer. Let $G _ { _ c }$ denote classifier, the prediction result for an instance $x$ is $\\hat { y } = G _ { c } ( h )$ , where $h = G _ { s } \\left( x \\right)$ is the extracted feature from $G _ { s } .$ The loss function of the classifier is Cross-entropy loss. ",
+        "bbox": [
+            99,
+            680,
+            485,
+            787
+        ],
+        "page_idx": 2
+    },
+    {
+        "type": "text",
+        "text": "",
+        "bbox": [
+            515,
+            83,
+            899,
+            110
+        ],
+        "page_idx": 2
+    },
+    {
+        "type": "text",
+        "text": "3) LMMD: In UDA, MMD is commonly used to measure the discrepancy. Usually, the extracted features from feature extractor are utilized to construct the domain discrepancy metric, which can be expressed as: ",
+        "bbox": [
+            514,
+            116,
+            902,
+            164
+        ],
+        "page_idx": 2
+    },
+    {
+        "type": "equation",
+        "img_path": "images/f76bc57a066b28525c01f32d9eec404e396b0cf5e735aded2ea1ec054fcc4daa.jpg",
+        "text": "$$\nL _ { m m d } \\left( H _ { s } , H _ { t } \\right) = \\left\\| \\frac { 1 } { n _ { s } } \\sum _ { i = 1 } ^ { n _ { s } } \\phi \\big ( h _ { i } ^ { s } \\big ) - \\frac { 1 } { n _ { t } } \\sum _ { j = 1 } ^ { n _ { t } } \\phi \\big ( h _ { j } ^ { t } \\big ) \\right\\| _ { \\mathcal { H } } ^ { 2 }\n$$",
+        "text_format": "latex",
+        "bbox": [
+            563,
+            178,
+            852,
+            215
+        ],
+        "page_idx": 2
+    },
+    {
+        "type": "text",
+        "text": "where $H _ { s }$ and $H _ { t }$ are the extracted features of the source and target samples from the shared feature extractor . $\\mathcal { H }$ denotes the reproducing kernel Hilbert space (RKHS). $\\phi ( \\cdot )$ denotes a feature mapping function from the raw sample to RKHS. The model can improve the ability to learn domain-invariant features via minimizing this metric. However, most MMD-based or adversarial learning based UDA methods mainly align the global distributions of source and target domains, which ignores the relationship of corresponding subdomains with the same class and will lose fine-grained information. ",
+        "bbox": [
+            515,
+            229,
+            900,
+            357
+        ],
+        "page_idx": 2
+    },
+    {
+        "type": "text",
+        "text": "Therefore, we adopt the LMMD [7], which considers the weights of the samples according to their class information, to measure the corresponding subdomain discrepancies of the source and target domain in RKHS. Also, features extracted from the shared feature extractor are utilized to construct LMMD metric: ",
+        "bbox": [
+            515,
+            362,
+            900,
+            434
+        ],
+        "page_idx": 2
+    },
+    {
+        "type": "equation",
+        "img_path": "images/768c6f7e5d2d81b0f67a28adb7d0a232d66d8c8d1b09b0c430705fe7b219ff52.jpg",
+        "text": "$$\nL _ { l m m d } \\left( H _ { s } , H _ { t } \\right) = \\frac { 1 } { C } \\sum _ { c = 1 } ^ { C } \\left\\| \\frac { 1 } { n _ { s } } \\sum _ { i = 1 } ^ { n _ { s } } w _ { i } ^ { s c } \\phi \\left( h _ { i } ^ { s } \\right) - \\frac { 1 } { n _ { t } } \\sum _ { j = 1 } ^ { n _ { t } } w _ { j } ^ { t c } \\phi \\left( h _ { j } ^ { t } \\right) \\right\\| _ { \\mathcal { H } } ^ { 2 }\n$$",
+        "text_format": "latex",
+        "bbox": [
+            529,
+            448,
+            877,
+            485
+        ],
+        "page_idx": 2
+    },
+    {
+        "type": "text",
+        "text": "where $C$ represents category number. $w _ { i } ^ { s c }$ and $\\boldsymbol { w } _ { j } ^ { t c }$ is the weight of $x _ { i } ^ { s }$ and $\\boldsymbol { x } _ { j } ^ { t }$ from the same category $c$ . It should be noted that both $\\sum _ { i = 1 } ^ { n _ { s } } w _ { i } ^ { s c }$ and $\\sum _ { i = 1 } ^ { n _ { s } } w _ { i } ^ { t c }$ are equal to 1. The corresponding labels of $x _ { i } ^ { s }$ and $\\boldsymbol { x } _ { j } ^ { t }$ are needed to compute the weight $w _ { i } ^ { s c }$ and $\\boldsymbol { w } _ { j } ^ { t c }$ . For the sample $x _ { i } ^ { s }$ in source domain, its real label $y _ { i } ^ { s }$ is utilized as a one-hot vector to compute $w _ { i } ^ { s c }$ as follows: ",
+        "bbox": [
+            514,
+            499,
+            900,
+            636
+        ],
+        "page_idx": 2
+    },
+    {
+        "type": "equation",
+        "img_path": "images/bdf511268774a9b5ad80e65967be062fb89d0b7ded72a77f1052cc6acb338300.jpg",
+        "text": "$$\nw _ { i } ^ { s c } = \\frac { y _ { i c } ^ { s } } { \\sum _ { \\left( x _ { i } ^ { s } , y _ { i } ^ { s } \\right) \\in D _ { s } } y _ { i c } ^ { s } }\n$$",
+        "text_format": "latex",
+        "bbox": [
+            643,
+            650,
+            773,
+            688
+        ],
+        "page_idx": 2
+    },
+    {
+        "type": "text",
+        "text": "where $y _ { i c } ^ { s }$ is the $c$ -th element of $y _ { i } ^ { s } \\ .$ . However, the label of the target sample $y _ { i } ^ { t }$ is not available in unsupervised adaption scenario. Thus, the pseudo-labeling strategy is utilized. The predicted result $\\hat { y } _ { j } ^ { t } = G _ { c } G _ { s } ( x _ { j } ^ { t } )$ is a probability distribution, which represents the probability of sample $\\boldsymbol { x } _ { j } ^ { t }$ belonging to each class among the total $C$ classes. It’s a natural idea to assign $\\boldsymbol { x } _ { j } ^ { t }$ to each of the C categories based on the predicted probability $\\hat { \\boldsymbol y } _ { j } ^ { t } \\mathrm { . }$ We can obtain the weight $\\boldsymbol { w } _ { j } ^ { t c }$ as follows: ",
+        "bbox": [
+            514,
+            702,
+            900,
+            784
+        ],
+        "page_idx": 2
+    },
+    {
+        "type": "discarded",
+        "text": "155 ",
+        "bbox": [
+            487,
+            947,
+            509,
+            956
+        ],
+        "page_idx": 2
+    },
+    {
+        "type": "discarded",
+        "text": "Authorized licensed use limited to: TONGJI UNIVERSITY. Downloaded on April 02,2026 at 00:51:24 UTC from IEEE Xplore. Restrictions apply. ",
+        "bbox": [
+            124,
+            965,
+            870,
+            977
+        ],
+        "page_idx": 2
+    },
+    {
+        "type": "text",
+        "text": "",
+        "bbox": [
+            99,
+            82,
+            485,
+            130
+        ],
+        "page_idx": 3
+    },
+    {
+        "type": "equation",
+        "img_path": "images/07bdafb34ff2132d78ea958fce67cd20077c01dc97387d306eec695d533329e1.jpg",
+        "text": "$$\nw _ { j } ^ { t c } = \\frac { y _ { j c } ^ { t } } { \\sum _ { \\left( x _ { j } ^ { t } , y _ { j } ^ { t } \\right) \\in D _ { t } } y _ { j c } ^ { t } }\n$$",
+        "text_format": "latex",
+        "bbox": [
+            228,
+            148,
+            359,
+            186
+        ],
+        "page_idx": 3
+    },
+    {
+        "type": "text",
+        "text": "where $y _ { j c } ^ { t }$ represents the $c$ -th element of $y _ { j } ^ { t }$ . ",
+        "bbox": [
+            124,
+            200,
+            398,
+            215
+        ],
+        "page_idx": 3
+    },
+    {
+        "type": "text",
+        "text": "By minimizing the LMMD in the training stage, the finegrained category information is leveraged and the corresponding subdomain distributions can be aligned to realize domain adaption. Then, the trained model can extract invariant features from different domains for fault transfer diagnosis. ",
+        "bbox": [
+            100,
+            224,
+            485,
+            284
+        ],
+        "page_idx": 3
+    },
+    {
+        "type": "text",
+        "text": "C. Learning Strategy ",
+        "text_level": 1,
+        "bbox": [
+            102,
+            291,
+            235,
+            303
+        ],
+        "page_idx": 3
+    },
+    {
+        "type": "text",
+        "text": "The proposed MACSAN integrates supervised learning on source domain and subdomain adaption on both source and target domains. This subsection introduces the learning strategy. ",
+        "bbox": [
+            100,
+            305,
+            485,
+            341
+        ],
+        "page_idx": 3
+    },
+    {
+        "type": "text",
+        "text": "1) Loss function: the proposed MACSAN learns supervision on source data while estimating domain discrepancy using LMMD. The objective loss function has two parts: $L _ { c l s }$ and $L _ { l m m d } \\ . \\ L _ { c l s }$ is the classification loss on the source domain to guarantee the classification accuracy, while $L _ { l m m d }$ is the domain adaption loss based on LMMD to align the relevant subdomains distributions. The final loss function is: ",
+        "bbox": [
+            100,
+            347,
+            485,
+            439
+        ],
+        "page_idx": 3
+    },
+    {
+        "type": "equation",
+        "img_path": "images/afefc7510036f57b966d6a94f9d3ab38bf87232d13fde09bd6ceaf9df7942e3d.jpg",
+        "text": "$$\n\\begin{array} { l } { { \\displaystyle { \\cal L } = { \\cal L } _ { { c l s } } + { \\lambda } { \\cal L } _ { { l m m d } } } \\ ~ } \\\\ { { \\displaystyle = \\frac { 1 } { n _ { s } } \\sum _ { i = 1 } ^ { n _ { s } } J _ { { c e } } ( \\hat { y } _ { i } ^ { s } , y _ { i } ^ { s } ) + { \\lambda } { \\cal L } _ { { l m m d } } \\left( H _ { s } , H _ { t } \\right) } } \\end{array}\n$$",
+        "text_format": "latex",
+        "bbox": [
+            168,
+            453,
+            418,
+            505
+        ],
+        "page_idx": 3
+    },
+    {
+        "type": "text",
+        "text": "where $\\lambda$ denotes a trade-off parameter set to 0.5. ",
+        "bbox": [
+            124,
+            517,
+            425,
+            530
+        ],
+        "page_idx": 3
+    },
+    {
+        "type": "text",
+        "text": "2) Training algorithm: Like common deep neural networks, MACSAN is trained through the standard mini-batch gradient back-propagation algorithm. There are $n$ labeled source samples and $n$ unlabeled target samples in each mini-batch. The objective loss function is gradually minimized via multiple gradient descent, and the trained model is then applied for cross-domain diagnosis. ",
+        "bbox": [
+            100,
+            536,
+            484,
+            618
+        ],
+        "page_idx": 3
+    },
+    {
+        "type": "image",
+        "img_path": "images/4695d7ce936ec8c460d833577dcd16093655abf1ca3108a0b57d0146551b398b.jpg",
+        "image_caption": [
+            "Fig. 2. The SQ experimental platform. "
+        ],
+        "image_footnote": [],
+        "bbox": [
+            102,
+            624,
+            468,
+            770
+        ],
+        "page_idx": 3
+    },
+    {
+        "type": "text",
+        "text": "A. Experimental Setup ",
+        "text_level": 1,
+        "bbox": [
+            517,
+            101,
+            655,
+            112
+        ],
+        "page_idx": 3
+    },
+    {
+        "type": "text",
+        "text": "1) Dataset introduction: The bearing fault simulation experiment is conducted on the Spectra Quest mechanical fault simulation platform, the type of bearing is NSK6203. As displayed in Fig. 2, the experimental platform mainly comprises three parts: a motor, a rotor, and a load device. Coco80 data recorder is used to acquire the vibrational data of the motor bearing through the acceleration sensor. The sampling frequency is $2 5 . 6 \\mathrm { k H z }$ . Five types of bearing, including normal condition (NC), mild inner ring fault (IF1), severe inner ring fault (IF2), mild outer ring fault (OF1), and severe outer ring fault (OF2) are manufactured and tested. Three different working conditions with rotating frequencies of $1 9 \\mathrm { H z }$ , $2 9 \\mathrm { H z }$ , and 39Hz are simulated. ",
+        "bbox": [
+            517,
+            116,
+            900,
+            268
+        ],
+        "page_idx": 3
+    },
+    {
+        "type": "text",
+        "text": "For the data collected from each operating condition, 300 samples are obtained from each health state, with 2048 sampling points for each sample. We randomly divided the samples of each state into the training and test set at a ratio of 1:1. A total of six transfer tasks are set, which are given in Table ჟ. ",
+        "bbox": [
+            515,
+            275,
+            900,
+            334
+        ],
+        "page_idx": 3
+    },
+    {
+        "type": "table",
+        "img_path": "images/40521db37a19d1e829a585d8f99c405905c5d6181ff34730e0b722284d194a55.jpg",
+        "table_caption": [
+            "TABLE II. TRANSFER TASKS FOR CROSS-DOMAIN FAULT DIAGNOSIS "
+        ],
+        "table_footnote": [],
+        "table_body": "<table><tr><td rowspan=1 colspan=1>Task</td><td rowspan=1 colspan=1>S1</td><td rowspan=1 colspan=1>S2</td><td rowspan=1 colspan=1>S3</td><td rowspan=1 colspan=1>S4</td><td rowspan=1 colspan=1>S5</td><td rowspan=1 colspan=1>S6</td></tr><tr><td rowspan=1 colspan=1>Source speed/Hz</td><td rowspan=1 colspan=1>19</td><td rowspan=1 colspan=1>19</td><td rowspan=1 colspan=1>29</td><td rowspan=1 colspan=1>29</td><td rowspan=1 colspan=1>39</td><td rowspan=1 colspan=1>39</td></tr><tr><td rowspan=1 colspan=1>Target speed/Hz</td><td rowspan=1 colspan=1>29</td><td rowspan=1 colspan=1>39</td><td rowspan=1 colspan=1>19</td><td rowspan=1 colspan=1>39</td><td rowspan=1 colspan=1>19</td><td rowspan=1 colspan=1>29</td></tr></table>",
+        "bbox": [
+            515,
+            360,
+            902,
+            392
+        ],
+        "page_idx": 3
+    },
+    {
+        "type": "text",
+        "text": "2) Comparison methods: To evaluate the performance of MACSAN and validate its robustness and superiority, other five state-of-the-art diagnosis models are adopted as comparison methods, which are introduced as follows: ",
+        "bbox": [
+            515,
+            393,
+            900,
+            438
+        ],
+        "page_idx": 3
+    },
+    {
+        "type": "text",
+        "text": "The CNN, which has the same architecture with the proposed MACSAN but replaces the MAC blocks with sing-scale convolution blocks with a kernel size of 3, and the domain adaption metric is removed.   \nx The MACNN, which removes the domain adaption metric in the proposed MACSAN.   \nx The deep adaptation network (DAN) [8] is a classic method which uses a multi-kernel MMD metric to measure the domain discrepancy. The domain adversarial neural network (DANN) [9] reduces the domain discrepancy via adversarial learning with an additional domain discriminator.   \nThe joint adaptation network (JAN) [10] measures the empirical joint distribution of source and target domains with a joint MMD to reduce the domain shift. ",
+        "bbox": [
+            537,
+            445,
+            900,
+            650
+        ],
+        "page_idx": 3
+    },
+    {
+        "type": "text",
+        "text": "Note that both CNN and MACNN only use labeled source samples to train the model and then are applied in the target domain. DAN, DANN, and JAN have identical network structures as MACSAN, but with their corresponding domain adaption techniques as introduced above. The training hypermeters for all the models are as follows: the batch size is 64, Adam optimizer is adopted, the initial learning rate is 1e-3. The max train epochs is 100. All the models and experiments are implemented based on a Windows 10 system with an Intel i5- 11400F CPU, Nvida1660s GPU, 16G RAM, and a Pytorch 1.8 library. ",
+        "bbox": [
+            517,
+            657,
+            900,
+            787
+        ],
+        "page_idx": 3
+    },
+    {
+        "type": "discarded",
+        "text": "156 ",
+        "bbox": [
+            489,
+            947,
+            510,
+            956
+        ],
+        "page_idx": 3
+    },
+    {
+        "type": "discarded",
+        "text": "Authorized licensed use limited to: TONGJI UNIVERSITY. Downloaded on April 02,2026 at 00:51:24 UTC from IEEE Xplore. Restrictions apply. ",
+        "bbox": [
+            122,
+            965,
+            870,
+            977
+        ],
+        "page_idx": 3
+    },
+    {
+        "type": "discarded",
+        "text": "III. CASE STUDY ",
+        "bbox": [
+            652,
+            83,
+            752,
+            93
+        ],
+        "page_idx": 3
+    },
+    {
+        "type": "text",
+        "text": "B. Experimental Results and Analysis ",
+        "text_level": 1,
+        "bbox": [
+            100,
+            83,
+            331,
+            95
+        ],
+        "page_idx": 4
+    },
+    {
+        "type": "text",
+        "text": "7DEOH\u0003რ gives the test results in six transfer tasks of each method, all the methods are repeated five times on each task to get the average. The traditional CNN model only uses the samples of source domain for training and then it is directly applied to the target domain. It performs the poorest on each transfer task owing to the domain shift under different operating conditions. MACNN performs better than CNN with the ability to learn and fuse multi-scale features from different operating conditions, which validates the effectiveness of MAC block. DAN and DANN are classic UDA methods based on feature alignment and adversarial learning correspondingly, they obtain significant improvements on the transfer diagnosis accuracy compared to the two aforementioned traditional methods, which demonstrate that domain adaption is critical for cross-domain fault diagnosis. JAN further enhances transfer diagnostic performance, as it can better learn domain-invariant features by learning the representations of multiple layers across domains and then aligning the joint distribution. ",
+        "bbox": [
+            100,
+            98,
+            484,
+            309
+        ],
+        "page_idx": 4
+    },
+    {
+        "type": "text",
+        "text": "However, DAN, DANN, and JAN only align the global distributions of different domains and overlook fine-grained information. MACSAN achieves the highest fault diagnosis accuracies on each transfer task, as it is able to leverage the finegrained information of the corresponding subdomains to better reduce domain shift and capture invariant features. Besides, the domain shifts between S2 $\\bar { 1 } 9 \\mathrm { H z } {  } 3 9 \\mathrm { H z } ,$ ) and S5 $( 3 9 \\mathrm { H z } {  } 1 9 \\mathrm { H z } )$ are greater than other tasks due to the larger speed difference. We can see that the test results of all other methods have a large decline in task S2 and task S5, while the proposed MACSAN could obtain stable performance on each diagnostic task. ",
+        "bbox": [
+            100,
+            315,
+            484,
+            444
+        ],
+        "page_idx": 4
+    },
+    {
+        "type": "table",
+        "img_path": "images/8a069ebdfbffd8112e634520ff9644a55b521c4aabd66e49ef7c13e838b4ba87.jpg",
+        "table_caption": [
+            "TABLE III. CROSS-DOMAIN DIAGNOSIS RESULTS OF DIFFERENT METHODS "
+        ],
+        "table_footnote": [],
+        "table_body": "<table><tr><td rowspan=2 colspan=1>Task</td><td rowspan=1 colspan=6>Accuracy/%</td></tr><tr><td rowspan=1 colspan=1>CNN</td><td rowspan=1 colspan=1>MACNN</td><td rowspan=1 colspan=1>DAN</td><td rowspan=1 colspan=1>DANN</td><td rowspan=1 colspan=1>JAN</td><td rowspan=1 colspan=1>MACSAN</td></tr><tr><td rowspan=1 colspan=1>S1</td><td rowspan=1 colspan=1>56.85</td><td rowspan=1 colspan=1>78.71</td><td rowspan=1 colspan=1>90.99</td><td rowspan=1 colspan=1>84.72</td><td rowspan=1 colspan=1>95.69</td><td rowspan=1 colspan=1>99.89</td></tr><tr><td rowspan=1 colspan=1>S2</td><td rowspan=1 colspan=1>44.69</td><td rowspan=1 colspan=1>53.15</td><td rowspan=1 colspan=1>82.61</td><td rowspan=1 colspan=1>78.91</td><td rowspan=1 colspan=1>88.40</td><td rowspan=1 colspan=1>98.21</td></tr><tr><td rowspan=1 colspan=1>S3</td><td rowspan=1 colspan=1>68.13</td><td rowspan=1 colspan=1>77.05</td><td rowspan=1 colspan=1>93.92</td><td rowspan=1 colspan=1>92.24</td><td rowspan=1 colspan=1>96.05</td><td rowspan=1 colspan=1>99.65</td></tr><tr><td rowspan=1 colspan=1>S4</td><td rowspan=1 colspan=1>67.23</td><td rowspan=1 colspan=1>71.23</td><td rowspan=1 colspan=1>91.89</td><td rowspan=1 colspan=1>83.99</td><td rowspan=1 colspan=1>94.19</td><td rowspan=1 colspan=1>99.87</td></tr><tr><td rowspan=1 colspan=1>S5</td><td rowspan=1 colspan=1>42.08</td><td rowspan=1 colspan=1>56.27</td><td rowspan=1 colspan=1>80.88</td><td rowspan=1 colspan=1>72.37</td><td rowspan=1 colspan=1>90.16</td><td rowspan=1 colspan=1>98.99</td></tr><tr><td rowspan=1 colspan=1>S6</td><td rowspan=1 colspan=1>65.10</td><td rowspan=1 colspan=1>72.51</td><td rowspan=1 colspan=1>92.35</td><td rowspan=1 colspan=1>82.93</td><td rowspan=1 colspan=1>94.48</td><td rowspan=1 colspan=1>99.87</td></tr></table>",
+        "bbox": [
+            100,
+            470,
+            484,
+            549
+        ],
+        "page_idx": 4
+    },
+    {
+        "type": "text",
+        "text": "In addition, to further analyze the experimental results in an intuitive way, the t-distributed stochastic neighbor embedding (t-SNE) method is adopted. Take the transfer task S6 as an example, the output features of the classifier in each method are visualized using t-SNE in Fig. 3. The features learned by the two conventional methods CNN and MACNN from different domains have large distribution discrepancy, resulting in poor cross-domain diagnosis performance. DAN, DANN, and JAN can reduce distribution discrepancy with their corresponding domain adaption technique. However, there is still some distribution discrepancy in some of the subdomains. As can be seen in Fig. 3(f), MACSAN realizes domain adaptation via aligning the distributions of subdomains. and can learn better extracted domain-invariant features. Besides, compared with other methods, the learned features of different fault categories are more separable, while the features of the same category are more compact. ",
+        "bbox": [
+            100,
+            555,
+            484,
+            753
+        ],
+        "page_idx": 4
+    },
+    {
+        "type": "image",
+        "img_path": "images/425ed0ae62da1c6c11221aaa4f89e74883b6a52a0b1446d31d80fd2fdfa05554.jpg",
+        "image_caption": [
+            "Fig. 3. Visualization results of each method using t-SNE. "
+        ],
+        "image_footnote": [],
+        "bbox": [
+            515,
+            85,
+            885,
+            243
+        ],
+        "page_idx": 4
+    },
+    {
+        "type": "text",
+        "text": "IV. CONCLUSION ",
+        "text_level": 1,
+        "bbox": [
+            648,
+            268,
+            754,
+            280
+        ],
+        "page_idx": 4
+    },
+    {
+        "type": "text",
+        "text": "To improve the diagnostic performance for rotating machinery in unsupervised cross-domain scenarios, a multiscale attention convolution subdomain adaption network (MACSAN) is proposed in this work. First, a multi-scale attention convolution block is built to extract fault features of multiple scales from the original vibrational signals and implement adaptive fusion. Besides, the Local maximum mean discrepancy metric is constructed to achieve better domain adaption, which can leverage the fine-grained category information to align the corresponding subdomain distributions and reduce the domain shift across domains. A case study is carried out on a bearing dataset with multiple operation conditions. The experimental results verify the adaptability and robustness of MACSAN for cross-domain fault diagnosis. ",
+        "bbox": [
+            517,
+            285,
+            899,
+            449
+        ],
+        "page_idx": 4
+    },
+    {
+        "type": "text",
+        "text": "ACKNOWLEDGMENT ",
+        "text_level": 1,
+        "bbox": [
+            645,
+            460,
+            769,
+            469
+        ],
+        "page_idx": 4
+    },
+    {
+        "type": "text",
+        "text": "This research is supported financially by the National Natural Science Foundation of China (No. 52275129), Guangxi Science and Technology Major Project(No. Guike AA23062031), Key Research and Development Program of Shaanxi(2022LL-JB-19) and Fundamental Research Funds for the Central Universities (No. XZY022023062). ",
+        "bbox": [
+            515,
+            474,
+            899,
+            544
+        ],
+        "page_idx": 4
+    },
+    {
+        "type": "text",
+        "text": "REFERENCES ",
+        "text_level": 1,
+        "bbox": [
+            668,
+            554,
+            746,
+            564
+        ],
+        "page_idx": 4
+    },
+    {
+        "type": "text",
+        "text": "[1] F. Xue, W. Zhang, F. Xue, D. Li, S. Xie, and J. Fleischer, “A novel intelligent fault diagnosis method of rolling bearing based on two-stream feature fusion convolutional neural network,” Measurement, vol. 176, p. 109226, May 2021, doi: 10.1016/j.measurement.2021.109226.   \n[2] Y. Zhang, T. Zhou, X. Huang, L. Cao, and Q. Zhou, “Fault diagnosis of rotating machinery based on recurrent neural networks,” Measurement, vol. 171, p. 108774, Feb. 2021, doi: 10.1016/j.measurement.2020.108774.   \n[3] Z. Zhao et al., “Applications of Unsupervised Deep Transfer Learning to Intelligent Fault Diagnosis: A Survey and Comparative Study,” IEEE Trans. Instrum. Meas., vol. 70, pp. 1–28, 2021, doi: 10.1109/TIM.2021.3116309.   \n[4] X. Li, W. Zhang, Q. Ding, and J.-Q. Sun, “Multi-Layer domain adaptation method for rolling bearing fault diagnosis,” Signal Processing, vol. 157, pp. 180–197, Apr. 2019, doi: 10.1016/j.sigpro.2018.12.005.   \n[5] S. Liu, H. Wang, J. Tang, and X. Zhang, “Research on fault diagnosis of gas turbine rotor based on adversarial discriminative domain adaption transfer learning,” Measurement, vol. 196, p. 111174, Jun. 2022, doi: 10.1016/j.measurement.2022.111174.   \n[6] Q. Wang, B. Wu, P. Zhu, P. Li, W. Zuo, and Q. Hu, “ECA-Net: Efficient Channel Attention for Deep Convolutional Neural Networks,” arXiv:1910.03151 [cs], Apr. 2020, Accessed: Aug. 30, 2021. [Online]. Available: http://arxiv.org/abs/1910.03151   \n[7] Y. Zhu et al., “Deep Subdomain Adaptation Network for Image Classification,” IEEE Trans. Neural Netw. Learning Syst., vol. 32, no. 4, pp. 1713–1722, Apr. 2021, doi: 10.1109/TNNLS.2020.2988928.   \n[8] M. Long, Y. Cao, J. Wang, and M. I. Jordan, “Learning Transferable Features with Deep Adaptation Networks”.   \n[9] Y. Ganin et al., “Domain-Adversarial Training of Neural Networks,” in Domain Adaptation in Computer Vision Applications, G. Csurka, Ed., in Advances in Computer Vision and Pattern Recognition. , Cham: Springer ",
+        "bbox": [
+            515,
+            569,
+            900,
+            796
+        ],
+        "page_idx": 4
+    },
+    {
+        "type": "discarded",
+        "text": "",
+        "bbox": [
+            489,
+            947,
+            509,
+            956
+        ],
+        "page_idx": 4
+    },
+    {
+        "type": "discarded",
+        "text": "Authorized licensed use limited to: TONGJI UNIVERSITY. Downloaded on April 02,2026 at 00:51:24 UTC from IEEE Xplore. Restrictions apply. ",
+        "bbox": [
+            124,
+            965,
+            870,
+            977
+        ],
+        "page_idx": 4
+    },
+    {
+        "type": "text",
+        "text": "",
+        "bbox": [
+            99,
+            82,
+            484,
+            166
+        ],
+        "page_idx": 5
+    },
+    {
+        "type": "text",
+        "text": "International Publishing, 2017, pp. 189–209. doi: 10.1007/978-3-319- 58347-1_10. [10] M. Long, H. Zhu, J. Wang, and M. I. Jordan, “Deep Transfer Learning with Joint Adaptation Networks,” in Proceedings of the 34th International Conference on Machine Learning, PMLR, Jul. 2017, pp. 2208–2217. Accessed: Jan. 29, 2024. [Online]. Available: https://proceedings.mlr.press/v70/long17a.html ",
+        "bbox": [
+            515,
+            82,
+            900,
+            153
+        ],
+        "page_idx": 5
+    },
+    {
+        "type": "discarded",
+        "text": "158 ",
+        "bbox": [
+            489,
+            947,
+            509,
+            956
+        ],
+        "page_idx": 5
+    },
+    {
+        "type": "discarded",
+        "text": "Authorized licensed use limited to: TONGJI UNIVERSITY. Downloaded on April 02,2026 at 00:51:24 UTC from IEEE Xplore. Restrictions apply. ",
+        "bbox": [
+            126,
+            965,
+            870,
+            977
+        ],
+        "page_idx": 5
+    }
+]

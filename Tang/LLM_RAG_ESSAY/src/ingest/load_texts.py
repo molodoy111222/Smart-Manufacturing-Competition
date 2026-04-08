@@ -17,8 +17,10 @@ def load_raw_texts(raw_dir: Path) -> List[Tuple[Path, str]]:
             try:
                 text = p.read_text(encoding="utf-8")
                 if text.strip():
+                    
                     items.append((p, text))
             except Exception as e:
                 print(f"⚠️ 读取失败 {p}: {e}")
     
     return sorted(items, key=lambda x: x[0].name)
+

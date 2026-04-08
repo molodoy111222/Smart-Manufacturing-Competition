@@ -1,0 +1,124 @@
+search_plan:
+  topic_terms:
+    - fault diagnosis
+    - condition monitoring
+    - industrial systems
+    - mechanical systems
+    - power systems
+    - sensor networks
+  task_terms:
+    - cross-domain
+    - domain adaptation
+    - few-shot learning
+    - transfer learning
+    - fault data generation
+  method_terms:
+    - style transfer
+    - domain adversarial training
+    - feature alignment
+    - deep learning
+    - data augmentation
+  exclusion_terms:
+    - software engineering
+    - natural language processing
+    - computer vision
+    - medical imaging
+  reading_questions:
+    - Which search terms should be refined first?
+    - Which papers are truly relevant to this direction?
+    - What is the most credible code MVP after reading the literature?
+    - Has a closely related problem formulation already been published?
+    - Which papers are the strongest evidence that this idea is or is not novel enough?
+    - What operating-condition transfer setup is used in the most relevant papers?
+    - What representations and constraints appear repeatedly in successful methods?
+    - What is the smallest code prototype that can validate the claim?
+  source_queries:
+    -
+      source: ieee
+      query: ("fault diagnosis" OR "condition monitoring" OR "industrial systems" OR "mechanical systems" OR "power systems" OR "sensor networks") AND ((cross-domain OR "domain adaptation" OR "few-shot learning" OR "transfer learning" OR "fault data generation") AND ("style transfer" OR "domain adversarial training" OR "feature alignment" OR "deep learning" OR "data augmentation")) NOT ("software engineering" OR "natural language processing" OR "computer vision" OR "medical imaging")
+      rationale: "Primary engineering source; query follows IEEE bucket style: TOPIC AND (CONTROL AND METHOD)."
+    -
+      source: arxiv
+      query: ("fault diagnosis" OR "condition monitoring" OR "industrial systems" OR "mechanical systems" OR "power systems" OR "sensor networks") AND ((cross-domain OR "domain adaptation" OR "few-shot learning" OR "transfer learning" OR "fault data generation") AND ("style transfer" OR "domain adversarial training" OR "feature alignment" OR "deep learning" OR "data augmentation")) NOT ("software engineering" OR "natural language processing" OR "computer vision" OR "medical imaging")
+      rationale: Useful for recent preprints once the IEEE-style terms are stable.
+    -
+      source: semantic_scholar
+      query: ("fault diagnosis" OR "condition monitoring" OR "industrial systems" OR "mechanical systems" OR "power systems" OR "sensor networks") AND ((cross-domain OR "domain adaptation" OR "few-shot learning" OR "transfer learning" OR "fault data generation") AND ("style transfer" OR "domain adversarial training" OR "feature alignment" OR "deep learning" OR "data augmentation")) NOT ("software engineering" OR "natural language processing" OR "computer vision" OR "medical imaging")
+      rationale: Useful for citation expansion around the IEEE seed results.
+    -
+      source: crossref
+      query: ("fault diagnosis" OR "condition monitoring" OR "industrial systems" OR "mechanical systems" OR "power systems" OR "sensor networks") AND ((cross-domain OR "domain adaptation" OR "few-shot learning" OR "transfer learning" OR "fault data generation") AND ("style transfer" OR "domain adversarial training" OR "feature alignment" OR "deep learning" OR "data augmentation")) NOT ("software engineering" OR "natural language processing" OR "computer vision" OR "medical imaging")
+      rationale: Useful for metadata cleanup and DOI coverage.
+  year_from: 2018
+  year_to: 2024
+  max_items: 40
+stage_status:
+  01_scoping: in_progress
+  02_search: completed
+  03_papers: completed
+  04_reading: completed
+  05_synthesis: in_progress
+  06_ideation: in_progress
+  07_code: in_progress
+  08_writing: completed
+settings:
+  projects_dirname: projects
+  default_year_from: 2023
+  default_year_to: 2026
+  default_max_items: 40
+  default_sources:
+    - ieee
+    - arxiv
+    - semantic_scholar
+    - crossref
+  external_tools:
+    ieee_pipeline: "D:\\Smart Manufacturing Competition\\Yu\\DownloadPDF\\ieee_pipeline.py"
+    ieee_config: "D:\\Smart Manufacturing Competition\\Yu\\DownloadPDF\\config_ieee.py"
+    mineru_convert: "D:\\Smart Manufacturing Competition\\Yu\\DownloadPDF\\mineru_convert.py"
+  llm_base_url: "https://api.siliconflow.cn/v1"
+  llm_model: Pro/deepseek-ai/DeepSeek-V3.2
+  llm_timeout_s: 180
+  paper_dirs:
+    pdf_dirname: pdfs
+    metadata_dirname: metadata
+    parsed_dirname: parsed_markdown
+brief:
+  project_name: fault-style-transfer-research
+  domain: power systems, industrial processes, mechanical systems
+  problem_statement: Recovered from an existing project manifest. Please refine the idea in the next dialogue round.
+  initial_idea: "Recovered from existing search buckets: power systems, industrial processes, mechanical systems, transfer learning, domain adaptation, cross-domain, deep learning, fault data generation"
+  desired_outcomes:
+  keywords_positive:
+    - power systems
+    - industrial processes
+    - mechanical systems
+    - fault diagnosis
+    - condition monitoring
+    - sensor networks
+    - transfer learning
+    - domain adaptation
+    - cross-domain
+    - few-shot learning
+  keywords_negative:
+    - software engineering
+    - natural language processing
+    - computer vision
+    - medical imaging
+  candidate_methods:
+    - deep learning
+    - fault data generation
+    - style transfer
+    - domain adversarial training
+    - feature alignment
+  available_assets:
+  seed_papers:
+  preferred_venues:
+  evaluation_targets:
+  questions_for_agent:
+    - Which search terms should be refined first?
+    - Which papers are truly relevant to this direction?
+    - What is the most credible code MVP after reading the literature?
+  writing_goal: Form a paper-ready research package after literature review and code planning.
+  notes: 
+project_dir: "D:\Smart Manufacturing Competition\Tang\HR_research\projects\fault-style-transfer-research"
+project_slug: fault-style-transfer-research

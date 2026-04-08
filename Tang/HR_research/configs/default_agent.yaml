@@ -1,0 +1,21 @@
+projects_dirname: "projects"
+default_year_from: 2023
+default_year_to: 2026
+default_max_items: 40
+default_sources:
+  - "ieee"
+
+external_tools:
+  ieee_pipeline: "D:\\Smart Manufacturing Competition\\Yu\\DownloadPDF\\ieee_pipeline.py"
+  ieee_config: "D:\\Smart Manufacturing Competition\\Yu\\DownloadPDF\\config_ieee.py"
+  mineru_convert: "D:\\Smart Manufacturing Competition\\Yu\\DownloadPDF\\mineru_convert.py"
+
+paper_dirs:
+  pdf_dirname: "pdfs"
+  metadata_dirname: "metadata"
+  parsed_dirname: "parsed_markdown"
+
+llm:
+  base_url: "https://api.siliconflow.cn/v1"
+  model: "Pro/deepseek-ai/DeepSeek-V3.2"
+  timeout_s: 180
