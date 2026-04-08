@@ -1,5 +1,6 @@
 param(
-    [string]$PythonExe = ""
+    [string]$PythonExe = "",
+    [string]$Paper = ""
 )
 
 $ErrorActionPreference = "Stop"
@@ -62,7 +63,12 @@ $pythonPath = Resolve-PythonExe -RequestedPython $PythonExe
 Write-Host "Using Python:" $pythonPath
 Push-Location $projectRoot
 try {
-    & $pythonPath -m src.main
+    if ($Paper) {
+        & $pythonPath -m src.main --paper $Paper
+    }
+    else {
+        & $pythonPath -m src.main
+    }
 }
 finally {
     Pop-Location
