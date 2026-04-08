@@ -1,0 +1,67 @@
+# A Review of Rotation Mechanical Fault Diagnosis Research Based on Deep Domain Adaptation
+
+Shun Zhang $^ { \mathrm { a , b } }$ , Gang Xie $^ { \ast \mathrm { a , b } }$ , Juan Tiana,b, Hui Shib , Xiaohong Zhangc , Xiaoyin Niea,b , Xinlin Xiea,b a.Shanxi Key Laboratory of Advanced Control and Equipment Intelligence b.dept. of Electronic and Information Engineering, Taiyuan University of Science and Technology c. Division of Industrial and System Engineering \* corresponding author Taiyuan, China s202215110523@stu.tyust.edu.cn, xiegang@tyust.edu.cn, juantian@tyust.edu.cn, 2001040@tyust.edu.cn, zhangxh@tyust.edu.cn, 2022036@tyust.edu.cn, xiexinlin@tyust.edu.cn
+
+Abstract—With the rapid development of computer technology and the Internet of Things (IoT), a large amount of data containing both healthy and faulty states can be collected from existing devices in factories. However, the usable faulty state data is scarce. Transfer learning makes it possible to train efficient and reliable neural networks with a small number of samples. Domain adaptation, as a branch of transfer learning, can effectively realize knowledge transfer between small sample data. Starting from three subcategories of deep learning-based domain adaptation methods, this article summarizes the latest research achievements and provides insights into future research directions.
+
+Keywords—domain adaptation, fault diagnosis, rotating machinery, transfer learning
+
+# I. INTRODUCTION
+
+For much mechanical equipment used in industrial processes, rotating machinery is a key component. Once rotating machinery is damaged or experiences abnormal conditions during operation, it poses a significant threat to the safe operation of the equipment. Therefore, it is crucial to accurately diagnose the condition of rotating machinery, which is also one of the research hotspots in the field of intelligent manufacturing[1][2].
+
+It has been proven to be a promising approach to help deep learning overcome the limitations[3]. Therefore, Deep Transfer Learning (DTL) has emerged as a new machine learning paradigm in recent years. It utilizes techniques and methods from deep learning to achieve the goal of transfer learning. DTL combines the strengths of DL in feature extraction and transfer learning in knowledge transfer, making it highly favored in practical industrial scenarios[4].Domain Adaptation (DA), as a branch of TL, can effectively realize knowledge transfer between small sample data[5]. Existing DA methods can generally be classified into three categories. This paper introduces the latest research progress from these three perspectives and provides an outlook on future research trends in this field.
+
+aspects: difference-based DA methods, adversarial-based DA methods, and reconstruction-based DA methods[6].
+
+# A. Discrepancy-based DA method in fault diagnosis
+
+Difference-based DA methods primarily aim to reduce the differences between the source and target domains by minimizing distance measures and standard deviations among the sample data, thereby adjusting the distribution shift between the features. It is worth noting that the efficiency and storage efficiency of MMD has been greatly improved by introducing kernel function mapping methods. Therefore, MMD has become one of the most commonly used transformation methods for cross-domain fault diagnosis. Single-layer MMD in deep fault diagnosis has achieved a certain level of cross-domain feature extraction[7][8].
+
+In addition, numerous variants of MMD have been used in fault diagnosis. Zhu et al. proposed a defect diagnosis model based on multi-layer MK-MMD. They employed a linear combination of Gaussian kernels for MMD computation[9]. Cao et al. introduced a Cauchy kernel-induced Maximum Mean Discrepancy (CK-MMD) based on unbiased estimation to improve the efficiency and robustness of feature adaptation[10]. Jia et al. proposed a Joint Distribution-based Feature Adaptation (JDFA) transfer network with diverse feature aggregation[11].
+
+To make DA methods more universal, it is necessary to consider the influence of both conditional and marginal distributions on the data. For example, Tao et al. constructed an unsupervised cross-domain fault diagnosis model using an improved Maximum Mean Squared algorithm as the measurement criterion and calculated the joint distribution distance with the help of pseudo-labels to reduce data distribution discrepancies[12]. Tan et al. found the correlation information between the source and target domains through correlation feature matching and then considered both the marginal and conditional distributions[1]. Sun et al. developed an improved Conditional Maximum Mean Discrepancy (ICMMD) to further adjust the conditional distribution[13].
+
+# II. RESEARCH AND APPLICATION OF DEEP DA IN FAULT DIAGNOSIS
+
+DA belongs to the feature-based DTL methods. The main focus of DA is to design a good model to estimate and learn the representation invariance between the source and target domains. Nowadays, research on DA mainly focuses on three
+
+# B. Adversarial-based DA method in fault diagnosis
+
+Adversarial data processing refers to the antagonism between the generator and the discriminator. GAN-based adversarial method can be divided into Generative Adversarial Domain Adaptation (GADA) and non-Generative Adversarial Domain Adaptation (non-GADA).
+
+The GADA (Generative Adversarial Domain Adaptation) method in fault diagnosis aims to encourage the generator to generate samples that are indistinguishable from real samples. This helps alleviate the issues of insufficient sample quantity or incomplete sample distribution[14]. Li et al. proposed a novel cross-domain fault diagnosis method based on deep generative neural networks. The generative model PGDAE is used to generate additional fault data and is constructed using Gated Recurrent Units to balance imbalanced datasets[15]. Zhao et al. proposed a cross-operating condition data augmentation method based on CycleGAN, which approximates the missing parts of existing data using limited available data[16].
+
+For non-GADA (non-Generative Adversarial Domain Adaptation) methods, the basic idea is to replace the generator part with the feature extraction part of the network, avoiding the process of generating samples. Zhang et al. proposed a novel feature fusion scheme and Improved Domain Adversarial Neural Network (IDANN) for fault diagnosis[17]. Fan et al. effectively learn domain-invariant features for various domain adaptation tasks by combining Dynamic Weighted Quantile Distribution (DWQD) and adversarial learning in DWQDAN[18]. Ma et al. built an additional discriminative bridge layer based on fault diagnosis accuracy the Convolutional Kernel Aggregation Domain Adaptation (CKADA) strategy for fault knowledge transfer[19].
+
+# C. Reconstruction-based DA method in fault diagnosis
+
+Reconstruction-based domain adaptation (DA) methods primarily involve combining autoencoders to reconstruct the input information. These methods integrate autoencoders with task-specific classifiers to ensure the preservation of invariant features of both the source and target domain samples. For example, Liu et al. employed a tensor decomposition method to decompose features into a series of third-order tensors and defined alignment matrices to align representations of the two domains to the tensor-invariant subspace[20]. Wan et al. proposed a Layered Decoding and Attention Mechanismbased Multi-level Domain Adaptive Network (LDAM-MAN) for cross-machine transfer bearing fault diagnosis using actual machine unlabeled data[21].
+
+# III. CONCLUSION
+
+As summarized in this paper, each DA method has its advantages and limitations. However, with the development of deep DA methods, the boundaries between different methods are becoming increasingly blurred. In the future, it may be possible to integrate and optimize different DA methods to leverage their strengths. Furthermore, it is essential to consider how to make diagnostic methods more applicable to real industrial scenarios. Firstly, in real industrial scenarios, due to the variability of operating conditions in rotating machinery, it is nearly impossible to obtain all fault data for a specific condition or device. Therefore, implementing fault diagnosis based on multiple-source domain adaptation (MDA) holds great promise for addressing complex situations. Secondly, in practical production processes, noise and interference are inevitable. Therefore, it is worth researching how to extract invariant features from fault signals while excluding the interference caused by noise during the feature extraction process.
+
+# REFERENCES
+
+[1] H. Tan, S. Xie, W. Ma, C. Yang and S. Zheng, “Correlation feature distribution matching for fault diagnosis of machines,” in Reliability Engineering & System Safety, 2023, 231, pp. 108981.   
+[2] S. Zhang, SU. Lei, GU. Jiefei, K. LI, L. Zhou and M. PECHT, “Rotating machinery fault detection and diagnosis based on deep domain adaptation: A survey,” in Chinese Journal of Aeronautics, 2023, 36(1), pp. 45-74.   
+[3] J. S. Pan and Q. Yang, “A survey on transfer learning,” in IEEE Transactions on knowledge and data engineering, 2010, 22(10), pp. 1345-1359.   
+[4] C. Tan, F. Sun, T. Kong, W. Zhang, C. Yang and C. Liu, “A survey on deep transfer learning,” in Artificial Neural Networks and Machine Learning–ICANN 2018: 27th International Conference on Artificial Neural Networks, Rhodes, Greece, October 4-7, 2018, Proceedings, Part III 27. Springer International Publishing, 2018, pp. 270-279.   
+[5] Z. Chen, Y. Liao, J. Li, R. Huang, L. Xu, G, Jin and W. Li, “A Multi-Source Weighted Deep Transfer Network for Open-Set Fault Diagnosis of Rotary Machinery,” in IEEE Transactions on Cybernetics, 2022.   
+[6] W. Li, R. Huang, J. Li, Y. Liao, Z. Chen and G. He, “A perspective survey on deep transfer learning for fault diagnosis in industrial scenarios: Theories, applications and challenges,” in Mechanical Systems and Signal Processing, 2022, 167, pp. 108487.   
+[7] J. Xie, L. Zhang, L. Duan and J. Wang, “On cross-domain feature fusion in gearbox fault diagnosis under various operating conditions based on transfer component analysis,” in 2016 ieee international conference on prognostics and health management (icphm). IEEE, 2016, pp. 1-6.   
+[8] W. Lu, B. Liang, Y. Cheng, D. Meng, J. Yang and T. Zhang, “Deep model based domain adaptation for fault diagnosis,” in IEEE Transactions on Industrial Electronics, 2016, 64(3), pp. 2296-2305.   
+[9] J. Zhu, N. Chen and C. Shen, “A new deep transfer learning method for bearing fault diagnosis under different working conditions,” in IEEE Sensors Journal, 2019, 20(15), pp. 8394-8402.   
+[10] H. Cao, H. Shao, X. Zhong, Q. Deng, X. Yang and J. Xuan, “Unsupervised domain-share CNN for machine fault transfer diagnosis from steady speeds to time-varying speeds,” in Journal of Manufacturing Systems, 2022, 62, pp. 186-198.   
+[11] S. Jia, Y. Deng, J. Lv, S. Du and Z. Xie, “Joint distribution adaptation with diverse feature aggregation: A new transfer learning framework for bearing diagnosis across different machines,” in Measurement, 2022, 187, pp. 110332.   
+[12] H. Tao, J. Qiu, Y. Chen, S. Vladimir and L. Cheng, “Unsupervised cross-domain rolling bearing fault diagnosis based on time-frequency information fusion,” in Journal of the Franklin Institute, 2023, 360(2), pp. 1454-1477.   
+[13] H. Sun, Y. Wang, H. Ruan, Y. Qin, B. Tang and B. Chen, “A weak prior embedding-based method for transfer fault diagnosis of rolling bearing,” in Measurement, 2022, 199, pp. 111519.   
+[14] X. Li, W. Zhang and Q. Ding, “Cross-domain fault diagnosis of rolling element bearings using deep generative neural networks,” in IEEE Transactions on Industrial Electronics, 2018, 66(7), pp. 5525-5534.   
+[15] X. Li, H. Jiang, S. Liu, J. Zhang and J. Xu, “A unified framework incorporating predictive generative denoising autoencoder and deep Coral network for rolling bearing fault diagnosis with unbalanced data,” in Measurement, 2021, 178, pp. 109345.   
+[16] J. Zhao and W. Huang, “Transfer learning method for rolling bearing fault diagnosis under different working conditions based on CycleGAN,” in Measurement Science and Technology, 2021, 33(2), pp. 025003.   
+[17] D. Zhang and L. Zhang, “A multi-feature fusion-based domain adversarial neural network for fault diagnosis of rotating machinery,” in Measurement, 2022, 200, pp. 111576.   
+[18] Z. Fan, Q. Xu, C. Jiang and S. X. Ding, “Weighted quantile discrepancy-based deep domain adaptation network for intelligent fault diagnosis,” in Knowledge-Based Systems, 2022, 240, pp. 108149.   
+[19] Y. Ma, L. Li and J. Yang, “Convolutional kernel aggregated domain adaptation for intelligent fault diagnosis with label noise,” in Reliability Engineering & System Safety, 2022, 227, pp. 108736.   
+[20] Z. H. Liu, L. Chen, H. L. Wei, F. M. Wu, L. Chen and Y. N. Chen, “A Tensor-based domain alignment method for intelligent fault diagnosis of rolling bearing in rotating machinery,” in Reliability Engineering & System Safety, 2023, 230, pp. 108968.   
+[21] S. Wan, J. Liu, X. Li, Y. Zhang, K. Yan and J. Hong, “Transferlearning-based bearing fault diagnosis between different machines: A multi-level adaptation network based on layered decoding and attention mechanism,” in Measurement, 2022, 203, pp. 111996.
