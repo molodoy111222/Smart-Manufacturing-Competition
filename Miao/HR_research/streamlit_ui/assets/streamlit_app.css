@@ -46,6 +46,44 @@ div[data-testid="stChatMessage"] {
   margin-bottom: 1.1rem;
 }
 
+.hr-runtime-banner {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  align-items: center;
+  background: var(--hr-surface);
+  border: 1px solid var(--hr-border);
+  border-radius: 18px;
+  padding: 0.85rem 1rem;
+  margin-bottom: 1rem;
+}
+
+.hr-runtime-banner.online {
+  background: linear-gradient(180deg, rgba(31, 122, 92, 0.08) 0%, rgba(255, 255, 255, 0.96) 100%);
+}
+
+.hr-runtime-banner.offline {
+  background: linear-gradient(180deg, rgba(20, 90, 134, 0.07) 0%, rgba(255, 255, 255, 0.96) 100%);
+}
+
+.hr-runtime-title {
+  font-size: 0.94rem;
+  font-weight: 700;
+  margin-bottom: 0.18rem;
+}
+
+.hr-runtime-desc {
+  color: var(--hr-text-muted);
+  font-size: 0.84rem;
+  line-height: 1.5;
+}
+
+.hr-runtime-meta {
+  white-space: nowrap;
+  font-size: 0.82rem;
+  color: var(--hr-text-muted);
+}
+
 .hr-hero {
   background: radial-gradient(circle at top left, rgba(31, 122, 92, 0.13), transparent 35%), var(--hr-surface);
   border: 1px solid var(--hr-border);
@@ -56,8 +94,9 @@ div[data-testid="stChatMessage"] {
 
 .hr-hero-grid {
   display: grid;
-  grid-template-columns: 1.4fr 1fr;
+  grid-template-columns: 0.95fr 1.2fr;
   gap: 1rem;
+  align-items: stretch;
 }
 
 .hr-kicker {
@@ -114,6 +153,33 @@ div[data-testid="stChatMessage"] {
   font-size: 0.83rem;
   color: var(--hr-text-muted);
   margin-bottom: 0.65rem;
+}
+
+.hr-focus-card {
+  padding: 1rem 1.05rem;
+}
+
+.hr-focus-list {
+  display: grid;
+  gap: 0.6rem;
+}
+
+.hr-focus-item {
+  background: var(--hr-surface-muted);
+  border: 1px solid rgba(31, 35, 40, 0.06);
+  border-radius: 14px;
+  padding: 0.75rem 0.85rem;
+}
+
+.hr-focus-label {
+  color: var(--hr-text-muted);
+  font-size: 0.76rem;
+  margin-bottom: 0.18rem;
+}
+
+.hr-focus-value {
+  font-size: 0.92rem;
+  line-height: 1.5;
 }
 
 .hr-stat-grid {
@@ -206,6 +272,11 @@ div[data-testid="stChatMessage"] {
 }
 
 @media (max-width: 1100px) {
+  .hr-runtime-banner {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
   .hr-hero-grid {
     grid-template-columns: 1fr;
   }

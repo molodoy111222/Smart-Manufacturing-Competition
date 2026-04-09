@@ -32,6 +32,29 @@ STAGE_META = [
 
 PAGE_OPTIONS = ["对话工作台", "论文阅读台", "蓝图总览", "项目管理"]
 
+PAGE_HELP = {
+    "对话工作台": [
+        "适合直接提问当前项目状态、主路线、证据缺口和下一步建议。",
+        "如果你想推进研究流程，优先使用“可执行动作”里的按钮。",
+        "“阶段产物”适合快速核对当前阶段的核心文档，不需要逐个翻目录。",
+    ],
+    "论文阅读台": [
+        "先用关键词筛选论文卡片，再选择单篇查看摘要、卡片和解析文本。",
+        "如果列表为空，先回到工作台执行“重建阅读摘要”。",
+        "阅读时建议先看“摘要”，确认相关后再展开全文卡片。",
+    ],
+    "蓝图总览": [
+        "这里适合集中查看证据判断、路线细化、代码蓝图和写作交接包。",
+        "如果蓝图缺章节，先补齐代码蓝图，再考虑生成写作交接包。",
+        "这一页更偏决策检查，不适合做长篇阅读。",
+    ],
+    "项目管理": [
+        "这里主要用于看项目清单、配置和会话状态，属于低频管理页。",
+        "如果你只是想继续研究流程，优先回到“对话工作台”。",
+        "看到异常时，先检查总览和会话页，再决定是否改配置。",
+    ],
+}
+
 ARTIFACTS_BY_STAGE = {
     "01_scoping": [
         "00_intake/normalized_brief.md",
@@ -131,6 +154,7 @@ def run_dashboard(root: Path | None = None) -> None:
         unsafe_allow_html=True,
     )
 
+    _render_runtime_status(app_root)
     projects_root = app_root / "projects"
     ensure_dir(projects_root)
     project_paths = _discover_projects(projects_root)
@@ -285,8 +309,35 @@ def _render_empty_state(app_root: Path) -> None:
     st.code(f"streamlit run {app_root / 'streamlit_app.py'}", language="powershell")
 
 
+def _render_runtime_status(app_root: Path) -> None:
+    status = _llm_runtime_status(app_root)
+    state_cls = "online" if status["available"] else "offline"
+    st.markdown(
+        f"""
+<div class="hr-runtime-banner {state_cls}">
+  <div>
+    <div class="hr-runtime-title">回答模式：{_escape_html(status["label"])}</div>
+    <div class="hr-runtime-desc">{_escape_html(status["description"])}</div>
+  </div>
+  <div class="hr-runtime-meta">{_escape_html(status["meta"])}</div>
+</div>
+        """,
+        unsafe_allow_html=True,
+    )
+
+
+def _render_page_help(page_name: str) -> None:
+    tips = PAGE_HELP.get(page_name, [])
+    if not tips:
+        return
+    with st.expander("使用说明", expanded=False):
+        for tip in tips:
+            st.markdown(f"- {tip}")
+
+
 def _render_chat_workspace(app_root: Path, project_dir: Path, manifest: dict, metrics: dict, current_stage: str) -> None:
-    _render_project_shell(project_dir, manifest, metrics, current_stage)
+    _render_project_shell(project_dir, manifest, metrics, current_stage, compact=True)
+    _render_page_help("对话工作台")
     messages = st.session_state["hr_chat_messages"][project_dir.name]
     for message in messages:
         with st.chat_message(message["role"]):
@@ -320,12 +371,8 @@ def _render_chat_workspace(app_root: Path, project_dir: Path, manifest: dict, me
 
 
 def _render_papers_page(project_dir: Path, manifest: dict, metrics: dict, current_stage: str) -> None:
-    _render_project_shell(project_dir, manifest, metrics, current_stage)
-    digest_path = project_dir / "04_reading" / "reading_digest.md"
-    if digest_path.exists():
-        with st.expander("阅读摘要预览", expanded=False):
-            st.markdown(_read_excerpt(digest_path, 2500))
-
+    _render_project_shell(project_dir, manifest, metrics, current_stage, compact=True)
+    _render_page_help("论文阅读台")
     cards = _note_card_rows(project_dir)
     if not cards:
         st.info("还没有论文卡片，请先执行阅读摘要生成。")
@@ -343,46 +390,72 @@ def _render_papers_page(project_dir: Path, manifest: dict, metrics: dict, curren
         st.info("没有匹配这组筛选条件的论文卡片。")
         return
 
-    card_labels = [card["title"] for card in filtered]
-    selected_label = st.selectbox("选择论文卡片", card_labels, label_visibility="collapsed")
-    selected = next((card for card in filtered if card["title"] == selected_label), filtered[0])
+    selected_key = f"paper_selected_{project_dir.name}"
+    available_titles = [card["title"] for card in filtered]
+    if st.session_state.get(selected_key) not in available_titles:
+        st.session_state[selected_key] = available_titles[0]
 
-    st.markdown(
-        f"""
+    left_col, right_col = st.columns([0.82, 1.98], gap="large")
+
+    with left_col:
+        st.markdown("#### 论文卡片列表")
+        st.caption(f"当前共有 {len(filtered)} 张匹配的论文卡片。")
+        selected_title = st.radio(
+            "选择论文卡片",
+            options=available_titles,
+            key=selected_key,
+            label_visibility="collapsed",
+        )
+        digest_path = project_dir / "04_reading" / "reading_digest.md"
+        if digest_path.exists():
+            with st.expander("阅读摘要预览", expanded=False):
+                st.markdown(_read_excerpt(digest_path, 1600))
+
+    selected = next((card for card in filtered if card["title"] == selected_title), filtered[0])
+
+    with right_col:
+        st.markdown(
+            f"""
 <div class="hr-card">
   <div class="hr-card-title">{_escape_html(selected['title'])}</div>
   <div class="hr-card-meta">{_escape_html(selected['path'])}</div>
-  <div class="hr-muted">关联解析文件：{_escape_html(selected.get('parsed_path') or '（未匹配）')}</div>
+  <div class="hr-muted">优先先看摘要，再决定是否展开卡片全文或解析文本。</div>
 </div>
-        """,
-        unsafe_allow_html=True,
-    )
-
-    tab_summary, tab_note, tab_parsed, tab_paths = st.tabs(["摘要", "论文卡片", "解析文本", "路径"])
-    with tab_summary:
-        st.markdown(selected["summary"])
-    with tab_note:
-        st.markdown(selected["body"])
-    with tab_parsed:
-        if selected.get("parsed_body"):
-            st.markdown(selected["parsed_body"])
-        else:
-            st.caption("这张论文卡片还没有匹配到对应的解析文本。")
-    with tab_paths:
-        st.code(
-            "\n".join(
-                [
-                    f"note_card: {selected['path']}",
-                    f"parsed: {selected.get('parsed_path') or '（未匹配）'}",
-                    f"pdf: {selected.get('pdf_path') or '（未匹配）'}",
-                ]
-            ),
-            language="text",
+            """,
+            unsafe_allow_html=True,
         )
+        meta_left, meta_right, meta_extra = st.columns(3)
+        meta_left.metric("卡片文件", "已就绪")
+        meta_right.metric("解析文本", "已匹配" if selected.get("parsed_body") else "未匹配")
+        meta_extra.metric("PDF", "已匹配" if selected.get("pdf_path") else "未匹配")
+
+        tab_summary, tab_note, tab_parsed = st.tabs(["摘要", "论文卡片", "解析文本"])
+        with tab_summary:
+            st.markdown(selected["summary"])
+        with tab_note:
+            st.markdown(selected["body"])
+        with tab_parsed:
+            if selected.get("parsed_body"):
+                st.markdown(selected["parsed_body"])
+            else:
+                st.caption("这张论文卡片还没有匹配到对应的解析文本。")
+
+        with st.expander("查看文件路径", expanded=False):
+            st.code(
+                "\n".join(
+                    [
+                        f"note_card: {selected['path']}",
+                        f"parsed: {selected.get('parsed_path') or '（未匹配）'}",
+                        f"pdf: {selected.get('pdf_path') or '（未匹配）'}",
+                    ]
+                ),
+                language="text",
+            )
 
 
 def _render_blueprint_page(project_dir: Path, manifest: dict, metrics: dict, current_stage: str) -> None:
-    _render_project_shell(project_dir, manifest, metrics, current_stage)
+    _render_project_shell(project_dir, manifest, metrics, current_stage, compact=True)
+    _render_page_help("蓝图总览")
     blueprint = code_blueprint_status(project_dir)
     writing = writing_packet_status(project_dir)
     columns = st.columns(3)
@@ -407,69 +480,105 @@ def _render_blueprint_page(project_dir: Path, manifest: dict, metrics: dict, cur
 
 
 def _render_project_admin_page(app_root: Path, project_dir: Path, manifest: dict, metrics: dict, current_stage: str) -> None:
-    _render_project_shell(project_dir, manifest, metrics, current_stage)
+    _render_project_shell(project_dir, manifest, metrics, current_stage, compact=True)
+    _render_page_help("项目管理")
     settings = load_settings(root=app_root)
-    tabs = st.tabs(["总览", "项目清单", "配置", "会话"])
-    with tabs[0]:
-        st.json(
-            {
-                "项目目录": str(project_dir),
-                "统计信息": metrics,
-                "当前阶段": current_stage,
-                "最近产物": _recent_artifact_labels(project_dir),
-            }
-        )
-        st.code(_directory_preview(project_dir), language="text")
-    with tabs[1]:
+    st.markdown("#### 基础设置")
+    base_left, base_right = st.columns(2)
+    base_left.text_input("项目目录", value=str(project_dir), disabled=True)
+    base_left.text_input("当前阶段", value=_stage_label(current_stage), disabled=True)
+    base_right.text_input("项目名", value=str((manifest.get("brief", {}) or {}).get("project_name", project_dir.name)), disabled=True)
+    base_right.text_input("项目文件夹", value=project_dir.name, disabled=True)
+
+    st.markdown("#### 运行与资源")
+    run_left, run_right = st.columns(2)
+    run_left.text_input("论文文件数", value=str(metrics["pdf_count"]), disabled=True)
+    run_left.text_input("解析文本数", value=str(metrics["parsed_count"]), disabled=True)
+    run_right.text_input("卡片数", value=str(metrics["card_count"]), disabled=True)
+    run_right.text_input("蓝图状态", value="已就绪" if metrics["blueprint_ready"] else "未完成", disabled=True)
+
+    with st.expander("展开项目清单", expanded=False):
         st.json(manifest)
-    with tabs[2]:
+
+    with st.expander("展开运行配置", expanded=False):
         st.json(settings.to_dict())
-    with tabs[3]:
+
+    with st.expander("展开目录预览", expanded=False):
+        st.code(_directory_preview(project_dir), language="text")
+
+    with st.expander("展开会话状态", expanded=False):
+        session_state_path = project_dir / "09_session" / "session_state.json"
+        if session_state_path.exists():
+            st.json(json.loads(session_state_path.read_text(encoding="utf-8")))
+        else:
+            st.caption("还没有保存的会话状态。")
+
+    with st.expander("展开会话日志", expanded=False):
         _render_markdown_file(project_dir / "09_session" / "session_log.md", empty="还没有会话日志。")
-        with st.expander("session_state.json", expanded=False):
-            session_state_path = project_dir / "09_session" / "session_state.json"
-            if session_state_path.exists():
-                st.json(json.loads(session_state_path.read_text(encoding="utf-8")))
-            else:
-                st.caption("还没有保存的会话状态。")
 
 
-def _render_project_shell(project_dir: Path, manifest: dict, metrics: dict, current_stage: str) -> None:
+def _render_project_shell(project_dir: Path, manifest: dict, metrics: dict, current_stage: str, compact: bool = False) -> None:
     brief = manifest.get("brief", {}) or {}
     summary = _project_summary_line(brief)
-    chips = brief.get("keywords_positive", [])[:6]
+    chips = brief.get("keywords_positive", [])[:4]
+    chip_html = ""
+    recommendation = _next_recommended_step(project_dir, metrics)
+    focus_items = [
+        ("当前阶段", _stage_label(current_stage)),
+        ("推荐下一步", recommendation),
+        ("项目目录", project_dir.name),
+    ]
+    focus_html = "".join(
+        f"""
+<div class="hr-focus-item">
+  <div class="hr-focus-label">{_escape_html(label)}</div>
+  <div class="hr-focus-value">{_escape_html(value)}</div>
+</div>
+        """
+        for label, value in focus_items
+    )
+    if chips and not compact:
+        chip_items = "".join(
+            f'<span class="hr-chip">{_escape_html(str(item))}</span>'
+            for item in chips
+        )
+        chip_html = f'<div class="hr-chip-row">{chip_items}</div>'
     st.markdown(
         f"""
 <div class="hr-hero">
   <div class="hr-hero-grid">
     <div>
-      <div class="hr-kicker">对话工作台</div>
+      <div class="hr-kicker">研究工作台</div>
       <div class="hr-project-title">{_escape_html(brief.get('project_name', project_dir.name))}</div>
       <div class="hr-muted">{_escape_html(summary)}</div>
-      <div class="hr-chip-row">{''.join(f'<span class="hr-chip">{_escape_html(str(item))}</span>' for item in chips)}</div>
+      {chip_html}
     </div>
-    <div class="hr-card" style="margin-bottom: 0;">
+    <div class="hr-card hr-focus-card" style="margin-bottom: 0;">
       <div class="hr-card-title">当前焦点</div>
-      <div class="hr-card-meta">{_escape_html(_stage_label(current_stage))}</div>
-      <div class="hr-muted">{_escape_html(_stage_description(current_stage))}</div>
-      <div class="hr-card-meta" style="margin-top: 0.75rem;">项目目录：{_escape_html(project_dir.name)}</div>
+      <div class="hr-card-meta">{_escape_html(_stage_description(current_stage))}</div>
+      <div class="hr-focus-list">{focus_html}</div>
     </div>
   </div>
 </div>
         """,
         unsafe_allow_html=True,
     )
-    _render_metric_strip(metrics)
-    _render_stage_strip(manifest.get("stage_status", {}) or {}, current_stage)
+    if compact:
+        _render_metric_strip(metrics, compact=True)
+    else:
+        _render_metric_strip(metrics, compact=False)
+        _render_stage_strip(manifest.get("stage_status", {}) or {}, current_stage)
 
 
-def _render_metric_strip(metrics: dict) -> None:
+def _render_metric_strip(metrics: dict, compact: bool = False) -> None:
     cards = [
         ("论文文件数", metrics["pdf_count"]),
         ("解析文本", metrics["parsed_count"]),
         ("卡片数", metrics["card_count"]),
         ("蓝图", "已就绪" if metrics["blueprint_ready"] else "未完成"),
     ]
+    if compact:
+        cards = cards[:3]
     inner = "".join(
         f'<div class="hr-stat"><div class="hr-stat-label">{_escape_html(label)}</div><div class="hr-stat-value">{_escape_html(str(value))}</div></div>'
         for label, value in cards
@@ -513,32 +622,30 @@ def _render_current_context(project_dir: Path, manifest: dict, metrics: dict, cu
         """,
         unsafe_allow_html=True,
     )
-    left, right = st.columns([1.2, 1], gap="large")
-    with left:
-        st.markdown("#### 研究简报")
+    st.markdown(
+        f"- 当前阶段：`{_stage_label(current_stage)}`  \n"
+        f"- 论文文件 / 解析文本 / 卡片：`{metrics['pdf_count']} / {metrics['parsed_count']} / {metrics['card_count']}`  \n"
+        f"- 时间窗口：`{search_plan.get('year_from', '(n/a)')}` 到 `{search_plan.get('year_to', '(n/a)')}`"
+    )
+
+    with st.expander("展开研究简报", expanded=False):
         st.markdown(f"- 领域：`{brief.get('domain', '（缺失）')}`")
         st.markdown(f"- 问题：{brief.get('problem_statement', '（缺失）')}")
         st.markdown(f"- 初始想法：{brief.get('initial_idea', '（缺失）')}")
         if brief.get("desired_outcomes"):
-            st.markdown("#### 期望产出")
+            st.markdown("**期望产出**")
             for item in brief["desired_outcomes"]:
                 st.markdown(f"- {item}")
-    with right:
-        st.markdown("#### 检索计划")
-        year_from = search_plan.get("year_from", "(n/a)")
-        year_to = search_plan.get("year_to", "(n/a)")
-        st.markdown(f"- 时间窗口：`{year_from}` 到 `{year_to}`")
+
+    with st.expander("展开检索计划", expanded=False):
         st.markdown(f"- 主题词桶：{', '.join(search_plan.get('topic_terms', [])[:6]) or '（无）'}")
         st.markdown(f"- 任务词桶：{', '.join(search_plan.get('task_terms', [])[:5]) or '（无）'}")
         st.markdown(f"- 方法词桶：{', '.join(search_plan.get('method_terms', [])[:5]) or '（无）'}")
-        st.markdown(f"- 当前阶段：`{_stage_label(current_stage)}`")
-        st.markdown(f"- 论文文件 / 解析文本 / 卡片：`{metrics['pdf_count']} / {metrics['parsed_count']} / {metrics['card_count']}`")
 
-    recent = _recent_artifacts(project_dir)
+    recent = _recent_artifacts(project_dir, limit=2)
     if recent:
-        st.markdown("#### 最近产物")
-        for item in recent:
-            with st.expander(item["label"], expanded=False):
+        with st.expander("最近产物", expanded=False):
+            for item in recent:
                 st.caption(item["path"])
                 st.markdown(item["excerpt"])
 
@@ -546,48 +653,31 @@ def _render_current_context(project_dir: Path, manifest: dict, metrics: dict, cu
 def _render_artifacts(project_dir: Path, current_stage: str) -> None:
     paths = [project_dir / rel for rel in ARTIFACTS_BY_STAGE.get(current_stage, [])]
     if current_stage == "04_reading":
-        paths.extend(sorted((project_dir / "04_reading" / "cards").glob("*.md"))[:6])
+        paths.extend(sorted((project_dir / "04_reading" / "cards").glob("*.md"))[:4])
     cards = [path for path in paths if path.exists()]
     if not cards:
         st.info("当前阶段还没有可展示的产物。")
         return
+    st.caption(f"当前展示 {len(cards)} 份阶段相关文档。")
     for path in cards:
         with st.expander(path.relative_to(project_dir).as_posix(), expanded=False):
             st.markdown(_read_excerpt(path, 2600))
 
 
 def _render_actions(app_root: Path, project_dir: Path) -> None:
-    col1, col2 = st.columns(2)
-    if col1.button("重建阅读摘要", use_container_width=True):
-        _run_progress_action(
-            "正在重建阅读摘要和论文卡片",
-            lambda progress, client: summarize_parsed_papers(project_dir, client=client, progress=progress),
-            app_root,
-        )
-        st.rerun()
-    if col2.button("生成证据判断", use_container_width=True):
-        _run_progress_action(
-            "正在生成基于论文的证据判断",
-            lambda progress, client: build_paper_grounded_assessment(project_dir, client=client, progress=progress),
-            app_root,
-        )
-        st.rerun()
-
-    col3, col4 = st.columns(2)
-    if col3.button("生成代码蓝图", use_container_width=True):
-        _run_progress_action(
-            "正在生成代码蓝图",
-            lambda progress, client: build_code_blueprint(project_dir, client=client),
-            app_root,
-        )
-        st.rerun()
-    if col4.button("生成写作交接包", use_container_width=True):
-        _run_progress_action(
-            "正在生成写作交接包",
-            lambda progress, client: build_writing_packet(project_dir),
-            app_root,
-        )
-        st.rerun()
+    st.markdown("#### 推荐操作")
+    actions = _ordered_actions(project_dir, metrics=_project_metrics(project_dir))
+    for start in range(0, len(actions), 2):
+        cols = st.columns(2)
+        row = actions[start : start + 2]
+        for idx, action in enumerate(row):
+            label = action["label"]
+            if action["recommended"]:
+                label = f"推荐：{label}"
+            if cols[idx].button(label, use_container_width=True, key=f"action_{action['key']}"):
+                _run_progress_action(action["progress_label"], action["runner"], app_root)
+                st.rerun()
+            cols[idx].caption(action["hint"])
 
     st.caption(
         "IEEE 下载和 MinerU 解析在这个仓库里仍然是外部运行任务。如果你要执行它们，请使用 `02_search/runtime/` 和 `03_papers/runtime/` 下生成的桥接脚本。"
@@ -649,6 +739,85 @@ def _project_metrics(project_dir: Path) -> dict[str, object]:
         "card_count": _count_files(project_dir / "04_reading" / "cards", {".md"}, skip_prefix="_template"),
         "blueprint_ready": bool(code_blueprint_status(project_dir).get("ready")),
     }
+
+
+def _next_recommended_step(project_dir: Path, metrics: dict[str, object]) -> str:
+    assessment_exists = (project_dir / "05_synthesis" / "paper_grounded_assessment.md").exists()
+    writing_status = writing_packet_status(project_dir)
+
+    if int(metrics["parsed_count"]) > 0 and int(metrics["card_count"]) == 0:
+        return "先重建阅读摘要，生成论文卡片和阅读摘要。"
+    if int(metrics["card_count"]) > 0 and not assessment_exists:
+        return "先生成证据判断，把论文证据压成路线判断。"
+    if assessment_exists and not bool(metrics["blueprint_ready"]):
+        return "先生成代码蓝图，明确最小可行实现方案。"
+    if bool(metrics["blueprint_ready"]) and (not writing_status.get("exists") or writing_status.get("stale")):
+        return "先生成写作交接包，整理后续写作所需材料。"
+    return "优先在对话工作台继续提问，确认当前主路线或证据缺口。"
+
+
+def _llm_runtime_status(app_root: Path) -> dict[str, str | bool]:
+    settings = load_settings(root=app_root)
+    client = OpenAICompatClient.from_runtime(app_root, settings)
+    if client.available:
+        provider = re.sub(r"^https?://", "", client.base_url or settings.llm_base_url).rstrip("/")
+        return {
+            "available": True,
+            "label": "在线",
+            "description": "当前会优先调用在线模型生成回答；如果接口异常，才会回退到本地离线整理。",
+            "meta": f"模型：{client.model} | 接口：{provider}",
+        }
+    return {
+        "available": False,
+        "label": "离线",
+        "description": "当前只基于本地项目文件做整理回答。要启用在线回答，请在项目根目录配置 .env 中的 HR_LLM_API_KEY / HR_LLM_BASE_URL / HR_LLM_MODEL。",
+        "meta": "未检测到可用的在线模型配置",
+    }
+
+
+def _ordered_actions(project_dir: Path, metrics: dict[str, object]) -> list[dict[str, object]]:
+    assessment_exists = (project_dir / "05_synthesis" / "paper_grounded_assessment.md").exists()
+    writing_status = writing_packet_status(project_dir)
+
+    actions = [
+        {
+            "key": "summarize",
+            "label": "重建阅读摘要",
+            "progress_label": "正在重建阅读摘要和论文卡片",
+            "runner": lambda progress, client: summarize_parsed_papers(project_dir, client=client, progress=progress),
+            "recommended": int(metrics["parsed_count"]) > 0 and int(metrics["card_count"]) == 0,
+            "hint": "从解析文本生成论文卡片和阅读摘要。",
+            "rank": 1 if int(metrics["parsed_count"]) > 0 and int(metrics["card_count"]) == 0 else 4,
+        },
+        {
+            "key": "assessment",
+            "label": "生成证据判断",
+            "progress_label": "正在生成基于论文的证据判断",
+            "runner": lambda progress, client: build_paper_grounded_assessment(project_dir, client=client, progress=progress),
+            "recommended": int(metrics["card_count"]) > 0 and not assessment_exists,
+            "hint": "把论文卡片压缩成路线判断和证据结论。",
+            "rank": 2 if int(metrics["card_count"]) > 0 and not assessment_exists else 5,
+        },
+        {
+            "key": "blueprint",
+            "label": "生成代码蓝图",
+            "progress_label": "正在生成代码蓝图",
+            "runner": lambda progress, client: build_code_blueprint(project_dir, client=client),
+            "recommended": assessment_exists and not bool(metrics["blueprint_ready"]),
+            "hint": "把研究路线转成可执行的最小实现方案。",
+            "rank": 3 if assessment_exists and not bool(metrics["blueprint_ready"]) else 6,
+        },
+        {
+            "key": "writing",
+            "label": "生成写作交接包",
+            "progress_label": "正在生成写作交接包",
+            "runner": lambda progress, client: build_writing_packet(project_dir),
+            "recommended": bool(metrics["blueprint_ready"]) and (not writing_status.get("exists") or writing_status.get("stale")),
+            "hint": "冻结当前材料，交给后续写作流程使用。",
+            "rank": 4 if bool(metrics["blueprint_ready"]) and (not writing_status.get("exists") or writing_status.get("stale")) else 7,
+        },
+    ]
+    return sorted(actions, key=lambda item: (item["rank"], item["label"]))
 
 
 def _count_files(folder: Path, suffixes: set[str], skip_prefix: str = "") -> int:
@@ -955,7 +1124,7 @@ def _note_card_rows(project_dir: Path) -> list[dict[str, str]]:
         if path.name.startswith("_template"):
             continue
         body = path.read_text(encoding="utf-8", errors="ignore")
-        title = _first_heading(body, path.stem)
+        title = _extract_note_card_title(body, path.stem)
         parsed_path = _match_parsed_path(path, parsed_dir)
         parsed_body = _read_excerpt(parsed_path, 2600) if parsed_path else ""
         pdf_path = _match_pdf_path(parsed_path, project_dir / "03_papers" / "pdfs") if parsed_path else None
@@ -1028,6 +1197,27 @@ def _first_heading(text: str, fallback: str) -> str:
         if 6 <= len(line) <= 120:
             return line
     return fallback
+
+
+def _extract_note_card_title(text: str, fallback: str) -> str:
+    lines = text.splitlines()
+    in_citation = False
+    for raw_line in lines:
+        line = raw_line.strip()
+        if line.startswith("## "):
+            in_citation = line.lower() == "## citation"
+            continue
+        if not in_citation:
+            continue
+        match = re.match(r"^-\s*(?:\*\*)?title(?:\*\*)?\s*:\s*(.+?)\s*$", line, flags=re.I)
+        if match:
+            value = match.group(1).strip()
+            if value:
+                return value
+    heading = _first_heading(text, fallback)
+    if heading.strip().lower() == "paper note card":
+        return fallback
+    return heading
 
 
 def _read_excerpt(path: Path, limit: int = 1600) -> str:
