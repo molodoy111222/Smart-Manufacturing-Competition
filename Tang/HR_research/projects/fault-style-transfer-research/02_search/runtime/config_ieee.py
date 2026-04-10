@@ -4,24 +4,20 @@ from pathlib import Path
 
 @dataclass
 class Config:
-    TOPIC_TERMS: list = field(default_factory=lambda: ['fault diagnosis',
- 'condition monitoring',
- 'industrial systems',
+    TOPIC_TERMS: list = field(default_factory=lambda: ['power systems',
+ 'industrial processes',
  'mechanical systems',
- 'power systems',
+ 'fault diagnosis',
+ 'condition monitoring',
  'sensor networks'])
-    CONTROL_TERMS: list = field(default_factory=lambda: ['cross-domain',
- 'domain adaptation',
- 'few-shot learning',
- 'transfer learning',
- 'fault data generation'])
-    METHOD_TERMS: list = field(default_factory=lambda: ['style transfer',
+    CONTROL_TERMS: list = field(default_factory=lambda: ['transfer learning', 'domain adaptation', 'cross-domain', 'few-shot learning'])
+    METHOD_TERMS: list = field(default_factory=lambda: ['deep learning',
+ 'fault data generation',
+ 'style transfer',
  'domain adversarial training',
- 'feature alignment',
- 'deep learning',
- 'data augmentation'])
+ 'feature alignment'])
 
-    START_YEAR: int = 2018
+    START_YEAR: int = 2010
     END_YEAR: int = 2024
     MAX_ITEMS: int = 40
     ROWS_PER_PAGE: int = 25

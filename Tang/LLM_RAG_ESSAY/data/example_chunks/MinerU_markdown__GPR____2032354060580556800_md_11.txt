@@ -1,0 +1,47 @@
+ge](https://cdn-mineru.openxlab.org.cn/result/2026-03-13/ab3923c5-3e9e-40ae-a3cb-efb23e2653e1/d23aeeee72cc42f72e639ff516343a91b1fe8a76a856e34bb88e8709b3eb4a82.jpg)
+
+(b) 速度轨迹
+
+(b) Velocity trajectories
+
+![image](https://cdn-mineru.openxlab.org.cn/result/2026-03-13/ab3923c5-3e9e-40ae-a3cb-efb23e2653e1/eaf6572ec3453693e949d5f6874ae4db0c9ec9000eb5108bc768068e30444f56.jpg)
+
+(c) 角度轨迹
+
+(c) Angle trajectories
+
+图4DDPG控制效果图
+
+Fig.4 The control result of DDPG
+
+另外，本文在仿真中对比了基于DDPG的控制策略与基于DQN的控制策略的控制效果，结果如图5所示.DQN算法是一种经典的基于值函数的DRL算法，其控制量是离散的.本次仿真中DQN的控制量属于 $\{5((^{\circ}) / s),$ $0((^{\circ}) / s), - 5((^{\circ}) / s)\}$ .可以发现，由于控制量是离散且其
+
+![image](https://cdn-mineru.openxlab.org.cn/result/2026-03-13/ab3923c5-3e9e-40ae-a3cb-efb23e2653e1/c4fbd443c41a5e3d159243ebc7b1cde52ea42bb4b391876c2f50943aa6c84074.jpg)
+
+(a) 误差轨迹
+
+(a) Error trajectories
+
+![image](https://cdn-mineru.openxlab.org.cn/result/2026-03-13/ab3923c5-3e9e-40ae-a3cb-efb23e2653e1/9ea2176236a75606aa32ab3ca3ed0449874edd45c57fdbf76f61ea87b148f953.jpg)
+
+(b) 速度轨迹
+
+(b) Velocity trajectories
+
+![image](https://cdn-mineru.openxlab.org.cn/result/2026-03-13/ab3923c5-3e9e-40ae-a3cb-efb23e2653e1/9a3502bdcb7891f9b35aecd44087324da9866176984019a4e5a41bf5c8364277.jpg)
+
+(c) 角度轨迹
+
+(c) Angle trajectories
+
+![image](https://cdn-mineru.openxlab.org.cn/result/2026-03-13/ab3923c5-3e9e-40ae-a3cb-efb23e2653e1/7dc9c14612e9312c001df4ba745999ebc6c73e7f00717ea16fd4e3531c1c280a.jpg)
+
+(d) 角速度轨迹
+
+(d) Angular velocity trajectories
+
+图5DDPG与DQN的控制效果对比图
+
+Fig.5 The comparison of control effects between DDPG and DQN
+
+个数是有限的, 如 DQN 这种基于值函数的 DRL 方法往往很难解决实际的控制问题. 因此, 使用基于策略的 DRL 方法设计期望控制策略是必要的.

@@ -37,6 +37,51 @@ STAGE_FILE_MAP = {
     "code": ("07_code", "live_code_dialogue.md"),
     "writing": ("08_writing", "live_writing_dialogue.md"),
 }
+FRESH_RESET_CLEAR_FILES = [
+    "01_scoping/live_scope_dialogue.md",
+    "01_scoping/user_scope_feedback.md",
+    "02_search/live_search_refinement.md",
+    "02_search/search_refinement_notes.md",
+    "02_search/followup_search_requests.md",
+    "03_papers/live_acquisition_notes.md",
+    "04_reading/live_reading_dialogue.md",
+    "05_synthesis/live_assessment_dialogue.md",
+    "05_synthesis/assessment_feedback.md",
+    "05_synthesis/paper_grounded_assessment.md",
+    "06_ideation/live_ideation_dialogue.md",
+    "06_ideation/ideation_feedback.md",
+    "06_ideation/route_refinement.md",
+    "07_code/live_code_dialogue.md",
+    "07_code/code_refinement_notes.md",
+    "07_code/code_blueprint.md",
+    "08_writing/live_writing_dialogue.md",
+    "08_writing/writing_packet.md",
+    "09_session/session_log.md",
+]
+ROUTE_ADOPTION_MARKERS = [
+    "采纳",
+    "采用",
+    "接受这个方案",
+    "接受这个路线",
+    "就这个",
+    "用这个",
+    "保留这个方案",
+    "保留这条路线",
+    "accept this",
+    "adopt this",
+    "keep this route",
+]
+ROUTE_REJECTION_MARKERS = [
+    "不采纳",
+    "不采用",
+    "不要这个",
+    "换一个",
+    "再来一个",
+    "继续头脑风暴",
+    "reject",
+    "another one",
+    "next idea",
+]
 YES_ANSWERS = {
     "y",
     "yes",
@@ -437,10 +482,10 @@ def _write_assessment_feedback(project_dir: Path, text: str) -> None:
 
 def _write_ideation_summary(project_dir: Path, text: str) -> None:
     _append_named_note(
-        project_dir / "06_ideation" / "route_refinement.md",
-        "Route Update",
+        project_dir / "06_ideation" / "ideation_feedback.md",
+        "User Feedback",
         text,
-        "Route Refinement",
+        "Ideation Feedback",
     )
 
 
@@ -489,6 +534,7 @@ def _default_session_state() -> dict:
             "mineru_run": False,
             "papers_summarized": False,
             "assessment_generated": False,
+            "route_adopted": False,
             "code_blueprint_generated": False,
             "writing_packet_generated": False,
         },
@@ -513,6 +559,128 @@ def _save_session_state(project_dir: Path, state: dict) -> None:
     write_json(_session_state_path(project_dir), state)
 
 
+def _route_refinement_path(project_dir: Path) -> Path:
+    return project_dir / "06_ideation" / "route_refinement.md"
+
+
+def _route_refinement_status(project_dir: Path) -> dict[str, object]:
+    path = _route_refinement_path(project_dir)
+    if not path.exists():
+        return {"path": path, "exists": False, "adopted": False}
+
+    text = path.read_text(encoding="utf-8", errors="ignore")
+    adopted = bool(re.search(r"(?im)^-\s*status\s*:\s*adopted\s*$", text))
+    return {"path": path, "exists": True, "adopted": adopted}
+
+
+def _is_route_adoption(text: str) -> bool:
+    lowered = text.strip().lower()
+    if not lowered:
+        return False
+    if any(marker in lowered for marker in ROUTE_REJECTION_MARKERS):
+        return False
+    return any(marker in lowered for marker in ROUTE_ADOPTION_MARKERS)
+
+
+def _route_freeze_context(project_dir: Path, state: dict, adoption_note: str) -> str:
+    manifest = load_project_manifest(project_dir) or {}
+    brief = manifest.get("brief", {}) or {}
+    previous_proposal = _strip_truncation_notice(str(state.get("last_agent_response", "") or ""))
+    assessment_excerpt = _file_excerpt(project_dir / "05_synthesis" / "paper_grounded_assessment.md", limit=3800)
+    ideation_feedback = _file_excerpt(project_dir / "06_ideation" / "ideation_feedback.md", limit=2200)
+    ideation_dialogue = _file_excerpt(_stage_note_path(project_dir, "ideation"), limit=2600)
+    note_card_context = collect_layered_note_card_context(
+        project_dir,
+        query="\n".join(part for part in [previous_proposal, adoption_note, brief.get("initial_idea", "")] if str(part).strip()),
+        focus_max_cards=12,
+        focus_limit_chars_per_card=1100,
+        supplemental_max_cards=24,
+        supplemental_limit_chars_per_card=280,
+        total_char_budget=18000,
+    )
+    parts = [
+        f"project_name={brief.get('project_name', project_dir.name)}",
+        f"domain={brief.get('domain', '')}",
+        f"problem_statement={brief.get('problem_statement', '')}",
+        f"initial_idea={brief.get('initial_idea', '')}",
+        f"user_adoption_note={adoption_note}",
+    ]
+    if assessment_excerpt:
+        parts.append("paper_grounded_assessment_excerpt=\n" + assessment_excerpt)
+    if ideation_feedback:
+        parts.append("ideation_feedback_excerpt=\n" + ideation_feedback)
+    if ideation_dialogue:
+        parts.append("live_ideation_dialogue_excerpt=\n" + ideation_dialogue)
+    if previous_proposal:
+        parts.append("accepted_brainstorm_proposal=\n" + previous_proposal)
+    if note_card_context:
+        parts.append("brainstorm_note_card_context=\n" + note_card_context)
+    return "\n\n".join(parts)
+
+
+def _fallback_frozen_route(previous_proposal: str, adoption_note: str) -> str:
+    proposal_excerpt = previous_proposal.strip()[:3800] if previous_proposal.strip() else "Evidence incomplete."
+    return (
+        "# Route Refinement\n\n"
+        "## Adoption Status\n\n"
+        "- status: adopted\n"
+        f"- adoption_note: {adoption_note.strip() or 'User explicitly adopted the latest grounded brainstorming proposal.'}\n\n"
+        "## Accepted Route Summary\n\n"
+        "- The currently adopted route is frozen from the latest grounded brainstorming round recorded in the ideation dialogue.\n"
+        "- Treat the proposal below as an evidence-grounded route seed rather than a proved result.\n\n"
+        "## Combined Paper Ideas\n\n"
+        "- The accepted route should be interpreted as a combination of reusable ideas drawn from multiple local papers when cited in the original brainstorming proposal.\n\n"
+        "## Adaptation To Our Project\n\n"
+        "- Preserve the accepted brainstorming logic and refine implementation details in the code stage.\n\n"
+        "## Boundaries And Non-Adopted Parts\n\n"
+        "- Do not claim experiment results, novelty conclusions, or implementation details beyond what the local records already contain.\n\n"
+        "## Accepted Brainstorm Record\n\n"
+        f"{proposal_excerpt}\n"
+    ).strip() + "\n"
+
+
+def _freeze_accepted_route(
+    project_dir: Path,
+    state: dict,
+    client: OpenAICompatClient | None,
+    adoption_note: str,
+) -> Path:
+    out_path = _route_refinement_path(project_dir)
+    previous_proposal = _strip_truncation_notice(str(state.get("last_agent_response", "") or ""))
+    text = ""
+
+    if client and client.available:
+        try:
+            text = client.chat(
+                system_prompt=(
+                    "You are freezing an adopted research route from a grounded literature-brainstorming dialogue. "
+                    "Respond in Chinese. Use only the supplied local records. "
+                    "The accepted route must combine transferrable innovations, ideas, or methods from multiple local papers rather than copying a single paper. "
+                    "Whenever the evidence supports it, every major bullet should cite at least two local paper labels like [P03] and [P11]; "
+                    "if the local evidence for a bullet only supports one paper, say the evidence is thinner instead of inventing extra support. "
+                    "Do not invent datasets, experiment results, novelty conclusions, or implementation details that are absent from the records. "
+                    "Return markdown with exactly these headings: "
+                    "# Route Refinement, ## Adoption Status, ## Accepted Route Summary, ## Combined Paper Ideas, "
+                    "## Adaptation To Our Project, ## Boundaries And Non-Adopted Parts, ## Evidence Used. "
+                    "In Adoption Status include bullets exactly `status` and `adoption_note`, and set `status` to `adopted`. "
+                    "Summarize only what was actually proposed in the accepted brainstorming round and supported by the cited local evidence."
+                ),
+                user_prompt=_route_freeze_context(project_dir, state, adoption_note),
+                temperature=0.1,
+                max_tokens=1600,
+            ).strip()
+        except Exception:
+            text = ""
+
+    if not text:
+        text = _fallback_frozen_route(previous_proposal, adoption_note)
+
+    if not text.startswith("# "):
+        text = "# Route Refinement\n\n" + text
+    write_text(out_path, text.strip() + "\n")
+    return out_path
+
+
 def _code_blueprint_ready(project_dir: Path) -> bool:
     return bool(code_blueprint_status(project_dir).get("ready"))
 
@@ -520,15 +688,15 @@ def _code_blueprint_ready(project_dir: Path) -> bool:
 def _interactive_max_tokens() -> int:
     raw = os.getenv("HR_INTERACTIVE_MAX_TOKENS", "").strip()
     if raw.isdigit():
-        return max(800, min(3200, int(raw)))
-    return 2200
+        return max(8000, min(20000, int(raw)))
+    return 12000
 
 
 def _continue_max_tokens() -> int:
     raw = os.getenv("HR_INTERACTIVE_CONTINUE_MAX_TOKENS", "").strip()
     if raw.isdigit():
-        return max(600, min(3200, int(raw)))
-    return 1800
+        return max(8000, min(20000, int(raw)))
+    return 12000
 
 
 def _strip_truncation_notice(text: str) -> str:
@@ -680,22 +848,92 @@ def _record_ieee_batch(project_dir: Path) -> dict[str, int | str]:
     }
 
 
-def _reset_session_state(project_dir: Path, client: OpenAICompatClient | None = None) -> dict:
+def _remove_relative_files(project_dir: Path, relative_paths: list[str]) -> list[str]:
+    removed: list[str] = []
+    for rel_path in relative_paths:
+        path = project_dir / rel_path
+        if not path.exists() or not path.is_file():
+            continue
+        path.unlink()
+        removed.append(rel_path)
+    return removed
+
+
+def _fresh_restart_stage(project_dir: Path) -> str:
+    snapshot = _project_snapshot(project_dir)
+    if snapshot["card_count"] > 0:
+        return "assessment"
+    if snapshot["parsed_count"] > 0 or snapshot["pdf_count"] > 0:
+        return "reading"
+    if (project_dir / "02_search" / "search_plan.yaml").exists() or (project_dir / "02_search" / "search_queries.md").exists():
+        return "acquisition"
+    return "scope"
+
+
+def _fresh_stage_status(project_dir: Path) -> dict[str, str]:
+    snapshot = _project_snapshot(project_dir)
+    status = {
+        "00_intake": "ready",
+        "01_scoping": "completed" if (project_dir / "00_intake" / "normalized_brief.md").exists() else "pending",
+        "02_search": "completed" if (project_dir / "02_search" / "search_queries.md").exists() else "pending",
+        "03_papers": "completed" if snapshot["pdf_count"] > 0 or snapshot["parsed_count"] > 0 else "pending",
+        "04_reading": "pending",
+        "05_synthesis": "pending",
+        "06_ideation": "pending",
+        "07_code": "pending",
+        "08_writing": "pending",
+    }
+    if snapshot["card_count"] > 0:
+        status["04_reading"] = "completed"
+    elif snapshot["parsed_count"] > 0 or snapshot["pdf_count"] > 0:
+        status["04_reading"] = "ready"
+    return status
+
+
+def _fresh_reset_project(project_dir: Path) -> dict[str, object]:
+    removed_files = _remove_relative_files(project_dir, FRESH_RESET_CLEAR_FILES)
+    snapshot = _project_snapshot(project_dir)
+    start_stage = _fresh_restart_stage(project_dir)
+    return {
+        "removed_files": removed_files,
+        "removed_count": len(removed_files),
+        "snapshot": snapshot,
+        "start_stage": start_stage,
+        "stage_status": _fresh_stage_status(project_dir),
+        "log_message": (
+            "Fresh reset preserved downloaded papers and reading artifacts, "
+            f"cleared {len(removed_files)} conversation or post-reading files, "
+            f"and restarted from stage={start_stage}."
+        ),
+    }
+
+
+def _reset_session_state(
+    project_dir: Path,
+    client: OpenAICompatClient | None = None,
+    *,
+    start_stage: str = "scope",
+    stage_status_override: dict[str, str] | None = None,
+    reset_note: str | None = None,
+) -> dict:
     state = _default_session_state()
+    state["current_stage"] = start_stage
+    state["last_agent_stage"] = start_stage
     _save_session_state(project_dir, state)
 
     manifest = load_project_manifest(project_dir)
     brief_obj = _brief_from_dict(manifest.get("brief", {}) or {})
     settings_obj = _settings_from_dict(manifest.get("settings", {}) or {})
     manifest["search_plan"] = build_search_plan(brief_obj, settings_obj, client=client).to_dict()
-    stage_status = manifest.get("stage_status", {}) or {}
-    for key in list(stage_status.keys()):
-        stage_status[key] = "ready" if key == "00_intake" else "pending"
+    stage_status = dict(stage_status_override or manifest.get("stage_status", {}) or {})
+    if stage_status_override is None:
+        for key in list(stage_status.keys()):
+            stage_status[key] = "ready" if key == "00_intake" else "pending"
     manifest["stage_status"] = stage_status
     save_project_manifest(project_dir, manifest)
     _refresh_search_runtime(project_dir, manifest)
 
-    _append_session(project_dir, "System", "Session state reset to scope stage.")
+    _append_session(project_dir, "System", reset_note or f"Session state reset to {start_stage} stage.")
     return state
 
 
@@ -733,10 +971,12 @@ def _sync_state_with_files(project_dir: Path, state: dict) -> None:
     actions = state.setdefault("actions", {})
     snapshot = _project_snapshot(project_dir)
     packet_status = writing_packet_status(project_dir)
+    route_status = _route_refinement_status(project_dir)
     actions["ieee_run"] = bool(actions.get("ieee_run")) or snapshot["pdf_count"] > 0
     actions["mineru_run"] = bool(actions.get("mineru_run")) or snapshot["parsed_count"] > 0
     actions["papers_summarized"] = bool(actions.get("papers_summarized")) or snapshot["card_count"] > 0
     actions["assessment_generated"] = bool(actions.get("assessment_generated")) or bool(snapshot["assessment_ready"])
+    actions["route_adopted"] = bool(actions.get("route_adopted")) or bool(route_status.get("adopted"))
     actions["writing_packet_generated"] = (
         bool(packet_status.get("exists"))
         and not bool(packet_status.get("stale"))
@@ -768,7 +1008,7 @@ def _advance_stage_if_ready(project_dir: Path, state: dict) -> None:
         elif stage == "assessment" and rounds.get("assessment", 0) >= 1:
             state["current_stage"] = "ideation"
             changed = True
-        elif stage == "ideation" and rounds.get("ideation", 0) >= 2:
+        elif stage == "ideation" and state["actions"].get("route_adopted"):
             state["current_stage"] = "code"
             changed = True
         elif stage == "code" and rounds.get("code", 0) >= 2 and _code_blueprint_ready(project_dir):
@@ -904,6 +1144,7 @@ def _context_bundle(project_dir: Path, state: dict) -> str:
     memory_focus = _memory_focus_query(state, brief)
     blueprint_status = code_blueprint_status(project_dir)
     packet_status = writing_packet_status(project_dir)
+    route_status = _route_refinement_status(project_dir)
     writing_packet_usable = (
         bool(packet_status.get("exists"))
         and not bool(packet_status.get("stale"))
@@ -920,6 +1161,8 @@ def _context_bundle(project_dir: Path, state: dict) -> str:
         f"parsed_count={snapshot['parsed_count']}",
         f"card_count={snapshot['card_count']}",
         f"assessment_ready={snapshot['assessment_ready']}",
+        f"route_refinement_exists={route_status.get('exists')}",
+        f"route_refinement_adopted={route_status.get('adopted')}",
         f"code_blueprint_ready={blueprint_status.get('ready')}",
         f"code_blueprint_missing_sections={', '.join(blueprint_status.get('missing_sections', []))}",
         f"code_blueprint_incomplete_sections={', '.join(blueprint_status.get('incomplete_sections', []))}",
@@ -948,6 +1191,10 @@ def _context_bundle(project_dir: Path, state: dict) -> str:
     route_excerpt = _file_excerpt(project_dir / "06_ideation" / "route_refinement.md", limit=2800)
     if route_excerpt:
         parts.append("route_refinement_excerpt=" + route_excerpt)
+
+    ideation_feedback_excerpt = _file_excerpt(project_dir / "06_ideation" / "ideation_feedback.md", limit=2200)
+    if ideation_feedback_excerpt:
+        parts.append("ideation_feedback_excerpt=" + ideation_feedback_excerpt)
 
     code_blueprint_excerpt = _file_excerpt(project_dir / "07_code" / "code_blueprint.md", limit=2800)
     if code_blueprint_excerpt:
@@ -1081,19 +1328,33 @@ def _fallback_agent_message(project_dir: Path, state: dict) -> str:
         assessment_excerpt = _file_excerpt(project_dir / "05_synthesis" / "paper_grounded_assessment.md", limit=1600)
         if assessment_excerpt:
             return (
-                "I already made a first literature-grounded judgment from the local papers. The excerpt below is the basis for the next discussion.\n"
+                "I already made a first literature-grounded judgment from the local papers.\n"
+                "At this stage I should extract reusable innovations, ideas, and method pieces from multiple local papers, combine them into one grounded brainstorming seed, and then let you judge whether to keep it.\n"
+                "I should not ask you to invent the method from scratch.\n"
                 f"{assessment_excerpt}\n\n"
-                "Tell me which gap or route you want to keep, or which judgment you want me to re-check."
+                "Please judge the next grounded brainstorming seed only: adopt it, reject it, or tell me which part to keep."
+            )
+        if snapshot["card_count"] > 0 and not state["actions"].get("assessment_generated"):
+            return (
+                "We kept the local note cards, but the old synthesis record was cleared by the fresh restart.\n"
+                "Reply `yes` or run `/assess`, and I will rebuild a fresh paper-grounded assessment from the preserved reading artifacts before we redo route convergence."
             )
         return (
-            "At this point we should judge whether the idea has already been done and what gaps remain, based on local paper evidence.\n"
-            "Tell me which route you want to keep, or which conclusion still feels weak."
+            "At this point I should do literature-grounded brainstorming from multiple local papers, not ask you to provide a route first.\n"
+            "Tell me only whether the next proposed seed should be kept, rejected, or partially retained."
         )
 
     if stage == "ideation":
+        route_status = _route_refinement_status(project_dir)
+        if route_status.get("adopted"):
+            return (
+                "A grounded route has already been explicitly adopted and frozen into `06_ideation/route_refinement.md`.\n"
+                "The next step is to carry that adopted route into the code-blueprint stage rather than continue unconstrained brainstorming."
+            )
         return (
-            "We are now in the route-convergence stage.\n"
-            "Tell me which technical route you want to keep based on the literature judgment so far."
+            "We are now in iterative route convergence.\n"
+            "Each round I should combine transferrable ideas from multiple local papers into one grounded brainstorming proposal, then wait for you to judge it.\n"
+            "You do not need to invent a route yourself. You only need to say whether to adopt the current proposal, reject it, or keep certain parts while I continue brainstorming."
         )
 
     if stage == "code":
@@ -1162,6 +1423,34 @@ def _agent_message(client: OpenAICompatClient, project_dir: Path, state: dict) -
             "If evidence is incomplete, say so directly. "
             "Give the current judgment first, then ask only one most important next-step question."
         )
+        if stage == "assessment":
+            system_prompt = (
+                "You are an academic research copilot operating inside a terminal workflow. "
+                "Respond in Chinese. Prefer local evidence over speculation. "
+                "This is the synthesis/assessment stage. Your job is not to ask the user to invent a method. "
+                "Instead, read the local note cards, the paper-grounded assessment, and the recent dialogue, then do grounded brainstorming. "
+                "For this round, extract reusable innovations, ideas, or method components from multiple local papers and combine them into one focused brainstorming proposal for the current project. "
+                "Do not center the proposal on only one paper unless the local evidence is genuinely too thin; when the evidence allows it, major points should be supported by multiple local paper labels such as [P03] and [P11]. "
+                "Every substantive claim should cite local evidence labels or filenames when possible. "
+                "Do not invent datasets, experiment results, retrieval counts, or execution outcomes. "
+                "Do not ask the user to supply a method from scratch. "
+                "Use a compact structure with: current judgment, cross-paper innovation points, grounded brainstorming proposal, risks/boundaries. "
+                "End with exactly one short judgment request that asks the user only whether to adopt, reject, or partially keep the current proposal."
+            )
+        elif stage == "ideation":
+            system_prompt = (
+                "You are an academic research copilot operating inside a terminal workflow. "
+                "Respond in Chinese. Prefer local evidence over speculation. "
+                "This is the ideation stage. Treat it as iterative grounded brainstorming until the user explicitly adopts a route. "
+                "Each round, combine transferrable innovations, ideas, or method pieces from multiple local papers into one concrete route proposal for this project. "
+                "Do not keep asking the user to provide the route. The user should only judge the proposal: adopt it, reject it, or keep some parts while you continue. "
+                "Use the recent ideation dialogue and feedback to avoid repeating rejected combinations and to preserve parts the user already liked. "
+                "Do not center the route on only one paper unless the local evidence is genuinely too thin; when possible, each major bullet should be jointly supported by multiple local paper labels like [P03] and [P11]. "
+                "Every substantive claim should cite local evidence labels or filenames when possible. "
+                "Do not invent datasets, experiment results, retrieval counts, or execution outcomes. "
+                "Use a compact structure with: current convergence status, combined paper ideas, proposed route for this round, what should not be copied directly. "
+                "End with exactly one short judgment request asking whether to adopt this round's proposal or continue brainstorming."
+            )
         if stage == "writing":
             system_prompt = (
                 "You are an academic research copilot operating inside a terminal workflow. "
@@ -1411,7 +1700,7 @@ def _execute_write(project_dir: Path, state: dict, client: OpenAICompatClient) -
 
     previous_status = writing_packet_status(project_dir)
     try:
-        out_path = build_writing_packet(project_dir)
+        out_path = build_writing_packet(project_dir, client=client)
     except RuntimeError as exc:
         print(f"\n[Agent]\n{exc}\n")
         return
@@ -1425,7 +1714,7 @@ def _execute_write(project_dir: Path, state: dict, client: OpenAICompatClient) -
     print(f"\n[Agent]\nWriting support packet updated: {out_path}\n")
 
 
-def _auto_refresh_writing_packet(project_dir: Path, state: dict) -> None:
+def _auto_refresh_writing_packet(project_dir: Path, state: dict, client: OpenAICompatClient) -> None:
     if state.get("current_stage") != "writing":
         return
     if not _code_blueprint_ready(project_dir):
@@ -1442,7 +1731,7 @@ def _auto_refresh_writing_packet(project_dir: Path, state: dict) -> None:
         return
 
     try:
-        out_path = build_writing_packet(project_dir)
+        out_path = build_writing_packet(project_dir, client=client)
     except RuntimeError:
         return
     state["actions"]["writing_packet_generated"] = True
@@ -1467,7 +1756,8 @@ def _show_help() -> str:
         "/write       Refresh the paper-writing support packet after the code blueprint is ready\n"
         "/next        Move to the next stage when prerequisites are met\n"
         "/exit        End the current session\n\n"
-        "Tip: in acquisition/reading stages, replying `yes` can also trigger the next step."
+        "Tip: in acquisition/reading stages, replying `yes` can also trigger the next step. "
+        "In assessment/ideation, replying `采纳这个方案` or similar will freeze the current grounded route and move on."
     )
 
 
@@ -1483,9 +1773,39 @@ def _manual_next_message(project_dir: Path, state: dict) -> str | None:
         return "还没有论文卡片。先执行 `/summarize`，或者直接回复 `yes` 生成摘要与文献判断。"
     if stage == "assessment" and state["stage_rounds"].get("assessment", 0) <= 0:
         return "先看一轮 paper-grounded assessment，再决定保留哪条研究路线。"
+    if stage == "ideation" and not state.get("actions", {}).get("route_adopted"):
+        return "还没有明确采纳一条 grounded research route。请先判断当前方案是否采纳，或继续让我基于多篇论文做下一轮头脑风暴。"
     if stage == "code" and not _code_blueprint_ready(project_dir):
         return code_stage_gate_message(project_dir)
     return None
+
+
+def _handle_route_adoption(
+    project_dir: Path,
+    state: dict,
+    client: OpenAICompatClient,
+    user_text: str,
+) -> bool:
+    stage = str(state.get("current_stage") or "")
+    if stage not in {"assessment", "ideation"}:
+        return False
+    if not _is_route_adoption(user_text):
+        return False
+
+    out_path = _freeze_accepted_route(project_dir, state, client, user_text)
+    state["actions"]["route_adopted"] = True
+    state["current_stage"] = "code"
+    _append_session(project_dir, "System", f"Grounded research route adopted and frozen: {out_path}")
+    _append_stage_note(project_dir, stage, "System", f"Grounded research route adopted and frozen: {out_path}")
+    _update_stage(project_dir, "assessment", "completed")
+    _update_stage(project_dir, "ideation", "completed")
+    _update_stage(project_dir, "code", "ready")
+    print(
+        "\n[Agent]\n"
+        f"已冻结你采纳的 research route: {out_path}\n"
+        "下一轮将进入 code 阶段，把这条已采纳路线收成代码蓝图。\n"
+    )
+    return True
 
 
 def _handle_command(project_dir: Path, state: dict, client: OpenAICompatClient, command: str) -> bool:
@@ -1498,6 +1818,7 @@ def _handle_command(project_dir: Path, state: dict, client: OpenAICompatClient, 
 
     if command == "/status":
         packet = writing_packet_status(project_dir)
+        route = _route_refinement_status(project_dir)
         print(
             "\n[Agent]\n"
             f"current_stage={state['current_stage']}\n"
@@ -1505,6 +1826,8 @@ def _handle_command(project_dir: Path, state: dict, client: OpenAICompatClient, 
             f"parsed_count={snapshot['parsed_count']}\n"
             f"card_count={snapshot['card_count']}\n"
             f"assessment_ready={snapshot['assessment_ready']}\n"
+            f"route_refinement_exists={route.get('exists')}\n"
+            f"route_refinement_adopted={route.get('adopted')}\n"
             f"code_blueprint_ready={blueprint['ready']}\n"
             f"writing_packet_exists={packet.get('exists')}\n"
             f"writing_packet_stale={packet.get('stale')}\n"
@@ -1646,6 +1969,11 @@ def _handle_stage_shortcut(project_dir: Path, state: dict, client: OpenAICompatC
         _advance_stage_if_ready(project_dir, state)
         return True
 
+    if stage == "assessment" and snapshot["card_count"] > 0 and not state["actions"].get("assessment_generated"):
+        _execute_assessment(project_dir, state, client)
+        _advance_stage_if_ready(project_dir, state)
+        return True
+
     if stage == "code":
         _execute_codegen(project_dir, state, client)
         _advance_stage_if_ready(project_dir, state)
@@ -1703,11 +2031,32 @@ def run_interactive_session(
     project_dir = _load_or_create_project(root, brief_path, project_path, settings=settings, client=client)
     _sync_project_manifest(project_dir, settings)
     existing_state = _load_session_state(project_dir)
-    state = _reset_session_state(project_dir, client=client) if fresh else existing_state
+    fresh_reset: dict[str, object] | None = None
+    if fresh:
+        fresh_reset = _fresh_reset_project(project_dir)
+        state = _reset_session_state(
+            project_dir,
+            client=client,
+            start_stage=str(fresh_reset["start_stage"]),
+            stage_status_override=dict(fresh_reset["stage_status"]),
+            reset_note=str(fresh_reset["log_message"]),
+        )
+    else:
+        state = existing_state
     _sync_state_with_files(project_dir, state)
 
     if fresh:
-        print("[Agent]\n已从头重置当前项目会话。输入 /help 查看可用命令。\n")
+        fresh_snapshot = dict(fresh_reset.get("snapshot", {}) or {}) if fresh_reset else {}
+        print(
+            "[Agent]\n"
+            "已按 `--fresh` 重置当前项目会话。\n"
+            f"已保留论文资产：pdf={fresh_snapshot.get('pdf_count', 0)}, "
+            f"parsed={fresh_snapshot.get('parsed_count', 0)}, "
+            f"cards={fresh_snapshot.get('card_count', 0)}。\n"
+            f"已清空旧会话与后续阶段记录 {fresh_reset.get('removed_count', 0) if fresh_reset else 0} 项，"
+            f"当前将从阶段 `{state.get('current_stage', 'scope')}` 继续。\n"
+            "输入 /help 查看可用命令。\n"
+        )
     else:
         print("[Agent]\n已进入交互式研究会话。输入 /help 查看可用命令。\n")
         if existing_state.get("total_rounds", 0) > 0:
@@ -1719,7 +2068,7 @@ def run_interactive_session(
 
     while True:
         _advance_stage_if_ready(project_dir, state)
-        _auto_refresh_writing_packet(project_dir, state)
+        _auto_refresh_writing_packet(project_dir, state, client)
         _save_session_state(project_dir, state)
 
         agent_text = _agent_message(client, project_dir, state)
@@ -1785,6 +2134,10 @@ def run_interactive_session(
         stage = state["current_stage"]
         state["total_rounds"] += 1
         state["stage_rounds"][stage] = state["stage_rounds"].get(stage, 0) + 1
+
+        if stage in {"assessment", "ideation"} and _handle_route_adoption(project_dir, state, client, user_text):
+            _save_session_state(project_dir, state)
+            continue
 
         if stage == "scope":
             _write_scope_notes(project_dir, user_text)

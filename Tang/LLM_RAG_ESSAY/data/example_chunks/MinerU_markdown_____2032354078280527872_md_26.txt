@@ -1,0 +1,27 @@
+lard A. Learning stable nonlinear dynamical systems with Gaussian mixture models. IEEE Trans Robotics, 2011, 27(5): 943
+
+[90] Paraschos A, Daniel C, Peters J, et al. Using probabilistic movement primitives in robotics. Auton Robots, 2018, 42(3): 529
+
+[91] Rozo L, Calinon S, Caldwell D G, et al. Learning physical collaborative robot behaviors from human demonstrations. IEEE Trans Robotics, 2016, 32(3): 513
+
+[92] Wang P, Zhu J X, Feng W, et al. Robot learning from human demonstration of peg-in-hole task // 2018 IEEE 8th Annual International Conference on CYBER Technology in Automation, Control, and Intelligent Systems (CYBER). Tianjin, 2018: 318
+
+[93] Ijspeert A J, Nakanishi J, Hoffmann H, et al. Dynamical movement primitives: Learning attractor models for motor behaviors. Neural Comput, 2013, 25(2): 328
+
+[94] Kulvicius T, Ning K J, Tamosiunaite M, et al. Joining movement sequences: Modified dynamic movement primitives for robotics applications exemplified on handwriting. IEEE Trans Robotics, 2012, 28(1): 145
+
+[95] Colomé A, Torras C. Dimensionality reduction for dynamic movement primitives and application to bimanual manipulation of clothes. IEEE Trans Robotics, 2018, 34(3): 602
+
+[96] Yang C G, Zeng C, Fang C, et al. A DMPs-based framework for robot learning and generalization of humanlike variable impedance skills. IEEE/ASME Trans Mechatron, 2018, 23(3): 1193
+
+[97] Rückert E, d'Avella A. Learned parametrized dynamic movement primitives with shared synergies for controlling robotic and musculoskeletal systems. Front Comput Neurosci, 2013, 7: 138
+
+[98] Deniša M, Gams A, Ude A, et al. Learning compliant movement primitives through demonstration and statistical generalization. IEEE/ASME Trans Mechatron, 2016, 21(5): 2581
+
+[99] Si W Y, Wang N, Yang C G. Composite dynamic movement primitives based on neural networks for human-robot skill transfer. Neural Comput Appl, 2021: 1
+
+[100] Lu Z Y, Wang N, Yang C G. A constrained DMPs framework for
+
+robot skills learning and generalization from human demonstrations. IEEE/ASME Trans Mechatron, 7022, PP(99): 1
+
+[101] Arulkumaran K, Deisenroth M P, Brundage M, et al. Deep reinforcement learning: A brief survey. IEEE Signal Proces

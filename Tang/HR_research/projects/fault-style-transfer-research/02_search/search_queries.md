@@ -2,9 +2,9 @@
 
 ## IEEE Buckets
 
-- topic_terms: fault diagnosis, condition monitoring, industrial systems, mechanical systems, power systems, sensor networks
-- task_terms: cross-domain, domain adaptation, few-shot learning, transfer learning, fault data generation
-- method_terms: style transfer, domain adversarial training, feature alignment, deep learning, data augmentation
+- topic_terms: power systems, industrial processes, mechanical systems, fault diagnosis, condition monitoring, sensor networks
+- task_terms: transfer learning, domain adaptation, cross-domain, few-shot learning
+- method_terms: deep learning, fault data generation, style transfer, domain adversarial training, feature alignment
 - exclusion_terms: software engineering, natural language processing, computer vision, medical imaging
 
 ## IEEE Query Shape
@@ -16,22 +16,22 @@
 ### ieee
 
 - rationale: Primary engineering source; query follows IEEE bucket style: TOPIC AND (CONTROL AND METHOD).
-- query: `("fault diagnosis" OR "condition monitoring" OR "industrial systems" OR "mechanical systems" OR "power systems" OR "sensor networks") AND ((cross-domain OR "domain adaptation" OR "few-shot learning" OR "transfer learning" OR "fault data generation") AND ("style transfer" OR "domain adversarial training" OR "feature alignment" OR "deep learning" OR "data augmentation")) NOT ("software engineering" OR "natural language processing" OR "computer vision" OR "medical imaging")`
+- query: `("power systems" OR "industrial processes" OR "mechanical systems" OR "fault diagnosis" OR "condition monitoring" OR "sensor networks") AND (("transfer learning" OR "domain adaptation" OR cross-domain OR "few-shot learning") AND ("deep learning" OR "fault data generation" OR "style transfer" OR "domain adversarial training" OR "feature alignment")) NOT ("software engineering" OR "natural language processing" OR "computer vision" OR "medical imaging")`
 
 ### arxiv
 
-- rationale: Useful for recent preprints once the IEEE-style terms are stable.
-- query: `("fault diagnosis" OR "condition monitoring" OR "industrial systems" OR "mechanical systems" OR "power systems" OR "sensor networks") AND ((cross-domain OR "domain adaptation" OR "few-shot learning" OR "transfer learning" OR "fault data generation") AND ("style transfer" OR "domain adversarial training" OR "feature alignment" OR "deep learning" OR "data augmentation")) NOT ("software engineering" OR "natural language processing" OR "computer vision" OR "medical imaging")`
+- rationale: Planning-only reference at the moment; no runnable arXiv acquisition bridge is implemented yet.
+- query: `("power systems" OR "industrial processes" OR "mechanical systems" OR "fault diagnosis" OR "condition monitoring" OR "sensor networks") AND (("transfer learning" OR "domain adaptation" OR cross-domain OR "few-shot learning") AND ("deep learning" OR "fault data generation" OR "style transfer" OR "domain adversarial training" OR "feature alignment")) NOT ("software engineering" OR "natural language processing" OR "computer vision" OR "medical imaging")`
 
 ### semantic_scholar
 
-- rationale: Useful for citation expansion around the IEEE seed results.
-- query: `("fault diagnosis" OR "condition monitoring" OR "industrial systems" OR "mechanical systems" OR "power systems" OR "sensor networks") AND ((cross-domain OR "domain adaptation" OR "few-shot learning" OR "transfer learning" OR "fault data generation") AND ("style transfer" OR "domain adversarial training" OR "feature alignment" OR "deep learning" OR "data augmentation")) NOT ("software engineering" OR "natural language processing" OR "computer vision" OR "medical imaging")`
+- rationale: Planning-only reference at the moment; no runnable Semantic Scholar bridge is implemented yet.
+- query: `("power systems" OR "industrial processes" OR "mechanical systems" OR "fault diagnosis" OR "condition monitoring" OR "sensor networks") AND (("transfer learning" OR "domain adaptation" OR cross-domain OR "few-shot learning") AND ("deep learning" OR "fault data generation" OR "style transfer" OR "domain adversarial training" OR "feature alignment")) NOT ("software engineering" OR "natural language processing" OR "computer vision" OR "medical imaging")`
 
 ### crossref
 
-- rationale: Useful for metadata cleanup and DOI coverage.
-- query: `("fault diagnosis" OR "condition monitoring" OR "industrial systems" OR "mechanical systems" OR "power systems" OR "sensor networks") AND ((cross-domain OR "domain adaptation" OR "few-shot learning" OR "transfer learning" OR "fault data generation") AND ("style transfer" OR "domain adversarial training" OR "feature alignment" OR "deep learning" OR "data augmentation")) NOT ("software engineering" OR "natural language processing" OR "computer vision" OR "medical imaging")`
+- rationale: Planning-only reference at the moment; no runnable Crossref bridge is implemented yet.
+- query: `("power systems" OR "industrial processes" OR "mechanical systems" OR "fault diagnosis" OR "condition monitoring" OR "sensor networks") AND (("transfer learning" OR "domain adaptation" OR cross-domain OR "few-shot learning") AND ("deep learning" OR "fault data generation" OR "style transfer" OR "domain adversarial training" OR "feature alignment")) NOT ("software engineering" OR "natural language processing" OR "computer vision" OR "medical imaging")`
 
 ## Reading Questions
 

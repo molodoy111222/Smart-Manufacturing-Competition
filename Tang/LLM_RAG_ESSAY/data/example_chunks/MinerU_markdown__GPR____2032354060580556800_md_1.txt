@@ -1,0 +1,15 @@
+# Hierarchical Human-robot Cooperative Control Based on GPR and Deep Reinforcement Learning
+
+JIN Zhe-Hao<sup>1</sup> LIU An-Dong<sup>1</sup> YU Li<sup>1</sup>
+
+Abstract In this paper, a hierarchical human-robot collaboration control problem is investigated by Gaussian process regression and deep reinforcement learning approaches, and a ball and beam system controlled jointly by human and robot is used to verify the proposed method. The main contributions are as follows: 1) To deal with the problem that the classical control method can not be directly used in the human-robot collaboration scenario without a known model, a deep reinforcement learning algorithm is adopted to design an effective nonlinear suboptimal policy without the system model, and this suboptimal policy is considered as the expected control policy to guide the Human-robot collaboration process; 2) To weaken the negative influences caused by the unknown and random human-control strategies, the Gaussian process regression method is used to fit the human-control strategies and build the cognitive model of robot for human control behaviors, which can improve the efficiency of collaboration by enhancing the initiative of the robot through the Human-robot collaboration process; 3) A controller
+
+for the end-effector velocity is designed based on the cognitive model and the expected control policy, and the effectiveness of the proposed method is verified by experimental comparison.
+
+Key words Deep reinforcement learning, Gaussian process regression, human-control strategy perception, hierarchical humanrobot collaboration
+
+Citation Jin Zhe-Hao, Liu An-Dong, Yu Li. Hierarchical humanrobot cooperative control based on GPR and deep reinforcement learning. Acta Automatica Sinica, 2022, 48(9): 2352-2360
+
+近年来，随着机器人技术的高速发展，机器人在工业生产中替代了大量的人力资源。然而，对于一些复杂的任务，机器人往往无法和人类一样灵活的操作与控制。人机协作（Human-robot collaboration, HRC）研究如何利用人的灵活性与机器人的高效性，使机器人与人协同高效、精准地完成复杂任务，因此受到了国内外学者的广泛关注[1]。
+
+人机协作按机器人在协作过程中的角色可分为人主-机器人从、机器人主-人从、人机平等3类.第1类人机协作中机器人接收人发出的命令并执行，主要完成一些负重类的任务.如文献[2]中人与机器人共同搬运一个物体，其中人决定了运动轨迹，而机器人作为跟随者负责轨迹跟随并承担重物.在这一类人机协作任务中的一大难点是如何将人的想法正确的传递给机器人.文献[3-4]研究了在人与机器人共同操作一个对象时，如何消除传递给机器人旋转与平移命令之间歧义的方法.第2类人机协作的研究相对较少，文献[5]将人建模为

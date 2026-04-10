@@ -1,0 +1,23 @@
+# 1 协作机器人
+
+传统工业机器人存在体型庞大、运行调试复杂、生产缺乏柔性的问题，并且出于安全考虑需要与人隔离开工作空间，这大大限制了机器人在高端制造和服务行业的应用。因此，协作机器人应运而生，协作机器人通常使用轻质材料并对速度和力进行了限制，具备良好的安全性，可以与人类在共享空间协同工作。协作机器人通常为6/7自由度
+
+(Degrees of freedom, DoF)的串联型机器人，得益于协作机器人部署灵活、操作简单、设计安全的特点，在智能制造、快递物流、家庭服务、医疗健康等领域具备良好的应用前景。
+
+近年来国内外的各大厂商开始陆续推出自己的协作机器人产品。优傲(Universal robots, UR)公司在2008年推出的UR5是首款具有协作概念的商用机器人，并在随后更新迭代了UR3、UR10。受益于轻质、与人交互安全和精度较高的特点，在高端制造业得到了广泛应用，近年来UR公司又推出了控制精度更好，与人交互更安全的e系列机器人。KUKA、FANUC等知名工业机器人公司也推出了多款协作机器人，KINOVA公司的Jac02、Gen3机器人在扶残助老、家庭服务中得到了良好的应用，Franka Emika推出的Panda协作机械臂在关节空间采用了全状态反馈控制，可以在复杂环境下实现精确碰撞检测，在安全协作方面性能优越。
+
+近年来在国家相关政策的大力支持下，国内协作机器人理论与应用得到了良好的发展，国内市场上也涌现出大批国产协作机器人。沈阳新松(SIASUN)于2015年推出了七轴协作机器人，支持拖动示教、碰撞检测、视觉识别等功能，在工作空间紧凑、精度要求高的生产线中得到了有效的使用。近年珞石公司(ROKAE)推出了新一代xMate系列七自由度柔性协作机器人，具有高灵敏力感知，支持拖动示教、精准力控，在高端制造和辅助医疗行业具有良好的应用前景。艾利特(ELITE ROBOT)公司发布了全新的CS系列协作机器人，提供了可视化的交互界面的模块化的编程方式。节卡(JAKA)公司推出了All-in-one系列共融协作机器人，深度融合了视觉信息。Elephant Robotics发布了世界上最小的6轴机器人手臂myCobot，具有良好的可用性和安全性，而且噪音低。
+
+表1、表2中分别列出了国外、国内厂家的几款协作机器人主要产品。协作机器人目前已经在多个领域展现出良好的应用前景，受到国内外学者的广泛关注，相信未来会有更多协作机器人出现，应用在各种工业生产、生活服务中。
+
+表 1 几款国外协作机器人
+
+Table 1 Introduction to collaborative robots from foreign manufacturers
+
+<table><tr><td>Model</td><td>Manufacturers</td><td>Features</td></tr><tr><td>UR5</td><td>Universal Robots</td><td>Single-arm, 6DoF, repeatability accuracy ±0.1 mm, payload 5 kg</td></tr><tr><td>UR5e</td><td>Universal Robots</td><td>Single-arm, 6DoF, repeatability accuracy ±0.1 mm, payload 5 kg, force control sensor integrated</td></tr><tr><td>LBR iwa</td><td>KUKA</td><td>Single-arm, 7DoF, repeatability accuracy ±0.1 mm, payload 7 kg, torque sensor integrated</td></tr><tr><td>CR-35iA</td><td>FANUC</td><td>Single-arm, 6DoF, repeatability accuracy ±0.08 mm, payload 35 kg</td></tr><tr><td>Jaco2 6Dof</td><td>KINOVA</td><td>Single-arm, 6DoF, net mass 5.2 kg, payload 1.3 kg, joystick operation</td></tr><tr><td>Gen3</td><td>KINOVA</td><td>Single-arm, 7DoF, net mass 8.2 kg, payload 4 kg</td></tr><tr><td>Panda</td><td>Franka Emika</td><td>Single-arm, 7DoF, repeatability accuracy ±0.1 mm, payload 3 kg, accurate collision detection</td></tr></table>
+
+表 2 几款国内协作机器人
+
+Table 2 Introduction to collaborative robots from domestic manufacturers
+
+<table><tr><td>Model</

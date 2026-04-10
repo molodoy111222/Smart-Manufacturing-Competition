@@ -1,0 +1,27 @@
+Intelligent posture control of humanoid robot in variable environment[J]. Journal of Mechanical Engineering, 2020, 56(3): 64-72.)
+
+[51] Xi A, Chen C. Walking control of a biped robot on static and rotating platforms based on hybrid reinforcement learning[J]. IEEE Access. 2020, 8: 148411-148424.
+
+[52] Xi A, Mudiyanselage T W, Tao D, et al. Balance control of a biped robot on a rotating platform based on efficient reinforcement learning[J]. IEEE/CAA Journal of Automatica Sinica, 2019, 6(4): 938-951.
+
+[53] Tan J, Zhang T N, Coumans E, et al. Sim-to-real: Learning agile locomotion for quadruped robots[EB/OL]. (2018-05-16)[2020-09-01]. https://arxiv.org/pdf/1804.10332.pdf.
+
+[54] Sartoretti G, Paivine W, Shi Y, et al. Distributed learning of decentralized control policies for articulated mobile robots[J]. IEEE Transactions of Robotics, 2019, 35(5): 1109-1122.
+
+[55] Zhang M, Geng X, Bruce J, et al. Deep reinforcement
+
+learning for tensegrity robot locomotion[C]. The IEEE International Conference on Robotics and Automation. Singapore: IEEE, 2017: 634-641.
+
+[56] Montgomery W, Levine S. Guided policy search as approximate mirror descent[EB/OL]. (2016-07-15) [2020-09-01]. https://parxiv.org/df/1607.04614.pdf.
+
+[57] Liu Q, Liu Z, Xu W, et al. Human-robot collaboration in disassembly for sustainable manufacturing[J]. International Journal of Proguction Research, 2019, 57(12): 4027-4044.
+
+[58] Tao L, Bowman M, Zhang J, et al. Learn task first or learn human partner first? deep reinforcement learning of human-robot cooperation in asymmetric hierarchical dynamic task[EB/OL]. (2020-03-01)[2020-09-01]. https://arxiv.org/pdf/2003.00400.pdf.
+
+[59] Jonas T, Ali S, Faisal A A. Human-robot collaboration via deep reinforcement learning of real-world interactions[EB/OL]. (2019-12-02)[2020-09-01]. https://arxiv.org/pdf/1912.01715.pdf.
+
+[60] Clegg A, Erickson Z, Grady P, et al. Learning to collaborate from simulation for robot-assisted dressing[J]. IEEE Robotics and Automation Letters, 2020, 5(2): 2746-2753.
+
+[61] Ghadirzadeh A, Chen X, Yin W J, et al. Human-centered collaborative robots with deep reinforcement learning[J]. IEEE Robotics and Automation Letters, 2021, 6(2): 566-571.
+
+[62]

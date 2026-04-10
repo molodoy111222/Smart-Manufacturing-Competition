@@ -1,0 +1,33 @@
+J］．仪器仪表学报，2017，38( 3) :578-585．
+
+ZHANG D W，MENG S S，DENG J C． Formation control and cooperative collision avoidance for multiple mobile miniature robots ［J］． Chinese Journal of Scientific Instrument，2017，38( 3) : 578-585
+
+［10］ BOGERT K， DOSHI P． Multi-robot inverse reinforcement learning under occlusion with estimation of state transitions［J］． Artificial Intelligence，2018. 263: 46-73．
+
+［11］ 陈彦杰，王耀南，谭建豪，等．局部环境增量采样的服务机器人路径规划［J］． 仪器仪表学报，2017，38( 5) :1093-1100．
+
+CHEN Y J，WANG Y N，TAN J H，et al． Recent advances of reinforcement learning in multi-robot systems: A survey ［J］． Chinese Journal of Scientific
+
+Instrument，2017，38( 5) : 1093-1100．
+
+［12］ 刘志荣，姜树海．基于强化学习的移动机器人路径规划研究综述［J］．制造业自动化，2019，41( 3) : 90-92．
+
+LIU ZH R，JIANG SH H． Review of mobile robot path planning based on reinforcement learning ［ J ］． Manufacturing Automation，2019，41( 3) : 90-92．
+
+［13］ CUI Y D，TAKAMITSU M，KENJI S． Kernel dynamic policy programming: Applicable reinforcement learning to robot systems with high dimensional states［J］． Neural Networks，2017，94( 10) : 13-23．
+
+［14］ 马磊，张文旭，戴朝华． 多机器人系统强化学习研究综述［J］． 西南交通大学学报，2014，49( 6) : 1032-1044．
+
+MA L， ZHANG W X， DAI CH H． A review of developments in reinforcement learning for multi-robot systems［J］． Journal of Southwest Jiaotong University， 2014，49( 6) : 1032-1044．
+
+［15］ SHAO J，DU L J，LIN H X． Multi-robot reinforcement learning based on LCS and LS-SVM ［J］． Artificial Intelligence and Robotics Research，2013( 2) : 24-28．
+
+［16］ GU S，LILLICRAP T，SUTSKEVER I． Continuous deep q-learning with model-based acceleration ［ C ］． Proceedings of the 32nd International Conference on Machine Learning． New York，USA，2016: 2829-2838．
+
+［17］ LAKSHMANAN A K，MOHAN R E，RAMALINGAM B， et al． Complete coverage path planning using reinforcement learning for tetromino based cleaning and maintenance robot ［J］． Automation in Construction， 2020，112( 5) : 456-478．
+
+［18］ 张浩杰，苏治宝，苏波．基于深度 Q 网络学习的机器人端到端控制方法［J］． 仪器仪表学报，2018，39 ( 10) :36-43．
+
+ZHANG H J，SU Z B，SU B． End to end control method of robot based on deep Q learning network［J］． Chinese Journal of Scientific Instrument，2018，39( 10) : 36-43
+
+［19］ MNIH V， KAVUKCUOGLU K， SILVER D， et al． Human-level control through deep reinforcement learning

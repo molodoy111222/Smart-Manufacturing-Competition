@@ -1,0 +1,51 @@
+e2137721890f67f437a7fdac5f27f5eec41e.jpg)
+
+(a) 人 $x$ 轴速度训练集轨迹1预测结果
+
+(a) Prediction result for human $x$ -axis velocity trajectory 1 in training set
+
+![image](https://cdn-mineru.openxlab.org.cn/result/2026-03-13/ab3923c5-3e9e-40ae-a3cb-efb23e2653e1/8ca4bf2a0c73c46ed05e19035350889d662f002e609d828a902a252839ffb73f.jpg)
+
+(b) 人 $z$ 轴速度训练集轨迹1预测结果
+
+(b) Prediction result for human $z$ -axis velocity trajectory 1 in training set
+
+![image](https://cdn-mineru.openxlab.org.cn/result/2026-03-13/ab3923c5-3e9e-40ae-a3cb-efb23e2653e1/3f08655338179036b544e03bd70b86b3647023ce49bca2e6ca0802f241ca81e2.jpg)
+
+(c) 人 $x$ 轴速度测试集轨迹1预测结果
+
+(c) Prediction result for human $x$ -axis velocity trajectory 1 in the test set
+
+![image](https://cdn-mineru.openxlab.org.cn/result/2026-03-13/ab3923c5-3e9e-40ae-a3cb-efb23e2653e1/68d470f5d0f04c883490fe33e6aad89729df848ab0780c98e6354b7457ee1fb4.jpg)
+
+(d) 人 $z$ 轴速度测试集轨迹1预测结果
+
+(d) Prediction result for human $z$ -axis velocity trajectory 1 in the test set
+
+![image](https://cdn-mineru.openxlab.org.cn/result/2026-03-13/ab3923c5-3e9e-40ae-a3cb-efb23e2653e1/4ea81106d21feb13c8143dfc795c8968c353b774994bcd8a57ac0442889d66f0.jpg)
+
+(e) 人 $x$ 轴速度测试集轨迹2预测结果
+
+(e) Prediction result for human $x$ -axis velocity trajectory 2 in the test set
+
+![image](https://cdn-mineru.openxlab.org.cn/result/2026-03-13/ab3923c5-3e9e-40ae-a3cb-efb23e2653e1/d88bdba4943b6ce7be5b3a030ce78984c8b4f56de5d2257d3f64a67edaf50243.jpg)
+
+(f) 人 $z$ 轴速度测试集轨迹2预测结果
+
+(f) Prediction result for human $z$ -axis velocity trajectory 2 in the test set
+
+![image](https://cdn-mineru.openxlab.org.cn/result/2026-03-13/ab3923c5-3e9e-40ae-a3cb-efb23e2653e1/715d0fd529254833c1f2be595e3aea00cabf3acc17ef54c96135ffee8a40af8e.jpg)
+
+(g) 人 $x$ 轴速度测试集轨迹3预测结果
+
+(g) Prediction result for human $x$ -axis velocity trajectory 3 in the test set
+
+![image](https://cdn-mineru.openxlab.org.cn/result/2026-03-13/ab3923c5-3e9e-40ae-a3cb-efb23e2653e1/7fa24b1db0a7063a09022637785ed803075f4591e5e7fe625c33e4097c11ee24.jpg)
+
+(h) 人 $z$ 轴速度测试集轨迹3预测结果
+
+(h) Prediction result for human $z$ -axis velocity trajectory 3 in the test set
+
+图9 人体控制策略预测模型拟合结果图
+
+Fig.9 The fitting results of human-control policy prediction model

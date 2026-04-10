@@ -1,0 +1,53 @@
+# 3.1 实验环境及参数设置
+
+实验在第一人称3D游戏平台DeepMind $\mathrm{Lab}^{[22]}$ 内进行，在实验过程中，仿真环境以60帧/s的速度运行，部分运行画面如图7所示.动作空间是离散的，但允许细微控制，智能体可执行向前、向后或侧向加速，并以小幅度增量旋转.奖励通过在环境到达目标获得，每次接触目标后，智能体都将被随机重置到一个新的起点，同时开始下一轮探索.构建测
+
+试环境如图8所示，其中包括单区域和多区域环境.在每个单区域环境中，包含1个目标 $(+10)$ 和4个促进探索的稀疏奖励(苹果， $+1$ ）
+
+区域导航子模块结构已在2.3节给出，在该模块中使用具有遗忘门的 $\mathrm{LSTM}^{[23]}$ ，除接受卷积编码的状态外，LSTM还融合上一时间步的动作和奖励信息，策略和值函数可由LSTM输出线性预测所得。卷积层和全连接层后紧接ReLU非线性单元，卷积层滤波器数量、尺寸、跨度以及全连接层和LSTM层参数如表1所示。学习过程中使用8线程
+
+![image](https://cdn-mineru.openxlab.org.cn/result/2026-03-13/10132f0b-590f-4f86-ba78-a6e690255c72/ca3ae42f3e3f706df8b06ecb7cee3623d17396239f242ad0880aa75469220a6b.jpg)
+
+(a)前进
+
+![image](https://cdn-mineru.openxlab.org.cn/result/2026-03-13/10132f0b-590f-4f86-ba78-a6e690255c72/65843c1120f941935a28ed6761a7dd70661c8de5fbb4caa9423a72dbcb7adf01.jpg)
+
+(b) 碰撞
+
+![image](https://cdn-mineru.openxlab.org.cn/result/2026-03-13/10132f0b-590f-4f86-ba78-a6e690255c72/b253b454e62db1ec7dd418fcb3a9d1f04b37515cb2166bf3f56b147def175c33.jpg)
+
+(c) 苹果
+
+![image](https://cdn-mineru.openxlab.org.cn/result/2026-03-13/10132f0b-590f-4f86-ba78-a6e690255c72/4ba0cc79abdd3c696073396cd353d7a8e80287fbdff6939cd373a565fb1bfc16.jpg)
+
+(d) 目标
+
+图7 仿真环境运行画面
+
+Fig. 7 Running screens of simulation environment
+
+![image](https://cdn-mineru.openxlab.org.cn/result/2026-03-13/10132f0b-590f-4f86-ba78-a6e690255c72/53a7a21977a8cd817a00b549a88d2c00a67173777914218ec5371b610c1c700b.jpg)
+
+(a) 单区域1
+
+![image](https://cdn-mineru.openxlab.org.cn/result/2026-03-13/10132f0b-590f-4f86-ba78-a6e690255c72/2eaf6615e3f05d7687bd1e7398ed791b40a2803876c87b0b1b5a5cd13d23652c.jpg)
+
+(b) 单区域2
+
+![image](https://cdn-mineru.openxlab.org.cn/result/2026-03-13/10132f0b-590f-4f86-ba78-a6e690255c72/d6ca55f6ee44ad0c4e9850fc292f9b49b70a2c8c623fc08307d1402155e2d02f.jpg)
+
+(c) 单区域3
+
+![image](https://cdn-mineru.openxlab.org.cn/result/2026-03-13/10132f0b-590f-4f86-ba78-a6e690255c72/cb28c78aaf2d06ab4b4bcfe69612c4bff8947e80a9d5b13c75e560c2c27d4229.jpg)
+
+(d) 多区域 1
+
+![image](https://cdn-mineru.openxlab.org.cn/result/2026-03-13/10132f0b-590f-4f86-ba78-a6e690255c72/ca8ec9571f25800c6aa5a9d696c5611761ff6e5eadef071b5699f75c5d9123fe.jpg)
+
+(e)多区域2
+
+图8 测试环境
+
+Fig.8 Test environment
+
+异步优势演员评论(A3C)方法[24]优化参数， $\varepsilon$ 在探索环境

@@ -1,0 +1,7 @@
+ass 8.2 kg, payload 4 kg</td></tr><tr><td>Panda</td><td>Franka Emika</td><td>Single-arm, 7DoF, repeatability accuracy ±0.1 mm, payload 3 kg, accurate collision detection</td></tr></table>
+
+表 2 几款国内协作机器人
+
+Table 2 Introduction to collaborative robots from domestic manufacturers
+
+<table><tr><td>Model</td><td>Manufacturers</td><td>Features</td></tr><tr><td>SCR5</td><td>SIASUN</td><td>Single-arm, 7DoF, repeatability accuracy ±0.02 mm, payload 5 kg</td></tr><tr><td>AUBO i5</td><td>AUBO</td><td>Single-arm, 6DoF, repeatability accuracy ±0.02 mm, payload 5 kg</td></tr><tr><td>xMate7</td><td>ROKAE</td><td>Single-arm, 7DoF, repeatability accuracy ±0.03 mm, payload 7 kg, sensitive force perception</td></tr><tr><td>CS66</td><td>ELITE ROBOT</td><td>Single-arm, 6DoF, repeatability accuracy ±0.03 mm, payload 7 kg</td></tr><tr><td>AI 3</td><td>JAKA</td><td>Single-arm, 6DoF, repeatability accuracy ±0.02 mm, payload 3 kg, vision integrated</td></tr><tr><td>myCobot</td><td>Elephant Robotics</td><td>Single-arm, 6DoF, repeatability accuracy ±0.03 mm, payload 250 g, net mass 850 g</td></tr></table>

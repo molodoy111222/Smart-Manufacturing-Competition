@@ -1,0 +1,27 @@
+] Wang M, Wang C, Shi P, et al. Dynamic learning from neural control for strict-feedback systems with guaranteed predefined performance. IEEE Trans Neural Netw Learn Syst, 2016, 27(12): 2564
+
+[36] Tee K P, Ge S S, Tay E H. Barrier Lyapunov Functions for the control of output-constrained nonlinear systems. Automatica, 2009, 45(4): 918
+
+[37] Liu Y J, Tong S C, Chen C L P, et al. Adaptive NN control using integral barrier Lyapunov functionals for uncertain nonlinear block-triangular constraint systems. IEEE Trans Cybern, 2017, 47(11): 3747
+
+[38] He W, Chen Y H, Yin Z. Adaptive neural network control of an uncertain robot with full-state constraints. IEEE Trans Cybern, 2016, 46(3): 620
+
+[39] Liu Y, Chen X B, Mei Y F, et al. Observer-based boundary control for an asymmetric output-constrained flexible robotic manipulator. Sci China Inf Sci, 2021, 65(3): 1
+
+[40] Atkeson C G, An C H, Hollerbach J M. Estimation of inertial parameters of manipulator loads and links. Int J Robotics Res, 1986, 5(3): 101
+
+[41] Xu Z, Zhang G, Wang H M, et al. Error compensation of collaborative robot dynamics based on deep recurrent neural network. Chin J Eng, 2021, 43(7): 995
+
+（徐征，张弓，汪火明，等.基于深度循环神经网络的协作机器人动力学误差补偿.工程科学学报，2021,43(7):995)
+
+[42] Han H G, Qiao J F, Bo Y C. On structure design for RBF neural network based on information strength. Acta Autom Sin, 2012, 38(7): 1083
+
+[43] Narendra K S, Parthasarathy K. Identification and control of dynamical systems using neural networks. IEEE Trans Neural Netw, 1990, 1(1): 4
+
+[44] Yang C G, Jiang Y M, Li Z J, et al. Neural control of bimanual robots with guaranteed global stability and motion precision. IEEE Trans Ind Inform, 2017, 13(3): 1162
+
+[45] He W, Dong Y T, Sun C Y. Adaptive neural impedance control of a robotic manipulator with input saturation. IEEE Trans Syst Man Cybern: Syst, 2016, 46(3): 334
+
+[46] Ding L, Li S, Gao H B, et al. Adaptive partial reinforcement learning neural network-based tracking control for wheeled mobile robotic systems. IEEE Trans Syst Man Cybern:Syst, 2020, 50(7):2512
+
+[47] Huang P F, Wang D K, Meng Z J, et al. Impact dynamic modeling and adaptive target capturing control for tethered space robots with uncertainties

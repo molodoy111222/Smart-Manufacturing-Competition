@@ -1,0 +1,27 @@
+# 2 Mask R-CNN 算法
+
+本文所采用的的目标检测算法是Mask R-CNN，这是一个集成了物体检测和实例分割两大功能的高性能神经网络。Mask R-CNN在目标检测算法Faster R-CNN上进行了改进，在原有的分类识别和回归定位的基础上增加了一个mask预测分支，即预测物体的掩膜，并使用RoI Align层代替RoI Pooling层来获取固定大小的特征图。Mask R-CNN的网络结构包含两个部分，第一个部分是使用RPN（Region Proposal Networks，区域推荐网络）查找候选区域，另一部分则用来对RPN生成的候选区域中的每一个RoI（Region of Interest，兴趣区域）进行分类、框回归和mask预测。整体网络框架如图3所示。
+
+![image](https://cdn-mineru.openxlab.org.cn/result/2026-03-13/13047955-6897-4744-b612-f6c8f05d881a/b291cd570b64d38415bfcf5d444f1a17d56ea275aee3a89c917675e28c2436ea.jpg)
+
+图3MaskR-CNN网络框架图
+
+在图3中，网络的第一部分（conv）一共包含13个卷积层、13个ReLU激励层和4个池化层，它们主要用来提取输入图像的特征图，然后将得到的特征图送入RPN网络进行候选框的提取。
+
+RPN在输入的特征图上进行滑动，并将输入的特征图映射为一个512维的特征向量，在这个特征向量后面连接两个并联的全连接层，这两个全连接层分别用来进行边界框回归和物体分类，最后生成若干个候选区域；RPN的主要功能是实现目标定位，输出以 $[\mathrm{x},\mathrm{y},\mathrm{w},\mathrm{h}]$ 表示的多个矩形目标候选框。
+
+由于Faster R-CNN使用的RoI Pooling对特征图进行了两次量化操作，丢失了图像像素的精度导致实例分割的效果大幅度降低，所以Mask R-CNN采用RoI Align代替RoI Pooling层来生成固定大小为 $7 \times 7$ 的特征图，并使用双线性插值来精确地找出每个候选区域对应的特征图。
+
+最后，将固定大小的特征图送入全连接层，利用Softmax进行分类识别，利用L1Loss回归进行边框的定位，并增加一个mask分支进行实例分割。
+
+每个 RoI 的损失函数由分类损失 $L_{cls}$ 、回归定位损失 $L_{box}$ 和 mask 预测损失 $L_{mask}$ 三部分组成，如公式（5）所示：
+
+$$
+L = L _ {c l s} + L _ {b o x} + L _ {m a s k} \quad 。 \tag {5}
+$$
+
+Mask R-CNN 进行目标检测的效果如图 4 所示。
+
+![image](https://cdn-mineru.openxlab.org.cn/result/2026-03-13/13047955-6897-4744-b612-f6c8f05d881a/91538fdf5b52967e807a2a1579bd6afa8e234994dad2ef0de13f3a52087401ce.jpg)
+
+图4目标检测效果

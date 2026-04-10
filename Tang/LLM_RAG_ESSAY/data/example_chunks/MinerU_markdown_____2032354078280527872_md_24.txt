@@ -1,0 +1,27 @@
+. Collaborative assembly in hybrid manufacturing cells: An integrated framework for human-robot interaction. IEEE Trans Autom Sci Eng, 2018, 15(3): 1178
+
+[69] Peternel L, Tsagarakis N, Ajoudani A. A human-robot co-manipulation approach based on human sensorimotor information. IEEE Trans Neural Syst Rehabilitation Eng, 2017, 25(7):811
+
+[70] He W, Li J S, Yan Z C, et al. Bidirectional human-robot bimanual handover of big planar object with vertical posture. IEEE Trans Autom Sci Eng, 3480, PP(99): 1
+
+[71] Corteville B, Aertbelien E, Bruyninckx H, et al. Human-inspired robot assistant for fast point-to-point movements // 2007 IEEE International Conference on Robotics and Automation. Rome, 2007: 3639
+
+[72] Huang J, Huo W G, Xu W X, et al. Control of upper-limb power
+
+assist exoskeleton using a human-robot interface based on motion intention recognition. IEEE Trans Autom Sci Eng, 2015, 12(4): 1257
+
+[73] Medina J R, Lawitzky M, Mortl A, et al. An experience-driven robotic assistant acquiring human knowledge to improve haptic cooperation // 2011 IEEE/RSJ International Conference on Intelligent Robots and Systems. San Francisco, 2011: 2416
+
+[74] Wakita K, Huang J, Di P, et al. Human-walking-intention-based motion control of an omnidirectional-type cane robot. IEEE/ASME Trans Mechatron, 2013, 18(1): 285
+
+[75] Peternal L, Tsagarakis N, Ajoudani A. Towards multi-modal intention interfaces for human-robot co-manipulation // 2016 IEEE/RSJ International Conference on Intelligent Robots and Systems (IROS). Daejeon, 2016: 2663
+
+[76] Warrier R B, Devasia S. Iterative learning from novice human demonstrations for output tracking. IEEE Trans Hum Mach Syst, 2016, 46(4): 510
+
+[77] Mainprice J, Hayne R, Berenson D. Goal set inverse optimal control and iterative replanning for predicting human reaching motions in shared workspaces. IEEE Trans Robotics, 2016, 32(4): 897
+
+[78] Li Y N, Ge S S. Human-robot collaboration based on motion intention estimation. IEEE/ASME Trans Mechatron, 2014, 19(3): 1007
+
+[79] Li Y N, Tee K P, Yan R, et al. A framework of human-robot coordination based on game theory and policy iteration. IEEE Trans Robotics, 2016, 32(6): 1408
+
+[80] Cohn D A, Ghahramani Z, Jo

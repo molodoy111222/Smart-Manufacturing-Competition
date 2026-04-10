@@ -1,0 +1,11 @@
+# 3.3 示教轨迹特征提取
+
+上一步的示教轨迹信息已得到目标强迫函数 $f_{target}(t)$
+
+因此，找到权重 $\omega_{\mathrm{i}}$ 的问题可以转换为最小化误差 $J_{i}$ 问题
+
+$$
+J _ {i} = \sum_ {t = 0} ^ {N} \left(f _ {\text {t a r g e t}} (t) - f (t)\right) ^ {2} \quad 。 \tag {9}
+$$
+
+公式（9）令强迫函数 $f(t)$ 逼近 $f_{target}(t)$ ，这是一个线性回归问题，可以用局部加权回归（Locally Weighted Regression）等多种方法求解。

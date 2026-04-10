@@ -1,0 +1,23 @@
+# 2 仿真平台
+
+仿真至现实(Sim2Real)是指将仿真环境中的运动策略迁移至真实环境中，而实现两者间的无差别转换是基于学习的机器人控制方法的最终目标。仿真训练作为真实环境部署的“摇篮”，同时也是机器人自主学习与运行测试的首要步骤。一般地，对于Sim2Real的主要流程(如图7所示)，首先通过在仿真环境下训练学习以获取运动技能或控制策略(控制器)，再将其引入真实环境，利用原始传感信息进行技
+
+能回放(或策略控制),使得机器人在复杂未知环境下作出最优的自主行动决策.相比于直接让实体机器人在真实环境中进行反复试错学习的不现实性,仿真训练为基于DRL的机器人运动控制方法提供了一种低成本、高效率、可观测的学习途径.
+
+![image](https://cdn-mineru.openxlab.org.cn/result/2026-03-13/786390cf-051a-4b89-947d-6d0b5cc0a2be/41c3685aaf342ca8d59905391df1cff5cae4f68759827e37c8619dfac28c0a16.jpg)
+
+图7 Sim2Real流程
+
+为此,本节将分别对Gazebo[28]、PyBullet[29]、MuJoCo[30]、V-REP[31]以及Webots[32]等5种常用于机器人运动控制中DRL方法研究的仿真平台进行简要介绍,其对应特点如表2所示.
+
+表 2 常用的机器人仿真平台对比
+
+<table><tr><td>仿真平台</td><td>编程语言</td><td>操作系统</td><td>物理引擎</td><td>3D
+渲染引擎</td><td>ROS
+兼容性</td><td>适用场景</td><td>操作难度</td><td>是否开源</td><td>官网链接</td></tr><tr><td>Gazebo</td><td>C++/Python</td><td>Linux/Mac OSX</td><td>ODE/Bullet/Si mbody/DART</td><td>OGRE</td><td>★★★★★</td><td>未知环境中移动机器人自主导航、多智能体交互控制等</td><td>★★★</td><td>是</td><td>http://www.gazebos im.org/</td></tr><tr><td>PyBullet</td><td>Python</td><td>Linux/Mac OSX/Windows</td><td>Bullet</td><td>TinyRend erer</td><td>★★★</td><td>机器人连续控制任务中的算法测试及验证</td><td>★★</td><td>是</td><td>https://pybullet.org/.wordpress/</td></tr><tr><td>MuJoCo</td><td>C/C++/Python</td><td>Linux/Mac OSX/Windows</td><td>MuJoCo</td><td>OpenGL</td><td>★★</td><td>结构化环境下的机器人姿态控制以及动态力学分析</td><td>★★★★</td><td>是</td><td>http://www.mujoco.org/</td></tr><tr><td>V-REP</td><td>Matlab/C/C++ /Python/Java</td><td>Linux/Mac OSX/Windows</td><td>ODE/Bullet/V ortex/Newton</td><td>Internal/External</td><td>★★★★</td><td>工业场景下的机器人运动规划,如物体抓取等</td><td>★★</td><td>是</td><td>https://www.coppel iaobotics.com/</td></tr><tr><td>Webots</td><td>Matlab/C/C++ /Python/Java</td><td>Linux/Mac OSX/Windows</td><td>ODE</td><td>OGRE</td><td>★★★</td><td>仿生足类机器人运动仿真以及多机器人协同控制</td><td>★★★★</td><td>是</td><td>https://www.cyberbots.com/</td></tr></table>
+
+1)Gazebo. Gazebo是由南加州大学Nate等人开发的一种开源免费的高性能仿真平台, 集成了机器人操作系统ROS和机器人平台PR2, 可用于机器人的设计、开发、仿真以及测试。相比于其他4个仿真平台,Gazebo与ROS的兼容性最好, 通常与ROS配套使用。
+
+Gazebo具有高质量的图形界面以及便捷编程
+
+窗口, 可支持多种物理引擎, 并使用图形渲染引擎 ORGE 为研究人员提供具有照明、阴影和纹理的高仿真室内外环境, 能够模拟不同环境下机器人与其他对象间的交互, 因此适用于人机协作、群体协同等多智能体交互控制. Gazebo 内附多种机器人仿真模型, 并支持用户导入自己建立的模型, 同时提供丰富类型的传感器以模拟环境的反馈,

@@ -1,0 +1,49 @@
+# 3.3 人机协作控制实验
+
+本节在图6所示的平台上对基于GPR与DRL的分层人机协作控制方法进行实验验证.
+
+首先验证顶层期望控制策略. 由于顶层期望控制策略是只针对非线性球杆系统设计的, 未考虑人引入的随机因素. 因此, 在该部分实验中保持 $p1$ 点固定不动, 以期望控制策略控制机器人, 即 $v_{R,x} = 0$ , $v_{R,z} = -\dot{\theta} L$ . 其中 $\dot{\theta}$ 由期望控制策略即 Actor 网络输出得到. 实验结果如图 10 所示.
+
+由图10可以发现，无论小球从何初始位置出发，该期望控制策略均能高效的完成控制任务（每一步时间为 $0.033 \mathrm{~s}$ ，故期望控制策略约在6s内完成控制任务）。另外，可以发现该实验结果与图4中的仿真结果非常相似，更进一步的验证了该期望控制策略的有效性。
+
+然而在实际人机协作任务中，人也参与到球杆系统的控制过程中。若仍以期望控制策略直接控制机器人，协作任务很可能在人与机器人协同的总控制量下失败（如人的过激控制量加上机器人的期望控制量，使长杆的旋转速度
+
+过快, 从而使小球滚落长杆). 故本文考虑使机器人与人的总控制量趋向于期望控制策略的控制量, 即按第 2.2.2 节所述设计机器人末端速度控制律. 为了进一步突出该方法的有效性, 本文将人机协同控制的控制效果与期望控制策略和人单独控制球杆系统的控制效果作对比. 其实验效果如图 11 所示.
+
+考虑到传统的主从式人机协作多为人主-机器人从模式，即在协作任务中控制策略完全由人产生，机器人多承担负重任务.因此本文考虑固定机器人端（即 $p2$ 点)，由人单独控制球杆系统来代表人主-机器人从的协作模式.单独由人产生控制球杆系统的策略往往会带来较大幅度的振荡，延长了整体控制时间，降低了控制效率.本实验的控制效率由使系统进入稳态区域的控制时间 $t_s$ 体现，稳态区域为稳定值正负 $3\mathrm{cm}$ 所在的范围(图11中的阴影部分).如图11所示，人单独控制策略下的球杆系统在 $t_{s,H} = 9.57\mathrm{s}$ 时进入稳态区域.与顶层期望控制策略相比，其效率明显更低，并且最终较难精确地使小球停在目标位置处.从振荡的角度看，由于人在控制起始阶段往往采取过激的控制
+
+![image](https://cdn-mineru.openxlab.org.cn/result/2026-03-13/ab3923c5-3e9e-40ae-a3cb-efb23e2653e1/85c8bcace3f49e1d9902f15e1c1662494d866eb3c78473fc7215c8a7a030a4d2.jpg)
+
+(a) 误差轨迹
+
+(a) Error trajectories
+
+![image](https://cdn-mineru.openxlab.org.cn/result/2026-03-13/ab3923c5-3e9e-40ae-a3cb-efb23e2653e1/708bfaae07da41bdbda71dec4cf0d47ac71020030c5cb7c4d9727f70173e2b7c.jpg)
+
+(b) 速度轨迹
+
+(b) Velocity trajectories
+
+![image](https://cdn-mineru.openxlab.org.cn/result/2026-03-13/ab3923c5-3e9e-40ae-a3cb-efb23e2653e1/cfd9b87df627cdc7dee78f87ff936ed7ea66a888cf6fa40e54c2dca9cbd3b17a.jpg)
+
+(c) 角度轨迹
+
+(c) Angle trajectories
+
+图10 期望控制策略的实验验证
+
+Fig.10 The experimental validation of the expected control policy
+
+![image](https://cdn-mineru.openxlab.org.cn/result/2026-03-13/ab3923c5-3e9e-40ae-a3cb-efb23e2653e1/45e77bc539afa53daf989cf215e5b72c10605eb4ed64049077baf2ddf6521e53.jpg)
+
+(a) 误差轨迹
+
+(a) Error trajectories
+
+![image](https://cdn-mineru.openxlab.org.cn/result/2026-03-13/ab3923c5-3e9e-40ae-a3cb-efb23e2653e1/6463db15e658f78f40a25b857e7d0a87ab5ef12b18993669df1f987f75af8c90.jpg)
+
+(b) 速度轨迹
+
+(b) Velocity trajectories
+
+![image](https://cdn-mineru.openxlab.org.cn/result/2026-03-13/ab3923c5-3e9e-40ae-a3cb-efb23e2653e1/61

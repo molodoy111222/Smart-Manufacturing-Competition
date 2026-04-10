@@ -1,0 +1,11 @@
+odel-free reinforcement learning with continuous action in practice. American Control Conference. Montreal, QC, Canada: IEEE, 2012: 2177 - 2182.
+
+[25] SUTTON R S, BARTO A G. Reinforcement Learning: An Introduction. New Jersey: John Wiley & Sons Inc., 1998.
+
+[26] ZHAO M, GUO X, ZHANG X, et al. ASPW-DRL: Assembly sequence planning for workpieces via a deep reinforcement learning approach. Assembly Automation, 2019, 40(1): 65 - 75.
+
+[27] MNIH V, KAVUKCUOGLU K, SILVER D. Human-level control through deep reinforcement learning. Nature, 2015, 518(7540): 529 - 542.
+
+[28] FU Yili, TIAN Lizhong, XIE Long, et al. Assembly sequences planning based on cut set analysis of directional graph. Journal of Mechanical Engineering, 2003, 39(6): 58-62. (付宜利, 田立中, 谢龙, 等. 基于有向割集分解的装配序列生成方法. 机械工程学报, 2003, 39(6): 58-62.)
+
+[29] ZHAO M, GUO X, ZHANG X. Key frame extraction of assembly process based on deep learning. IEEE International Conference on Cyber Technology in Automation, Control and Intelligent Systems. Tianjin, China: IEEE, 2018: 611-616.

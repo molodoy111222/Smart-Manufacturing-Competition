@@ -1,0 +1,13 @@
+ificial Intelligence, 1998, 101 (1/2): 99-134.
+
+[21] HOCHREITER S, SCHMIDHUBER J. Long short-term memory[J]. Neural Computation, 1997, 9(8): 1735-1780.
+
+[22] BEATTIE C, LEIBO J Z, TEPLYASHIN D, et al. Deepmind lab [EB/OL]. (2016-12-13)[2018-12-30]. https://arxiv.org/pdf/1612.03801.pdf.
+
+[23] GERS F A, SCHMIDHUBER J, CUMMINS F. Learning to forget: Continual prediction with LSTM [J]. Neural Computation, 2000, 12(10): 2451-2471.
+
+[24] MNIH V, BADIA A P, MIRZA M, et al. Asynchronous method for deep reinforcement learning [C]//33rd International Conference on Machine Learning. USA: International Machine Learning Society, 2016: 2850-2869.
+
+[25] LEI T, MING L. Towards cognitive exploration through deep reinforcement learning for mobile robots [EB/OL]. (2016-10-06)[2019-06-12]. https://arxiv.org/pdf/1610.01733.pdf.
+
+（本文编辑：陈晓燕）

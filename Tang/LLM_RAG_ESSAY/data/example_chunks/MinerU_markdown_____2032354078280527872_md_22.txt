@@ -1,0 +1,27 @@
+al reinforcement learning neural network-based tracking control for wheeled mobile robotic systems. IEEE Trans Syst Man Cybern:Syst, 2020, 50(7):2512
+
+[47] Huang P F, Wang D K, Meng Z J, et al. Impact dynamic modeling and adaptive target capturing control for tethered space robots with uncertainties. IEEE/ASME Trans Mechatron, 2016, 21(5): 2260
+
+[48] He W, Dong Y T. Adaptive fuzzy neural network control for a constrained robot using impedance learning. IEEE Trans Neural Netw Learn Syst, 2018, 29(4): 1174
+
+[49] Liu C X, Wen G L, Zhao Z J, et al. Neural-network-based sliding-mode control of an uncertain robot using dynamic model approximated switching gain. IEEE Trans Cybern, 2021, 51(5): 2339
+
+[50] Dong Y T, Ren B B. UDE-based variable impedance control of uncertain robot systems. IEEE Trans Syst Man Cybern:Syst, 2019, 49(12): 2487
+
+[51] Sun L, Zheng Z W. Finite-time sliding mode trajectory tracking control of uncertain mechanical systems. Asian J Control, 2017, 19(1):399
+
+[52] Zhang Y H, Sun J, Liang H J, et al. Event-triggered adaptive tracking control for multiagent systems with unknown disturbances. IEEE Trans Cybern, 2020, 50(3): 890
+
+[53] Sun C Y, He W, Hong J. Neural network control of a flexible robotic manipulator using the lumped spring-mass model. IEEE Trans Syst Man Cybern.:Syst, 2017, 47(8): 1863
+
+[54] Kim M J, Beck F, Ott C, et al. Model-free friction observers for flexible joint robots with torque measurements. IEEE Trans Robotics, 2019, 35(6): 1508
+
+[55] Chen J H, Qiao H. Muscle-synergies-based neuromuscular control for motion learning and generalization of a musculoskeletal system. IEEE Trans Syst Man Cybern: Syst, 2021, 51(6): 3993
+
+[56] Na J, Zhang C, Wang X, et al. Unknown system dynamics estimator for prescribed performance control of robotic systems. Control Decis, 2021, 36(5): 1040
+
+（那靖，张超，王娴，等.基于未知系统动态估计的机器人预设性能控制.控制与决策，2021,36(5):1040)
+
+[57] Yuan M X, Chen Z, Yao B, et al. Fast and accurate motion tracking of a linear motor system under kinematic and dynamic constraints: An integrated planning and control approach. IEEE Trans Control Syst Technol, 2021, 29(2): 804
+
+[58] Lozano R, Brogliato B. Adaptive hybrid force-position control for red

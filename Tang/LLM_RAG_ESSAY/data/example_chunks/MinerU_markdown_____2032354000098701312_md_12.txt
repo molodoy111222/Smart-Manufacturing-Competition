@@ -1,0 +1,47 @@
+# 3.3 区域导航实验
+
+3.3.1 单区域导航实验 为验证区域化模型在分布式环境中的性能，分别在单区域及多区域环境中进行测试。在单区域环境中，并不涉及策略的切换与结合，因此只使用区域导航子模块在环境中学习控制策略，并使用Nav A3C+D2和终身学习模型中的深度技巧模块进行对比。
+
+单区域环境导航实验结果如图13所示，由图13可知，由于本身以DQN模型为基础，深度技巧模
+
+![image](https://cdn-mineru.openxlab.org.cn/result/2026-03-13/10132f0b-590f-4f86-ba78-a6e690255c72/341f8507d3d9aaa558b4b19b337efef9de0e973afbd85f85d610f902635cd3d8.jpg)
+
+![image](https://cdn-mineru.openxlab.org.cn/result/2026-03-13/10132f0b-590f-4f86-ba78-a6e690255c72/e3e561a62f95fbbc47e2cc4cec91cdb0a42c50748438f65c64886baef4ced50c.jpg)
+
+![image](https://cdn-mineru.openxlab.org.cn/result/2026-03-13/10132f0b-590f-4f86-ba78-a6e690255c72/3ab5a44d18d4828064374686949a987f59b0a114e9bffa2db3f74ced5069148c.jpg)
+
+(a) 无奖励预测
+
+![image](https://cdn-mineru.openxlab.org.cn/result/2026-03-13/10132f0b-590f-4f86-ba78-a6e690255c72/e65a86893fa941e982992a3f71f7c8919ad645f27184e23aad192bda041d079d.jpg)
+
+![image](https://cdn-mineru.openxlab.org.cn/result/2026-03-13/10132f0b-590f-4f86-ba78-a6e690255c72/c0682f48baf17db7a6120cde6100cfaad796726a31ded078c5a0c23ff7cee78a.jpg)
+
+![image](https://cdn-mineru.openxlab.org.cn/result/2026-03-13/10132f0b-590f-4f86-ba78-a6e690255c72/83ed2c55fa971ce7f80b1b0ef2acf4b5979c0e7662f0f5c23afdfcdc14101f85.jpg)
+
+(b) 有奖励预测
+
+图12 价值函数-时间图
+
+Fig.12 Value functions versus time
+
+![image](https://cdn-mineru.openxlab.org.cn/result/2026-03-13/10132f0b-590f-4f86-ba78-a6e690255c72/4ad1a74af499f6b425bddbd0647f27b9f291749e5a46bfc0abc813e884571ca0.jpg)
+
+(a) 单区域1
+
+![image](https://cdn-mineru.openxlab.org.cn/result/2026-03-13/10132f0b-590f-4f86-ba78-a6e690255c72/e381d0ac91dd4207961f14393f48321dfb1f462d022612f1727bb951411ed5ce.jpg)
+
+(b) 单区域 2
+
+![image](https://cdn-mineru.openxlab.org.cn/result/2026-03-13/10132f0b-590f-4f86-ba78-a6e690255c72/1c2107cccf80c30418c13e9e077e2160fa8b70974a78c2f7924d554f0f5cddb0.jpg)
+
+(c) 单区域3
+
+——区域导航子模块，……深度技巧模块，——Nav A3C+D2
+
+图13 单区域导航实验结果
+
+Fig. 13 Experiment result of single-area navigation
+
+块难以适应部分可见环境，在所有单区域环境中均表现出学习时间长，所获奖励少的缺陷。而在结合景深避障和奖励预测后，区域导航子模块在单区域1和单区域3中展现出与Nav A3C+D2类似的学习能力，但在单区域2内，由于环境特性，Nav A3C+D2具有更好的控制策略。
+
+3.3.2 多区域导航实验 多区域环境由单区域环境组合而成，图8(d)中包含两个区域，图8(e)中包含3个区域。在训练过程中，无论环境中包含几个区域，区域化模型和终身学习模型都会根据人工划分的区域分配相应的子模块在各区域内独立学习，而Nav A3C+D2需在整个环境内学习控制策略。与单区

@@ -1,0 +1,37 @@
+# 参考文献
+
+［1］ 张大伟，孟森森，邓计才．多移动微小型机器人编队控制与协作避碰研究［J］．仪器仪表学报，2017，38( 3) :578-585．
+
+ZHANG D W，MENG S S，DENG J C．Formation control and cooperative collision avoidance for multiple mobile miniature robots ［J］． Chinese Journal of Scientific Instrument，2017，38( 3) : 578-585．
+
+［2］ 段勇，徐心和． 基于多智能体强化学习的多机器人协作策略研究［J］．系统工程理论与实践，2014，34( 5) :1305-1320．
+
+DUAN Y，XU X H． Research on multi-robot collaboration strategy based on multi-agent reinforcement learning ［J］． System Engineering Theory and Practice，2014，34 ( 5) : 1305-1320．
+
+［3］ CHEN C L， DONG D Y， LI H X． Fidelity based
+
+probabilistic Q-learning for control of quantum systems［J］． IEEE Transactions on Neural Networks and Learning Systems，2014，25( 5) : 920-933．
+
+［4］ 吴军，徐昕，王健，等． 面向多机器人系统的增强学习研究进展综述［J］． 控制与决策，2011，26 ( 11) :1601-1610．
+
+WU J， XU X， WANG J， et al． Recent advances of reinforcement learning in multi-robot systems: A survey［J］． Control and Decision，2011，26( 11) : 1601-1610．
+
+［5］ 刘涛，王淑灵，詹乃军． 多机器人路径规划的安全性验证［J］． 软件学报，2017，28( 5) : 1118-1127
+
+LIU T，WANG SH L，ZHANG N J． Safety verification of trajectory planning for multiple robots［J］． Journal of Software． 2017，28( 5) : 1118-1127．
+
+［6］ CAI Y F， YANG S X， XU X． A hierarchical reinforcement learning-based approach to multi-robot cooperation for target searching in unknown environments［J］． Control and Intelligent Systems，2013，41( 4) : 218-30．
+
+［7］ 徐雪松，杨胜杰，陈荣元． 复杂环境移动群机器人最优路径规划方法［J］． 电子测量与仪器报，2016，30( 2) :274-282．
+
+XU X S，YANG SH J，CHEN R Y．Dynamic differential evolution algorithm for swarm robots search path planning［J］． Journal of Electronic Measurement and Instrumentation，2016，30( 2) : 274-282．
+
+［8］ 易国，毛建旭，王耀南，等．多移动机器人运动目标环绕与避障控制［J］．仪器仪表学报，2018，39( 2) : 11-20．
+
+YI G，MAO J X，WANG Y N，et al． Circumnavigation of a moving target and obstacle avoidance with multiple mobile robots ［J ］， Chinese Journal of Scientific Instrument，2018，39( 2) : 11-20．
+
+［9］ 张大伟，孟森森，邓计才．多移动微小型机器人编队控制与协作避碰研究［J］．仪器仪表学报，2017，38( 3) :578-585．
+
+ZHANG D W，MENG S S，DENG J C． Formation control and cooperative collision avoidance for multiple mobile miniature robots ［J］． Chinese Journal of Scientific Instrument，2017，38( 3) : 578-585
+
+［10］ BOGERT K， DOSHI P． Multi-robot inverse reinforcement learning under occlu

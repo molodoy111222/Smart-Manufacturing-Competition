@@ -1,0 +1,15 @@
+26 Espersson M. Vision Algorithms for Ball on Beam and Plate[Master thesis], Lund University, Sweden, 2010
+
+金哲豪 浙江工业大学信息工程学院硕士研究生. 主要研究方向为人机协作. E-mail: jzh839881963@163.com
+
+(JIN Zhe-Hao Master student at the College of Information Engineering, Zhejiang University of Technology. His main research interest is human-robot collaboration.)
+
+刘安东 浙江工业大学信息工程学院讲师.主要研究方向为模型预测控制和网络化控制系统
+
+E-mail:lad@zjut.edu.cn
+
+(LIU An-Dong Lecturer at the College of Information Engineering, Zhejiang University of Technology. His research interest covers model predictive control and networked control system.)
+
+俞立 浙江工业大学信息工程学院教授.主要研究方向为无线传感网络，网络化控制系统和运动控制.本文通信作者.E-mail:lyu@zjut.edu.cn
+
+(YU Li Professor at the College of Information Engineering, Zhejiang University of Technology. His research interest covers wireless sensor networks, networked control systems and motion control. Corresponding author of this paper.)

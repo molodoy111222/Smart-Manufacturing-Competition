@@ -1,0 +1,435 @@
+# 基于深度强化学习的区域化视觉导航方法
+
+李鷺鹏，阮晓钢，朱晓庆，柴洁，任顶奇，刘鹏飞
+
+（北京工业大学信息学部，北京100124）
+
+摘要：针对移动机器人在分布式环境中的导航问题，提出一种基于深度强化学习的区域化视觉导航方法。首先，根据分布式环境特征，在不同区域内独立学习控制策略，同时构建区域化模型，实现导航过程中控制策略的切换和结合。然后，为使机器人具有更好的目标导向行为，在区域导航子模块中增加奖励预测任务，并结合经验池回放奖励序列。最后，在原有探索策略的基础上添加景深约束，防止因碰撞导致的遍历停滞。结果表明：奖励预测和景深避障的应用有助于提升导航性能。在多区域环境测试过程中，区域化模型在训练时间和所获奖励上展现出单一模型不具备的优势，表明其能更好地应对大范围导航。此外，实验在第一人称视角的3D环境下进行，状态是部分可观察的，利于实际应用。
+
+关键词：深度强化学习；分布式环境；区域化模型；奖励预测；景深避障
+
+中图分类号：TP242 文献标志码：A
+
+# A Regionalization Vision Navigation Method Based on Deep Reinforcement Learning
+
+LI Peng, RUAN Xiaogang, ZHU Xiaqing, CHAI Jie, REN Dingqi, LIU Pengfei
+
+(Faculty of Information Technology, Beijing University of Technology, Beijing 100124, China)
+
+Abstract: Aimed at the problems of navigation in distributed environment of a mobile robot, a regionalization vision navigation method based on deep reinforcement learning is proposed. First, considering the characteristics of distributed environment, the independent submodule learning control strategy is used in different regions and the regionalization model is built to switch and combine navigation control strategies. Then, in order to make the robot have a better goal-oriented behavior, reward prediction task is integrated into the submodule, and reward sequence is played back in combination with the experience pool. Finally, depth limitation is added to the primitive exploration strategy to prevent the traversal stagnation caused by collision. The results show that the application of reward prediction and depth obstacle avoidance is helpful to improve navigation performance. In the process of multi-area environment test, the regionalization model shows the advantages that the single model does not have in terms of training time and rewards, indicating that it can better deal with large-scale navigation. In addition, the experiment is conducted in the first-person 3D environment, and the state is partially observable, which is conducive to practical application.
+
+Key words: deep reinforcement learning; distributed environment; regionalization model; reward prediction; depth obstacle avoidance
+
+在环境中高效导航是智能行为的基础，也是机器人控制领域研究的热点之一。实现自主导航的传统方法是结合一系列硬件和算法解决同步定位和建图、路径规划及动作控制等问题，该类方法在实际应用中取得了良好效果，但需人工设计特征和预先构造地图[1]。通过对空间认知行为的研究，动物神经学家发现，哺乳动物可基于视觉输入和环境信息（食物、巢穴、配偶等）在海马体内形成认知地图[2]，从而实现大范围导航。在探索环境过程中，端到端的学习方法可建立视觉到动作的直接映射，使得动作不会与视觉信息分离，而是在一起相互学习，以此获得与任务相关的空间表征。近年来备受关注的深度强化学习[3]具有类似的学习方法，可通过构建表征完成具有挑战性的导航任务。
+
+当机器人与环境交互时，导航被看作一个寻优过程[4]，而随着深度模型的发展和异步优势训练方法的应用，深度强化学习在导航领域展现出强大的生命力.Zhu等[5将预先训练好的ResNet与Actor-Critic(AC)算法结合，并在根据实际场景设计的3D仿真环境下进行测试，实现了目标驱动的视觉导航，同时证明该方法具有更好的目标泛化能力.Mirowski[4]等提出NavA3C模型，且在训练过程中增加深度预测和闭环检测任务，使得在同样训练数据下可两次更新网络参数.Jaderberg等[6]则研究了关于非监督辅助任务对训练的影响，这两种方法为提升导航性能提供了新的思路.为适应大比例地图，Oh等[7]在探索过程中将重要环境信息存储在外部记忆体中，待需要时再进行调用，但当处于非常大或终身学习场景中时，该系统的内存容量会随探索周期的持续而线性增长.面对这种情况，可考虑通过分割环境缓解模型记忆压力，类似的区域划分方法已在多个领域发挥作用.黄健等[8]在标准粒子群算法的基础上加入区域划分方法，针对不同区域的粒子采用不同策略自适应调整粒子的惯性权重和学习因子，达到寻优与收敛的平衡，降低了由声速不确定性引发的水下定位误差.张俊等[9]将边指针和区域划分结合，提高了大规模数据处理效率.Ruan等[10]则利用局部区域提高了数据关联准确性.在医学研究中，区域划分是研究脑片图像中不同脑区分子表达、细胞数目及神经网络连接模式量化和比较的基础[11]，而在航空运输领域，区域划分更是与航线规
+
+划密切相关。同样，在利用深度强化学习实现导航的方法中，也有涉及区域划分的研究。Kulkarni等[12]在框架中应用继承表征（SR）实现深度继承强化学习（DSR），并在两个简单的导航任务中进行实验。与深度Q网络（DQN)[13]相比，DSR能更快适应末端奖励值变化，且对于多区域环境可进行子目标提取。Shih等[14]提出一种分布式深度强化学习模型，可用于室内不同区域间的导航。Tessler等[15]模仿动物学习方式提出一种终身学习模型，在模型中可重复使用和同化其他任务中学习到的技巧，其中就包括某一环境下的导航策略，通过技巧之间的组合，可实现区域间导航。
+
+本文研究在终身学习模型的基础上展开，面对分布式环境，不再使用单一模型在整个环境中导航，而是利用子模块在各区域内独立学习控制策略，并通过区域化模型集成控制策略实现大范围导航。与此同时，在训练方法上做出两点改进：① 在子模块中增加奖励预测任务，缓解导航任务固有的奖励稀疏性，构建对奖励敏感的空间表征。② 在原有探索策略基础上结合深度信息躲避障碍物，防止遍历停滞。实验在第一人称视角的3D环境下进行。
+
+# 1 深度强化学习简介
+
+深度强化学习是深度学习和强化学习的结合，利用深度学习可自动抽象高维数据（图像、文本、音频等）的特性，解决了强化学习由于内存、计算及样本复杂度等引发的维数灾难问题，这给人工智能领域带来了革命性的变化，预示对视觉世界具有更高层次理解的端到端系统的建立。其中，典型架构为深度Q网络[13]及深度递归Q网络[16]。
+
+# 1.1 深度Q网络
+
+深度Q网络是第一个被证明的可以在多种环境中直接通过视觉输入学习控制策略的强化学习算法，其模型如图1所示，其输入是4个连续串联的状态帧.
+
+标准的强化学习通过与环境交互实现，在每一个时间步 $t$ ，智能体会根据当前环境状态 $s_t$ 和策略 $\pi$ 选择一个动作 $a_t$ ，在执行动作以后，将获得一个奖励信号 $r_t$ ，并进入下一状态 $s_{t+1}$ 。定义 $R_t$ 为每一个时间步的累积折扣奖励：
+
+![image](https://cdn-mineru.openxlab.org.cn/result/2026-03-13/10132f0b-590f-4f86-ba78-a6e690255c72/6f6bf5925e3e5f7c8cbf30f24a9a40795f463e473dab34d8633245d63347f5b8.jpg)
+
+图1DQN模型
+
+Fig.1 DQN model
+
+$$
+R _ {t} = \sum_ {t ^ {\prime} = t} ^ {T} \gamma^ {t ^ {\prime} - t} r _ {t ^ {\prime}} \tag {1}
+$$
+
+式中： $T$ 为回合的最大步数； $\gamma \in [0,1]$ 为折扣因子； $t^{\prime}$ 为下一时间步； $r_t^\prime$ 为下一时间步的奖励.DQN使用动作值函数学习控制策略，在给定策略 $\pi$ 的情况下，动作值函数 $Q^{\pi}$ 定义为状态 $s$ 下执行动作 $a$ 后的期望回报：
+
+$$
+Q ^ {\pi} (s, a) = E \left[ R _ {t} \mid s _ {t} = s, a _ {t} = a \right] \tag {2}
+$$
+
+在定义 $Q^{\pi}$ 的同时定义最优动作值函数 $Q^{*}$ ，即 $Q^{*}(s, a) = \max_{\pi} Q^{\pi}(s, a)$ ，借助贝尔曼方程可迭代更新动作值函数：
+
+$$
+Q _ {i + 1} (s, a) = E _ {s ^ {\prime}} \left[ r + \gamma \max  _ {a ^ {\prime}} Q _ {i} \left(s ^ {\prime}, a ^ {\prime}\right) \right] \tag {3}
+$$
+
+式中： $s'$ 及 $a'$ 分别为下一时间步的状态和动作。当 $i \to \infty$ 时， $Q_i \to Q^*$ 。DQN使用一个参数为 $\theta$ 的深度卷积神经网络拟合 $Q$ 值，此时同样可以利用贝尔曼等式更新参数 $\theta$ ，定义均方误差损失函数：
+
+$$
+L _ {t} \left(\theta_ {t}\right) = E _ {s, a, r, s ^ {\prime}} \left[ \left(y _ {t} - Q _ {\theta_ {t}} (s, a)\right) ^ {2} \right] \tag {4}
+$$
+
+式中： $y_{t} = r + \gamma \max_{a^{\prime}}Q_{\theta_{t}}(s^{\prime},a^{\prime})$ 代表目标，通过微分损失函数可得梯度更新值：
+
+$$
+\begin{array}{l} \nabla_ {\theta_ {t}} L _ {t} \left(\theta_ {t}\right) = \\ E _ {s, a, r, s ^ {\prime}} \left[ \left(y _ {t} - Q _ {\theta_ {t}} (s, a)\right) \nabla_ {\theta_ {t}} Q _ {\theta_ {t}} (s, a) \right] \tag {5} \\ \end{array}
+$$
+
+通过在环境中学习不断减小损失函数，使得 $Q(s,a;\theta)\approx Q^{*}(s,a)$ .其实DQN并不是第一个尝试利用神经网络实现强化学习的模型，它的前身是神经拟合Q迭代（NFQ)[17]，并且DQN架构与Lange等[18]提出的模型密切相关，而DQN之所以能达到与专业游戏测试人员相当的分数，是因为应用了两种关键改进：①目标网络，与标准的Q-learning相比，这种方法使用一组参数滞后的网络生成目标，可在更新 $Q(s_{t},a_{t})$ 和 $y_{t}$ 的时间点之间增加延迟，从而降低策略发散或振荡的可能性.②经
+
+验回放，这是一种受生物学启发的机制，通过对经验池中样本均匀采样，可有效打破数据的时间相关性，同时平滑数据分布。从训练角度看，经验池的使用可大大减少与环境所需的交互量，并且能够提高批量数据吞吐量。目标网络和经验回放在随后的深度强化学习方法中也得到了应用和发展[19]。
+
+# 1.2 深度递归Q网络
+
+DQN已被证明能够从原始屏幕像素输入学习人类级别的控制策略，正如其名字一样，DQN根据状态中每一个可能动作的Q值(或回报)选择动作，在Q值估计足够准确的情况下，可通过在每个时间步选择Q值最大的动作获取最优策略。然而，由1.1节可知，DQN的输入是由智能体遇到的4个状态组成的，这种从有限状态学习的映射，本身也是有限的，因此，它无法掌握那些要求玩家记住比过去4个状态更远事件的游戏。换句话说，任何需要超过4帧内存的游戏都不会出现马尔可夫式，此时游戏不再是一个马尔可夫决策过程(MDP)，而是一个部分可见的马尔可夫决策过程(POMDP)[20]。当使用DQN在POMDP中学习控制策略时，DQN的性能会有所下降，因为在状态部分可观察的情况下，智能体需记住以前的状态才能选择最优动作。为此，Hausknecht等[16]将具有记忆功能的长短时记忆网络(LSTM)[21]与DQN结合，提出深度递归Q网络(DRQN)，其模型如图2所示。
+
+为隔离递归性影响，对DQN结构进行最小程度修改，只将DQN中第一个全连接层替换为相同大小的LSTM层，使LSTM轻易与DQN结合.实验中设计了多种环境测试DRQN处理部分可观测状态的效果： $①$ 当使用完整观察状态进行训练并使用部分观察状态进行评估时，DRQN可更好地应对信息丢失带来的影响. $②$ 在每个时间步只有一个状态帧输入时，DRQN仍可跨帧集成信息学习控制策略.
+
+![image](https://cdn-mineru.openxlab.org.cn/result/2026-03-13/10132f0b-590f-4f86-ba78-a6e690255c72/74ae2fd4e334aa571ec9ab65fcc26028d0d605bbacf753e28ebb3ba9c097a0c2.jpg)
+
+图2 DRQN模型
+
+Fig.2 DRQN model
+
+# 2 区域化导航方法
+
+基于对分布式环境的分析，以深度强化学习为基础，在各区域内学习控制策略，同时通过区域化模型结合控制策略完成复杂环境下的导航任务。在学习过程中，为提高训练效率及导航性能，在子模块中增加奖励预测任务，并结合深度信息躲避障碍物。
+
+# 2.1 景深避障
+
+高效探索未知环境是导航的基础，以哺乳动物为例，当将其置于一个陌生环境时，它会根据环境中的颜色、气味及光照等特征快速遍历空间，以便于后续的目的性行为。在设计机器人探索策略时，同样力求高效遍历状态空间，并尽量减少与障碍物碰撞，但由于传感器限制，机器人并不能获得如此多的环境信息，因此在探索起始阶段需使用启发式的探索策略，并结合硬件辅助完成遍历过程。比较典型的探索方案是DQN以及DRQN所使用的 $\varepsilon$ -greedy[12, 15]策略，该策略在每一个时间步 $t$ 选择动作 $a_{t}$ 的方法如下式所示：
+
+$$
+a _ {t} = \left\{ \begin{array}{l l} \operatorname {r a n d o m} \left(a _ {t} \in A\right), & \varepsilon \\ \arg \max  _ {a \in A} Q \left(s _ {t}, a\right), & 1 - \varepsilon \end{array} \right. \tag {6}
+$$
+
+其中， $\varepsilon$ 在探索开始时设置为1，并随探索步数的增加线性减少，最后固定为一个比较小的值。在训练阶段，机器人主要通过视觉信息在区域内自主学习。因此，当撞到障碍物时，如果此时没有较好的避障措施，那么将长时间停留在一个地点。为了防止遍历停滞，提高探索效率，本文在 $\varepsilon$ -greedy 探索策略基础上，结合状态深度信息为探索动作添加限制，单个回合的探索流程如图3所示。
+
+从流程图可以看出，景深避障需在执行动作之前完成，即当机器人获取视觉信息后，并不立即使用视觉信息选取动作，而是先通过状态深度图中的最小值与阈值相比较，在判断是否撞到障碍物后再执行下一步动作。
+
+![image](https://cdn-mineru.openxlab.org.cn/result/2026-03-13/10132f0b-590f-4f86-ba78-a6e690255c72/f61aaf9e0bf4f7a6743604d8a15da93a4b56dd9142c485df6a113d390f421234.jpg)
+
+图3 探索流程
+
+Fig.3 Exploration process
+
+# 2.2 奖励预测
+
+在学习导航策略过程中，机器人需识别出具有高回报或高奖励的状态，以便于更高效地学习值函数和策略。然而，环境中的奖励往往是稀疏分布的，目标也只有一个，这就提出一个问题：在不包含奖励的状态下，智能体应通过什么学习以及如何学习。
+
+其实除奖励外，环境中还包含大量可以用来学习的目标，例如当前或后续帧中的某些特征，传统的无监督学习就是通过重建这些特征实现加速学习的。相反，在辅助任务[6]中，机器人的目标是预测和控制环境中的特征，并把它们当作强化学习中的伪奖励，在缺少奖励的情况下进行学习。在状态空间中，奖励一般代表环境中的长期目标，而伪奖励代表环境中的短期目标，当伪奖励的目标与奖励的目标紧密相关时，将有助于形成对目标敏感的空间表征。导航的目标是最大化奖励，为缓解奖励稀疏性和促进表征学习，在区域导航子模块中增加奖励预测任务，其模型如图4所示。
+
+![image](https://cdn-mineru.openxlab.org.cn/result/2026-03-13/10132f0b-590f-4f86-ba78-a6e690255c72/cdc619e0bb1820c491ab53e7e410fe8e874dc2fc737e898be51af1208af9a26d.jpg)
+
+图4奖励预测模型
+
+Fig.4 Reward prediction model
+
+模型中通过前馈网络连接被卷积编码的状态实现奖励预测，其中有两点值得注意：① 奖励预测主要针对感知环境的卷积部分进行优化，除用于获取对奖励敏感的表征外，不会影响控制策略的学习，所以奖励预测使用与动作选取不同的体系结构。② 在模型训练方面，虽然奖励预测与动作选取同步更新，但前者没有使用在线学习方法，而是利用经验池更新。在训练过程中，奖励预测需通过3帧连续序列 $S_{\tau} = \{s_{\tau - 3}, s_{\tau - 2}, s_{\tau - 1}\}$ 预测在随后观测中的奖励 $r_{\tau}$ ，但不要求其给出具体数值，所用损失函数为交叉熵分类：
+
+$$
+L _ {\mathrm {R P}} = - \left[ r _ {\tau} \lg \hat {r} _ {\tau} + (1 - r _ {\tau}) \lg \left(1 - \hat {r} _ {\tau}\right) \right] \tag {7}
+$$
+
+式中： $\hat{r}_{\tau}$ 为预测值.此外，为提高表征构建效率，不再使用随机方式采样训练样本，而是以 $P = 0.5$ 的概率从经验池中抽取包含奖励的序列，经验池中数
+
+据也会随策略 $\pi$ 产生的数据更新.
+
+# 2.3 区域化导航模型
+
+哺乳动物具有非凡的空间探索和创造能力，通过感知不断变化的环境可准确地回到几百米，甚至上千米以外的巢穴，但对于移动机器人，随着状态和动作空间的扩张，导航性能会随之下降，特别是当面对具有多区域特性的大比例环境时，往往会陷入无限探索困境。受终身学习模型启发，本文提出一种区域化导航方法，面对分布式环境，该方法使用单独的子模块在各区域内学习控制策略，模块结构如图5所示，图中价值函数 $V^{\pi}$ 定义为在给定策略 $\pi$ 的情况下以状态 $s$ 为起点的期望回报：
+
+$$
+V _ {m} ^ {\pi} (s) = E \left[ R _ {t} \mid s _ {t} = s \right] \tag {8}
+$$
+
+式中： $m$ 为区域编号。模块中包括动作选取和奖励预测两部分。在整个学习过程中，动作选取和奖励预测既相互独立又相辅相成，它们会按照各自的方式更
+
+![image](https://cdn-mineru.openxlab.org.cn/result/2026-03-13/10132f0b-590f-4f86-ba78-a6e690255c72/13aacba1fbe99b33a324804d7c3c260a1605e0e16e6158165027cef6b32a2efd.jpg)
+
+图5 区域导航子模块
+
+Fig. 5 Submodule of region navigation
+
+新参数：动作选取部分通过与环境交互不断优化导航策略，奖励预测部分则利用经验池中的数据构建表征。同时它们又相互联系：当执行更优导航策略后，经验池中包含奖励的状态会增多，有助于形成对奖励敏感的表征，而表征会以参数共享的方式传递到动作选取部分，进一步提升导航性能。
+
+当所有区域控制策略训练完成时，按照收敛的先后顺序将策略集成到模型内部，模型中的每一层代表一个区域的控制策略。环境控制策略由相同的子模块在整个环境中学习获得，主要起中继作用，因此不要求其收敛，当所有区域策略收敛后，环境控制策略也停止训练，并以当前参数集成到模型中。本文策略选取的方法是基于动作 $Q$ 值实现的，为更好地分辨区域，不再使用单一观测选取策略，而是综合考虑机器人在环境中某一位置前后左右4个方向的观测值：
+
+$$
+Q ^ {v} =
+$$
+
+$$
+\frac {Q (s , a) + Q _ {9 0} (s , a) + Q _ {1 8 0} (s , a) + Q _ {2 7 0} (s , a)}{4} \tag {9}
+$$
+
+式中： $Q^{\mathrm{v}}$ 为动作均值； $Q(s,a),Q_{90}(s,a),Q_{180}(s,$ a）及 $Q_{270}(s,a)$ 为机器人在起始位置每向右旋转 $90^{\circ}$ 度所选动作的 $Q$ 值.同时定义 $Q_0^{\mathrm{v}}$ ，用于表示环境控制策略的动作均值， $(Q_1^{\mathrm{v}},Q_2^{\mathrm{v}},\dots ,Q_N^{\mathrm{v}})$ 用于表示各区域控制策略的动作均值.计算出的各策略动作均值存储在缓冲区，在结合最大值函数后，可选出拥有最大动作均值的控制策略：
+
+$$
+I = \max  \left\{Q _ {0} ^ {\mathrm {v}}, Q _ {1} ^ {\mathrm {v}}, \dots , Q _ {N} ^ {\mathrm {v}} \right\} \tag {10}
+$$
+
+式中： $I$ 为最优策略编号。如果此时选取的是某一区域的控制策略，那么执行该策略直到区域内目标，然后将策略选取权交回。如果此时选取的是环境控制策略，只执行单步动作就将策略选取权交回，其流程如图6所示。
+
+![image](https://cdn-mineru.openxlab.org.cn/result/2026-03-13/10132f0b-590f-4f86-ba78-a6e690255c72/92e727ae1a6f20399396f139fa033612cddeabc7fe10e82a742c4a8d9cf98725.jpg)
+
+图6 多区域导航流程
+
+Fig. 6 Multi-area navigation process
+
+# 3 实验结果与分析
+
+# 3.1 实验环境及参数设置
+
+实验在第一人称3D游戏平台DeepMind $\mathrm{Lab}^{[22]}$ 内进行，在实验过程中，仿真环境以60帧/s的速度运行，部分运行画面如图7所示.动作空间是离散的，但允许细微控制，智能体可执行向前、向后或侧向加速，并以小幅度增量旋转.奖励通过在环境到达目标获得，每次接触目标后，智能体都将被随机重置到一个新的起点，同时开始下一轮探索.构建测
+
+试环境如图8所示，其中包括单区域和多区域环境.在每个单区域环境中，包含1个目标 $(+10)$ 和4个促进探索的稀疏奖励(苹果， $+1$ ）
+
+区域导航子模块结构已在2.3节给出，在该模块中使用具有遗忘门的 $\mathrm{LSTM}^{[23]}$ ，除接受卷积编码的状态外，LSTM还融合上一时间步的动作和奖励信息，策略和值函数可由LSTM输出线性预测所得。卷积层和全连接层后紧接ReLU非线性单元，卷积层滤波器数量、尺寸、跨度以及全连接层和LSTM层参数如表1所示。学习过程中使用8线程
+
+![image](https://cdn-mineru.openxlab.org.cn/result/2026-03-13/10132f0b-590f-4f86-ba78-a6e690255c72/ca3ae42f3e3f706df8b06ecb7cee3623d17396239f242ad0880aa75469220a6b.jpg)
+
+(a)前进
+
+![image](https://cdn-mineru.openxlab.org.cn/result/2026-03-13/10132f0b-590f-4f86-ba78-a6e690255c72/65843c1120f941935a28ed6761a7dd70661c8de5fbb4caa9423a72dbcb7adf01.jpg)
+
+(b) 碰撞
+
+![image](https://cdn-mineru.openxlab.org.cn/result/2026-03-13/10132f0b-590f-4f86-ba78-a6e690255c72/b253b454e62db1ec7dd418fcb3a9d1f04b37515cb2166bf3f56b147def175c33.jpg)
+
+(c) 苹果
+
+![image](https://cdn-mineru.openxlab.org.cn/result/2026-03-13/10132f0b-590f-4f86-ba78-a6e690255c72/4ba0cc79abdd3c696073396cd353d7a8e80287fbdff6939cd373a565fb1bfc16.jpg)
+
+(d) 目标
+
+图7 仿真环境运行画面
+
+Fig. 7 Running screens of simulation environment
+
+![image](https://cdn-mineru.openxlab.org.cn/result/2026-03-13/10132f0b-590f-4f86-ba78-a6e690255c72/53a7a21977a8cd817a00b549a88d2c00a67173777914218ec5371b610c1c700b.jpg)
+
+(a) 单区域1
+
+![image](https://cdn-mineru.openxlab.org.cn/result/2026-03-13/10132f0b-590f-4f86-ba78-a6e690255c72/2eaf6615e3f05d7687bd1e7398ed791b40a2803876c87b0b1b5a5cd13d23652c.jpg)
+
+(b) 单区域2
+
+![image](https://cdn-mineru.openxlab.org.cn/result/2026-03-13/10132f0b-590f-4f86-ba78-a6e690255c72/d6ca55f6ee44ad0c4e9850fc292f9b49b70a2c8c623fc08307d1402155e2d02f.jpg)
+
+(c) 单区域3
+
+![image](https://cdn-mineru.openxlab.org.cn/result/2026-03-13/10132f0b-590f-4f86-ba78-a6e690255c72/cb28c78aaf2d06ab4b4bcfe69612c4bff8947e80a9d5b13c75e560c2c27d4229.jpg)
+
+(d) 多区域 1
+
+![image](https://cdn-mineru.openxlab.org.cn/result/2026-03-13/10132f0b-590f-4f86-ba78-a6e690255c72/ca8ec9571f25800c6aa5a9d696c5611761ff6e5eadef071b5699f75c5d9123fe.jpg)
+
+(e)多区域2
+
+图8 测试环境
+
+Fig.8 Test environment
+
+异步优势演员评论(A3C)方法[24]优化参数， $\varepsilon$ 在探索环境的前 $10^{6}$ 步由1线性降低到0.1，并固定为0.1，学习率从 $[10^{-4}, 5 \times 10^{-3}]$ 区间内按对数均匀分布取样，折扣因子 $\gamma = 0.99$ 。机器人学习导航的过程主要以奖励分值-时间（ $S-t$ ）图呈现，奖励为 $1 \mathrm{~h}$ 内（虚拟时间）机器人所获奖励与完成回合数的平均值，每个回合机器人执行4500步动作。
+
+表 1 神经网络参数
+
+Tab. 1 Neural network parameters
+
+<table><tr><td>网络部分</td><td>动作选取</td><td>奖励预测</td></tr><tr><td>卷积层1</td><td>16,8,4</td><td>16,8,4</td></tr><tr><td>卷积层2</td><td>32,4,2</td><td>32,4,2</td></tr><tr><td>全连接层</td><td>256</td><td>128</td></tr><tr><td>LSTM</td><td>256</td><td>无</td></tr></table>
+
+# 3.2 训练方法实验
+
+3.2.1 景深避障实验 在结合深度信息探索环境时，需预先设定碰撞阈值，所以在实验过程中首先研究不同约束值对训练的影响，然后对比使用不同深度信息探索环境的方法。在测试景深避障过程中只执行导航子模块中的动作选取部分，不执行奖励预测部分，实验在3个单区域环境中进行。
+
+使用不同约束值避障实验结果如图9所示，数据为3个单区域平均所得.由图9可知，当阈值取[0，3]区间内不同值时，机器人探索效率和学习效
+
+果也各不相同。如果阈值设置为0，也就是只有在机器人撞到障碍物后才给予惩罚，会导致探索效率低下。而当阈值较大时，机器人将过早执行避障措施，间接干扰了导航动作，致使需要更多步数才能获取奖励。当阈值为1或2时，机器人既能有效避障，又可维持较高奖励的导航行为，但由于阈值为2时控制策略缺乏稳定性，因此文中阈值设定为1。
+
+![image](https://cdn-mineru.openxlab.org.cn/result/2026-03-13/10132f0b-590f-4f86-ba78-a6e690255c72/b1e7821507d77e3786bed7d02c57ea3a25faff737689b2076ff030c322e1e8ef.jpg)
+
+图9 不同阈值实验结果
+
+Fig. 9 Experiment results of different thresholds
+
+结合不同深度信息探索环境的实验结果如图10所示，其中NavA3C+D2参考文献[4]，深度图认知参考文献[25].由图10可知，NavA3C+D2通过预测环境深度信息，高效利用学习样本，可在短时
+
+间内掌握控制策略，但该模型中包含两层 LSTM 且结合深度预测任务，训练过程中需消耗更多计算量。而深度图认知以环境深度信息作为输入，易于形成景深趋向的控制策略，可高效探索未知环境，但只利用深度信息，忽略了环境的颜色特征，导致机器人无
+
+法进一步理解环境。景深避障则是利用深度信息作为碰撞判别依据，使机器人在探索环境过程中有效避障，且不会给训练带来额外负担，不过对目标导向行为没有实质性的帮助，这也是本文后续增加奖励预测的原因。
+
+![image](https://cdn-mineru.openxlab.org.cn/result/2026-03-13/10132f0b-590f-4f86-ba78-a6e690255c72/eca70b2f8f19baee074a2513796b370d644306bba40b458b0b1f4bafd2c70fe4.jpg)
+
+(a) 单区域1
+
+![image](https://cdn-mineru.openxlab.org.cn/result/2026-03-13/10132f0b-590f-4f86-ba78-a6e690255c72/6f2bcc1de76de40f905659d49ca33c802849d5a810ffe527eea585d6559ed8c1.jpg)
+
+(b) 单区域2
+
+![image](https://cdn-mineru.openxlab.org.cn/result/2026-03-13/10132f0b-590f-4f86-ba78-a6e690255c72/9d5327331204289e120f1736abf702d2651ef00f56af0c2fc4a33283099092ef.jpg)
+
+(c) 单区域3
+
+——景深避障，……深度图认知，——Nav A3C+D2
+
+图10 探索方法实验结果
+
+Fig. 10 Experiment results of exploration method
+
+3.2.2 奖励预测实验 在奖励预测任务中，要求机器人在给定连续3帧的情况下，预测在随后不可见帧中的奖励，但无需预测奖励的具体数值，只需给出有无奖励即可。同时，使用经验池抽取样本，忽略原始数据中奖励序列的概率分布，以更高的概率抽取
+
+奖励事件. 实验在单区域环境中进行, 在测试奖励预测过程中不使用景深避障, 实验结果如图 11 所示.由图 11 可知, 在增加奖励预测后, 机器人可在相同时间内, 学习到更高奖励的导航策略, 并在一定程度上稳定学习过程.
+
+![image](https://cdn-mineru.openxlab.org.cn/result/2026-03-13/10132f0b-590f-4f86-ba78-a6e690255c72/1f5eb572fae7ad4b8c998f04f82381009e9637030a4fcb80e1ed3e13a60d80c4.jpg)
+
+(a) 单区域1
+
+![image](https://cdn-mineru.openxlab.org.cn/result/2026-03-13/10132f0b-590f-4f86-ba78-a6e690255c72/24c4701989612112d4f70d272d6457b9c7af0fa8dabed80c741a2f86bf910c09.jpg)
+
+(b) 单区域2
+
+![image](https://cdn-mineru.openxlab.org.cn/result/2026-03-13/10132f0b-590f-4f86-ba78-a6e690255c72/a34ff934b5ce6a0910450f51b8872fd61784d81219f781b07626363319852845.jpg)
+
+(c) 单区域3
+
+有奖励预测，无奖励预测
+
+图11 奖励预测实验结果
+
+Fig. 11 Experiment results of reward prediction
+
+为进一步证明奖励预测对空间表征的影响，抽取 $[4\times 10^{6},5\times 10^{6}]\mathrm{h}$ 区间内的一个动作序列构建价值函数-时间图（ $v - t$ 图），其结果如图12所示.由图12可知，在首次找到目标后，具有奖励预测的机器人可在随后的探索中以更少的动作再次到达目标，从而提高单个回合内所获奖励.由此可知，共享卷积层对模型性能起着决定性作用，同时训练动作选取和奖励预测，可使卷积层内核捕捉到奖励的相关信息，并将包含奖励存在和位置的特征给予LSTM，形成对奖励敏感的空间表征，促进目标导向
+
+的控制策略.
+
+# 3.3 区域导航实验
+
+3.3.1 单区域导航实验 为验证区域化模型在分布式环境中的性能，分别在单区域及多区域环境中进行测试。在单区域环境中，并不涉及策略的切换与结合，因此只使用区域导航子模块在环境中学习控制策略，并使用Nav A3C+D2和终身学习模型中的深度技巧模块进行对比。
+
+单区域环境导航实验结果如图13所示，由图13可知，由于本身以DQN模型为基础，深度技巧模
+
+![image](https://cdn-mineru.openxlab.org.cn/result/2026-03-13/10132f0b-590f-4f86-ba78-a6e690255c72/341f8507d3d9aaa558b4b19b337efef9de0e973afbd85f85d610f902635cd3d8.jpg)
+
+![image](https://cdn-mineru.openxlab.org.cn/result/2026-03-13/10132f0b-590f-4f86-ba78-a6e690255c72/e3e561a62f95fbbc47e2cc4cec91cdb0a42c50748438f65c64886baef4ced50c.jpg)
+
+![image](https://cdn-mineru.openxlab.org.cn/result/2026-03-13/10132f0b-590f-4f86-ba78-a6e690255c72/3ab5a44d18d4828064374686949a987f59b0a114e9bffa2db3f74ced5069148c.jpg)
+
+(a) 无奖励预测
+
+![image](https://cdn-mineru.openxlab.org.cn/result/2026-03-13/10132f0b-590f-4f86-ba78-a6e690255c72/e65a86893fa941e982992a3f71f7c8919ad645f27184e23aad192bda041d079d.jpg)
+
+![image](https://cdn-mineru.openxlab.org.cn/result/2026-03-13/10132f0b-590f-4f86-ba78-a6e690255c72/c0682f48baf17db7a6120cde6100cfaad796726a31ded078c5a0c23ff7cee78a.jpg)
+
+![image](https://cdn-mineru.openxlab.org.cn/result/2026-03-13/10132f0b-590f-4f86-ba78-a6e690255c72/83ed2c55fa971ce7f80b1b0ef2acf4b5979c0e7662f0f5c23afdfcdc14101f85.jpg)
+
+(b) 有奖励预测
+
+图12 价值函数-时间图
+
+Fig.12 Value functions versus time
+
+![image](https://cdn-mineru.openxlab.org.cn/result/2026-03-13/10132f0b-590f-4f86-ba78-a6e690255c72/4ad1a74af499f6b425bddbd0647f27b9f291749e5a46bfc0abc813e884571ca0.jpg)
+
+(a) 单区域1
+
+![image](https://cdn-mineru.openxlab.org.cn/result/2026-03-13/10132f0b-590f-4f86-ba78-a6e690255c72/e381d0ac91dd4207961f14393f48321dfb1f462d022612f1727bb951411ed5ce.jpg)
+
+(b) 单区域 2
+
+![image](https://cdn-mineru.openxlab.org.cn/result/2026-03-13/10132f0b-590f-4f86-ba78-a6e690255c72/1c2107cccf80c30418c13e9e077e2160fa8b70974a78c2f7924d554f0f5cddb0.jpg)
+
+(c) 单区域3
+
+——区域导航子模块，……深度技巧模块，——Nav A3C+D2
+
+图13 单区域导航实验结果
+
+Fig. 13 Experiment result of single-area navigation
+
+块难以适应部分可见环境，在所有单区域环境中均表现出学习时间长，所获奖励少的缺陷。而在结合景深避障和奖励预测后，区域导航子模块在单区域1和单区域3中展现出与Nav A3C+D2类似的学习能力，但在单区域2内，由于环境特性，Nav A3C+D2具有更好的控制策略。
+
+3.3.2 多区域导航实验 多区域环境由单区域环境组合而成，图8(d)中包含两个区域，图8(e)中包含3个区域。在训练过程中，无论环境中包含几个区域，区域化模型和终身学习模型都会根据人工划分的区域分配相应的子模块在各区域内独立学习，而Nav A3C+D2需在整个环境内学习控制策略。与单区域不同，在多区域环境中，当机器人接触到目标后，将被随机重置到分布式环境中的任一位置，而不再局限于单个区域。
+
+多区域导航实验结果如图14所示，其中，在各
+
+区域策略稳定收敛前，区域化模型和终身学习模型奖励为同一时间内各子模块所获奖励的平均值。待策略集成后，奖励为区域间导航所得。由图14可知，在分布式环境中，随着区域数量的增加，受神经网络记忆能力限制，使用单一模型的Nav A3C+D2和区域导航子模块的性能会随之降低，虽然增加LSTM层数可在一定程度上减缓性能下降，但无法解决根本问题，且增加的训练难度也是难以承受的。区域化模型利用子模块在各区域内学习控制策略，并通过策略的切换和结合实现区域间导航，受区域数量的影响较小。与此同时，由于使用了改进的训练方法，维持了较高的学习效率和导航性能。终身学习模型同样可实现策略的切换和结合，但由于模型本身限制，难以形成高奖励的控制策略。同时可以看出，区域之间策略的切换和结合并不完美，这也是图中策略集成后奖励降低的原因。
+
+![image](https://cdn-mineru.openxlab.org.cn/result/2026-03-13/10132f0b-590f-4f86-ba78-a6e690255c72/2b633a49b4098102b2a5af03825ada1bb90440817d40c4bf6039033a86dbdc5f.jpg)
+
+(a) 多区域1
+
+![image](https://cdn-mineru.openxlab.org.cn/result/2026-03-13/10132f0b-590f-4f86-ba78-a6e690255c72/6fd0e8fca04cb749586ac81ff79fa6a72ea083a7096aa598a31fb65bf8dbcb55.jpg)
+
+(b) 多区域2
+
+——区域化模型，终身学习模型，-Nav A3C+D2，- - 区域导航子模块
+
+图14 多区域导航实验结果
+
+Fig.14 Experiment results of multi-area navigation
+
+# 4 结语
+
+本文提出一种区域化视觉导航方法，面对分布式环境，该方法使用子模块在各区域内独立学习控制策略，并通过区域化模型集成控制策略完成大范围导航。经实验验证，相比单一模型，区域化模型受神经网络记忆能力和区域数量影响较小，可更好地完成多区域环境下的导航任务，且在训练过程中结合景深避障和奖励预测，使得子模块可高效探索环境，同时获取良好导航策略。实际上，区域化并不是一个陌生的词语，它早已出现在生活的方方面面，如人类居住的环境就是根据区域划分。此外，区域划分还在道路规划、灾害救援和无人机导航等领域发挥作用，其中最具代表性的是医学图片研究中的区域分割，该方法是分辨病变位置和种类的基础。本文提出的区域化导航方法可应用于仓储机器人、无人驾驶车辆、无人机及无人船等无人智能系统。但文中环境分割通过人工实现，未来将在自主区域划分做出进一步研究。
+
+# 参考文献：
+
+[1] 徐德. 室内移动式服务机器人的感知、定位与控制 [M]. 北京：科学出版社，2008.
+
+XU De. Perception, positioning and control of indoor mobile service robot [M]. Beijing: Science Press, 2008.
+
+[2] STEFFENACH H A, WITTER M, MOSER M B, et al. Spatial memory in the rat requires the dorsolateral band of the entorhinal cortex[J]. Neuron, 2005, 45(2): 301-313.
+
+[3] ARULKUMARAN K, DEISENROTH M, BRUND-
+
+AGE M, et al. A brief survey of deep reinforcement learning [EB/OL]. (2017-09-28) [2019-08-20]. https://arxiv.org/pdf/1708.05866.pdf.
+
+[4] MIROWSKI P, PASCANU R, VIOLA F, et al. Learning to navigate in complex environments [EB/OL]. (2017-01-13) [2019-08-13]. https://arxiv.org/pdf/1611.03673.pdf.
+
+[5] ZHU Y, MOTTAGHI P, KOLVE E, et al. Target-driven visual navigation in indoor scenes using deep reinforcement learning[C]// IEEE International Conference on Robotics and Automation. Singapore: IEEE, 2017, 3357-3364.
+
+[6] JADERBERG M, MNIH V, CZARNECKI W M, et al. Reinforcement learning with unsupervised auxiliary tasks [EB/OL]. (2016-11-16) [2019-04-20]. https://arxiv.org/pdf/1611.05397.pdf.
+
+[7] OH J, CHOCKALINGAM V, SATINDER P, et al. Control of memory, active perception, and action in apache [EB/OL]. (2016-05-30) [2019-05-07]. https://arxiv.org/pdf/1605.09128.pdf.
+
+[8] 黄健，严胜刚. 基于区域划分自适应粒子群优化的超短基线定位算法[J]. 控制与决策，2019，9(34)：2023-2030.
+
+HUANG Jian, YAN Shenggang. Ultra-short baseline positioning algorithm based on region-division adaptive particle swarm optimization[J]. Control and Decision, 2019, 9(34): 2023-2030.
+
+[9] 张俊，田慧敏. 一种基于边指针搜索及区域划分的三角剖分算法[J]. 自动化学报，2021，47(1)：100-107.
+
+ZHANG Jun, TIAN Huimin. A triangulation algorithm based on edge-pointer search and region-division[J]. Acta Automatica Sinica, 2021, 47(1): 100-107.
+
+[10] RUAN X G, REND Q, ZHU X Q, et al. Optimized data association based on Gaussian mixture model[J]. IEEE Access, 2020, 8: 2590-2598.
+
+[11] 朱续涛，何晓斌，刘悦，等.一种简易的脑片图像的半自动区域划分及细胞计数方法[J].波谱学杂志，2018，2(35)：133-140.ZHU Xutao，HE Xiaobin，LIU Yue，et al.A Convenient semi-automatic method for analyzing brain sections:Registration,segmentation and cell count-ing [J].Chinese Journal of Magnetic Resonance，2018，2(35)：133-140.
+
+[12] KULKARNI T D, SAEEDI A, GAUTAM S, et al. Deep successor reinforcement learning [EB/OL]. (2016-06-08)[2019-05-21]. https://arxiv.org/pdf/1606.02396.pdf.
+
+[13] MNIH V, KAVUKCUOGLU K, SILVER D, et al. Human-level control through deep reinforcement learning[J]. Nature, 2015, 518(7540): 529-533.
+
+[14] SHIH H H, SHAO H C, PING T W, et al. Distributed deep reinforcement learning based indoor visual navigation[C]//2018 IEEE/RSJ International Conference on Intelligent Robots and Systems (IROS). Madrid, Spain: IEEE, 2018: 2531-2537.
+
+[15] TESSLER C, GIVONY S, ZAHAVY T, et al. A deep hierarchical approach to lifelong learning in mi-necraft [EB/OL]. (2016-11-30) [2019-06-05]. https://arxiv.org/pdf/1604.07255.pdf.
+
+[16] HAUSKNECHT M, STONE P. Deep recurrent Q-learning for partially observable MDPs [EB/OL]. (2017-01-11)[2019-05-17]. https://arxiv.org/pdf/1507.06527.pdf.
+
+[17] RIEDMILLER M. Neural fitted Q iteration—First experiences with a data efficient neural reinforcement learning method[C]// 16th European Conference on Machine Learning. Berlin, Germany: Springer-Ver
+
+lag，2005：279-292.
+
+[18] LANGE S, RIEDMILLER M, VOIGTLANDER A. Autonomous reinforcement learning on raw visual input data in a real world application[C]//The 2012 International Joint Conference on Neural Networks. Brisbane, Australia: IEEE, 2012: 1-8.
+
+[19] GUSX, LILLICRAP T, SUTSKEVER I, et al. Continuous Deep Q-learning with model-based acceleration[C]// 33rd International Conference on Machine Learning. USA: International Machine Learning Society, 2016: 4135-4148.
+
+[20] KAELBLING L P, LITTMAN M L, CASSANDRA A R. Planning and acting in partially observable stochastic domains[J]. Artificial Intelligence, 1998, 101 (1/2): 99-134.
+
+[21] HOCHREITER S, SCHMIDHUBER J. Long short-term memory[J]. Neural Computation, 1997, 9(8): 1735-1780.
+
+[22] BEATTIE C, LEIBO J Z, TEPLYASHIN D, et al. Deepmind lab [EB/OL]. (2016-12-13)[2018-12-30]. https://arxiv.org/pdf/1612.03801.pdf.
+
+[23] GERS F A, SCHMIDHUBER J, CUMMINS F. Learning to forget: Continual prediction with LSTM [J]. Neural Computation, 2000, 12(10): 2451-2471.
+
+[24] MNIH V, BADIA A P, MIRZA M, et al. Asynchronous method for deep reinforcement learning [C]//33rd International Conference on Machine Learning. USA: International Machine Learning Society, 2016: 2850-2869.
+
+[25] LEI T, MING L. Towards cognitive exploration through deep reinforcement learning for mobile robots [EB/OL]. (2016-10-06)[2019-06-12]. https://arxiv.org/pdf/1610.01733.pdf.
+
+（本文编辑：陈晓燕）

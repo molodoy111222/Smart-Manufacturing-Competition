@@ -1,0 +1,35 @@
+# 参考文献
+
+[1] He W, Li Z J, Chen C L P. A survey of human-centered intelligent robots: Issues and challenges. IEEE/CAA J Autom Sin, 2017, 4(4): 602
+
+[2] Baraglia J, Cakmak M, Nagai Y, et al. Efficient human-robot collaboration: When should a robot take initiative? Int J Robotics Res, 2017, 36(5-7): 563
+
+[3] Ajoudani A, Zanchettin A M, Ivaldi S, et al. Progress and prospects of the human-robot collaboration. Auton Robots, 2018, 42(5):957
+
+[4] Dhome M, Richetin M, Lapreste J T, et al. Determination of the attitude of 3D objects from a single perspective view. IEEE Trans Pattern Anal Mach Intell, 1989, 11(12): 1265
+
+[5] Dementhon D F, Davis L S. Model-based object pose in 25 lines of code. Int J Comput Vis, 1995, 15(1-2): 123
+
+[6] Larouche B P, Zhu Z H. Autonomous robotic capture of non-cooperative target using visual servoing and motion predictive control. Auton Robots, 2014, 37(2): 157
+
+[7] Li S C, Zhang J, Zhang H, et al. Object pose estimation method for robot grasping process. Transducer Microsyst Technol, 2019, 38(7): 32
+
+(李树春, 张静, 张华, 等. 面向机器人抓取过程中目标位姿估计方法. 传感器与微系统, 2019, 38(7): 32)
+
+[8] Li B Q, Fang Y C, Zhang X B. 2D trifocal tensor based visual servo regulation of nonholonomic mobile robots. Acta Autom Sin, 2014, 40(12): 2706
+
+(李宝全, 方勇纯, 张雪波. 基于2D三焦点张量的移动机器人视觉伺服镇定控制. 自动化学报, 2014, 40(12): 2706)
+
+[9] Ke F, Li Z J, Xiao H Z, et al. Visual servoing of constrained mobile robots based on model predictive control. IEEE Trans
+
+Syst Man Cybern: Syst, 2017, 47(7): 1428
+
+[10] Zhang X T, Fang Y C, Zhang X B, et al. Dynamic image-based output feedback control for visual servoing of multirotors. IEEE Trans Ind Inform, 2020, 16(12): 7624
+
+[11] Malis E, Chaumette F. 2 1/2 D visual servoing with respect to unknown objects through a new estimation scheme of camera displacement. Int J Comput Vis, 2000, 37(1): 79
+
+[12] He Z X, Wu C R, Zhang S Y, et al. Moment-based 2.5-D visual servoing for textureless planar part grasping. IEEE Trans Ind Electron, 2019, 66(10): 7821
+
+[13] Prats M, Sanz P J, del Pobil A P. Vision-tactile-force integration and robot physical interaction // 2009 IEEE International Conference on Robotics and Automation. Kobe, 2009: 3975
+
+[14] Ilonen J, Bohg J, Ky

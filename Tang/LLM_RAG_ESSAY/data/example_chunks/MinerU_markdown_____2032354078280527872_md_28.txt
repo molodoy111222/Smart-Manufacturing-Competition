@@ -1,0 +1,3 @@
+al. SWIRL: A sequential windowed inverse reinforcement learning algorithm for robot tasks with delayed rewards. Int J Robotics Res, 2019, 38(2-3): 126
+
+[111] Ho J, Ermon S. Generative adversarial imitation learning // 30th Conference on Neural Information Processing Systems (NIPS 2016). Barcelona, 2016: 4565

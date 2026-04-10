@@ -1,6 +1,6 @@
 # Search Plan Seed
 
-- year_from: 2018
+- year_from: 2010
 - year_to: 2024
 - max_items: 40
 

@@ -1,0 +1,25 @@
+ntrol[C]. The IEEE/RSJ International Conference on Intelligent Robots and Systems. Vilamoura: IEEE, 2012: 5026-5033.
+
+[31] Rohmer E, Singh S P N, Freese M. V-REP: A versatile and scalable robot simulation framework[C]. The IEEE/RSJ International Conference on Intelligent Robots and Systems. Tokyo: IEEE, 2013: 1321-1326.
+
+[32] Michel O. Webots: Professional mobile robot simulation[J]. International Journal of Advanced Robotic Systems, 2004, 1(1): 39-42.
+
+[33] Yuval T, Yotam D, Alistair M, et al. DeepMind control suite[EB/OL]. (2018-01-02)[2020-09-01]. https://arxiv.org/pdf/1801.00690.pdf.
+
+[34] Greg B, Vicki C, Ludwig P, et al. OpenAI gym[EB/OL]. (2016-06-05)[2020-09-01]. https://arxiv.org/pdf/1606.01540.pdf.
+
+[35] Erez T, Tassa Y, Todorov E. Simulation tools for model-based robotics: Comparison of Bullet, Havok, MuJoCo, ODE and PhysX[C]. The IEEE International Conference on Robotics and Automation. Seattle: IEEE, 2015: 4397-4404.
+
+[36] Ayala A, Cruz F, Campos D, et al. A comparison of humanoid robot simulators: A quantitative approach[C]. The 10th International Conference on Development and Learning and Epigenetic Robotics. Valparaiso: IEEE, 2020: 1-6.
+
+[37] Li Y, Jana K S. Learning view and target invariant visual servoing for navigation[C]. The IEEE International Conference on Robotics and Automation. Paris: IEEE, 2020: 658-664.
+
+[38] Hase H, Azampour M F, Tirindelli M, et al. Ultrasound-guided robotic navigation with deep reinforcement learning[EB/OL]. (2020-04-07)[2020-09-01]. https://arxiv.org/pdf/2003.13321.pdf.
+
+[39] 王珂，卜祥津，李瑞峰，等. 景深约束下的深度强化学习机器人路径规划[J]. 华中科技大学学报：自然科学版，2018, 46(12): 77-82. (Wang K, Bu X J, Li R F, et al. Path planning for robots based on deep reinforcement learning by depth constraint[J]. Journal of Huazhong University of Science and Technology: Natural Science Edition, 2018, 46(12): 77-82.)
+
+[40] Fan T, Long P, Liu W, et al. Distributed multi-robot collision avoidance via deep reinforcement learning for navigation in complex scenarios[J]. International Journal of Robotics Research, 2020, 39(7): 856-892.
+
+[41] Shi H, Shi L, Xu M, et al. End-to-end navigation strategy
+
+with deep reinforcement learning for mobile robots[J]. IEEE Transaction

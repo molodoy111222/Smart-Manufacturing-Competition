@@ -1,0 +1,7 @@
+-robot cooperative pattern formation via deep reinforcement learning[C]. THe 18th IEEE International Conference on Machine Learning and Applications. Boca Raton: IEEE, 2019: 210-215.
+
+[71] Lathuilière S, Massé B, Mesejo P, et al. Deep reinforcement learning for audio-visual gaze control[C]. The IEEE/RSJ International Conference on Intelligent Robots and Systems. Madrid: IEEE, 2018: 1555-1562.
+
+[72] Church A, Lloyd J, Hadsell R, et al. Deep reinforcement learning for tactile robotics: Learning to type on a braille keyboard[J]. IEEE Robotics and Automation Letters, 2020, 5(4): 6145-6152.
+
+[73] Guo W, Wang J, Wang S. Deep multimodal representation learning: A survey[J]. IEEE Access, 2019, 7: 63373-63394.

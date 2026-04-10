@@ -1,0 +1,46 @@
+\boldsymbol {s} _ {t}, a = \mu \left(\boldsymbol {s} _ {t} \mid \boldsymbol {\theta} ^ {\mu}\right)} \right] \tag {3} \\ \end{array}
+$$
+
+设立目标网络是为了促进神经网络收敛，目标网络与原网络之间采用软更新原则：
+
+$$
+\left\{ \begin{array}{l} \boldsymbol {\theta} ^ {\mu^ {\prime}} = \tau \boldsymbol {\theta} ^ {\mu} + (1 - \tau) \boldsymbol {\theta} ^ {\mu^ {\prime}} \\ \boldsymbol {\theta} ^ {Q ^ {\prime}} = \tau \boldsymbol {\theta} ^ {Q} + (1 - \tau) \boldsymbol {\theta} ^ {Q ^ {\prime}} \end{array} \right. \tag {4}
+$$
+
+另外，受到深度Q网络(Deep Q network, DQN)的启发，DDPG还设立的回放缓冲区 $M$ 储存过去的数据，并从中随机抽样训练Actor与Critic神经网络.使用DDPG设计球杆系统期望控制策略的算法如下所示：
+
+![image](https://cdn-mineru.openxlab.org.cn/result/2026-03-13/ab3923c5-3e9e-40ae-a3cb-efb23e2653e1/d7d4c15865fc8a857fd060f5d3b3c0c2654cc15d473180bc374aaa2af5321909.jpg)
+
+图2 分层人机协作球杆结构示意图
+
+Fig.2 Schematic diagram of hierarchical human-robot collaboration
+
+算法1.基于DDPG的球杆系统期望控制策略设计
+
+1)随机初始化Actor和Critic网络参数 $\pmb{\theta}^{\mu}$ 和 $\pmb{\theta}^{Q}$
+
+2) 将 Actor 和 Critic 网络参数复制到目标网络;
+
+3) 初始化回放缓冲区 $M$
+
+4) for episode $= 1, \dots, n$ do;
+
+5) 初始化一个随机噪声生成器 $\aleph$
+
+6)观测初始球杆系统初始状态 $s_1$
+
+7) for $t = 1,\dots ,T$ do;
+
+8) 选择并执行动作 $a_{t} = \mu (s_{t}|\pmb{\theta}^{\mu}) + \epsilon_{t}$ ;
+
+9)观测奖惩反馈 $r_t$ 与下一时刻状态 $\pmb{s}_{t+1}$ ;
+
+10) 将数据 $(\pmb{s}_t, a_t, r_t, \pmb{s}_{t+1})$ 存入 $M$ ;
+
+11) 从 $M$ 中随机抽取 $N$ 对 $(\pmb{s}_i, a_i, r_i, \pmb{s}_{i+1})$ , 并根据式 (2) 和式 (3) 训练 Actor 和 Critic 网络;
+
+12) 根据式 (4) 更新目标网络参数;
+
+13) end for;
+
+14) end for.

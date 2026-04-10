@@ -1,0 +1,25 @@
+ps://arxiv.org/pdf/1511.03791.pdf.
+
+[21] Shariq I, Jonathan T, Thang T, et al. Toward sim-to- real directional semantic grasping[EB/OL]. (2020-03- 05)[2020-09-01]. https://arxiv.org/pdf/1909.02075.pdf.
+
+[22] Xie L H, Wang S, Markham A, et al. Towards monocular vision based obstacle avoidance through deep reinforcement learning[EB/OL]. (2017-06-29)[2020-09-01]. https://arxiv.org/pdf/1706.09829.pdf.
+
+[23] Gu S, Holly E, Lillicrap T, et al. Deep reinforcement learning for robotic manipulation with asynchronous off-policy updates[C]. IEEE International Conference on Robotics and Automation. Singapore: IEEE, 2017: 3389-3396.
+
+[24] Mingming L, Rui J, Shuzhisam G, et al. Role playing learning for socially concomitant mobile robot navigation[EB/OL]. (2017-05-29)[2020-09-01]. https://arxiv.org/pdf/1705.10092.pdf.
+
+[25] Qin B, Gao Y, Bai Y. Sim-to-real: Six-legged robot control with deep reinforcement learning and curriculum learning[C]. The 4th International Conference on Robotics and Automation Engineering. Singapore: IEEE, 2019: 1-5.
+
+[26] Jesus J C, Bottega J A, Cuadros M A S L, et al. Deep deterministic policy gradient for navigation of mobile robots in simulated environments[C]. The19th International Conference on Advanced Robotics. Belo Horizonte: IEEE, 2019: 362-367.
+
+[27] Cao X, Sun C Y, Yan M Z. Target search control of AUV in underwater environment with deep reinforcement learning[J]. IEEE Access, 2019, 7: 96549-96559.
+
+[28] Koenig N, Howard A. Design and use paradigms for
+
+Gazebo, an open-source multi-robot simulator[C]. The IEEE/RSJ International Conference on Intelligent Robots and Systems. Sendai: IEEE, 2004: 2149-2154.
+
+[29] Erwin C, Yunfei B. Pybullet, a Python module for physics simulation for games, robotics and machine learning[EB/OL]. (2020-06-03)[2020-09-01]. http://pybullet.org.
+
+[30] Todorov E, Erez T, Tassa Y. MuJoCo: A physics engine for model-based control[C]. The IEEE/RSJ International Conference on Intelligent Robots and Systems. Vilamoura: IEEE, 2012: 5026-5033.
+
+[31] Rohmer E, Singh S P N, Freese M. V-REP: A versatile and scalable robot simulation framework[C]. The IEEE/RSJ International Conference on Intelligent Robots and Systems. Tokyo: I

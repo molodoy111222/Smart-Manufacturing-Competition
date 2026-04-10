@@ -1,0 +1,21 @@
+#### 2.2.1 单艇运动学与动力学模型
+
+考虑由 $N$ 艘无人艇组成的多智能体系统，记第 $i$ 艘USV在惯性坐标系下的位姿为 $\eta_i = [x_i, y_i, \psi_i]^\top$，其中 $(x_i, y_i)$ 表示水平面位置坐标，$\psi_i$ 表示艏向角。采用三自由度运动模型[Ref3][Ref5]：
+
+$$
+\dot{\eta}_i = R(\psi_i) \nu_i
+$$
+
+$$
+M_i \dot{\nu}_i = -C_i(\nu_i) \nu_i - D_i(\nu_i) \nu_i + \tau_i + \delta_i
+$$
+
+其中 $\nu_i = [u_i, v_i, r_i]^\top$ 为体坐标系下的速度向量，$u_i$ 为纵荡速度，$v_i$ 为横荡速度，$r_i$ 为艏摇角速度。$R(\psi_i)$ 为坐标变换矩阵，$M_i$ 为惯性矩阵，$C_i(\nu_i)$ 为科里奥利与向心矩阵，$D_i(\nu_i)$ 为水动力阻尼矩阵。$\tau_i \in \mathbb{R}^3$ 为控制输入向量，$\delta_i \in \mathbb{R}^3$ 为外部扰动向量。
+
+旋转矩阵 $R(\psi_i)$ 具有如下形式：
+
+$$
+R(\psi_i) = \begin{bmatrix} \cos(\psi_i) & -\sin(\psi_i) & 0 \\ \sin(\psi_i) & \cos(\psi_i) & 0 \\ 0 & 0 & 1 \end{bmatrix}
+$$
+
+且满足 $R^\top(\psi_i) R(\psi_i) = I_3$，即 $R^{-1}(\psi_i) = R^\top(\psi_i)$。
