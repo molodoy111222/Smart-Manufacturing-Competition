@@ -1,0 +1,1432 @@
+[
+    {
+        "type": "text",
+        "text": "Reinforcement Learning-based AUV Trajectory Tracking and Obstacle Avoidance Control in Wave Disturbance Environments ",
+        "text_level": 1,
+        "bbox": [
+            87,
+            34,
+            912,
+            129
+        ],
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "Tianze Zhang College of Mechanical and Electronic Engineering China University of Petroleum (East China) Qingdao, China 20240112@upc.edu.cn ",
+        "bbox": [
+            115,
+            146,
+            426,
+            208
+        ],
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "Yue Zhang\\* Institute of Marine Science and Technology Shandong University Qingdao, China zhangyue2019@mail.sdu.edu.cn ",
+        "bbox": [
+            593,
+            146,
+            860,
+            208
+        ],
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "Abstract—Trajectory tracking control and obstacle avoidance control are fundamental to the Autonomous Underwater Vehicle (AUV) in executing various tasks. However, much of the existing research has treated these two tasks separately. In this paper, a trajectory tracking control framework that integrates obstacle avoidance is proposed, leveraging deep reinforcement learning algorithms. Specifically, we enhance the Proximal Policy Optimization (PPO) algorithm by improving the clipping of policy probability ratios to improve the learning performance of the AUV during the training phase. Simulation results demonstrate that the proposed method enables the AUV to avoid collisions with obstacles while successfully accomplishing the trajectory tracking task in a disturbance environment of wave. Furthermore, the method exhibits a faster training speed compared to other reinforcement learning algorithms. ",
+        "bbox": [
+            75,
+            242,
+            484,
+            439
+        ],
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "Keywords—autonomous underwater vehicles, reinforcement learning, trajectory tracking, obstacle avoidance. ",
+        "bbox": [
+            73,
+            451,
+            485,
+            475
+        ],
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "I. INTRODUCTION ",
+        "text_level": 1,
+        "bbox": [
+            213,
+            486,
+            339,
+            498
+        ],
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "As humanity relentlessly explores and utilizes the deep sea, the significance of Autonomous Underwater Vehicles (AUVs) has grown exponentially. During their operational processes, AUVs are typically required to traverse predetermined paths while surveying specific oceanic areas, all the while ensuring collision avoidance with various objects. This necessitates the implementation of two fundamental control tasks: trajectory tracking control and obstacle avoidance control. ",
+        "bbox": [
+            73,
+            504,
+            487,
+            607
+        ],
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "Several studies have been conducted to address these two basic control tasks. Shen et al. developed a novel Lyapunovbased model predictive control (LMPC) framework and controlled an AUV to perform a trajectory tracking task [1]. Bingul et al. proposed a base hybrid intelligent PID control controller to ensure stable and accurate trajectory tracking performance of AUVs in complex underwater environments [2]. Wang et al. designed an adaptive model predictive control method based on Laguerre function to realize the trajectory tracking problem of AUV under complex hydrological conditions [3]. Huang et al. proposed a generalized framework for AUV trajectory tracking based on deep reinforcement learning (DRL) control methods [4]. There are also a number of studies focusing on obstacle avoidance control for AUVs. Xu et al. proposed AUV obstacle avoidance control based on deep reinforcement learning algorithm [5]. Putranti et al. used a robust-saved energy control and obstacles avoidance technique for an Autonomous Underwater Vehicle (AUV) [6]. These previous studies have indeed approached trajectory tracking and obstacle avoidance as separate and distinct subjects. ",
+        "bbox": [
+            75,
+            614,
+            484,
+            887
+        ],
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "Recently, several studies have considered the problem of obstacle avoidance in the trajectory tracking control of AUVs. Sahu, B.K. et al. constructed a control law based on mathematical potential functions for trajectory tracking control of an underactuated AUV in obstacle environment [7] Shahab et al. proposed a robust nonlinear model predictive control (NMPC) scheme for underactuated autonomous underwater robots (AUVs) to realize a trajectory tracking task in a fixed obstacle environment [8]. However, these methods rely on manually tuned feedback gains. Liu et al. discussed the trajectory tracking and obstacle avoidance control of AUVs accomplished in a vertical plane dynamic obstacle environment based on barrier Lyapunov function (BLF) [9]. This work is very valuable, but still relies on manual adjustment of the controller parameters as well as the position and attitude of the moving obstacle. ",
+        "bbox": [
+            514,
+            242,
+            924,
+            460
+        ],
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "As stated above, model-based control algorithms have been widely used in AUV trajectory tracking and obstacle avoidance control. However, in many cases, these traditional model-based control methods have their specific limitations. The control performance depends heavily on the accurate construction of the AUV model and the environment description, and variable disturbances can also adversely affect the performance [10]. Sun et al. [11] and Huang et al. [12] highlighted the shortcomings of various previous control strategies for AUVs, including PID, active disturbance rejection control (ADRC), model predictive control (MPC), sliding mode control (SM), backstepping control and adaptive controllers. In contrast, the DRL algorithm is able to overcome the limitations of these previous control methods and is more suitable for solving control problems in complex marine environments that are difficult to model accurately due to the learning capability, fitting ability, and model-free features of neural networks. Sun et al. implemented AUV trajectory tracking control under disturbances based on the Deep Deterministic Policy Gradient (DDPG) method [11]. Zhang et al. [13] used an improved PPO algorithm to solve the 3D docking problem for AUVs under complex disturbances. Zhang et al. proposed a control method based on DDPG to simultaneously realize AUV trajectory tracking and fixed or movable obstacle avoidance [10]. ",
+        "bbox": [
+            514,
+            461,
+            924,
+            785
+        ],
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "In recent years, model-free methods based on Deep Reinforcement Learning (DRL) have garnered extensive attention from researchers due to their advantages over traditional methods [14][15]. These methods have also achieved notable progress in the field of AUV control [16][17]. Ma et al. [18] proposed a DRL based controller, whose neural network was used to learn the state transition function. The method has the ability to sense changes in the environment surrounding the AUV and can control the AUV model-free to accomplish the path-following task. Cao et al. [19] proposed a target search method based on the A3C algorithm in unknown underwater environments. Simulation results demonstrate that the model-free method can search the environment faster and more extensively. DRL enable the learning of optimal control policies through interactions between the agent and the environment, eliminating the need for system models or manual parameter adjustments. Leveraging these advantages, this paper addresses the trajectory tracking and obstacle avoidance control of AUVs using a DRL-based approach. The workflow of the proposed DRL algorithm is illustrated in Fig. 1. ",
+        "bbox": [
+            514,
+            793,
+            924,
+            910
+        ],
+        "page_idx": 0
+    },
+    {
+        "type": "discarded",
+        "text": "1803 Authorized licensed use limited to: TONGJI UNIVERSITY. Downloaded on April 15,2026 at 03:10:54 UTC from IEEE Xplore. Restrictions apply. ",
+        "bbox": [
+            102,
+            958,
+            870,
+            977
+        ],
+        "page_idx": 0
+    },
+    {
+        "type": "discarded",
+        "text": "\\*Corresponding Author. ",
+        "bbox": [
+            77,
+            902,
+            206,
+            912
+        ],
+        "page_idx": 0
+    },
+    {
+        "type": "discarded",
+        "text": "979-8-3503-8418-5/24/\\$31.00 ©2024 IEEE ",
+        "bbox": [
+            85,
+            945,
+            381,
+            958
+        ],
+        "page_idx": 0
+    },
+    {
+        "type": "discarded",
+        "text": "",
+        "bbox": [
+            6,
+            335,
+            35,
+            942
+        ],
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "",
+        "bbox": [
+            75,
+            63,
+            485,
+            219
+        ],
+        "page_idx": 1
+    },
+    {
+        "type": "image",
+        "img_path": "images/454bd3a145a6182b31a56b0c96eda2bab266f855c4247dbbca5bcb49f1e07934.jpg",
+        "image_caption": [
+            "Fig.1. DRL-based AUV trajectory tracking obstacle avoidance control "
+        ],
+        "image_footnote": [],
+        "bbox": [
+            115,
+            239,
+            443,
+            344
+        ],
+        "page_idx": 1
+    },
+    {
+        "type": "text",
+        "text": "The contribution of this paper can be summarized as follows: ",
+        "bbox": [
+            73,
+            373,
+            485,
+            399
+        ],
+        "page_idx": 1
+    },
+    {
+        "type": "text",
+        "text": "1. A simulated AUV working environment containing wave disturbances and obstacles is constructed. ",
+        "bbox": [
+            73,
+            406,
+            485,
+            432
+        ],
+        "page_idx": 1
+    },
+    {
+        "type": "text",
+        "text": "2. A Markov decision process (MDP) is constructed based on the AUV trajectory tracking and obstacle avoidance control problem, and appropriate observation and reward functions are designed. ",
+        "bbox": [
+            73,
+            439,
+            485,
+            492
+        ],
+        "page_idx": 1
+    },
+    {
+        "type": "text",
+        "text": "3. An improved PPO algorithm is proposed and verified that it helps to improve the learning performance of the RL agent and can control the AUV to accomplish the trajectory tracking and obstacle avoidance task. ",
+        "bbox": [
+            73,
+            499,
+            485,
+            551
+        ],
+        "page_idx": 1
+    },
+    {
+        "type": "text",
+        "text": "II. PROBLEM DESCRIPTION ",
+        "text_level": 1,
+        "bbox": [
+            184,
+            561,
+            368,
+            574
+        ],
+        "page_idx": 1
+    },
+    {
+        "type": "text",
+        "text": "A. AUV Dynamic Model ",
+        "text_level": 1,
+        "bbox": [
+            75,
+            581,
+            245,
+            595
+        ],
+        "page_idx": 1
+    },
+    {
+        "type": "text",
+        "text": "To maneuver an underactuated AUV in 3D space, it is essential to formulate the AUV's dynamic and kinematic models within suitable coordinate frames. This paper utilizes two coordinate systems: The origin of the earth-fixed coordinate system is fixed at a point on the ground. The origin of the body-fixed coordinate system is fixed at the center of gravity of the AUV. In earth-fixed coordinate, the $\\eta$ -axis points north, the $\\xi$ axis points east, and the $\\zeta$ -axis points towards the center of the Earth. In the body-fixed coordinate, the $x$ -axis points forward, the $y$ -axis points to the starboard side, and the $\\mathbf { Z }$ -axis points to the bottom of the AUV. The two right-hand coordinate systems are depicted in Fig. 2. ",
+        "bbox": [
+            75,
+            599,
+            485,
+            756
+        ],
+        "page_idx": 1
+    },
+    {
+        "type": "image",
+        "img_path": "images/0c78c370f2dfc28b46b122841cfb0dcd15195e6307c396a3d8cb959de247dbf9.jpg",
+        "image_caption": [
+            "Fig. 2. Coordinate systems describing the motion of the AUV "
+        ],
+        "image_footnote": [],
+        "bbox": [
+            124,
+            770,
+            442,
+            894
+        ],
+        "page_idx": 1
+    },
+    {
+        "type": "text",
+        "text": "The six degrees of freedom (DOFs) include translational movements—surge, sway, and heave in the horizontal, vertical, and lateral directions—and rotational movements— roll, pitch, and yaw around the $x$ -axis, $y .$ -axis, and $z$ -axis, respectively. In this study, we use the vector $\\eta$ to describe the position and orientation of the AUV in the geodetic coordinate system, and the vector $\\nu$ to describe the linear and angular velocities of the AUV in the body coordinate system. Assuming the perfect symmetry, and considering the restoring moment, we follow the approach outlined in [20] and Fossen’s theory [21] to ignore the influence of roll. Consequently, we construct a 5-DOF dynamic model of the AUV for use in the simulation. ",
+        "bbox": [
+            514,
+            63,
+            924,
+            233
+        ],
+        "page_idx": 1
+    },
+    {
+        "type": "equation",
+        "img_path": "images/f784b6e3c0e97cb642f08cba0057b6cbea1b4a98d789adfc0f907c9769fd3f35.jpg",
+        "text": "$$\n\\begin{array} { r l } & { \\left\\{ \\begin{array} { l } { ( m - X _ { i } ) \\dot { u } = X + f _ { u } + X _ { u | \\parallel } u \\vert \\vert u \\vert + X _ { u u } u ^ { 2 } + X _ { w } \\nu ^ { 2 } + X _ { w w } w ^ { 2 } + X _ { q q } q ^ { 2 } } \\\\ { ( m - Y _ { i } ) \\dot { \\nu } = f _ { \\nu } - ( m - Y _ { u r } ) u r + Y _ { w } u \\nu + Y _ { v | \\parallel } \\nu \\vert \\nu \\vert } \\end{array} \\right. } \\\\ & { \\left\\{ \\begin{array} { l } { ( m - Z _ { w } ) \\dot { w } = f _ { w } - ( m - Z _ { u q } ) u q + Z _ { u n } u w + Z _ { v | \\parallel } w \\vert w \\vert + m z _ { g } q ^ { 2 } } \\\\ { ( I _ { y } - M _ { i } ) \\dot { q } = M + f _ { q } + M _ { q | \\mathrm { q } } q \\vert q \\vert - M _ { u q } u q - M _ { u n } u w } \\end{array} \\right. } \\\\ & { \\left. \\begin{array} { l } { - ( z _ { g } W - z _ { b } B ) \\sin \\theta - m z _ { g } ( w q - \\nu r ) } \\\\ { ( I _ { z } - N _ { \\mathrm { \\dot { r } } } ) \\dot { r } = N + f _ { r } + N _ { w } u \\nu + N _ { v | \\mathrm { p } } \\nu \\vert \\nu \\vert + N _ { w } u r } \\end{array} \\right. } \\end{array}\n$$",
+        "text_format": "latex",
+        "bbox": [
+            514,
+            248,
+            878,
+            359
+        ],
+        "page_idx": 1
+    },
+    {
+        "type": "text",
+        "text": "The parameters of the kinematic model used in previous work [16] were adopted. Consequently, the dynamic model of AUV can be succinctly written using the Newton-Euler framework as follows. ",
+        "bbox": [
+            512,
+            369,
+            924,
+            420
+        ],
+        "page_idx": 1
+    },
+    {
+        "type": "equation",
+        "img_path": "images/372d67fe6873e6dd8df120dc0bad261d96f1af1602ade347d1d3794a825478b0.jpg",
+        "text": "$$\nM \\dot { \\nu } + C ( \\nu ) \\nu + D ( \\nu ) \\nu + g ( \\eta ) = \\tau _ { f } + \\tau _ { w }\n$$",
+        "text_format": "latex",
+        "bbox": [
+            564,
+            435,
+            865,
+            453
+        ],
+        "page_idx": 1
+    },
+    {
+        "type": "text",
+        "text": "where $M$ stands for the inertia matrix, accounting for added mass. $C$ stands for the Coriolis centripetal force matrix. $D$ denotes the fluid damping matrix. $_ g$ captures the effect of gravity and buoyancy. $\\tau _ { f }$ refers to the output generated by the AUV actuators. $\\tau _ { w }$ is the disturbances caused by wave. ",
+        "bbox": [
+            512,
+            466,
+            926,
+            533
+        ],
+        "page_idx": 1
+    },
+    {
+        "type": "text",
+        "text": "The underactuated AUV features a stern propeller, along with both horizontal and vertical rudders, i.e., its actuator action space is $[ f , \\delta _ { t } ^ { r } , \\delta _ { t } ^ { s } ]$ . The propeller generates thrust within the range of 0N to 500N, while the deflection angles of both rudder groups can vary between $- 2 5 ^ { \\circ }$ and $2 5 ^ { \\circ }$ °. ",
+        "bbox": [
+            512,
+            541,
+            926,
+            606
+        ],
+        "page_idx": 1
+    },
+    {
+        "type": "text",
+        "text": "B. Wave Disturbances Environment ",
+        "text_level": 1,
+        "bbox": [
+            514,
+            633,
+            763,
+            646
+        ],
+        "page_idx": 1
+    },
+    {
+        "type": "text",
+        "text": "AUVs inevitably experience disturbance from waves while operating. In this paper, the disturbance effects of waves on AUVs are considered. Specifically, the disturbance forces and moments acting on the five degrees of freedom of the AUV are obtained using a superposition of subharmonics with completely random amplitudes and phases. ",
+        "bbox": [
+            514,
+            650,
+            924,
+            728
+        ],
+        "page_idx": 1
+    },
+    {
+        "type": "equation",
+        "img_path": "images/3387051713d7ca88aa8057728e9f1968705789d638e0d2e0c7cc8cd2a219beeb.jpg",
+        "text": "$$\n\\tau _ { w } = \\sum _ { i = 1 } ^ { n } \\zeta _ { i j } \\mathrm { s i n } ( ( 2 \\pi / T _ { i j } ) t + \\varphi _ { i j } )\n$$",
+        "text_format": "latex",
+        "bbox": [
+            566,
+            739,
+            820,
+            772
+        ],
+        "page_idx": 1
+    },
+    {
+        "type": "text",
+        "text": "where $\\zeta _ { i j }$ is amplitude of sub-wave $i$ in $j$ episode, $\\zeta _ { i j } \\sim$ $U ( - 5 , 5 )$ . $T _ { i j }$ is periodicity, $\\zeta _ { i j } \\sim U ( 5 , 2 0 0 ) . \\varphi$ $\\varphi _ { i j }$ is initial phase, $\\varphi _ { i j } \\sim U ( - \\pi , \\pi )$ . 100 subharmonics were used for superposition, and the obtained disturbance forces and moments on each degree of freedom of the AUV are shown in the example in Fig. 3. ",
+        "bbox": [
+            512,
+            784,
+            924,
+            869
+        ],
+        "page_idx": 1
+    },
+    {
+        "type": "discarded",
+        "text": "1804Authorized licensed use limited to: TONGJI UNIVERSITY. Downloaded on April 15,2026 at 03:10:54 UTC from IEEE Xplore. Restrictions apply. ",
+        "bbox": [
+            121,
+            958,
+            872,
+            977
+        ],
+        "page_idx": 1
+    },
+    {
+        "type": "image",
+        "img_path": "images/276120cf48806fc7aa4aac8a40cdb69fc007d3e9389c092efdb2b56d93448c86.jpg",
+        "image_caption": [
+            "Fig 3. An example of the effect of wave disturbances to AUV’s 5-DOF "
+        ],
+        "image_footnote": [],
+        "bbox": [
+            75,
+            65,
+            484,
+            418
+        ],
+        "page_idx": 2
+    },
+    {
+        "type": "text",
+        "text": "C. Trajectory Tracking ",
+        "text_level": 1,
+        "bbox": [
+            75,
+            451,
+            236,
+            466
+        ],
+        "page_idx": 2
+    },
+    {
+        "type": "text",
+        "text": "The goal of trajectory tracking is to minimize the tracking error of the time-varying reference trajectory by optimizing the propeller thrust $f _ { t }$ and rudder angle $\\delta _ { t } ^ { r } , \\delta _ { t } ^ { s }$ . In this paper, tracking error consists of distance error $d _ { t } ^ { p a t h }$ ??ℎ, yaw error ?????????? and pitch error ?????? $e _ { t } ^ { p i t c h }$ . The distance error $d _ { t } ^ { p a t h }$ represents the Euclidean distance between the AUV position $( x , y , z )$ and the trajectory points $( x _ { t } ^ { r e f } , y _ { t } ^ { r e f } , z _ { t } ^ { r e f } )$ at the current time step. The $d _ { t }$ is formed as follow. ",
+        "bbox": [
+            73,
+            468,
+            485,
+            583
+        ],
+        "page_idx": 2
+    },
+    {
+        "type": "equation",
+        "img_path": "images/2b56bb42c036581974c045a207665773c3aa19117f7afa1a83027c6215d837a1.jpg",
+        "text": "$$\nd _ { t } ^ { p a t h } = \\sqrt { \\left( x _ { t } ^ { r e f } - x \\right) ^ { 2 } + \\left( y _ { t } ^ { r e f } - x \\right) ^ { 2 } + \\left( z _ { t } ^ { r e f } - x \\right) ^ { 2 } }\n$$",
+        "text_format": "latex",
+        "bbox": [
+            136,
+            596,
+            438,
+            620
+        ],
+        "page_idx": 2
+    },
+    {
+        "type": "text",
+        "text": "The yaw error $e _ { t } ^ { y a w }$ and pitch error $e _ { t } ^ { p i t c h }$ are defined as shown below. ",
+        "bbox": [
+            73,
+            634,
+            485,
+            664
+        ],
+        "page_idx": 2
+    },
+    {
+        "type": "equation",
+        "img_path": "images/f43c28f6d57dd989b63a901f050465dacc7ed82677b1674cf8b6503933c64663.jpg",
+        "text": "$$\n\\left\\{ \\begin{array} { l l } { e _ { t } ^ { y a w } = \\psi _ { t } ^ { r e f } - \\psi _ { t } } \\\\ { e _ { t } ^ { p i t c h } = \\theta _ { t } ^ { r e f } - \\theta _ { t } } \\end{array} \\right.\n$$",
+        "text_format": "latex",
+        "bbox": [
+            205,
+            678,
+            322,
+            718
+        ],
+        "page_idx": 2
+    },
+    {
+        "type": "text",
+        "text": "where, $\\psi _ { t }$ is the current yaw, $\\psi _ { r e f }$ is desired yaw. Lineof-sight (LOS) guidance law is employed for desired yaw angle $\\varphi _ { t } ^ { r e f }$ and desired pitch angle ${ \\boldsymbol { \\theta } } _ { t } ^ { r e f }$ . Using the current position $\\left( x _ { t - 1 } ^ { r e f } , y _ { t - 1 } ^ { r e f } , z _ { t - 1 } ^ { r e f } \\right)$ $( x _ { t } , y _ { t } , z _ { t } )$ ?? , and the desired trajectory points $\\left( x _ { t } ^ { r e f } , y _ { t } ^ { r e f } , z _ { t } ^ { r e f } \\right)$ to calculate the navigation angles $\\alpha _ { k }$ and $\\beta _ { k }$ . ",
+        "bbox": [
+            73,
+            733,
+            485,
+            821
+        ],
+        "page_idx": 2
+    },
+    {
+        "type": "equation",
+        "img_path": "images/3e8173dc9bce81badc546815ea8329921dd0ecfb9b8b3e0640fc7365d8a8050c.jpg",
+        "text": "$$\n\\begin{array} { r } { \\alpha _ { k } = a r c t a n \\frac { y _ { t } ^ { r e f } - y _ { t - 1 } ^ { r e f } } { x _ { t } ^ { r e f } - x _ { t - 1 } ^ { r e f } } } \\end{array}\n$$",
+        "text_format": "latex",
+        "bbox": [
+            198,
+            834,
+            361,
+            866
+        ],
+        "page_idx": 2
+    },
+    {
+        "type": "equation",
+        "img_path": "images/ebc71054566f60bfb10cd5429b09c6a42b5da69af2394a56c58f6cf85430bcb7.jpg",
+        "text": "$$\n\\begin{array} { r } { \\beta _ { k } = a r c t a n \\frac { - ( z _ { t } ^ { r e f } - z _ { t - 1 } ^ { r e f } ) } { \\sqrt { ( x _ { t } ^ { r e f } - x _ { t - 1 } ^ { r e f } ) ^ { 2 } + ( y _ { t } ^ { r e f } - y _ { t - 1 } ^ { r e f } ) ^ { 2 } } } } \\end{array}\n$$",
+        "text_format": "latex",
+        "bbox": [
+            131,
+            877,
+            403,
+            915
+        ],
+        "page_idx": 2
+    },
+    {
+        "type": "text",
+        "text": "The tracking error vector can be defined in the $\\{ S F \\}$ coordinate system as, where e denotes the cross-track error and h denotes the vertical-track error. $R _ { I } ^ { S F } ( \\alpha _ { k } , \\beta _ { k } )$ is the transformation matrix from the geodesic coordinate system $\\{ I \\}$ to $\\{ S F \\}$ , then the tracking error vector can be calculated as: ",
+        "bbox": [
+            514,
+            63,
+            927,
+            129
+        ],
+        "page_idx": 2
+    },
+    {
+        "type": "equation",
+        "img_path": "images/cb80ec71b826f10894126520c1d47f545389d1d7a8191c5a2389976253a495bf.jpg",
+        "text": "$$\n\\begin{array} { r } { R _ { I } ^ { S F } ( \\alpha _ { p } , \\beta _ { p } ) = \\left[ { \\begin{array} { c c c } { \\cos \\alpha _ { p } \\cos \\beta _ { p } } & { \\sin \\alpha _ { p } \\cos \\beta _ { p } } & { - \\sin \\beta _ { p } } \\\\ { - \\sin \\alpha _ { p } } & { \\cos \\alpha _ { p } } & { 0 } \\\\ { \\cos \\alpha _ { p } \\sin \\beta _ { p } } & { \\sin \\alpha _ { p } \\sin \\beta _ { p } } & { \\cos \\beta _ { p } } \\end{array} } \\right] } \\end{array}\n$$",
+        "text_format": "latex",
+        "bbox": [
+            544,
+            145,
+            857,
+            191
+        ],
+        "page_idx": 2
+    },
+    {
+        "type": "equation",
+        "img_path": "images/0dc18cc2f7dcdefcf86b1da07549509303c33cbf5669d481eeec8805d013c7ba.jpg",
+        "text": "$$\n\\varepsilon = \\left[ \\begin{array} { l } { 0 } \\\\ { e } \\\\ { h } \\end{array} \\right] = R _ { I } ^ { S F } ( \\alpha _ { p } , \\beta _ { p } ) ^ { T } \\left| \\begin{array} { l } { x _ { t } - x _ { i } ^ { r e f } } \\\\ { y _ { t } - y _ { i } ^ { r e f } } \\\\ { z _ { t } - z _ { i } ^ { r e f } } \\end{array} \\right|\n$$",
+        "text_format": "latex",
+        "bbox": [
+            615,
+            205,
+            833,
+            260
+        ],
+        "page_idx": 2
+    },
+    {
+        "type": "text",
+        "text": "Then, the desired course angle $\\varphi _ { r e f }$ and $\\theta _ { r e f }$ can be obtained by the following formula： ",
+        "bbox": [
+            512,
+            274,
+            924,
+            303
+        ],
+        "page_idx": 2
+    },
+    {
+        "type": "equation",
+        "img_path": "images/64fbdb2a5896316a2458e38da1ce844810b510355c96ecc70df0f9e35a147753.jpg",
+        "text": "$$\n\\begin{array} { r } { \\varphi _ { t } ^ { r e f } = \\alpha _ { k } + a r c t a n \\frac { e } { \\Delta } } \\end{array}\n$$",
+        "text_format": "latex",
+        "bbox": [
+            645,
+            316,
+            806,
+            338
+        ],
+        "page_idx": 2
+    },
+    {
+        "type": "equation",
+        "img_path": "images/2434caf6bf9a4ab3d4e92c1818d40a380ffda89b9f7419968508a4f6dd44a8ec.jpg",
+        "text": "$$\n\\begin{array} { r } { \\theta _ { t } ^ { r e f } = \\beta _ { k } + a r c t a n \\frac { h } { \\sqrt { \\Delta ^ { 2 } + e ^ { 2 } } } } \\end{array}\n$$",
+        "text_format": "latex",
+        "bbox": [
+            628,
+            349,
+            825,
+            375
+        ],
+        "page_idx": 2
+    },
+    {
+        "type": "text",
+        "text": "where $\\Delta$ is forward-looking distance. It is specified to be twice the length of the AUV in this paper. ",
+        "bbox": [
+            512,
+            388,
+            924,
+            414
+        ],
+        "page_idx": 2
+    },
+    {
+        "type": "text",
+        "text": "III. PROPOSED METHOD ",
+        "text_level": 1,
+        "bbox": [
+            631,
+            444,
+            796,
+            457
+        ],
+        "page_idx": 2
+    },
+    {
+        "type": "text",
+        "text": "In this section, the trajectory tracking and obstacle avoidance control problem is formulated as an MDP by defining the agent's observations of the environment and the reward function derived from the environment. Based on this formulation, we present our proposed controller, which based on the improved PPO algorithm. ",
+        "bbox": [
+            514,
+            462,
+            924,
+            541
+        ],
+        "page_idx": 2
+    },
+    {
+        "type": "text",
+        "text": "A. Markov Decision Process ",
+        "text_level": 1,
+        "bbox": [
+            514,
+            548,
+            712,
+            562
+        ],
+        "page_idx": 2
+    },
+    {
+        "type": "text",
+        "text": "MDP can be expressed as tuple $\\angle S , A , P , r , \\gamma >$ , where $S$ is the state space, $A$ is the action space. $P { \\mathrm { : } } S \\times A \\times S \\to R$ is the state transition probability distribution. $\\gamma \\in ( 0 , 1 )$ is the discount factor. $r \\colon S \\times A \\to R$ stands for the transfer reward function. The probability distribution, $\\pi ( { a } | { s } )$ , stands for the mapping from state $s$ to action $a$ . The purpose of DRL is to search for the optimal policy $\\pi ^ { * }$ that maximizes the expected cumulative discount total reward. The definition of a value function is usually written in the following form: ",
+        "bbox": [
+            514,
+            564,
+            926,
+            684
+        ],
+        "page_idx": 2
+    },
+    {
+        "type": "equation",
+        "img_path": "images/177a03ea60b36e07b3de2f70bd44220a95ac2ce7a7fc979b6aadf4b1b1ea0b5e.jpg",
+        "text": "$$\n\\mathcal { Q } ^ { \\pi } ( s , a ) = \\mathbb { E } _ { \\pi } \\left\\lfloor \\sum _ { k = 0 } ^ { \\infty } \\gamma ^ { k } r ( s _ { t + k } , a _ { t } ) \\vert s _ { t } = s , a _ { t } = a \\right\\rfloor\n$$",
+        "text_format": "latex",
+        "bbox": [
+            588,
+            697,
+            858,
+            728
+        ],
+        "page_idx": 2
+    },
+    {
+        "type": "equation",
+        "img_path": "images/b8ccc12b695ff8377597f0a8aea5378881245833bac62e347603b417d3ee2c28.jpg",
+        "text": "$$\nV ^ { \\pi } ( s ) = \\mathbb { E } _ { \\pi } \\left\\lfloor \\sum _ { k = 0 } ^ { \\infty } \\gamma ^ { k } r ( s _ { t + k } , a _ { t + k } ) \\vert s _ { t } = s \\right\\rfloor\n$$",
+        "text_format": "latex",
+        "bbox": [
+            591,
+            741,
+            821,
+            772
+        ],
+        "page_idx": 2
+    },
+    {
+        "type": "text",
+        "text": "The advantage function is defined as: ",
+        "bbox": [
+            539,
+            784,
+            788,
+            799
+        ],
+        "page_idx": 2
+    },
+    {
+        "type": "equation",
+        "img_path": "images/20c081109ef1ee80d65ecd64e8de809788b9fde5171d225fdd87aa9612bef800.jpg",
+        "text": "$$\nA ^ { \\pi } ( s , a ) = Q ^ { \\pi } ( s , a ) - V ^ { \\pi } ( s )\n$$",
+        "text_format": "latex",
+        "bbox": [
+            613,
+            813,
+            794,
+            828
+        ],
+        "page_idx": 2
+    },
+    {
+        "type": "text",
+        "text": "The objective function of PPO is defined as: ",
+        "bbox": [
+            539,
+            841,
+            835,
+            857
+        ],
+        "page_idx": 2
+    },
+    {
+        "type": "equation",
+        "img_path": "images/3370abf224d152d13f06dfd91a394a7185a95ba059caf1b8825755ab706f52b1.jpg",
+        "text": "$$\nJ ^ { P P O } ( \\theta ) = \\mathbb { E } _ { s _ { t } \\sim \\rho _ { \\pi ^ { o l d } } , a _ { t } \\sim \\pi ^ { o l d } } \\Big [ c l i p ^ { P P O } \\big ( \\rho _ { t } ( \\theta ) \\big ) A ^ { \\pi _ { \\theta } ^ { o l d } } ( s , a ) \\Big ]\n$$",
+        "text_format": "latex",
+        "bbox": [
+            546,
+            868,
+            857,
+            891
+        ],
+        "page_idx": 2
+    },
+    {
+        "type": "discarded",
+        "text": "1805 Authorized licensed use limited to: TONGJI UNIVERSITY. Downloaded on April 15,2026 at 03:10:54 UTC from IEEE Xplore. Restrictions apply. ",
+        "bbox": [
+            122,
+            958,
+            872,
+            977
+        ],
+        "page_idx": 2
+    },
+    {
+        "type": "text",
+        "text": "In the original PPO algorithm [22], the mechanical old-tonew network probability cut ratio is calculated as follows: ",
+        "bbox": [
+            73,
+            63,
+            485,
+            90
+        ],
+        "page_idx": 3
+    },
+    {
+        "type": "equation",
+        "img_path": "images/458939ec7fee168e49791a8a1ae3f21c91386a5f610ae11ccc767f754ef66647.jpg",
+        "text": "$$\nc l i p ^ { P P O } ( \\rho _ { t } ( \\theta ) ) = \\left\\{ 1 + \\varepsilon , \\quad \\rho _ { t } ( \\theta ) \\geq 1 + \\varepsilon , \\right.\n$$",
+        "text_format": "latex",
+        "bbox": [
+            154,
+            103,
+            378,
+            153
+        ],
+        "page_idx": 3
+    },
+    {
+        "type": "text",
+        "text": "where $\\rho _ { t } ( \\theta ) = { \\frac { \\pi _ { \\theta } ^ { n e w } ( a _ { t } | s _ { t } ) } { \\pi _ { \\theta } ^ { o l d } ( a _ { t } | s _ { t } ) } }$ stands for the probability ratio between the new policy and the old policy. ",
+        "bbox": [
+            72,
+            165,
+            485,
+            204
+        ],
+        "page_idx": 3
+    },
+    {
+        "type": "text",
+        "text": "B. Observation Space ",
+        "text_level": 1,
+        "bbox": [
+            73,
+            211,
+            228,
+            224
+        ],
+        "page_idx": 3
+    },
+    {
+        "type": "text",
+        "text": "The observation space is the input term for the perception of the environment by the RL agents. In this paper, four types of information such as tracking error vectors, 3D relative distances to the reference trajectory, the AUV's own motion state, and the AUV's relative distances and relative angles to the obstacles are selected as observation components in the following form: ",
+        "bbox": [
+            73,
+            228,
+            485,
+            318
+        ],
+        "page_idx": 3
+    },
+    {
+        "type": "equation",
+        "img_path": "images/eb91b202d2b44ab0853884298bd4d6780fc593cb3e03271e8f0bad8a9d0fa72c.jpg",
+        "text": "$$\no b s = \\left\\{ \\pmb { \\eta } _ { t } ^ { e r r o r } , d _ { t } ^ { p a t h } , \\pmb { \\nu } _ { t } ^ { } , \\pmb { \\eta } _ { t } ^ { o b s t } \\right\\}\n$$",
+        "text_format": "latex",
+        "bbox": [
+            198,
+            332,
+            381,
+            353
+        ],
+        "page_idx": 3
+    },
+    {
+        "type": "equation",
+        "img_path": "images/c43690322a13a3265139a6dde573297645bfc3f306238662c8d12b1b3a64cb25.jpg",
+        "text": "$$\n\\pmb { \\eta } _ { t } ^ { e r r o r } = [ x _ { t } - x _ { i } ^ { r e f } , y _ { t } - y _ { i } ^ { r e f } , z _ { t } - z _ { i } ^ { r e f } ] ^ { T }\n$$",
+        "text_format": "latex",
+        "bbox": [
+            171,
+            367,
+            406,
+            385
+        ],
+        "page_idx": 3
+    },
+    {
+        "type": "equation",
+        "img_path": "images/0274e5e83e2cdd8be2bf7ba7419659c92bb42d49e819063dc8ce215d942bd0a1.jpg",
+        "text": "$$\n\\pmb { \\eta } _ { t } ^ { o b s t } = [ \\psi _ { t } ^ { o b s t } , \\theta _ { t } ^ { o b s t } , d _ { t } ^ { r e a l } ] ^ { T }\n$$",
+        "text_format": "latex",
+        "bbox": [
+            200,
+            399,
+            369,
+            417
+        ],
+        "page_idx": 3
+    },
+    {
+        "type": "text",
+        "text": "where $\\psi _ { t } ^ { o b s t }$ represents the relative angle between the AUV and the obstacle in the horizontal plane, $\\theta _ { t } ^ { o b s t }$ represents the relative angle between the AUV and the obstacle in the vertical plane, and $d _ { t } ^ { r e a l }$ represents the three-dimensional distance between the AUV and the obstacle. ",
+        "bbox": [
+            73,
+            432,
+            485,
+            500
+        ],
+        "page_idx": 3
+    },
+    {
+        "type": "text",
+        "text": "C. Reward Function ",
+        "text_level": 1,
+        "bbox": [
+            75,
+            507,
+            216,
+            520
+        ],
+        "page_idx": 3
+    },
+    {
+        "type": "text",
+        "text": "The purpose of the action penalty term is to minimize useless actions of the actuator: ",
+        "bbox": [
+            512,
+            64,
+            924,
+            89
+        ],
+        "page_idx": 3
+    },
+    {
+        "type": "text",
+        "text": "The DRL agent update the neural network based on the reward signals fed back from the environment. In the method proposed in this paper, four types of reward components such as AUV approaching the reference trajectory, AUV approaching the LOS navigation angle, obstacle avoidance, and action-value penalty term are designed to assist the agent in learning. ",
+        "bbox": [
+            73,
+            524,
+            485,
+            617
+        ],
+        "page_idx": 3
+    },
+    {
+        "type": "text",
+        "text": "First, the distance reward component is obtained by calculating the distance between the AUV and the reference trajectory: ",
+        "bbox": [
+            73,
+            623,
+            485,
+            662
+        ],
+        "page_idx": 3
+    },
+    {
+        "type": "equation",
+        "img_path": "images/ebf44936205689b0cc2c63f242f3d95d2b01637d18811da14d65cdb3e4d49fa3.jpg",
+        "text": "$$\nr _ { d i s t } = c l i p \\left( l g _ { 2 } ( d _ { t } ^ { p a t h } + \\varepsilon ) , - 3 , 3 \\right)\n$$",
+        "text_format": "latex",
+        "bbox": [
+            189,
+            675,
+            401,
+            696
+        ],
+        "page_idx": 3
+    },
+    {
+        "type": "text",
+        "text": "The navigation angle reward is obtained based on the desired angle obtained from the LOS: ",
+        "bbox": [
+            73,
+            712,
+            485,
+            739
+        ],
+        "page_idx": 3
+    },
+    {
+        "type": "equation",
+        "img_path": "images/13a03e7e8d8cb6501d0d7a00f26e1102fe7224ff06748bf333ca10941001a3a6.jpg",
+        "text": "$$\n\\left\\{ \\begin{array} { l l } { r _ { y a w } = \\cos ( \\psi _ { t } ^ { r e f } ) } \\\\ { r _ { p i t c h } = \\cos ( \\theta _ { t } ^ { r e f } ) } \\end{array} \\right.\n$$",
+        "text_format": "latex",
+        "bbox": [
+            215,
+            752,
+            329,
+            794
+        ],
+        "page_idx": 3
+    },
+    {
+        "type": "text",
+        "text": "The obstacle avoidance reward component is obtained by calculating the distance to the obstacle: ",
+        "bbox": [
+            73,
+            809,
+            485,
+            835
+        ],
+        "page_idx": 3
+    },
+    {
+        "type": "equation",
+        "img_path": "images/bf19ba37a88dea44384b4f803b46cfae34d28a4a215b8784a864447a85e9738a.jpg",
+        "text": "$$\nr _ { o b s t } = \\left\\{ \\begin{array} { c c } { 0 \\ , } & { d _ { t } ^ { r e a l } \\leq d _ { \\mathrm { \\tiny { d e t e c t } } } } \\\\ { c l i p \\big ( l o g _ { 1 0 } d _ { t } ^ { o b s t } , - 2 , 2 \\big ) , } & { d _ { t } ^ { r e a l } > d _ { \\mathrm { \\tiny { d e t e c t } } } } \\end{array} \\right.\n$$",
+        "text_format": "latex",
+        "bbox": [
+            141,
+            848,
+            410,
+            889
+        ],
+        "page_idx": 3
+    },
+    {
+        "type": "equation",
+        "img_path": "images/1355fe9208f1a1f4263021c6b10bc920469288bb9fe2b4eac18f10d3f87b997d.jpg",
+        "text": "$$\nr _ { a c t } = - ( | f _ { t } | + | \\delta _ { t } ^ { r } | + | \\delta _ { t } ^ { s } | )\n$$",
+        "text_format": "latex",
+        "bbox": [
+            626,
+            103,
+            798,
+            127
+        ],
+        "page_idx": 3
+    },
+    {
+        "type": "text",
+        "text": "Thus, the reward function can be obtained as: ",
+        "bbox": [
+            539,
+            142,
+            842,
+            156
+        ],
+        "page_idx": 3
+    },
+    {
+        "type": "equation",
+        "img_path": "images/2c32a94396bf138892d67231e2483b118a656d8bf8f4bb65a829d5753363aca9.jpg",
+        "text": "$$\nr _ { t } = r _ { d i s t } + r _ { y a w } + r _ { p i t c h } + r _ { o b s t } + r _ { a c t }\n$$",
+        "text_format": "latex",
+        "bbox": [
+            568,
+            173,
+            813,
+            190
+        ],
+        "page_idx": 3
+    },
+    {
+        "type": "text",
+        "text": "D. Adaptive Rollback Authentic Boundary PPO ",
+        "text_level": 1,
+        "bbox": [
+            512,
+            206,
+            840,
+            221
+        ],
+        "page_idx": 3
+    },
+    {
+        "type": "text",
+        "text": "By incorporating the constraint between the new and old policies network [23], $\\left| \\pi _ { \\theta } ^ { n e w } ( a _ { t } \\mid s _ { t } ) - \\pi _ { \\theta } ^ { o l d } ( a _ { t } \\mid s _ { t } ) \\right| \\leq \\varepsilon \\pi _ { \\theta } ^ { n e w } ( a _ { t } \\mid s _ { t } )$ ,the authentic clipping boundary is proposed. Combined with a rollback mechanism, the clipping mechanism can be formed as the following formula: ",
+        "bbox": [
+            514,
+            223,
+            924,
+            293
+        ],
+        "page_idx": 3
+    },
+    {
+        "type": "equation",
+        "img_path": "images/ee66b140385691d39ef4d1e0682392d06a1c89bc03ef0f3cf180f2ae9c26459b.jpg",
+        "text": "$$\nc l i p ^ { R M A B } ( \\rho _ { \\mathrm { t } } ( \\theta ) ) = \\left\\{ \\begin{array} { l l } { \\displaystyle - \\upsilon \\rho _ { \\mathrm { t } } ( \\theta ) + \\frac { \\upsilon + 1 } { 1 + \\varepsilon } , } & { \\displaystyle \\rho _ { \\mathrm { t } } ( \\theta ) \\leq \\frac { 1 } { 1 + \\varepsilon } } \\\\ { \\displaystyle - \\upsilon \\rho _ { \\mathrm { t } } ( \\theta ) + \\frac { \\upsilon + 1 } { 1 - \\varepsilon } , } & { \\displaystyle \\rho _ { \\mathrm { t } } ( \\theta ) \\geq \\frac { 1 } { 1 - \\varepsilon } } \\\\ { \\displaystyle \\rho _ { \\mathrm { t } } ( \\theta ) , } & { \\displaystyle o t h e r w i s e } \\end{array} \\right.\n$$",
+        "text_format": "latex",
+        "bbox": [
+            549,
+            306,
+            848,
+            392
+        ],
+        "page_idx": 3
+    },
+    {
+        "type": "text",
+        "text": "Here, $\\upsilon$ is the rollback factor. This rollback mechanism mitigates mechanical clipping from negatively affecting the output. If the ratio $\\rho _ { t } ( \\theta )$ is beyond over the clipping range, the update of $\\theta$ is backed off instead of simply fixing the ratio at its limit value. Based on above mechanism, the learning ability of PPO has enhanced significantly. However, its fixed clipping boundaries limit the agent's exploration of the state space and utilization of experience. There are two issues to consider. First, if the ratio $\\rho _ { t } \\mathopen { } \\mathclose \\bgroup \\left( \\theta \\aftergroup \\egroup \\right)$ becomes excessively large, the rollback operation might fail to converge. Second, the rollback procedure introduces other hyperparameter that needs to be fine-tuned according to the specific empirical knowledge of the problem at hand. Therefore, an adaptive authentic boundary rollback clipping PPO mechanism is proposed. ",
+        "bbox": [
+            512,
+            405,
+            924,
+            602
+        ],
+        "page_idx": 3
+    },
+    {
+        "type": "image",
+        "img_path": "images/0d6805a2b7ae86581071029ebebe971981fbac92c2d633c45bfb5ac1790c3dd6.jpg",
+        "image_caption": [
+            "Fig. 4. Adaptive rollback Authentic boundary clipping. "
+        ],
+        "image_footnote": [],
+        "bbox": [
+            517,
+            611,
+            915,
+            747
+        ],
+        "page_idx": 3
+    },
+    {
+        "type": "text",
+        "text": "The task completion times based on nearly 100 episodes and an adaptive function using sigmoid functions were built: ",
+        "bbox": [
+            512,
+            776,
+            924,
+            802
+        ],
+        "page_idx": 3
+    },
+    {
+        "type": "equation",
+        "img_path": "images/10c78f588616657972c753dbadcb8d39a0c46be73f4b9a02993f69d6ab1e4aa0.jpg",
+        "text": "$$\n\\upsilon ( \\eta ) = 1 - \\frac { 1 } { 1 + e ^ { - 0 . 1 \\eta } }\n$$",
+        "text_format": "latex",
+        "bbox": [
+            647,
+            808,
+            776,
+            838
+        ],
+        "page_idx": 3
+    },
+    {
+        "type": "text",
+        "text": "Consequently, the impact of the real boundary adaptive rollback clipping operation is illustrated in Fig. 4. And the clip operation can be rewritten as: ",
+        "bbox": [
+            512,
+            845,
+            924,
+            884
+        ],
+        "page_idx": 3
+    },
+    {
+        "type": "discarded",
+        "text": "1806Authorized licensed use limited to: TONGJI UNIVERSITY. Downloaded on April 15,2026 at 03:10:54 UTC from IEEE Xplore. Restrictions apply. ",
+        "bbox": [
+            122,
+            958,
+            872,
+            977
+        ],
+        "page_idx": 3
+    },
+    {
+        "type": "equation",
+        "img_path": "images/73282c7b967a8980ad8d1a330e174f13bbca5ba3f3090e13703b7693f5277f6d.jpg",
+        "text": "$$\nc l i p ^ { A R A B } ( \\rho _ { t } ( \\theta ) ) = \\left\\{ \\begin{array} { l l } { \\displaystyle - \\upsilon ( \\eta ) \\rho _ { t } ( \\theta ) + \\frac { \\upsilon + 1 } { 1 + \\varepsilon } , } & { \\displaystyle \\rho _ { t } ( \\theta ) \\leq \\frac { 1 } { 1 + \\varepsilon } } \\\\ { \\displaystyle - \\upsilon ( \\eta ) \\rho _ { t } ( \\theta ) + \\frac { \\upsilon + 1 } { 1 - \\varepsilon } , } & { \\displaystyle \\rho _ { t } ( \\theta ) \\geq \\frac { 1 } { 1 - \\varepsilon } } \\\\ { \\displaystyle \\rho _ { t } ( \\theta ) , } & { \\displaystyle o t h e r w i s e } \\end{array} \\right.\n$$",
+        "text_format": "latex",
+        "bbox": [
+            97,
+            64,
+            398,
+            146
+        ],
+        "page_idx": 4
+    },
+    {
+        "type": "text",
+        "text": "The trained DRL agent can be equated as motion controller for AUV. Its inputs are reference trajectory information and normalized observations. The amount of actuator movement of the AUV is obtained after computation by the trained neural network, the controller and finally the output of the motion state in the presence of disturbances as shown in Fig. 5. ",
+        "bbox": [
+            73,
+            151,
+            485,
+            242
+        ],
+        "page_idx": 4
+    },
+    {
+        "type": "image",
+        "img_path": "images/a25c405bcf7081eb7395eb64ef9a3d808af9c64d85621cc3ab671c3e644e11e6.jpg",
+        "image_caption": [
+            "Fig. 5. Block diagram of the controller based on trained DRL. "
+        ],
+        "image_footnote": [],
+        "bbox": [
+            84,
+            253,
+            472,
+            354
+        ],
+        "page_idx": 4
+    },
+    {
+        "type": "text",
+        "text": "IV. SIMULATION ",
+        "text_level": 1,
+        "bbox": [
+            215,
+            407,
+            332,
+            419
+        ],
+        "page_idx": 4
+    },
+    {
+        "type": "text",
+        "text": "A. Simulation Setting ",
+        "text_level": 1,
+        "bbox": [
+            75,
+            429,
+            225,
+            442
+        ],
+        "page_idx": 4
+    },
+    {
+        "type": "text",
+        "text": "In the simulation, the AUV's starting point is randomly positioned within 0 to 5 meters of the reference trajectory's starting point, with its orientation angle also set randomly. In this section, a 3D spiral trajectory commonly used by AUVs in real life is considered as the reference trajectory, and its trajectory variation is defined by the time parameter t, whose mathematical expression is shown below: ",
+        "bbox": [
+            75,
+            445,
+            485,
+            536
+        ],
+        "page_idx": 4
+    },
+    {
+        "type": "equation",
+        "img_path": "images/970e8381fa1f56a32795dc6cffc8a8aef751d3ca58e9a92b590eff47f27a580c.jpg",
+        "text": "$$\n\\left\\{ \\begin{array} { l l } { \\displaystyle x ^ { r } = 1 8 \\times \\sin \\left( \\frac { \\pi } { 2 5 } t \\right) } \\\\ { \\displaystyle y ^ { r } = 1 8 \\times \\cos \\left( \\frac { \\pi } { 2 5 } t \\right) } \\\\ { \\displaystyle z ^ { r } = 0 . 2 t - 2 0 } \\end{array} \\right.\n$$",
+        "text_format": "latex",
+        "bbox": [
+            206,
+            544,
+            341,
+            639
+        ],
+        "page_idx": 4
+    },
+    {
+        "type": "text",
+        "text": "In addition, a number of moving spherical obstacles with a radius of $1 \\textrm { m }$ are arranged on the reference trajectory to simulate suspended obstacles commonly found in marine environments with wave disturbance. Specifically, the center of the obstacle makes a reciprocal motion with a speed of $0 . 5 \\mathrm { m / s }$ around its original starting point, and the detection distance of the AUV is set to $2 0 \\mathrm { m }$ . All simulations were run on a PC equipped with a 12600kf-cpu, $3 2 \\mathrm { g }$ -RAM, and 4070s-GPU. The simulation program was coded in python 3.8 and relied on pytorch 12.1 to build the neural network and gym 0.25.2 to build the simulation task environments. ",
+        "bbox": [
+            73,
+            644,
+            485,
+            788
+        ],
+        "page_idx": 4
+    },
+    {
+        "type": "text",
+        "text": "B. Simulation Results ",
+        "text_level": 1,
+        "bbox": [
+            75,
+            815,
+            225,
+            828
+        ],
+        "page_idx": 4
+    },
+    {
+        "type": "text",
+        "text": "The performance of the agents in each episode was recorded during the training process. The whole training process lasted for 1000 episodes, and the rewarded performances received by the two RL agents are shown in Fig. 6. The hyparameters used in the two algorithms are shown in Tab. I. ",
+        "bbox": [
+            73,
+            832,
+            485,
+            910
+        ],
+        "page_idx": 4
+    },
+    {
+        "type": "image",
+        "img_path": "images/aa22e71bae17be5ba8c40f8edce8cfbb0d3f356b7d3197197ecaa6aebc9ea4c9.jpg",
+        "image_caption": [
+            "Fig. 6. Rewarded performance of two RL agents during the training phase. "
+        ],
+        "image_footnote": [],
+        "bbox": [
+            529,
+            74,
+            907,
+            236
+        ],
+        "page_idx": 4
+    },
+    {
+        "type": "text",
+        "text": "The proposed ARAB-PPO algorithm demonstrates a capacity for faster learning during the initial training phases through interactions with the environment, while also achieving more consistent convergence toward higher rewards in the later stages. The original PPO algorithm showed poor learning speed and stability in the training phase. Fig. 7 shows the 3D trajectory of the AUV with two controllers in the trajectory tracking obstacle avoidance control task heavy after training. ",
+        "bbox": [
+            514,
+            266,
+            924,
+            385
+        ],
+        "page_idx": 4
+    },
+    {
+        "type": "table",
+        "img_path": "images/c95ac6ecd3d5adcb24edcb1dc3c302f1485594060ee69972e9aca681caed1487.jpg",
+        "table_caption": [
+            "TABLE I. DRL ALGORITHM HYPERPARAMETERS "
+        ],
+        "table_footnote": [],
+        "table_body": "<table><tr><td>Hyperparameters</td><td>Value</td></tr><tr><td>Number of Hidden Layers</td><td>2</td></tr><tr><td>Number of neurons in the hidden layer</td><td>128</td></tr><tr><td>Learning Rate</td><td>0.005</td></tr><tr><td>Hidden layer activation function</td><td>Relu</td></tr><tr><td>Output layer activation function</td><td>tanh</td></tr><tr><td>Optimizer</td><td>Adam</td></tr><tr><td>Cumulative Reward Discount Factor Y</td><td>0.99</td></tr><tr><td>Training Episods</td><td>1000</td></tr><tr><td>Batch size</td><td>128</td></tr></table>",
+        "bbox": [
+            514,
+            413,
+            926,
+            588
+        ],
+        "page_idx": 4
+    },
+    {
+        "type": "image",
+        "img_path": "images/4c975d1be30979e99962af1e20e21e5bf37114a46b8578c0472abc8ea10b9b1f.jpg",
+        "image_caption": [
+            "Fig.7. Example of AUV tracking a 3D spiral curve and performing obstacle avoidance. Based on the training the DRL agents, AUV completed the tracking of the helix, as well as completed the avoidance of multiple obstacles. "
+        ],
+        "image_footnote": [],
+        "bbox": [
+            564,
+            605,
+            875,
+            821
+        ],
+        "page_idx": 4
+    },
+    {
+        "type": "text",
+        "text": "It can be seen that the ARAB-PPO controlled AUV is able to accomplish the trajectory tracking task with smaller tracking error and can accomplish the obstacle avoidance control task with smoother trajectory. The performance of the trained RL agents in 1000 tests is tabulated in Tab. II. ",
+        "bbox": [
+            510,
+            885,
+            924,
+            913
+        ],
+        "page_idx": 4
+    },
+    {
+        "type": "discarded",
+        "text": "1807Authorized licensed use limited to: TONGJI UNIVERSITY. Downloaded on April 15,2026 at 03:10:54 UTC from IEEE Xplore. Restrictions apply. ",
+        "bbox": [
+            122,
+            958,
+            872,
+            977
+        ],
+        "page_idx": 4
+    },
+    {
+        "type": "discarded",
+        "text": "RL Agent Training Reward Curves ",
+        "bbox": [
+            652,
+            64,
+            838,
+            73
+        ],
+        "page_idx": 4
+    },
+    {
+        "type": "text",
+        "text": "",
+        "bbox": [
+            73,
+            64,
+            485,
+            102
+        ],
+        "page_idx": 5
+    },
+    {
+        "type": "table",
+        "img_path": "images/f4863750dc6f79dc2fda9011eb060d6563c2c3047965035d0cb40333c6c8c34d.jpg",
+        "table_caption": [
+            "TABLE II. THE PERFORMANCE OF THE TRAINED RL "
+        ],
+        "table_footnote": [],
+        "table_body": "<table><tr><td>RL Agent</td><td>Average Cumulative Tracking Error</td><td>Collision Rate</td></tr><tr><td>ARAB-PPO</td><td>902.43 m</td><td>5.31%</td></tr><tr><td>PPO</td><td>1078.14 m</td><td>8.36%</td></tr></table>",
+        "bbox": [
+            70,
+            131,
+            484,
+            189
+        ],
+        "page_idx": 5
+    },
+    {
+        "type": "text",
+        "text": "As shown by the average cumulative tracking error, the ARAB-PPO agent is better trained and is able to accomplish obstacle avoidance tracking with higher accuracy. As can be seen by the collision rate, the presence of wave disturbance affects the safety of obstacle avoidance of the AUV, but the ARAB-PPO is able to complete the task with a higher level of safety. ",
+        "bbox": [
+            73,
+            195,
+            485,
+            286
+        ],
+        "page_idx": 5
+    },
+    {
+        "type": "text",
+        "text": "V. CONCLUSIONS ",
+        "text_level": 1,
+        "bbox": [
+            215,
+            296,
+            336,
+            307
+        ],
+        "page_idx": 5
+    },
+    {
+        "type": "text",
+        "text": "In this paper, an AUV trajectory tracking and obstacle avoidance control algorithm is proposed based on the improved PPO algorithm. Simulation results show that the proposed method is able to enhance the learning speed of the AUV agent to achieve higher rewards in the training phase, and is able to achieve lower average cumulative tracking errors as well as lower collision rates in the testing phase. ",
+        "bbox": [
+            75,
+            313,
+            485,
+            404
+        ],
+        "page_idx": 5
+    },
+    {
+        "type": "text",
+        "text": "In the future, we will use “Simulation training $^ +$ Deployment fine-tuning” to experiment on a real AUV. In addition, we will explore the control effect of combining state observers with DRL controllers. ",
+        "bbox": [
+            73,
+            412,
+            485,
+            463
+        ],
+        "page_idx": 5
+    },
+    {
+        "type": "text",
+        "text": "REFERENCES ",
+        "text_level": 1,
+        "bbox": [
+            235,
+            474,
+            322,
+            486
+        ],
+        "page_idx": 5
+    },
+    {
+        "type": "text",
+        "text": "[1] Shen, Chao, Yang Shi, and Brad Buckham. \"Trajectory tracking control of an autonomous underwater vehicle using Lyapunov-based model predictive control.\" IEEE Transactions on Industrial Electronics 65.7 (2017): 5796-5805.   \n[2] Bingul, Zafer, and Kursad Gul. \"Intelligent-PID with PD feedforward trajectory tracking control of an autonomous underwater vehicle.\" Machines 11.2 (2023): 300.   \n[3] Wang, Weiran, et al. \"Adaptive MPC trajectory tracking for AUV based on Laguerre function.\" Ocean Engineering 261 (2022): 111870.   \n[4] Huang F, Xu J, Yin L, et al. \"A general motion control architecture for an autonomous underwater vehicle with actuator faults and unknown disturbances through deep reinforcement learning.\" Ocean Engineering 263 (2022): 112424.   \n[5] Xu J, Huang F, Wu D, et al. \"A learning method for AUV collision avoidance through deep reinforcement learning.\" Ocean Engineering 260 (2022): 112038.   \n[6] Putranti V, Ismail Z H. \"Robust-save energy controller on an autonomous underwater vehicle with obstacles avoidance.\" 2016 IEEE International Conference on Underwater System Technology: Theory and Applications (USYS). IEEE, 2016.   \n[7] Sahu, Basant Kumar, and Bidyadhar Subudhi. \"Potential functionbased path-following control of an autonomous underwater vehicle in an obstacle-rich environment.\" Transactions of the Institute of Measurement and Control 39.8 (2017): 1236-1252.   \n[8] Heshmati-Alamdari, Shahab, Alexandros Nikou, and Dimos V. Dimarogonas. \"Robust trajectory tracking control for underactuated autonomous underwater vehicles in uncertain environments.\" IEEE Transactions on Automation Science and Engineering 18.3 (2020): 1288-1301.   \n[9] Liu, Jianyu, Min Zhao, and Lei Qiao. \"Adaptive barrier Lyapunov function-based obstacle avoidance control for an autonomous underwater vehicle with multiple static and moving obstacles.\" Ocean engineering 243 (2022): 110303.   \n[10] Zhang C, Cheng P, Du B, et al. \"AUV path tracking with real-time obstacle avoidance via reinforcement learning under adaptive constraints.\" Ocean Engineering 256 (2022): 111453.   \n[11] Sun Y, Ran X, Zhang G, et al. \"AUV path following controlled by modified Deep Deterministic Policy Gradient.\" Ocean Engineering 210 (2020): 107360.   \n[12] Huang F, Xu J, Yin L, et al. \"A general motion control architecture for an autonomous underwater vehicle with actuator faults and unknown disturbances through deep reinforcement learning.\" Ocean Engineering 263 (2022): 112424.   \n[13] Zhang T, Miao X, Li Y, et al. \"AUV 3D docking control using deep reinforcement learning.\" Ocean Engineering 283 (2023): 115021.   \n[14] Gangapurwala, Siddhant, Alexander Mitchell, and Ioannis Havoutis. \"Guided constrained policy optimization for dynamic quadrupedal robot locomotion.\" IEEE Robotics and Automation Letters 5.2 (2020): 3642-3649.   \n[15] Karimi, Masoud, and Mojtaba Ahmadi. \"A reinforcement learning approach in assignment of task priorities in kinematic control of redundant robots.\" IEEE Robotics and Automation Letters 7.2 (2021): 850-857.   \n[16] Zhang T, Miao X, Li Y, et al. \"AUV surfacing control with adversarial attack against DLaaS framework.\" IEEE Transactions on Computers 73.2 (2021): 327-339.   \n[17] Jiang Peng, Shiji Song, and Gao Huang. \"Attention-based metareinforcement learning for tracking control of AUV with time-varying dynamics.\" IEEE Transactions on Neural Networks and Learning Systems 33.11 (2021): 6388-6401.   \n[18] Ma D, Chen X, Ma W, Zheng H and Qu F. \"Neural Network Model-Based Reinforcement Learning Control for AUV 3-D Path Following.\" IEEE Transactions on Intelligent Vehicles, 9.1(2024):893-904.   \n[19] Cao X, Sun C and Yan M. \"Target Search Control of AUV in Underwater Environment With Deep Reinforcement Learning.\" IEEE Access 7(2019): 96549-96559.   \n[20] Liang X, Qu X, Wan L, et al. \"Three-dimensional path following of an underactuated AUV based on fuzzy backstepping sliding mode control.\" International Journal of Fuzzy Systems 20 (2018): 640-649.   \n[21] Fossen, T.I. Handbook of Marine Craft Hydrodynamics and Motion Control; Wiley: Trondheim, Norway, 2016.(182-186)   \n[22] Schulman J, Wolski F, Dhariwal P, et al. \"Proximal policy optimization algorithms.\" arXiv preprint arXiv:1707.06347 (2017).   \n[23] Cheng, Yuhu, Longyang Huang, and Xuesong Wang. \"Authentic boundary proximal policy optimization.\" IEEE Transactions on Cybernetics 52.9 (2021): 9428-9438. ",
+        "bbox": [
+            72,
+            492,
+            485,
+            720
+        ],
+        "page_idx": 5
+    },
+    {
+        "type": "text",
+        "text": "",
+        "bbox": [
+            510,
+            61,
+            924,
+            713
+        ],
+        "page_idx": 5
+    },
+    {
+        "type": "discarded",
+        "text": "1808Authorized licensed use limited to: TONGJI UNIVERSITY. Downloaded on April 15,2026 at 03:10:54 UTC from IEEE Xplore. Restrictions apply. ",
+        "bbox": [
+            126,
+            958,
+            870,
+            977
+        ],
+        "page_idx": 5
+    }
+]

@@ -1,0 +1,2279 @@
+[
+    {
+        "type": "text",
+        "text": "A Survey of Sim-to-Real Transfer Techniques Applied to Reinforcement Learning for Bioinspired Robots ",
+        "text_level": 1,
+        "bbox": [
+            130,
+            71,
+            867,
+            174
+        ],
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "Wei Zhu , Xian Guo , Associate Member, IEEE, Dai Owaki, Kyo Kutsuzawa , and Mitsuhiro Hayashibe , Senior Member, IEEE ",
+        "bbox": [
+            196,
+            186,
+            802,
+            227
+        ],
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "Abstract— The state-of-the-art reinforcement learning (RL) techniques have made innumerable advancements in robot control, especially in combination with deep neural networks (DNNs), known as deep reinforcement learning (DRL). In this article, instead of reviewing the theoretical studies on RL, which were almost fully completed several decades ago, we summarize some state-of-the-art techniques added to commonly used RL frameworks for robot control. We mainly review bioinspired robots (BIRs) because they can learn to locomote or produce natural behaviors similar to animals and humans. With the ultimate goal of practical applications in real world, we further narrow our review scope to techniques that could aid in sim-toreal transfer. We categorized these techniques into four groups: 1) use of accurate simulators; 2) use of kinematic and dynamic models; 3) use of hierarchical and distributed controllers; and 4) use of demonstrations. The purposes of these four groups of techniques are to supply general and accurate environments for RL training, improve sampling efficiency, divide and conquer complex motion tasks and redundant robot structures, and acquire natural skills. We found that, by synthetically using these techniques, it is possible to deploy RL on physical BIRs in actuality. ",
+        "bbox": [
+            78,
+            239,
+            488,
+            516
+        ],
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "Index Terms— Bioinspired robots, reinforcement learning (RL), sim-to-real, transfer techniques. ",
+        "bbox": [
+            78,
+            523,
+            490,
+            549
+        ],
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "I. INTRODUCTION ",
+        "text_level": 1,
+        "bbox": [
+            218,
+            561,
+            348,
+            575
+        ],
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "B IOINSPIRED robots (BIRs) can replace and assisthumans doing cumbersome and dangerous works with the advantages of higher efficiency, accuracy, repeatability, and agility. Therefore, researchers have been working on developing advanced BIRs, such as the typical dog and humanoid robots invented by Boston Dynamics, and proposing robust controllers for versatile applications, which is generally challenging and limited to simple tasks. For further improving the performance of existing methods and extending the application scopes, reinforcement learning (RL) is currently being widely used for various tasks on BIRs. However, most studies are constricted in simulation. In this survey, we aim at summarizing the techniques applied in RL for improving the practical application ability of BIRs, thus enabling the versatility of BIRs in our human society. ",
+        "bbox": [
+            78,
+            580,
+            490,
+            744
+        ],
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "",
+        "bbox": [
+            508,
+            239,
+            918,
+            297
+        ],
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "Benefiting from the enhanced computational power and the introduction of deep neural networks (DNNs) in RL [1], RL has been successfully applied in a wide variety of areas for learning better policies and improving autonomy, including chess and card [2], video games [3], and robot control [4]. In fact, the basic frameworks of RL were established several decades ago [5], [6]; however, broad applications of RL began to be realized after AlphaGo, a computer program, defeated professional human players [7] when DNNs were used to represent end-to-end policies for conventional RL frameworks. For rule-based contests, such as Go, and computer games, such as Atari, millions or even billions of rounds can be quickly generated, which can supply sufficient data for training RL to learn optimal policies that exceed the highest capabilities of humans. In addition, training data can be easily and massively collected to optimize control strategies for robots in simulated environments. Compared with conventional nonlearning methods, RL achieves better performance in the fields of human–robot interaction (HRI), locomotion, navigation, and many others. For the wheeled and tracked mobile robots with low degrees of freedom (DoFs), a plenty of practical applications have been achieved in various actual environments using RL [8], [9]. For BIRs generally with high DoFs, RL can generate more animal- or human-like motions because their learning process is similar to that of animals or humans. However, it is challenging to transfer RL from simulated systems to physical robots, particularly those with highly redundant mechanisms, because it is extremely difficult to accurately and comprehensively represent the robot models and environmental properties using deterministic rules in the virtual world. ",
+        "bbox": [
+            508,
+            299,
+            919,
+            765
+        ],
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "To make RL practical for BIRs, numerous techniques have been proposed, enabling RL to be applied to actual robots in real world. In this article, we do not review commonly used RL algorithms for robot control, such as basic frameworks without the representation of DNNs [6], and advanced deep reinforcement learning (DRL), such as deterministic deep policy gradient (DDPG) [10], trust region policy optimization (TRPO) [11], proximal policy optimization (PPO) [12], and soft actor-critic (SAC) [13]. Instead, aiming at actual implementation in physical robots, we mainly summarize the state-of-the-art techniques embedded in RL, which enable the practical applications of RL to real robots. Furthermore, the scope of this review is limited to the controlling of BIRs with abundant DoFs, which are difficult to be accurately modeled due to dynamic disturbances, random errors, and many other factors. Among BIRs, robots with arms, hands, and legs, as well as humanoids are widely studied; therefore, these robots are the main platforms to be exemplified. Moreover, we review some representative tasks corresponding to different robot platforms, such as manipulation for fingers and hands, target reaching, grasping, and assembling for robotic arms, balancing, walking, path planning and tracking, obstacle avoidance for mobile legged robots, and periodic locomotion for snake-like and underwater robots without limbs. ",
+        "bbox": [
+            508,
+            767,
+            919,
+            916
+        ],
+        "page_idx": 0
+    },
+    {
+        "type": "discarded",
+        "text": "Manuscript received 2 December 2020; revised 16 April 2021 and 29 July 2021; accepted 6 September 2021. Date of publication 29 September 2021; date of current version 7 July 2023. This work was supported in part by the Japan Society for the Promotion of Science (JSPS) KAKENHI under Grant JP20KK0256. (Corresponding authors: Mitsuhiro Hayashibe; Xian Guo.) Wei Zhu, Dai Owaki, Kyo Kutsuzawa, and Mitsuhiro Hayashibe are with the Department of Robotics, Graduate School of Engineering, Tohoku University, Sendai 9800845, Japan (e-mail: hayashibe@tohoku.ac.jp). Xian Guo is with the College of Artificial Intelligence, Institute of Robotics and Automatic Information System, Nankai University, Tianjin 300350, China (e-mail: guoxian@nankai.edu.cn). Color versions of one or more figures in this article are available at https://doi.org/10.1109/TNNLS.2021.3112718. Digital Object Identifier 10.1109/TNNLS.2021.3112718 ",
+        "bbox": [
+            78,
+            758,
+            490,
+            915
+        ],
+        "page_idx": 0
+    },
+    {
+        "type": "discarded",
+        "text": "2162-237X $©$ 2021 IEEE. Personal use is permitted, but republication/redistribution requires IEEE permission. See https://www.ieee.org/publications/rights/index.html for more information. ",
+        "bbox": [
+            199,
+            924,
+            797,
+            946
+        ],
+        "page_idx": 0
+    },
+    {
+        "type": "discarded",
+        "text": "IEEE TRANSACTIONS ON NEURAL NETWORKS AND LEARNING SYSTEMS, VOL. 34, NO. 7, JULY 2023 ",
+        "bbox": [
+            372,
+            36,
+            919,
+            46
+        ],
+        "page_idx": 0
+    },
+    {
+        "type": "discarded",
+        "text": "Authorized licensed use limited to: TONGJI UNIVERSITY. Downloaded on April 15,2026 at 03:04:08 UTC from IEEE Xplore. Restrictions apply. ",
+        "bbox": [
+            129,
+            962,
+            861,
+            973
+        ],
+        "page_idx": 0
+    },
+    {
+        "type": "discarded",
+        "text": "3444 ",
+        "bbox": [
+            78,
+            36,
+            102,
+            45
+        ],
+        "page_idx": 0
+    },
+    {
+        "type": "table",
+        "img_path": "images/59f584db8d0ddcfc2af1f180d0181b77b43266814b5e3674e8893731548742fb.jpg",
+        "table_caption": [
+            "TABLE I OVERALL FRAMEWORK OF THE SURVEY "
+        ],
+        "table_footnote": [],
+        "table_body": "<table><tr><td rowspan=1 colspan=1></td><td rowspan=1 colspan=1>Sub-groups</td><td rowspan=1 colspan=1>Purposes/work ways</td><td rowspan=1 colspan=1>References</td></tr><tr><td rowspan=3 colspan=1>a</td><td rowspan=1 colspan=1>Customization of simulation engines</td><td rowspan=1 colspan=1>Specialize feed-forward simulation models</td><td rowspan=1 colspan=1>[17][24-25][27-29][32-33][92]</td></tr><tr><td rowspan=1 colspan=1>Model identification for system components</td><td rowspan=1 colspan=1>Ensure consistency to real robots</td><td rowspan=1 colspan=1>[24][32-36][99][106]</td></tr><tr><td rowspan=1 colspan=1>Domain randomization</td><td rowspan=1 colspan=1>Enhance adaptability of policies</td><td rowspan=1 colspan=1>[17][20][24][33-35][37-40][10][]</td></tr><tr><td rowspan=2 colspan=1>b</td><td rowspan=1 colspan=1>Models of state transition</td><td rowspan=1 colspan=1>Select good policies</td><td rowspan=1 colspan=1>[27][41-42][44-50][52-53]</td></tr><tr><td rowspan=1 colspan=1>Models of movement primitives</td><td rowspan=1 colspan=1>Simplify representation of actions</td><td rowspan=1 colspan=1>[25][56-80][89-90][96-97]</td></tr><tr><td rowspan=2 colspan=1>C</td><td rowspan=1 colspan=1>Hierarchical controllers</td><td rowspan=1 colspan=1>Dismantle complex motion tasks</td><td rowspan=1 colspan=1>[17][27][32-33][46][77-78][80-95][98][100][102]</td></tr><tr><td rowspan=1 colspan=1>Distributed controllers</td><td rowspan=1 colspan=1>Disassemble redundant robot structures</td><td rowspan=1 colspan=1>[61][76][87-88][96-98][3]</td></tr><tr><td rowspan=3 colspan=1>d</td><td rowspan=1 colspan=1>Teaching</td><td rowspan=1 colspan=1>Learn from manual and automatic controls</td><td rowspan=1 colspan=1>[17][37][42][67][69-72][99][102-108]</td></tr><tr><td rowspan=1 colspan=1>Curriculum</td><td rowspan=1 colspan=1>Progressively learn</td><td rowspan=1 colspan=1>[57][84][95][100][109-114]</td></tr><tr><td rowspan=1 colspan=1>Captured motions</td><td rowspan=1 colspan=1>Deeply copy</td><td rowspan=1 colspan=1>[97][101][115-117]</td></tr></table>",
+        "bbox": [
+            91,
+            109,
+            906,
+            301
+        ],
+        "page_idx": 1
+    },
+    {
+        "type": "text",
+        "text": "",
+        "bbox": [
+            78,
+            330,
+            490,
+            540
+        ],
+        "page_idx": 1
+    },
+    {
+        "type": "text",
+        "text": "According to the purposes and the working ways, we categorize these techniques into four groups: 1) use of accurate simulators; 2) use of kinematic and dynamic models; 3) use of hierarchical and distributed controllers; and 4) use of demonstrations. The first group of techniques aims at improving training environments, whereas the other three groups are mainly used to improve learning efficiency and reliability. In summary, the ultimate objective of these techniques is realizing the stable and reliable application of RL on real robots. Table I presents the overall framework of the survey. In addition, the advantages and disadvantages of these four groups of techniques are summarized as follows. ",
+        "bbox": [
+            78,
+            541,
+            490,
+            720
+        ],
+        "page_idx": 1
+    },
+    {
+        "type": "text",
+        "text": "1) The techniques in group 1) enable broader applications because various training environments can be easily built in simulation. Moreover, it is unnecessary to consider the risk of dangerous actions, and the exploration can thus become more thorough and comprehensive. However, the sim-to-real gap cannot be completely eliminated, which would still cause the failure of sim-to-real transfer. Moreover, the sampling efficiency cannot be significantly improved simply by improving the fidelity of simulation. ",
+        "bbox": [
+            93,
+            723,
+            490,
+            872
+        ],
+        "page_idx": 1
+    },
+    {
+        "type": "text",
+        "text": "2) Compared with the techniques used in group 1), the methods of using kinematic and dynamic models can tremendously enhance the sampling efficiency and the robustness of policies, however accompanying with the cost of deteriorating generality. When the task changes, a new model should be rebuilt and the model parameters need to be reupdated. In addition, such approaches are limited to simple tasks and the BIRs with low DoFs. For the BIRs with prohibitively complex structure doing complicated tasks, the model is generally difficult to be accurately represented. ",
+        "bbox": [
+            94,
+            875,
+            490,
+            934
+        ],
+        "page_idx": 1
+    },
+    {
+        "type": "text",
+        "text": "",
+        "bbox": [
+            547,
+            329,
+            919,
+            434
+        ],
+        "page_idx": 1
+    },
+    {
+        "type": "text",
+        "text": "3) As another RL framework with high learning efficiency, using hierarchical and distributed controllers can contribute to simplifying control issues and improving the stability and robustness of policies when combining with nonlearning controllers. Unfortunately, it is challenging to automatically and reasonably divide tasks as well as robot structures. Moreover, similar to the methods in group 2), the potentiality of exploration is exacerbated when using hierarchical and distributed controllers. ",
+        "bbox": [
+            524,
+            435,
+            919,
+            570
+        ],
+        "page_idx": 1
+    },
+    {
+        "type": "text",
+        "text": "4) As the most natural learning way, using demonstrations enables BIRs to behave more like humans and animals. Moreover, similar to the techniques used in groups 2) and 3), the approaches in group 4) can also significantly improve the learning efficiency and the transfer ability from simulation to real world. Nevertheless, the exploration ability is reduced because BIRs simply learn from the existing dataset. ",
+        "bbox": [
+            522,
+            571,
+            919,
+            690
+        ],
+        "page_idx": 1
+    },
+    {
+        "type": "text",
+        "text": "The rest of this article is organized as follows. Section II reviews the first group of techniques for using accurate simulators. The second group of techniques using kinematic and dynamic models is introduced in Section III. Section IV summarizes the third group of techniques using hierarchical and distributed controllers. Section V describes the last group of techniques of using demonstrations. Section VI concludes this article. ",
+        "bbox": [
+            508,
+            693,
+            919,
+            811
+        ],
+        "page_idx": 1
+    },
+    {
+        "type": "text",
+        "text": "II. USE OF ACCURATE SIMULATORS ",
+        "text_level": 1,
+        "bbox": [
+            586,
+            824,
+            839,
+            838
+        ],
+        "page_idx": 1
+    },
+    {
+        "type": "text",
+        "text": "In most cases, RL, particularly DRL, requires a large number of steps to iteratively optimize a policy—typically millions of steps for training popular DRL frameworks, such as DDPG [10] and TRPO [11]. Although the number of trials used to generate these steps can be reduced to thousands through experience replay [14], [15], it is prohibitively expensive to repeatedly execute these trials on real robots. Therefore, simulators play an irreplaceable role in the training of RL. Due to the parallel and powerful computations, large amounts of data can be easily and quickly generated. Moreover, some efficient RL frameworks, such as asynchronous advantage actor-critic (A3C) [16], can be realized to further accelerate the training. However, some almost unbridgeable discrepancies exist between virtual simulators and actual world, which greatly challenges the transferring of the controllers learned from simulators to real robots, especially to BIRs whose models are very complicated to be accurately built in simulators. Such discrepancies include dynamics differences between the simulation engines and real systems, robot properties such as size and mass distribution, actuator performance such as rotating precision and running delay, measuring errors, and all types of contact friction. To bridge this division as much as possible and to realize the practical applications of simulated policies, various state-of-the-art techniques have been added to RL. ",
+        "bbox": [
+            508,
+            844,
+            919,
+            934
+        ],
+        "page_idx": 1
+    },
+    {
+        "type": "discarded",
+        "text": "ZHU et al.: SURVEY OF SIM-TO-REAL TRANSFER TECHNIQUES APPLIED TO RL ",
+        "bbox": [
+            76,
+            36,
+            506,
+            46
+        ],
+        "page_idx": 1
+    },
+    {
+        "type": "discarded",
+        "text": "3445 ",
+        "bbox": [
+            895,
+            36,
+            919,
+            46
+        ],
+        "page_idx": 1
+    },
+    {
+        "type": "discarded",
+        "text": "Authorized licensed use limited to: TONGJI UNIVERSITY. Downloaded on April 15,2026 at 03:04:08 UTC from IEEE Xplore. Restrictions apply. ",
+        "bbox": [
+            132,
+            962,
+            861,
+            974
+        ],
+        "page_idx": 1
+    },
+    {
+        "type": "text",
+        "text": "",
+        "bbox": [
+            78,
+            71,
+            490,
+            356
+        ],
+        "page_idx": 2
+    },
+    {
+        "type": "text",
+        "text": "In this section, three methods of enhancing the accuracy of virtual simulators are summarized, namely, customization of simulation engines, identification of the models of system components, and domain randomization. The simulation engines are generally the dynamics that project the current actions to the next-time states while comprehensively taking the contact and collision models, noises, and disturbances into consideration. Differently, the models of system components are more specific, which varies with different BIRs. By collecting supervised data from physical BIRs and then using some methods of system identification such as artificial neural networks (ANNs) and least square method, the models of these robot components can be precisely identified and then be utilized in simulation with high accuracy. These two subgroups of techniques are mainly aimed at improving accuracy, and the method of domain randomization is, however, used for increasing uncertainties. By adding noises to the undeterminable elements, the learned policy can be more robust because it can tackle a broad scope of uncertainties. The primary purposes of these techniques are: 1) to self-design the iterative method for solving dynamics, so as to make the simulation engine more suitable for a particular robot; 2) to make the simulated system models consistent with the real ones; and 3) to improve the reliability of the learned policies. The three typical BIRs shown in Fig. 1 are the representative systems to be comprehensively analyzed. ",
+        "bbox": [
+            78,
+            361,
+            490,
+            750
+        ],
+        "page_idx": 2
+    },
+    {
+        "type": "text",
+        "text": "For quickly and clearly understanding the key difference in terms of functions between the techniques in this group and other three groups, we list two remarks as follows: ",
+        "bbox": [
+            78,
+            751,
+            488,
+            795
+        ],
+        "page_idx": 2
+    },
+    {
+        "type": "text",
+        "text": "Remark 1 (Learning Efficiency of RL Algorithms): Category 1) does not improve the learning efficiency of RL algorithms, while other three categories do. In other words, categories 2)–4) can reduce training steps for quick convergence. ",
+        "bbox": [
+            78,
+            796,
+            490,
+            856
+        ],
+        "page_idx": 2
+    },
+    {
+        "type": "text",
+        "text": "Remark 2 (Reward): The techniques in group 1) just help to supply accurate training environments with high fidelity for narrowing sim-to-real gap and cannot assist in increasing reward. In contrast, the techniques in other three groups can stably increase reward during training, that is, feasible policies can be obtained with high success rate when combining with fundamental RL frameworks. ",
+        "bbox": [
+            78,
+            857,
+            490,
+            931
+        ],
+        "page_idx": 2
+    },
+    {
+        "type": "image",
+        "img_path": "images/cc1cb01fb82639fd09d506e163b7b91a17c7f94bd047ceb4f5f19069bbbc5c3b.jpg",
+        "image_caption": [
+            "Fig. 1. Three typical BIRs with both simulated and real models. (a1) and (a2) Simulated and real models, respectively, of ATRIAS invented in CMU (IEEE image credit: [17]). (b1) and (b2) Models of ANYmal developed in ETH (IEEE image credit: [18] and [19]). (c1) and (c2) Models of a robot arm made by Fetch Robotics (IEEE image credit: [20]). "
+        ],
+        "image_footnote": [],
+        "bbox": [
+            553,
+            75,
+            872,
+            439
+        ],
+        "page_idx": 2
+    },
+    {
+        "type": "text",
+        "text": "",
+        "bbox": [
+            506,
+            526,
+            918,
+            554
+        ],
+        "page_idx": 2
+    },
+    {
+        "type": "text",
+        "text": "A. Customization of Simulation Engines ",
+        "text_level": 1,
+        "bbox": [
+            508,
+            568,
+            776,
+            582
+        ],
+        "page_idx": 2
+    },
+    {
+        "type": "text",
+        "text": "Physics-based simulation engines aid significantly in the massive training of RL, which is necessary to realize more animal- or human-like motions and achieve complex tasks. Some general simulation engines, such as Gazebo [21] and MuJoCo [22], supply common contact dynamics for all types of rigid robots; however, these iterative dynamic models may not be accurate for specialized systems because they are built based on common approximations and assumptions. Therefore, researchers have been attempting to build and improve the model of contact dynamics for self-developed systems. The use of customized and specialized simulation engines helps transfer the controllers learned in simulator to real robots. ",
+        "bbox": [
+            508,
+            587,
+            919,
+            766
+        ],
+        "page_idx": 2
+    },
+    {
+        "type": "text",
+        "text": "Hwangbo et al. [23] studied the contact dynamics and built a specific simulation engine for a quadrupedal robot, named ANYmal (Fig. 1). By directly utilizing the policies learned using this simulation engine, they achieved more dog-like and energy-efficient locomotion in real world using the TRPO framework [24]. For another type of hybrid quadrupedal robot equipped with passive wheels on its feet, a simulation engine that describes the complex dynamic model for the robot was constructed using MATLAB/Simulink [25]. The policy learned in the customized simulation engine was directly deployed on the physical robot. ",
+        "bbox": [
+            508,
+            767,
+            919,
+            931
+        ],
+        "page_idx": 2
+    },
+    {
+        "type": "discarded",
+        "text": "IEEE TRANSACTIONS ON NEURAL NETWORKS AND LEARNING SYSTEMS, VOL. 34, NO. 7, JULY 2023 ",
+        "bbox": [
+            374,
+            36,
+            919,
+            46
+        ],
+        "page_idx": 2
+    },
+    {
+        "type": "discarded",
+        "text": "3446 ",
+        "bbox": [
+            78,
+            36,
+            102,
+            45
+        ],
+        "page_idx": 2
+    },
+    {
+        "type": "discarded",
+        "text": "Authorized licensed use limited to: TONGJI UNIVERSITY. Downloaded on April 15,2026 at 03:04:08 UTC from IEEE Xplore. Restrictions apply. ",
+        "bbox": [
+            130,
+            962,
+            861,
+            974
+        ],
+        "page_idx": 2
+    },
+    {
+        "type": "text",
+        "text": "In addition to four-legged robots, Geyer et al. [26] built a high-fidelity simulation engine for a biped robot, named ATRIAS (Fig. 1). A nonlinear spring–damper model with stick-slip transitions was used to precisely represent the contact dynamics between the robot’s feet and the dissipative ground. Using such a customized simulation engine, part of policy networks updated with PPO in the virtual world was directly transferred to the real ATRIAS [17]. Another simulation engine, named Simspark, which is used to simulate a humanoid robot called NAO, assisted researchers in accomplishing various behaviors via RL, such as penalty kick [27], running fast [28], and dribbling a ball proficiently [29]. ",
+        "bbox": [
+            78,
+            71,
+            490,
+            251
+        ],
+        "page_idx": 3
+    },
+    {
+        "type": "text",
+        "text": "B. Identification of Models of System Components ",
+        "text_level": 1,
+        "bbox": [
+            78,
+            263,
+            416,
+            279
+        ],
+        "page_idx": 3
+    },
+    {
+        "type": "text",
+        "text": "The mechanisms of BIRs are generally complicated and complex frictional forces exist between BIRs and surroundings, which cannot be analytically modeled or precisely quantified. For example, it is difficult to easily represent the actuator model within BIRs accurately because the output torque or velocity may vary from the input command due to the response delay, joint damp, and so on [30], [31]. Fortunately, these complex models of system components can be represented through a series of static parameters that are optimized using numerical solutions such as least squares and maximum likelihood. In addition, some end-to-end methods, such as ANNs, are also widely utilized to represent the models of system components. By introducing such identified models from real world, the fidelity of the simulators can be considerably improved, which could in turn help to directly transfer the controllers learned in simulators to real systems. ",
+        "bbox": [
+            78,
+            284,
+            490,
+            537
+        ],
+        "page_idx": 3
+    },
+    {
+        "type": "text",
+        "text": "Considering the crucial role of the actuators in robotics, Hutter et al. [24], [32] modeled the actuators of ANYmal (Fig. 1). Supervised learning was used to identify the model of each actuator, which was represented by ANNs. Then, the trained ANNs via the data collecting from the physical ANYmal were directly used in the simulator. Benefiting from such an identified actuator model, some controllers, which were learned in the simulator via TRPO, were in turn directly applied to the real ANYmal, thereby achieving smooth and energy-saving motions, such as velocity tracking, high-speed locomotion, and recovery from arbitrary falling. The same identification method was used in their later work [33]. In addition to using ANNs to represent the motor model, [34] used a type of piecewise linear function to map the current to the torque, assuming that the actuator model is the dynamics of an ideal dc motor. In this way, the motor model in the simulation became close to that of a quadrupedal robot named Minitaur, which helped in transferring the gallop motion learned in the simulation with PPO to the real Minitaur. In [35], in addition to identifying the actuator model in terms of its proportional gain, force range, and magnitude of backlash in each direction, the joint properties were also identified, including damping, equilibrium position, static friction loss, stiffness, margin, and the minimum and maximum of the joint range. Due to these identified models of system components, the dexterous in-hand manipulation learned in the simulation using PPO was able to be directly deployed on the real robot hand. ",
+        "bbox": [
+            78,
+            541,
+            490,
+            945
+        ],
+        "page_idx": 3
+    },
+    {
+        "type": "text",
+        "text": "For the walking task of ANYmal and Minitaur, successful controllers are available to generate observation samples for system identification. However, directly identifying the components’ models for specific tasks is generally difficult because of the disability of the existing controllers to generate sufficiently stable locomotion for filling the dataset by operating physical robots. To alleviate the difficulty of generating effective datasets in order to accurately identify the system model, Yu et al. [36] first approximated the system parameters [e.g., friction and center of mass (CoM)] using the supervised data collected from two parts: 1) practical joint exercising without ground contact and 2) standing and falling with ground collision. The preidentified model parameters from real world are irrelevant to the locomotion task for a biped robot; thus, they cannot be directly used for locomotion learning in simulation. By combining other strategies such as domain randomization, the locomotion policies learned in simulation via PPO, such as walking forward, backward, and sideways, were successfully transferred to the real robot. ",
+        "bbox": [
+            508,
+            71,
+            919,
+            356
+        ],
+        "page_idx": 3
+    },
+    {
+        "type": "text",
+        "text": "C. Domain Randomization ",
+        "text_level": 1,
+        "bbox": [
+            509,
+            383,
+            686,
+            397
+        ],
+        "page_idx": 3
+    },
+    {
+        "type": "text",
+        "text": "Some components of systems cannot be modeled accurately due to a lack of observation samples, estimation errors, and so on. Although the computer-aided design (CAD) software can fittingly define some important properties of real BIRs, such as size, mass, and inertia, it is almost impossible for this software to accurately depict the actual values of BIRs’ specifications because of various uncertain errors during the production and manufacturing processes. Therefore, randomized models can be used instead of static and constant models. If the learned policies can address random uncertainties in the simulation, they can be deployed in real systems. ",
+        "bbox": [
+            508,
+            404,
+            919,
+            568
+        ],
+        "page_idx": 3
+    },
+    {
+        "type": "text",
+        "text": "In [24], 30 different simulated ANYmal models with randomly sampled CoM positions, masses of links, and joint positions were used to account for the original inaccurate CAD models, which aided in applying the controllers learned with TRPO from simulation to the real ANYmal. In addition to the robot properties listed in [24], more physical parameters were randomized in [34], including motor fiction and strength, control frequency, command latency, battery voltage, and contact friction. If a policy updated with PPO could address all these randomized system properties in simulators, it was then able to be transferred into real world. In [37], considering the discrepancies between the simulated and real sensors, the properties of the vision sensor were randomized for a robot arm performing the pushing and placing tasks in the simulation. Similarly, for the robot arm shown in Fig. 1, Gaussian noises were added to represent the system uncertainties [20], including the length of time step between actions and observation noise. First, a policy that could perform a manipulation task under a variety of system models was learned using DDPG in the simulation; then, the policy was directly deployed on the physical robot arm with a high success rate of manipulation. ",
+        "bbox": [
+            508,
+            571,
+            919,
+            900
+        ],
+        "page_idx": 3
+    },
+    {
+        "type": "text",
+        "text": "To further narrow the gap of the distribution of domain randomization between simulated and real environments, the method of domain adaptation is widely applied for sim-to-real transfer. The distribution of the uncertain parameters in simulation is defined as the source domain, whereas the distribution in real world is the target source. By collecting and leveraging the limited data from the target source, the distribution in the source domain can be more consistent with that in the target domain, which aids in sim-to-real transfer. For the manipulation tasks using robotic arms [38]–[40], the distribution discrepancies of the visual information from the camera between the simulated and the real environments were mitigated, thus achieving high success rate of manipulation in real world with the simulated policy. ",
+        "bbox": [
+            508,
+            901,
+            919,
+            945
+        ],
+        "page_idx": 3
+    },
+    {
+        "type": "discarded",
+        "text": "ZHU et al.: SURVEY OF SIM-TO-REAL TRANSFER TECHNIQUES APPLIED TO RL ",
+        "bbox": [
+            76,
+            36,
+            504,
+            46
+        ],
+        "page_idx": 3
+    },
+    {
+        "type": "discarded",
+        "text": "3447 ",
+        "bbox": [
+            895,
+            36,
+            919,
+            45
+        ],
+        "page_idx": 3
+    },
+    {
+        "type": "discarded",
+        "text": "Authorized licensed use limited to: TONGJI UNIVERSITY. Downloaded on April 15,2026 at 03:04:08 UTC from IEEE Xplore. Restrictions apply. ",
+        "bbox": [
+            130,
+            962,
+            861,
+            974
+        ],
+        "page_idx": 3
+    },
+    {
+        "type": "text",
+        "text": "",
+        "bbox": [
+            78,
+            71,
+            488,
+            236
+        ],
+        "page_idx": 4
+    },
+    {
+        "type": "text",
+        "text": "D. Section Conclusion ",
+        "text_level": 1,
+        "bbox": [
+            78,
+            257,
+            228,
+            271
+        ],
+        "page_idx": 4
+    },
+    {
+        "type": "text",
+        "text": "Simulators play an irreplaceable role on RL training for most of BIRs because a tremendous amount of data can be quickly gathered. However, it is challenging to transfer simulated policies to real physical BIRs because of sim-to-real discrepancies. In this section, we introduced three subgroups of methods to narrow the gap, which are customization of simulation engines, identification of the models of system components, and domain randomization. Although there are some successful sim-to-real applications, the scope is still limited to learn basic locomotion gaits for mobile legged robot, simple manipulation skills for fixed robotic arms, and so forth. Moreover, the sim-to-real difference cannot be completely eliminated, which would cause the failure of sim-toreal transfer. Therefore, in addition to the methods illustrated in this section, more other techniques need to be cooperatively applied to make simulators more accurate, so as to enable more complex applications in real world. ",
+        "bbox": [
+            78,
+            277,
+            490,
+            531
+        ],
+        "page_idx": 4
+    },
+    {
+        "type": "image",
+        "img_path": "images/dd5f6775f59d69bbc342b52c25c4feff1728f6617b59afe1b39a62ed92177ed7.jpg",
+        "image_caption": [
+            "Fig. 2. Two practical applications of using models of state transition. $\\textcircled{1}$ : learning to walk and track the desired speed (image credit: [41]). $\\textcircled{2}$ : reaching toward target point (arXiv image credit: [42]). "
+        ],
+        "image_footnote": [],
+        "bbox": [
+            539,
+            74,
+            885,
+            299
+        ],
+        "page_idx": 4
+    },
+    {
+        "type": "text",
+        "text": "Remark 2 (Relationship With RL Frameworks): Category 1) simply involves simulation environments, whereas category 2) comprehensively analyzes the relationship between the kinematic and dynamic models and the RL frameworks. In other words, category 1) is independent of RL frameworks. ",
+        "bbox": [
+            508,
+            366,
+            918,
+            440
+        ],
+        "page_idx": 4
+    },
+    {
+        "type": "text",
+        "text": "Remark 3 (Generality): Category 1) is nearly free from the model of the whole robot, so it can be applied for more BIRs with similar structures and more various scenarios. On the contrary, category 2) relies on robot models or the features of BIRs, which turns out to be more limited to specific tasks and skills. ",
+        "bbox": [
+            508,
+            441,
+            919,
+            530
+        ],
+        "page_idx": 4
+    },
+    {
+        "type": "text",
+        "text": "III. USE OF KINEMATIC AND DYNAMIC MODELS ",
+        "text_level": 1,
+        "bbox": [
+            112,
+            550,
+            455,
+            564
+        ],
+        "page_idx": 4
+    },
+    {
+        "type": "text",
+        "text": "The sampling space can be considerably reduced by using kinematic and dynamic models during RL training, which would notably improve the learning efficiency. In this section, two types of models are reviewed: models of state transition that can assist in selecting good samples for RL training and models of movement primitives that can decrease the number of to-be-updated parameters and avoid completely random actions. Different from the general dynamics used as simulation engines, the models of state transition in this section are utilized to estimate possible states after executing actions so as to build good datasets, thereby improving learning efficiency. For the models of movement primitives, they are applied to map the states, time, or specific tasks to the actions with special functions, such as sinusoid signals and piecewise linear models based on the distinctive motion features of animals or humans. Afterward, these two kinds of models are either preupdated and then keep constant during the RL training process or alternately updated with the policy. ",
+        "bbox": [
+            78,
+            570,
+            490,
+            840
+        ],
+        "page_idx": 4
+    },
+    {
+        "type": "text",
+        "text": "From a broad sense, this section involves some concepts overlapping with Section II in respect of simulation environments. To make the classification more clear, some remarks are list as follows. ",
+        "bbox": [
+            78,
+            842,
+            488,
+            900
+        ],
+        "page_idx": 4
+    },
+    {
+        "type": "text",
+        "text": "Remark 1 (Purpose): Category 1) focuses on improving the consistency between simulated and real environments, whereas category 2) aims at increasing the sampling efficiency of RL. ",
+        "bbox": [
+            78,
+            901,
+            488,
+            946
+        ],
+        "page_idx": 4
+    },
+    {
+        "type": "text",
+        "text": "A. Models of State Transition ",
+        "text_level": 1,
+        "bbox": [
+            508,
+            551,
+            705,
+            565
+        ],
+        "page_idx": 4
+    },
+    {
+        "type": "text",
+        "text": "The most notable merit of model-based RL is its high sampling efficiency. For BIRs performing specific tasks, various local models that represent the state transition of robots have been constructed. Unlike the global kinematics or dynamics that analytically represent the general transition from one state to the next for all types of tasks, the local models are mostly designed for specific tasks. These models can be used to easily and efficiently generate enormous amounts of good data for RL, thus improving the learning efficiency. In addition, the local models can be used as simulators to further avoid direct training on real systems and accelerate learning. Therefore, model-based RL is widely used for robot control and has made great advancements in practical applications, two of which are shown in Fig. 2. In this section, we mainly summarize the methods of building and updating local models and the functions they contain when executing RL algorithms on BIRs. ",
+        "bbox": [
+            508,
+            570,
+            919,
+            810
+        ],
+        "page_idx": 4
+    },
+    {
+        "type": "text",
+        "text": "1) Alternate Learning: Probabilistic inference for learning control (PILCO) is a broadly used model-based RL algorithm [43]. The local model is first represented as a Gaussian process (GP) with empirical or random initial means and covariances. Then, the optimizations of the GP parameters and policies are alternately executed. While optimizing the policy using RL, new state transition data are collected to further revise the GP parameters. Then, only those policies that would produce large rewards according to the revised local model are included in the training dataset to improve the sample efficiency. For performing the task of balancing an inverted pendulum on a humanoid upper body robot named Apollo, the proposed model-based RL required only seven iterations to achieve convergence of training [44]. Similarly, for a physical 4-DoF robot arm reaching toward a point, a GP was applied to represent the local model [45]. Fewer than ten iterations were required to achieve convergence of the RL training, due to the alternate learning approach. Following this work, the GP was then used to model a real hexapod robot performing the task of learning to track a path and simultaneously avoiding obstacles [46], [47]. ",
+        "bbox": [
+            508,
+            811,
+            919,
+            945
+        ],
+        "page_idx": 4
+    },
+    {
+        "type": "discarded",
+        "text": "IEEE TRANSACTIONS ON NEURAL NETWORKS AND LEARNING SYSTEMS, VOL. 34, NO. 7, JULY 2023 ",
+        "bbox": [
+            372,
+            36,
+            918,
+            46
+        ],
+        "page_idx": 4
+    },
+    {
+        "type": "discarded",
+        "text": "Authorized licensed use limited to: TONGJI UNIVERSITY. Downloaded on April 15,2026 at 03:04:08 UTC from IEEE Xplore. Restrictions apply. ",
+        "bbox": [
+            130,
+            962,
+            861,
+            974
+        ],
+        "page_idx": 4
+    },
+    {
+        "type": "discarded",
+        "text": "3448 ",
+        "bbox": [
+            78,
+            36,
+            102,
+            45
+        ],
+        "page_idx": 4
+    },
+    {
+        "type": "text",
+        "text": "",
+        "bbox": [
+            78,
+            71,
+            490,
+            251
+        ],
+        "page_idx": 5
+    },
+    {
+        "type": "text",
+        "text": "In addition to GP, ANNs are also widely used to represent local models. In [48], a Bayesian neural network (BNN) was adopted to represent the local dynamics of a six-legged underwater robot in a simulated environment. It required only 20 iterations to alternately update the BNN and the policy network to realize the task of swimming. Robotics at Google determined the local model of a quadrupedal robot for the walking task using ANNs [41]. In the meantime, the local model network and the walking policy network were alternately updated through RL (Fig. 2). In addition, ANNs were used to represent the local model of a robot arm rotating cubs using the input of raw vision information [49]. ",
+        "bbox": [
+            78,
+            253,
+            490,
+            433
+        ],
+        "page_idx": 5
+    },
+    {
+        "type": "text",
+        "text": "The above-mentioned tasks were performed either in simulators or real worlds. In fact, such an alternate optimization method can also be implemented on both simulated and physical robots alternately to reduce direct training on real systems, as well as to improve the accuracy of simulated local model using the supervised data collected from real world. In [50], for performing the task of manipulating a rod to hit via points, a sparse pseudo-input GP was used to represent the local model for a simulated humanoid robot with 51 DoFs. The local model was used to generate feasible policies in simulation, which were then deployed on the physical robot. At the same time, the samples collected from real world were in turn utilized to improve the simulated local model. Due to this simulated local model, the number of training trials executed on the physical robot was reduced to 30, whereas the comparison method without the simulated model required nearly 3000 trials. ",
+        "bbox": [
+            78,
+            434,
+            490,
+            689
+        ],
+        "page_idx": 5
+    },
+    {
+        "type": "text",
+        "text": "2) Individual Execution: In addition to alternately learning local model and policy, the local model can be individually constructed in advance and then utilized to efficiently generate samples for RL. For a humanoid robot named NAO that performs the task of penalty kick, Stone et al. [27] built a local model using a decision tree (DT), which considerably improved learning efficiency and task performance compared with those of pure model-free Q-learning. In addition to DT, GP is widely used to represent local models for specific tasks. For a 6-DoF robot arm performing point-reaching task, Stone et al. [42] used linear quadratic regulators (LQRs) to build a time-varying linear Gaussian model of dynamics from limited samples. Then, such a model was used to generate adequate demonstrations for generative adversarial imitation learning (GAIL) [51] on a real robot (Fig. 2). Next, the GAIL policy network was updated using PPO, and only 25 practical iterations were required to achieve point-reaching task. In addition, the LQR model was also used in previous similar tasks, such as playing hockey and plugging power using a physical PR2 robot [52]. Apart from Gaussian models, approximate deterministic linear models are also popular for guiding policy search. In [53], the linear local model was first fit using sampled trajectories, and then, the deterministic optimal policy was calculated based on the local model using iterative LQR [54]. For a simulated humanoid robot, the task of learning to walk required less than 30 iterations for such an RL framework with a local model to achieve fast training and large rewards, which made it feasible to train on physical robots. ",
+        "bbox": [
+            78,
+            690,
+            490,
+            945
+        ],
+        "page_idx": 5
+    },
+    {
+        "type": "image",
+        "img_path": "images/0403e85fcf76e061d9378a04ac62c9bcb401075bb23913cdaa5e5b52e530e04c.jpg",
+        "image_caption": [
+            "Fig. 3. Two practical examples of using models of movement primitives. $\\textcircled{1}$ : jumping across a rift (IEEE image credit: [56]). $\\textcircled{2}$ : swimming (IEEE image credit: [57]). "
+        ],
+        "image_footnote": [],
+        "bbox": [
+            540,
+            73,
+            883,
+            268
+        ],
+        "page_idx": 5
+    },
+    {
+        "type": "text",
+        "text": "",
+        "bbox": [
+            508,
+            348,
+            919,
+            527
+        ],
+        "page_idx": 5
+    },
+    {
+        "type": "text",
+        "text": "B. Models of Movement Primitives ",
+        "text_level": 1,
+        "bbox": [
+            508,
+            550,
+            740,
+            564
+        ],
+        "page_idx": 5
+    },
+    {
+        "type": "text",
+        "text": "Unlike the local models, which represent the state transition of robots, movement primitives, which are inspired by biological concepts [55], describe the biological movements using parameterized functions. By adjusting the parameters via RL, goal-targeted locomotion can be quickly and reliably achieved. In this section, we review two types of movement primitives—either nonperiodic or periodic—and also discuss the method of updating the parameters in movement primitives. Two representative examples are shown in Fig. 3. ",
+        "bbox": [
+            508,
+            569,
+            919,
+            704
+        ],
+        "page_idx": 5
+    },
+    {
+        "type": "text",
+        "text": "1) Nonperiodic Movement Primitives: In [58], the torque of each motor for a simulated quadrupedal robot was parameterized via dynamic movement primitives (DMPs) with tens of parameterized basis functions. The parameters were then optimized through policy improvement with path integrals (PI2), which are a type of broad RL with high efficiency. Subsequently, [56] verified the practical effects on a physical quadrupedal robot (Fig. 3). As a more concise representation of DMPs, the models of impedance control are also popular for describing nonperiodic movement primitives. In [59], [60], for controlling HRI systems, the joint actions of robot arms were parameterized via impedance control, and LQR was used to optimize the parameters. Fewer than ten iterations were required to achieve specific tasks, such as point-to-point motion [59] and trajectory following [60]. In addition to PI2 and LQR, Luo et al. [61] used the weighting exploration with the returns (PoWER) algorithm to obtain suitable parameters in DMPs for the task of pushing recovery on a simulated humanoid robot. ",
+        "bbox": [
+            508,
+            707,
+            919,
+            946
+        ],
+        "page_idx": 5
+    },
+    {
+        "type": "discarded",
+        "text": "ZHU et al.: SURVEY OF SIM-TO-REAL TRANSFER TECHNIQUES APPLIED TO RL ",
+        "bbox": [
+            76,
+            36,
+            504,
+            46
+        ],
+        "page_idx": 5
+    },
+    {
+        "type": "discarded",
+        "text": "Authorized licensed use limited to: TONGJI UNIVERSITY. Downloaded on April 15,2026 at 03:04:08 UTC from IEEE Xplore. Restrictions apply. ",
+        "bbox": [
+            130,
+            962,
+            861,
+            974
+        ],
+        "page_idx": 5
+    },
+    {
+        "type": "discarded",
+        "text": "3449 ",
+        "bbox": [
+            895,
+            36,
+            919,
+            45
+        ],
+        "page_idx": 5
+    },
+    {
+        "type": "text",
+        "text": "",
+        "bbox": [
+            78,
+            71,
+            488,
+            116
+        ],
+        "page_idx": 6
+    },
+    {
+        "type": "text",
+        "text": "DMPs, as well as the corresponding RL methods for optimizing parameters, have been broadly applied to various tasks on diversified robots, such as a humanoid robot with 34 DoFs opening a door [62], [63], robot arms reaching a point in both simulators and real-world scenarios [64], [65], a physical robot arm opening a door and picking up a pen by learning force control policies [66], a real PR2 dual-arm robot shooting pools and flipping a box [67], and a real robot arm with three fingers picking up and placing a bottle [68]. Chebotar et al. [52], Parisi et al. [69], Yahya et al. [70], and Chebotar [71] demonstrated similar tasks performed by real humanoid robots and robot arms. The aforementioned tasks are mostly performed in a specific and constant scenario. Therefore, if the environment changes, e.g., changing the initial position of bottle or door, the action parameters need to be reoptimized using non-MDP RL. In [72], to improve the generalization in the task of playing table tennis, a DMP-based method was used to parameterize the projection relationship from observations to actions. Therefore, the task was no longer limited to returning tennis ball with constant speed at the fixed position. ",
+        "bbox": [
+            78,
+            117,
+            490,
+            416
+        ],
+        "page_idx": 6
+    },
+    {
+        "type": "text",
+        "text": "2) Periodic Movement Primitives: While nonperiodic movement primitives are suitable for goal-targeted motions, the periodic movement primitives, also known as kinematic movement primitives (KMPs), are widely used for rhythmic movements. The central pattern generator (CPG), derived from biology, can abstractly describe the coupled and periodic relationships between the actuators of legged robots. Several coupled equations with particular parameters can periodically generate continuous trajectories for tens of actuators to achieve cyclic motions, which helps avoid complex dynamics analysis. However, selecting suitable CPG parameters is time-consuming and risky because of the probability of self-collision and increased workload of physical robots. Alternatively, non-MDP RL can be used to optimize the parameters with high efficiency. In [73], for the task of generating a target walking pattern on a simulated 10-DoF bipedal robot, a group of coupled sinusoids was defined by CPG, and their parameters were optimized using PI2-based RL with high training efficiency to generate actuator trajectories. ",
+        "bbox": [
+            78,
+            419,
+            490,
+            704
+        ],
+        "page_idx": 6
+    },
+    {
+        "type": "text",
+        "text": "In addition to CPG, many other periodic functions that indicate the cyclic locomotion of BIRs are available. For instance, a walking gait for a simulated 21-DoF biped robot was described by a sigmoid function in [74]. The sinusoidal function was also used to represent the cyclic locomotion for physical snake-like robots in [75], [76]. To achieve the target tasks, the parameters of these periodic functions were optimized using RL. For example, in [77], the periodic trotting gait was used to parameterize the joint action for the walking task of a simulated quadrupedal robot, and PI2 was applied to optimize the parameters to achieve more robust motions at different speeds. Merge et al. [57] parameterized the leg motions of a physical hexapod flipper-propelled robot (Fig. 3) with sine curve. Then, PILCO was used to map robot states to curve parameters to complete U-turn and corkscrew tasks at a fixed depth of underwater. Li et al. [78] parameterized each joint control with a sinusoidal curve for a physical 18-DoF hexapod robot named Daisy. Then, the parameters were optimized using SAC to achieve a library of KMPs, including turning left and right, moving forward, and standing still, which were further used to plan a trajectory to reach arbitrary goals. ",
+        "bbox": [
+            78,
+            707,
+            490,
+            945
+        ],
+        "page_idx": 6
+    },
+    {
+        "type": "text",
+        "text": "",
+        "bbox": [
+            508,
+            71,
+            919,
+            161
+        ],
+        "page_idx": 6
+    },
+    {
+        "type": "text",
+        "text": "In addition to sine curves, a type of piecewise function with linear sections was executed periodically to represent the cyclic motion of all joints for a hybrid quadrupedal robot equipped with passive wheels on its feet [25]. Then, the parameters of these linear sections were adjusted via RL to achieve smooth locomotion while consuming minimum energy. In [79], for the running of a simulated HalfCheetah, such a piecewise function, also called synergy structure, was extracted through principal component analysis (PCA) from the policy that was learned through SAC in advance. The extracted structure in turn verified that a cyclic and synergetic pattern truly exists for the motion of BIRs. In [80], PPO was first used to plan the trajectory of the feet of a simulated quadrupedal robot, and then, the minimum motion primitive was extracted via PCA from the entire learned trajectory, which was referred to as one KMP. Various KMPs can be used for generating different gaits, such as trot, walk, and gallop. ",
+        "bbox": [
+            508,
+            162,
+            919,
+            417
+        ],
+        "page_idx": 6
+    },
+    {
+        "type": "text",
+        "text": "C. Section Conclusion ",
+        "text_level": 1,
+        "bbox": [
+            508,
+            431,
+            656,
+            445
+        ],
+        "page_idx": 6
+    },
+    {
+        "type": "text",
+        "text": "In this section, we reviewed two kinds of models that can conduce to improving sampling efficiency, thereby enabling faster learning convergence. Unlike the general iterative dynamic models used for constructing simulation engines, the models of state transition are more specific because they rely on robot platforms as well as particular tasks. Even though using such models can contribute to high learning efficiency, it is still difficult to create a model of state transition, which can be applied for multiple tasks or more complex platforms and assignments. For the models of movement primitives, they seamlessly combine the motion features of animals and humans, which would be a potential research branch of RL for BIRs since BIRs can learn more natural locomotion from homologous objects. ",
+        "bbox": [
+            508,
+            450,
+            919,
+            661
+        ],
+        "page_idx": 6
+    },
+    {
+        "type": "text",
+        "text": "IV. USE OF HIERARCHICAL AND DISTRIBUTED CONTROLLERS ",
+        "text_level": 1,
+        "bbox": [
+            547,
+            671,
+            879,
+            700
+        ],
+        "page_idx": 6
+    },
+    {
+        "type": "text",
+        "text": "For high-DoF BIRs learning complex skills, the action and state spaces of RL can be reduced through hierarchical and distributed controllers, which can help accelerate RL training and improve the robustness of the learned policies. The hierarchical framework is mainly used to decompose complex tasks, whereas the distributed framework is mostly used for dismantling robots that have high DoFs. Both utilize the key idea of the divide and rule strategy to improve learning efficiency. On the one hand, all levels of the hierarchical framework are RL-based controllers and they are constructed either through the human cognition to the motions of animals and human themselves or a completely automatic policy that is learned via RL. On the other hand, some levels can be composed by traditional nonlearning controllers, such as zero moment point (ZMP), which can guarantee robustness and stability, thus aiding for sim-to-real transfer. Different from the hierarchical framework that is generally built according to tasks, the distributed structure is created by the fact that different parts of BIRs possess their own functions and characteristics. By separately and cooperatively controlling these parts with RL and nonlearning methods, the learning efficiency and robustness can be significantly improved. ",
+        "bbox": [
+            509,
+            707,
+            919,
+            945
+        ],
+        "page_idx": 6
+    },
+    {
+        "type": "discarded",
+        "text": "IEEE TRANSACTIONS ON NEURAL NETWORKS AND LEARNING SYSTEMS, VOL. 34, NO. 7, JULY 2023 ",
+        "bbox": [
+            372,
+            36,
+            919,
+            46
+        ],
+        "page_idx": 6
+    },
+    {
+        "type": "discarded",
+        "text": "Authorized licensed use limited to: TONGJI UNIVERSITY. Downloaded on April 15,2026 at 03:04:08 UTC from IEEE Xplore. Restrictions apply. ",
+        "bbox": [
+            130,
+            962,
+            861,
+            974
+        ],
+        "page_idx": 6
+    },
+    {
+        "type": "discarded",
+        "text": "3450 ",
+        "bbox": [
+            78,
+            36,
+            102,
+            46
+        ],
+        "page_idx": 6
+    },
+    {
+        "type": "text",
+        "text": "",
+        "bbox": [
+            78,
+            70,
+            488,
+            161
+        ],
+        "page_idx": 7
+    },
+    {
+        "type": "text",
+        "text": "Both the techniques in groups 2) and 3) can improve the learning efficiency of RL, but in different way, which is remarked as follows. ",
+        "bbox": [
+            78,
+            162,
+            488,
+            205
+        ],
+        "page_idx": 7
+    },
+    {
+        "type": "text",
+        "text": "Remark: In group 2), the agent can avoid bad samples since the model can predict possible reward, so the sampling efficiency is improved. However, in group 3), the agent does frequently visit bad samples, but it can still quickly learn a feasible policy because the complex task or the complicated robot mechanism is divided into more simple units. In this case, the agent needs less time when dealing with relatively easy scenarios. ",
+        "bbox": [
+            78,
+            208,
+            490,
+            327
+        ],
+        "page_idx": 7
+    },
+    {
+        "type": "text",
+        "text": "A. Use of Hierarchical Controllers ",
+        "text_level": 1,
+        "bbox": [
+            80,
+            353,
+            310,
+            366
+        ],
+        "page_idx": 7
+    },
+    {
+        "type": "text",
+        "text": "Complex tasks that are difficult to achieve with only a single-layer RL framework can be divided into multiple simple subtasks. Then, multilayer RL frameworks cooperate to finish all subtasks. In addition, the upper controllers, such as those used to plan the CoM position or feet-end trajectory, can be learned using RL, whereas the lower nonlearning controllers are used to convert simplified policies into more complex commands, such as the position sequences of all joint motors. By combining RL frameworks and the existing nonlearning controllers, the learning efficiency of RL can be considerably improved because RL algorithms are only used to obtain highlevel policies that generally contain simple state and action spaces. In addition, such a combination can aid in transferring the policies learned in the simulation to the real world for two main reasons: the high-level RL methods simply utilize simple kinematics as a simulation engine rather than complex dynamics in some cases and the low-level nonlearning controllers are robust to uncertainties. Due to these merits, hierarchical RL frameworks are widely used for controlling BIRs. Fig. 4 shows two examples with hierarchical controllers. In this section, we mainly focus on three issues: how the problems are layered, what the high-level RL algorithms and the low-level controllers do in specific tasks, and when the hierarchical controllers are executed. ",
+        "bbox": [
+            78,
+            375,
+            490,
+            733
+        ],
+        "page_idx": 7
+    },
+    {
+        "type": "text",
+        "text": "1) Pure RL-Based Controllers: In [32], the recovery task on a simulated ANYmal was divided into three subtasks: self-righting, standing up, and locomotion. Furthermore, three neural network policies were used to represent these three behaviors, and another policy was used to select the corresponding behavior according to the ANYmal’s states. Next, TRPO was applied to update these four policy networks. In addition to complex tasks such as recovery in [32], longrange goals can also be divided into several short-range subgoals. In [83], for the step-climbing task of a physical humanoid robot, several middle positions of the foot were initially generated in a spline path. Then, hierarchical Q-learning was used to learn successive policies to make the foot reach or get closer to these middle positions in sequence. ",
+        "bbox": [
+            78,
+            736,
+            488,
+            945
+        ],
+        "page_idx": 7
+    },
+    {
+        "type": "text",
+        "text": "Navigation is one of the most popular tasks for which hierarchical RL frameworks are suitable. For an ant robot performing a complicated navigation task in a simulated cliff environment [84], the high-level task was to reach the goal position without falling, for which multiple sequential subtasks were sketched. Each subtask had its own policy network, and the parameters of all networks were optimized with one reward valued according to the falling and the distance to the ultimate goal position. Inspired by the division of labor in neurobiological motor control, Silver et al. [85] utilized a low-level policy with high frequency to generate motor primitives and a high-level policy with low frequency to modulate the motor control. From the simulated analysis, this hierarchical framework succeeded in achieving the targetseeking task, whereas the direct flat RL failed. ",
+        "bbox": [
+            508,
+            71,
+            919,
+            296
+        ],
+        "page_idx": 7
+    },
+    {
+        "type": "text",
+        "text": "The standard of how to layer the task is mostly based on human experience in known environments. However, for a complex task, manually defining layers or subtasks is typically arduous work and may not bring about an optimal hierarchical structure. Florensa et al. [86] proposed an automatic method to select subtasks without requiring any prior knowledge of the environment. For the navigation task of a simulated ant robot in an unknown maze, the ultimate goal was to reach the target position, which was divided into multiple subgoals whose target positions were learned through a generative adversarial network. In [81], using the control framework shown in Fig. 4, the low-level policy was to map the hyperparameter output from the high-level policy and other variables, to all joint commands of the Minitaur. In addition to the hyperparameter, the high-level policy output a duration, determining the period for which the low-level policy was implemented consistently. ",
+        "bbox": [
+            508,
+            299,
+            919,
+            553
+        ],
+        "page_idx": 7
+    },
+    {
+        "type": "text",
+        "text": "2) With Layer of Nonlearning Controllers: Directly learning the policies on the motor level is generally time-consuming and prohibitively dangerous for physical BIRs because of the complex action and state spaces. Therefore, most RL frameworks avoid directly obtaining joint commands but choose simple actions. For target high-level motions such as walking speed, many existing methods can robustly and quickly generate low-level command sequences for all joint motors. Some low-level tasks of BIRs, such as walking forward, walking sideways, and turning, have been accurately and robustly achieved by existing nonlearning controllers that can generate motor-level commands. Therefore, RL can be used only to achieve abstract upper level tasks such as planning CoM or foot trajectories. For legged robots, one of the most commonly used low-level controllers is based on the ZMP. In [82], using the control framework shown in Fig. 4, the upper level RL was only used to optimize the CoM trajectory for minimizing the walking energy, whereas ZMP was used to generate joint commands for a physical bipedal robot according to the optimized trajectory. Lee et al. [87], [88] used RL to learn an upper push-recovery controller with simplified actions while utilizing a ZMP-based controller to generate joint trajectories for corresponding actions for a real humanoid robot named DARwin-OP. In [17], the upper learning framework was used to optimize the CoM trajectory of a simulated biped robot, whereas the lower learning framework was an inverse dynamics used to calculate the joint angles according to the position of the current CoM. ",
+        "bbox": [
+            508,
+            556,
+            919,
+            944
+        ],
+        "page_idx": 7
+    },
+    {
+        "type": "discarded",
+        "text": "ZHU et al.: SURVEY OF SIM-TO-REAL TRANSFER TECHNIQUES APPLIED TO RL ",
+        "bbox": [
+            76,
+            36,
+            504,
+            46
+        ],
+        "page_idx": 7
+    },
+    {
+        "type": "discarded",
+        "text": "3451 ",
+        "bbox": [
+            895,
+            37,
+            918,
+            45
+        ],
+        "page_idx": 7
+    },
+    {
+        "type": "discarded",
+        "text": "Authorized licensed use limited to: TONGJI UNIVERSITY. Downloaded on April 15,2026 at 03:04:08 UTC from IEEE Xplore. Restrictions apply. ",
+        "bbox": [
+            129,
+            962,
+            861,
+            974
+        ],
+        "page_idx": 7
+    },
+    {
+        "type": "image",
+        "img_path": "images/9946cd72fb17e522d7472690630c13ea3d5ae7f0afa759826602b2754079b87d.jpg",
+        "image_caption": [
+            "Fig. 4. Two practical examples of using hierarchical controllers. (a) Path tracking (arXiv image credit: [81]). (b) Walking with minimal energy (IEEE image credit: [82]). "
+        ],
+        "image_footnote": [],
+        "bbox": [
+            156,
+            71,
+            839,
+            622
+        ],
+        "page_idx": 8
+    },
+    {
+        "type": "text",
+        "text": "",
+        "bbox": [
+            76,
+            672,
+            488,
+            700
+        ],
+        "page_idx": 8
+    },
+    {
+        "type": "text",
+        "text": "In addition to planning the position of CoM, high-level RL can also optimize the trajectories of the robot feet. In [89], RL was used to obtain a high-level trajectory generator for the feet of a simulated quadrupedal robot. According to the trajectory, an existing low-level inverse kinematics solver was then applied to calculate all joint angles to acquire trotting gait. A similar hierarchical framework was used in [80], [90]. In addition to simulated tests and validations, this type of hierarchical control can help transfer the policy learned in the simulation to real systems. For example, in [91], the upper RL framework was used to learn the positions of all footprints, aiming to traverse a complex environment containing random obstacles, and the lower neural network was applied to map the positions of the footprints to the angles of all the motors. In [33], this type of hierarchical framework achieved adaptation to more complex environments, such as mud and snow. ",
+        "bbox": [
+            78,
+            704,
+            490,
+            926
+        ],
+        "page_idx": 8
+    },
+    {
+        "type": "text",
+        "text": "",
+        "bbox": [
+            506,
+            672,
+            919,
+            700
+        ],
+        "page_idx": 8
+    },
+    {
+        "type": "text",
+        "text": "Besides generating the positions of the CoM of the whole body as well as the trajectories of the foot part, RL can also be used to determine the velocity of the robot that is regarded as a particle. In [92], for the vision navigation task of NAO, the action space of the policy was composed of the translation and rotation velocities on the 2-D plane, and the policy network was updated through DDPG. Furthermore, high-level velocity commands were mapped to joint motions via the low-level controllers embedded in the NAO, such as the ZMP-based strategy and inverse kinematics. Similar to the navigation task but on a simulated hexapod robot, Choset et al. [93] divided the task into two subtasks. The lower level subtask was to find a suitable gait rather than motor commands according to the local environment. The upper level subtask was to obtain an optimal sequence of these gaits to navigate as far as possible with respect to the global scenario. ",
+        "bbox": [
+            508,
+            704,
+            919,
+            926
+        ],
+        "page_idx": 8
+    },
+    {
+        "type": "discarded",
+        "text": "IEEE TRANSACTIONS ON NEURAL NETWORKS AND LEARNING SYSTEMS, VOL. 34, NO. 7, JULY 2023 ",
+        "bbox": [
+            374,
+            36,
+            919,
+            46
+        ],
+        "page_idx": 8
+    },
+    {
+        "type": "discarded",
+        "text": "3452 ",
+        "bbox": [
+            78,
+            36,
+            102,
+            46
+        ],
+        "page_idx": 8
+    },
+    {
+        "type": "discarded",
+        "text": "Authorized licensed use limited to: TONGJI UNIVERSITY. Downloaded on April 15,2026 at 03:04:08 UTC from IEEE Xplore. Restrictions apply. ",
+        "bbox": [
+            132,
+            962,
+            861,
+            974
+        ],
+        "page_idx": 8
+    },
+    {
+        "type": "image",
+        "img_path": "images/ae36cb0d7ed6ccfe11fda5d39f6314f983df19ad337c29ba5e04fc70861a954f.jpg",
+        "image_caption": [
+            "Fig. 5. Three practical applications of distributed controllers. (a1) Framework of a distributed controller. (a2) Traversing through an unstructured terrain. (a3) Maintaining a stabilized body pose (IEEE image credit for (a1)–(a3): [76]). (b) Push recovery (IEEE image credit: [61]). "
+        ],
+        "image_footnote": [],
+        "bbox": [
+            150,
+            75,
+            846,
+            433
+        ],
+        "page_idx": 9
+    },
+    {
+        "type": "text",
+        "text": "",
+        "bbox": [
+            76,
+            502,
+            488,
+            530
+        ],
+        "page_idx": 9
+    },
+    {
+        "type": "text",
+        "text": "B. Use of Distributed Controllers ",
+        "text_level": 1,
+        "bbox": [
+            80,
+            542,
+            302,
+            556
+        ],
+        "page_idx": 9
+    },
+    {
+        "type": "text",
+        "text": "Similar to the hierarchical controllers with the key idea of divide and rule strategy, distributed controllers are also used to solve complex control problems. Distributed controllers are typically used for robots themselves, whereas hierarchical controllers are primarily for tasks that involve robots and tobe-achieved goals. Considering biological features, the body of BIRs can be divided into multiple control groups, each of which consists of several motor motions. Furthermore, each group contains its own controller, which is learned through distributed RL frameworks. In this way, the action space is significantly reduced, and the learning efficiency is thus improved greatly. Fig. 5 shows three practical applications of distributed controllers. ",
+        "bbox": [
+            78,
+            563,
+            490,
+            756
+        ],
+        "page_idx": 9
+    },
+    {
+        "type": "text",
+        "text": "1) Symmetry: For the crawling task of a physical 18-DoF spider robot [94], the action space was simplified based on the symmetry feature of joint motion, thereby improving the learning efficiency of RL. In [94], only 14 joints were set as control variables, and the other four joints were fixed to the neutral angle because they played only a small role in the task. In addition, considering the motion symmetry, the movable joints were allocated to five groups, each of which consisted of several coupled joints. Therefore, the original 18-D action space was reduced to a 5-D one according to the biologic motion feature, which considerably accelerated the training on the physical spider robot. In [76], the grouping method was also used for a snake-like robot and a hexapod robot because of the high symmetry; the framework of the distributed controllers and their applications are shown in Fig. 5. In [95], apart from the states of one particular leg of a hexapod robot, the information about its two neighboring legs was also set as the input of the policy network, so as to indicate the relationships between different limbs. In [96], a symmetric gait, which imitates the crawling motion of a natural caterpillar with tens of pro-legs, was employed, and the parameters were optimized via particle swarm optimization, a broad RL framework. ",
+        "bbox": [
+            78,
+            758,
+            490,
+            938
+        ],
+        "page_idx": 9
+    },
+    {
+        "type": "text",
+        "text": "",
+        "bbox": [
+            508,
+            502,
+            919,
+            666
+        ],
+        "page_idx": 9
+    },
+    {
+        "type": "text",
+        "text": "2) Functionality: Different parts of a BIR’s body perform distinct functions, which can be set as the basis of distribution. In [97], because the motion of the upper body of a humanoid robot did not cause the feet to move when the robot remained stable, two different controllers were simultaneously used for the motions of the upper body and the two legs. For the walking task, the controller of the upper body was obtained from imitation RL, whereas the other was designed based on ZMP. Considering that different parts perform distinct functions, three bioinspired recovery strategies were used for a humanoid robot named PKU-HR5 (Fig. 5) when it was pushed [61]. Each strategy corresponded to its own controller, which was learned using PoWER. The same recovery strategies were adopted in [98]; in a different way, they were defined by three deterministic low-level controllers, which were selected by a DQN-based high-level policy. In addition to push recovery, BIRs can also learn damage recovery. In [96], for a quadruped robot breaking its legs, a periodic gait imitating the behavior of a mudskipper was adopted and optimized via RL, in which each leg was regarded as an independent control group. ",
+        "bbox": [
+            508,
+            667,
+            919,
+            938
+        ],
+        "page_idx": 9
+    },
+    {
+        "type": "discarded",
+        "text": "ZHU et al.: SURVEY OF SIM-TO-REAL TRANSFER TECHNIQUES APPLIED TO RL ",
+        "bbox": [
+            76,
+            36,
+            504,
+            46
+        ],
+        "page_idx": 9
+    },
+    {
+        "type": "discarded",
+        "text": "Authorized licensed use limited to: TONGJI UNIVERSITY. Downloaded on April 15,2026 at 03:04:08 UTC from IEEE Xplore. Restrictions apply. ",
+        "bbox": [
+            132,
+            962,
+            861,
+            974
+        ],
+        "page_idx": 9
+    },
+    {
+        "type": "discarded",
+        "text": "3453 ",
+        "bbox": [
+            895,
+            36,
+            919,
+            46
+        ],
+        "page_idx": 9
+    },
+    {
+        "type": "text",
+        "text": "",
+        "bbox": [
+            78,
+            71,
+            488,
+            101
+        ],
+        "page_idx": 10
+    },
+    {
+        "type": "text",
+        "text": "C. Section Conclusion ",
+        "text_level": 1,
+        "bbox": [
+            78,
+            123,
+            228,
+            137
+        ],
+        "page_idx": 10
+    },
+    {
+        "type": "text",
+        "text": "Using hierarchical and distributed controllers can greatly expand the application of RL for BIRs and improve the robustness and stability of policies when combining nonlearning controllers. Since the traditional methods have the advantage of robustness, it would bring about more reliable applications when seamlessly fusing them and RL frameworks. Unfortunately, it is still difficult to automatically and reasonably divide tasks and dismantle BIRs’ bodies, that is, human cognition cannot be deprived. For more intelligent performance, some adaptive division methods are required in future studies. ",
+        "bbox": [
+            78,
+            142,
+            490,
+            291
+        ],
+        "page_idx": 10
+    },
+    {
+        "type": "text",
+        "text": "V. USE OF DEMONSTRATIONS ",
+        "text_level": 1,
+        "bbox": [
+            179,
+            313,
+            390,
+            325
+        ],
+        "page_idx": 10
+    },
+    {
+        "type": "text",
+        "text": "If learning is performed from initial policies that can achieve basic motions or simple tasks, RL can then obtain new policies or adapt to new scenarios very quickly in most cases. Therefore, researchers are constantly attempting to improve the learning efficiency of RL by supplying good demonstrations as the basis for further learning and optimization. In this section, three types of demonstration sources are reviewed: teaching from manual or automatic controls, curriculum whose difficulty increases progressively, and captured motions from humans, animals, and so on. Fig. 6 shows three examples corresponding to these three demonstration sources. ",
+        "bbox": [
+            78,
+            333,
+            490,
+            497
+        ],
+        "page_idx": 10
+    },
+    {
+        "type": "text",
+        "text": "In respect of the teaching demonstrations from manual or automatic controls, they are produced either by human cognition and instruction or traditional nonlearning controllers. These demonstrations are generally suboptimal, and the RL is therefore applied to further improve the optimality. Differently, the process of collecting demonstrations from curriculum is similar to the way humans and animals learn new skills. At the very beginning, humans and animals learn very basic skills such as crawling and then progress to walk and run. Similarly, BIRs can also achieve complex locomotions and complicated tasks by progressive learning. Another intuitive demonstrations can be directly captured from humans and animals. By observing and gathering motion data from them, the demonstrations are then generated by mapping these motions to the sequential joint commands of BIRs. Please note that we only summarize how to generate and process demonstrations but do not focus on the algorithms of how to learn from demonstrations. ",
+        "bbox": [
+            78,
+            500,
+            490,
+            753
+        ],
+        "page_idx": 10
+    },
+    {
+        "type": "text",
+        "text": "A. Learning From Teaching ",
+        "text_level": 1,
+        "bbox": [
+            78,
+            776,
+            264,
+            791
+        ],
+        "page_idx": 10
+    },
+    {
+        "type": "text",
+        "text": "In [102], for the tasks of docking at a charging station and forward movements to prepare for grasping, the humanoid robot NAO was first handled by humans to roughly complete these two tasks separately. Then, the manually produced demonstrations were used as the initial policy for RL, which significantly helped in avoiding random explorations that involve high costs. In addition to the whole robot body, demonstrations can also be generated for individual components, such as arms and hands. Todorov et al. [103] utilized virtual reality to collect a small number of human demonstrations for performing the task of relocating objects using a simulated hand. In addition to simulators, imitation learning can significantly improve training efficiency in real environments. In [104], the training time for the task of rotating a valve using a physical hand with nine DoFs was only $^ \\textrm { \\scriptsize 4 b }$ upon using 20 demonstrations from human teaching, whereas that without any teaching was $^ { 7 \\mathrm { ~ h ~ } }$ . ",
+        "bbox": [
+            80,
+            796,
+            490,
+            945
+        ],
+        "page_idx": 10
+    },
+    {
+        "type": "image",
+        "img_path": "images/1fa56e0cf6198cbb286c1dcbada7d6e806135e54d405317935bf433045a41802.jpg",
+        "image_caption": [
+            "Fig. 6. Three practical examples of demonstration sources. $\\textcircled{1}$ : learning to walk stably from teaching (IEEE image credit: [99]). $\\textcircled{2}$ : learning to adapt to different terrains (IEEE image credit: [100]). $\\textcircled{3}$ : learning to imitate the walking motion of a dog (arXiv image credit: [101]). "
+        ],
+        "image_footnote": [],
+        "bbox": [
+            542,
+            73,
+            883,
+            583
+        ],
+        "page_idx": 10
+    },
+    {
+        "type": "text",
+        "text": "",
+        "bbox": [
+            508,
+            675,
+            919,
+            780
+        ],
+        "page_idx": 10
+    },
+    {
+        "type": "text",
+        "text": "In addition to producing demonstrations manually, the existing autonomous controllers can also be used to quickly generate stable teaching behaviors. In [99], for a simulated bipedal robot named Cassie (Fig. 6) to learn a more stable walking gait, the authors utilized an existing closed-loop controller to generate a reference motion. By further optimizing the motion with PPO, Cassie required fewer than 100 iterations to learn stable locomotion with different speeds even on tough terrains and even when perturbed by random forces. In the following works [105], [106], the policy learned in the simulation was successfully deployed on the physical Cassie (Fig. 6). ",
+        "bbox": [
+            508,
+            781,
+            919,
+            945
+        ],
+        "page_idx": 10
+    },
+    {
+        "type": "discarded",
+        "text": "IEEE TRANSACTIONS ON NEURAL NETWORKS AND LEARNING SYSTEMS, VOL. 34, NO. 7, JULY 2023 ",
+        "bbox": [
+            372,
+            36,
+            919,
+            46
+        ],
+        "page_idx": 10
+    },
+    {
+        "type": "discarded",
+        "text": "Authorized licensed use limited to: TONGJI UNIVERSITY. Downloaded on April 15,2026 at 03:04:08 UTC from IEEE Xplore. Restrictions apply. ",
+        "bbox": [
+            130,
+            962,
+            859,
+            974
+        ],
+        "page_idx": 10
+    },
+    {
+        "type": "discarded",
+        "text": "3454 ",
+        "bbox": [
+            78,
+            36,
+            102,
+            45
+        ],
+        "page_idx": 10
+    },
+    {
+        "type": "text",
+        "text": "As a method of imitating demonstrations from experts, GAIL [51] is active and popular for various tasks, such as generating actions for HalfCheetah, Ant, Swimmer, and Humanoid in simulation [51] and manipulation with physical robotic arms [107]. Moreover, GAIL cannot only utilize the data from teaching but also is able to produce actors by imitating captured motions that are introduced in Section V-C [108]. ",
+        "bbox": [
+            78,
+            71,
+            490,
+            176
+        ],
+        "page_idx": 11
+    },
+    {
+        "type": "text",
+        "text": "B. Learning From Curriculum ",
+        "text_level": 1,
+        "bbox": [
+            78,
+            195,
+            281,
+            210
+        ],
+        "page_idx": 11
+    },
+    {
+        "type": "text",
+        "text": "The difficulty of learning can be progressively increased until the ultimate goal is achieved, which is called curriculum learning. In the learning process of humans, the first is basic knowledge that can be obtained without much difficulty; then, the deeper and more recondite knowledge is learned based on the fundamental knowledge. Similarly, in [109], for the hand of a humanoid robot named NAO to perform the task of hitting a ball as far as possible at a given orientation, a source task was first achieved using Sarsa (λ). The source task was adequately simple for direct training on the NAO with a small number of iterations; then, the learned controller was transferred to the target task. In [100], for a six-legged robot navigating in a simulated environment with eight cylinders and three fences (Fig. 6), the learning process began in a simple scenario with only two cylinders and one fence as the obstacles. After obtaining a feasible policy, the complexity of the environment was increased, i.e., more obstacles were added randomly. Similar curriculum learning was used in [95], where the basic forward walking policy of a physical ant robot was set as the curriculum for other motions, such as turning and moving straight. ",
+        "bbox": [
+            78,
+            215,
+            490,
+            530
+        ],
+        "page_idx": 11
+    },
+    {
+        "type": "text",
+        "text": "In addition to gradually increasing the difficulty of tasks and skills, the curriculum learning can be extended to obtain new skills by utilizing the samples already collected from previously learned skills, which is called offline RL recently [110], [111]. The data used to update the old policy, which can be regarded as the curriculum, are replayed to learn new skills. In this way, the utilization of data can be tremendously enhanced, which can avoid repeated operation on real BIRs when learning new skills. For robotic arms grasping objects with visual sensors, a large scale of grasping data was previously collected as offline dataset, which was then reutilized to learn various similar grasping skills in [112]. Similar offline RL were proposed for robotic manipulation skills [113], interaction [114], and so forth. ",
+        "bbox": [
+            78,
+            534,
+            490,
+            741
+        ],
+        "page_idx": 11
+    },
+    {
+        "type": "text",
+        "text": "C. Learning From Captured Motions ",
+        "text_level": 1,
+        "bbox": [
+            80,
+            762,
+            325,
+            776
+        ],
+        "page_idx": 11
+    },
+    {
+        "type": "text",
+        "text": "A notable characteristic of BIRs is that they can locomote similar to animals and humans—BIRs imitate the motions of animals and humans by capturing them as templates. However, direct imitation is difficult because of the differences in the kinematics and dynamics between natural beings and BIRs. Therefore, the original demonstrations should be further processed to make them suitable for imitation learning. In [97], the walking motions of a human subject were first captured using an RGB-D camera. Next, the joint motors were represented based on DMP, and the initial parameters were obtained according to the captured motions. Through PI2-based RL, the walking policy was further improved with only tens of trials on the real robot. Hwang et al. [115] discretized the gait pattern of human walking to 56 poses and set them as the initial demonstrations for a simulated humanoid robot. Between the poses, RL was used to learn smoother and more stable intermediate policies. In their subsequent work [116], a similar motion capture method was used to obtain key human postures as knots to reconstruct motion demonstrations for NAO; in addition, Q-learning was used to further maintain balance during the imitation. Furthermore, the motions of animals can also be captured. Peng et al. [101] used the recorded motions from a dog as the reference for imitation learning. The process of imitation learning is shown in Fig. 6. ",
+        "bbox": [
+            78,
+            781,
+            490,
+            945
+        ],
+        "page_idx": 11
+    },
+    {
+        "type": "text",
+        "text": "",
+        "bbox": [
+            508,
+            71,
+            919,
+            266
+        ],
+        "page_idx": 11
+    },
+    {
+        "type": "text",
+        "text": "Furthermore, the demonstrations can be captured from physical simulations. Although they are inferior, they could be set as initial seeds for training on real BIRs, which can help avoid purely random exploration at the beginning, thus improving the learning efficiency and protecting the robots themselves from self-collision and frequent falling. Meger et al. [57] implemented a well-trained policy in a simulated environment first and then transferred the policy to a real robot as an initial seed. This type of transfer learning from simulations to the real world is widely used for BIRs. Hwang et al. [115], [116] first achieved a fast and stable walking motion of a humanoid robot through simulation and then deployed the learning results on the physical robot for further improvement using Q-learning, which greatly reduced the number of training trials in the real world. In addition, kinematic simulations can also supply sufficient and more complicated demonstrations that appear similar to special effects used in movies. Peng et al. [117] first captured various difficult motion slips of multiple characters, including a human, Atlas robot, bipedal dinosaur, and dragon, in a kinematic simulation. Then, by imitating the kinematic motions on a physical simulator using DRL, the replicated motions were quickly and accurately achieved. Kinematic simulations can more easily obtain challenging and diversified motions than physical simulations, partly because they require less computational resources and constraints. Similar to that in [115], [116], the motions achieved in the physical simulator could be further initialized as demonstrations for real robots. ",
+        "bbox": [
+            508,
+            270,
+            919,
+            672
+        ],
+        "page_idx": 11
+    },
+    {
+        "type": "text",
+        "text": "D. Section Conclusion ",
+        "text_level": 1,
+        "bbox": [
+            508,
+            688,
+            658,
+            702
+        ],
+        "page_idx": 11
+    },
+    {
+        "type": "text",
+        "text": "Learning from demonstrations is a natural way of obtaining new skills for animals and humans. In this section, we categorized three learning resources, teaching, curriculum, and captured motions. Even though such learning method can acquire skills with high efficiency and robustness, the exploration ability is terribly weakened on the downside. Therefore, it is necessary to simultaneously replicate demonstrations and explore more possibilities. In this way, BIRs will gather a large scope of knowledge, thus to be applied for various scenarios. ",
+        "bbox": [
+            508,
+            708,
+            919,
+            842
+        ],
+        "page_idx": 11
+    },
+    {
+        "type": "text",
+        "text": "VI. DISCUSSION ",
+        "text_level": 1,
+        "bbox": [
+            655,
+            853,
+            772,
+            866
+        ],
+        "page_idx": 11
+    },
+    {
+        "type": "text",
+        "text": "We reviewed four groups of techniques added to RL frameworks, aiming at practical implementations of real BIRs. The corresponding advantages and disadvantages, representative robot platforms and tasks, are listed in Table II. In the first group, we introduced the approaches used to supply general training environments for RL. Due to simulators, a great amount of data can be easily and quickly generated to learn a broad range of locomotion gaits and skills for BIRs. It is, however, nearly impossible to completely eliminate sim-to-real discrepancies because of various uncertainties, and thus, the failure of sim-to-real transfer is unavoidable. Therefore, the sim-to-real gap should be narrowed as much as possible to enable the transfer of the policy learned in simulation to the real world. ",
+        "bbox": [
+            509,
+            872,
+            918,
+            946
+        ],
+        "page_idx": 11
+    },
+    {
+        "type": "discarded",
+        "text": "ZHU et al.: SURVEY OF SIM-TO-REAL TRANSFER TECHNIQUES APPLIED TO RL ",
+        "bbox": [
+            76,
+            36,
+            504,
+            46
+        ],
+        "page_idx": 11
+    },
+    {
+        "type": "discarded",
+        "text": "Authorized licensed use limited to: TONGJI UNIVERSITY. Downloaded on April 15,2026 at 03:04:08 UTC from IEEE Xplore. Restrictions apply. ",
+        "bbox": [
+            129,
+            962,
+            861,
+            974
+        ],
+        "page_idx": 11
+    },
+    {
+        "type": "discarded",
+        "text": "3455 ",
+        "bbox": [
+            895,
+            37,
+            919,
+            45
+        ],
+        "page_idx": 11
+    },
+    {
+        "type": "table",
+        "img_path": "images/153eb89fe2fff37f5b39b63a64e9363db980226eb7eb3ffcfb60de13fa648f5e.jpg",
+        "table_caption": [
+            "TABLE II CORRESPONDING ADVANTAGES AND DISADVANTAGES, REPRESENTATIVE ROBOT PLATFORMS AND TASKS, TO THE FOUR GROUPS OF TECHNIQUE "
+        ],
+        "table_footnote": [],
+        "table_body": "<table><tr><td rowspan=1 colspan=1>Group</td><td rowspan=1 colspan=1>Advantages</td><td rowspan=1 colspan=1>Disadvantages</td><td rowspan=1 colspan=2>Robot platforms</td><td rowspan=1 colspan=2>Tasks</td><td rowspan=1 colspan=1>References</td></tr><tr><td rowspan=2 colspan=1>a</td><td rowspan=2 colspan=1>create general simulato-rs to generate variousscenarios and acquireversatile skills</td><td rowspan=2 colspan=1>cause transfer failuresbecause of uneliminablesim-to-realdiscrepancies</td><td rowspan=2 colspan=2>fixed robotic arms,mobile biped and quad-ruped robots,hybridwheeled legged robots</td><td rowspan=2 colspan=2>manipulation,walking naturallyand running fast,learning moving gaits</td><td rowspan=2 colspan=1>[17],[20], [24-25],[27-29],[32-40],[92],[99],[101],[105-106]</td></tr><tr><td rowspan=1 colspan=1>orid</td><td rowspan=1 colspan=1></td></tr><tr><td rowspan=1 colspan=1>b</td><td rowspan=1 colspan=1>improve samplingefficiency and enablereliable convergence</td><td rowspan=1 colspan=1>limit to specific andsimple tasks and robots</td><td rowspan=1 colspan=2>fixed robotic arms,underwater and groundlegged robots,snake-like robots</td><td rowspan=1 colspan=2>reaching target andmanipulation,walking,swimming, jumping,lea-rning periodic gaits</td><td rowspan=1 colspan=1>[25],[27], [41-42],[44-50],[52-53],[25],[56-80],[89-90],[96-97]</td></tr><tr><td rowspan=1 colspan=1>C</td><td rowspan=1 colspan=1>achieve complex tasksand make redundantrobots controllable</td><td rowspan=1 colspan=1>rely on human cognitionand cause complexcontrol framework</td><td rowspan=1 colspan=2>mobile legged robotsand snake-like robots</td><td rowspan=1 colspan=2>walking,path tracking,navigation, keepingbalance,forward propagation</td><td rowspan=1 colspan=1>[17],[27],[32-33],[46],[61],[76-78],[80-98],[100],[102],[113]</td></tr><tr><td rowspan=1 colspan=1>d</td><td rowspan=1 colspan=1>generate naturallocomotion gaits andimprove learningefficiency</td><td rowspan=1 colspan=1>cause low explorationand require to masterbiology in more depth</td><td rowspan=1 colspan=2>fixed robotic arms,legged robots,hybrid wheeledlegged robots</td><td rowspan=1 colspan=2>manipulation,natural walking,obstacle avoidance</td><td rowspan=1 colspan=1>[17],[37],[42],[57],[67],[69-72],[84],[95], [97],[99-117]</td></tr></table>",
+        "bbox": [
+            120,
+            104,
+            879,
+            383
+        ],
+        "page_idx": 12
+    },
+    {
+        "type": "text",
+        "text": "",
+        "bbox": [
+            78,
+            402,
+            490,
+            537
+        ],
+        "page_idx": 12
+    },
+    {
+        "type": "text",
+        "text": "Different from the techniques illustrated in the first group which do not directly correlate with RL frameworks, the remaining three groups of techniques are deeply related to RL algorithms. The second group of methods utilizes two types of kinematic and dynamic models to enhance the sampling efficiency, namely, models of state transition, which are mainly used to select possibly good policies for training so that the parameters can be updated faster, and the models of movement primitives that can help reduce the number of parameters and to generate more human or animal-like movements. Although these models contribute to efficient learning and reliable convergence, it is still challenging to build general models for multiple tasks and complex BIRs. ",
+        "bbox": [
+            78,
+            539,
+            490,
+            733
+        ],
+        "page_idx": 12
+    },
+    {
+        "type": "text",
+        "text": "The third group used hierarchical and distributed controllers to divide complex tasks and disassemble redundant robot structures, respectively. By utilizing multilayer and distributed RL frameworks, as well as combining with existing nonlearning controllers that are adaptive and robust, the learning process becomes easier and more efficient. Therefore, such control frameworks can enable more complex tasks such as path planning and tracking and make it possible to achieve practical applications for those BIRs with more complex mechanisms. Nevertheless, more adaptive division approaches are required to replace human cognition, which is generally nonoptimal and nonautomatic. ",
+        "bbox": [
+            78,
+            734,
+            490,
+            914
+        ],
+        "page_idx": 12
+    },
+    {
+        "type": "text",
+        "text": "The fourth group improved the learning efficiency using demonstrations from three sources, namely, teaching, curriculum, and captured motions. Learning from demonstrations is more similar to the way animals and humans acquire new skills, which can aid to generate more natural locomotion for BIRs. Since BIRs are developed from imitating the shape of animals and humans as well as their motion features, it is an ideal way to learn as how animals and humans do. To this end, robotic engineers are required to master some biology knowledge for deeper cognition of the motion of humans and animals. ",
+        "bbox": [
+            78,
+            916,
+            490,
+            944
+        ],
+        "page_idx": 12
+    },
+    {
+        "type": "text",
+        "text": "",
+        "bbox": [
+            508,
+            402,
+            919,
+            537
+        ],
+        "page_idx": 12
+    },
+    {
+        "type": "text",
+        "text": "Although various techniques are added to RL, it is currently difficult to deploy RL widely in real systems, especially in BIRs with high redundancy. The tasks that have been achieved on BIRs to date are relatively simple, such as walking, picking up objects, and navigating through structured surroundings. Most of the challenging tasks are still limited in simulated environments, such as climbing steps with unknown height and width, navigating in dynamic crowd, and busy road. In summary, widely deploying RL on real robots is currently difficult, and the robustness and stability of RL should be further improved. In addition, more accurate simulators should be developed to supply suitable training environments for RL, thus updating policies that can be deployed on real robots. The intelligence of machines currently is highly dependent on human intelligence, which limits the autonomy and the exploration ability of machines. Therefore, it is necessary to use as little human knowledge and intervention as possible to realize greater automation and explore more possibilities in future works. ",
+        "bbox": [
+            508,
+            537,
+            919,
+            824
+        ],
+        "page_idx": 12
+    },
+    {
+        "type": "text",
+        "text": "REFERENCES ",
+        "text_level": 1,
+        "bbox": [
+            668,
+            839,
+            759,
+            852
+        ],
+        "page_idx": 12
+    },
+    {
+        "type": "text",
+        "text": "[1] V. Mnih et al., “Human-level control through deep reinforcement learning,” Nature, vol. 518, pp. 529–533, Feb. 2015.   \n[2] D. Silver et al., “A general reinforcement learning algorithm that masters chess, shogi, and go through self-play,” Science, vol. 362, no. 6419, pp. 1140–1144, 2018.   \n[3] O. Vinyals et al., “Grandmaster level in starcraft II using multi-agent reinforcement learning,” Nature, vol. 575, no. 7782, pp. 350–354, 2019. [4] Y. Duan, X. Chen, R. Houthooft, J. Schulman, and P. Abbeel, “Benchmarking deep reinforcement learning for continuous control,” in Proc. Int. Conf. Mach. Learn., 2016, pp. 1329–1338. [5] L. P. Kaelbling, M. L. Littman, and A. W. Moore, “Reinforcement learning: A survey,” J. Artif. Intell. Res., vol. 4, no. 1, pp. 237–285, Jan. 1996. [6] R. S. Sutton and A. G. Barto, Reinforcement Learning: An Introduction, 1nd ed. Cambridge, MA, USA: MIT Press, 1998. [7] D. Silver et al., “Mastering the game of go with deep neural networks and tree search,” Nature, vol. 529, no. 7587, pp. 484–489, 2016. [8] B. Kiumarsi, K. G. Vamvoudakis, H. Modares, and F. L. Lewis, “Optimal and autonomous control using reinforcement learning: A survey,” IEEE Trans. Neural Netw. Learn. Syst., vol. 29, no. 6, pp. 2042–2062, Jun. 2018. [9] H. Li, Z. Qichao, and D. Zhao, “Deep reinforcement learning-based automatic exploration for navigation in unknown environment,” IEEE Trans. Neural Netw. Learn. Syst., vol. 31, no. 6, pp. 2064–2076, Jun. 2020.   \n[10] T. P. Lillicrap et al., “Continuous control with deep reinforcement learning,” 2015, arXiv:1509.02971. [Online]. Available: https://arxiv.org/abs/1509.02971   \n[11] J. Schulman, P. Moritz, S. Levine, M. I. Jordan, and P. Abbeel, “High-dimensional continuous control using generalized advantage estimation,” 2015, arXiv:1506.02438. [Online]. Available: https://arxiv.org/abs/1506.02438   \n[12] J. Schulman, F. Wolski, P. Dhariwal, A. Radford, and O. Klimov, “Proximal policy optimization algorithms,” 2017, arXiv:1707.06347. [Online]. Available: https://arxiv.org/abs/1707.06347   \n[13] T. Haarnoja, A. Zhou, P. Abbeel, and S. Levine, “Soft actorcritic: Off-policy maximum entropy deep reinforcement learning with a stochastic actor,” 2018, arXiv:1801.01290. [Online]. Available: https://arxiv.org/abs/1801.01290   \n[14] T. Schaul, J. Quan, I. Antonoglou, and D. Silver, “Prioritized experience replay,” 2015, arXiv:1511.05952. [Online]. Available: https://arxiv.org/abs/1511.05952   \n[15] Z. Wang et al., “Sample efficient actor-critic with experience replay,” 2016, arXiv:1611.01224. [Online]. Available: https://arxiv.org/abs/1611.01224   \n[16] V. Mnih et al., “Asynchronous methods for deep reinforcement learning,” in Proc. Int. Conf. Mach. Learn., 2016, pp. 1928–1937.   \n[17] T. Li, H. Geyer, C. G. Atkeson, and A. Rai, “Using deep reinforcement learning to learn high-level policies on the ATRIAS biped,” in Proc. Int. Conf. Robot. Automat. (ICRA), May 2019, pp. 263–269.   \n[18] V. Tsounis, M. Alge, J. Lee, F. Farshidian, and M. Hutter, “DeepGait: Planning and control of quadrupedal gaits using deep reinforcement learning,” IEEE Robot. Autom. Lett., vol. 5, no. 2, pp. 3699–3706, Apr. 2020.   \n[19] R. Grandia, F. Farshidian, R. Ranftl, and M. Hutter, “Feedback MPC for torque-controlled legged robots,” in Proc. IEEE/RSJ Int. Conf. Intell. Robots Syst. (IROS), Nov. 2019, pp. 4730–4737.   \n[20] X. B. Peng, M. Andrychowicz, W. Zaremba, and P. Abbeel, “Sim-toreal transfer of robotic control with dynamics randomization,” in Proc. IEEE Int. Conf. Robot. Automat. (ICRA), May 2018, pp. 3803–3810.   \n[21] N. Koenig and A. Howard, “Design and use paradigms for gazebo, an open-source multi-robot simulator,” in Proc. IEEE/RSJ Int. Conf. Intell. Robots Syst. (IROS), Sep. 2004, pp. 2149–2154.   \n[22] E. Todorov, T. Erez, and Y. Tassa, “MuJoCo: A physics engine for model-based control,” in Proc. IEEE/RSJ Int. Conf. Intell. Robots Syst., Oct. 2012, pp. 5026–5033.   \n[23] J. Hwangbo, J. Lee, and M. Hutter, “Per-contact iteration method for solving contact dynamics,” IEEE Robot. Autom. Lett., vol. 3, no. 2, pp. 895–902, Apr. 2018.   \n[24] J. Hwangbo et al., “Learning agile and dynamic motor skills for legged robots,” Sci. Robot., vol. 4, no. 26, Jan. 2019, Art. no. eaau5872.   \n[25] J. L. dos Santos and C. L. Nascimento, “Gait synthesis of a hybrid legged robot using reinforcement learning,” in Proc. Annu. IEEE Syst. Conf. (SysCon), Apr. 2015, pp. 439–444.   \n[26] W. C. Martin, A. Wu, and H. Geyer, “Robust spring mass model running for a physical bipedal robot,” in Proc. IEEE Int. Conf. Robot. Automat. (ICRA), May 2015, pp. 6307–6312.   \n[27] T. Hester, M. Quinlan, and P. Stone, “Generalized model learning for reinforcement learning on a humanoid robot,” in Proc. IEEE Int. Conf. Robot. Automat., May 2010, pp. 2369–2374.   \n[28] M. Abreu, L. P. Reis, and N. Lau, “Learning to run faster in a humanoid robot soccer environment through reinforcement learning,” in RoboCup 2019: Robot World Cup XXIII. Cham, Switzerland: Springer, 2019, pp. 3–15.   \n[29] M. Abreu, N. Lau, A. Sousa, and L. P. Reis, “Learning low level skills from scratch for humanoid robot soccer using deep reinforcement learning,” in Proc. IEEE Int. Conf. Auto. Robot Syst. Competitions (ICARSC), Apr. 2019, pp. 1–8.   \n[30] M. Ruderman, F. Hoffmann, and T. Bertram, “Modeling and identification of elastic robot joints with hysteresis and backlash,” IEEE Trans. Ind. Electron., vol. 56, no. 10, pp. 3840–3847, Oct. 2009.   \n[31] H.-W. Park, K. Sreenath, J. W. Hurst, and J. W. Grizzle, “Identification of a bipedal robot with a compliant drivetrain,” IEEE Control Syst. Mag., vol. 31, no. 2, pp. 63–88, Apr. 2011.   \n[32] J. Lee, J. Hwangbo, and M. Hutter, “Robust recovery controller for a quadrupedal robot using deep reinforcement learning,” 2019, arXiv:1901.07517. [Online]. Available: https://arxiv.org/abs/1901.07517   \n[33] J. Lee, J. Hwangbo, L. Wellhausen, V. Koltun, and M. Hutter, “Learning quadrupedal locomotion over challenging terrain,” Sci. Robot., vol. 5, no. 47, pp. 1–23, Oct. 2020.   \n[34] J. Tan et al., “Sim-to-real: Learning agile locomotion for quadruped robots,” 2018, arXiv:1804.10332. [Online]. Available: https://arxiv.org/abs/1804.10332   \n[35] M. Andrychowicz et al., “Learning dexterous in-hand manipulation,” Int. J. Robot. Res., vol. 39, no. 1, pp. 3–20, 2020.   \n[36] W. Yu, V. C. V. Kumar, G. Turk, and C. K. Liu, “Sim-to-real transfer for biped locomotion,” 2019, arXiv:1903.01390. [Online]. Available: http://arxiv.org/abs/1903.01390   \n[37] A. Bonardi, S. James, and A. J. Davison, “Learning one-shot imitation from humans without humans,” IEEE Robot. Autom. Lett., vol. 5, no. 2, pp. 3533–3539, Apr. 2020.   \n[38] E. Tzeng et al., “Adapting deep visuomotor representations with weak pairwise constraints,” in Algorithmic Foundations of Robotics XII. Cham, Switzerland: Springer, 2020, pp. 688–703.   \n[39] F. Zhang, J. Leitner, Z. Ge, M. Milford, and P. Corke, “Adversarial discriminative sim-to-real transfer of visuo-motor policies,” Int. J. Robot. Res., vol. 38, nos. 10–11, pp. 1229–1245, Sep. 2019.   \n[40] A. K. Tanwani, “DIRL: Domain-invariant representation learning for sim-to-real transfer,” 2020, arXiv:2011.07589. [Online]. Available: https://arxiv.org/abs/2011.07589   \n[41] Y. Yang, K. Caluwaerts, A. Iscen, T. Zhang, J. Tan, and V. Sindhwani, “Data efficient reinforcement learning for legged robots,” in Proc. Conf. Robot Learn., 2020, pp. 1–10.   \n[42] F. Torabi, S. Geiger, G. Warnell, and P. Stone, “Sample-efficient adversarial imitation learning from observation,” in Proc. Int. Conf. Mach. Learn., 2019, pp. 5026–5033.   \n[43] M. P. Deisenroth and C. E. Rasmussen, “Pilco: A model-based and data-efficient approach to policy search,” in Proc. Int. Conf. Mach. Learn., 2011, pp. 465–472.   \n[44] A. Doerr, D. Nguyen-Tuong, A. Marco, S. Schaal, and S. Trimpe, “Model-based policy search for automatic tuning of multivariate PID controllers,” in Proc. IEEE Int. Conf. Robot. Automat. (ICRA), May 2017, pp. 5295–5301.   \n[45] K. Chatzilygeroudis, R. Rama, R. Kaushik, D. Goepp, V. Vassiliades, and J.-B. Mouret, “Black-box data-efficient policy search for robotics,” in Proc. IEEE/RSJ Int. Conf. Intell. Robots Syst., Sep. 2017, pp. 51–58.   \n[46] K. Chatzilygeroudis, V. Vassiliades, and J.-B. Mouret, “Reset-free trialand-error learning for robot damage recovery,” Robot. Auton. Syst., vol. 100, pp. 236–250, Feb. 2018.   \n[47] K. Chatzilygeroudis and J. Mouret, “Using parameterized black-box priors to scale up model-based policy search for robotics,” in Proc. IEEE Int. Conf. Robot. Automat., May 2018, pp. 1–9.   \n[48] J. G. C. Higuera, D. Meger, and G. Dudek, “Synthesizing neural network controllers with probabilistic model-based reinforcement learning,” in Proc. IEEE/RSJ Int. Conf. Intell. Robots Syst., Oct. 2018, pp. 2538–2544.   \n[49] M. Thabet, M. Patacchiola, and A. Cangelosi, “Sample-efficient deep reinforcement learning with imaginary rollouts for human-robot interaction,” in Proc. IEEE/RSJ Int. Conf. Intell. Robots Syst. (IROS), Nov. 2019, pp. 5079–5085.   \n[50] N. Sugimoto and J. Morimoto, “Trajectory-model-based reinforcement learning: Application to bimanual humanoid motor learning with a closed-chain constraint,” in Proc. IEEE-RAS Int. Conf. Hum. Robots, Oct. 2013, pp. 429–434.   \n[51] J. Ho and S. Ermon, “Generative adversarial imitation learning,” in Proc. Adv. Neural Inform. Process. Syst., 2016, pp. 4565–4573.   \n[52] Y. Chebotar, K. Hausman, M. Zhang, G. Sukhatme, S. Schaal, and S. Levine, “Combining model-based and model-free updates for trajectory-centric reinforcement learning,” 2017, arXiv:1703.03078. [Online]. Available: https://arxiv.org/abs/1703.03078   \n[53] S. Levine and V. Koltun, “Guided policy search,” in Proc. Int. Conf. Mach. Learn., 2013, pp. 1–9.   \n[54] Y. Tassa, T. Erez, and E. Todorov, “Synthesis and stabilization of complex behaviors through online trajectory optimization,” in Proc. IEEE/RSJ Int. Conf. Intell. Robots Syst., Oct. 2012, pp. 4906–4913.   \n[55] S. Giszter, F. Mussa-Ivaldi, and E. Bizzi, “Convergent force fields organized in the frog’s spinal cord,” J. Neurosci., vol. 13, no. 2, pp. 467–491, Feb. 1993.   \n[56] E. Theodorou, J. Buchli, and S. Schaal, “Reinforcement learning of motor skills in high dimensions: A path integral approach,” in Proc. IEEE Int. Conf. Robot. Automat., May 2010, pp. 2397–2403.   \n[57] D. Meger, J. G. C. Higuera, A. Xu, P. Giguere, and G. Dudek, “Learning legged swimming gaits from experience,” in Proc. IEEE Int. Conf. Robot. Automat., May 2015, pp. 2332–2338.   \n[58] E. Theodorou, J. Buchli, and S. Schaal, “A generalized path integral control approach to reinforcement learning,” J. Mach. Learn. Res., vol. 11, pp. 3137–3181, Mar. 2010.   \n[59] H. Modares, I. Ranatunga, F. L. Lewis, and D. O. Popa, “Optimized assistive human–robot interaction using reinforcement learning,” IEEE Trans. Cybern., vol. 46, no. 3, pp. 655–667, Mar. 2015.   \n[60] Z. Li, J. Liu, Z. Huang, Y. Peng, H. Pu, and L. Ding, “Adaptive impedance control of human–robot cooperation using reinforcement learning,” IEEE Trans. Ind. Electron., vol. 64, no. 10, pp. 8013–8022, Oct. 2017.   \n[61] D. Luo, X. Han, Y. Ding, Y. Ma, Z. Liu, and X. Wu, “Learning push recovery for a bipedal humanoid robot with dynamical movement primitives,” in Proc. IEEE-RAS 15th Int. Conf. Hum. Robots, Nov. 2015, pp. 1013–1019.   \n[62] F. Stulp, J. Buchli, E. Theodorou, and S. Schaal, “Reinforcement learning of full-body humanoid motor skills,” in Proc. IEEE-RAS Int. Conf. Hum. Robots, Dec. 2010, pp. 405–410.   \n[63] J. Buchli, F. Stulp, E. A. Theodorou, and S. Schaal, “Learning variable impedance control,” Int. J. Robot. Res., vol. 30, pp. 820–833, Apr. 2011.   \n[64] J. Buchli, E. Theodorou, F. Stulp, and S. Schaal, “Variable impedance control: A reinforcement learning approach,” in Robotics: Science and Systems VI. Cambridge, MA, USA: MIT Press, 2010, pp. 153–160.   \n[65] F. Stulp, E. Theodorou, M. Kalakrishnan, P. Pastor, L. Righetti, and S. Schaal, “Learning motion primitive goals for robust manipulation,” in Proc. IEEE/RSJ Int. Conf. Intell. Robots Syst., Sep. 2011, pp. 325–331.   \n[66] M. Kalakrishnan, L. Righetti, P. Pastor, and S. Schaal, “Learning force control policies for compliant manipulation,” in Proc. IEEE/RSJ Int. Conf. Intell. Robots Syst., Sep. 2011, pp. 4639–4644.   \n[67] P. Pastor, M. Kalakrishnan, S. Chitta, E. Theodorou, and S. Schaal, “Skill learning and task outcome prediction for manipulation,” in Proc. IEEE Int. Conf. Robot. Automat., May 2011, pp. 3828–3834.   \n[68] F. Stulp, E. A. Theodorou, and S. Schaal, “Reinforcement learning with sequences of motion primitives for robust manipulation,” IEEE Trans. Robot., vol. 28, no. 6, pp. 1360–1370, Dec. 2012.   \n[69] S. Parisi, H. Abdulsamad, A. Paraschos, C. Daniel, and J. Peters, “Reinforcement learning vs human programming in tetherball robot games,” in Proc. IEEE/RSJ Int. Conf. Intell. Robots Syst., Sep. 2015, pp. 6428–6434.   \n[70] A. Yahya, A. Li, M. Kalakrishnan, Y. Chebotar, and S. Levine, “Collective robot reinforcement learning with distributed asynchronous guided policy search,” in Proc. IEEE/RSJ Int. Conf. Intell. Robots Syst. (IROS), Sep. 2017, pp. 79–86.   \n[71] Y. Chebotar, M. Kalakrishnan, A. Yahya, A. Li, S. Schaal, and S. Levine, “Path integral guided policy search,” in Proc. IEEE Int. Conf. Robot. Automat. (ICRA), May 2017, pp. 3381–3388.   \n[72] J. Kober, E. Oztop, and J. Peters, “Reinforcement learning to adjust robot movements to new situations,” in Proc. 22nd Int. Joint Conf. Artif. Intell., 2011, pp. 2650–2655.   \n[73] N. Sugimoto and J. Morimoto, “Phase-dependent trajectory optimization for CPG-based biped walking using path integral reinforcement learning,” in Proc. IEEE-RAS Int. Conf. Hum. Robots, Oct. 2011, pp. 255–260.   \n[74] Q. Liu, J. Zhao, S. Schütz, and K. Berns, “Adaptive motor patterns and reflexes for bipedal locomotion on rough terrain,” in Proc. IEEE/RSJ Int. Conf. Intell. Robots Syst., Sep. 2015, pp. 3856–3861.   \n[75] S. Chatterjee et al., “Reinforcement learning approach to generate goal-directed locomotion of a snake-like robot with screw-drive units,” in Proc. 23rd Int. Conf. Robot. Alpe-Adria-Danube Region (RAAD), Sep. 2014, pp. 1–7.   \n[76] G. Sartoretti, W. Paivine, Y. Shi, Y. Wu, and H. Choset, “Distributed learning of decentralized control policies for articulated mobile robots,” IEEE Trans. Robot., vol. 35, no. 5, pp. 1109–1122, Oct. 2019.   \n[77] B. Ponton, F. Farshidian, and J. Buchli, “Learning compliant locomotion on a quadruped robot,” in Proc. IEEE/RSJ Int. Conf. Intell. Robots Syst. Workshop, Aug. 2014, pp. 1–4.   \n[78] T. Li, N. Lambert, R. Calandra, F. Meier, and A. Rai, “Learning generalizable locomotion skills with hierarchical reinforcement learning,” 2019, arXiv:1909.12324. [Online]. Available: https://arxiv.org/abs/1909.12324   \n[79] J. Chai and M. Hayashibe, “Motor synergy development in highperforming deep reinforcement learning algorithms,” IEEE Robot. Autom. Lett., vol. 5, no. 2, pp. 1271–1278, Apr. 2020.   \n[80] A. Singla et al., “Realizing learned quadruped locomotion behaviors through kinematic motion primitives,” in Proc. Int. Conf. Robot. Automat. (ICRA), May 2019, pp. 7434–7440.   \n[81] D. Jain, A. Iscen, and K. Caluwaerts, “Hierarchical reinforcement learning for quadruped locomotion,” 2019, arXiv:1905.08926. [Online]. Available: https://arxiv.org/abs/1905.08926   \n[82] P. Kormushev, B. Ugurlu, S. Calinon, N. G. Tsagarakis, and D. G. Caldwell, “Bipedal walking energy minimization by reinforcement learning with evolving policy parameterization,” in Proc. IEEE/RSJ Int. Conf. Intell. Robots Syst., Sep. 2011, pp. 318–324.   \n[83] V. B. Van, W. Caarls, E. Schuitema, and P. Jonker, “Accelerating reinforcement learning on a robot by using subgoals in a hierarchical framework,” in Proc. Benelux Conf. Artif. Intell., 2011, pp. 1–8.   \n[84] J. Andreas, D. Klein, and S. Levine, “Modular multitask reinforcement learning with policy sketches,” in Proc. Int. Conf. Mach. Learn., 2017, pp. 166–175.   \n[85] N. Heess, G. Wayne, Y. Tassa, T. Lillicrap, M. Riedmiller, and D. Silver, “Learning and transfer of modulated locomotor controllers,” 2016, arXiv:1610.05182. [Online]. Available: https://arxiv.org/abs/1610.05182   \n[86] C. Florensa, D. Held, X. Geng, and P. Abbeel, “Automatic goal generation for reinforcement learning agents,” in Proc. Int. Conf. Mach. Learn., 2018, pp. 1515–1528.   \n[87] S. J. Yi, B. T. Zhang, D. Hong, and D. D. Lee, “Online learning of a full body push recovery controller for omnidirectional walking,” in Proc. IEEE-RAS Int. Conf. Hum. Robots, Oct. 2011, pp. 1–6.   \n[88] S. J. Yi, B. T. Zhang, D. Hong, and D. D. Lee, “Practical bipedal walking control on uneven terrain using surface learning and push recovery,” in Proc. IEEE/RSJ Int. Conf. Intell. Robots Syst., Sep. 2011, pp. 3963–3968.   \n[89] S. Tirumala et al., “Gait library synthesis for quadruped robots via augmented random search,” 2019, arXiv:1912.12907. [Online]. Available: https://arxiv.org/abs/1912.12907   \n[90] S. Bhattacharya et al., “Learning active spine behaviors for dynamic and efficient locomotion in quadruped robots,” in Proc. 28th IEEE Int. Conf. Robot Hum. Interact. Commun. (RO-MAN), Oct. 2019, pp. 1–6.   \n[91] C. Yang, Y. Gao, C. Tian, and Q. Yao, “Sim-to-real: Designing locomotion controller for six-legged robot,” in Proc. IEEE 9th Annu. Int. Conf. CYBER Technol. Automat., Control, Intell. Syst. (CYBER), Jul. 2019, pp. 746–751.   \n[92] K. Lobos-Tsunekawa, F. Leiva, and J. Ruiz-Del-Solar, “Visual navigation for biped humanoid robots using deep reinforcement learning,” IEEE Robot. Automat. Lett., vol. 3, no. 4, pp. 3247–3254, Oct. 2018.   \n[93] H. Salman et al., “Learning to sequence robot behaviors for visual navigation,” 2018, arXiv:1803.01446. [Online]. Available: https://arxiv.org/abs/1803.01446   \n[94] A. Yamaguchi, J. Takamatsu, and T. Ogasawara, “DCOB: Action space for reinforcement learning of high DoF robots,” Auto. Robots, vol. 34, no. 4, pp. 327–346, May 2013.   \n[95] S. Choi and J. Kim, “Trajectory-based probabilistic policy gradient for learning locomotion behaviors,” in Proc. IEEE Int. Conf. Robot. Automat., May 2019, pp. 1–7.   \n[96] S. Chattunyakit, Y. Kobayashi, T. Emaru, and A. A. Ravankar, “Bioinspired structure and behavior of self-recovery quadruped robot with a limited number of functional legs,” Appl. Sci., vol. 9, no. 4, pp. 799–823, 2019.   \n[97] R. Vuga et al., “Motion capture and reinforcement learning of dynamically stable humanoid movement primitives,” in Proc. IEEE Int. Conf. Robot. Automat., May 2013, pp. 5284–5290.   \n[98] H. Kim, D. Seo, and D. Kim, “Push recovery control for humanoid robot using reinforcement learning,” in Proc. 3rd IEEE Int. Conf. Robotic Comput. (IRC), Feb. 2019, pp. 488–492.   \n[99] Z. Xie, G. Berseth, P. Clary, J. Hurst, and M. Panne, “Feedback control for cassie with deep reinforcement learning,” in Proc. IEEE/RSJ Int. Conf. Intell. Robots Syst., Oct. 2018, pp. 1241–1246.   \n[100] B. Qin, Y. Gao, and Y. Bai, “Sim-to-real: Six-legged robot control with deep reinforcement learning and curriculum learning,” in Proc. 4th Int. Conf. Robot. Automat. Eng. (ICRAE), Nov. 2019, pp. 1–5.   \n[101] X. B. Peng, E. Coumans, T. Zhang, T.-W. Lee, J. Tan, and S. Levine, “Learning agile robotic locomotion skills by imitating animals,” 2020, arXiv:2004.00784. [Online]. Available: https://arxiv.org/abs/2004.00784   \n[102] N. Navarro-Guerrero, C. Weber, P. Schroeter, and S. Wermter, “Realworld reinforcement learning for autonomous humanoid robot docking,” Robot. Auto. Syst., vol. 60, no. 11, pp. 1400–1407, Nov. 2012.   \n[103] A. Rajeswaran et al., “Learning complex dexterous manipulation with deep reinforcement learning and demonstrations,” 2017, arXiv:1709.10087. [Online]. Available: https://arxiv.org/abs/1709.10087   \n[104] H. Zhu, A. Gupta, A. Rajeswaran, S. Levine, and V. Kumar, “Dexterous manipulation with deep reinforcement learning: Efficient, general, and low-cost,” in Proc. Int. Conf. Robot. Automat. (ICRA), May 2019, pp. 3651–3657.   \n[105] Z. Xie, P. Clary, J. Dao, P. Morais, J. Hurst, and M. van de Panne, “Iterative reinforcement learning based design of dynamic locomotion skills for cassie,” 2019, arXiv:1903.09537. [Online]. Available: https://arxiv.org/abs/1903.09537   \n[106] Z. Xie, P. Clary, J. Dao, P. Morais, J. Hurst, and M. Panne, “Learning locomotion skills for cassie: Iterative design and sim-to-real,” in Proc. Conf. Robot Learn., 2020, pp. 317–329.   \n[107] Y. Tsurumine, Y. Cui, K. Yamazaki, and T. Matsubara, “Generative adversarial imitation learning with deep P-network for robotic cloth manipulation,” in Proc. IEEE-RAS 19th Int. Conf. Hum. Robots (Humanoids), Oct. 2019, pp. 274–280.   \n[108] J. Merel et al., “Learning human behaviors from motion capture by adversarial imitation,” 2017, arXiv:1707.02201. [Online]. Available: https://arxiv.org/abs/1707.02201   \n[109] S. Barrett, M. E. Taylor, and P. Stone, “Transfer learning for reinforcement learning on a physical robot,” in Proc. Int. Conf. Auton. Agents Multiagent Syst.-Adapt. Learn. Agents Workshop, 2010, pp. 24–29.   \n[110] S. Levine, A. Kumar, G. Tucker, and J. Fu, “Offline reinforcement learning: Tutorial, review, and perspectives on open problems,” 2020, arXiv:2005.01643. [Online]. Available: https://arxiv.org/abs/2005.01643   \n[111] R. Kidambi, A. Rajeswaran, P. Netrapalli, and T. Joachims, “MOReL: Model-based offline reinforcement learning,” 2020, arXiv:2005.05951. [Online]. Available: https://arxiv.org/abs/2005.05951   \n[112] D. Kalashnikov et al., “Scalable deep reinforcement learning for vision-based robotic manipulation,” in Proc. Conf. Robot Learn., 2018, pp. 651–673.   \n[113] F. Ebert, C. Finn, S. Dasari, A. Xie, A. Lee, and S. Levine, “Visual foresight: Model-based deep reinforcement learning for visionbased robotic control,” 2018, arXiv:1812.00568. [Online]. Available: https://arxiv.org/abs/1812.00568   \n[114] S. Dasari et al., “RoboNet: Large-scale multi-robot learning,” 2019, arXiv:1910.11215. [Online]. Available: https://arxiv.org/abs/1910.11215   \n[115] K.-S. Hwang, J.-L. Lin, and K.-H. Yeh, “Learning to adjust and refine gait patterns for a biped robot,” IEEE Trans. Syst., Man, Cybern., Syst., vol. 45, no. 12, pp. 1481–1490, Dec. 2015.   \n[116] K.-S. Hwang, W.-C. Jiang, Y.-J. Chen, and H. Shi, “Motion segmentation and balancing for a biped Robot’s imitation learning,” IEEE Trans. Ind. Informat., vol. 13, no. 3, pp. 1099–1108, Jun. 2017.   \n[117] X. B. Peng, P. Abbeel, S. Levine, and M. van de Panne, “DeepMimic: Example-guided deep reinforcement learning of physics-based character skills,” ACM Trans. Graph., vol. 37, no. 4, pp. 1–14, 2018. ",
+        "bbox": [
+            519,
+            866,
+            919,
+            945
+        ],
+        "page_idx": 12
+    },
+    {
+        "type": "discarded",
+        "text": "IEEE TRANSACTIONS ON NEURAL NETWORKS AND LEARNING SYSTEMS, VOL. 34, NO. 7, JULY 2023 ",
+        "bbox": [
+            372,
+            36,
+            918,
+            46
+        ],
+        "page_idx": 12
+    },
+    {
+        "type": "discarded",
+        "text": "Authorized licensed use limited to: TONGJI UNIVERSITY. Downloaded on April 15,2026 at 03:04:08 UTC from IEEE Xplore. Restrictions apply. ",
+        "bbox": [
+            130,
+            962,
+            861,
+            974
+        ],
+        "page_idx": 12
+    },
+    {
+        "type": "discarded",
+        "text": "3456 ",
+        "bbox": [
+            78,
+            36,
+            102,
+            46
+        ],
+        "page_idx": 12
+    },
+    {
+        "type": "text",
+        "text": "",
+        "bbox": [
+            83,
+            55,
+            490,
+            929
+        ],
+        "page_idx": 13
+    },
+    {
+        "type": "text",
+        "text": "",
+        "bbox": [
+            513,
+            65,
+            919,
+            929
+        ],
+        "page_idx": 13
+    },
+    {
+        "type": "discarded",
+        "text": "ZHU et al.: SURVEY OF SIM-TO-REAL TRANSFER TECHNIQUES APPLIED TO RL ",
+        "bbox": [
+            76,
+            36,
+            504,
+            46
+        ],
+        "page_idx": 13
+    },
+    {
+        "type": "discarded",
+        "text": "Authorized licensed use limited to: TONGJI UNIVERSITY. Downloaded on April 15,2026 at 03:04:08 UTC from IEEE Xplore. Restrictions apply. ",
+        "bbox": [
+            132,
+            962,
+            862,
+            974
+        ],
+        "page_idx": 13
+    },
+    {
+        "type": "discarded",
+        "text": "3457 ",
+        "bbox": [
+            895,
+            36,
+            919,
+            46
+        ],
+        "page_idx": 13
+    },
+    {
+        "type": "text",
+        "text": "",
+        "bbox": [
+            83,
+            65,
+            490,
+            944
+        ],
+        "page_idx": 14
+    },
+    {
+        "type": "text",
+        "text": "",
+        "bbox": [
+            513,
+            60,
+            921,
+            940
+        ],
+        "page_idx": 14
+    },
+    {
+        "type": "discarded",
+        "text": "Authorized licensed use limited to: TONGJI UNIVERSITY. Downloaded on April 15,2026 at 03:04:08 UTC from IEEE Xplore. Restrictions apply. ",
+        "bbox": [
+            132,
+            962,
+            861,
+            974
+        ],
+        "page_idx": 14
+    },
+    {
+        "type": "discarded",
+        "text": "IEEE TRANSACTIONS ON NEURAL NETWORKS AND LEARNING SYSTEMS, VOL. 34, NO. 7, JULY 2023 ",
+        "bbox": [
+            372,
+            36,
+            919,
+            46
+        ],
+        "page_idx": 14
+    },
+    {
+        "type": "discarded",
+        "text": "3458 ",
+        "bbox": [
+            78,
+            36,
+            102,
+            46
+        ],
+        "page_idx": 14
+    },
+    {
+        "type": "text",
+        "text": "",
+        "bbox": [
+            76,
+            74,
+            490,
+            727
+        ],
+        "page_idx": 15
+    },
+    {
+        "type": "text",
+        "text": "Xian Guo (Associate Member, IEEE) received the B.S. degree in mechanical design, manufacturing, and automation from the Huazhong University of Science and Technology, Wuhan, China, in 2009, and the Ph.D. degree in mechatronics from Shenyang Institute of Automation, Chinese Academy of Sciences, Shenyang, China, in 2016. ",
+        "bbox": [
+            642,
+            73,
+            919,
+            152
+        ],
+        "page_idx": 15
+    },
+    {
+        "type": "image",
+        "img_path": "images/36984d12bb308797a74c60cce0093f0e41fad2498268c70c1754d2b417c08419.jpg",
+        "image_caption": [],
+        "image_footnote": [],
+        "bbox": [
+            508,
+            77,
+            627,
+            193
+        ],
+        "page_idx": 15
+    },
+    {
+        "type": "text",
+        "text": "From 2016 to 2018, he was a Post-Doctoral Fellow with Nankai University, Tianjin, China, where he is currently an Associate Researcher with the Institute of Robotics and Automatic Information Systems. His research interests include modeling and control of biorobots and reinforcement learning. ",
+        "bbox": [
+            640,
+            154,
+            919,
+            198
+        ],
+        "page_idx": 15
+    },
+    {
+        "type": "text",
+        "text": "",
+        "bbox": [
+            506,
+            198,
+            918,
+            220
+        ],
+        "page_idx": 15
+    },
+    {
+        "type": "text",
+        "text": "Dai Owaki received the Ph.D. degree from the Department of Electrical and Communication Engineering, Graduate School of Engineering, Tohoku University, Sendai, Japan, in 2009. ",
+        "bbox": [
+            640,
+            257,
+            919,
+            303
+        ],
+        "page_idx": 15
+    },
+    {
+        "type": "image",
+        "img_path": "images/0e65ec2889f785bc7e694261a98a41c907670a886cf42054acdae4d986e0bb7c.jpg",
+        "image_caption": [],
+        "image_footnote": [],
+        "bbox": [
+            508,
+            261,
+            627,
+            376
+        ],
+        "page_idx": 15
+    },
+    {
+        "type": "text",
+        "text": "From April 2009 to March 2011, he was an Assistant Professor with the Graduate School of Engineering, Tohoku University. From April 2011 to September 2017, he was an Assistant Professor with the Research Institute of Electrical Communication, Tohoku University. From October 2017 to March 2019, he was an Assistant Professor with the ",
+        "bbox": [
+            642,
+            304,
+            919,
+            382
+        ],
+        "page_idx": 15
+    },
+    {
+        "type": "text",
+        "text": "Department of Robotics, Graduate School of Engineering, Tohoku University, where he has been an Associate Professor since April 2019. His main research interests are neurorobotics, synthetic neurorehabilitation, and biohybrid systems. ",
+        "bbox": [
+            506,
+            382,
+            918,
+            428
+        ],
+        "page_idx": 15
+    },
+    {
+        "type": "text",
+        "text": "Dr. Owaki received the 2008 IEEE Robotics and Automation Society Japan Chapter Young Award (ICRA 2008), the SICE Annual Conference Young Author’s Award in 2008, and the Young Scientists’ Award (MEXT) in 2020. ",
+        "bbox": [
+            508,
+            428,
+            918,
+            462
+        ],
+        "page_idx": 15
+    },
+    {
+        "type": "image",
+        "img_path": "images/7ad835a600b0c2fe3fbe63fa7b933b407a8c97325f0c8f6dd53d3062a38029e1.jpg",
+        "image_caption": [],
+        "image_footnote": [],
+        "bbox": [
+            508,
+            502,
+            625,
+            617
+        ],
+        "page_idx": 15
+    },
+    {
+        "type": "text",
+        "text": "Kyo Kutsuzawa received the B.E. degree in electrical and electronic systems and the M.E. and Dr.Eng. degrees in science and engineering from Saitama University, Saitama, Japan, in 2015, 2017, and 2020, respectively. ",
+        "bbox": [
+            640,
+            498,
+            919,
+            555
+        ],
+        "page_idx": 15
+    },
+    {
+        "type": "text",
+        "text": "He is currently an Assistant Professor at Tohoku University, Sendai, Japan. His research interests include robotics, force signal processing, and neural networks. ",
+        "bbox": [
+            642,
+            556,
+            918,
+            599
+        ],
+        "page_idx": 15
+    },
+    {
+        "type": "text",
+        "text": "Dr. Kutsuzawa received the Advanced Robotics Excellent Paper Award in 2020 and the Young ",
+        "bbox": [
+            645,
+            601,
+            919,
+            623
+        ],
+        "page_idx": 15
+    },
+    {
+        "type": "text",
+        "text": "Investigation Excellence Award from the Robotics Society of Japan in 2018. ",
+        "bbox": [
+            506,
+            623,
+            918,
+            635
+        ],
+        "page_idx": 15
+    },
+    {
+        "type": "text",
+        "text": "Mitsuhiro Hayashibe (Senior Member, IEEE) received the B.S. degree from Tokyo Institute of Technology, Tokyo, Japan, in 1999, and the M.S. and Ph.D. degrees from the Graduate School of Engineering, The University of Tokyo, Tokyo, in 2001 and 2005, respectively. ",
+        "bbox": [
+            642,
+            671,
+            919,
+            739
+        ],
+        "page_idx": 15
+    },
+    {
+        "type": "image",
+        "img_path": "images/ec52ad853c59b4be9fa54a996ba9c4a935bda4ec6ed4fc4453f650c7d86487bb.jpg",
+        "image_caption": [],
+        "image_footnote": [],
+        "bbox": [
+            78,
+            809,
+            197,
+            926
+        ],
+        "page_idx": 15
+    },
+    {
+        "type": "image",
+        "img_path": "images/39c1ea687b2b22020c2e6cc466c5dbcdfd3fb5c0fe516d3669c064d8f6ba16da.jpg",
+        "image_caption": [],
+        "image_footnote": [],
+        "bbox": [
+            508,
+            675,
+            627,
+            790
+        ],
+        "page_idx": 15
+    },
+    {
+        "type": "text",
+        "text": "Wei Zhu received the bachelor’s degree in intelligent science and technology from the School of Computer Science and Control Engineering, Nankai University, Tianjin, China, in 2017, and the master’s degree in control science and engineering from the School of Artificial Intelligence, Nankai University, in 2020. He is currently pursuing the Ph.D. degree with the Department of Robotics, Tohoku University, Sendai, Japan. ",
+        "bbox": [
+            210,
+            806,
+            490,
+            909
+        ],
+        "page_idx": 15
+    },
+    {
+        "type": "text",
+        "text": "From 2001 to 2006, he was an Assistant Professor with the Department of Medicine, Jikei University School of Medicine, Minato, Japan. In 2007, he was a Post-Doctoral Fellow with the Institut National de Recherche en Informatique et en ",
+        "bbox": [
+            642,
+            741,
+            918,
+            796
+        ],
+        "page_idx": 15
+    },
+    {
+        "type": "text",
+        "text": "His research interests include deep reinforcement learning, wheeled bipedal robots, and autonomous navigation. ",
+        "bbox": [
+            210,
+            910,
+            490,
+            943
+        ],
+        "page_idx": 15
+    },
+    {
+        "type": "text",
+        "text": "Automatique (INRIA) and the Laboratoire d’Informatique, de Robotique et de Microelectronique de Montpellier (LIRMM), CNRS/University of Montpellier, Montpellier, France. Since 2008, he has been a tenured Research Scientist with INRIA and the University of Montpellier. Since 2012, he has been a Visiting Researcher with the RIKEN Brain Science Institute and the Toyota Collaboration Center, Nagoya, Japan. Since 2017, he has been a Professor with the Department of Robotics, Tohoku University, and the Founder of the Neuro-Robotics Laboratory. ",
+        "bbox": [
+            508,
+            796,
+            919,
+            887
+        ],
+        "page_idx": 15
+    },
+    {
+        "type": "text",
+        "text": "Dr. Hayashibe is currently a Senior Member of the IEEE Engineering in Medicine and Biology Society. He was a recipient of the 15th Annual Delsys Prize 2017 for Innovation in Electromyography from De Luca Foundation, USA. He serves as a Technical Activity Board Member for the International Foundation of Robotics Research (IFRR). ",
+        "bbox": [
+            506,
+            887,
+            919,
+            944
+        ],
+        "page_idx": 15
+    },
+    {
+        "type": "discarded",
+        "text": "ZHU et al.: SURVEY OF SIM-TO-REAL TRANSFER TECHNIQUES APPLIED TO RL ",
+        "bbox": [
+            76,
+            36,
+            504,
+            46
+        ],
+        "page_idx": 15
+    },
+    {
+        "type": "discarded",
+        "text": "Authorized licensed use limited to: TONGJI UNIVERSITY. Downloaded on April 15,2026 at 03:04:08 UTC from IEEE Xplore. Restrictions apply. ",
+        "bbox": [
+            130,
+            962,
+            859,
+            974
+        ],
+        "page_idx": 15
+    },
+    {
+        "type": "discarded",
+        "text": "3459 ",
+        "bbox": [
+            895,
+            36,
+            919,
+            45
+        ],
+        "page_idx": 15
+    }
+]

@@ -1,0 +1,344 @@
+{
+  "1": {
+    "paper_id": 1,
+    "source_pdf": "D:\\Smart Manufacturing Competition\\Tang\\HR_research\\projects\\rl_in_roboarm_research\\03_papers\\pdfs\\10005004_Multi-Task Reinforcement Learning for Distribution System Voltage Control With Topology Changes.pdf",
+    "current_pdf": "D:\\Smart Manufacturing Competition\\Tang\\HR_research\\projects\\rl_in_roboarm_research\\03_papers\\pdfs\\1.pdf",
+    "parsed_dir": "D:\\Smart Manufacturing Competition\\Tang\\HR_research\\projects\\rl_in_roboarm_research\\03_papers\\parsed_markdown\\1\\1",
+    "full_md": "D:\\Smart Manufacturing Competition\\Tang\\HR_research\\projects\\rl_in_roboarm_research\\03_papers\\parsed_markdown\\1\\1\\full.md",
+    "text_md": "D:\\Smart Manufacturing Competition\\Tang\\HR_research\\projects\\rl_in_roboarm_research\\03_papers\\parsed_markdown\\1\\1\\txt\\1.md",
+    "status": "parsed"
+  },
+  "2": {
+    "paper_id": 2,
+    "source_pdf": "D:\\Smart Manufacturing Competition\\Tang\\HR_research\\projects\\rl_in_roboarm_research\\03_papers\\pdfs\\10250993_Human-Guided Reinforcement Learning With Sim-to-Real Transfer for Autonomous Navigation.pdf",
+    "current_pdf": "D:\\Smart Manufacturing Competition\\Tang\\HR_research\\projects\\rl_in_roboarm_research\\03_papers\\pdfs\\2.pdf",
+    "parsed_dir": "D:\\Smart Manufacturing Competition\\Tang\\HR_research\\projects\\rl_in_roboarm_research\\03_papers\\parsed_markdown\\2\\2",
+    "full_md": "D:\\Smart Manufacturing Competition\\Tang\\HR_research\\projects\\rl_in_roboarm_research\\03_papers\\parsed_markdown\\2\\2\\full.md",
+    "text_md": "D:\\Smart Manufacturing Competition\\Tang\\HR_research\\projects\\rl_in_roboarm_research\\03_papers\\parsed_markdown\\2\\2\\txt\\2.md",
+    "status": "parsed"
+  },
+  "3": {
+    "paper_id": 3,
+    "source_pdf": "D:\\Smart Manufacturing Competition\\Tang\\HR_research\\projects\\rl_in_roboarm_research\\03_papers\\pdfs\\10306453_Deep Reinforcement Learning.pdf",
+    "current_pdf": "D:\\Smart Manufacturing Competition\\Tang\\HR_research\\projects\\rl_in_roboarm_research\\03_papers\\pdfs\\3.pdf",
+    "parsed_dir": "D:\\Smart Manufacturing Competition\\Tang\\HR_research\\projects\\rl_in_roboarm_research\\03_papers\\parsed_markdown\\3\\3",
+    "full_md": "D:\\Smart Manufacturing Competition\\Tang\\HR_research\\projects\\rl_in_roboarm_research\\03_papers\\parsed_markdown\\3\\3\\full.md",
+    "text_md": "D:\\Smart Manufacturing Competition\\Tang\\HR_research\\projects\\rl_in_roboarm_research\\03_papers\\parsed_markdown\\3\\3\\txt\\3.md",
+    "status": "parsed"
+  },
+  "4": {
+    "paper_id": 4,
+    "source_pdf": "D:\\Smart Manufacturing Competition\\Tang\\HR_research\\projects\\rl_in_roboarm_research\\03_papers\\pdfs\\10317662_Autonomous Pick-and-Place Using Excavator Based on Deep Reinforcement Learning.pdf",
+    "current_pdf": "D:\\Smart Manufacturing Competition\\Tang\\HR_research\\projects\\rl_in_roboarm_research\\03_papers\\pdfs\\4.pdf",
+    "parsed_dir": "D:\\Smart Manufacturing Competition\\Tang\\HR_research\\projects\\rl_in_roboarm_research\\03_papers\\parsed_markdown\\4\\4",
+    "full_md": "D:\\Smart Manufacturing Competition\\Tang\\HR_research\\projects\\rl_in_roboarm_research\\03_papers\\parsed_markdown\\4\\4\\full.md",
+    "text_md": "D:\\Smart Manufacturing Competition\\Tang\\HR_research\\projects\\rl_in_roboarm_research\\03_papers\\parsed_markdown\\4\\4\\txt\\4.md",
+    "status": "parsed"
+  },
+  "5": {
+    "paper_id": 5,
+    "source_pdf": "D:\\Smart Manufacturing Competition\\Tang\\HR_research\\projects\\rl_in_roboarm_research\\03_papers\\pdfs\\10467705_Advanced Multi-Task Reinforcement Learning Utilising Task-Adaptive Episodic Memory with Hypernetwork Integration.pdf",
+    "current_pdf": "D:\\Smart Manufacturing Competition\\Tang\\HR_research\\projects\\rl_in_roboarm_research\\03_papers\\pdfs\\5.pdf",
+    "parsed_dir": "D:\\Smart Manufacturing Competition\\Tang\\HR_research\\projects\\rl_in_roboarm_research\\03_papers\\parsed_markdown\\5\\5",
+    "full_md": "D:\\Smart Manufacturing Competition\\Tang\\HR_research\\projects\\rl_in_roboarm_research\\03_papers\\parsed_markdown\\5\\5\\full.md",
+    "text_md": "D:\\Smart Manufacturing Competition\\Tang\\HR_research\\projects\\rl_in_roboarm_research\\03_papers\\parsed_markdown\\5\\5\\txt\\5.md",
+    "status": "parsed"
+  },
+  "6": {
+    "paper_id": 6,
+    "source_pdf": "D:\\Smart Manufacturing Competition\\Tang\\HR_research\\projects\\rl_in_roboarm_research\\03_papers\\pdfs\\10480465_Multi-Task Deep Reinforcement Learning for Terahertz NOMA Resource Allocation With Hybrid Discrete and Continuous Action.pdf",
+    "current_pdf": "D:\\Smart Manufacturing Competition\\Tang\\HR_research\\projects\\rl_in_roboarm_research\\03_papers\\pdfs\\6.pdf",
+    "parsed_dir": "D:\\Smart Manufacturing Competition\\Tang\\HR_research\\projects\\rl_in_roboarm_research\\03_papers\\parsed_markdown\\6\\6",
+    "full_md": "D:\\Smart Manufacturing Competition\\Tang\\HR_research\\projects\\rl_in_roboarm_research\\03_papers\\parsed_markdown\\6\\6\\full.md",
+    "text_md": "D:\\Smart Manufacturing Competition\\Tang\\HR_research\\projects\\rl_in_roboarm_research\\03_papers\\parsed_markdown\\6\\6\\txt\\6.md",
+    "status": "parsed"
+  },
+  "7": {
+    "paper_id": 7,
+    "source_pdf": "D:\\Smart Manufacturing Competition\\Tang\\HR_research\\projects\\rl_in_roboarm_research\\03_papers\\pdfs\\10528514_A Motion Planning Approach of Mobile Robots Based on Multi-Task Deep Reinforcement Learning.pdf",
+    "current_pdf": "D:\\Smart Manufacturing Competition\\Tang\\HR_research\\projects\\rl_in_roboarm_research\\03_papers\\pdfs\\7.pdf",
+    "parsed_dir": "D:\\Smart Manufacturing Competition\\Tang\\HR_research\\projects\\rl_in_roboarm_research\\03_papers\\parsed_markdown\\7\\7",
+    "full_md": "D:\\Smart Manufacturing Competition\\Tang\\HR_research\\projects\\rl_in_roboarm_research\\03_papers\\parsed_markdown\\7\\7\\full.md",
+    "text_md": "D:\\Smart Manufacturing Competition\\Tang\\HR_research\\projects\\rl_in_roboarm_research\\03_papers\\parsed_markdown\\7\\7\\txt\\7.md",
+    "status": "parsed"
+  },
+  "8": {
+    "paper_id": 8,
+    "source_pdf": "D:\\Smart Manufacturing Competition\\Tang\\HR_research\\projects\\rl_in_roboarm_research\\03_papers\\pdfs\\10533086_Optimizing Hybrid Multi-Task Deep Reinforcement Learning_ Diverse Perspectives.pdf",
+    "current_pdf": "D:\\Smart Manufacturing Competition\\Tang\\HR_research\\projects\\rl_in_roboarm_research\\03_papers\\pdfs\\8.pdf",
+    "parsed_dir": "D:\\Smart Manufacturing Competition\\Tang\\HR_research\\projects\\rl_in_roboarm_research\\03_papers\\parsed_markdown\\8\\8",
+    "full_md": "D:\\Smart Manufacturing Competition\\Tang\\HR_research\\projects\\rl_in_roboarm_research\\03_papers\\parsed_markdown\\8\\8\\full.md",
+    "text_md": "D:\\Smart Manufacturing Competition\\Tang\\HR_research\\projects\\rl_in_roboarm_research\\03_papers\\parsed_markdown\\8\\8\\txt\\8.md",
+    "status": "parsed"
+  },
+  "9": {
+    "paper_id": 9,
+    "source_pdf": "D:\\Smart Manufacturing Competition\\Tang\\HR_research\\projects\\rl_in_roboarm_research\\03_papers\\pdfs\\10535508_Decoupling Patrolling Tasks for Water Quality Monitoring_ A Multi-Agent Deep Reinforcement Learning Approach.pdf",
+    "current_pdf": "D:\\Smart Manufacturing Competition\\Tang\\HR_research\\projects\\rl_in_roboarm_research\\03_papers\\pdfs\\9.pdf",
+    "parsed_dir": "D:\\Smart Manufacturing Competition\\Tang\\HR_research\\projects\\rl_in_roboarm_research\\03_papers\\parsed_markdown\\9\\9",
+    "full_md": "D:\\Smart Manufacturing Competition\\Tang\\HR_research\\projects\\rl_in_roboarm_research\\03_papers\\parsed_markdown\\9\\9\\full.md",
+    "text_md": "D:\\Smart Manufacturing Competition\\Tang\\HR_research\\projects\\rl_in_roboarm_research\\03_papers\\parsed_markdown\\9\\9\\txt\\9.md",
+    "status": "parsed"
+  },
+  "10": {
+    "paper_id": 10,
+    "source_pdf": "D:\\Smart Manufacturing Competition\\Tang\\HR_research\\projects\\rl_in_roboarm_research\\03_papers\\pdfs\\10540995_Sim-to-Real Transfer for Robotics Using Model-Free Curriculum Reinforcement Learning.pdf",
+    "current_pdf": "D:\\Smart Manufacturing Competition\\Tang\\HR_research\\projects\\rl_in_roboarm_research\\03_papers\\pdfs\\10.pdf",
+    "parsed_dir": "D:\\Smart Manufacturing Competition\\Tang\\HR_research\\projects\\rl_in_roboarm_research\\03_papers\\parsed_markdown\\10\\10",
+    "full_md": "D:\\Smart Manufacturing Competition\\Tang\\HR_research\\projects\\rl_in_roboarm_research\\03_papers\\parsed_markdown\\10\\10\\full.md",
+    "text_md": "D:\\Smart Manufacturing Competition\\Tang\\HR_research\\projects\\rl_in_roboarm_research\\03_papers\\parsed_markdown\\10\\10\\txt\\10.md",
+    "status": "parsed"
+  },
+  "11": {
+    "paper_id": 11,
+    "source_pdf": "D:\\Smart Manufacturing Competition\\Tang\\HR_research\\projects\\rl_in_roboarm_research\\03_papers\\pdfs\\10554328_Research on Control Problems of vectored thruster AUVs with deep reinforcement learning.pdf",
+    "current_pdf": "D:\\Smart Manufacturing Competition\\Tang\\HR_research\\projects\\rl_in_roboarm_research\\03_papers\\pdfs\\11.pdf",
+    "parsed_dir": "D:\\Smart Manufacturing Competition\\Tang\\HR_research\\projects\\rl_in_roboarm_research\\03_papers\\parsed_markdown\\11\\11",
+    "full_md": "D:\\Smart Manufacturing Competition\\Tang\\HR_research\\projects\\rl_in_roboarm_research\\03_papers\\parsed_markdown\\11\\11\\full.md",
+    "text_md": "D:\\Smart Manufacturing Competition\\Tang\\HR_research\\projects\\rl_in_roboarm_research\\03_papers\\parsed_markdown\\11\\11\\txt\\11.md",
+    "status": "parsed"
+  },
+  "12": {
+    "paper_id": 12,
+    "source_pdf": "D:\\Smart Manufacturing Competition\\Tang\\HR_research\\projects\\rl_in_roboarm_research\\03_papers\\pdfs\\10591259_Enhancing 3D Trajectory Tracking of Robotic Manipulator Using Sequential Deep Reinforcement Learning with Disturbance Re.pdf",
+    "current_pdf": "D:\\Smart Manufacturing Competition\\Tang\\HR_research\\projects\\rl_in_roboarm_research\\03_papers\\pdfs\\12.pdf",
+    "parsed_dir": "D:\\Smart Manufacturing Competition\\Tang\\HR_research\\projects\\rl_in_roboarm_research\\03_papers\\parsed_markdown\\12\\12",
+    "full_md": "D:\\Smart Manufacturing Competition\\Tang\\HR_research\\projects\\rl_in_roboarm_research\\03_papers\\parsed_markdown\\12\\12\\full.md",
+    "text_md": "D:\\Smart Manufacturing Competition\\Tang\\HR_research\\projects\\rl_in_roboarm_research\\03_papers\\parsed_markdown\\12\\12\\txt\\12.md",
+    "status": "parsed"
+  },
+  "13": {
+    "paper_id": 13,
+    "source_pdf": "D:\\Smart Manufacturing Competition\\Tang\\HR_research\\projects\\rl_in_roboarm_research\\03_papers\\pdfs\\10598678_High-Speed Trajectory Tracking Control for Quadrotors via Deep Reinforcement Learning.pdf",
+    "current_pdf": "D:\\Smart Manufacturing Competition\\Tang\\HR_research\\projects\\rl_in_roboarm_research\\03_papers\\pdfs\\13.pdf",
+    "parsed_dir": "D:\\Smart Manufacturing Competition\\Tang\\HR_research\\projects\\rl_in_roboarm_research\\03_papers\\parsed_markdown\\13\\13",
+    "full_md": "D:\\Smart Manufacturing Competition\\Tang\\HR_research\\projects\\rl_in_roboarm_research\\03_papers\\parsed_markdown\\13\\13\\full.md",
+    "text_md": "D:\\Smart Manufacturing Competition\\Tang\\HR_research\\projects\\rl_in_roboarm_research\\03_papers\\parsed_markdown\\13\\13\\txt\\13.md",
+    "status": "parsed"
+  },
+  "14": {
+    "paper_id": 14,
+    "source_pdf": "D:\\Smart Manufacturing Competition\\Tang\\HR_research\\projects\\rl_in_roboarm_research\\03_papers\\pdfs\\10737545_A Survey on Sim-to-Real Transfer Methods for Robotic Manipulation.pdf",
+    "current_pdf": "D:\\Smart Manufacturing Competition\\Tang\\HR_research\\projects\\rl_in_roboarm_research\\03_papers\\pdfs\\14.pdf",
+    "parsed_dir": "D:\\Smart Manufacturing Competition\\Tang\\HR_research\\projects\\rl_in_roboarm_research\\03_papers\\parsed_markdown\\14\\14",
+    "full_md": "D:\\Smart Manufacturing Competition\\Tang\\HR_research\\projects\\rl_in_roboarm_research\\03_papers\\parsed_markdown\\14\\14\\full.md",
+    "text_md": "D:\\Smart Manufacturing Competition\\Tang\\HR_research\\projects\\rl_in_roboarm_research\\03_papers\\parsed_markdown\\14\\14\\txt\\14.md",
+    "status": "parsed"
+  },
+  "15": {
+    "paper_id": 15,
+    "source_pdf": "D:\\Smart Manufacturing Competition\\Tang\\HR_research\\projects\\rl_in_roboarm_research\\03_papers\\pdfs\\10802831_The Power of Input_ Benchmarking Zero-Shot Sim-to-Real Transfer of Reinforcement Learning Control Policies for Quadrotor.pdf",
+    "current_pdf": "D:\\Smart Manufacturing Competition\\Tang\\HR_research\\projects\\rl_in_roboarm_research\\03_papers\\pdfs\\15.pdf",
+    "parsed_dir": "D:\\Smart Manufacturing Competition\\Tang\\HR_research\\projects\\rl_in_roboarm_research\\03_papers\\parsed_markdown\\15\\15",
+    "full_md": "D:\\Smart Manufacturing Competition\\Tang\\HR_research\\projects\\rl_in_roboarm_research\\03_papers\\parsed_markdown\\15\\15\\full.md",
+    "text_md": "D:\\Smart Manufacturing Competition\\Tang\\HR_research\\projects\\rl_in_roboarm_research\\03_papers\\parsed_markdown\\15\\15\\txt\\15.md",
+    "status": "parsed"
+  },
+  "16": {
+    "paper_id": 16,
+    "source_pdf": "D:\\Smart Manufacturing Competition\\Tang\\HR_research\\projects\\rl_in_roboarm_research\\03_papers\\pdfs\\10827283_Analyzing State Space Similarities for Multi-Task Deep Reinforcement Learning in Atari Games.pdf",
+    "current_pdf": "D:\\Smart Manufacturing Competition\\Tang\\HR_research\\projects\\rl_in_roboarm_research\\03_papers\\pdfs\\16.pdf",
+    "parsed_dir": "D:\\Smart Manufacturing Competition\\Tang\\HR_research\\projects\\rl_in_roboarm_research\\03_papers\\parsed_markdown\\16\\16",
+    "full_md": "D:\\Smart Manufacturing Competition\\Tang\\HR_research\\projects\\rl_in_roboarm_research\\03_papers\\parsed_markdown\\16\\16\\full.md",
+    "text_md": "D:\\Smart Manufacturing Competition\\Tang\\HR_research\\projects\\rl_in_roboarm_research\\03_papers\\parsed_markdown\\16\\16\\txt\\16.md",
+    "status": "parsed"
+  },
+  "17": {
+    "paper_id": 17,
+    "source_pdf": "D:\\Smart Manufacturing Competition\\Tang\\HR_research\\projects\\rl_in_roboarm_research\\03_papers\\pdfs\\10836789_Adaptive Control Scheme for USV Trajectory Tracking Under Complex Environmental Disturbances via Deep Reinforcement Lear.pdf",
+    "current_pdf": "D:\\Smart Manufacturing Competition\\Tang\\HR_research\\projects\\rl_in_roboarm_research\\03_papers\\pdfs\\17.pdf",
+    "parsed_dir": "D:\\Smart Manufacturing Competition\\Tang\\HR_research\\projects\\rl_in_roboarm_research\\03_papers\\parsed_markdown\\17\\17",
+    "full_md": "D:\\Smart Manufacturing Competition\\Tang\\HR_research\\projects\\rl_in_roboarm_research\\03_papers\\parsed_markdown\\17\\17\\full.md",
+    "text_md": "D:\\Smart Manufacturing Competition\\Tang\\HR_research\\projects\\rl_in_roboarm_research\\03_papers\\parsed_markdown\\17\\17\\txt\\17.md",
+    "status": "parsed"
+  },
+  "18": {
+    "paper_id": 18,
+    "source_pdf": "D:\\Smart Manufacturing Competition\\Tang\\HR_research\\projects\\rl_in_roboarm_research\\03_papers\\pdfs\\10839915_Reinforcement Learning-based AUV Trajectory Tracking and Obstacle Avoidance Control in Wave Disturbance Environments.pdf",
+    "current_pdf": "D:\\Smart Manufacturing Competition\\Tang\\HR_research\\projects\\rl_in_roboarm_research\\03_papers\\pdfs\\18.pdf",
+    "parsed_dir": "D:\\Smart Manufacturing Competition\\Tang\\HR_research\\projects\\rl_in_roboarm_research\\03_papers\\parsed_markdown\\18\\18",
+    "full_md": "D:\\Smart Manufacturing Competition\\Tang\\HR_research\\projects\\rl_in_roboarm_research\\03_papers\\parsed_markdown\\18\\18\\full.md",
+    "text_md": "D:\\Smart Manufacturing Competition\\Tang\\HR_research\\projects\\rl_in_roboarm_research\\03_papers\\parsed_markdown\\18\\18\\txt\\18.md",
+    "status": "parsed"
+  },
+  "19": {
+    "paper_id": 19,
+    "source_pdf": "D:\\Smart Manufacturing Competition\\Tang\\HR_research\\projects\\rl_in_roboarm_research\\03_papers\\pdfs\\10840140_A Federated Learning Client Selection Method via Multi-Task Deep Reinforcement Learning.pdf",
+    "current_pdf": "D:\\Smart Manufacturing Competition\\Tang\\HR_research\\projects\\rl_in_roboarm_research\\03_papers\\pdfs\\19.pdf",
+    "parsed_dir": "D:\\Smart Manufacturing Competition\\Tang\\HR_research\\projects\\rl_in_roboarm_research\\03_papers\\parsed_markdown\\19\\19",
+    "full_md": "D:\\Smart Manufacturing Competition\\Tang\\HR_research\\projects\\rl_in_roboarm_research\\03_papers\\parsed_markdown\\19\\19\\full.md",
+    "text_md": "D:\\Smart Manufacturing Competition\\Tang\\HR_research\\projects\\rl_in_roboarm_research\\03_papers\\parsed_markdown\\19\\19\\txt\\19.md",
+    "status": "parsed"
+  },
+  "20": {
+    "paper_id": 20,
+    "source_pdf": "D:\\Smart Manufacturing Competition\\Tang\\HR_research\\projects\\rl_in_roboarm_research\\03_papers\\pdfs\\10903593_Control of Cable Driven Parallel Robots Through Deep Reinforcement Learning.pdf",
+    "current_pdf": "D:\\Smart Manufacturing Competition\\Tang\\HR_research\\projects\\rl_in_roboarm_research\\03_papers\\pdfs\\20.pdf",
+    "parsed_dir": "D:\\Smart Manufacturing Competition\\Tang\\HR_research\\projects\\rl_in_roboarm_research\\03_papers\\parsed_markdown\\20\\20",
+    "full_md": "D:\\Smart Manufacturing Competition\\Tang\\HR_research\\projects\\rl_in_roboarm_research\\03_papers\\parsed_markdown\\20\\20\\full.md",
+    "text_md": "D:\\Smart Manufacturing Competition\\Tang\\HR_research\\projects\\rl_in_roboarm_research\\03_papers\\parsed_markdown\\20\\20\\txt\\20.md",
+    "status": "parsed"
+  },
+  "21": {
+    "paper_id": 21,
+    "source_pdf": "D:\\Smart Manufacturing Competition\\Tang\\HR_research\\projects\\rl_in_roboarm_research\\03_papers\\pdfs\\10903601_Control of Continuum Manipulators with Shape Constraints via Deep Reinforcement Learning.pdf",
+    "current_pdf": "D:\\Smart Manufacturing Competition\\Tang\\HR_research\\projects\\rl_in_roboarm_research\\03_papers\\pdfs\\21.pdf",
+    "parsed_dir": "D:\\Smart Manufacturing Competition\\Tang\\HR_research\\projects\\rl_in_roboarm_research\\03_papers\\parsed_markdown\\21\\21",
+    "full_md": "D:\\Smart Manufacturing Competition\\Tang\\HR_research\\projects\\rl_in_roboarm_research\\03_papers\\parsed_markdown\\21\\21\\full.md",
+    "text_md": "D:\\Smart Manufacturing Competition\\Tang\\HR_research\\projects\\rl_in_roboarm_research\\03_papers\\parsed_markdown\\21\\21\\txt\\21.md",
+    "status": "parsed"
+  },
+  "22": {
+    "paper_id": 22,
+    "source_pdf": "D:\\Smart Manufacturing Competition\\Tang\\HR_research\\projects\\rl_in_roboarm_research\\03_papers\\pdfs\\10986448_Deep Reinforcement Learning for a Four Degree of Freedom Robot Arm Accelerated by Human Demonstration.pdf",
+    "current_pdf": "D:\\Smart Manufacturing Competition\\Tang\\HR_research\\projects\\rl_in_roboarm_research\\03_papers\\pdfs\\22.pdf",
+    "parsed_dir": "D:\\Smart Manufacturing Competition\\Tang\\HR_research\\projects\\rl_in_roboarm_research\\03_papers\\parsed_markdown\\22\\22",
+    "full_md": "D:\\Smart Manufacturing Competition\\Tang\\HR_research\\projects\\rl_in_roboarm_research\\03_papers\\parsed_markdown\\22\\22\\full.md",
+    "text_md": "D:\\Smart Manufacturing Competition\\Tang\\HR_research\\projects\\rl_in_roboarm_research\\03_papers\\parsed_markdown\\22\\22\\txt\\22.md",
+    "status": "parsed"
+  },
+  "23": {
+    "paper_id": 23,
+    "source_pdf": "D:\\Smart Manufacturing Competition\\Tang\\HR_research\\projects\\rl_in_roboarm_research\\03_papers\\pdfs\\11029019_Dynamic Split Computing Framework for Multi-Task Learning Models_ A Deep Reinforcement Learning Approach.pdf",
+    "current_pdf": "D:\\Smart Manufacturing Competition\\Tang\\HR_research\\projects\\rl_in_roboarm_research\\03_papers\\pdfs\\23.pdf",
+    "parsed_dir": "D:\\Smart Manufacturing Competition\\Tang\\HR_research\\projects\\rl_in_roboarm_research\\03_papers\\parsed_markdown\\23\\23",
+    "full_md": "D:\\Smart Manufacturing Competition\\Tang\\HR_research\\projects\\rl_in_roboarm_research\\03_papers\\parsed_markdown\\23\\23\\full.md",
+    "text_md": "D:\\Smart Manufacturing Competition\\Tang\\HR_research\\projects\\rl_in_roboarm_research\\03_papers\\parsed_markdown\\23\\23\\txt\\23.md",
+    "status": "parsed"
+  },
+  "24": {
+    "paper_id": 24,
+    "source_pdf": "D:\\Smart Manufacturing Competition\\Tang\\HR_research\\projects\\rl_in_roboarm_research\\03_papers\\pdfs\\11039829_Sim-to-Real Transfer of Deep Reinforcement Learning Agents for Online Coverage Path Planning.pdf",
+    "current_pdf": "D:\\Smart Manufacturing Competition\\Tang\\HR_research\\projects\\rl_in_roboarm_research\\03_papers\\pdfs\\24.pdf",
+    "parsed_dir": "D:\\Smart Manufacturing Competition\\Tang\\HR_research\\projects\\rl_in_roboarm_research\\03_papers\\parsed_markdown\\24\\24",
+    "full_md": "D:\\Smart Manufacturing Competition\\Tang\\HR_research\\projects\\rl_in_roboarm_research\\03_papers\\parsed_markdown\\24\\24\\full.md",
+    "text_md": "D:\\Smart Manufacturing Competition\\Tang\\HR_research\\projects\\rl_in_roboarm_research\\03_papers\\parsed_markdown\\24\\24\\txt\\24.md",
+    "status": "parsed"
+  },
+  "25": {
+    "paper_id": 25,
+    "source_pdf": "D:\\Smart Manufacturing Competition\\Tang\\HR_research\\projects\\rl_in_roboarm_research\\03_papers\\pdfs\\11087105_Deep Reinforcement Learning-based Multi-task Optimization Algorithm for Industrial Robots.pdf",
+    "current_pdf": "D:\\Smart Manufacturing Competition\\Tang\\HR_research\\projects\\rl_in_roboarm_research\\03_papers\\pdfs\\25.pdf",
+    "parsed_dir": "D:\\Smart Manufacturing Competition\\Tang\\HR_research\\projects\\rl_in_roboarm_research\\03_papers\\parsed_markdown\\25\\25",
+    "full_md": "D:\\Smart Manufacturing Competition\\Tang\\HR_research\\projects\\rl_in_roboarm_research\\03_papers\\parsed_markdown\\25\\25\\full.md",
+    "text_md": "D:\\Smart Manufacturing Competition\\Tang\\HR_research\\projects\\rl_in_roboarm_research\\03_papers\\parsed_markdown\\25\\25\\txt\\25.md",
+    "status": "parsed"
+  },
+  "26": {
+    "paper_id": 26,
+    "source_pdf": "D:\\Smart Manufacturing Competition\\Tang\\HR_research\\projects\\rl_in_roboarm_research\\03_papers\\pdfs\\11104598_Sim-to-Real Transfer for AUV Fault Control with Deep Reinforcement Learning.pdf",
+    "current_pdf": "D:\\Smart Manufacturing Competition\\Tang\\HR_research\\projects\\rl_in_roboarm_research\\03_papers\\pdfs\\26.pdf",
+    "parsed_dir": "D:\\Smart Manufacturing Competition\\Tang\\HR_research\\projects\\rl_in_roboarm_research\\03_papers\\parsed_markdown\\26\\26",
+    "full_md": "D:\\Smart Manufacturing Competition\\Tang\\HR_research\\projects\\rl_in_roboarm_research\\03_papers\\parsed_markdown\\26\\26\\full.md",
+    "text_md": "D:\\Smart Manufacturing Competition\\Tang\\HR_research\\projects\\rl_in_roboarm_research\\03_papers\\parsed_markdown\\26\\26\\txt\\26.md",
+    "status": "parsed"
+  },
+  "27": {
+    "paper_id": 27,
+    "source_pdf": "D:\\Smart Manufacturing Competition\\Tang\\HR_research\\projects\\rl_in_roboarm_research\\03_papers\\pdfs\\11117881_The Research on Adaptive Topology Reconfiguration Algorithm for Medium Voltage Distribution Networks Based on Deep Reinf.pdf",
+    "current_pdf": "D:\\Smart Manufacturing Competition\\Tang\\HR_research\\projects\\rl_in_roboarm_research\\03_papers\\pdfs\\27.pdf",
+    "parsed_dir": "D:\\Smart Manufacturing Competition\\Tang\\HR_research\\projects\\rl_in_roboarm_research\\03_papers\\parsed_markdown\\27\\27",
+    "full_md": "D:\\Smart Manufacturing Competition\\Tang\\HR_research\\projects\\rl_in_roboarm_research\\03_papers\\parsed_markdown\\27\\27\\full.md",
+    "text_md": "D:\\Smart Manufacturing Competition\\Tang\\HR_research\\projects\\rl_in_roboarm_research\\03_papers\\parsed_markdown\\27\\27\\txt\\27.md",
+    "status": "parsed"
+  },
+  "28": {
+    "paper_id": 28,
+    "source_pdf": "D:\\Smart Manufacturing Competition\\Tang\\HR_research\\projects\\rl_in_roboarm_research\\03_papers\\pdfs\\11213274_Trajectory Tracking Control for Autonomous Driving Adaptive Cruise Control by Fusion of Model Predictive Control and Dee.pdf",
+    "current_pdf": "D:\\Smart Manufacturing Competition\\Tang\\HR_research\\projects\\rl_in_roboarm_research\\03_papers\\pdfs\\28.pdf",
+    "parsed_dir": "D:\\Smart Manufacturing Competition\\Tang\\HR_research\\projects\\rl_in_roboarm_research\\03_papers\\parsed_markdown\\28\\28",
+    "full_md": "D:\\Smart Manufacturing Competition\\Tang\\HR_research\\projects\\rl_in_roboarm_research\\03_papers\\parsed_markdown\\28\\28\\full.md",
+    "text_md": "D:\\Smart Manufacturing Competition\\Tang\\HR_research\\projects\\rl_in_roboarm_research\\03_papers\\parsed_markdown\\28\\28\\txt\\28.md",
+    "status": "parsed"
+  },
+  "29": {
+    "paper_id": 29,
+    "source_pdf": "D:\\Smart Manufacturing Competition\\Tang\\HR_research\\projects\\rl_in_roboarm_research\\03_papers\\pdfs\\11221051_Energy-Efficient Trajectory Tracking for Novel Hybrid UAV via Deep Reinforcement Learning.pdf",
+    "current_pdf": "D:\\Smart Manufacturing Competition\\Tang\\HR_research\\projects\\rl_in_roboarm_research\\03_papers\\pdfs\\29.pdf",
+    "parsed_dir": "D:\\Smart Manufacturing Competition\\Tang\\HR_research\\projects\\rl_in_roboarm_research\\03_papers\\parsed_markdown\\29\\29",
+    "full_md": "D:\\Smart Manufacturing Competition\\Tang\\HR_research\\projects\\rl_in_roboarm_research\\03_papers\\parsed_markdown\\29\\29\\full.md",
+    "text_md": "D:\\Smart Manufacturing Competition\\Tang\\HR_research\\projects\\rl_in_roboarm_research\\03_papers\\parsed_markdown\\29\\29\\txt\\29.md",
+    "status": "parsed"
+  },
+  "30": {
+    "paper_id": 30,
+    "source_pdf": "D:\\Smart Manufacturing Competition\\Tang\\HR_research\\projects\\rl_in_roboarm_research\\03_papers\\pdfs\\11245393_Multi-Task Learning-Based Adaptive Soft Actor-Critic for Real-Time UAV Trajectory Planning.pdf",
+    "current_pdf": "D:\\Smart Manufacturing Competition\\Tang\\HR_research\\projects\\rl_in_roboarm_research\\03_papers\\pdfs\\30.pdf",
+    "parsed_dir": "D:\\Smart Manufacturing Competition\\Tang\\HR_research\\projects\\rl_in_roboarm_research\\03_papers\\parsed_markdown\\30\\30",
+    "full_md": "D:\\Smart Manufacturing Competition\\Tang\\HR_research\\projects\\rl_in_roboarm_research\\03_papers\\parsed_markdown\\30\\30\\full.md",
+    "text_md": "D:\\Smart Manufacturing Competition\\Tang\\HR_research\\projects\\rl_in_roboarm_research\\03_papers\\parsed_markdown\\30\\30\\txt\\30.md",
+    "status": "parsed"
+  },
+  "31": {
+    "paper_id": 31,
+    "source_pdf": "D:\\Smart Manufacturing Competition\\Tang\\HR_research\\projects\\rl_in_roboarm_research\\03_papers\\pdfs\\11283700_Optimization of PID Controller for Robotic Arm Tracking Using Particle Swarm Optimization and Deep Reinforcement Learnin.pdf",
+    "current_pdf": "D:\\Smart Manufacturing Competition\\Tang\\HR_research\\projects\\rl_in_roboarm_research\\03_papers\\pdfs\\31.pdf",
+    "parsed_dir": "D:\\Smart Manufacturing Competition\\Tang\\HR_research\\projects\\rl_in_roboarm_research\\03_papers\\parsed_markdown\\31\\31",
+    "full_md": "D:\\Smart Manufacturing Competition\\Tang\\HR_research\\projects\\rl_in_roboarm_research\\03_papers\\parsed_markdown\\31\\31\\full.md",
+    "text_md": "D:\\Smart Manufacturing Competition\\Tang\\HR_research\\projects\\rl_in_roboarm_research\\03_papers\\parsed_markdown\\31\\31\\txt\\31.md",
+    "status": "parsed"
+  },
+  "32": {
+    "paper_id": 32,
+    "source_pdf": "D:\\Smart Manufacturing Competition\\Tang\\HR_research\\projects\\rl_in_roboarm_research\\03_papers\\pdfs\\11293722_Long-Short Time Memory-Driven Deep Reinforcement Learning Approaches for Trajectory Tracking Control of Ground Mobile Ve.pdf",
+    "current_pdf": "D:\\Smart Manufacturing Competition\\Tang\\HR_research\\projects\\rl_in_roboarm_research\\03_papers\\pdfs\\32.pdf",
+    "parsed_dir": "D:\\Smart Manufacturing Competition\\Tang\\HR_research\\projects\\rl_in_roboarm_research\\03_papers\\parsed_markdown\\32\\32",
+    "full_md": "D:\\Smart Manufacturing Competition\\Tang\\HR_research\\projects\\rl_in_roboarm_research\\03_papers\\parsed_markdown\\32\\32\\full.md",
+    "text_md": "D:\\Smart Manufacturing Competition\\Tang\\HR_research\\projects\\rl_in_roboarm_research\\03_papers\\parsed_markdown\\32\\32\\txt\\32.md",
+    "status": "parsed"
+  },
+  "33": {
+    "paper_id": 33,
+    "source_pdf": "D:\\Smart Manufacturing Competition\\Tang\\HR_research\\projects\\rl_in_roboarm_research\\03_papers\\pdfs\\11355281_Human-in-The-Loop Sim-to-Real Transfer Policy for Robotic Assembly via Reinforcement Learning.pdf",
+    "current_pdf": "D:\\Smart Manufacturing Competition\\Tang\\HR_research\\projects\\rl_in_roboarm_research\\03_papers\\pdfs\\33.pdf",
+    "parsed_dir": "D:\\Smart Manufacturing Competition\\Tang\\HR_research\\projects\\rl_in_roboarm_research\\03_papers\\parsed_markdown\\33\\33",
+    "full_md": "D:\\Smart Manufacturing Competition\\Tang\\HR_research\\projects\\rl_in_roboarm_research\\03_papers\\parsed_markdown\\33\\33\\full.md",
+    "text_md": "D:\\Smart Manufacturing Competition\\Tang\\HR_research\\projects\\rl_in_roboarm_research\\03_papers\\parsed_markdown\\33\\33\\txt\\33.md",
+    "status": "parsed"
+  },
+  "34": {
+    "paper_id": 34,
+    "source_pdf": "D:\\Smart Manufacturing Competition\\Tang\\HR_research\\projects\\rl_in_roboarm_research\\03_papers\\pdfs\\11355325_Quadrupedal Locomotion Control in Complex Terrains Based on Deep Reinforcement Learning.pdf",
+    "current_pdf": "D:\\Smart Manufacturing Competition\\Tang\\HR_research\\projects\\rl_in_roboarm_research\\03_papers\\pdfs\\34.pdf",
+    "parsed_dir": "D:\\Smart Manufacturing Competition\\Tang\\HR_research\\projects\\rl_in_roboarm_research\\03_papers\\parsed_markdown\\34\\34",
+    "full_md": "D:\\Smart Manufacturing Competition\\Tang\\HR_research\\projects\\rl_in_roboarm_research\\03_papers\\parsed_markdown\\34\\34\\full.md",
+    "text_md": "D:\\Smart Manufacturing Competition\\Tang\\HR_research\\projects\\rl_in_roboarm_research\\03_papers\\parsed_markdown\\34\\34\\txt\\34.md",
+    "status": "parsed"
+  },
+  "35": {
+    "paper_id": 35,
+    "source_pdf": "D:\\Smart Manufacturing Competition\\Tang\\HR_research\\projects\\rl_in_roboarm_research\\03_papers\\pdfs\\11360006_A Multimodal Information Fusion Framework for Robotic Assembly with Deep Reinforcement Learning.pdf",
+    "current_pdf": "D:\\Smart Manufacturing Competition\\Tang\\HR_research\\projects\\rl_in_roboarm_research\\03_papers\\pdfs\\35.pdf",
+    "parsed_dir": "D:\\Smart Manufacturing Competition\\Tang\\HR_research\\projects\\rl_in_roboarm_research\\03_papers\\parsed_markdown\\35\\35",
+    "full_md": "D:\\Smart Manufacturing Competition\\Tang\\HR_research\\projects\\rl_in_roboarm_research\\03_papers\\parsed_markdown\\35\\35\\full.md",
+    "text_md": "D:\\Smart Manufacturing Competition\\Tang\\HR_research\\projects\\rl_in_roboarm_research\\03_papers\\parsed_markdown\\35\\35\\txt\\35.md",
+    "status": "parsed"
+  },
+  "36": {
+    "paper_id": 36,
+    "source_pdf": "D:\\Smart Manufacturing Competition\\Tang\\HR_research\\projects\\rl_in_roboarm_research\\03_papers\\pdfs\\11381260_Robotic Control Policies Using Deep Reinforcement Learning.pdf",
+    "current_pdf": "D:\\Smart Manufacturing Competition\\Tang\\HR_research\\projects\\rl_in_roboarm_research\\03_papers\\pdfs\\36.pdf",
+    "parsed_dir": "D:\\Smart Manufacturing Competition\\Tang\\HR_research\\projects\\rl_in_roboarm_research\\03_papers\\parsed_markdown\\36\\36",
+    "full_md": "D:\\Smart Manufacturing Competition\\Tang\\HR_research\\projects\\rl_in_roboarm_research\\03_papers\\parsed_markdown\\36\\36\\full.md",
+    "text_md": "D:\\Smart Manufacturing Competition\\Tang\\HR_research\\projects\\rl_in_roboarm_research\\03_papers\\parsed_markdown\\36\\36\\txt\\36.md",
+    "status": "parsed"
+  },
+  "37": {
+    "paper_id": 37,
+    "source_pdf": "D:\\Smart Manufacturing Competition\\Tang\\HR_research\\projects\\rl_in_roboarm_research\\03_papers\\pdfs\\9552429_A Survey of Sim-to-Real Transfer Techniques Applied to Reinforcement Learning for Bioinspired Robots.pdf",
+    "current_pdf": "D:\\Smart Manufacturing Competition\\Tang\\HR_research\\projects\\rl_in_roboarm_research\\03_papers\\pdfs\\37.pdf",
+    "parsed_dir": "D:\\Smart Manufacturing Competition\\Tang\\HR_research\\projects\\rl_in_roboarm_research\\03_papers\\parsed_markdown\\37\\37",
+    "full_md": "D:\\Smart Manufacturing Competition\\Tang\\HR_research\\projects\\rl_in_roboarm_research\\03_papers\\parsed_markdown\\37\\37\\full.md",
+    "text_md": "D:\\Smart Manufacturing Competition\\Tang\\HR_research\\projects\\rl_in_roboarm_research\\03_papers\\parsed_markdown\\37\\37\\txt\\37.md",
+    "status": "parsed"
+  },
+  "38": {
+    "paper_id": 38,
+    "source_pdf": "D:\\Smart Manufacturing Competition\\Tang\\HR_research\\projects\\rl_in_roboarm_research\\03_papers\\pdfs\\9606618_Learning to Solve 3-D Bin Packing Problem via Deep Reinforcement Learning and Constraint Programming.pdf",
+    "current_pdf": "D:\\Smart Manufacturing Competition\\Tang\\HR_research\\projects\\rl_in_roboarm_research\\03_papers\\pdfs\\38.pdf",
+    "parsed_dir": "D:\\Smart Manufacturing Competition\\Tang\\HR_research\\projects\\rl_in_roboarm_research\\03_papers\\parsed_markdown\\38\\38",
+    "full_md": "D:\\Smart Manufacturing Competition\\Tang\\HR_research\\projects\\rl_in_roboarm_research\\03_papers\\parsed_markdown\\38\\38\\full.md",
+    "text_md": "D:\\Smart Manufacturing Competition\\Tang\\HR_research\\projects\\rl_in_roboarm_research\\03_papers\\parsed_markdown\\38\\38\\txt\\38.md",
+    "status": "parsed"
+  }
+}

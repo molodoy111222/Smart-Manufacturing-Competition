@@ -1,0 +1,85 @@
+settings:
+  projects_dirname: projects
+  default_year_from: 2023
+  default_year_to: 2026
+  default_max_items: 40
+  default_sources:
+    - ieee
+  external_tools:
+    ieee_pipeline: "D:\\Smart Manufacturing Competition\\Yu\\DownloadPDF\\ieee_pipeline.py"
+    ieee_config: "D:\\Smart Manufacturing Competition\\Yu\\DownloadPDF\\config_ieee.py"
+    mineru_convert: "D:\\Smart Manufacturing Competition\\Yu\\DownloadPDF\\mineru_convert.py"
+  llm_base_url: "https://api.siliconflow.cn/v1"
+  llm_model: Pro/deepseek-ai/DeepSeek-V3.2
+  llm_timeout_s: 180
+  paper_dirs:
+    pdf_dirname: pdfs
+    metadata_dirname: metadata
+    parsed_dirname: parsed_markdown
+brief:
+  project_name: rl_in_roboarm_research
+  domain: Recovered research domain
+  problem_statement: Recovered from an existing project manifest. Please refine the idea in the next dialogue round.
+  initial_idea: "Recovered from existing search buckets:"
+  desired_outcomes:
+  keywords_positive:
+  keywords_negative:
+  candidate_methods:
+  available_assets:
+  seed_papers:
+  preferred_venues:
+  evaluation_targets:
+  questions_for_agent:
+    - Which search terms should be refined first?
+    - Which papers are truly relevant to this direction?
+    - What is the most credible code MVP after reading the literature?
+  writing_goal: Form a paper-ready research package after literature review and code planning.
+  notes: 
+project_dir: "D:\Smart Manufacturing Competition\Tang\HR_research\projects\rl_in_roboarm_research"
+project_slug: rl_in_roboarm_research
+search_plan:
+  topic_terms:
+    - robotic manipulation
+    - robot arm control
+    - reinforcement learning
+    - industrial robotics
+    - motion planning
+    - task automation
+  task_terms:
+    - pick-and-place
+    - trajectory tracking
+    - sim-to-real transfer
+    - contact-rich manipulation
+    - multi-task learning
+  method_terms:
+    - deep reinforcement learning
+    - policy gradient methods
+    - model-based RL
+    - imitation learning
+    - hierarchical control
+  exclusion_terms:
+    - humanoid robots
+    - mobile robots
+    - swarm robotics
+    - biological systems
+  reading_questions:
+    - Which search terms should be refined first?
+    - Which papers are truly relevant to this direction?
+    - What is the most credible code MVP after reading the literature?
+    - Has a closely related problem formulation already been published?
+    - Which papers are the strongest evidence that this idea is or is not novel enough?
+    - What operating-condition transfer setup is used in the most relevant papers?
+    - What representations and constraints appear repeatedly in successful methods?
+    - What is the smallest code prototype that can validate the claim?
+  source_queries:
+    -
+      source: ieee
+      query: ("robotic manipulation" OR "robot arm control" OR "reinforcement learning" OR "industrial robotics" OR "motion planning" OR "task automation") AND ((pick-and-place OR "trajectory tracking" OR "sim-to-real transfer" OR "contact-rich manipulation" OR "multi-task learning") AND ("deep reinforcement learning" OR "policy gradient methods" OR "model-based RL" OR "imitation learning" OR "hierarchical control")) NOT ("humanoid robots" OR "mobile robots" OR "swarm robotics" OR "biological systems")
+      rationale: "Primary engineering source; query follows IEEE bucket style: TOPIC AND (CONTROL AND METHOD)."
+  year_from: 2023
+  year_to: 2026
+  max_items: 40
+stage_status:
+  01_scoping: in_progress
+  02_search: completed
+  03_papers: completed
