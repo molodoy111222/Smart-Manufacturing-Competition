@@ -1,6 +1,0 @@
-pdf_dir: D:\Smart Manufacturing Competition\Tang\HR_research\projects\fault-style-transfer-research\03_papers\pdfs
-out_base: D:\Smart Manufacturing Competition\Tang\HR_research\projects\fault-style-transfer-research\03_papers\parsed_markdown
-output_format: md
-model_version: pipeline
-rename_pdfs_before_run: true
-notes: Adapt this manifest to mineru_convert.py before execution.
