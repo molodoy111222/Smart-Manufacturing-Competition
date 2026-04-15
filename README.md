@@ -21,6 +21,8 @@ set https_proxy=http://127.0.0.1:7890
 set http_proxy=http://127.0.0.1:7890
 curl -I https://github.com
 
+git config --global http.proxy  http://127.0.0.1:7897
+git config --global https.proxy http://127.0.0.1:7897
 
 批量清理迁移过去的原始知识库
 cd /Users/joe/Downloads/codex/Smart-Manufacturing-Competition/Yu/Analysis && for d in data/chunks data/cleaned data/example data/raw; do find "$d" -mindepth 1 -exec rm -rf {} +; done

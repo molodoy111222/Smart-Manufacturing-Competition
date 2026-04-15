@@ -381,9 +381,9 @@ try:
     driver.get(cfg.IEEE_HOME_URL)
     time.sleep(3)
 
-    print("\\n[HR Bridge] Chrome 已启动，临时 profile:", temp_profile_dir)
-    print("[HR Bridge] 请先在弹出的浏览器里手动完成 IEEE 登录。")
-    input("[HR Bridge] 登录完成后按 Enter 继续检索... ")
+    print("\\n[HR Bridge] Chrome launched with temporary profile:", temp_profile_dir)
+    print("[HR Bridge] Complete IEEE sign-in in the browser window if needed.")
+    input("[HR Bridge] Press Enter after sign-in to continue the IEEE retrieval flow... ")
 
     session = module.build_session_from_driver(driver)
     print("[HR Bridge] session ready, cookies:", len(driver.get_cookies()))
@@ -441,7 +441,7 @@ try:
     if len(df100) > 0:
         print(df100.head(cfg.TOP_N_AFTER_SORT).to_string(max_colwidth=80))
     else:
-        print("[HR Bridge] 当前查询没有返回结果，已保存空结果元数据，建议缩短或重写检索词。")
+        print("[HR Bridge] The current query returned no results. Empty metadata was still saved; consider narrowing or rewriting the search terms.")
 
     registry = _load_registry()
     df_raw = df100.copy()
@@ -453,14 +453,14 @@ try:
 
     if len(df100) == 0:
         module.save_metadata(df100, params, cfg)
-        print("[HR Bridge] 跳过 DOI enrich 和 PDF 下载，因为当前结果为空。")
+        print("[HR Bridge] Skipping DOI enrichment and PDF download because the filtered result set is empty.")
     else:
         if "doi" in df100.columns:
             df100[["venue_type", "venue"]] = df100["doi"].apply(
                 lambda value: module.pd.Series(module.venue_from_doi(value))
             )
         else:
-            print("[HR Bridge] 结果中没有 doi 列，跳过 venue enrich。")
+            print("[HR Bridge] No DOI column was found in the result set; skipping venue enrichment.")
 
         module.save_metadata(df100, params, cfg)
 
@@ -488,9 +488,9 @@ finally:
             import shutil
 
             shutil.rmtree(temp_profile_dir, ignore_errors=True)
-            print(f"[HR Bridge] 已删除临时 profile: {{temp_profile_dir}}")
+            print(f"[HR Bridge] Removed temporary profile: {{temp_profile_dir}}")
         except Exception as error:
-            print(f"[HR Bridge] 删除临时 profile 失败: {{temp_profile_dir}}, error={{error}}")
+            print(f"[HR Bridge] Failed to remove temporary profile: {{temp_profile_dir}}, error={{error}}")
 """
 
 
@@ -505,11 +505,19 @@ from pathlib import Path
 os.environ["PYTHONIOENCODING"] = "utf-8"
 os.environ.setdefault("PYTHONUTF8", "1")
 
+PROJECT_ROOT = Path(r"{project_dir}")
+REPO_ROOT = PROJECT_ROOT.parent.parent
+SRC_DIR = REPO_ROOT / "src"
+
+for candidate in [str(SRC_DIR), str(REPO_ROOT)]:
+    if candidate not in sys.path:
+        sys.path.insert(0, candidate)
+
 from hr_research.integrations.mineru_bridge import run_incremental_mineru
 
 run_incremental_mineru(
     external_script=Path(r"{external_path}"),
-    project_root=Path(r"{project_dir}"),
+    project_root=PROJECT_ROOT,
     pdf_dir=Path(r"{pdf_dir}"),
     out_base=Path(r"{out_base}"),
 )

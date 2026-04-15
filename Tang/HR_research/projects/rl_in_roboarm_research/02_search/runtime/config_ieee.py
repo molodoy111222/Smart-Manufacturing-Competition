@@ -4,12 +4,12 @@ from pathlib import Path
 
 @dataclass
 class Config:
-    TOPIC_TERMS: list = field(default_factory=lambda: ['robotic manipulation',
- 'robot arm control',
+    TOPIC_TERMS: list = field(default_factory=lambda: ['robotic arm control',
  'reinforcement learning',
+ 'manipulation tasks',
  'industrial robotics',
  'motion planning',
- 'task automation'])
+ 'control systems'])
     CONTROL_TERMS: list = field(default_factory=lambda: ['pick-and-place',
  'trajectory tracking',
  'sim-to-real transfer',
@@ -21,8 +21,8 @@ class Config:
  'imitation learning',
  'hierarchical control'])
 
-    START_YEAR: int = 2023
-    END_YEAR: int = 2026
+    START_YEAR: int = 2020
+    END_YEAR: int = 2024
     MAX_ITEMS: int = 40
     ROWS_PER_PAGE: int = 25
     SLEEP_S: float = 0.8

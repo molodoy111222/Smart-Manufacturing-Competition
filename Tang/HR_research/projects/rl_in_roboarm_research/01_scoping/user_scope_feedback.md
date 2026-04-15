@@ -1,6 +1,6 @@
 # Scope Feedback
 
-## User Update | 2026-04-15T10:52:20
+## User Update | 2026-04-15T15:51:03
 
-B
+我要研究把强化学习运用于机械臂控制相关方向
 

@@ -19,6 +19,7 @@ from .papers import (
     build_paper_grounded_assessment,
     collect_layered_note_card_context,
     collect_note_card_catalog,
+    parsed_paper_reading_progress,
     summarize_parsed_papers,
 )
 from .project import bootstrap_project, load_project_manifest, render_search_plan_seed, save_project_manifest
@@ -829,7 +830,7 @@ def _remove_relative_files(project_dir: Path, relative_paths: list[str]) -> list
 
 def _fresh_restart_stage(project_dir: Path) -> str:
     snapshot = _project_snapshot(project_dir)
-    if snapshot["card_count"] > 0:
+    if snapshot["assessment_ready"]:
         return "assessment"
     if snapshot["parsed_count"] > 0 or snapshot["pdf_count"] > 0:
         return "reading"
@@ -851,10 +852,14 @@ def _fresh_stage_status(project_dir: Path) -> dict[str, str]:
         "07_code": "pending",
         "08_writing": "pending",
     }
-    if snapshot["card_count"] > 0:
+    if snapshot["card_count"] > 0 and snapshot["pending_read_count"] <= 0:
         status["04_reading"] = "completed"
+    elif snapshot["card_count"] > 0:
+        status["04_reading"] = "in_progress"
     elif snapshot["parsed_count"] > 0 or snapshot["pdf_count"] > 0:
         status["04_reading"] = "ready"
+    if snapshot["assessment_ready"]:
+        status["05_synthesis"] = "ready"
     return status
 
 
@@ -925,13 +930,15 @@ def _sample_files(folder: Path, suffixes: set[str], limit: int = 5) -> list[str]
 
 
 def _project_snapshot(project_dir: Path) -> dict[str, int | bool]:
+    reading_progress = parsed_paper_reading_progress(project_dir)
+    assessment_path = project_dir / "05_synthesis" / "paper_grounded_assessment.md"
     return {
         "pdf_count": _count_files(project_dir / "03_papers" / "pdfs", {".pdf"}),
         "parsed_count": _count_files(project_dir / "03_papers" / "parsed_markdown", {".md", ".txt"}),
-        "card_count": _count_files(project_dir / "04_reading" / "cards", {".md"}) - int(
-            (project_dir / "04_reading" / "cards" / "_template_paper_note.md").exists()
-        ),
-        "assessment_ready": (project_dir / "05_synthesis" / "paper_grounded_assessment.md").exists(),
+        "primary_parsed_count": int(reading_progress["primary_parsed_count"]),
+        "card_count": int(reading_progress["completed_primary_count"]),
+        "pending_read_count": int(reading_progress["pending_primary_count"]),
+        "assessment_ready": assessment_path.exists() and int(reading_progress["pending_primary_count"]) <= 0,
     }
 
 
@@ -943,13 +950,15 @@ def _sync_state_with_files(project_dir: Path, state: dict) -> None:
     actions["ieee_run"] = bool(actions.get("ieee_run")) or snapshot["pdf_count"] > 0
     actions["mineru_run"] = bool(actions.get("mineru_run")) or snapshot["parsed_count"] > 0
     actions["papers_summarized"] = bool(actions.get("papers_summarized")) or snapshot["card_count"] > 0
-    actions["assessment_generated"] = bool(actions.get("assessment_generated")) or bool(snapshot["assessment_ready"])
+    actions["assessment_generated"] = bool(snapshot["assessment_ready"])
     actions["route_adopted"] = bool(actions.get("route_adopted")) or bool(route_status.get("adopted"))
     actions["writing_packet_generated"] = (
         bool(packet_status.get("exists"))
         and not bool(packet_status.get("stale"))
         and not bool(packet_status.get("blocked_by_blueprint"))
     )
+    if state.get("current_stage") == "assessment" and snapshot["pending_read_count"] > 0:
+        state["current_stage"] = "reading"
 
 
 def _advance_stage_if_ready(project_dir: Path, state: dict) -> None:
@@ -970,7 +979,12 @@ def _advance_stage_if_ready(project_dir: Path, state: dict) -> None:
         elif stage == "acquisition" and (snapshot["pdf_count"] > 0 or snapshot["parsed_count"] > 0):
             state["current_stage"] = "reading"
             changed = True
-        elif stage == "reading" and snapshot["card_count"] > 0 and state["actions"].get("assessment_generated"):
+        elif (
+            stage == "reading"
+            and snapshot["card_count"] > 0
+            and snapshot["pending_read_count"] <= 0
+            and state["actions"].get("assessment_generated")
+        ):
             state["current_stage"] = "assessment"
             changed = True
         elif stage == "assessment" and rounds.get("assessment", 0) >= 1:
@@ -1124,7 +1138,9 @@ def _context_bundle(project_dir: Path, state: dict) -> str:
         f"initial_idea={brief.get('initial_idea', '')}",
         f"pdf_count={snapshot['pdf_count']}",
         f"parsed_count={snapshot['parsed_count']}",
+        f"primary_parsed_count={snapshot['primary_parsed_count']}",
         f"card_count={snapshot['card_count']}",
+        f"pending_read_count={snapshot['pending_read_count']}",
         f"assessment_ready={snapshot['assessment_ready']}",
         f"route_refinement_exists={route_status.get('exists')}",
         f"route_refinement_adopted={route_status.get('adopted')}",
@@ -1205,13 +1221,13 @@ def _search_terms_text(project_dir: Path) -> str:
     plan = manifest.get("search_plan", {}) or {}
     lines = []
     if plan.get("topic_terms"):
-        lines.append("???: " + " / ".join(plan["topic_terms"][:8]))
+        lines.append("Topics: " + " / ".join(plan["topic_terms"][:8]))
     if plan.get("task_terms"):
-        lines.append("???: " + " / ".join(plan["task_terms"][:8]))
+        lines.append("Tasks: " + " / ".join(plan["task_terms"][:8]))
     if plan.get("method_terms"):
-        lines.append("???: " + " / ".join(plan["method_terms"][:8]))
+        lines.append("Methods: " + " / ".join(plan["method_terms"][:8]))
     if plan.get("exclusion_terms"):
-        lines.append("???: " + " / ".join(plan["exclusion_terms"][:8]))
+        lines.append("Exclude: " + " / ".join(plan["exclusion_terms"][:8]))
     return "\n".join(lines)
 
 
@@ -1278,10 +1294,11 @@ def _fallback_agent_message(project_dir: Path, state: dict) -> str:
                 f"There are already {snapshot['pdf_count']} local PDFs, but no parsed text yet.\n"
                 "Reply `yes` and I will parse the PDFs. If you want to inspect the PDFs manually first, you can keep explaining."
             )
-        if snapshot["card_count"] <= 0:
+        if snapshot["pending_read_count"] > 0:
             return (
-                f"There are now {snapshot['parsed_count']} parsed files.\n"
-                "Reply `yes` and I will generate note cards plus a reading digest, then discuss whether this idea has already been done and where the gap is."
+                f"I currently have {snapshot['card_count']} completed reading note card(s) covering {snapshot['card_count']}/{snapshot['primary_parsed_count']} primary parsed papers.\n"
+                f"There are still {snapshot['pending_read_count']} parsed paper(s) left to read.\n"
+                "Reply `yes` and I will continue reading the remaining parsed papers before moving into assessment."
             )
         if not state["actions"].get("assessment_generated"):
             return (
@@ -1527,8 +1544,8 @@ def _execute_ieee(project_dir: Path, state: dict) -> None:
     runner = project_dir / "02_search" / "runtime" / "run_ieee_pipeline.py"
     print(
         "\n[Agent]\n"
-        "????? IEEE ???????????\n"
-        "??????????? IEEE ???????????????? Enter ???\n"
+        "Launching the IEEE download bridge now.\n"
+        "If IEEE sign-in is needed, finish it in the browser window and press Enter when prompted.\n"
     )
     code, output = _run_python_script_live(runner, runner.parent)
     state["actions"]["ieee_run"] = code == 0
@@ -1539,15 +1556,15 @@ def _execute_ieee(project_dir: Path, state: dict) -> None:
     _update_stage(project_dir, "search", "completed" if code == 0 else "failed")
     print(
         "\n[Agent]\n"
-        f"IEEE ???????exit={code}?\n"
-        f"?? metadata ?? {batch_summary['item_count']} ?????? {batch_summary['new_entries']} ???? {batch_summary['known_entries']} ??\n"
-        f"??????? {batch_summary['batch_path']}\n"
+        f"IEEE run finished with exit={code}.\n"
+        f"Batch metadata: total={batch_summary['item_count']}, new={batch_summary['new_entries']}, known={batch_summary['known_entries']}.\n"
+        f"Batch file: {batch_summary['batch_path']}\n"
     )
 
 
 def _execute_mineru(project_dir: Path, state: dict) -> int:
     runner = project_dir / "03_papers" / "runtime" / "run_mineru_pipeline.py"
-    print("\n[Agent]\n????? MinerU ???????????\n")
+    print("\n[Agent]\nLaunching the MinerU bridge for incremental PDF parsing.\n")
     code, output = _run_python_script_live(runner, runner.parent)
     parsed_dir = project_dir / "03_papers" / "parsed_markdown"
     parsed_count = _count_files(parsed_dir, {".md", ".txt"})
@@ -1569,30 +1586,31 @@ def _execute_mineru(project_dir: Path, state: dict) -> int:
         samples = "\n".join(f"- {item}" for item in sample_files) if sample_files else "- (no sample names)"
         print(
             "\n[Agent]\n"
-            f"MinerU ???????exit={code}?\n"
-            f"???? {parsed_count} ????????? {parsed_dir}\n"
-            f"??????\n{samples}\n"
+            f"MinerU finished with exit={code}.\n"
+            f"Parsed files detected: {parsed_count} under {parsed_dir}\n"
+            f"Sample outputs:\n{samples}\n"
         )
     elif code == 0:
         print(
             "\n[Agent]\n"
-            f"MinerU ??? exit={code}?????????????????\n"
-            f"????: {parsed_dir}\n"
-            "??????????????????????????????\n"
+            f"MinerU exited with code {code}, but no parsed markdown was detected yet.\n"
+            f"Checked directory: {parsed_dir}\n"
+            "Please inspect the MinerU log and output folder before moving to summarization.\n"
         )
     else:
-        print(f"\n[Agent]\nMinerU ???????exit={code}?\n")
+        print(f"\n[Agent]\nMinerU failed with exit={code}.\n")
     return parsed_count
 
 
 def _auto_continue_after_mineru(project_dir: Path, state: dict, client: OpenAICompatClient) -> bool:
     snapshot = _project_snapshot(project_dir)
-    if snapshot["parsed_count"] <= 0 or snapshot["card_count"] > 0:
+    if snapshot["parsed_count"] <= 0 or snapshot["pending_read_count"] <= 0:
         return False
 
     print(
         "\n[Agent]\n"
-        "?????????? MinerU ?????????????????????????? `/summarize` ???? `yes`?\n"
+        "MinerU produced parsed text and there are still unread parsed papers.\n"
+        "I will continue with `/summarize` automatically.\n"
     )
     _execute_summarize(project_dir, state, client)
     return True
@@ -1604,31 +1622,49 @@ def _execute_summarize(project_dir: Path, state: dict, client: OpenAICompatClien
 
     print(
         "\n[Agent]\n"
-        "???????????\n"
-        "???????????????????????? note card??? digest??? paper-grounded assessment?\n"
+        "Starting paper summarization now.\n"
+        "I will turn parsed markdown into note cards, a digest, and a paper-grounded assessment when possible.\n"
     )
     count, digest_path = summarize_parsed_papers(project_dir, client=client, progress=progress)
-    assessment_path = build_paper_grounded_assessment(project_dir, client=client, progress=progress)
+    snapshot_after_reading = _project_snapshot(project_dir)
+    assessment_path = None
+    if count > 0 and snapshot_after_reading["pending_read_count"] <= 0:
+        assessment_path = build_paper_grounded_assessment(project_dir, client=client, progress=progress)
     state["actions"]["papers_summarized"] = count > 0
     state["actions"]["assessment_generated"] = assessment_path is not None and assessment_path.exists()
     _append_session(
         project_dir,
         "System",
-        f"Summarized {count} parsed papers. Assessment={assessment_path if assessment_path else '(not generated)'}",
+        (
+            f"Reading coverage now includes {count}/{snapshot_after_reading['primary_parsed_count']} primary parsed papers. "
+            f"Pending={snapshot_after_reading['pending_read_count']}. "
+            f"Assessment={assessment_path if assessment_path else '(not generated yet)'}"
+        ),
     )
     _append_stage_note(
         project_dir,
         "reading",
         "System",
-        f"Summarized {count} parsed papers. Digest: {digest_path}\nAssessment: {assessment_path}",
+        (
+            f"Reading coverage now includes {count}/{snapshot_after_reading['primary_parsed_count']} primary parsed papers.\n"
+            f"Pending: {snapshot_after_reading['pending_read_count']}\n"
+            f"Digest: {digest_path}\n"
+            f"Assessment: {assessment_path}"
+        ),
     )
-    _update_stage(project_dir, "reading", "completed" if count > 0 else "pending")
+    if count > 0 and snapshot_after_reading["pending_read_count"] <= 0:
+        _update_stage(project_dir, "reading", "completed")
+    elif count > 0:
+        _update_stage(project_dir, "reading", "in_progress")
+    else:
+        _update_stage(project_dir, "reading", "pending")
     if assessment_path and assessment_path.exists():
         _update_stage(project_dir, "assessment", "ready")
     print(
         "\n[Agent]\n"
-        f"??? {count} ????????????: {digest_path}\n"
-        f"????????: {assessment_path if assessment_path else '(not generated)'}\n"
+        f"Reading coverage now includes {count}/{snapshot_after_reading['primary_parsed_count']} primary parsed paper(s). Pending: {snapshot_after_reading['pending_read_count']}\n"
+        f"Digest path: {digest_path}\n"
+        f"Assessment path: {assessment_path if assessment_path else '(not generated yet)'}\n"
     )
 
 
@@ -1807,7 +1843,7 @@ def _show_help() -> str:
         "/status      Show current stage and local artifact status\n"
         "/run_ieee    Run the paper retrieval/download bridge\n"
         "/run_mineru  Run the PDF parsing bridge\n"
-        "/summarize   Generate paper note cards, reading digest, and assessment\n"
+        "/summarize   Continue generating remaining paper note cards and the reading digest; assess once reading is complete\n"
         "/assess      Regenerate the paper-grounded assessment\n"
         "/adopt       Explicitly adopt the current grounded route and freeze it into route_refinement.md\n"
         "/codegen     Rebuild the structured code blueprint\n"
@@ -1828,8 +1864,8 @@ def _manual_next_message(project_dir: Path, state: dict) -> str | None:
         return "还没有本地论文。先执行 `/run_ieee`，或者直接回复 `yes` 开始下载。"
     if stage == "reading" and snapshot["parsed_count"] == 0:
         return "还没有解析文本。先执行 `/run_mineru`，或者直接回复 `yes` 开始解析 PDF。"
-    if stage == "reading" and snapshot["card_count"] <= 0:
-        return "还没有论文卡片。先执行 `/summarize`，或者直接回复 `yes` 生成摘要与文献判断。"
+    if stage == "reading" and snapshot["pending_read_count"] > 0:
+        return "还有已解析但未读完的论文。先执行 `/summarize`，或者直接回复 `yes` 继续补齐剩余论文卡片。"
     if stage == "assessment" and state["stage_rounds"].get("assessment", 0) <= 0:
         return "先看一轮 paper-grounded assessment，再决定保留哪条研究路线。"
     if stage == "ideation" and not state.get("actions", {}).get("route_adopted"):
@@ -1881,7 +1917,9 @@ def _handle_command(project_dir: Path, state: dict, client: OpenAICompatClient, 
             f"current_stage={state['current_stage']}\n"
             f"pdf_count={snapshot['pdf_count']}\n"
             f"parsed_count={snapshot['parsed_count']}\n"
+            f"primary_parsed_count={snapshot['primary_parsed_count']}\n"
             f"card_count={snapshot['card_count']}\n"
+            f"pending_read_count={snapshot['pending_read_count']}\n"
             f"assessment_ready={snapshot['assessment_ready']}\n"
             f"route_refinement_exists={route.get('exists')}\n"
             f"route_refinement_adopted={route.get('adopted')}\n"
@@ -1958,13 +1996,13 @@ def _is_yes(text: str) -> bool:
 def _is_search_intent(text: str) -> bool:
     lowered = text.strip().lower()
     search_markers = [
-        "??",
-        "??",
-        "??",
-        "???",
-        "???",
-        "???",
-        "???",
+        "搜",
+        "检索",
+        "查找",
+        "查论文",
+        "文献",
+        "再搜",
+        "补充搜索",
         "lookup",
         "search",
         "look up",
@@ -1997,8 +2035,8 @@ def _handle_followup_search_request(
     _append_session(project_dir, "System", "Follow-up search requested; search plan refreshed and IEEE pipeline started.")
     print(
         "\n[Agent]\n"
-        "?????????????????? search plan??????? IEEE ?????\n"
-        "????????????????????????????????\n"
+        "I captured your follow-up search request, refreshed the search plan, and will run the IEEE step again.\n"
+        "This may add new metadata or PDFs on top of the current project state.\n"
     )
     _execute_ieee(project_dir, state)
     _advance_stage_if_ready(project_dir, state)
@@ -2023,17 +2061,27 @@ def _handle_stage_shortcut(project_dir: Path, state: dict, client: OpenAICompatC
         _advance_stage_if_ready(project_dir, state)
         return True
 
-    if stage == "reading" and snapshot["parsed_count"] > 0 and snapshot["card_count"] <= 0:
+    if stage == "reading" and snapshot["parsed_count"] > 0 and snapshot["pending_read_count"] > 0:
         _execute_summarize(project_dir, state, client)
         _advance_stage_if_ready(project_dir, state)
         return True
 
-    if stage == "reading" and snapshot["card_count"] > 0 and not state["actions"].get("assessment_generated"):
+    if (
+        stage == "reading"
+        and snapshot["card_count"] > 0
+        and snapshot["pending_read_count"] <= 0
+        and not state["actions"].get("assessment_generated")
+    ):
         _execute_assessment(project_dir, state, client)
         _advance_stage_if_ready(project_dir, state)
         return True
 
-    if stage == "assessment" and snapshot["card_count"] > 0 and not state["actions"].get("assessment_generated"):
+    if (
+        stage == "assessment"
+        and snapshot["card_count"] > 0
+        and snapshot["pending_read_count"] <= 0
+        and not state["actions"].get("assessment_generated")
+    ):
         _execute_assessment(project_dir, state, client)
         _advance_stage_if_ready(project_dir, state)
         return True
@@ -2059,19 +2107,19 @@ def _load_or_create_project(
         brief = parse_research_brief(brief_path.resolve())
     else:
         brief = ResearchBrief(
-            project_name=_prompt("??? / project_name", "interactive-research-project"),
-            domain=_prompt("?? / domain"),
-            problem_statement=_prompt("?? / problem_statement"),
-            initial_idea=_prompt("???? / initial_idea"),
-            desired_outcomes=_prompt_list("???? / desired_outcomes"),
-            keywords_positive=_prompt_list("????? / keywords_positive"),
-            keywords_negative=_prompt_list("????? / keywords_negative"),
-            candidate_methods=_prompt_list("???? / candidate_methods"),
-            available_assets=_prompt_list("???? / available_assets"),
-            preferred_venues=_prompt_list("???? / preferred_venues"),
-            evaluation_targets=_prompt_list("???? / evaluation_targets"),
-            questions_for_agent=_prompt_list("???????????? / questions_for_agent"),
-            writing_goal=_prompt("?????? / writing_goal", "???????????????"),
+            project_name=_prompt("Project name / project_name", "interactive-research-project"),
+            domain=_prompt("Domain / domain"),
+            problem_statement=_prompt("Problem statement / problem_statement"),
+            initial_idea=_prompt("Initial idea / initial_idea"),
+            desired_outcomes=_prompt_list("Desired outcomes / desired_outcomes"),
+            keywords_positive=_prompt_list("Positive keywords / keywords_positive"),
+            keywords_negative=_prompt_list("Negative keywords / keywords_negative"),
+            candidate_methods=_prompt_list("Candidate methods / candidate_methods"),
+            available_assets=_prompt_list("Available assets / available_assets"),
+            preferred_venues=_prompt_list("Preferred venues / preferred_venues"),
+            evaluation_targets=_prompt_list("Evaluation targets / evaluation_targets"),
+            questions_for_agent=_prompt_list("Questions for agent / questions_for_agent"),
+            writing_goal=_prompt("Writing goal / writing_goal", "Draft a research-ready technical report"),
         )
 
     search_plan = build_search_plan(brief, settings, client=client)

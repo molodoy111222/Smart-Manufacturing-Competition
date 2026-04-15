@@ -157,6 +157,7 @@ set HR_INTERACTIVE_MAX_TOKENS=2400
 set HR_INTERACTIVE_CONTINUE_MAX_TOKENS=2000
 python -m hr_research.cli interactive --project .\projects\fault-style-transfer-research --root .
 ```
+python -m hr_research.cli interactive --project .\projects\rl_in_roboarm_research --root .
 
 如果你想在同一个项目目录里从头重走流程，就加上 `--fresh`。
 

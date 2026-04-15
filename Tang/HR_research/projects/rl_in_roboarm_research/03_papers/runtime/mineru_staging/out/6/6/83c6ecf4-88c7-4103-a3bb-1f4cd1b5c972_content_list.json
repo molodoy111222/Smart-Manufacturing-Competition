@@ -1,0 +1,3025 @@
+[
+    {
+        "type": "text",
+        "text": "Multi-Task Deep Reinforcement Learning for Terahertz NOMA Resource Allocation With Hybrid Discrete and Continuous Actions ",
+        "text_level": 1,
+        "bbox": [
+            75,
+            74,
+            914,
+            174
+        ],
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "Zhifeng Hu , Chong Han , Senior Member, IEEE, Yansha Deng , Senior Member, IEEE, and Xudong Wang , Fellow, IEEE ",
+        "bbox": [
+            149,
+            184,
+            838,
+            217
+        ],
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "Abstract—Terahertz $\\mathbf { ( T H z ) }$ non-orthogonal multiple access (NOMA) networks have great potential for next-generation wireless communications, by providing promising ultra-high data rates and user fairness. In THz-NOMA networks, efficient and effective long-term beamforming-bandwidth-power (BBP) allocation is yet an open problem due to its non-deterministic polynomial-time hard (NP-hard) nature. In this article, the continuous property of power and sub-arrays ratios assignment and the discrete property of subbands allocation are carefully treated. In light of these attributes, an offline hybrid discrete and continuous actions (DISCO) multitask deep reinforcement learning (DRL) algorithm is proposed to maximize the long-term throughput. Specifically, the deployment of multi-task learning enables the actor of DISCO to smartly integrate two state-of-the-art DRL algorithms, e.g., actor-critic (AC) that only selects discrete actions and deep deterministic policy gradient (DDPG) that only generates continuous actions. Rigorous theoretical derivations for the neural network design and backpropagation process are provided to tailor our proposed DISCO for the BBP problem. Compared to the benchmark no-learning and conventional DRL algorithms, DISCO enhances the network throughput, while achieving good fairness among users. Furthermore, DISCO consumes hundred-of-millisecond computational time, revealing the practicability of DISCO. ",
+        "bbox": [
+            62,
+            257,
+            486,
+            545
+        ],
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "Index Terms—Deep reinforcement learning (DRL), nonorthogonal multiple access (NOMA), Terahertz (THz) networks. ",
+        "bbox": [
+            62,
+            555,
+            484,
+            580
+        ],
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "I. INTRODUCTION ",
+        "text_level": 1,
+        "bbox": [
+            212,
+            590,
+            335,
+            603
+        ],
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "D RIVEN by the dramatic growth in the number of mobiledevices, multiple Tera-bit-per-second (Tbps) wireless data ",
+        "text_level": 1,
+        "bbox": [
+            62,
+            611,
+            484,
+            640
+        ],
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "Manuscript received 22 September 2022; revised 31 October 2023; accepted 17 March 2024. Date of publication 27 March 2024; date of current version 15 August 2024. This work was supported in part by the National Natural Science Foundation of China under Grant 62171280 and in part by the Fundamental Research Funds for the Central Universities of China. The review of this article was coordinated by Prof. Yacine Ghamri-Doudane. (Corresponding author: Chong Han.) ",
+        "bbox": [
+            62,
+            651,
+            486,
+            731
+        ],
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "Zhifeng Hu is with the Terahertz Wireless Communications (TWC) Laboratory, Shanghai Jiao Tong University, Shanghai 200240, China (e-mail: zhifeng.hu $@$ sjtu.edu.cn). ",
+        "bbox": [
+            60,
+            732,
+            484,
+            765
+        ],
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "Chong Han is with the Terahertz Wireless Communications (TWC) Laboratory, Shanghai Jiao Tong University, Shanghai 200240, China, and also with the Department of Electronic Engineering and the Cooperative Medianet Innovation Center (CMIC), Shanghai Jiao Tong University, Shanghai 200240, China (e-mail: chong.han $@$ sjtu.edu.cn). ",
+        "bbox": [
+            60,
+            765,
+            484,
+            821
+        ],
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "Yansha Deng is with the Department of Engineering, King’s College London, WC2R 2LS London, U.K. (e-mail: yansha.deng@kcl.ac.uk). ",
+        "bbox": [
+            60,
+            821,
+            486,
+            844
+        ],
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "Xudong Wang is with the University of Michigan-Shanghai Jiao Tong University (UM-SJTU) Joint Institute, Shanghai Jiao Tong University, Shanghai 200240, China (e-mail: wxudong@sjtu.edu.cn). ",
+        "bbox": [
+            62,
+            844,
+            484,
+            888
+        ],
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "rates and ubiquitous connectivity requirements challenge current radio access technologies. With the multi-GHz bandwidth resource, wireless communications in the Terahertz (THz) band $( 0 . 1 \\mathrm { - } 1 0 ~ \\mathrm { T H z } )$ ) promise ultra-broadband capacity for $^ { 6 \\mathrm { ~ G ~ } }$ and beyond systems [1]. Meanwhile, non-orthogonal multiple access (NOMA) mechanisms exploring the power domain while sharing the frequency/time domain can support massive connectivity and high spectral efficiency [2], [3], [4], [5]. ",
+        "bbox": [
+            505,
+            257,
+            929,
+            376
+        ],
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "The integration of NOMA and THz communications enables the novel paradigm of a THz-NOMA network [6], due to the following benefits. First, by employing very large arrays of submillimeter-long antennas in NOMA systems, THz hybrid beamforming can further improve the spectral efficiency [7], [8], [9], [10]. More specifically, hybrid precoding can dynamically steer the beam directions. Second, the ultra-broad spectrum resource in the THz band guarantees high and fair quality-of-service (QoS) [11]. Third, the NOMA achieves higher data rate performance and improved massive connectivity than the orthogonal multiple access (OMA) by exploring the power domain. This is empowered by successive interference cancellation (SIC) techniques that suppress the interference among users [12], [13], [14]. Although the THz-NOMA is promising, there is still a research gap from effectively and efficiently utilizing the resource in a long-term time to serve multiple user equipments (UEs), which is motivated by the ultra-high data rate demands in the forthcoming $^ { 6 \\mathrm { G } }$ and beyond systems. One major reason for this gap is the non-deterministic polynomial-time hardness (NP-hardness) feature of the long-term joint optimization problem with the correlation among the beamforming, bandwidth, and power (BBP) allocation [15], [16], [17]. Specifically, since NOMA explores the power domain for massive exploration, proper power allocation is crucial for the throughput of NOMA networks [15], [17]. In addition, thanks to the peculiarities of THz communications, on one hand, the ultra-broad THz band can provide multiple sub-bands with large bandwidths. On the other hand, sub-millimeter-long antennas brought by the THz band enable the implementation of hybrid beamforming with a large number of sub-arrays. To unleash the potential of the THz band for the enhancement of the network capacity and spectral efficiency of NOMA systems, an efficient allocation strategy for sub-bands and sub-arrays is considerable as well. Therefore, the long-term joint optimization for BBP resource allocation has a great potential to further improve the throughput of THz-NOMA to satisfy the large traffic demands in next-generation wireless communication systems. ",
+        "bbox": [
+            505,
+            377,
+            929,
+            890
+        ],
+        "page_idx": 0
+    },
+    {
+        "type": "discarded",
+        "text": "0018-9545 $\\circledcirc$ 2024 IEEE. Personal use is permitted, but republication/redistribution requires IEEE permission. See https://www.ieee.org/publications/rights/index.html for more information. ",
+        "bbox": [
+            196,
+            916,
+            792,
+            939
+        ],
+        "page_idx": 0
+    },
+    {
+        "type": "discarded",
+        "text": "IEEE TRANSACTIONS ON VEHICULAR TECHNOLOGY, VOL. 73, NO. 8, AUGUST 2024 ",
+        "bbox": [
+            60,
+            40,
+            515,
+            50
+        ],
+        "page_idx": 0
+    },
+    {
+        "type": "discarded",
+        "text": "Authorized licensed use limited to: TONGJI UNIVERSITY. Downloaded on April 15,2026 at 03:07:07 UTC from IEEE Xplore. Restrictions apply. ",
+        "bbox": [
+            117,
+            962,
+            872,
+            973
+        ],
+        "page_idx": 0
+    },
+    {
+        "type": "discarded",
+        "text": "11647 ",
+        "bbox": [
+            898,
+            40,
+            927,
+            49
+        ],
+        "page_idx": 0
+    },
+    {
+        "type": "discarded",
+        "text": "Digital Object Identifier 10.1109/TVT.2024.3381238 ",
+        "bbox": [
+            74,
+            878,
+            360,
+            888
+        ],
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "",
+        "bbox": [
+            69,
+            80,
+            491,
+            125
+        ],
+        "page_idx": 1
+    },
+    {
+        "type": "text",
+        "text": "Existing resource allocation solutions, with the aim at maximizing the throughput in NOMA networks, can be classified into the following two categories. On one hand, non-learning optimization solutions are widely investigated. For example, the iterative Lagrange multiplier solutions were leveraged for such optimizing issues in [6], [18], [19], [20], [21], [22], [23], [24], [25], [26], [27], [28]. However, such solutions might suffer from prohibitively high complexity and hence lead to obsolete allocation results after the computation time, which brings a challenge to the pragmatic viability of these solutions. This problem also limits the implementation of a recent greedy algorithm [29]. In particular, this greedy algorithm deployed complex waterfilling and time-consuming greedy resource allocations to achieve QoS requirements and maximize the throughput, respectively. Aiming at attaining a good performance of throughput and fairness, a low-complex proportional fairness-based power allocation solution was proposed as well [30]. This method reduced the computational burden dramatically by relaxing the problem to power allocation for each sub-band and calculating the explicit expression of the optimal solution. However, this scheme lacked the consideration of concurrent massive connectivity and other types of resource allocation. ",
+        "bbox": [
+            69,
+            126,
+            493,
+            455
+        ],
+        "page_idx": 1
+    },
+    {
+        "type": "text",
+        "text": "On the other hand, reinforcement learning and deep reinforcement learning (RL/DRL) methods have been recently proposed in [31], [32], [33] for the throughput maximization with reduced complexity for allocation problems. Unfortunately, RL in [31] was computationally complex to calculate the expected accumulated future reward for each combination of state and action. Another DRL framework has been adopted for the bandwidth allocation in [32], while iterative Lagrange multipliers were still adopted for power allocation with high complexity. In [33], the sub-channel and power allocations were jointly solved by a DRL algorithm. However, to deal with the hybrid continuous and discrete action space, this algorithm quantized the continuous actions as discrete levels, which led to performance degradation of the learning agent. DRL framework for the hybrid discrete and continuous actions was studied in [34] to optimize the massive access with different random access channel schemes. However, the memory burden caused by repetitive storing the same states and rewards in all schemes can be mitigated. With such a problem addressed, the idea of concurrently determining the discrete and continuous actions is a latent solution for the BBP optimization problem. ",
+        "bbox": [
+            69,
+            457,
+            493,
+            772
+        ],
+        "page_idx": 1
+    },
+    {
+        "type": "text",
+        "text": "Different from the aforementioned studies, we aim at solving the long-term BBP resource allocation problem in THz-NOMA networks based on a DRL method. The objective is to maximize long-term throughput under limited resources and the QoS requirement. We consider two assumptions for the practical implementation of THz-NOMA networks in the following. First, the dynamic array-of-subarrays (DAoSA) hybrid beamforming is adopted to intelligently adjust the allocation of sub-arrays, or equivalently, beamforming [35]. Second, we adopt the network topology that each beam serves a multiple-user cluster, with $K$ sub-bands. For each sub-band, two users are selected as a group. Within one group, two users share the same beam and sub-band, while NOMA is applied to explore the power domain. This topology leads to the following two benefits. On one hand, 2-user grouping, which applies NOMA, can not only reduce the complexity of SIC on the receivers, but also mitigates the SIC error, since only the co-channel interference from one UE in each group is cancelled [23], [36]. On the other hand, to further improve the capacity of NOMA in terms of massive connectivity with keeping low co-channel interference, multiple 2-user NOMA groups are served in each beam in an OMA way with multiple sub-bands, which follows the trend of hybrid massive access [6], [36], supporting more than 2 users in a beam. Theoretically, such a topology can serve at most $2 K$ users in a beam. However, the large number of alternatives of user groups brought by a large number of users in a beam can incur a heavy computational burden for sub-band allocations. For ease of practical implementation, we need to constrain the complexity of sub-band allocations with a limited number of users. Therefore, we consider the 4-user cluster in each beam in this work. Such a consideration benefits the DRL solution design via the pre-defined number of users as well. ",
+        "bbox": [
+            69,
+            775,
+            493,
+            938
+        ],
+        "page_idx": 1
+    },
+    {
+        "type": "text",
+        "text": "",
+        "bbox": [
+            511,
+            80,
+            936,
+            395
+        ],
+        "page_idx": 1
+    },
+    {
+        "type": "text",
+        "text": "To solve the dynamic resource allocation problem over time, we propose a DRL framework in the context of THz-NOMA networks, by addressing the aforementioned challenges. Concretely, based on channel information observed from the THz-NOMA network states, we design a hybrid discrete and continuous actions multi-task deep reinforcement learning (DISCO) algorithm. DISCO solves the BBP problem by jointly generating the allocation policy with hybrid continuous power and subarray ratios allocation as well as discrete sub-band assignment as actions. The main contributions of this paper are summarized as follows. ",
+        "bbox": [
+            513,
+            397,
+            936,
+            560
+        ],
+        "page_idx": 1
+    },
+    {
+        "type": "text",
+        "text": "- In a THz-NOMA network, we formulate a joint BBP resource allocation problem. This BBP problem can unleash the potential of NOMA that explores power domain and the THz band that provides multiple sub-bands and a large number of sub-arrays for the improvement of network capacity. In particular, our BBP problem aims at maximizing the long-term network throughput within physical constraints for limited power, sub-band and sub-array resources, as well as the minimum data rate requirement. Then, we devise a reward mechanism and a hybrid output scheme to transform the BBP issue into a DRL model with the guarantee that the physical constraints are not violated.   \nWe design a DISCO framework to solve the BBP resource allocation problem. The hybrid discrete and continuous actions to allocate sub-arrays, sub-bands, and power can be decided timely without knowing the locations of UEs. Our proposed multi-task architecture enables the cooperative training for the sub-array, sub-band, and power allocations, which are the hybrid continuous and discrete actions with a large discrete action space. The effectiveness of the DISCO framework in maximizing throughput is rigorously verified by our theoretical derivations. Specifically, through strict mathematical analysis, on one hand, we determine an efficient design of output forms of the DRL model for different types of sources. On the other hand, the ",
+        "bbox": [
+            526,
+            565,
+            936,
+            939
+        ],
+        "page_idx": 1
+    },
+    {
+        "type": "discarded",
+        "text": "IEEE TRANSACTIONS ON VEHICULAR TECHNOLOGY, VOL. 73, NO. 8, AUGUST 2024 ",
+        "bbox": [
+            481,
+            40,
+            936,
+            50
+        ],
+        "page_idx": 1
+    },
+    {
+        "type": "discarded",
+        "text": "Authorized licensed use limited to: TONGJI UNIVERSITY. Downloaded on April 15,2026 at 03:07:07 UTC from IEEE Xplore. Restrictions apply. ",
+        "bbox": [
+            116,
+            962,
+            868,
+            974
+        ],
+        "page_idx": 1
+    },
+    {
+        "type": "discarded",
+        "text": "",
+        "bbox": [
+            70,
+            41,
+            99,
+            49
+        ],
+        "page_idx": 1
+    },
+    {
+        "type": "image",
+        "img_path": "images/7776c02c03c4252d5e84037e88a333b4cfe311cd00b0fa22cbfed61f94d3a186.jpg",
+        "image_caption": [
+            "Fig. 1. THz-NOMA network. "
+        ],
+        "image_footnote": [],
+        "bbox": [
+            70,
+            79,
+            468,
+            279
+        ],
+        "page_idx": 2
+    },
+    {
+        "type": "text",
+        "text": "detailed backpropagation processes for all the components of our proposed DISCO architecture are provided. To avoid trapping in local optimum and improve the convergence, we further implement the $\\epsilon$ -greedy strategy, the experience replay method, the target networks, and the learning rate decay in DISCO. ",
+        "bbox": [
+            95,
+            329,
+            486,
+            419
+        ],
+        "page_idx": 2
+    },
+    {
+        "type": "text",
+        "text": "We evaluate the performance of our proposed DISCO algorithm. Remarkably, DISCO improves the conventional DRL algorithms in solving the complex BBP problem of THz-NOMA networks. Moreover, DISCO achieves higher throughput than non-learning algorithms, such as the greedy algorithm and the proportional-based fairness algorithm. In particular, under the BS with 10 beams, 64 sub-arrays, 10 sub-bands, and $2 0 ~ \\mathrm { d B m }$ transmit power, DISCO outperforms the state-of-the-art nonlearning algorithms and conventional DRL method by $9 . 7 \\%$ and $49 \\%$ , respectively, in terms of the throughput with low computational complexity. In addition, 0.653 Jain’s fairness index, 930 proportional fairness, and $0 . 1 3 8 \\mathrm { s }$ running time reveal that DISCO achieves a good trade-off among throughput, fairness, as well as time-efficiency. ",
+        "bbox": [
+            77,
+            420,
+            486,
+            645
+        ],
+        "page_idx": 2
+    },
+    {
+        "type": "text",
+        "text": "The rest of the paper is organized as follows. We depict a THz-NOMA network and formulate the joint BBP allocation problem in Section II. The framework of the DRL method is discussed in Section III. DISCO algorithm is detailed in Section IV. Extensive performance evaluation and analysis are elaborated in Section V. Lastly, we draw the conclusion in Section VI. ",
+        "bbox": [
+            62,
+            647,
+            486,
+            736
+        ],
+        "page_idx": 2
+    },
+    {
+        "type": "text",
+        "text": "II. SYSTEM MODEL AND PROBLEM FORMULATION ",
+        "text_level": 1,
+        "bbox": [
+            102,
+            757,
+            446,
+            771
+        ],
+        "page_idx": 2
+    },
+    {
+        "type": "text",
+        "text": "We consider a downlink THz-NOMA network as shown in Fig. 1. As depicted, one base station (BS) serves $U$ randomly distributed UEs. The BS has $M$ beams and $K$ sub-bands in the THz spectrum. ",
+        "bbox": [
+            60,
+            777,
+            486,
+            838
+        ],
+        "page_idx": 2
+    },
+    {
+        "type": "text",
+        "text": "A. $T H z$ -NOMA System Model ",
+        "text_level": 1,
+        "bbox": [
+            62,
+            858,
+            267,
+            873
+        ],
+        "page_idx": 2
+    },
+    {
+        "type": "text",
+        "text": "We consider the hybrid beamforming with the DAoSA architecture [35], as shown in Fig. 2. This structure facilitates the dynamic adjustments of the number of sub-arrays and beamwidth generated by the BS through a switch network. In the DAoSA structure, each sub-array contains $N _ { x } \\times N _ { y }$ planar antennas, and the number of sub-arrays is $S _ { \\mathrm { m a x } }$ . ",
+        "bbox": [
+            60,
+            880,
+            486,
+            939
+        ],
+        "page_idx": 2
+    },
+    {
+        "type": "image",
+        "img_path": "images/567700a9ae938c43efcad61268307e5fe37f5fee835f9fe136a25403e2eb3fc5.jpg",
+        "image_caption": [
+            "Fig. 2. Hybrid beamforming with DAoSA applied. "
+        ],
+        "image_footnote": [],
+        "bbox": [
+            513,
+            83,
+            917,
+            219
+        ],
+        "page_idx": 2
+    },
+    {
+        "type": "text",
+        "text": "",
+        "bbox": [
+            503,
+            263,
+            929,
+            294
+        ],
+        "page_idx": 2
+    },
+    {
+        "type": "text",
+        "text": "With this design, the multiple-input and multiple-output (MIMO) channel response ${ \\bf H } ( m , k , u )$ for the $u ^ { \\mathrm { t h } }$ UE in the $m ^ { \\mathrm { t h } }$ beam and the $k ^ { \\mathrm { { t h } } }$ sub-band is ",
+        "bbox": [
+            503,
+            295,
+            929,
+            338
+        ],
+        "page_idx": 2
+    },
+    {
+        "type": "equation",
+        "img_path": "images/ee5cc661f6055b7d4f1d3940732c7e499dbb2daaea0c3fbc82e90a0b3b18b842.jpg",
+        "text": "$$\n\\begin{array} { r } { { \\bf H } ( m , k , u ) = \\sqrt { ( S _ { \\mathrm { T _ { x } } } ( m ) N _ { x } N _ { y } ) ( S _ { \\mathrm { R _ { x } } } N _ { x } N _ { y } ) } G _ { \\mathrm { T _ { x } } } G _ { \\mathrm { R _ { x } } } } \\\\ { \\cdot \\ \\mathbf { a } _ { \\mathrm { R _ { x } } } ( \\theta _ { \\mathrm { R _ { x } } } ) \\mathbf { a } ^ { * } _ { \\mathrm { T _ { x } } } ( \\theta _ { \\mathrm { T _ { x } } } ) | \\alpha ( m , k , u ) | ^ { 2 } , \\quad \\quad } \\end{array}\n$$",
+        "text_format": "latex",
+        "bbox": [
+            528,
+            342,
+            904,
+            395
+        ],
+        "page_idx": 2
+    },
+    {
+        "type": "text",
+        "text": "where $S _ { \\mathrm { R _ { x } } }$ and $S _ { \\mathrm { T _ { x } } } ( m )$ represent the number of sub-arrays for each UE and the $m ^ { \\mathrm { t h } }$ beam of the BS, $G _ { \\mathrm { T _ { x } } }$ and $G _ { \\mathrm { R _ { x } } }$ denote the antenna gain for the BS and UE, $\\mathbf { a } _ { \\mathrm { T _ { x } } }$ and $\\mathbf { a } _ { \\mathrm { R _ { x } } }$ describe the steering vector for the BS and UE, $( \\cdot ) ^ { * }$ denote the conjugate transpose operator, $\\theta _ { \\mathrm { { T _ { x } } } }$ and $\\theta _ { \\mathrm { R _ { x } } }$ refer to the angle of departure and arrival (AoD/AoA). By adopting $N _ { x } \\times N _ { y }$ antennas on a planar sub-array, and $d _ { s a }$ as the spacing of neighboring antennas, the array steering vector for direction $\\theta$ is given by ",
+        "bbox": [
+            505,
+            398,
+            929,
+            520
+        ],
+        "page_idx": 2
+    },
+    {
+        "type": "equation",
+        "img_path": "images/d22ab5935c2338a83427e0c98f0cb75f88f3ec07b18d9ac59f44c91a0de6180a.jpg",
+        "text": "$$\n\\mathbf { a } ( \\theta ) = \\frac { 1 } { \\sqrt { N _ { x } N _ { y } } } \\left[ 1 , \\dots , e ^ { j \\frac { 2 \\pi d _ { s a } } { \\lambda } ( n _ { x } + n _ { y } ) \\sin ( \\theta ) } , \\right.\n$$",
+        "text_format": "latex",
+        "bbox": [
+            553,
+            525,
+            872,
+            560
+        ],
+        "page_idx": 2
+    },
+    {
+        "type": "equation",
+        "img_path": "images/57021005013747f5221e733259958034be29b564f73c6261988ac2bc6f8ffab2.jpg",
+        "text": "$$\n\\begin{array} { r } { \\ldots , e ^ { j \\frac { 2 \\pi d _ { s a } } { \\lambda } ( N _ { x } - 1 + N _ { y } - 1 ) \\sin ( \\theta ) } \\Big ] , } \\end{array}\n$$",
+        "text_format": "latex",
+        "bbox": [
+            622,
+            565,
+            845,
+            592
+        ],
+        "page_idx": 2
+    },
+    {
+        "type": "text",
+        "text": "where $\\lambda$ stands for the signal wavelength, $0 \\leq n _ { x } \\leq N _ { x } - 1$ , and $0 \\leq n _ { y } \\leq N _ { y } - 1$ . ",
+        "bbox": [
+            503,
+            597,
+            929,
+            627
+        ],
+        "page_idx": 2
+    },
+    {
+        "type": "text",
+        "text": "In addition, without loss of generality, realistic wireless communication propagation is statistically modeled by considering the path gain $\\alpha ( m , k , u )$ in both line-of-sight (LoS) and non-line-of-sight (NLoS) situations [37]. Thus, we adopt the channel model that UEs farther from the BS have a higher probability to lack LoS paths [38], [39]. Under this statistical model, probability functions for UEs in LoS and NLoS cases with regard to the distance away from the BS are given by ",
+        "bbox": [
+            505,
+            628,
+            929,
+            747
+        ],
+        "page_idx": 2
+    },
+    {
+        "type": "equation",
+        "img_path": "images/3b81161cd269a3002b0be3295dd10cf36200d441af2d9fa32387800d1922dd96.jpg",
+        "text": "$$\n\\begin{array} { r } { P _ { L o S } = e ^ { - \\mathcal { P } d } , \\qquad } \\\\ { P _ { N L o S } = 1 - P _ { L o S } . } \\end{array}\n$$",
+        "text_format": "latex",
+        "bbox": [
+            644,
+            752,
+            789,
+            796
+        ],
+        "page_idx": 2
+    },
+    {
+        "type": "text",
+        "text": "where $\\mathcal { P }$ is the parameter for LoS probability. $d$ denotes the distance between transmitter and receiver. Moreover, $\\alpha$ in (1) computes the path gain as ",
+        "bbox": [
+            505,
+            801,
+            929,
+            847
+        ],
+        "page_idx": 2
+    },
+    {
+        "type": "equation",
+        "img_path": "images/bd4149ca08b9e754f66f7076300fb0d9145ffd8b9727274ec8f35903ba251fa3.jpg",
+        "text": "$$\n| \\alpha ( \\boldsymbol { m } , \\boldsymbol { k } , \\boldsymbol { u } ) | ^ { 2 } = \\left\\{ \\begin{array} { l l } { \\displaystyle \\left( \\frac { c } { 4 \\pi f d } \\right) ^ { 2 } e ^ { - g _ { a b s } ( \\boldsymbol { f } ) d } , } & { \\mathrm { L o S ~ c a s e } } \\\\ { \\displaystyle \\iota \\left( \\frac { c } { 4 \\pi f d } \\right) ^ { 2 } e ^ { - g _ { a b s } ( \\boldsymbol { f } ) d } , } & { \\mathrm { N L o S ~ c a s e } } \\end{array} \\right. ,\n$$",
+        "text_format": "latex",
+        "bbox": [
+            520,
+            852,
+            914,
+            922
+        ],
+        "page_idx": 2
+    },
+    {
+        "type": "discarded",
+        "text": "Authorized licensed use limited to: TONGJI UNIVERSITY. Downloaded on April 15,2026 at 03:07:07 UTC from IEEE Xplore. Restrictions apply. ",
+        "bbox": [
+            116,
+            962,
+            872,
+            974
+        ],
+        "page_idx": 2
+    },
+    {
+        "type": "discarded",
+        "text": "HU et al.: MULTI-TASK DRL FOR TERAHERTZ NOMA RESOURCE ALLOCATION WITH HYBRID DISCRETE AND CONTINUOUS ACTIONS ",
+        "bbox": [
+            63,
+            40,
+            786,
+            50
+        ],
+        "page_idx": 2
+    },
+    {
+        "type": "discarded",
+        "text": "11649 ",
+        "bbox": [
+            898,
+            40,
+            929,
+            49
+        ],
+        "page_idx": 2
+    },
+    {
+        "type": "text",
+        "text": "where $c$ means the speed of light, $f$ refers to the carrier frequency. In (4), $g _ { a b s }$ is the medium absorption coefficient of THz signals [40], $\\iota \\in ( 0 , 1 )$ represents the additional attenuation of the NLoS case compared to the LoS case. To enable QoS, the reasonable allocation scheme should intelligently assign more resources to support the communication requirements for UEs of NLoS cases. ",
+        "bbox": [
+            70,
+            79,
+            493,
+            184
+        ],
+        "page_idx": 3
+    },
+    {
+        "type": "text",
+        "text": "By considering the end-to-end DAoSA model, the MIMO channel response can be transformed into an equivalent singleinput and single-output (SISO) channel response, as ",
+        "bbox": [
+            69,
+            185,
+            493,
+            229
+        ],
+        "page_idx": 3
+    },
+    {
+        "type": "equation",
+        "img_path": "images/f73c855dea3e9b502fb6c66cbec83260e6f7c4a7ff5ec24c1f489ff79f50d6a3.jpg",
+        "text": "$$\n\\begin{array} { r } { h ( m , k , u ) = \\mathbf { C } _ { \\mathbf { D } } ^ { * } ( m , u ) \\mathbf { C } _ { \\mathbf { A } } ^ { * } ( m , u ) \\mathbf { H } ( m , k , u ) } \\\\ { \\mathbf { \\Xi } \\cdot \\left[ \\mathbf { W } _ { \\mathbf { A } } ( m , k ) \\circ \\mathbf { G } \\right] \\mathbf { W _ { D } } ( m , k ) , } \\end{array}\n$$",
+        "text_format": "latex",
+        "bbox": [
+            122,
+            253,
+            439,
+            297
+        ],
+        "page_idx": 3
+    },
+    {
+        "type": "text",
+        "text": "where $\\mathbf { C _ { A } } ( m , u )$ and $\\mathbf { C _ { D } } ( m , u )$ describe the analog and digital combining matrices for the $m ^ { \\mathrm { t h } }$ beam and the $u ^ { \\mathrm { t h } }$ UE, which can be computed via effective alternating minimization (Alt-Min) algorithms described in [41]. In (5), $\\mathbf { W _ { A } } ( m , k )$ is the analog beamforming matrix shifting the phase of signals, while ${ \\bf W _ { D } } ( m , k )$ is the digital beamforming matrix for the $m ^ { \\mathrm { t h } }$ beam and the $k ^ { \\mathrm { { t h } } }$ sub-band tuning phase and amplitude of signals. Here, DAoSA architecture with total $N _ { \\mathrm { T _ { x } } } = S _ { \\mathrm { m a x } } N _ { x } N _ { y }$ antennas at the transmitter deploys a $N _ { \\mathrm { T _ { x } } } \\times S _ { \\mathrm { m a x } }$ dynamic matrix $\\mathbf { G }$ to control the switch network. Each element in $\\mathbf { G }$ is an all-one $N _ { a } \\times 1$ column vector or a zero $N _ { a } \\times 1$ column vector describing whether one RF chain is connected to all $N _ { a } = N _ { x } N _ { y }$ antennas of a sub-array or none. In (5), $[ \\mathbf { W _ { A } } ( m , k ) \\circ \\mathbf { G } ] \\mathbf { W _ { D } } ( m , k )$ computes the beamforming weights, where $\\bigcirc$ stands for the Hadamard product. To manage the beamwidth, the BS first generates a narrow beam towards an arbitrary direction, and rotates the direction of the beam until it connects to one UE. Then, it controls the beamforming weight to adjust the beamforming direction and width in a rotational manner, until this beam covers 4 UEs [6], [42]. Similarly, after each beam finishes the adjustment, the next beam connects to the next UE in the same rotational direction, and also cover 4 UEs by adjusting the beamwidth rotationally. As a result of this rational adjustment, 4 UEs are served in the region of this beam, whereas inter-beam interference from other beams is thereby reduced. When the total number of UEs, $U$ , is not a multiple of 4, the last beam under the rotation clustering scheme serves ( $U$ mod 4) UEs. ",
+        "bbox": [
+            69,
+            321,
+            493,
+            728
+        ],
+        "page_idx": 3
+    },
+    {
+        "type": "text",
+        "text": "B. Signal-to-Noise-Plus-Interference Ratio (SINR) ",
+        "text_level": 1,
+        "bbox": [
+            511,
+            80,
+            855,
+            94
+        ],
+        "page_idx": 3
+    },
+    {
+        "type": "text",
+        "text": "In THz-NOMA downlink transmissions, the BS sends a signal $x$ , and the received signal $y$ can be written as (6) shown at the bottom of this page, where $P ( m , k , u )$ is the power assigned to the $u ^ { \\mathrm { t h } }$ UE for the $m ^ { \\mathrm { t h } }$ beam and the $k ^ { \\mathrm { { t h } } }$ sub-band, and $\\sigma ^ { 2 }$ indicates the noise power. $| | \\cdot | | _ { F } ^ { 2 }$ symbolizes the Frobenius norm. According to (6), the received signal is influenced by interference from all other UEs. Specifically, $I _ { d i f f }$ describes the sum of interference from different beams and different subbands, which can be approximated as a Gaussian distribution [6]. Moreover, $I _ { s a m e }$ stands for interference from the same beam and the same sub-band. Since the severe propagation loss of THz waves, the inter-cell interference is very weak, which can be hence omitted [43]. Consequently, a general expression on the signal to interference and noise ratio (SINR) for $u _ { 1 }$ and $u _ { 2 }$ that are assigned with the $m ^ { \\mathrm { t h } }$ beam and $k ^ { \\mathrm { { t h } } }$ sub-band is written as ",
+        "bbox": [
+            511,
+            102,
+            936,
+            342
+        ],
+        "page_idx": 3
+    },
+    {
+        "type": "equation",
+        "img_path": "images/c760564854142513f9485adc1b455821825bf7d7519fa1a73b97ab30a19e531d.jpg",
+        "text": "$$\n\\begin{array} { r l } {  { \\gamma ( m , k , u _ { i } ) } } \\\\ & { = \\frac { P ( m , k , u _ { i } ) | h ( m , k , u _ { i } ) | ^ { 2 } } { I _ { s a m e } ( m , k , u _ { i } ) + I _ { d i f f } ( m , k , u _ { i } ) + | \\mathbf { a } ^ { * } ( m , k , u _ { i } ) | ^ { 2 } \\sigma ^ { 2 } } , } \\end{array}\n$$",
+        "text_format": "latex",
+        "bbox": [
+            513,
+            352,
+            932,
+            415
+        ],
+        "page_idx": 3
+    },
+    {
+        "type": "text",
+        "text": "where $P ( m , k , u _ { i } )$ represents the power allocated to the $u _ { i } ^ { \\mathrm { t h } }$ UE for the $m ^ { \\mathrm { t h } }$ beam and the $k ^ { \\mathrm { { t h } } }$ sub-band. ",
+        "bbox": [
+            511,
+            443,
+            936,
+            472
+        ],
+        "page_idx": 3
+    },
+    {
+        "type": "text",
+        "text": "Compared to $I _ { d i f f }$ , which is mitigated by different frequency bands as well as hybrid beamforming generating highly directional beams, $I _ { s a m e }$ is much more influential that needs to be alleviated. To this end, multiple user detection (MUD) is applied. If the $u _ { 2 } ^ { \\mathrm { t h } }$ UE has a stronger power, i.e., $P ( m , k , u _ { 1 } ) <$ $P ( m , k , u _ { 2 } )$ , upon reception of the transmitted signal, SIC, a classic solution of MUD [44], can take out the interference from the stronger UE. Specifically, SIC technique enables receivers to decode signals from multiple UEs successively according to the power [32], [45], [46], or alternatively, the channel gains [47]. In this paper, we adopt the SIC that decodes signals on the basis of the descending order of powers. The UE with the larger power is decoded first, and the corresponding signal is removed before the other UE is decoded. By considering the practical implementation, unsuccessful decoding or violating the SIC threshold can incur imperfect or unsuccessful SIC and result in SIC errors. However, as aforementioned, the 2-user ",
+        "bbox": [
+            511,
+            473,
+            936,
+            728
+        ],
+        "page_idx": 3
+    },
+    {
+        "type": "equation",
+        "img_path": "images/4436988493e77315e96cefd1b8ca856e559fad1639ee03f2905bb6a2b6f1000d.jpg",
+        "text": "$$\n\\begin{array} { l } { \\displaystyle \\sum _ { i = 1 } ^ { U } \\sqrt { P ( m , k , g _ { 1 } ) } \\mathbf { C } _ { \\mathbf { D } } ^ { * } ( m , u ) \\mathbf { C } _ { \\mathbf { A } } ^ { * } ( m , u ) \\mathbf { H } ( m , k , u ) \\mathbf { \\Lambda } \\mathbf { G } \\mathbf { G } ( m , k ) \\circ \\mathbf { G } \\mathbf { \\Lambda } \\mathbf { G } \\mathbf { I } \\mathbf { W } _ { \\mathbf { D } } ( m , k ) x ( m , k , g _ { 1 } ) } \\\\ { \\displaystyle - \\sum _ { g _ { 2 } = 1 } ^ { M } \\displaystyle \\sum _ { y _ { 3 } \\geq k \\leq l \\leq l } ^ { K } \\displaystyle \\sum _ { Q } ^ { U } \\sqrt { P ( g _ { 2 } , g _ { 3 } , g _ { 1 } ) } \\mathbf { C } _ { \\mathbf { D } } ^ { * } ( m , u ) \\mathbf { C } _ { \\mathbf { A } } ^ { * } ( m , u ) \\mathbf { H } ( m , k , u ) [ \\mathbf { W } _ { \\mathbf { A } } ( g _ { 2 } , g _ { 3 } ) \\circ \\mathbf { G } ] \\mathbf { W } _ { \\mathbf { D } } ( g _ { 2 } , g _ { 3 } ) x ( \\mathbf { H } , g _ { 2 } ) } \\\\ { \\displaystyle - \\sum _ { g _ { 2 } = 1 , g _ { 2 } \\geq m } ^ { M } \\displaystyle \\sum _ { g _ { 1 } = 1 } ^ { U } \\sqrt { P ( g _ { 2 } , k , g _ { 1 } ) } \\mathbf { C } _ { \\mathbf { D } } ^ { * } ( m , u ) \\mathbf { C } _ { \\mathbf { A } } ^ { * } ( m , u ) \\mathbf { H } ( m , k , u ) [ \\mathbf { W } _ { \\mathbf { A } } ( g _ { 2 } , k ) \\circ \\mathbf { G } ] \\mathbf { W } _ { \\mathbf { D } } ( g _ { 2 } , k ) x ( g _ { 2 } , k , g _ { 1 } ) } \\\\ { \\displaystyle - \\| \\mathbf { C } _ { \\mathbf { D } } ^ { * } ( m , u ) \\mathbf { C } _ { \\mathbf { A } } ^ { * } ( m , u ) \\| _ { F } ^ { 2 } \\sigma ^ { 2 } . } \\end{array}\n$$",
+        "text_format": "latex",
+        "bbox": [
+            92,
+            744,
+            860,
+            926
+        ],
+        "page_idx": 3
+    },
+    {
+        "type": "discarded",
+        "text": "IEEE TRANSACTIONS ON VEHICULAR TECHNOLOGY, VOL. 73, NO. 8, AUGUST 2024 ",
+        "bbox": [
+            481,
+            40,
+            936,
+            50
+        ],
+        "page_idx": 3
+    },
+    {
+        "type": "discarded",
+        "text": "11650 ",
+        "bbox": [
+            70,
+            40,
+            101,
+            49
+        ],
+        "page_idx": 3
+    },
+    {
+        "type": "discarded",
+        "text": "Authorized licensed use limited to: TONGJI UNIVERSITY. Downloaded on April 15,2026 at 03:07:07 UTC from IEEE Xplore. Restrictions apply. ",
+        "bbox": [
+            114,
+            962,
+            870,
+            974
+        ],
+        "page_idx": 3
+    },
+    {
+        "type": "text",
+        "text": "NOMA group adopted in our THz-NOMA system can mitigate the SIC errors [23]. One step further, experimental results in [48] illustrate that the impact on system throughput brought by such SIC errors for 2-user NOMA groups is negligible. Hence, we consider the perfect SIC without errors in our THz-NOMA system. $I _ { s a m e }$ is therefore given by ",
+        "bbox": [
+            62,
+            79,
+            486,
+            170
+        ],
+        "page_idx": 4
+    },
+    {
+        "type": "equation",
+        "img_path": "images/3be8e3a8baf68c308f98d6a669a9d47e1d4d0016385df67b5dd8df09716bc347.jpg",
+        "text": "$$\n\\begin{array} { r } { I _ { s a m e } ( m , k , u _ { i } ) = \\left\\{ \\begin{array} { l l } { 0 , } & { i = 1 } \\\\ { P ( m , k , u _ { 1 } ) | h ( m , k , u _ { 2 } ) | ^ { 2 } , } & { i = 2 } \\end{array} \\right. . } \\end{array}\n$$",
+        "text_format": "latex",
+        "bbox": [
+            75,
+            175,
+            473,
+            210
+        ],
+        "page_idx": 4
+    },
+    {
+        "type": "text",
+        "text": "C. Resource Allocation Problem Formulation ",
+        "text_level": 1,
+        "bbox": [
+            63,
+            239,
+            372,
+            253
+        ],
+        "page_idx": 4
+    },
+    {
+        "type": "text",
+        "text": "To improve the network capacity of THz-NOMA that enables the joint exploitation of sub-arrays, sub-bands, and power resources, our goal is to find an optimal policy $\\pi$ to jointly allocate sub-arrays, sub-bands, and power (denoted by $\\mathbf { S } , \\psi , \\mathbf { P }$ , respectively) with different physical properties for long-term throughput maximization, while satisfying various physical constraints. To indicate the Bernoulli sub-band allocation, we hereby introduce $\\psi ( m , k , u )$ as 1 or 0, depending on whether the $k ^ { \\mathrm { { t h } } }$ sub-band is allocated to the $u ^ { \\mathrm { t h } }$ UE in the $m ^ { \\mathrm { t h } }$ beam or not. Consequently, the rate the for the $u ^ { \\mathrm { t h } }$ UE of the $m ^ { \\mathrm { t h } }$ beam and the $k ^ { \\mathrm { { t h } } }$ sub-band with a bandwidth $B$ is expressed as ",
+        "bbox": [
+            62,
+            261,
+            486,
+            425
+        ],
+        "page_idx": 4
+    },
+    {
+        "type": "equation",
+        "img_path": "images/1aded1319da33bbe60f20be093623d0aab120813b80b9fcaffd96c34a811def7.jpg",
+        "text": "$$\nR ( m , k , u ) = \\psi ( m , k , u ) B \\log _ { 2 } ( 1 + \\gamma ( m , k , u ) ) .\n$$",
+        "text_format": "latex",
+        "bbox": [
+            106,
+            433,
+            442,
+            450
+        ],
+        "page_idx": 4
+    },
+    {
+        "type": "text",
+        "text": "The objective of this problem formulation is to maximize the long-term expected throughput of the $\\mathrm { T H z }$ -NOMA network accumulated for a period (containing multiple time slots $\\tau$ ) after any time instant $t$ , given by ",
+        "bbox": [
+            60,
+            457,
+            486,
+            517
+        ],
+        "page_idx": 4
+    },
+    {
+        "type": "equation",
+        "img_path": "images/3820290d9bb5c58529c126351e01a39aca6a7b7f8bf76bfe4339695554713fb1.jpg",
+        "text": "$$\n\\operatorname * { a r g m a x } _ { \\pi ( \\mathbf { S } _ { \\tau } , \\psi _ { \\tau } , \\mathbf { P } _ { \\tau } ) } \\sum _ { \\tau = t } ^ { \\infty } \\sum _ { m = 1 } ^ { M } \\sum _ { k = 1 } ^ { K } \\sum _ { u = 1 } ^ { U } \\kappa ^ { \\tau - t } \\mathbb { E } _ { \\pi } \\left[ R _ { \\tau } ( m , k , u ) \\right] ,\n$$",
+        "text_format": "latex",
+        "bbox": [
+            114,
+            522,
+            466,
+            566
+        ],
+        "page_idx": 4
+    },
+    {
+        "type": "equation",
+        "img_path": "images/65366d7c8a98c641aefb6bf7e90a39ce72e2cc076c6bef0afa1343fd9f83d019.jpg",
+        "text": "$$\n\\begin{array} { r l } & { \\displaystyle \\sum _ { k = 1 } ^ { K } H _ { \\tau } ( m , k , u ) \\geq R _ { \\operatorname* { m i n } } , ~ \\forall m , u , \\tau , } \\\\ & { \\displaystyle \\sum _ { m = 1 } ^ { M } \\displaystyle \\sum _ { k = 1 } ^ { K } \\sum _ { 1 = 1 } ^ { U } P _ { \\tau } ( m , k , u ) \\leq P _ { \\operatorname* { m a x } } , ~ \\forall \\tau , } \\\\ & { \\displaystyle \\sum _ { m = 1 } ^ { M } S _ { \\tau } ( m ) \\leq S _ { \\operatorname* { m a x } } , ~ \\forall \\tau , } \\\\ & { \\displaystyle \\sum _ { m = 1 } ^ { M } \\sum _ { \\tau } ( m , k , u ) \\leq 2 , ~ \\forall m , k , \\tau , } \\\\ & { \\displaystyle \\sum _ { u = 1 } ^ { M } \\sum _ { \\tau ( m , k , u ) \\in \\left. 0 , 1 \\right. } \\leq 1 \\mathrm { m } , k , \\tau , } \\\\ & { \\displaystyle \\forall m , k , u \\in \\left. 0 , 1 \\right. , ~ \\forall m , k , u , \\tau , } \\end{array}\n$$",
+        "text_format": "latex",
+        "bbox": [
+            77,
+            587,
+            387,
+            804
+        ],
+        "page_idx": 4
+    },
+    {
+        "type": "text",
+        "text": "In (10a), $\\kappa$ represents the extent to which future rewards are attenuated. Specifically, a larger $\\kappa$ value highlights the influence of future rewards, while a smaller $\\kappa$ intensifies the proportion of the current reward. $\\mathbb { E } [ \\cdot ]$ denotes the expected value. For any time slot, every UE is guaranteed to reach a minimum data rate of $R _ { \\mathrm { m i n } }$ , as illustrated in (10b). In addition to QoS, this constraint can provide fairness. In particular, even the UEs with low channel gains are required to achieve a high minimal data rate with limited resources provided by the BS [20]. In (10c) and (10d), the allocated power and the number of sub-arrays cannot exceed $P _ { \\mathrm { m a x } }$ and $S _ { \\mathrm { m a x } }$ , which represent the maximal power and the maximal number of sub-arrays supported at the BS. Each sub-band can be allocated to two UEs at most, as described in (10e) and (10f). ",
+        "bbox": [
+            62,
+            804,
+            486,
+            939
+        ],
+        "page_idx": 4
+    },
+    {
+        "type": "text",
+        "text": "",
+        "bbox": [
+            505,
+            79,
+            929,
+            154
+        ],
+        "page_idx": 4
+    },
+    {
+        "type": "text",
+        "text": "III. DEEP REINFORCEMENT LEARNING FRAMEWORK ",
+        "text_level": 1,
+        "bbox": [
+            538,
+            171,
+            893,
+            185
+        ],
+        "page_idx": 4
+    },
+    {
+        "type": "text",
+        "text": "In this section, a DRL framework is established to solve the long-term BBP problem in THz-NOMA networks. In such framework, an agent learns from the environment and takes the best action, which in turn influences the environment. In the context of the THz-NOMA network, the BS acts as the agent, and the THz-NOMA network refers to the wireless environment. In this framework, BS receives the feedback of the channel estimation from UEs timely at every time slot via feedback channels with a small bandwidth [49]. Specifically, in such feedback channels, UEs feed back SINRs instead of the entire channel state information, which dramatically reduces the feedback load [50], [51]. Consequently, BS observes the SINR as (7) of each pair of UE and sub-band at the time slot $\\tau$ from the current state $s _ { \\tau }$ in the THz-NOMA environment. ",
+        "bbox": [
+            505,
+            194,
+            929,
+            402
+        ],
+        "page_idx": 4
+    },
+    {
+        "type": "text",
+        "text": "The overall DRL operates as follows. Based on the SINR observed from the state $s _ { \\tau }$ and the trained policy $\\pi$ , the BS picks an action $A _ { \\tau } = \\{ \\mathbf { S } _ { \\tau } , \\psi _ { \\tau } , \\mathbf { P } _ { \\tau } \\}$ to assign sub-arrays to beams, and allocate power and sub-bands to UEs. The resource allocation information and channel state information are thereby updated, and the state proceeds to $s _ { \\tau + 1 }$ . Accordingly, the reward $r _ { \\tau }$ is proportional to the throughput if no constraint is violated. Otherwise, the BS receives zero reward. Hence, BS learns from the experience of past allocation and rewards, and thereby modifies its allocation policy to maximize the accumulated rewards, i.e., the long-term throughput illustrated in (10a). In the following, we elaborate the key components of our DRL framework, namely, state, action, and reward, in the context of the THz-NOMA network. ",
+        "bbox": [
+            505,
+            405,
+            929,
+            613
+        ],
+        "page_idx": 4
+    },
+    {
+        "type": "text",
+        "text": "A. State ",
+        "text_level": 1,
+        "bbox": [
+            505,
+            633,
+            562,
+            646
+        ],
+        "page_idx": 4
+    },
+    {
+        "type": "text",
+        "text": "In THz-NOMA networks, the assumption that the environment can be completely observed is usually unrealistic. For example, attaining all the multipath components for all UEs is very time-consuming. In the sequel, instead of the impractical assumption that all the temporal and spatial attributes of the environment can be perceived, BS generates policy based on the observed SINRs fed back by all UEs. Since the throughput (i.e., reward) can be directly derived from the partially observed state (i.e., SINR) as (9), BS is able to learn a good policy from the observed SINRs. ",
+        "bbox": [
+            505,
+            654,
+            929,
+            803
+        ],
+        "page_idx": 4
+    },
+    {
+        "type": "text",
+        "text": "In consideration of partial observability in such wireless environments, the state $s _ { \\tau }$ is related to an alternating sequence of past observations $O \\in \\mathfrak { O }$ and actions $A \\in { \\mathcal { A } }$ . More specifically, $s _ { \\tau }$ is set as a summary of the history represented by $\\Xi _ { \\tau } =$ $A _ { 0 } , O _ { 1 } , A _ { 1 } , O _ { 2 } , \\ldots , A _ { \\tau - 1 } , O _ { \\tau }$ . The history retains the maximal information that can be collected from the wireless environment. Hence, $s _ { \\tau }$ is defined as $\\boldsymbol { F } ( \\Xi _ { \\tau } )$ , where $F$ is a mapping from history to a summary of history that is useful for the prediction of the future sequence. For ease of computational convenience, we need to get a compact Markov state required by RL. Such states should avoid the unbounded growth of the size, which can hinder implementation of sequential techniques like recurrent neural networks as well. Hence, we adopt the commonly-used state strategy [52] as ",
+        "bbox": [
+            505,
+            805,
+            929,
+            939
+        ],
+        "page_idx": 4
+    },
+    {
+        "type": "discarded",
+        "text": "HU et al.: MULTI-TASK DRL FOR TERAHERTZ NOMA RESOURCE ALLOCATION WITH HYBRID DISCRETE AND CONTINUOUS ACTIONS ",
+        "bbox": [
+            62,
+            40,
+            786,
+            50
+        ],
+        "page_idx": 4
+    },
+    {
+        "type": "discarded",
+        "text": "11651 ",
+        "bbox": [
+            898,
+            41,
+            927,
+            49
+        ],
+        "page_idx": 4
+    },
+    {
+        "type": "discarded",
+        "text": "Authorized licensed use limited to: TONGJI UNIVERSITY. Downloaded on April 15,2026 at 03:07:07 UTC from IEEE Xplore. Restrictions apply. ",
+        "bbox": [
+            119,
+            962,
+            870,
+            974
+        ],
+        "page_idx": 4
+    },
+    {
+        "type": "text",
+        "text": "",
+        "bbox": [
+            69,
+            79,
+            493,
+            155
+        ],
+        "page_idx": 5
+    },
+    {
+        "type": "equation",
+        "img_path": "images/189ae313d7093a8da1ecc7a0b11c58cca16946969a3d0598607c17b0cee7060a.jpg",
+        "text": "$$\ns _ { \\tau } = O _ { \\tau } = \\gamma _ { \\tau } ,\n$$",
+        "text_format": "latex",
+        "bbox": [
+            225,
+            166,
+            335,
+            183
+        ],
+        "page_idx": 5
+    },
+    {
+        "type": "text",
+        "text": "which approximates the complete state of the entire THz-NOMA network, where $\\gamma _ { \\tau }$ is a set including the observed SINRs for all the sub-bands in the time instant $\\tau$ . Noticeably, it summarizes the history compactly and supports the efficient RL training. ",
+        "bbox": [
+            69,
+            194,
+            493,
+            253
+        ],
+        "page_idx": 5
+    },
+    {
+        "type": "text",
+        "text": "B. Action ",
+        "text_level": 1,
+        "bbox": [
+            70,
+            273,
+            138,
+            287
+        ],
+        "page_idx": 5
+    },
+    {
+        "type": "text",
+        "text": "Under the state $s _ { \\tau }$ in (11), the allocation for sub-arrays, subbands, and power comprises action $A _ { \\tau }$ . To ensure that the power, sub-array, and sub-band constraints in (10c), (10d), and (10e) are satisfied in the RL context, we cannot output allocated values for each resource directly. Such output optimizes throughput at the risk of that the summation of output values of resources exceeds the qualities BS can provide, especially for stochastic learning models for discrete actions. ",
+        "bbox": [
+            69,
+            295,
+            493,
+            415
+        ],
+        "page_idx": 5
+    },
+    {
+        "type": "text",
+        "text": "On the contrary, if the total numbers of power and subarrays are less than the limitations, resources are wasted. Although adding the utilization ratio of resources certainly brings the risk of throughput drop caused by the large interference, the waste is still verifiable in our THz-NOMA networks. On one hand, (1) and (5) suggest that $| h ( m , k , u ) | ^ { 2 }$ in (7) is proportional to $S _ { \\tau } ( m )$ . $| h ( m , k , u ) | ^ { 2 }$ can be thereby expressed as the production of $S _ { \\tau } ( m )$ and a scaling notation $| h ^ { \\prime } ( m , k , u ) | ^ { 2 }$ if other conditions keep constant except the allocation policy. Suppose every sub-band in every beam has been allocated to two UEs, the throughput $\\mathcal { R }$ is computed in (12) shown at the bottom of this page, The partial derivative of $\\mathcal { R }$ with respect to $S ( m )$ is given by (13), shown at the bottom of this page, Since every parameter in (13) is positive, $\\mathcal { R }$ strictly increases as $S ( m )$ increases. Hence, making use of unexploited sub-arrays can further improve the throughput. On the other hand, $\\mathcal { R }$ is also a monotonically increasing function with respect to $P ( m , k , u _ { 2 } )$ , since similarly, the corresponding partial derivative is always positive, as shown in (14), shown at the bottom of this page, Therefore, idling power also limits the further increase of the throughput in THz-NOMA networks. ",
+        "bbox": [
+            69,
+            416,
+            493,
+            686
+        ],
+        "page_idx": 5
+    },
+    {
+        "type": "text",
+        "text": "",
+        "bbox": [
+            510,
+            79,
+            934,
+            125
+        ],
+        "page_idx": 5
+    },
+    {
+        "type": "text",
+        "text": "Besides, the monotonicity of throughput with respect to numbers of UEs served by sub-bands has an intricate connection with the power allocation, channel impulse response, and rate constraint. Thus, increasing the numbers of UEs served by some sub-bands does not guarantee a higher throughput. For example, if a sub-band originally serving two UEs, turns to serve none, and the BS transfers the corresponding power to another sub-band with much better channel impulse responses, the throughput might increase. However, if the assigned power is concentrated in some pairs of sub-bands and UEs with high channel impulse responses, violation of the rate constraint in (10b) for other UEs might be triggered. Consequently, we leave the BS to decide how many UEs every sub-band serves via DISCO with strong learning ability. ",
+        "bbox": [
+            511,
+            126,
+            936,
+            335
+        ],
+        "page_idx": 5
+    },
+    {
+        "type": "text",
+        "text": "To address the aforementioned problems, the action $A _ { \\tau } =$ $\\{ \\mathbf { S } _ { \\tau } , \\boldsymbol { \\psi } _ { \\tau } , \\mathbf { P } _ { \\tau } \\}$ is devised in the following forms. ",
+        "bbox": [
+            511,
+            337,
+            936,
+            366
+        ],
+        "page_idx": 5
+    },
+    {
+        "type": "text",
+        "text": "- $\\mathbf { S } _ { t }$ is a $M \\times 1$ vector whose entries refer to the ratios of   \nand occupied sub-arrays to all available ones, i.e., $\\begin{array} { r } { \\sum _ { m = 1 } ^ { M } \\mathbf { S } _ { \\tau , m } = 1 } \\end{array}$ . As the number of sub-arrays is an integer, the products of the ratios and $S _ { \\mathrm { m a x } }$ are rounded down to yield the number of allocated sub-arrays.   \n$\\psi _ { \\tau }$ is an $M \\times K \\times 4$ tensor, and $\\psi _ { \\tau , m , k , u } = \\psi _ { \\tau } ( m , k , u )$ indicates whether the $k ^ { \\mathrm { { t h } } }$ sub-band is allocated to the $u ^ { \\mathrm { t h } }$ UE in the $m ^ { \\mathrm { t h } }$ beam. In particular, two entries of the vector $\\psi _ { \\tau , m , k }$ are set as 1 for the sub-band constraint in (10e), while the others are $_ \\mathrm { ~ 0 ~ s ~ }$ . If the BS requires to allocate some sub-bands to one or even no UE, the corresponding assigned power for some UEs in this sub-bands can be adjusted to zero. Based on the allocation actions for sub-array and sub-band allocations, in the $M \\times K \\times 2$ tensor $\\mathbf { P } _ { \\tau }$ , the element $\\mathbf { P } _ { \\tau , m , k , u _ { i } } ( i \\in \\{ 1 , 2 \\} )$ denotes the quotient of power for the pair of the $k ^ { \\mathrm { { t h } } }$ sub-band and the $\\begin{array} { r } { \\sum _ { m = 1 } ^ { M } \\sum _ { k = 1 } ^ { K } \\sum _ { i = 1 } ^ { 2 } \\mathbf { P } _ { \\tau , m , k , u _ { i } } = 1 } \\end{array}$ $u _ { i } ^ { \\mathrm { t h } }$ UE in the $m ^ { \\mathrm { t h } }$ beam. Hence, . Specifically, the and $u _ { 1 } ^ { \\mathrm { t h } }$ $u _ { 2 } ^ { \\mathrm { t h } }$ $k ^ { \\mathrm { t h } }$ sub-band in the $m ^ { \\mathrm { t h } }$ beam. On the contrary, the other ",
+        "bbox": [
+            526,
+            367,
+            936,
+            686
+        ],
+        "page_idx": 5
+    },
+    {
+        "type": "equation",
+        "img_path": "images/691bdb8cde897ce24eee0bdd2aaef444b019863bf31cf5fce811684709f23d8a.jpg",
+        "text": "$$\n\\begin{array} { r l } & { \\mathcal { R } = \\displaystyle \\sum _ { m = 1 } ^ { M } \\sum _ { k = 1 } ^ { K } B [ \\log _ { 2 } ( 1 + \\frac { P ( m , k , u _ { 1 } ) | h ^ { \\prime } ( m , k , u _ { 1 } ) | ^ { 2 } S ( m ) } { I _ { d i f f } ( m , k , u _ { 1 } ) + | \\mathbf { a } ^ { * } ( m , k , u _ { 1 } ) | ^ { 2 } \\sigma ^ { 2 } } )  } \\\\ & { \\qquad + \\log _ { 2 } ( 1 + \\frac { P ( m , k , u _ { 2 } ) | h ^ { \\prime } ( m , k , u _ { 2 } ) | ^ { 2 } S ( m ) } { P ( m , k , u _ { 1 } ) | h ^ { \\prime } ( m , k , u _ { 2 } ) | ^ { 2 } S ( m ) }   } \\\\ & {   \\frac { t } { n } ) = \\displaystyle \\sum _ { k = 1 } ^ { K } \\frac { B } { \\ln 2 } \\{ \\frac { P ( m , k , u _ { 1 } ) | h ^ { \\prime } ( m , k , u _ { 1 } ) | ^ { 2 } } { P ( m , k , u _ { 1 } ) | h ^ { \\prime } ( m , k , u _ { 1 } ) | ^ { 2 } S ( m ) + I _ { d i f f } ( m , k , u _ { 1 } ) + | \\mathbf { a } ^ { * } ( m , k , u _ { 1 } ) | ^ { 2 } \\sigma ^ { 2 } }   } \\\\ &    + \\frac { \\gamma ( m , k , u _ { 2 } ) ( I _ { d i f f } ( m , k , u _ { 2 } ) + | \\mathbf { a } ^ { * } ( m , k , u _ { 2 } ) | ^ { 2 } \\sigma ^ { 2 } ) }  S ( m ) [ ( P ( m , k , u _ { 2 } ) + P ( m , k , u _ { 1 } ) ) | h ^ { \\prime } ( m , k , u _ { 2 } ) | ^ { 2 } S ( m ) + I _ { d i f f } ( m , k , u _ { 2 } ) + | \\mathbf { a } ^ { * } ( m , k , u _ { 2 } ) + | \\mathbf { a } ^ { * } ( m , k , u _ { 2 } ) | ^ { 2 }  \\end{array}\n$$",
+        "text_format": "latex",
+        "bbox": [
+            121,
+            710,
+            838,
+            888
+        ],
+        "page_idx": 5
+    },
+    {
+        "type": "equation",
+        "img_path": "images/2dad757c7ad51875130eb02155ae637e979a92d3d806ced78c86be6d6868fee6.jpg",
+        "text": "$$\n\\frac { \\partial \\mathcal { R } } { \\lvert P ( m , k , u _ { 2 } ) } = \\frac { B } { \\ln 2 } \\left[ \\frac { \\lvert h ^ { \\prime } ( m , k , u _ { 1 } ) \\rvert ^ { 2 } S ( m ) } { P ( m , k , u _ { 1 } ) \\lvert h ^ { \\prime } ( m , k , u _ { 1 } ) \\rvert ^ { 2 } S ( m ) + I _ { d i f f } ( m , k , u _ { 1 } ) + \\lvert \\mathbf { a } ^ { * } ( m , k , u _ { 1 } ) \\rvert ^ { 2 } \\sigma ^ { 2 } } \\right] .\n$$",
+        "text_format": "latex",
+        "bbox": [
+            92,
+            892,
+            767,
+            928
+        ],
+        "page_idx": 5
+    },
+    {
+        "type": "discarded",
+        "text": "IEEE TRANSACTIONS ON VEHICULAR TECHNOLOGY, VOL. 73, NO. 8, AUGUST 2024 ",
+        "bbox": [
+            481,
+            40,
+            936,
+            50
+        ],
+        "page_idx": 5
+    },
+    {
+        "type": "discarded",
+        "text": "Authorized licensed use limited to: TONGJI UNIVERSITY. Downloaded on April 15,2026 at 03:07:07 UTC from IEEE Xplore. Restrictions apply. ",
+        "bbox": [
+            116,
+            962,
+            872,
+            974
+        ],
+        "page_idx": 5
+    },
+    {
+        "type": "discarded",
+        "text": "11652 ",
+        "bbox": [
+            70,
+            40,
+            99,
+            49
+        ],
+        "page_idx": 5
+    },
+    {
+        "type": "text",
+        "text": "two UEs in this beam are not assigned with any power in the $k ^ { \\mathrm { { t h } } }$ sub-band, since they are not allocated with the $k ^ { \\mathrm { { t h } } }$ sub-band. The products of the allocated ratios and $P _ { \\mathrm { m a x } }$ yield the actual value of the allocated powers. ",
+        "bbox": [
+            95,
+            79,
+            486,
+            138
+        ],
+        "page_idx": 6
+    },
+    {
+        "type": "text",
+        "text": "With such action design in our THz-NOMA networks, the BS can not only maximize utilization of the available power and sub-arrays, but also wisely control the number of UEs served by every sub-band. In addition, the aforementioned action design precludes the violation of the power, sub-array, and sub-band constraint in (10c), (10d), and (10e), respectively. ",
+        "bbox": [
+            62,
+            140,
+            486,
+            229
+        ],
+        "page_idx": 6
+    },
+    {
+        "type": "text",
+        "text": "In addition, when the number of UEs $U$ is not a multiple of 4, DISCO still adopts this action setting where $4 M ( K - 1 ) <$ $U < 4 M K$ and the last beam servers ( $U$ mod 4) UEs. In the proposed DRL framework, the UE cluster served by the last beam can be considered to include ( $U$ mod 4) UEs in LoS or NLoS conditions and $4 - ( U \\ \\bmod { 4 } )$ ) UEs in outage. Consequently, the communication between the BS and UEs in outage always attain zero SINR. The resource allocation for UEs in the last beam is intelligently decided by the proposed DISCO. Aiming at maximizing the throughput, the learning ability of the algorithm inclines to concentrate the resources on the UEs in LoS or NLoS conditions. ",
+        "bbox": [
+            62,
+            231,
+            486,
+            410
+        ],
+        "page_idx": 6
+    },
+    {
+        "type": "text",
+        "text": "C. Reward ",
+        "text_level": 1,
+        "bbox": [
+            62,
+            434,
+            139,
+            448
+        ],
+        "page_idx": 6
+    },
+    {
+        "type": "text",
+        "text": "The instant reward is designed to evaluate the performance of an action, which aims at improving the long-term network throughput. Thus, after every assignment, the instant reward $r _ { \\tau }$ is proportional to current throughput, which is computed as ",
+        "bbox": [
+            60,
+            455,
+            484,
+            515
+        ],
+        "page_idx": 6
+    },
+    {
+        "type": "equation",
+        "img_path": "images/4e6b0d7846d93962852246811ed73e68345daf4083d461dd1d426909596254d7.jpg",
+        "text": "$$\nr _ { \\tau } = \\chi \\sum _ { m = 1 } ^ { M } \\sum _ { k = 1 } ^ { K } \\sum _ { u = 1 } ^ { U } R _ { \\tau } ( m , k , u ) ,\n$$",
+        "text_format": "latex",
+        "bbox": [
+            159,
+            526,
+            387,
+            571
+        ],
+        "page_idx": 6
+    },
+    {
+        "type": "text",
+        "text": "where $\\chi$ is a scaling factor to guarantee that the output of the neural network is not too large to converge. ",
+        "bbox": [
+            62,
+            583,
+            484,
+            612
+        ],
+        "page_idx": 6
+    },
+    {
+        "type": "text",
+        "text": "Furthermore, QoS requirements are taken into account, which guarantee that the constraints in Section II-C are obeyed. Apart from the action design in Section III-B assuring the constraints for (10c), (10d), (10e), and (10f), if the violation of the rate constraint for any UE in (10b) arises, the reward is overridden to zero. ",
+        "bbox": [
+            62,
+            613,
+            486,
+            702
+        ],
+        "page_idx": 6
+    },
+    {
+        "type": "text",
+        "text": "Therefore, the long-term BBP problem in (10) in THz-NOMA networks described in Section II-C is tantamount to a long-term objective problem in DRL context with partial observablity, which is expressed as ",
+        "bbox": [
+            62,
+            703,
+            486,
+            762
+        ],
+        "page_idx": 6
+    },
+    {
+        "type": "equation",
+        "img_path": "images/0945c03b1cdf51b425fb39cebffa268fd07588849f5234fff164fe9afde5cc48.jpg",
+        "text": "$$\n\\begin{array} { r } { \\underset { \\pi ( \\mathbf { S } _ { \\tau } , \\psi _ { \\tau } , \\mathbf { P } _ { \\tau } | \\gamma _ { \\tau } ) } { \\arg \\operatorname* { m a x } } \\sum _ { \\tau = t } ^ { \\infty } \\kappa ^ { \\tau - t } \\mathbb { E } _ { \\boldsymbol \\pi } \\left[ \\chi \\sum _ { m = 1 } ^ { M } \\sum _ { k = 1 } ^ { K } \\sum _ { u = 1 } ^ { U } R _ { \\tau } ( m , k , u ) \\cdot \\right. } \\\\ { \\left. \\prod _ { m = 1 } ^ { M } \\prod _ { u = 1 } ^ { U } \\mathbb { 1 } \\left( \\sum _ { k = 1 } ^ { K } R _ { \\tau } ( m , k , u ) - R _ { \\mathrm { m i n } } \\right) \\right] , } \\end{array}\n$$",
+        "text_format": "latex",
+        "bbox": [
+            79,
+            773,
+            468,
+            869
+        ],
+        "page_idx": 6
+    },
+    {
+        "type": "text",
+        "text": "where 1 refers to the Heaviside step function, to hinder the learning agent from violating the rate constraints, in which case, only the zero reward is reached. ",
+        "bbox": [
+            60,
+            895,
+            486,
+            939
+        ],
+        "page_idx": 6
+    },
+    {
+        "type": "text",
+        "text": "IV. HYBRID DISCRETE AND CONTINUOUS ACTIONS MULTI-TASK DEEP REINFORCEMENT LEARNING ALGORITHM ",
+        "text_level": 1,
+        "bbox": [
+            510,
+            79,
+            920,
+            108
+        ],
+        "page_idx": 6
+    },
+    {
+        "type": "text",
+        "text": "Based on the aforementioned DRL framework, we design the DISCO algorithm to solve the THz-NOMA BBP problem. In light of the allocation for continuous power and sub-array ratios and discrete sub-band selection, DISCO improves the actor-critic (AC) structure by fusing discrete and continuous actions. To this end, DISCO leverages a multi-task architecture to merge the classical AC algorithm [53] and the deep deterministic policy gradient (DDPG) algorithm [54] that are specifically devised for selecting discrete actions and generating continuous actions, respectively. Specifically, as aforementioned, DISCO generates continuous ratios for power and sub-array, as well as provides discrete sub-band allocation. Hence, in the multi-task architecture of DISCO, the structures of the tasks about continuous power and sub-array allocations are based on DDPG, while the sub-band allocation task is on the basis of AC. Moreover, the multi-task architecture contributes to dimensionality reduction for discrete actions under intensive THz-NOMA networks to reduce the computational burden. In summary, unlike the state-of-art DDPG that is specifically designed for continuous actions space, and AC that particularly generates discrete actions, DISCO is capable of achieving joint continuous power and sub-array ratios allocation as well as high-dimension discrete sub-band assignments simultaneously. In this section, we detail the DISCO framework, actor, critic, and algorithm. In addition, to ensure the feasibility of the optimization for the DISCO, we provide a rigorous derivation on the process of backpropagation as well. ",
+        "bbox": [
+            505,
+            118,
+            929,
+            522
+        ],
+        "page_idx": 6
+    },
+    {
+        "type": "text",
+        "text": "A. Overall DISCO Framework ",
+        "text_level": 1,
+        "bbox": [
+            505,
+            544,
+            715,
+            559
+        ],
+        "page_idx": 6
+    },
+    {
+        "type": "text",
+        "text": "As illustrated in Fig. 3, overall DISCO is a combination of the actor and critic. Given the observed SINR state of a THz-NOMA network, the actor of DISCO offers the actions for continuous power and sub-array ratios allocation and the policy for discrete sub-band assignment. Based on this, the critic provides Q values that assess the actions or policies. In addition, the actions of resource allocation in turn affect SINRs in the THz-NOMA environment. By modifying the parameters of actor and critic with the rewards and Q values, the critic learns to offer more accurate assessment. On basis of the accurate critic, the actor inclines to rationally provide the optimal allocation actions with the highest Q value. In the following, we elaborate the components of DISCO, including the actor, critic, and the detailed implementation of the algorithm. ",
+        "bbox": [
+            505,
+            565,
+            929,
+            775
+        ],
+        "page_idx": 6
+    },
+    {
+        "type": "text",
+        "text": "B. Actor ",
+        "text_level": 1,
+        "bbox": [
+            505,
+            799,
+            567,
+            813
+        ],
+        "page_idx": 6
+    },
+    {
+        "type": "text",
+        "text": "The actor aims at generating the continuous power, sub-array ratio, as well as discrete sub-band allocation policy from the observed SINR state. To synchronously train the different allocation actions in THz-NOMA networks, the multi-task architecture is adopted in the actor, as illustrated in Fig. 4. Specifically, since the allocations for different resources depend on the input SINR and associate with each other, the actor first exploits shared layers to extract the features from the SINR. The features are fed to the task-specific layers for three tasks, namely, power, sub-array, and sub-band allocations. Accordingly, each task utilizes what is useful for itself from these features. Furthermore, the relationship between these allocation tasks is trained jointly via the learning process of the shared layers. Then, based on the peculiarities of the different resources defined in Section III-B, the task-specific layers for different tasks are trained simultaneously to maximize the throughput. In addition, the power and sub-array ratios are continuous, while the selections of sub-band choices are discrete. To this end, the multi-task structure enables that the actor outputs ratios of the allocated power and sub-arrays directly, while providing the policy for each sub-band allocation action (i.e., the probability of being chosen). ",
+        "bbox": [
+            505,
+            820,
+            929,
+            939
+        ],
+        "page_idx": 6
+    },
+    {
+        "type": "discarded",
+        "text": "HU et al.: MULTI-TASK DRL FOR TERAHERTZ NOMA RESOURCE ALLOCATION WITH HYBRID DISCRETE AND CONTINUOUS ACTIONS ",
+        "bbox": [
+            60,
+            40,
+            786,
+            50
+        ],
+        "page_idx": 6
+    },
+    {
+        "type": "discarded",
+        "text": "11653 ",
+        "bbox": [
+            898,
+            40,
+            929,
+            49
+        ],
+        "page_idx": 6
+    },
+    {
+        "type": "discarded",
+        "text": "Authorized licensed use limited to: TONGJI UNIVERSITY. Downloaded on April 15,2026 at 03:07:07 UTC from IEEE Xplore. Restrictions apply. ",
+        "bbox": [
+            116,
+            962,
+            870,
+            974
+        ],
+        "page_idx": 6
+    },
+    {
+        "type": "image",
+        "img_path": "images/20b5fc2ead1f49ca2f655a7aab3ad4d58c5c346db163fdc732b10133748d5371.jpg",
+        "image_caption": [
+            "Fig. 3. Flow chart for the proposed DISCO algorithm. "
+        ],
+        "image_footnote": [],
+        "bbox": [
+            138,
+            79,
+            872,
+            388
+        ],
+        "page_idx": 7
+    },
+    {
+        "type": "image",
+        "img_path": "images/e0522ccad88a70760d4de69e639546f49fb3c560ac5d7c664cfca931940f1358.jpg",
+        "image_caption": [
+            "Fig. 4. Architecture of the DISCO actor, which demonstrates the details of online and target actors in Fig. 3. "
+        ],
+        "image_footnote": [],
+        "bbox": [
+            136,
+            428,
+            867,
+            752
+        ],
+        "page_idx": 7
+    },
+    {
+        "type": "text",
+        "text": "",
+        "bbox": [
+            69,
+            804,
+            493,
+            939
+        ],
+        "page_idx": 7
+    },
+    {
+        "type": "text",
+        "text": "",
+        "bbox": [
+            511,
+            804,
+            936,
+            878
+        ],
+        "page_idx": 7
+    },
+    {
+        "type": "text",
+        "text": "Taking into account the dense THz-NOMA networks with multiple UEs, the dimensions for the discrete sub-band assignments may be very large. For example, each sub-band in each beam has $\\overset { \\cdot } { ( { 4 } ) }$ alternatives of serving two UEs in a group of four ",
+        "bbox": [
+            511,
+            881,
+            936,
+            940
+        ],
+        "page_idx": 7
+    },
+    {
+        "type": "discarded",
+        "text": "IEEE TRANSACTIONS ON VEHICULAR TECHNOLOGY, VOL. 73, NO. 8, AUGUST 2024 ",
+        "bbox": [
+            481,
+            40,
+            936,
+            50
+        ],
+        "page_idx": 7
+    },
+    {
+        "type": "discarded",
+        "text": "11654 ",
+        "bbox": [
+            70,
+            40,
+            99,
+            49
+        ],
+        "page_idx": 7
+    },
+    {
+        "type": "discarded",
+        "text": "Authorized licensed use limited to: TONGJI UNIVERSITY. Downloaded on April 15,2026 at 03:07:07 UTC from IEEE Xplore. Restrictions apply. ",
+        "bbox": [
+            117,
+            962,
+            870,
+            974
+        ],
+        "page_idx": 7
+    },
+    {
+        "type": "image",
+        "img_path": "images/72e5c48190a6296e62d957363517f1368e26b65cdec956fc72a05bb686d2d26a.jpg",
+        "image_caption": [
+            "Fig. 5. Architecture of the DISCO critic, which demonstrates the details of online and target critics in Fig. 3. "
+        ],
+        "image_footnote": [],
+        "bbox": [
+            69,
+            80,
+            919,
+            368
+        ],
+        "page_idx": 8
+    },
+    {
+        "type": "text",
+        "text": "UEs. Hence, $\\binom { 4 } { 2 } ^ { K M }$ possibilities exist for the entire sub-band allocation for $K$ sub-bands in $M$ beams. For the conventional AC algorithm, the actor provides the selection probability for every action, which requires at least $\\binom { 4 } { 2 } ^ { K M }$ neurons in the output layer, resulting in prohibitively large burden for computation and storage. However, by deploying the multi-task structure, DISCO can divide the sub-band action into many sub-tasks. In particular, each sub-task manages the sub-band allocation for each sub-band in each beam. With $K$ sub-bands and $M$ beams, total $M K$ sub-tasks are needed in THz-NOMA networks. In the sequel, the usage of multi-tasks diminishes the number of output neurons for the sub-band allocation task from $\\binom { 4 } { 2 } ^ { K M }$ to $\\binom { 4 } { 2 } K M$ . ",
+        "bbox": [
+            62,
+            411,
+            486,
+            621
+        ],
+        "page_idx": 8
+    },
+    {
+        "type": "text",
+        "text": "C. Critic ",
+        "text_level": 1,
+        "bbox": [
+            62,
+            647,
+            126,
+            661
+        ],
+        "page_idx": 8
+    },
+    {
+        "type": "text",
+        "text": "By exploring the input SINR and allocation actions, the critic assesses the current actor. Specifically, aiming at approaching the optimal joint resource allocation in THz-NOMA networks, actions of all three tasks for the BBP problems are jointly evaluated. Since the actor outputs the values for the sub-array allocation and power allocation, the critic can directly receive these values. For the sub-band allocation, the policy with $\\binom { 4 } { 2 }$ probabilities for each sub-task provided by the actor needs to be transformed into an action with length 4. The critic can thereby learn the corresponding information in the form of the action, $A _ { \\tau } = \\{ \\mathbf { S } _ { \\tau } , \\psi _ { \\tau } , \\mathbf { P } _ { \\tau } \\}$ , as described in Section III-B. ",
+        "bbox": [
+            62,
+            669,
+            486,
+            833
+        ],
+        "page_idx": 8
+    },
+    {
+        "type": "text",
+        "text": "As shown in Fig. 5, the critic processes the state and three tasks first via some separate layers to extract the corresponding features. Then, these features are flattened and concatenated, which are further processed by shared layers. The assessment is finally given by the critic in the form of a Q value measuring the potential maximal accumulated throughput of the THz-NOMA networks. In particular, for any SINR $s _ { t } = s _ { t } ^ { \\prime }$ , action $A _ { t } = A _ { t } ^ { \\prime }$ for any time instant $t$ , and policy $\\pi$ , the corresponding $\\mathrm { Q }$ value with multiple time slots $\\tau$ is ",
+        "bbox": [
+            62,
+            835,
+            486,
+            940
+        ],
+        "page_idx": 8
+    },
+    {
+        "type": "text",
+        "text": "",
+        "bbox": [
+            503,
+            412,
+            929,
+            440
+        ],
+        "page_idx": 8
+    },
+    {
+        "type": "equation",
+        "img_path": "images/1fd3c580e21a213c3f2d9c6fbf61e28e6748b36ea12825257a5091c31ebbec3a.jpg",
+        "text": "$$\nQ ( s _ { t } ^ { \\prime } , A _ { t } ^ { \\prime } ) = \\mathbb { E } _ { \\boldsymbol { \\pi } } \\left[ \\sum _ { \\tau = t } ^ { \\infty } \\kappa ^ { \\tau - t } r _ { \\tau } | s _ { t } = s _ { t } ^ { \\prime } , A _ { t } = A _ { t } ^ { \\prime } \\right] .\n$$",
+        "text_format": "latex",
+        "bbox": [
+            531,
+            450,
+            873,
+            494
+        ],
+        "page_idx": 8
+    },
+    {
+        "type": "text",
+        "text": "As a result, if the optimal policy is reachable, DISCO inclines to choose the optimal sequence of actions with the largest Q value for the initial state $s _ { 0 }$ . Under such policy, ",
+        "bbox": [
+            503,
+            502,
+            929,
+            547
+        ],
+        "page_idx": 8
+    },
+    {
+        "type": "equation",
+        "img_path": "images/0aacc28fdd9c6e2e9c4036432c445db73e6293fc11f8b902f988fd9b87475e14.jpg",
+        "text": "$$\nQ ( s _ { 0 } , A _ { 0 } ) = \\underset { \\pi } { \\arg \\operatorname* { m a x } } \\mathbb { E } \\left[ \\sum _ { \\tau = t } ^ { \\infty } \\kappa ^ { \\tau - t } r _ { \\tau } \\vert s _ { t } = s _ { 0 } , A _ { t } = A _ { 0 } \\right] ,\n$$",
+        "text_format": "latex",
+        "bbox": [
+            518,
+            556,
+            912,
+            599
+        ],
+        "page_idx": 8
+    },
+    {
+        "type": "text",
+        "text": "where $\\pi$ begins from $A _ { 0 }$ . Hence, based on the training procedure to maximize $Q ( s _ { 0 } , A _ { 0 } )$ , the optimal long-term resource allocation for throughput maximization can be realized. ",
+        "bbox": [
+            503,
+            626,
+            929,
+            670
+        ],
+        "page_idx": 8
+    },
+    {
+        "type": "text",
+        "text": "D. DISCO Algorithm ",
+        "text_level": 1,
+        "bbox": [
+            505,
+            690,
+            653,
+            705
+        ],
+        "page_idx": 8
+    },
+    {
+        "type": "text",
+        "text": "The target of the training consists of two parts. On one hand, the critic should make the evaluation of Q value accurate. On the other hand, the actor should generate actions to reach the highest long-term throughput in THz-NOMA networks. Under the DISCO framework, the idea of the long-term throughput maximization is the training for the maximal Q values. To this end, the loss functions for the training process of both actor and critic are required to assure these targets. ",
+        "bbox": [
+            505,
+            712,
+            929,
+            832
+        ],
+        "page_idx": 8
+    },
+    {
+        "type": "text",
+        "text": "In particular, the process of generating optimal strategy with the optimal Q values, $Q ^ { * }$ , obeys the relation that the selection of the action $A _ { \\tau + 1 } ^ { \\prime }$ should maximize the expected value of $r _ { \\tau } + \\kappa Q ^ { * } ( s _ { \\tau + 1 } , \\dot { A _ { \\tau + 1 } ^ { \\prime } } )$ . Such a process can be expressed as the Bellman equation, described as ",
+        "bbox": [
+            505,
+            833,
+            929,
+            907
+        ],
+        "page_idx": 8
+    },
+    {
+        "type": "equation",
+        "img_path": "images/b6631c1ed844f604d644f6fef2ef688c3fada86f0cfe9bd31da7ea01d82e2967.jpg",
+        "text": "$$\nQ ^ { * } ( s _ { \\tau } , A _ { \\tau } ) = \\mathbb { E } [ r _ { \\tau } + \\kappa Q ^ { * } ( s _ { \\tau + 1 } , A _ { \\tau + 1 } ^ { \\prime } ) \\vert s _ { \\tau } , A _ { \\tau } ] .\n$$",
+        "text_format": "latex",
+        "bbox": [
+            533,
+            919,
+            870,
+            938
+        ],
+        "page_idx": 8
+    },
+    {
+        "type": "discarded",
+        "text": "Authorized licensed use limited to: TONGJI UNIVERSITY. Downloaded on April 15,2026 at 03:07:07 UTC from IEEE Xplore. Restrictions apply. ",
+        "bbox": [
+            117,
+            962,
+            870,
+            974
+        ],
+        "page_idx": 8
+    },
+    {
+        "type": "discarded",
+        "text": "HU et al.: MULTI-TASK DRL FOR TERAHERTZ NOMA RESOURCE ALLOCATION WITH HYBRID DISCRETE AND CONTINUOUS ACTIONS ",
+        "bbox": [
+            63,
+            40,
+            787,
+            50
+        ],
+        "page_idx": 8
+    },
+    {
+        "type": "discarded",
+        "text": "11655 ",
+        "bbox": [
+            898,
+            40,
+            929,
+            49
+        ],
+        "page_idx": 8
+    },
+    {
+        "type": "text",
+        "text": "Based on this, the training of the critic targets to approach ",
+        "bbox": [
+            69,
+            79,
+            459,
+            94
+        ],
+        "page_idx": 9
+    },
+    {
+        "type": "equation",
+        "img_path": "images/0961d4ed4a4cc49b040cede4abe2d072138dddcc48fe3b9501d9e2a15b6801bb.jpg",
+        "text": "$$\nQ ( s _ { \\tau } , A _ { \\tau } | \\theta _ { c } ) = \\mathbb { E } [ r _ { \\tau } + \\kappa Q ^ { * } ( s _ { \\tau + 1 } , A _ { \\tau + 1 } ^ { \\prime } ) | s _ { \\tau } , A _ { \\tau } ] .\n$$",
+        "text_format": "latex",
+        "bbox": [
+            94,
+            102,
+            441,
+            121
+        ],
+        "page_idx": 9
+    },
+    {
+        "type": "text",
+        "text": "To satisfy (20), the loss function in the critic with parameters $\\theta _ { c }$ is to minimize the temporal difference (TD) error of Q values, which is defined as ",
+        "bbox": [
+            67,
+            127,
+            493,
+            172
+        ],
+        "page_idx": 9
+    },
+    {
+        "type": "equation",
+        "img_path": "images/cfa3bc2fd9b0f86d084ca7b74d25498d2c60af28728e2cee32a63f6c93608339.jpg",
+        "text": "$$\n\\begin{array} { r l r } { L o s s ( \\theta _ { c } ) = \\mathbb { E } \\biggl [ \\biggl ( r _ { \\tau } + Q \\biggl ( s _ { \\tau + 1 } , \\underset { A _ { \\tau + 1 } ^ { \\prime } } { \\mathrm { a r g } \\mathrm { m a x } } Q ( s _ { \\tau + 1 } , A _ { \\tau + 1 } ^ { \\prime } | \\theta _ { c } ) \\big | \\theta _ { c } \\biggr ) } & { } & \\\\ { - Q ( s _ { \\tau } , A _ { \\tau } | \\theta _ { c } ) \\biggr ) ^ { 2 } \\biggr ] , } & { } & { ( 2 1 } \\end{array}\n$$",
+        "text_format": "latex",
+        "bbox": [
+            75,
+            176,
+            486,
+            257
+        ],
+        "page_idx": 9
+    },
+    {
+        "type": "text",
+        "text": "where we can derive the gradient of loss with respect to $\\theta _ { c }$ as ",
+        "bbox": [
+            69,
+            263,
+            483,
+            279
+        ],
+        "page_idx": 9
+    },
+    {
+        "type": "equation",
+        "img_path": "images/f56b01344398ca5656510ac0f20681e2acf83a2f6c6a3d5e455d3fde352a5c26.jpg",
+        "text": "$$\n\\begin{array} { r l } { \\nabla _ { { \\theta _ { c } } } L o s s ( \\theta _ { c } ) = \\mathbb { E } \\biggl [ \\biggl ( r _ { \\tau } + Q \\biggl ( s _ { \\tau + 1 } , \\underset { A _ { \\tau + 1 } ^ { \\prime } } { \\mathrm { a r g } \\operatorname* { m a x } } Q ( s _ { \\tau + 1 } , A _ { \\tau + 1 } ^ { \\prime } | \\theta _ { c } ) | \\theta _ { c } \\biggr ) } \\\\ { - Q ( s _ { \\tau } , A _ { \\tau } | \\theta _ { c } ) \\biggr ) \\nabla _ { { \\theta _ { c } } } Q ( s _ { \\tau } , A _ { \\tau } | \\theta _ { c } ) \\biggr ] . \\qquad } & { ( 2 2 ) } \\end{array}\n$$",
+        "text_format": "latex",
+        "bbox": [
+            67,
+            284,
+            493,
+            363
+        ],
+        "page_idx": 9
+    },
+    {
+        "type": "text",
+        "text": "The critic is a neural network updated by the backpropagation. Hence, with the learning rate $\\lambda _ { c }$ , $\\theta _ { c }$ is updated according to the rule of gradient descent for the $i ^ { \\prime \\mathrm { t h } }$ training step, ",
+        "bbox": [
+            69,
+            367,
+            493,
+            412
+        ],
+        "page_idx": 9
+    },
+    {
+        "type": "equation",
+        "img_path": "images/821709fd0760735f3647449a50765d66bbca210ad54a2639c99902d08388d711.jpg",
+        "text": "$$\n\\theta _ { c } ^ { i ^ { \\prime } + 1 } = \\theta _ { c } ^ { i ^ { \\prime } } - \\lambda _ { c } \\nabla _ { \\theta _ { c } } L o s s ( \\theta _ { c } ^ { i ^ { \\prime } } ) .\n$$",
+        "text_format": "latex",
+        "bbox": [
+            175,
+            417,
+            387,
+            439
+        ],
+        "page_idx": 9
+    },
+    {
+        "type": "text",
+        "text": "Unlike the critic, the objective function of the actor depends on the Q value given by the critic instead of the output of the actor itself. However, the gradient of Q value can be conveyed to the actions through the backpropagation since the actions generated by the actor is part of the input of critic. Thus, the update of the actor is still feasible. ",
+        "bbox": [
+            69,
+            445,
+            494,
+            536
+        ],
+        "page_idx": 9
+    },
+    {
+        "type": "text",
+        "text": "To reach the highest $\\mathrm { Q }$ values, the objective function $J ( \\theta _ { a } )$ for the actor with parameters $\\theta _ { a }$ is ",
+        "bbox": [
+            69,
+            537,
+            493,
+            566
+        ],
+        "page_idx": 9
+    },
+    {
+        "type": "equation",
+        "img_path": "images/e7d879d0fa704b0f294b56f4de103a25b4904cceb4ebd04b53fb30920c1e1e3f.jpg",
+        "text": "$$\n\\begin{array} { r } { J ( \\theta _ { a } ) = Q ( s _ { \\tau } , A _ { \\tau } | \\theta _ { c } ) , } \\end{array}\n$$",
+        "text_format": "latex",
+        "bbox": [
+            200,
+            574,
+            360,
+            592
+        ],
+        "page_idx": 9
+    },
+    {
+        "type": "text",
+        "text": "where $A _ { \\tau }$ is the combination of the three allocation actions, namely, $\\{ \\mathbf { S } _ { \\tau } , \\psi _ { \\tau } , \\mathbf { P } _ { \\tau } \\}$ . Since $\\mathbf { S } _ { \\tau }$ and $\\mathbf { P } _ { \\tau }$ are given by the actor directly, the corresponding gradients for the objective function of the actor can be expressed as ",
+        "bbox": [
+            69,
+            599,
+            494,
+            660
+        ],
+        "page_idx": 9
+    },
+    {
+        "type": "equation",
+        "img_path": "images/859f9f886865c2c0a494546f2b6d4829770c82c44aec05d2386b759537a2b96d.jpg",
+        "text": "$$\n\\begin{array} { r l } & { \\nabla _ { \\boldsymbol { \\theta } _ { S } } J ( \\boldsymbol { \\theta } _ { a } ) = \\nabla _ { \\boldsymbol { \\theta } _ { S } } Q ( s _ { \\tau } , A _ { \\tau } | \\boldsymbol { \\theta } _ { c } ) } \\\\ & { \\quad \\quad \\quad \\quad = \\nabla _ { \\mathbf { S } _ { \\tau } } Q ( s _ { \\tau } , \\{ \\mathbf { S } _ { \\tau } , \\boldsymbol { \\psi } _ { \\tau } , \\mathbf { P } _ { \\tau } \\} | \\boldsymbol { \\theta } _ { c } ) \\nabla _ { \\boldsymbol { \\theta } _ { S } } \\mathbf { S } _ { \\tau } , } \\\\ & { \\nabla _ { \\boldsymbol { \\theta } _ { P } } J ( \\boldsymbol { \\theta } _ { a } ) = \\nabla _ { \\boldsymbol { \\theta } _ { P } } Q ( s _ { \\tau } , A _ { \\tau } | \\boldsymbol { \\theta } _ { c } ) } \\\\ & { \\quad \\quad \\quad \\quad = \\nabla _ { \\mathbf { P } _ { \\tau } } Q ( s _ { \\tau } , \\{ \\mathbf { S } _ { \\tau } , \\boldsymbol { \\psi } _ { \\tau } , \\mathbf { P } _ { \\tau } \\} | \\boldsymbol { \\theta } _ { c } ) \\nabla _ { \\boldsymbol { \\theta } _ { P } } \\mathbf { P } _ { \\tau } , } \\end{array}\n$$",
+        "text_format": "latex",
+        "bbox": [
+            90,
+            666,
+            439,
+            756
+        ],
+        "page_idx": 9
+    },
+    {
+        "type": "text",
+        "text": "where $\\theta _ { S }$ and $\\theta _ { P }$ are parameters of the task-specific layers for sub-array allocation and power assignment, respectively. Accordingly, considering that the training objective is to maximize the Q values, the updates of $\\theta _ { S } , \\theta _ { P }$ conform with the gradient ascent, which can be derived as ",
+        "bbox": [
+            69,
+            761,
+            494,
+            835
+        ],
+        "page_idx": 9
+    },
+    {
+        "type": "equation",
+        "img_path": "images/077326e5c863ce51f462732d36226141917064113a7ffceb123afdb7396f95cb.jpg",
+        "text": "$$\n\\begin{array} { r l } & { \\theta _ { S } ^ { i ^ { \\prime } + 1 } = \\theta _ { S } ^ { i ^ { \\prime } } + \\lambda _ { a } \\nabla _ { \\mathbf { S } _ { \\tau } } Q ( s _ { \\tau } , \\{ \\mathbf { S } _ { \\tau } , \\boldsymbol { \\psi } _ { \\tau } , \\mathbf { P } _ { \\tau } \\} | \\theta _ { c } ) \\nabla _ { \\theta _ { S } } \\mathbf { S } _ { \\tau } , } \\\\ & { \\theta _ { P } ^ { i ^ { \\prime } + 1 } = \\theta _ { P } ^ { i ^ { \\prime } } + \\lambda _ { a } \\nabla _ { \\mathbf { P } _ { \\tau } } Q ( s _ { \\tau } , \\{ \\mathbf { S } _ { \\tau } , \\boldsymbol { \\psi } _ { \\tau } , \\mathbf { P } _ { \\tau } \\} | \\theta _ { c } ) \\nabla _ { \\theta _ { P } } \\mathbf { P } _ { \\tau } . } \\end{array}\n$$",
+        "text_format": "latex",
+        "bbox": [
+            80,
+            840,
+            451,
+            890
+        ],
+        "page_idx": 9
+    },
+    {
+        "type": "text",
+        "text": "where $\\lambda _ { a }$ refers to the learning rate of the whole actor. ",
+        "bbox": [
+            69,
+            895,
+            439,
+            910
+        ],
+        "page_idx": 9
+    },
+    {
+        "type": "text",
+        "text": "For the sub-band allocation, the expected $\\mathrm { Q }$ value relies on the probability distribution of the sub-band allocation action. ",
+        "bbox": [
+            69,
+            911,
+            493,
+            939
+        ],
+        "page_idx": 9
+    },
+    {
+        "type": "text",
+        "text": "Hence, the gradient of the objective function with respect to the sub-band allocation is ",
+        "bbox": [
+            510,
+            79,
+            937,
+            109
+        ],
+        "page_idx": 9
+    },
+    {
+        "type": "equation",
+        "img_path": "images/5872603db0faefe69f032e5315f3852dcd67633f387706b8fe3aee324c25223e.jpg",
+        "text": "$$\n\\begin{array} { r l } & { \\nabla _ { \\theta _ { \\psi } } J ( \\theta _ { a } ) = \\mathbb { E } _ { \\pi _ { \\psi } , s _ { \\tau } , \\psi _ { \\tau } } [ Q ( s _ { \\tau } , \\{ \\mathbf { S } _ { \\tau } , \\psi _ { \\tau } , \\mathbf { P } _ { \\tau } \\} ) \\cdot } \\\\ & { \\qquad \\nabla _ { \\theta _ { \\psi } } \\ln \\pi _ { \\psi } ( \\psi _ { \\tau } | s _ { \\tau } , \\theta _ { a } ) ] , } \\end{array}\n$$",
+        "text_format": "latex",
+        "bbox": [
+            560,
+            116,
+            883,
+            161
+        ],
+        "page_idx": 9
+    },
+    {
+        "type": "text",
+        "text": "where $\\pi _ { \\psi }$ is the policy referring to probabilities of sub-band allocation. Therefore, the gradient ascent for the task-specific layers of the sub-band allocation can be represented as ",
+        "bbox": [
+            510,
+            165,
+            937,
+            210
+        ],
+        "page_idx": 9
+    },
+    {
+        "type": "equation",
+        "img_path": "images/0c7471a7130ea4d74180a9761c8e2b108432f362965c56bb0af33e06f7a336a8.jpg",
+        "text": "$$\n\\begin{array} { r } { \\theta _ { \\psi } ^ { i ^ { \\prime } + 1 } = \\theta _ { \\psi } ^ { i ^ { \\prime } } + \\lambda _ { a } Q ( s _ { \\tau } , \\{ \\mathbf { S } _ { \\tau } , \\psi _ { \\tau } , \\mathbf { P } _ { \\tau } \\} ) \\nabla _ { \\theta _ { \\psi } } \\ln { \\pi _ { \\psi } } ( \\psi _ { \\tau } | s _ { \\tau } , \\theta _ { a } ) . } \\end{array}\n$$",
+        "text_format": "latex",
+        "bbox": [
+            516,
+            215,
+            929,
+            238
+        ],
+        "page_idx": 9
+    },
+    {
+        "type": "text",
+        "text": "where the rigorous derivation proves that the update of $\\mathrm { Q }$ values is independent of TD error that is commonly exploited in conventional AC architectures [52]. ",
+        "bbox": [
+            510,
+            258,
+            936,
+            303
+        ],
+        "page_idx": 9
+    },
+    {
+        "type": "text",
+        "text": "Due to the backpropagation scheme and the same objective function of all the tasks, the gradients for the parameters of all the task-specific layers can be delivered to the shared layers. The gradient of the shared layers with parameters $\\theta _ { s h }$ is attainable as ",
+        "bbox": [
+            510,
+            304,
+            936,
+            380
+        ],
+        "page_idx": 9
+    },
+    {
+        "type": "equation",
+        "img_path": "images/c64f7df27bb5ff01c42a34aa1e471bd193c67e405ae009ffb541f5de30df1e27.jpg",
+        "text": "$$\n\\begin{array} { r l } & { \\nabla _ { \\theta _ { s h } } J ( \\theta _ { a } ) = \\nabla _ { A _ { \\tau } } Q ( s _ { \\tau } , \\{ \\mathbf { S } _ { \\tau } , \\psi _ { \\tau } , \\mathbf { P } _ { \\tau } \\} | \\theta _ { c } ) [ \\nabla _ { s h _ { o } } \\mathbf { S } _ { \\tau } } \\\\ & { \\qquad + \\nabla _ { s h _ { o } } \\mathbf { P } _ { \\tau } + \\nabla _ { s h _ { o } } \\ln \\pi _ { \\psi } ( \\psi _ { \\tau } | s _ { \\tau } , \\theta _ { a } ) ] \\nabla _ { \\theta _ { s h } } s h _ { o } , } \\end{array}\n$$",
+        "text_format": "latex",
+        "bbox": [
+            511,
+            386,
+            934,
+            429
+        ],
+        "page_idx": 9
+    },
+    {
+        "type": "text",
+        "text": "where $\\pi$ is the joint deterministic and stochastic policy for all the allocation actions generated by the actor. $s h _ { o }$ represents the output layer of the shared layers. Under the gradient ascent, the update for the shared layers is thereby given by ",
+        "bbox": [
+            510,
+            448,
+            936,
+            508
+        ],
+        "page_idx": 9
+    },
+    {
+        "type": "equation",
+        "img_path": "images/2fd45e2f7eddf48454ad6c8ce75b81bf22f782d4dea8f6f4ba9e2bf7e77baea6.jpg",
+        "text": "$$\n\\begin{array} { r } { \\theta _ { s h } ^ { i ^ { \\prime } + 1 } = \\theta _ { s h } ^ { i ^ { \\prime } } + \\lambda _ { a } \\nabla _ { A _ { \\tau } } Q ( s _ { \\tau } , \\{ { \\bf S } _ { \\tau } , \\psi _ { \\tau } , { \\bf P } _ { \\tau } \\} | \\theta _ { c } ) [ \\nabla _ { s h _ { o } } { \\bf S } _ { \\tau } } \\\\ { + \\nabla _ { s h _ { o } } { \\bf P } _ { \\tau } + \\nabla _ { s h _ { o } } \\ln \\pi _ { \\psi } ( \\psi _ { \\tau } | s _ { \\tau } , \\theta _ { a } ) ] \\nabla _ { \\theta _ { s h } } s h _ { o } . } \\end{array}\n$$",
+        "text_format": "latex",
+        "bbox": [
+            518,
+            512,
+            900,
+            558
+        ],
+        "page_idx": 9
+    },
+    {
+        "type": "text",
+        "text": "Furthermore, we adopt the $\\epsilon$ -greedy strategy, experience replay mechanism, target networks, and learning rate decay in DISCO to overcome the local optimum, remove the influence of the correlation among sequential actions, attain more accurate Q values, and improve the convergence, as follows. ",
+        "bbox": [
+            511,
+            563,
+            937,
+            637
+        ],
+        "page_idx": 9
+    },
+    {
+        "type": "text",
+        "text": "- We deploy an $\\epsilon$ -greedy strategy by exploring a random action with a probability $\\epsilon$ . Without leveraging this, the DISCO model greedily chooses the action under the current local optimal strategy. With an attenuation coefficient $\\eta < 1$ , $\\epsilon$ is suppressed by $\\eta$ after each training step, until it is smaller than $\\epsilon _ { \\mathrm { m i n } }$ . As the training progresses, $\\epsilon$ becomes smaller and the DISCO model prefers to exploit and optimize the well-trained optimal result. The aim of this mechanism is to explore beyond the local optimum caused by the greedy strategy at the first several steps. ",
+        "bbox": [
+            526,
+            638,
+            937,
+            789
+        ],
+        "page_idx": 9
+    },
+    {
+        "type": "text",
+        "text": "- We further adopt the experience replay method to remove the influence of the correlation among continuous training that also brings the local optimal problem. This is achieved by storing previous allocation steps in a buffer. In each step, the DISCO randomly collects a mini-batch from the buffer to train the current model. The experience replay mechanism guarantees that our DISCO can learn from the results of previous allocations. ",
+        "bbox": [
+            528,
+            790,
+            937,
+            909
+        ],
+        "page_idx": 9
+    },
+    {
+        "type": "text",
+        "text": "- In contrast to the traditional AC architecture with a single online actor and critic, DISCO has target neural networks with the same structures, which operates as follows. On one hand, the allocation actions and Q values for a state are determined by the online actor and critic networks. On the other hand, the target allocation actions and Q values under the next state are given by the target networks. These actions are updated by a small proportion of the parameters of the online networks. Such a updating scheme is called soft update. Rather than the traditional structure that is likely to overestimate some Q values and therefore reaches local optimal results, target networks in DISCO do not synchronize with the online networks. As a consequence, non-overestimated Q values given by the target networks can be used to avoid local optimal results [55]. In addition, DISCO trains two groups of online and target critic networks. The one with smaller loss is used to train the actor, which further improves the accuracy of the exploited Q value [56]. With such network design, (21) and (22) become (33) and (34) with the corresponding target actor and critic network whose parameters are represented as $\\hat { \\theta } _ { a }$ and $\\hat { \\theta } _ { c }$ , respectively. ",
+        "bbox": [
+            528,
+            910,
+            936,
+            939
+        ],
+        "page_idx": 9
+    },
+    {
+        "type": "discarded",
+        "text": "Authorized licensed use limited to: TONGJI UNIVERSITY. Downloaded on April 15,2026 at 03:07:07 UTC from IEEE Xplore. Restrictions apply. ",
+        "bbox": [
+            114,
+            962,
+            872,
+            974
+        ],
+        "page_idx": 9
+    },
+    {
+        "type": "discarded",
+        "text": "IEEE TRANSACTIONS ON VEHICULAR TECHNOLOGY, VOL. 73, NO. 8, AUGUST 2024 ",
+        "bbox": [
+            481,
+            39,
+            936,
+            50
+        ],
+        "page_idx": 9
+    },
+    {
+        "type": "discarded",
+        "text": "11656 ",
+        "bbox": [
+            69,
+            40,
+            101,
+            50
+        ],
+        "page_idx": 9
+    },
+    {
+        "type": "text",
+        "text": "",
+        "bbox": [
+            95,
+            79,
+            486,
+            381
+        ],
+        "page_idx": 10
+    },
+    {
+        "type": "equation",
+        "img_path": "images/cbec177081561cf27a95b633a16bdd90f48ba802fd126307b5994305a7e3c310.jpg",
+        "text": "$$\n\\begin{array} { r l } & { L o s s ( \\theta _ { c } ) } \\\\ & { \\quad = \\mathbb { E } [ ( r _ { t } + Q ( s _ { \\tau + 1 } , \\pi ( s _ { \\tau + 1 } | \\hat { \\theta } _ { a } ) | \\hat { \\theta } _ { c } ) - Q ( s _ { \\tau } , A _ { \\tau } | \\theta _ { c } ) ) ^ { 2 } ] , } \\end{array}\n$$",
+        "text_format": "latex",
+        "bbox": [
+            92,
+            390,
+            486,
+            438
+        ],
+        "page_idx": 10
+    },
+    {
+        "type": "equation",
+        "img_path": "images/3dcb2e2f978976fe2d3b4c8eb921bc209ed3d7efd4ba06cf8025ad7d373c1d1a.jpg",
+        "text": "$$\n\\begin{array} { r l r } {  { \\nabla _ { \\theta _ { c } } L o s s ( \\theta _ { c } ) } } \\\\ & { } & { = \\mathbb { E } [ ( r _ { \\tau } + Q ( s _ { \\tau + 1 } , \\pi ( s _ { \\tau + 1 } | \\hat { \\theta } _ { a } ) | \\hat { \\theta _ { c } } ) - Q ( s _ { \\tau } , A _ { \\tau } | \\theta _ { c } ) ) } \\\\ & { } & { \\times \\nabla _ { \\theta _ { c } } Q ( s _ { \\tau } , A _ { \\tau } | \\theta _ { c } ) ] . \\quad \\quad ( 3 . } \\end{array}\n$$",
+        "text_format": "latex",
+        "bbox": [
+            94,
+            454,
+            473,
+            525
+        ],
+        "page_idx": 10
+    },
+    {
+        "type": "text",
+        "text": "- To fasten the learning process, the learning rate is relatively large in the beginning. However, as the learning goes on, the parameters are hard to converge to the optimal caused by the large learning rate. Hence, in each training step, the learning rate is decayed by $\\varrho \\in ( 0 , 1 )$ . ",
+        "bbox": [
+            77,
+            532,
+            486,
+            608
+        ],
+        "page_idx": 10
+    },
+    {
+        "type": "text",
+        "text": "The entire training progress of DISCO that particularly handles the BBP problem in THz-NOMA networks is illustrated in Algorithm 1. To sum up, DISCO is capable of specifically solving the long-term BBP issue due to the following five reasons. First, the input state (i.e., SINRs) has a direct relationship with the reward (i.e., throughput) as well as the actions (i.e., power, sub-band, and sub-array allocations), which hence enables DISCO to generate long-term BBP resource allocation that realizes high throughput by observing SINRs in THz-NOMA, as we discussed in Section III-A. Second, the action design detailed in Section III-B takes into account the different continuous and discrete properties for different resources in THz-NOMA, as well as the monotonically increasing relationship between throughput and utilized power or sub-arrays. Third, the action design including the power and sub-array ratios assignment and sub-band allocation in Section III-B, together with the reward design considering the QoS requirements in Section III-C, ensure that all the constraints are satisfied in the long-term BBP problem in THz-NOMA. Fourth, as explained in Section IV-B, DISCO employs a multi-task structure that can simultaneously solve the hybrid discrete and continuous action space required in the long-term BBP problem, as well as reduce the dimension for the high-dimension discrete action space of sub-band allocation. Last but not least, rigorous mathematical derivation of the backpropagation elaborated in Section IV-D guarantees that DISCO is feasible and competent to realize throughput maximization by optimizing the long-term BBP resource allocation in THz-NOMA. ",
+        "bbox": [
+            62,
+            608,
+            486,
+            938
+        ],
+        "page_idx": 10
+    },
+    {
+        "type": "table",
+        "img_path": "images/8767a00618959adca41ba626640bf35d7633381ed46099439156458539d56339.jpg",
+        "table_caption": [
+            "Algorithm 1: DISCO Algorithm. "
+        ],
+        "table_footnote": [],
+        "table_body": "<table><tr><td></td><td>parameters: 0a; Target actor network parameters:0a; Critic 1 network parameters: 0c1; Critic 2 network parameters: 0c2; Target Critic 1 network parameters: θc1; Target Critic 2 network parameters: 0c2</td></tr><tr><td>1 Initialize F with capacity N</td><td>Output: Actor network parameters: 0a</td></tr><tr><td></td><td>2 Initialize target networksθa ←0a,0c1←0c1,θc2 ←0c2 3 Set ‘ ∈(O,1) as the proportion of actor and critic</td></tr><tr><td></td><td>networks to update the target networks</td></tr><tr><td>4 for episode=1,2,... do</td><td></td></tr><tr><td>5</td><td>Initialize SINR state St for T = t,t +1,...do</td></tr><tr><td>6</td><td>Select action A, according to the action S,,Pr</td></tr><tr><td>7</td><td>and the policy Ty， generated by actor</td></tr><tr><td></td><td>Calculate reward r. with s- and Ar</td></tr><tr><td>8 9</td><td>Update Sr+1</td></tr><tr><td>10</td><td>Store (sτ,A,,rτ,Sr+1) in F</td></tr><tr><td>11</td><td>Sample a random mini-batch (sj,Aj,rj, Sj+1） in F</td></tr><tr><td></td><td>Calculate A&#x27;j+1 = π(Sj+1l0a)</td></tr><tr><td>12</td><td>Calculate</td></tr><tr><td>13</td><td></td></tr><tr><td></td><td>yj=rj+</td></tr><tr><td></td><td>min{Q(sj+1,Aj+1|0c1),Q(sj+1,A&#x27;j+1|0c2)}</td></tr><tr><td></td><td>θa ← Adam gradient ascent Q(sj,Ajl0c1 or0c2)</td></tr><tr><td>14</td><td></td></tr><tr><td>15</td><td>0c1← Adam gradient descent</td></tr><tr><td></td><td>(yj-Q(sj,Ajl0c1))²</td></tr><tr><td>16</td><td>0c2 ← Adam gradient descent</td></tr><tr><td></td><td></td></tr><tr><td></td><td>(yj-Q(sj,Aj|0c2))2</td></tr><tr><td>17</td><td>θa←50a+(1-S)θa</td></tr><tr><td></td><td></td></tr><tr><td>18</td><td>0c1←S0c1+(1-S）c1</td></tr><tr><td></td><td></td></tr><tr><td></td><td>0c2←S0c2+(1-S）c2</td></tr><tr><td>19</td><td></td></tr><tr><td></td><td></td></tr><tr><td></td><td></td></tr><tr><td></td><td></td></tr><tr><td>20</td><td>end for</td></tr><tr><td></td><td></td></tr><tr><td></td><td></td></tr><tr><td></td><td></td></tr><tr><td></td><td></td></tr><tr><td></td><td></td></tr><tr><td></td><td></td></tr><tr><td></td><td></td></tr><tr><td></td><td></td></tr><tr><td></td><td></td></tr><tr><td></td><td></td></tr><tr><td></td><td></td></tr><tr><td></td><td></td></tr><tr><td>21 end for</td><td></td></tr><tr><td></td><td></td></tr><tr><td></td><td></td></tr><tr><td></td><td></td></tr><tr><td></td><td></td></tr><tr><td></td><td></td></tr><tr><td></td><td></td></tr><tr><td></td><td></td></tr><tr><td></td><td></td></tr><tr><td></td><td></td></tr><tr><td></td><td></td></tr><tr><td></td><td></td></tr><tr><td></td><td></td></tr><tr><td></td><td></td></tr><tr><td></td><td></td></tr><tr><td></td><td></td></tr><tr><td></td><td></td></tr><tr><td></td><td></td></tr><tr><td></td><td></td></tr><tr><td></td><td></td></tr><tr><td></td><td></td></tr><tr><td></td><td></td></tr><tr><td></td><td></td></tr><tr><td></td><td></td></tr><tr><td></td><td></td></tr><tr><td></td><td></td></tr><tr><td></td><td></td></tr><tr><td></td><td></td></tr><tr><td></td><td></td></tr><tr><td></td><td></td></tr><tr><td></td><td></td></tr><tr><td></td><td></td></tr><tr><td></td><td></td></tr><tr><td></td><td></td></tr><tr><td></td><td></td></tr><tr><td></td><td></td></tr><tr><td></td><td></td></tr><tr><td></td><td></td></tr><tr><td></td><td></td></tr><tr><td></td><td></td></tr><tr><td></td><td></td></tr><tr><td></td><td></td></tr><tr><td></td><td></td></tr><tr><td></td><td></td></tr><tr><td></td><td></td></tr><tr><td></td><td></td></tr><tr><td></td><td></td></tr><tr><td></td><td></td></tr><tr><td></td><td></td></tr><tr><td></td><td></td></tr><tr><td></td><td></td></tr><tr><td></td><td></td></tr></table>",
+        "bbox": [
+            518,
+            97,
+            934,
+            630
+        ],
+        "page_idx": 10
+    },
+    {
+        "type": "text",
+        "text": "",
+        "bbox": [
+            505,
+            655,
+            929,
+            744
+        ],
+        "page_idx": 10
+    },
+    {
+        "type": "text",
+        "text": "V. SIMULATION RESULTS AND ANALYSIS ",
+        "text_level": 1,
+        "bbox": [
+            580,
+            761,
+            853,
+            775
+        ],
+        "page_idx": 10
+    },
+    {
+        "type": "text",
+        "text": "In this section, we evaluate the performance of DISCO in a multi-band THz-NOMA network and compare with nonlearning algorithms and conventional DDPG and AC algorithms. The metrics of interest includes throughput, fairness, as well as complexity and running time. ",
+        "bbox": [
+            505,
+            784,
+            929,
+            857
+        ],
+        "page_idx": 10
+    },
+    {
+        "type": "text",
+        "text": "A. Simulation Parameters of THz-NOMA Networks ",
+        "text_level": 1,
+        "bbox": [
+            503,
+            873,
+            853,
+            888
+        ],
+        "page_idx": 10
+    },
+    {
+        "type": "text",
+        "text": "In this work, our experiments are established on Pytorch 1.7.1 and Python 3.6.9 installed on Ubuntu 18.04 and AMD Ryzen ThreadRipper 3990X CPU. We first set up the THz-NOMA network and our DRL models. In the deployment, $N _ { x } \\times N _ { y } =$ $4 \\times 4$ planar antennas are utilized for each sub-array. Each UE with one sub-array is randomly distributed in a cell served by the BS with the radius of $1 0 \\mathrm { m }$ . Moreover, unless specified, the BS is equipped with 10 beams (each beam serves 4 UEs), $S _ { \\mathrm { m a x } } = 6 4$ sub-arrays, and transmit power $P _ { \\mathrm { m a x } }$ of $2 0 ~ \\mathrm { d B m }$ . By considering the omnidirectional antennas, $G _ { \\mathrm { T _ { x } } }$ and $G _ { \\mathrm { R _ { x } } }$ are equal to 0 dB. Additionally, 10 sub-bands are selected from $2 7 5 \\ : \\mathrm { G H z }$ to $3 2 5 ~ \\mathrm { G H z }$ , and each nonoverlapping sub-band occupies $5 \\ : \\mathrm { G H z }$ bandwidth. To ensure the QoS, the minimum rate $R _ { \\mathrm { m i n } }$ for each UE is 1 Gbps. According to the measurements and models for THz waves in [57], attenuation of the NLoS $\\iota$ is 6 dB. The parameter for LoS probability $\\mathcal { P }$ is set as $1 / 3 0 \\mathrm { m } ^ { - 1 }$ [38]. ",
+        "bbox": [
+            503,
+            895,
+            927,
+            939
+        ],
+        "page_idx": 10
+    },
+    {
+        "type": "discarded",
+        "text": "HU et al.: MULTI-TASK DRL FOR TERAHERTZ NOMA RESOURCE ALLOCATION WITH HYBRID DISCRETE AND CONTINUOUS ACTIONS ",
+        "bbox": [
+            62,
+            40,
+            787,
+            50
+        ],
+        "page_idx": 10
+    },
+    {
+        "type": "discarded",
+        "text": "Authorized licensed use limited to: TONGJI UNIVERSITY. Downloaded on April 15,2026 at 03:07:07 UTC from IEEE Xplore. Restrictions apply. ",
+        "bbox": [
+            116,
+            962,
+            870,
+            974
+        ],
+        "page_idx": 10
+    },
+    {
+        "type": "discarded",
+        "text": "11657 ",
+        "bbox": [
+            898,
+            40,
+            927,
+            49
+        ],
+        "page_idx": 10
+    },
+    {
+        "type": "table",
+        "img_path": "images/2ecf3ef024335d98933fea6f1be11e5372b8379a66df6e73626b913582d57337.jpg",
+        "table_caption": [
+            "TABLE I HYPERPARAMETERS IN THE PROPOSED DRL FRAMEWORK "
+        ],
+        "table_footnote": [],
+        "table_body": "<table><tr><td></td><td>Actor and Critic</td></tr><tr><td>Number of time slots for a long-term period Tp</td><td>5</td></tr><tr><td>Downscaling factor X</td><td>10-12</td></tr><tr><td>Episode</td><td>200</td></tr><tr><td>Learning rate 入</td><td>0.0001</td></tr><tr><td>Learning rate decay ratio @</td><td>0.95</td></tr><tr><td>Batch size</td><td>256</td></tr><tr><td>Initial explore probability é</td><td>0.99</td></tr><tr><td>Explore probability decay ratio n</td><td>0.9</td></tr><tr><td>Minimal explore probability émin</td><td>0.05</td></tr><tr><td>Attenuating factor for future rewards K</td><td>0.75</td></tr><tr><td>Update factor‘ for target networks</td><td>0.02</td></tr></table>",
+        "bbox": [
+            79,
+            113,
+            479,
+            267
+        ],
+        "page_idx": 11
+    },
+    {
+        "type": "text",
+        "text": "",
+        "bbox": [
+            69,
+            295,
+            493,
+            489
+        ],
+        "page_idx": 11
+    },
+    {
+        "type": "text",
+        "text": "B. Setup of DRL Training ",
+        "text_level": 1,
+        "bbox": [
+            70,
+            512,
+            245,
+            526
+        ],
+        "page_idx": 11
+    },
+    {
+        "type": "text",
+        "text": "To construct the training set, we generate instances with random locations of UEs. In particular, we investigate the trend of long-term throughput during training of 200 episodes, where each episode explores one instance randomly picked from the training set. Corresponding hyperparameters are summarized in Table I. In our experiments, these values are tuned and finally obtained to guarantee the convergence of training. ",
+        "bbox": [
+            69,
+            534,
+            493,
+            637
+        ],
+        "page_idx": 11
+    },
+    {
+        "type": "text",
+        "text": "Since the target of the training is to obtain an intelligent actor to resolve the BBP problem, our experiment concentrates on the loss of the actor, i.e., the additive inverse of the Q value. By applying gradient descent of the loss, the Q values increase, and hence, the objective function in (24) is maximized. We present the process of the training in DISCO in Fig. 6, demonstrating that the loss in the first several episodes is high. Then, the loss falls dramatically. To encourage the model to learn more information, the aforementioned minimal exploration probability enables the agent to explore the actions beyond the local optimum. Hence, DISCO is allowed to find better results. Furthermore, the training mini-batch is selected randomly, whose Q values might differ. As a result, the loss of the actor does not measure the distance of the result from some ground truths. Instead, it shows the average Q value of the selected mini-batch directly. This explains that the loss still fluctuates even when it stops dropping. Moreover, Fig. 6 illustrates the average throughput of 500 random instances in training. As depicted, DISCO substantially improves the longterm throughput during training with fast convergence (within 10 episodes). ",
+        "bbox": [
+            69,
+            638,
+            494,
+            939
+        ],
+        "page_idx": 11
+    },
+    {
+        "type": "image",
+        "img_path": "images/e498f8e4d98dcc473095129b47743367d591bf41cde2b4d8fb38717bd79d4601.jpg",
+        "image_caption": [
+            "Fig. 6. Loss of the actor and throughput during training process (Training begins when the first batch of data has been collected, i.e., the $5 2 ^ { \\mathrm { t h } }$ episode). "
+        ],
+        "image_footnote": [],
+        "bbox": [
+            520,
+            80,
+            929,
+            268
+        ],
+        "page_idx": 11
+    },
+    {
+        "type": "text",
+        "text": "C. Performance Evaluation ",
+        "text_level": 1,
+        "bbox": [
+            511,
+            345,
+            700,
+            359
+        ],
+        "page_idx": 11
+    },
+    {
+        "type": "text",
+        "text": "We evaluate the performance of our DISCO, in comparison with the results of non-learning algorithms, DDPG, and AC. The testing set contains 500 randomly generated instances. DISCO cooperatively allocates sub-arrays, sub-bands, and transmit power via the multi-task structure equipping with shared and task-specific layers. Owing to this, DISCO has a large degrees of freedom for resource allocation. By contrast, the benchmark algorithms are designed as follows. ",
+        "bbox": [
+            513,
+            367,
+            936,
+            486
+        ],
+        "page_idx": 11
+    },
+    {
+        "type": "text",
+        "text": "- Since the greedy algorithm is designed specifically for power allocation [29], the equal sub-array assignment and the long-user-central-window (LUCW) principle-based sub-band allocation [6] are adopted. Concretely, LUCW principle assigns the central sub-bands to the two long UEs and other sub-bands to the rest inside a beam. To satisfy the QoS requirement in (10b), waterfilling is employed to assign power to each UE. To further increase the throughput with 200 channels (each for a pair of sub-band and UE), the remaining power is uniformly divided into 500 levels. In each iteration, one power level is picked from the remaining power and allocated into the channel with the smallest capacity. ",
+        "bbox": [
+            526,
+            488,
+            936,
+            683
+        ],
+        "page_idx": 11
+    },
+    {
+        "type": "text",
+        "text": "- The proportional fairness-based power allocation for each pair of UE and sub-band is given by the optimizer with the explicit expression, which explores data rates as well as channel impulse responses [30]. In THz-NOMA networks, this method is further combined with concurrent massive connectivity, the equal sub-array assignment, and LUCW principle-based sub-band allocation. ",
+        "bbox": [
+            528,
+            684,
+            936,
+            789
+        ],
+        "page_idx": 11
+    },
+    {
+        "type": "text",
+        "text": "- DDPG is a DRL structure that only generates deterministic joint resource allocation. DDPG exploits the same structures for power and sub-array allocations as DISCO. However, it assigns the sub-bands according to LUCW. since DDPG can only provide continuous results that are unsuitable for the discrete sub-band allocation. ",
+        "bbox": [
+            528,
+            790,
+            936,
+            878
+        ],
+        "page_idx": 11
+    },
+    {
+        "type": "text",
+        "text": "- AC leverages DRL to allocate resources stochastically. To this end, the ratio for allocated power and sub-arrays are discretized as multiple levels, and the actor generates probabilities to stochastically select the best level. More specifically, the assigned number of sub-arrays for the $m ^ { \\mathrm { t h } }$ beam, $S ( m )$ , is picked from $\\{ \\bar { S } - 2 , \\bar { S } - 1 , \\bar { S } , \\bar { S } + 1 , \\bar { S } +$ $2 \\}$ , where $\\bar { S }$ denotes the number of uniform allocation (i.e., $\\frac { S _ { \\mathrm { m a x } } } { M }$ for total $M$ beams). Similarly, AC chooses the discretized power level $P ( m , k , u )$ for the $u ^ { \\mathrm { t h } }$ user and $k ^ { \\mathrm { { t h } } }$ sub-band in the $m ^ { \\mathrm { t h } }$ beam from $\\left\\{ 0 , \\frac { 2 \\bar { P } } { 9 } , \\frac { 4 \\bar { P } } { 9 } , \\dots , 2 \\bar { P } \\right\\}$ where $\\bar { P }$ represents the number of uniform allocation (i.e., $\\frac { P _ { \\operatorname* { m a x } } } { 2 M K }$ for total $M$ beams, $K$ sub-bands, and two UEs are served by each sub-band). ",
+        "bbox": [
+            528,
+            881,
+            936,
+            939
+        ],
+        "page_idx": 11
+    },
+    {
+        "type": "discarded",
+        "text": "IEEE TRANSACTIONS ON VEHICULAR TECHNOLOGY, VOL. 73, NO. 8, AUGUST 2024 ",
+        "bbox": [
+            481,
+            40,
+            936,
+            50
+        ],
+        "page_idx": 11
+    },
+    {
+        "type": "discarded",
+        "text": "11658 ",
+        "bbox": [
+            69,
+            40,
+            99,
+            49
+        ],
+        "page_idx": 11
+    },
+    {
+        "type": "discarded",
+        "text": "Authorized licensed use limited to: TONGJI UNIVERSITY. Downloaded on April 15,2026 at 03:07:07 UTC from IEEE Xplore. Restrictions apply. ",
+        "bbox": [
+            117,
+            962,
+            868,
+            974
+        ],
+        "page_idx": 11
+    },
+    {
+        "type": "image",
+        "img_path": "images/fd64d97fed4dc898b18fd52e54f5dba2460a798089002701baf12ecdf4b4ca72.jpg",
+        "image_caption": [
+            "Fig. 7. Throughput comparison for different numbers of beams. "
+        ],
+        "image_footnote": [],
+        "bbox": [
+            90,
+            82,
+            457,
+            390
+        ],
+        "page_idx": 12
+    },
+    {
+        "type": "text",
+        "text": "",
+        "bbox": [
+            95,
+            448,
+            486,
+            592
+        ],
+        "page_idx": 12
+    },
+    {
+        "type": "text",
+        "text": "Fig. 7 illustrates the throughput by varying the numbers of beams. 4 UEs are served by each beam. Particularly, if the rate constraint is violated, considering that the reward is 0, as shown in (10a), the throughput is enforced as 0, when computing the average long-term throughput. In addition, the maximal power, the number of reusable sub-bands, and the number of sub-arrays are fixed as 20 dBm, 10, 64, respectively. As depicted, DISCO performs the highest average throughput over 500 instances in the test set with less than 14 beams. With 16 beams, DISCO also achieves the throughput comparable to the highest one, which is generated by the proportional fairness-based method. However, the proportional fairness-based method might incur performance drops versus the number of beams or UEs (e.g. 12 beams). Specifically, with 10 beams, the state-of-art greedy algorithm, and proportional fairness-based method reach average 1.31 and 1.34 Tbps throughput, while DISCO achieves 1.47 Tbps, which is $12 . 7 \\%$ and $9 . 7 \\%$ enhancement, respectively. Since all the resources are fixed, the throughput of DISCO remains roughly stable as the number of beams or UEs changes. Furthermore, due to the design of allocation actions in Section III-B, the DRL algorithms are not allowed to violate the power, sub-array, and sub-band constraints. The violation of the rate constraint is also diminished by the design of the reward. In addition, benefiting from adaptability in the BBP problem brought by the hybrid actions design, DISCO is superior to the traditional DRL algorithms that can only handle the continuous or discrete action spaces, i.e., DDPG and AC. More concretely, with 10 beams, DISCO enhances the throughput of DDPG and AC by $49 \\%$ and $174 \\%$ , respectively. ",
+        "bbox": [
+            62,
+            594,
+            486,
+            938
+        ],
+        "page_idx": 12
+    },
+    {
+        "type": "image",
+        "img_path": "images/22830669a4c3693e6c4c7c7bd94b9b24c870e090e16aa18cc7a15ab0e9870ed4.jpg",
+        "image_caption": [
+            "Fig. 8. Throughput comparison for different numbers of sub-arrays. "
+        ],
+        "image_footnote": [],
+        "bbox": [
+            533,
+            82,
+            897,
+            386
+        ],
+        "page_idx": 12
+    },
+    {
+        "type": "text",
+        "text": "",
+        "bbox": [
+            505,
+            443,
+            929,
+            531
+        ],
+        "page_idx": 12
+    },
+    {
+        "type": "text",
+        "text": "As demonstrated in Fig. 8, DISCO also performs the best in terms of long-term average throughput with different numbers of available sub-arrays. The maximal power, the number of reusable sub-bands, and the number of beams are 20 dBm, 10, 10, respectively. Additionally, as the number of available subarrays increases, the throughput increases accordingly. Moreover, Fig. 9 shows that DISCO yields the highest throughput when the number of sub-bands is larger than 8. This could be explained that the LUCW sub-band allocation can work well with a few sub-bands, while performing less spectral efficiency than the learned policy with more sub-bands. The maximal power, the number of sub-arrays, and the number of beams are 20 dBm, 64, 10, respectively. Similarly, the average throughput increases with the increase of sub-bands. ",
+        "bbox": [
+            505,
+            534,
+            929,
+            742
+        ],
+        "page_idx": 12
+    },
+    {
+        "type": "text",
+        "text": "The comparison versus different transmit powers is presented in Fig. 10, in which DISCO achieves the best performance of throughput for the power of 20 and $3 0 ~ \\mathrm { d B m }$ . The number of reusable sub-bands, sub-arrays, and beams are 10, 64, 10, respectively. For all the algorithms, $1 0 ~ \\mathrm { d B m }$ transmit power only achieves low throughput. The proportional fairness-based solution reaches the highest throughput when the power is $4 0 \\mathrm { d B m }$ , which is rare in the realistic implementation of BS [58]. Moreover, the proportional fairness-based solution might trigger unstable performance drops versus different numbers of beams and sub-bands, as depicted in Figs. 7 and 9. Hence, DISCO is superior to other algorithms under the practical transmit power of BS. ",
+        "bbox": [
+            505,
+            744,
+            929,
+            938
+        ],
+        "page_idx": 12
+    },
+    {
+        "type": "discarded",
+        "text": "HU et al.: MULTI-TASK DRL FOR TERAHERTZ NOMA RESOURCE ALLOCATION WITH HYBRID DISCRETE AND CONTINUOUS ACTIONS ",
+        "bbox": [
+            63,
+            40,
+            786,
+            50
+        ],
+        "page_idx": 12
+    },
+    {
+        "type": "discarded",
+        "text": "11659 ",
+        "bbox": [
+            898,
+            40,
+            929,
+            49
+        ],
+        "page_idx": 12
+    },
+    {
+        "type": "discarded",
+        "text": "Authorized licensed use limited to: TONGJI UNIVERSITY. Downloaded on April 15,2026 at 03:07:07 UTC from IEEE Xplore. Restrictions apply. ",
+        "bbox": [
+            121,
+            962,
+            870,
+            974
+        ],
+        "page_idx": 12
+    },
+    {
+        "type": "image",
+        "img_path": "images/060c52ce2864ae02941aa648e3d7dbc86e913d8509bf501921699135418c182f.jpg",
+        "image_caption": [
+            "Fig. 9. Throughput comparison for different numbers of sub-bands. "
+        ],
+        "image_footnote": [],
+        "bbox": [
+            97,
+            83,
+            464,
+            390
+        ],
+        "page_idx": 13
+    },
+    {
+        "type": "image",
+        "img_path": "images/2392b0813b707f8e57732cae19d78e29588b4931fe5800eac8b6b5bc8ac1364c.jpg",
+        "image_caption": [
+            "Fig. 10. Throughput comparison for different power. "
+        ],
+        "image_footnote": [],
+        "bbox": [
+            95,
+            429,
+            464,
+            748
+        ],
+        "page_idx": 13
+    },
+    {
+        "type": "text",
+        "text": "Since fairness is an important property considered in NOMA networks, we measure the fairness of these algorithms in terms of Jain’s fairness index, which is expressed as $\\begin{array} { r } { \\mathcal { I } ( R _ { 1 } , R _ { 2 } , \\ldots , R _ { n } ) = \\frac { ( \\sum _ { \\mu = 1 } ^ { n } R _ { \\mu } ) ^ { 2 } } { n \\sum _ { \\mu = 1 } ^ { n } R _ { \\mu } ^ { 2 } } } \\end{array}$ ( -μ=1 Rμ)n -nμ R2μ , where a set of data rates $\\{ R _ { 1 } , R _ { 2 } , \\ldots , R _ { n } \\}$ is accounted for. With 10 beams, 10 sub-bands, 64 sub-arrays, and $2 0 ~ \\mathrm { d B m }$ transmit power, the fairness comparison is illustrated in Table II. DISCO demonstrates the fairness of 0.655. Since the greedy algorithm allocates power to the channel with the lowest capacity in each iteration, the fairness is the highest. Furthermore, DISCO outperforms the proportional fairness-based scheme in terms of fairness, which allocates power according to the traditional optimization method. In addition, DISCO surpasses the conventional DDPG and AC in fairness, illustrating the effectiveness of hybrid actions structure in maximizing throughput without compromising the fairness. This suggests that our proposed DRL method considerably enhances the throughput of THz-NOMA network with relatively good fairness, compared to conventional learning and non-learning optimization algorithms. ",
+        "bbox": [
+            69,
+            796,
+            493,
+            939
+        ],
+        "page_idx": 13
+    },
+    {
+        "type": "table",
+        "img_path": "images/2350c501159e208d83dda7f450c9f22d36dd9bfc9c0a446f9c4ea157f68bcfff.jpg",
+        "table_caption": [
+            "TABLE II FAIRNESS COMPARISON "
+        ],
+        "table_footnote": [],
+        "table_body": "<table><tr><td>Algorithm</td><td>Fairness</td><td>Proportional fairness</td></tr><tr><td>Greedy algorithm [29]</td><td>0.908</td><td>967</td></tr><tr><td>DISCO</td><td>0.653</td><td>930</td></tr><tr><td>AC</td><td>0.645</td><td>369</td></tr><tr><td>DDPG</td><td>0.628</td><td>773</td></tr><tr><td>Proportional fairness-based algorithm [30]</td><td>0.442</td><td>922</td></tr></table>",
+        "bbox": [
+            515,
+            113,
+            932,
+            195
+        ],
+        "page_idx": 13
+    },
+    {
+        "type": "text",
+        "text": "",
+        "bbox": [
+            513,
+            220,
+            936,
+            386
+        ],
+        "page_idx": 13
+    },
+    {
+        "type": "text",
+        "text": "In addition, proportional fairness is a metric taking into account both the throughput and fairness, which is the sum of the logarithmic form of data rates of UEs (i.e., $\\scriptstyle \\sum _ { \\mu = 1 } ^ { n } \\ln R _ { \\mu } )$ . The proportional fairness is set as 0 when any constraint violation occurs. As shown in Table II, owing to the high fairness, the greedy algorithm achieves the highest proportional fairness. DISCO and the proportional fairness-based approach reach the comparable proportional fairness to the the greedy algorithm, illustrating that DISCO realizes a good trade-off between throughput and fairness. ",
+        "bbox": [
+            511,
+            387,
+            936,
+            536
+        ],
+        "page_idx": 13
+    },
+    {
+        "type": "text",
+        "text": "D. Complexity and Running Time ",
+        "text_level": 1,
+        "bbox": [
+            511,
+            556,
+            742,
+            570
+        ],
+        "page_idx": 13
+    },
+    {
+        "type": "text",
+        "text": "The trained model needs to allocate resources fast in case of any changes of topology and SINRs, which imposes stringent requirements on complexity. To verify the time efficiency of DISCO, we compare the time complexities and running speed for our DRL framework and the non-learning solutions (i.e., proportional fairness-based algorithm and greedy algorithm). In particular, we focus on the running time of testing without training for the following two reasons. On one hand, DISCO is offline trained with random LoS and NLoS UEs under randomly generated locations. Besides, the mechanism described in Section III-B enables DISCO to handle different numbers of UEs. Hence, the trained model is robust for different topologies. As a result, the algorithm can be easily implemented without online training or retraining from case to case. ",
+        "bbox": [
+            513,
+            579,
+            936,
+            787
+        ],
+        "page_idx": 13
+    },
+    {
+        "type": "text",
+        "text": "1) Complexity for the DISCO Algorithm: Our DISCO model contains $\\mathcal { L }$ fully-connected or convolutional layers with rectified linear unit (ReLU) and softmax activation functions. For any fully-connected layer $l$ with the ReLU activation function, if the number of input is $N _ { l _ { x } }$ and the number of output is $N _ { l _ { y } }$ , the complexity equals to $O ( N _ { l _ { x } } N _ { l _ { y } } )$ . Besides, the softmax activation function consumes additional complexity of $O ( N _ { l _ { y } } )$ , which leads the total complexity for this layer is $O ( N _ { l _ { x } } N _ { l _ { y } } ) +$ $O ( N _ { l _ { y } } ) = O ( N _ { l _ { x } } N _ { l _ { y } } )$ . However, since the $N _ { l _ { x } }$ and $N _ { l _ { y } }$ are constants in our model, $O ( N _ { l _ { x } } N _ { l _ { y } } ) = O ( 1 )$ for hidden layers. ",
+        "bbox": [
+            511,
+            790,
+            936,
+            940
+        ],
+        "page_idx": 13
+    },
+    {
+        "type": "discarded",
+        "text": "IEEE TRANSACTIONS ON VEHICULAR TECHNOLOGY, VOL. 73, NO. 8, AUGUST 2024 ",
+        "bbox": [
+            481,
+            40,
+            936,
+            50
+        ],
+        "page_idx": 13
+    },
+    {
+        "type": "discarded",
+        "text": "11660 ",
+        "bbox": [
+            70,
+            40,
+            101,
+            49
+        ],
+        "page_idx": 13
+    },
+    {
+        "type": "discarded",
+        "text": "Authorized licensed use limited to: TONGJI UNIVERSITY. Downloaded on April 15,2026 at 03:07:07 UTC from IEEE Xplore. Restrictions apply. ",
+        "bbox": [
+            117,
+            962,
+            870,
+            974
+        ],
+        "page_idx": 13
+    },
+    {
+        "type": "text",
+        "text": "For convolutional layers, the complexity is proportional to the numbers of input and output channels, kernel size, stride, and padding, which are all constant in our hidden layers. The corresponding complexity is thereby $O ( 1 )$ as well. Assuming that the sizes of input and output that are denoted by $l _ { i }$ and $l _ { o }$ , when $l _ { i }$ and $l _ { o }$ becomes very large, the largest layer are the input or output layer with complexity $O ( N _ { l _ { i } } )$ or $O ( N _ { l _ { o } } )$ . Considering the input SINR and output resource allocation are proportional to $M K$ for $M$ beams and $K$ sub-bands, the complexity for generating the allocation based on our DRL model is $O ( M K )$ . Moreover, our model should provides the resources allocation $T _ { p }$ times when the number of time slots for a long-term period is a fixed constant $T _ { p }$ . Therefore, the overall time complexity for DISCO is $O ( M K )$ . Similarly, complexities for the DDPG and AC algorithms are also $O ( M K )$ . ",
+        "bbox": [
+            62,
+            80,
+            486,
+            304
+        ],
+        "page_idx": 14
+    },
+    {
+        "type": "text",
+        "text": "2) Complexity for the Proportional Fairness-Based Algorithm: The proportional fairness-based algorithm [30] requires the channel impulse responses of each pair of band and UE to compute the power allocation strategy within $O ( 1 )$ . The entire complexity for $M$ beams and $K$ reusable sub-bands is therefore $O ( M K )$ , which is comparable with DISCO. ",
+        "bbox": [
+            62,
+            306,
+            486,
+            396
+        ],
+        "page_idx": 14
+    },
+    {
+        "type": "text",
+        "text": "3) Complexity for the Greedy Algorithm: The greedy algorithm [29] first utilizes the waterfilling scheme to ensure the QoS of all the UEs with $I _ { w }$ iterations. In each iteration, the data rate of each channel for a pair of sub-band of UE should be computed by considering the influences from $M$ beams and $K$ sub-bands, which results in the complexity of $O ( M K )$ . Hence, the total complexity for all pairs of sub-bands and UEs in an iteration is $O ( ( M K ) ^ { 2 } )$ . The rest power is divided into $I _ { r }$ levels. Each level is assigned to a pair of sub-band and UE with the lowest rate in one iteration. Therefore, the total complexity is $Q ( ( I _ { w } + I _ { r } ) ( M K ) ^ { 2 } )$ , which is substantially higher than that of DISCO. ",
+        "bbox": [
+            62,
+            397,
+            486,
+            577
+        ],
+        "page_idx": 14
+    },
+    {
+        "type": "text",
+        "text": "4) Complexity for Exhaustive Search: To allocate $S _ { \\mathrm { m a x } }$ subarrays to $M$ beams, the number of alternatives is $\\binom { S _ { \\operatorname* { m a x } } - 1 } { M - 1 }$ . As discussed in Section IV-B , \u001142\u0012KM p ossibilities exist for subband allocation. For ease of exhaustive search, the power is discretized as $P _ { d i s }$ levels, which are assigned to $2 K M$ sub-channels for all pairs of sub-band and UE. This leads to \u00112KM+Pdis \u0012 alternatives, and the number of all alternatives for the joint allocation is $\\left( { \\cal S } _ { \\stackrel { \\bf M - 1 } { M - 1 } } ^ { \\cal S } \\right) \\left( { \\bf 4 } \\right) ^ { K M } \\left( { } ^ { 2 K M + { \\cal P } _ { d i s } } \\right)$ \u00112KM+Pdis \u0012 . For M = 10, K = 10, Smax = $6 4 , P _ { d i s } = 1 0 0 0$ , exhaustive search requires to calculate as well as compare the throughput for $\\binom { 6 3 } { 9 } \\binom { 4 } { 2 } ^ { 1 0 0 } \\binom { 1 2 0 0 } { 2 0 0 } \\approx 3 . 1 \\times 1 0 ^ { 3 2 2 }$ alternatives. The prohibitively high complexity reveals that exhaustive search is incompetent in BBP problems. ",
+        "bbox": [
+            62,
+            579,
+            486,
+            768
+        ],
+        "page_idx": 14
+    },
+    {
+        "type": "text",
+        "text": "5) Running Time: With 10 beams, DISCO spends 0.138 s to decide the allocation policy for each time slot, which is just $3 . 8 7 \\%$ of the running time for greedy algorithm, i.e., 3.567 s. Furthermore, DISCO processes the current SINR when generating allocation policy at any time. This enables that even when topology changes, the allocation can be adjusted expeditely. By contrast, the greedy algorithm requires the constant channel impulse response. Thus, any changes of UE locations during the long computing time make the results obsolete. In addition, the proportional fairness-based method consumes 0.080 s. Since the proportional fairness-based method utilizes the predetermined explicit expressions for the resource allocation, the computational complexity is low, as shown in Section V-D2. Moreover, considering the dense THz-NOMA networks supporting 40 UEs with 10 beams, DISCO is able to reach the hundredof-millisecond computational time. Being consistent with the aforementioned complexity analysis, the level of running time of DISCO is comparable to the fast proportional fairness-based method, while achieving higher long-term average throughput and fairness. Owing to the linear complexity, DISCO can keep to the hundred-of-millisecond computational time in denser networks (e.g., with one hundred UEs). These observations suggest that DISCO is noticeably more practicable for throughput maximization in THz-NOMA networks with a guarantee of fairness, especially in the dense networks according to the aforementioned complexity analysis. ",
+        "bbox": [
+            62,
+            770,
+            486,
+            920
+        ],
+        "page_idx": 14
+    },
+    {
+        "type": "text",
+        "text": "",
+        "bbox": [
+            505,
+            80,
+            929,
+            320
+        ],
+        "page_idx": 14
+    },
+    {
+        "type": "text",
+        "text": "VI. CONCLUSION ",
+        "text_level": 1,
+        "bbox": [
+            656,
+            340,
+            777,
+            354
+        ],
+        "page_idx": 14
+    },
+    {
+        "type": "text",
+        "text": "In this article, we proposed a DRL framework. Particularly, the BBP allocation problem in THz-NOMA with practical constraints was transformed into an RL problem. We further proposed the DISCO algorithm to solve this problem effectively and efficiently by processing the channel information. Specifically, DISCO utilized the multi-task structure to jointly allocate different resources in a hybrid continuous and discrete manner. Our multi-task structure could dramatically reduce the large sub-band allocation dimension in intensive THz-NOMA networks. We provided a rigorous mathematical analysis for the effectiveness and efficiency of DISCO as well. ",
+        "bbox": [
+            505,
+            363,
+            929,
+            541
+        ],
+        "page_idx": 14
+    },
+    {
+        "type": "text",
+        "text": "Our experiments revealed that under the BS with 10 beams, 64 sub-arrays, 10 sub-bands, and $2 0 \\ \\mathrm { d B m }$ transmit power, DISCO outperformed the state-of-the-art greedy algorithm, proportional fairness-based method, and conventional DRL methods by $1 2 . 7 \\%$ , $9 . 7 \\%$ , and $49 \\%$ in terms of throughput, respectively, with 0.653 Jain’s fairness index, 930 proportional fairness, as well as 0.138 s computation time per joint allocation decision for all UEs. Hence, the high throughput, good fairness, together with short computing time, verified the high efficiency and practicability of DISCO for joint resource allocation in THz-NOMA networks. As future work, by taking into account more practical network situations, DISCO of THz-NOMA systems can be extended under imperfect SIC. One step further, our proposed DISCO framework can be generalized to handle resource allocation problems with hybrid discrete and continuous action space under various massive access networks. ",
+        "bbox": [
+            505,
+            544,
+            929,
+            799
+        ],
+        "page_idx": 14
+    },
+    {
+        "type": "text",
+        "text": "REFERENCES ",
+        "text_level": 1,
+        "bbox": [
+            688,
+            820,
+            774,
+            833
+        ],
+        "page_idx": 14
+    },
+    {
+        "type": "text",
+        "text": "[1] W. Saad, M. Bennis, and M. Chen, “A vision of 6G wireless systems: Applications, trends, technologies, and open research problems,” IEEE Netw., vol. 34, no. 3, pp. 134–142, May/Jun. 2020.   \n[2] L. Dai, B. Wang, Y. Yuan, S. Han, I. Chih-li, and Z. Wang, “Nonorthogonal multiple access for 5G: Solutions, challenges, opportunities, and future research trends,” IEEE Commun. Mag., vol. 53, no. 9, pp. 74–81, Sep. 2015.   \n[3] Z. Ding et al., “Application of non-orthogonal multiple access in LTE and 5G networks,” IEEE Commun. Mag., vol. 55, no. 2, pp. 185–191, Feb. 2017.   \n[4] Z. Ding, X. Lei, G. K. Karagiannidis, R. Schober, J. Yuan, and V. K. Bhargava, “A survey on non-orthogonal multiple access for 5G networks: Research challenges and future trends,” IEEE J. Sel. Areas Commun., vol. 35, no. 10, pp. 2181–2195, Oct. 2017.   \n[5] K. S. Ali, E. Hossain, and M. J. Hossain, “Partial non-orthogonal multiple access (NOMA) in downlink poisson networks,” IEEE Trans. Wireless Commun., vol. 19, no. 11, pp. 7637–7652, Nov. 2020.   \n[6] X. Zhang, C. Han, and X. Wang, “Joint beamforming-power-bandwidth allocation in terahertz NOMA networks,” in Proc. IEEE 16th Annu. Int. Conf. Sens. Commun. Netw., 2019, pp. 1–9.   \n[7] H. Zhang, H. Zhang, W. Liu, K. Long, J. Dong, and V. C. M. Leung, “Energy efficient user clustering, hybrid precoding and power optimization in terahertz MIMO-NOMA systems,” IEEE J. Sel. Areas Commun., vol. 38, no. 9, pp. 2074–2085, Sep. 2020.   \n[8] Z. Ding, F. Adachi, and H. V. Poor, “The application of MIMO to nonorthogonal multiple access,” IEEE Trans. Wireless Commun., vol. 15, no. 1, pp. 537–552, Jan. 2016.   \n[9] A. Krishnamoorthy and R. Schober, “Uplink and downlink MIMO-NOMA with simultaneous triangularization,” IEEE Trans. Wireless Commun., vol. 20, no. 6, pp. 3381–3396, Jun. 2021.   \n[10] X. Mu, Y. Liu, L. Guo, J. Lin, and N. Al-Dhahir, “Exploiting intelligent reflecting surfaces in NOMA networks: Joint beamforming optimization,” IEEE Trans. Wireless Commun., vol. 19, no. 10, pp. 6884–6898, Oct. 2020.   \n[11] S. Kusaladharma, W. Zhu, and W. Ajib, “Outage performance and average rate for large-scale millimeter-wave NOMA networks,” IEEE Trans. Wireless Commun., vol. 19, no. 2, pp. 1280–1291, Feb. 2020.   \n[12] Z. Wei, L. Zhao, J. Guo, D. W. K. Ng, and J. Yuan, “Multi-beam NOMA for hybrid mmWave systems,” IEEE Trans. Commun., vol. 67, no. 2, pp. 1705–1719, Feb. 2019.   \n[13] L. Lyu, C. Chen, N. Cheng, S. Zhu, X. Guan, and X. Shen, “Noma-assisted on-demand transmissions for monitoring applications in industrial IoT networks,” IEEE Trans. Veh. Technol., vol. 69, no. 10, pp. 12264–12276, Oct. 2020.   \n[14] L. Liu, S. Zhang, and R. Zhang, “Exploiting NOMA for multi-beam UAV communication in cellular uplink,” in Proc. IEEE Int. Conf. Commun., 2019, pp. 1–6.   \n[15] Y. Fu, L. Salaün, C. W. Sung, and C. S. Chen, “Subcarrier and power allocation for the downlink of multicarrier NOMA systems,” IEEE Trans. Veh. Technol., vol. 67, no. 12, pp. 11833–11847, Dec. 2018.   \n[16] L. Lei, D. Yuan, C. K. Ho, and S. Sun, “Power and channel allocation for non-orthogonal multiple access in 5G systems: Tractability and computation,” IEEE Trans. Wireless Commun., vol. 15, no. 12, pp. 8580–8594, Dec. 2016.   \n[17] S. M. R. Islam, M. Zeng, O. A. Dobre, and K.-S. Kwak, “Resource allocation for downlink NOMA systems: Key techniques and open issues,” IEEE Wireless Commun., vol. 25, no. 2, pp. 40–47, Apr. 2018.   \n[18] M. S. Ali, E. Hossain, A. Al-Dweik, and D. I. Kim, “Downlink power allocation for CoMP-NOMA in multi-cell networks,” IEEE Trans. Commun., vol. 66, no. 9, pp. 3982–3998, Sep. 2018.   \n[19] X. Yu, X. Dang, B. Wen, S. Leung, and F. Xu, “Energy-efficient power allocation for millimeter-wave system with non-orthogonal multiple access and beamforming,” IEEE Trans. Veh. Technol., vol. 68, no. 8, pp. 7877–7889, Aug. 2019.   \n[20] M. S. Ali, H. Tabassum, and E. Hossain, “Dynamic user clustering and power allocation for uplink and downlink non-orthogonal multiple access (NOMA) systems,” IEEE Access, vol. 4, pp. 6325–6343, 2016.   \n[21] J. Zhu, J. Wang, Y. Huang, S. He, X. You, and L. Yang, “On optimal power allocation for downlink non-orthogonal multiple access systems,” IEEE J. Sel. Areas Commun., vol. 35, no. 12, pp. 2744–2757, Dec. 2017.   \n[22] Y. Sun, D. W. K. Ng, Z. Ding, and R. Schober, “Optimal joint power and subcarrier allocation for full-duplex multicarrier non-orthogonal multiple access systems,” IEEE Trans. Commun., vol. 65, no. 3, pp. 1077–1091, Mar. 2017.   \n[23] P. Parida and S. S. Das, “Power allocation in OFDM based NOMA systems: A DC programming approach,” in Proc. IEEE Globecom Workshops, 2014, pp. 1026–1031.   \n[24] M.-R. Hojeij, J. Farah, C. A. Nour, and C. Douillard, “Resource allocation in downlink non-orthogonal multiple access (NOMA) for future radio access,” in Proc. IEEE 81st Veh. Technol. Conf., 2015, pp. 1–6.   \n[25] Y. Sun, D. W. K. Ng, J. Zhu, and R. Schober, “Robust and secure resource allocation for full-duplex MISO multicarrier NOMA systems,” IEEE Trans. Commun., vol. 66, no. 9, pp. 4119–4137, Sep. 2018.   \n[26] P. Xu and K. Cumanan, “Optimal power allocation scheme for nonorthogonal multiple access with $_ \\alpha$ -fairness,” IEEE J. Sel. Areas Commun., vol. 35, no. 10, pp. 2357–2369, Oct. 2017.   \n[27] Z. Q. Al-Abbasi and D. K. C. So, “Resource allocation in non-orthogonal and hybrid multiple access system with proportional rate constraint,” IEEE Trans. Wireless Commun., vol. 16, no. 10, pp. 6309–6320, Oct. 2017.   \n[28] Y. Wu, L. P. Qian, H. Mao, X. Yang, H. Zhou, and X. Shen, “Optimal power allocation and scheduling for non-orthogonal multiple access relay-assisted networks,” IEEE Trans. Mobile Comput., vol. 17, no. 11, pp. 2591–2606, Nov. 2018.   \n[29] H. Lu, X. Jiang, and C. W. Chen, “Distortion-aware cross-layer power allocation for video transmission over multi-user NOMA systems,” IEEE Trans. Wireless Commun., vol. 20, no. 2, pp. 1076–1092, Oct. 2020.   \n[30] F. Liu, P. Mähönen, and M. Petrova, “Proportional fairness-based power allocation and user set selection for downlink NOMA systems,” in Proc. IEEE Int. Conf. Commun., 2016, pp. 1–6.   \n[31] L. Xiao, Y. Li, C. Dai, H. Dai, and H. V. Poor, “Reinforcement learningbased NOMA power allocation in the presence of smart jamming,” IEEE Trans. Veh. Technol., vol. 67, no. 4, pp. 3377–3389, Apr. 2018.   \n[32] C. He, Y. Hu, Y. Chen, and B. Zeng, “Joint power allocation and channel assignment for NOMA with deep reinforcement learning,” IEEE J. Sel. Areas Commun., vol. 37, no. 10, pp. 2200–2210, Oct. 2019.   \n[33] J. Zhang, X. Tao, H. Wu, N. Zhang, and X. Zhang, “Deep reinforcement learning for throughput improvement of the uplink grant-free NOMA system,” IEEE Internet Things J., vol. 7, no. 7, pp. 6369–6379, Jul. 2020.   \n[34] N. Jiang, Y. Deng, A. Nallanathan, and J. Yuan, “A decoupled learning strategy for massive access optimization in cellular IoT networks,” IEEE J. Sel. Areas Commun., vol. 39, no. 3, pp. 668–685, Mar. 2021.   \n[35] L. Yan, C. Han, and J. Yuan, “A dynamic array-of-subarrays architecture and hybrid precoding algorithms for terahertz wireless communications,” IEEE J. Sel. Areas Commun., vol. 38, no. 9 , pp. 2041–2056, Sep. 2020.   \n[36] Z. Ding, P. Fan, and H. V. Poor, “Impact of user pairing on 5G nonorthogonal multiple-access downlink transmissions,” IEEE Trans. Veh. Technol., vol. 65, no. 8, pp. 6010–6023, Sep. 2015.   \n[37] Y. Wu, J. Kokkoniemi, C. Han, and M. Juntti, “Interference and coverage analysis for terahertz networks with indoor blockage effects and line-ofsight access point association,” IEEE Trans. Wireless Commun., vol. 20, no. 3, pp. 1472–1486, Mar. 2021.   \n[38] M. R. Akdeniz et al., “Millimeter wave channel modeling and cellular capacity evaluation,” IEEE J. Sel. Areas Commun., vol. 32, no. 6, pp. 1164–1179, Jun. 2014.   \n[39] C. Han, A. O. Bicen, and I. F. Akyildiz, “Multi-ray channel modeling and wideband characterization for wireless communications in the terahertz band,” IEEE Trans. Wireless Commun., vol. 14, no. 5, pp. 2402–2412, May 2015.   \n[40] C. Lin and G. Y. Li, “Adaptive beamforming with resource allocation for distance-aware multi-user indoor terahertz communications,” IEEE Trans. Commun., vol. 63, no. 8, pp. 2985–2995, Aug. 2015.   \n[41] X. Yu, J. Shen, J. Zhang, and K. B. Letaief, “Alternating minimization algorithms for hybrid precoding in millimeter wave MIMO systems,” IEEE J. Sel. Topics Signal Process., vol. 10, no. 3, pp. 485–500, Apr. 2016.   \n[42] Z. Wei, D. W. K. Ng, and J. Yuan, “Noma for hybrid mmwave communication systems with beamwidth control,” IEEE J. Sel. Topics Signal Process., vol. 13, no. 3, pp. 567–583, Jun. 2019.   \n[43] H. Yuan, N. Yang, K. Yang, C. Han, and J. An, “Hybrid beamforming for terahertz multi-carrier systems over frequency selective fading,” IEEE Trans. Commun., vol. 68, no. 10, pp. 6186–6199, Oct. 2020.   \n[44] N. I. Miridakis and D. D. Vergados, “A survey on the successive interference cancellation performance for single-antenna and multipleantenna OFDM systems,” IEEE Commun. Surveys Tuts., vol. 15, no. 1, pp. 312–335, First Quarter, 2012.   \n[45] S. M. R. Islam, N. Avazov, O. A. Dobre, and K. Kwak, “Power-domain non-orthogonal multiple access (NOMA) in 5G systems: Potentials and challenges,” IEEE Commun. Surveys Tut., vol. 19, no. 2, pp. 721–742, Second Quarter, 2017.   \n[46] M. A. Aref and S. K. Jayaweera, “Deep learning-aided successive interference cancellation for MIMO-NOMA,” in Proc. IEEE Glob. Commun. Conf., 2020, pp. 1–5.   \n[47] M. Vaezi, R. Schober, Z. Ding, and H. V. Poor, “Non-orthogonal multiple access: Common myths and critical questions,” IEEE Wireless Commun., vol. 26, no. 5, pp. 174–180, Oct. 2019.   \n[48] A. Benjebbovu, A. Li, Y. Saito, Y. Kishiyama, A. Harada, and T. Nakamura, “System-level performance of downlink NOMA for future LTE enhancements,” in Proc. IEEE Globecom Workshops, 2013, pp. 66–70.   \n[49] P. Lu and H.-C. Yang, “A simple and efficient user-scheduling strategy for rub-based multiuser MIMO systems and its sum-rate analysis,” IEEE Trans. Veh. Technol., vol. 58, no. 9, pp. 4860–4867, Nov. 2009.   \n[50] W. Zhang and K. B. Letaief, “MIMO broadcast scheduling with limited feedback,” IEEE J. Sel. Areas Commun., vol. 25, no. 7, pp. 1457–1467, Sep. 2007.   \n[51] M. Sharif and B. Hassibi, “On the capacity of MIMO broadcast channels with partial side information,” IEEE Trans. Inf. Theory, vol. 51, no. 2, pp. 506–522, Feb. 2005.   \n[52] Richard S. Sutton and Andrew G. Barto, Reinforcement Learning: An Introduction. Cambridge, MA, USA: MIT Press, 2018.   \n[53] R. S. Sutton, D. McAllester, S. Singh, and Y. Mansour, “Policy gradient methods for reinforcement learning with function approximation,” in Proc. 12th Int. Conf. Neural Inf. Process. Syst., 1999, pp. 1057–1063.   \n[54] T. P. Lillicrap et al., “Continuous control with deep reinforcement learning,” in Proc. Int. Conf. Learn. Representations, May 2016, pp. 1–14.   \n[55] H. Van Hasselt, A. Guez, and D. Silver, “Deep reinforcement learning with double Q-learning,” in Proc. AAAI Conf. Artif. Intell., 2016, pp. 2094– 2100.   \n[56] S. Fujimoto, H. Hoof, and D. Meger, “Addressing function approximation error in actor-critic methods,” in Proc. Int. Conf. Mach. Learn., 2018, pp. 1587–1596.   \n[57] Y. Chen, Y. Li, C. Han, Z. Yu, and G. Wang, “Channel measurement and ray-tracing-statistical hybrid modeling for low-terahertz indoor communications,” IEEE Trans. Wireless Commun., vol. 20, no. 12, pp. 8163–8176, Dec. 2021.   \n[58] I. F. Akyildiz, C. Han, Z. Hu, S. Nie, and J. M. Jornet, “Terahertz band communication: An old problem revisited and research directions for the next decade,” IEEE Trans. Commun., vol. 70, no. 6, pp. 4250–4285, Jun. 2022. ",
+        "bbox": [
+            510,
+            842,
+            929,
+            921
+        ],
+        "page_idx": 14
+    },
+    {
+        "type": "discarded",
+        "text": "HU et al.: MULTI-TASK DRL FOR TERAHERTZ NOMA RESOURCE ALLOCATION WITH HYBRID DISCRETE AND CONTINUOUS ACTIONS ",
+        "bbox": [
+            63,
+            40,
+            786,
+            50
+        ],
+        "page_idx": 14
+    },
+    {
+        "type": "discarded",
+        "text": "Authorized licensed use limited to: TONGJI UNIVERSITY. Downloaded on April 15,2026 at 03:07:07 UTC from IEEE Xplore. Restrictions apply. ",
+        "bbox": [
+            117,
+            962,
+            872,
+            974
+        ],
+        "page_idx": 14
+    },
+    {
+        "type": "discarded",
+        "text": "11661 ",
+        "bbox": [
+            898,
+            41,
+            927,
+            49
+        ],
+        "page_idx": 14
+    },
+    {
+        "type": "text",
+        "text": "",
+        "bbox": [
+            67,
+            79,
+            494,
+            931
+        ],
+        "page_idx": 15
+    },
+    {
+        "type": "text",
+        "text": "",
+        "bbox": [
+            510,
+            77,
+            937,
+            930
+        ],
+        "page_idx": 15
+    },
+    {
+        "type": "discarded",
+        "text": "Authorized licensed use limited to: TONGJI UNIVERSITY. Downloaded on April 15,2026 at 03:07:07 UTC from IEEE Xplore. Restrictions apply. ",
+        "bbox": [
+            117,
+            962,
+            872,
+            974
+        ],
+        "page_idx": 15
+    },
+    {
+        "type": "discarded",
+        "text": "IEEE TRANSACTIONS ON VEHICULAR TECHNOLOGY, VOL. 73, NO. 8, AUGUST 2024 ",
+        "bbox": [
+            481,
+            40,
+            936,
+            50
+        ],
+        "page_idx": 15
+    },
+    {
+        "type": "discarded",
+        "text": "11662 ",
+        "bbox": [
+            69,
+            40,
+            99,
+            50
+        ],
+        "page_idx": 15
+    },
+    {
+        "type": "text",
+        "text": "",
+        "bbox": [
+            60,
+            82,
+            486,
+            421
+        ],
+        "page_idx": 16
+    },
+    {
+        "type": "text",
+        "text": "Yansha Deng (Senior Member, IEEE) received the Ph.D. degree in electrical engineering from the Queen Mary University of London, London, U.K., in 2015. She is currently a Reader (Associate Professor) with the Department of Engineering, King’s College London, London. From 2015 to 2017, she was a Postdoctoral Research Fellow with King’s College London. She has authored or coauthored more than 110 journal papers and more than 60 IEEE/ACM conference papers. Her research interests include molecular communication and machine learning for 5G/6G wireless networks. She has secured more than £2.6 million of research funding as the Principal investigator and has received the EPSRC NIA Award. She was the recipient of the Best Paper Awards from ICC 2016 and GLOBECOM 2017 as the first author, and IEEE Communications Society Best Young Researcher Award for the Europe, Middle East, and Africa Region 2021. She has been the Senior Editor of IEEE COMMUNICATIONS LETTERS since 2020, an Associate Editor for IEEE TRANSACTIONS ON COMMUNICATIONS since 2017, an Associate Editor for IEEE COMMUNICATIONS SURVEYS AND TUTORIALS since 2022, an Associate Editor for IEEE TRANSACTIONS ON MACHINE LEARNING IN COMMUNICATIONS AND NETWORKING since 2022, an Associate Editor for IEEE TRANSACTIONS ON MOLECULAR, BIOLOGICAL AND MULTI-SCALE COMMUNICATIONS since 2019, an Associate Editor for IEEE OPEN JOURNAL OF COMMUNICATIONS SOCIETY since 2019, and the Vertical Area Editor of IEEE Internet of Things Magazine since 2021. ",
+        "bbox": [
+            644,
+            82,
+            929,
+            207
+        ],
+        "page_idx": 16
+    },
+    {
+        "type": "image",
+        "img_path": "images/2f336befb1d1a02dbc0c0bf060e01e681f03c1fa4322776e2caf9b8b3ce7a579.jpg",
+        "image_caption": [],
+        "image_footnote": [],
+        "bbox": [
+            505,
+            83,
+            626,
+            198
+        ],
+        "page_idx": 16
+    },
+    {
+        "type": "text",
+        "text": "",
+        "bbox": [
+            505,
+            207,
+            929,
+            364
+        ],
+        "page_idx": 16
+    },
+    {
+        "type": "image",
+        "img_path": "images/eb2112bbd08a0ebaafc37162ac66bfab578a18051a1f4857fd9403a4d0046261.jpg",
+        "image_caption": [],
+        "image_footnote": [],
+        "bbox": [
+            62,
+            491,
+            183,
+            606
+        ],
+        "page_idx": 16
+    },
+    {
+        "type": "text",
+        "text": "Zhifeng Hu received the B.E. degree in electrical and computer engineering from Shanghai Jiao Tong University, Shanghai, China, in 2020. He is currently working toward the Ph.D. degree with the Terahertz Wireless Communications Laboratory, University of Michigan-Shanghai Jiao Tong University (UM-SJTU) Joint Institute, Shanghai Jiao Tong University. His research interest focuses on machine/deep learning for Terahertz networking. ",
+        "bbox": [
+            202,
+            489,
+            486,
+            592
+        ],
+        "page_idx": 16
+    },
+    {
+        "type": "image",
+        "img_path": "images/b5a18bfcd131dca9b52361c3d43e6afb2ba90a95b81d538cc638722d2274000f.jpg",
+        "image_caption": [],
+        "image_footnote": [],
+        "bbox": [
+            505,
+            445,
+            626,
+            559
+        ],
+        "page_idx": 16
+    },
+    {
+        "type": "text",
+        "text": "Xudong Wang (Fellow, IEEE) received the Ph.D. degree in electrical and computer engineering from the Georgia Institute of Technology, Atlanta, GA, USA, in 2003. He is currently the John Wu and Jane Sun Professor with the University of Michigan-Shanghai Jiao Tong University Joint Institute, Shanghai Jiao Tong University, Shanghai, China. He is also an Affiliate Professor with the Department of Electrical and Computer Engineering, University of Washington, Seattle, WA, USA. He was a Senior Research Engineer, Senior Network Architect, and ",
+        "bbox": [
+            644,
+            444,
+            929,
+            569
+        ],
+        "page_idx": 16
+    },
+    {
+        "type": "text",
+        "text": "Chong Han (Senior Member, IEEE) received the Ph.D. degree in electrical and computer engineering from the Georgia Institute of Technology, Atlanta, GA, USA, in 2016. He is currently a John Wu & Jane Sun Endowed Associate Professor with the University of Michigan-Shanghai Jiao Tong University Joint Institute, Shanghai Jiao Tong University, Shanghai, China, and the Director of Terahertz Wireless Communications Laboratory. Since 2021, he has been affiliated with the Department of Electronic Engineering and Cooperative Medianet Innovation Center, Shanghai Jiao Tong University, Shanghai. His research interests include Terahertz and millimeter-wave communications. Since 2021, he has been a cofounder and the vice-chair of IEEE ComSoc Special Interest Group on Terahertz Communications. He was the recipient of the 2023 IEEE ComSoc Asia-Pacific Outstanding Young Researcher Award, among other numerous awards. He is the Guest Editor of IEEE TRANSACTIONS ON WIRELESS COMMUNICATIONS, IEEE JOURNAL ON SELECTED AREAS IN COMMUNICATIONS, and IEEE JOURNAL OF SELECTED TOPICS IN SIGNAL PROCESSING. He is the TPC Chair to organize multiple IEEE and ACM conferences and workshops, including GC2023 SAC THz communications. ",
+        "bbox": [
+            202,
+            670,
+            486,
+            795
+        ],
+        "page_idx": 16
+    },
+    {
+        "type": "image",
+        "img_path": "images/4e7380b55d20dee13fd81c7dbe0eff29ebd814e61a14701abf60c9c57a84bae1.jpg",
+        "image_caption": [],
+        "image_footnote": [],
+        "bbox": [
+            62,
+            671,
+            183,
+            786
+        ],
+        "page_idx": 16
+    },
+    {
+        "type": "text",
+        "text": "",
+        "bbox": [
+            62,
+            795,
+            486,
+            909
+        ],
+        "page_idx": 16
+    },
+    {
+        "type": "text",
+        "text": "a Research and Development Manager with several companies. His research interests include wireless communication networks, joint communications and sensing, edge computing, and federated learning. He was a Voting Member of IEEE 802.11 and 802.15 Standard Committees. He was the General Chair of 2017 IEEE 5G Summit in Shanghai and TPC Co-Chair of 32nd International Conference on Information Networking. He was also the Demo Co-Chair of the ACM International Symposium on Mobile Ad Hoc Networking and Computing (ACM MOBIHOC 2006), Technical Program Co-Chair of the Wireless Internet Conference (WICON) 2007, and General Co-Chair of WICON 2008. He was the Editor of IEEE TRANSACTIONS ON MOBILE COMPUTING, IEEE TRANSAC-TIONS ON VEHICULAR TECHNOLOGY, Ad Hoc Networks (Elsevier), and China Communications. ",
+        "bbox": [
+            505,
+            569,
+            929,
+            704
+        ],
+        "page_idx": 16
+    },
+    {
+        "type": "discarded",
+        "text": "HU et al.: MULTI-TASK DRL FOR TERAHERTZ NOMA RESOURCE ALLOCATION WITH HYBRID DISCRETE AND CONTINUOUS ACTIONS ",
+        "bbox": [
+            63,
+            40,
+            786,
+            50
+        ],
+        "page_idx": 16
+    },
+    {
+        "type": "discarded",
+        "text": "Authorized licensed use limited to: TONGJI UNIVERSITY. Downloaded on April 15,2026 at 03:07:07 UTC from IEEE Xplore. Restrictions apply. ",
+        "bbox": [
+            119,
+            962,
+            870,
+            974
+        ],
+        "page_idx": 16
+    },
+    {
+        "type": "discarded",
+        "text": "11663 ",
+        "bbox": [
+            898,
+            41,
+            929,
+            49
+        ],
+        "page_idx": 16
+    }
+]
