@@ -8,8 +8,7 @@ class Config:
  'industrial processes',
  'mechanical systems',
  'fault diagnosis',
- 'condition monitoring',
- 'sensor networks'])
+ 'condition monitoring'])
     CONTROL_TERMS: list = field(default_factory=lambda: ['transfer learning', 'domain adaptation', 'cross-domain', 'few-shot learning'])
     METHOD_TERMS: list = field(default_factory=lambda: ['deep learning',
  'fault data generation',
@@ -17,7 +16,7 @@ class Config:
  'domain adversarial training',
  'feature alignment'])
 
-    START_YEAR: int = 2010
+    START_YEAR: int = 2015
     END_YEAR: int = 2024
     MAX_ITEMS: int = 40
     ROWS_PER_PAGE: int = 25

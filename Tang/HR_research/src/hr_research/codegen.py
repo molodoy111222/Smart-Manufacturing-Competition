@@ -1,10 +1,12 @@
 from __future__ import annotations
 
+import os
 import re
 from pathlib import Path
 
 from .io_utils import write_text
 from .llm_client import OpenAICompatClient
+from .papers import collect_layered_note_card_context
 from .project import load_project_manifest
 
 
@@ -34,9 +36,43 @@ CODE_ARTIFACT_EXTENSIONS = {
     ".md",
 }
 
+TRUNCATION_MARKER = "[HR Notice]"
+
 
 def _read_text(path: Path) -> str:
     return path.read_text(encoding="utf-8", errors="ignore")
+
+
+def _strip_truncation_notice(text: str) -> str:
+    marker_index = text.find(TRUNCATION_MARKER)
+    if marker_index >= 0:
+        return text[:marker_index].rstrip()
+    return text.strip()
+
+
+def _has_truncation_notice(text: str) -> bool:
+    return TRUNCATION_MARKER in text
+
+
+def _bounded_max_tokens(raw: str, default: int) -> int:
+    raw = raw.strip()
+    if raw.isdigit():
+        return max(1200, min(12000, int(raw)))
+    return default
+
+
+def _codegen_max_tokens() -> int:
+    raw = os.getenv("HR_CODEGEN_MAX_TOKENS", "").strip()
+    if raw:
+        return _bounded_max_tokens(raw, 3200)
+    return _bounded_max_tokens(os.getenv("HR_INTERACTIVE_MAX_TOKENS", ""), 3200)
+
+
+def _codegen_continue_max_tokens() -> int:
+    raw = os.getenv("HR_CODEGEN_CONTINUE_MAX_TOKENS", "").strip()
+    if raw:
+        return _bounded_max_tokens(raw, 6000)
+    return _bounded_max_tokens(os.getenv("HR_INTERACTIVE_CONTINUE_MAX_TOKENS", ""), 6000)
 
 
 def _file_excerpt(path: Path, limit: int = 2400) -> str:
@@ -124,6 +160,25 @@ def _blueprint_context(project_dir: Path) -> str:
     assessment_text = _file_excerpt(project_dir / "05_synthesis" / "paper_grounded_assessment.md", limit=3200)
     dialogue_text = _file_excerpt(project_dir / "07_code" / "live_code_dialogue.md", limit=3200)
     note_text = _file_excerpt(project_dir / "07_code" / "code_refinement_notes.md", limit=2200)
+    evidence_query = "\n".join(
+        part.strip()
+        for part in [
+            brief.get("problem_statement", ""),
+            brief.get("initial_idea", ""),
+            route_text,
+            note_text,
+        ]
+        if str(part).strip()
+    )
+    note_card_context = collect_layered_note_card_context(
+        project_dir,
+        query=evidence_query,
+        focus_max_cards=12,
+        focus_limit_chars_per_card=1000,
+        supplemental_max_cards=20,
+        supplemental_limit_chars_per_card=280,
+        total_char_budget=16000,
+    )
 
     lines = [
         f"project_name={brief.get('project_name', project_dir.name)}",
@@ -139,6 +194,8 @@ def _blueprint_context(project_dir: Path) -> str:
         lines.append("live_code_dialogue_excerpt=\n" + dialogue_text)
     if note_text:
         lines.append("code_refinement_notes_excerpt=\n" + note_text)
+    if note_card_context:
+        lines.append("selected_note_card_evidence=\n" + note_card_context)
     return "\n\n".join(lines)
 
 
@@ -228,8 +285,18 @@ def _ensure_blueprint_sections(text: str, project_dir: Path) -> str:
     return "\n".join(lines).strip() + "\n"
 
 
-def build_code_blueprint(project_dir: Path, client: OpenAICompatClient | None = None) -> Path:
+def _normalize_blueprint_text(text: str, project_dir: Path, truncated: bool) -> str:
+    clean = _strip_truncation_notice(text).strip()
+    if not clean.startswith("# "):
+        clean = "# Code Blueprint\n\n" + clean
+    if truncated:
+        return clean.rstrip() + "\n"
+    return _ensure_blueprint_sections(clean, project_dir)
+
+
+def build_code_blueprint(project_dir: Path, client: OpenAICompatClient | None = None) -> tuple[Path, bool]:
     out_path = project_dir / "07_code" / "code_blueprint.md"
+    truncated = False
 
     if client and client.available:
         try:
@@ -237,24 +304,66 @@ def build_code_blueprint(project_dir: Path, client: OpenAICompatClient | None = 
                 system_prompt=(
                     "You are generating a structured code blueprint for an academic research prototype. "
                     "Respond in Chinese. Ground the blueprint in the provided local project context. "
+                    "Use the adopted route, assessment, code-stage dialogue, and selected note-card evidence as the only design basis. "
+                    "Important design choices should cite local evidence labels like [P08] when the provided evidence supports them. "
                     "Do not invent execution results. Output Markdown with these exact headings: "
                     "## Module Graph, ## Prototype File Tree, ## Training Workflow, ## Evaluation Script Checklist. "
-                    "The file tree should be concrete and implementation-oriented."
+                    "The file tree should be concrete and implementation-oriented. "
+                    "Do not ask follow-up questions."
                 ),
                 user_prompt=_blueprint_context(project_dir),
                 temperature=0.2,
-                max_tokens=1600,
+                max_tokens=_codegen_max_tokens(),
             ).strip()
+            truncated = _has_truncation_notice(text)
         except Exception:
             text = _fallback_blueprint(project_dir)
     else:
         text = _fallback_blueprint(project_dir)
 
-    if not text.startswith("# "):
-        text = "# Code Blueprint\n\n" + text
-    text = _ensure_blueprint_sections(text, project_dir)
+    text = _normalize_blueprint_text(text, project_dir, truncated=truncated)
     write_text(out_path, text)
-    return out_path
+    return out_path, truncated
+
+
+def continue_code_blueprint(project_dir: Path, client: OpenAICompatClient | None = None) -> tuple[Path, bool]:
+    out_path = project_dir / "07_code" / "code_blueprint.md"
+    if not out_path.exists():
+        return build_code_blueprint(project_dir, client=client)
+    if not client or not client.available:
+        raise RuntimeError("LLM client is not configured.")
+
+    existing = _strip_truncation_notice(_read_text(out_path)).strip()
+    if not existing:
+        return build_code_blueprint(project_dir, client=client)
+
+    response = client.chat(
+        system_prompt=(
+            "You are continuing a partially generated structured code blueprint for an academic research prototype. "
+            "Respond in Chinese. Continue exactly from the cutoff point only. "
+            "Do not restart from the beginning. Do not repeat content that is already present in the existing blueprint. "
+            "Use the adopted route, assessment, code-stage dialogue, and selected note-card evidence as the only design basis. "
+            "Important design choices should cite local evidence labels like [P08] when the provided evidence supports them. "
+            "Do not invent execution results. "
+            "Keep the same Markdown document and continue the unfinished section or the next required heading directly."
+        ),
+        user_prompt=(
+            _blueprint_context(project_dir)
+            + "\n\ncurrent_partial_code_blueprint=\n"
+            + existing
+            + "\n\nContinue from the cutoff point only."
+        ),
+        temperature=0.2,
+        max_tokens=_codegen_continue_max_tokens(),
+    ).strip()
+    truncated = _has_truncation_notice(response)
+    continuation = _strip_truncation_notice(response).strip()
+    merged = existing.rstrip()
+    if continuation:
+        merged += ("\n" if not merged.endswith("\n") else "") + continuation
+    merged = _normalize_blueprint_text(merged, project_dir, truncated=truncated)
+    write_text(out_path, merged)
+    return out_path, truncated
 
 
 def project_code_artifact_summary(

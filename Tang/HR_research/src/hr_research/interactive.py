@@ -9,7 +9,7 @@ import sys
 from pathlib import Path
 
 from .config import load_settings
-from .codegen import build_code_blueprint, code_blueprint_status, code_stage_gate_message
+from .codegen import build_code_blueprint, code_blueprint_status, code_stage_gate_message, continue_code_blueprint
 from .integrations.external_tools import write_runtime_files
 from .intake import parse_research_brief
 from .io_utils import dedupe_keep_order, ensure_dir, timestamp_now, write_json, write_text, write_yaml
@@ -57,30 +57,6 @@ FRESH_RESET_CLEAR_FILES = [
     "08_writing/live_writing_dialogue.md",
     "08_writing/writing_packet.md",
     "09_session/session_log.md",
-]
-ROUTE_ADOPTION_MARKERS = [
-    "采纳",
-    "采用",
-    "接受这个方案",
-    "接受这个路线",
-    "就这个",
-    "用这个",
-    "保留这个方案",
-    "保留这条路线",
-    "accept this",
-    "adopt this",
-    "keep this route",
-]
-ROUTE_REJECTION_MARKERS = [
-    "不采纳",
-    "不采用",
-    "不要这个",
-    "换一个",
-    "再来一个",
-    "继续头脑风暴",
-    "reject",
-    "another one",
-    "next idea",
 ]
 YES_ANSWERS = {
     "y",
@@ -527,6 +503,7 @@ def _default_session_state() -> dict:
         "total_rounds": 0,
         "stage_rounds": {stage: 0 for stage in STAGE_ORDER},
         "continuation_pending": False,
+        "continuation_mode": "",
         "last_agent_response": "",
         "last_agent_stage": "scope",
         "actions": {
@@ -571,15 +548,6 @@ def _route_refinement_status(project_dir: Path) -> dict[str, object]:
     text = path.read_text(encoding="utf-8", errors="ignore")
     adopted = bool(re.search(r"(?im)^-\s*status\s*:\s*adopted\s*$", text))
     return {"path": path, "exists": True, "adopted": adopted}
-
-
-def _is_route_adoption(text: str) -> bool:
-    lowered = text.strip().lower()
-    if not lowered:
-        return False
-    if any(marker in lowered for marker in ROUTE_REJECTION_MARKERS):
-        return False
-    return any(marker in lowered for marker in ROUTE_ADOPTION_MARKERS)
 
 
 def _route_freeze_context(project_dir: Path, state: dict, adoption_note: str) -> str:
@@ -1011,9 +979,6 @@ def _advance_stage_if_ready(project_dir: Path, state: dict) -> None:
         elif stage == "ideation" and state["actions"].get("route_adopted"):
             state["current_stage"] = "code"
             changed = True
-        elif stage == "code" and rounds.get("code", 0) >= 2 and _code_blueprint_ready(project_dir):
-            state["current_stage"] = "writing"
-            changed = True
 
         if not changed:
             return
@@ -1332,7 +1297,7 @@ def _fallback_agent_message(project_dir: Path, state: dict) -> str:
                 "At this stage I should extract reusable innovations, ideas, and method pieces from multiple local papers, combine them into one grounded brainstorming seed, and then let you judge whether to keep it.\n"
                 "I should not ask you to invent the method from scratch.\n"
                 f"{assessment_excerpt}\n\n"
-                "Please judge the next grounded brainstorming seed only: adopt it, reject it, or tell me which part to keep."
+                "Please judge the next grounded brainstorming seed only. If you truly decide to accept it, use `/adopt`; otherwise just tell me what to keep, reject, or refine."
             )
         if snapshot["card_count"] > 0 and not state["actions"].get("assessment_generated"):
             return (
@@ -1341,7 +1306,7 @@ def _fallback_agent_message(project_dir: Path, state: dict) -> str:
             )
         return (
             "At this point I should do literature-grounded brainstorming from multiple local papers, not ask you to provide a route first.\n"
-            "Tell me only whether the next proposed seed should be kept, rejected, or partially retained."
+            "Tell me only what should be kept, rejected, or refined. Only `/adopt` should move the workflow forward."
         )
 
     if stage == "ideation":
@@ -1354,13 +1319,14 @@ def _fallback_agent_message(project_dir: Path, state: dict) -> str:
         return (
             "We are now in iterative route convergence.\n"
             "Each round I should combine transferrable ideas from multiple local papers into one grounded brainstorming proposal, then wait for you to judge it.\n"
-            "You do not need to invent a route yourself. You only need to say whether to adopt the current proposal, reject it, or keep certain parts while I continue brainstorming."
+            "You do not need to invent a route yourself. You only need to tell me what to keep or reject while I continue brainstorming. If you really want to lock the current route, use `/adopt`."
         )
 
     if stage == "code":
         return (
-            "We are now in the code-blueprint stage.\n"
-            "Tell me which modules you want to implement first and which experiment metric you want to validate first."
+            "We are now in iterative code-design convergence.\n"
+            "At this stage I should propose one multi-paper-grounded blueprint design round at a time, based on the adopted route and the local papers, instead of asking you to invent modules from scratch.\n"
+            "You only need to tell me what to keep, reject, or refine. If you want to freeze the current design into `07_code/code_blueprint.md`, use `/codegen`."
         )
 
     if stage == "writing":
@@ -1435,7 +1401,8 @@ def _agent_message(client: OpenAICompatClient, project_dir: Path, state: dict) -
                 "Do not invent datasets, experiment results, retrieval counts, or execution outcomes. "
                 "Do not ask the user to supply a method from scratch. "
                 "Use a compact structure with: current judgment, cross-paper innovation points, grounded brainstorming proposal, risks/boundaries. "
-                "End with exactly one short judgment request that asks the user only whether to adopt, reject, or partially keep the current proposal."
+                "End with exactly one short judgment request that asks the user only what to keep, reject, or refine. "
+                "If the user really wants to lock the current route, they must use `/adopt`; ordinary free text should be treated as feedback only."
             )
         elif stage == "ideation":
             system_prompt = (
@@ -1449,9 +1416,25 @@ def _agent_message(client: OpenAICompatClient, project_dir: Path, state: dict) -
                 "Every substantive claim should cite local evidence labels or filenames when possible. "
                 "Do not invent datasets, experiment results, retrieval counts, or execution outcomes. "
                 "Use a compact structure with: current convergence status, combined paper ideas, proposed route for this round, what should not be copied directly. "
-                "End with exactly one short judgment request asking whether to adopt this round's proposal or continue brainstorming."
+                "End with exactly one short judgment request asking only what to keep, reject, or refine in this round's proposal. "
+                "If the user really wants to lock the current route, they must use `/adopt`; ordinary free text should be treated as feedback only."
             )
-        if stage == "writing":
+        elif stage == "code":
+            system_prompt = (
+                "You are an academic research copilot operating inside a terminal workflow. "
+                "Respond in Chinese. Prefer local evidence over speculation. "
+                "This is the code stage. Treat it as iterative blueprint-design convergence until the user explicitly runs `/codegen`. "
+                "Use the adopted route, paper-grounded assessment, selected note-card evidence, and recent code-stage feedback as the only design basis. "
+                "Do not ask the user to invent modules, losses, or workflows from scratch. "
+                "Each round, propose one concrete multi-paper-grounded design slice for the current project, and combine evidence from multiple local papers when possible. "
+                "Major design claims should cite local evidence labels like [P03] and [P11] when the provided evidence supports them. "
+                "Do not rely only on high-level summaries if layered note-card evidence is available in the context. "
+                "Do not invent datasets, experiment results, retrieval counts, or execution outcomes. "
+                "Use a compact structure with: current code-design judgment, selected evidence basis, proposed design for this round, risks/tradeoffs. "
+                "End with exactly one short judgment request asking only what to keep, reject, or refine. "
+                "If the user wants to freeze the current blueprint into `07_code/code_blueprint.md`, they must use `/codegen`; ordinary free text is feedback only."
+            )
+        elif stage == "writing":
             system_prompt = (
                 "You are an academic research copilot operating inside a terminal workflow. "
                 "Respond in Chinese. Prefer local evidence over speculation. "
@@ -1659,15 +1642,21 @@ def _execute_assessment(project_dir: Path, state: dict, client: OpenAICompatClie
 
 
 def _execute_codegen(project_dir: Path, state: dict, client: OpenAICompatClient) -> None:
-    out_path = build_code_blueprint(project_dir, client=client)
+    out_path, truncated = build_code_blueprint(project_dir, client=client)
     status = code_blueprint_status(project_dir)
-    state["actions"]["code_blueprint_generated"] = bool(status.get("ready"))
+    ready = bool(status.get("ready")) and not truncated
+    state["current_stage"] = "code"
+    state["actions"]["code_blueprint_generated"] = ready
+    state["last_agent_stage"] = "code"
+    state["last_agent_response"] = TRUNCATION_NOTICE if truncated else ""
+    state["continuation_pending"] = truncated
+    state["continuation_mode"] = "code_blueprint" if truncated else ""
     _append_session(
         project_dir,
         "System",
         (
             f"Code blueprint generated: {out_path} | ready={status.get('ready')} "
-            f"| missing={status.get('missing_sections', [])} "
+            f"| truncated={truncated} | missing={status.get('missing_sections', [])} "
             f"| incomplete={status.get('incomplete_sections', [])}"
         ),
     )
@@ -1678,13 +1667,81 @@ def _execute_codegen(project_dir: Path, state: dict, client: OpenAICompatClient)
         (
             f"Code blueprint generated: {out_path}\n"
             f"ready={status.get('ready')}\n"
+            f"truncated={truncated}\n"
             f"missing={status.get('missing_sections', [])}\n"
             f"incomplete={status.get('incomplete_sections', [])}"
         ),
     )
-    _update_stage(project_dir, "code", "ready" if status.get("ready") else "in_progress")
-    if status.get("ready"):
-        print(f"\n[Agent]\n\u7ed3\u6784\u5316\u4ee3\u7801\u84dd\u56fe\u5df2\u751f\u6210: {out_path}\n")
+    _update_stage(project_dir, "code", "ready" if ready else "in_progress")
+    if truncated:
+        print(
+            "\n[Agent]\n"
+            f"代码蓝图因长度上限被截断，当前已先写入未截断部分: {out_path}\n"
+            "现在可以直接输入“继续”，我会在当前 `code_blueprint.md` 基础上往下接；不会自动跳到 writing。\n"
+        )
+    elif ready:
+        print(
+            "\n[Agent]\n"
+            f"结构化代码蓝图已生成: {out_path}\n"
+            "当前仍停留在 code 阶段。你可以继续提修改意见，或在满意时输入 `/next` 进入 writing。\n"
+        )
+    else:
+        print(
+            "\n[Agent]\n"
+            + code_stage_gate_message(project_dir)
+            + "\n"
+        )
+
+
+def _continue_codegen(project_dir: Path, state: dict, client: OpenAICompatClient) -> None:
+    try:
+        out_path, truncated = continue_code_blueprint(project_dir, client=client)
+    except RuntimeError as exc:
+        print(f"\n[Agent]\n{exc}\n")
+        return
+
+    status = code_blueprint_status(project_dir)
+    ready = bool(status.get("ready")) and not truncated
+    state["current_stage"] = "code"
+    state["actions"]["code_blueprint_generated"] = ready
+    state["last_agent_stage"] = "code"
+    state["last_agent_response"] = TRUNCATION_NOTICE if truncated else ""
+    state["continuation_pending"] = truncated
+    state["continuation_mode"] = "code_blueprint" if truncated else ""
+    _append_session(
+        project_dir,
+        "System",
+        (
+            f"Code blueprint continued: {out_path} | ready={status.get('ready')} "
+            f"| truncated={truncated} | missing={status.get('missing_sections', [])} "
+            f"| incomplete={status.get('incomplete_sections', [])}"
+        ),
+    )
+    _append_stage_note(
+        project_dir,
+        "code",
+        "System",
+        (
+            f"Code blueprint continued: {out_path}\n"
+            f"ready={status.get('ready')}\n"
+            f"truncated={truncated}\n"
+            f"missing={status.get('missing_sections', [])}\n"
+            f"incomplete={status.get('incomplete_sections', [])}"
+        ),
+    )
+    _update_stage(project_dir, "code", "ready" if ready else "in_progress")
+    if truncated:
+        print(
+            "\n[Agent]\n"
+            f"代码蓝图已继续补写，但这轮仍然被截断: {out_path}\n"
+            "可以再次直接输入“继续”，我会继续在当前文件基础上往下接。\n"
+        )
+    elif ready:
+        print(
+            "\n[Agent]\n"
+            f"代码蓝图已续写完成: {out_path}\n"
+            "当前仍停留在 code 阶段。你可以继续提修改意见，或在满意时输入 `/next` 进入 writing。\n"
+        )
     else:
         print(
             "\n[Agent]\n"
@@ -1752,12 +1809,14 @@ def _show_help() -> str:
         "/run_mineru  Run the PDF parsing bridge\n"
         "/summarize   Generate paper note cards, reading digest, and assessment\n"
         "/assess      Regenerate the paper-grounded assessment\n"
+        "/adopt       Explicitly adopt the current grounded route and freeze it into route_refinement.md\n"
         "/codegen     Rebuild the structured code blueprint\n"
         "/write       Refresh the paper-writing support packet after the code blueprint is ready\n"
         "/next        Move to the next stage when prerequisites are met\n"
         "/exit        End the current session\n\n"
         "Tip: in acquisition/reading stages, replying `yes` can also trigger the next step. "
-        "In assessment/ideation, replying `采纳这个方案` or similar will freeze the current grounded route and move on."
+        "In assessment/ideation, only `/adopt` will freeze the current grounded route and move on. "
+        "In code, only `/codegen` will freeze the current blueprint."
     )
 
 
@@ -1774,9 +1833,9 @@ def _manual_next_message(project_dir: Path, state: dict) -> str | None:
     if stage == "assessment" and state["stage_rounds"].get("assessment", 0) <= 0:
         return "先看一轮 paper-grounded assessment，再决定保留哪条研究路线。"
     if stage == "ideation" and not state.get("actions", {}).get("route_adopted"):
-        return "还没有明确采纳一条 grounded research route。请先判断当前方案是否采纳，或继续让我基于多篇论文做下一轮头脑风暴。"
+        return "还没有明确采纳一条 grounded research route。请继续给我改进意见，或在你真的决定采用当前方案时输入 `/adopt`。"
     if stage == "code" and not _code_blueprint_ready(project_dir):
-        return code_stage_gate_message(project_dir)
+        return "还没有冻结 code blueprint。请继续判断我提出的设计收敛方案，或在满意时输入 `/codegen`。"
     return None
 
 
@@ -1784,15 +1843,13 @@ def _handle_route_adoption(
     project_dir: Path,
     state: dict,
     client: OpenAICompatClient,
-    user_text: str,
+    adoption_note: str,
 ) -> bool:
     stage = str(state.get("current_stage") or "")
     if stage not in {"assessment", "ideation"}:
         return False
-    if not _is_route_adoption(user_text):
-        return False
 
-    out_path = _freeze_accepted_route(project_dir, state, client, user_text)
+    out_path = _freeze_accepted_route(project_dir, state, client, adoption_note)
     state["actions"]["route_adopted"] = True
     state["current_stage"] = "code"
     _append_session(project_dir, "System", f"Grounded research route adopted and frozen: {out_path}")
@@ -1857,9 +1914,16 @@ def _handle_command(project_dir: Path, state: dict, client: OpenAICompatClient, 
         _advance_stage_if_ready(project_dir, state)
         return True
 
+    if command == "/adopt" or command.startswith("/adopt "):
+        if state["current_stage"] not in {"assessment", "ideation"}:
+            print("\n[Agent]\n`/adopt` 只在 assessment 或 ideation 阶段可用。\n")
+            return True
+        adoption_note = command[len("/adopt") :].strip() or "User explicitly adopted the current grounded route via /adopt."
+        _handle_route_adoption(project_dir, state, client, adoption_note)
+        return True
+
     if command == "/codegen":
         _execute_codegen(project_dir, state, client)
-        _advance_stage_if_ready(project_dir, state)
         return True
 
     if command == "/write":
@@ -1974,11 +2038,6 @@ def _handle_stage_shortcut(project_dir: Path, state: dict, client: OpenAICompatC
         _advance_stage_if_ready(project_dir, state)
         return True
 
-    if stage == "code":
-        _execute_codegen(project_dir, state, client)
-        _advance_stage_if_ready(project_dir, state)
-        return True
-
     if stage == "writing":
         _execute_write(project_dir, state, client)
         return True
@@ -2075,6 +2134,7 @@ def run_interactive_session(
         state["last_agent_response"] = agent_text
         state["last_agent_stage"] = state["current_stage"]
         state["continuation_pending"] = TRUNCATION_NOTICE in agent_text
+        state["continuation_mode"] = "agent_message" if state["continuation_pending"] else ""
         _save_session_state(project_dir, state)
 
         print("\n[Agent]\n" + agent_text + "\n")
@@ -2105,10 +2165,15 @@ def run_interactive_session(
             stage_for_continue = state.get("last_agent_stage", state["current_stage"])
             _append_session(project_dir, "User", user_text)
             _append_stage_note(project_dir, stage_for_continue, "User", user_text)
+            if state.get("continuation_mode") == "code_blueprint":
+                _continue_codegen(project_dir, state, client)
+                _save_session_state(project_dir, state)
+                continue
             continuation_text = _continue_agent_message(client, project_dir, state)
             state["last_agent_response"] = continuation_text
             state["last_agent_stage"] = stage_for_continue
             state["continuation_pending"] = TRUNCATION_NOTICE in continuation_text
+            state["continuation_mode"] = "agent_message" if state["continuation_pending"] else ""
             _save_session_state(project_dir, state)
             print("\n[Agent]\n" + continuation_text + "\n")
             _append_session(project_dir, "Agent", continuation_text)
@@ -2116,6 +2181,7 @@ def run_interactive_session(
             continue
 
         state["continuation_pending"] = False
+        state["continuation_mode"] = ""
 
         shortcut_stage = state["current_stage"]
         if _handle_stage_shortcut(project_dir, state, client, user_text):
@@ -2135,10 +2201,6 @@ def run_interactive_session(
         state["total_rounds"] += 1
         state["stage_rounds"][stage] = state["stage_rounds"].get(stage, 0) + 1
 
-        if stage in {"assessment", "ideation"} and _handle_route_adoption(project_dir, state, client, user_text):
-            _save_session_state(project_dir, state)
-            continue
-
         if stage == "scope":
             _write_scope_notes(project_dir, user_text)
             _update_search_plan_from_feedback(project_dir, user_text, stage="scope", client=client)
@@ -2155,8 +2217,7 @@ def run_interactive_session(
             _update_stage(project_dir, stage, "in_progress")
         elif stage == "code":
             _write_code_notes(project_dir, user_text)
-            _execute_codegen(project_dir, state, client)
-            _update_stage(project_dir, stage, "ready" if _code_blueprint_ready(project_dir) else "in_progress")
+            _update_stage(project_dir, stage, "in_progress")
         elif stage == "writing":
             _append_stage_note(project_dir, "writing", "User", user_text)
             state["actions"]["writing_packet_generated"] = False

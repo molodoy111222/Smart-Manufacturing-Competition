@@ -6,9 +6,9 @@ The referenced downloader and MinerU scripts are useful, but they are currently 
 
 ## Referenced Tools
 
-- ieee_pipeline: `D:\\Smart Manufacturing Competition\\Yu\\DownloadPDF\\ieee_pipeline.py`
-- config_ieee: `D:\\Smart Manufacturing Competition\\Yu\\DownloadPDF\\config_ieee.py`
-- mineru_convert: `D:\\Smart Manufacturing Competition\\Yu\\DownloadPDF\\mineru_convert.py`
+- ieee_pipeline: `D:\Smart Manufacturing Competition\Yu\DownloadPDF\ieee_pipeline.py`
+- config_ieee: `D:\Smart Manufacturing Competition\Yu\DownloadPDF\config_ieee.py`
+- mineru_convert: `D:\Smart Manufacturing Competition\Yu\DownloadPDF\mineru_convert.py`
 
 ## Generated Bridge Files
 

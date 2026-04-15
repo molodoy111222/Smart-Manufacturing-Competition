@@ -182,6 +182,96 @@ def _identity(record: dict) -> str:
     return f"title:{{_normalize_title(record.get('title', ''))}}"
 
 
+
+
+def _first_nonempty(record: dict, *keys: str) -> str:
+    for key in keys:
+        value = record.get(key, "")
+        if value is None:
+            continue
+        if isinstance(value, list):
+            value = ", ".join(str(item).strip() for item in value if str(item).strip())
+        text = str(value).strip()
+        if text:
+            return text
+    return ""
+
+
+def _page_fields(record: dict) -> tuple[str, str, str]:
+    page_range = _first_nonempty(record, "pages", "pageRange", "page_range")
+    page_start = _first_nonempty(record, "startPage", "startingPage", "start_page", "firstPage")
+    page_end = _first_nonempty(record, "endPage", "endingPage", "end_page", "lastPage")
+    if page_range:
+        return page_start, page_end, page_range
+    if page_start and page_end:
+        if page_start == page_end:
+            return page_start, page_end, page_start
+        return page_start, page_end, f"{{page_start}}-{{page_end}}"
+    if page_start:
+        return page_start, page_end, page_start
+    return page_start, page_end, ""
+
+
+def _normalize_record_with_citation_fields(rec: dict) -> dict:
+    row = ORIGINAL_NORMALIZE_RECORD(rec)
+    publication_title = _first_nonempty(
+        rec,
+        "publicationTitle",
+        "publicationtitle",
+        "journalTitle",
+        "conferenceTitle",
+    ) or str(row.get("publicationTitle", "") or "").strip()
+    content_type = _first_nonempty(rec, "contentType", "articleContentType") or str(
+        row.get("contentType", "") or ""
+    ).strip()
+    page_start, page_end, page_range = _page_fields(rec)
+    content_lower = content_type.lower()
+    journal = publication_title if ("journal" in content_lower or "magazine" in content_lower or "periodical" in content_lower) else ""
+    booktitle = publication_title if ("conference" in content_lower or "proceeding" in content_lower) else ""
+    row.update({{
+        "publicationTitle": publication_title,
+        "container_title": publication_title,
+        "journal": journal,
+        "booktitle": booktitle,
+        "publisher": _first_nonempty(rec, "publisher"),
+        "volume": _first_nonempty(rec, "volume"),
+        "issue": _first_nonempty(rec, "issue", "issueNumber"),
+        "number": _first_nonempty(rec, "issue", "issueNumber"),
+        "page_start": page_start,
+        "page_end": page_end,
+        "page_range": page_range,
+        "pages": page_range,
+        "issn": _first_nonempty(rec, "issn"),
+        "isbn": _first_nonempty(rec, "isbn"),
+        "contentType": content_type,
+    }})
+    return row
+
+
+def _ensure_citation_columns(df):
+    desired_columns = [
+        "publicationTitle",
+        "container_title",
+        "journal",
+        "booktitle",
+        "publisher",
+        "volume",
+        "issue",
+        "number",
+        "page_start",
+        "page_end",
+        "page_range",
+        "pages",
+        "issn",
+        "isbn",
+        "contentType",
+    ]
+    for column in desired_columns:
+        if column not in df.columns:
+            df[column] = ""
+    return df
+
+
 def _load_registry() -> dict:
     if not REGISTRY_PATH.exists():
         return {{}}
@@ -235,6 +325,12 @@ def _update_registry_from_df(df, registry: dict) -> dict:
             "title": str(record.get("title", "") or "").strip(),
             "doi": str(record.get("doi", "") or "").strip(),
             "year": str(record.get("year", "") or "").strip(),
+            "publicationTitle": str(record.get("publicationTitle", "") or "").strip(),
+            "journal": str(record.get("journal", "") or "").strip(),
+            "booktitle": str(record.get("booktitle", "") or "").strip(),
+            "volume": str(record.get("volume", "") or "").strip(),
+            "issue": str(record.get("issue", "") or "").strip(),
+            "pages": str(record.get("pages", "") or "").strip(),
             "document_url": str(record.get("document_url", "") or "").strip(),
             "pdfLink": str(record.get("pdfLink", "") or "").strip(),
             "downloaded": bool(matches),
@@ -256,6 +352,8 @@ def _update_registry_from_df(df, registry: dict) -> dict:
 module.ensure_dirs(cfg)
 BATCH_DIR.mkdir(parents=True, exist_ok=True)
 module.print_environment_info()
+ORIGINAL_NORMALIZE_RECORD = module.normalize_record
+module.normalize_record = _normalize_record_with_citation_fields
 
 query = module.build_query(cfg)
 module.preview_config_and_query(cfg, query)
@@ -307,12 +405,28 @@ try:
             ascending=not params.get("sort_desc", True),
         ).reset_index(drop=True)
 
+    df100 = _ensure_citation_columns(df100)
     show_cols = [
         "arnumber",
         "title",
         "year",
         "publicationDate",
         "authors",
+        "publicationTitle",
+        "container_title",
+        "journal",
+        "booktitle",
+        "publisher",
+        "volume",
+        "issue",
+        "number",
+        "page_start",
+        "page_end",
+        "page_range",
+        "pages",
+        "issn",
+        "isbn",
+        "contentType",
         "is_open_access",
         "citationCount",
         "downloadCount",
@@ -337,9 +451,8 @@ try:
     if skipped_existing:
         print(f"[HR Bridge] skipped {{skipped_existing}} previously downloaded papers via registry")
 
-    module.save_metadata(df100, params, cfg)
-
     if len(df100) == 0:
+        module.save_metadata(df100, params, cfg)
         print("[HR Bridge] 跳过 DOI enrich 和 PDF 下载，因为当前结果为空。")
     else:
         if "doi" in df100.columns:
@@ -348,6 +461,8 @@ try:
             )
         else:
             print("[HR Bridge] 结果中没有 doi 列，跳过 venue enrich。")
+
+        module.save_metadata(df100, params, cfg)
 
         if cfg.DOWNLOAD_PDFS:
             module.download_pdfs_from_csv(driver, cfg.META_CSV, cfg.PDF_DIR)

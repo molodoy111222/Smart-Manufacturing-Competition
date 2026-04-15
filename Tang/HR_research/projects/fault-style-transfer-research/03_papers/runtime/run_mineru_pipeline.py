@@ -8,7 +8,7 @@ os.environ.setdefault("PYTHONUTF8", "1")
 from hr_research.integrations.mineru_bridge import run_incremental_mineru
 
 run_incremental_mineru(
-    external_script=Path(r"D:\\\\Smart Manufacturing Competition\\\\Yu\\\\DownloadPDF\\\\mineru_convert.py"),
+    external_script=Path(r"D:\\Smart Manufacturing Competition\\Yu\\DownloadPDF\\mineru_convert.py"),
     project_root=Path(r"D:\Smart Manufacturing Competition\Tang\HR_research\projects\fault-style-transfer-research"),
     pdf_dir=Path(r"D:\\Smart Manufacturing Competition\\Tang\\HR_research\\projects\\fault-style-transfer-research\\03_papers\\pdfs"),
     out_base=Path(r"D:\\Smart Manufacturing Competition\\Tang\\HR_research\\projects\\fault-style-transfer-research\\03_papers\\parsed_markdown"),

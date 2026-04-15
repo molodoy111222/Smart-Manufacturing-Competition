@@ -4,7 +4,6 @@ topic_terms:
   - mechanical systems
   - fault diagnosis
   - condition monitoring
-  - sensor networks
 task_terms:
   - transfer learning
   - domain adaptation
@@ -33,20 +32,20 @@ reading_questions:
 source_queries:
   -
     source: ieee
-    query: ("power systems" OR "industrial processes" OR "mechanical systems" OR "fault diagnosis" OR "condition monitoring" OR "sensor networks") AND (("transfer learning" OR "domain adaptation" OR cross-domain OR "few-shot learning") AND ("deep learning" OR "fault data generation" OR "style transfer" OR "domain adversarial training" OR "feature alignment")) NOT ("software engineering" OR "natural language processing" OR "computer vision" OR "medical imaging")
+    query: ("power systems" OR "industrial processes" OR "mechanical systems" OR "fault diagnosis" OR "condition monitoring") AND (("transfer learning" OR "domain adaptation" OR cross-domain OR "few-shot learning") AND ("deep learning" OR "fault data generation" OR "style transfer" OR "domain adversarial training" OR "feature alignment")) NOT ("software engineering" OR "natural language processing" OR "computer vision" OR "medical imaging")
     rationale: "Primary engineering source; query follows IEEE bucket style: TOPIC AND (CONTROL AND METHOD)."
   -
     source: arxiv
-    query: ("power systems" OR "industrial processes" OR "mechanical systems" OR "fault diagnosis" OR "condition monitoring" OR "sensor networks") AND (("transfer learning" OR "domain adaptation" OR cross-domain OR "few-shot learning") AND ("deep learning" OR "fault data generation" OR "style transfer" OR "domain adversarial training" OR "feature alignment")) NOT ("software engineering" OR "natural language processing" OR "computer vision" OR "medical imaging")
+    query: ("power systems" OR "industrial processes" OR "mechanical systems" OR "fault diagnosis" OR "condition monitoring") AND (("transfer learning" OR "domain adaptation" OR cross-domain OR "few-shot learning") AND ("deep learning" OR "fault data generation" OR "style transfer" OR "domain adversarial training" OR "feature alignment")) NOT ("software engineering" OR "natural language processing" OR "computer vision" OR "medical imaging")
     rationale: Planning-only reference at the moment; no runnable arXiv acquisition bridge is implemented yet.
   -
     source: semantic_scholar
-    query: ("power systems" OR "industrial processes" OR "mechanical systems" OR "fault diagnosis" OR "condition monitoring" OR "sensor networks") AND (("transfer learning" OR "domain adaptation" OR cross-domain OR "few-shot learning") AND ("deep learning" OR "fault data generation" OR "style transfer" OR "domain adversarial training" OR "feature alignment")) NOT ("software engineering" OR "natural language processing" OR "computer vision" OR "medical imaging")
+    query: ("power systems" OR "industrial processes" OR "mechanical systems" OR "fault diagnosis" OR "condition monitoring") AND (("transfer learning" OR "domain adaptation" OR cross-domain OR "few-shot learning") AND ("deep learning" OR "fault data generation" OR "style transfer" OR "domain adversarial training" OR "feature alignment")) NOT ("software engineering" OR "natural language processing" OR "computer vision" OR "medical imaging")
     rationale: Planning-only reference at the moment; no runnable Semantic Scholar bridge is implemented yet.
   -
     source: crossref
-    query: ("power systems" OR "industrial processes" OR "mechanical systems" OR "fault diagnosis" OR "condition monitoring" OR "sensor networks") AND (("transfer learning" OR "domain adaptation" OR cross-domain OR "few-shot learning") AND ("deep learning" OR "fault data generation" OR "style transfer" OR "domain adversarial training" OR "feature alignment")) NOT ("software engineering" OR "natural language processing" OR "computer vision" OR "medical imaging")
+    query: ("power systems" OR "industrial processes" OR "mechanical systems" OR "fault diagnosis" OR "condition monitoring") AND (("transfer learning" OR "domain adaptation" OR cross-domain OR "few-shot learning") AND ("deep learning" OR "fault data generation" OR "style transfer" OR "domain adversarial training" OR "feature alignment")) NOT ("software engineering" OR "natural language processing" OR "computer vision" OR "medical imaging")
     rationale: Planning-only reference at the moment; no runnable Crossref bridge is implemented yet.
-year_from: 2010
+year_from: 2015
 year_to: 2024
 max_items: 40
