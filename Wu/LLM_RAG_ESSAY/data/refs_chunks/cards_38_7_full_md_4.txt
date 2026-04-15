@@ -1,0 +1,4 @@
+## Data / Experimental Setup
+- Dataset: SCADA data from 2.0 MW wind turbines in China, collected at 10-minute intervals from 10/01/2014 to 31/12/2014. Includes four fault categories (hydraulic, converter, inverter, generator brush) and normal state, with specific faults for turbines A1 (S1, S2, S3) and A2 (T2, T3, T4).
+- Experimental setup: Two cross-domain transfer tasks (A1→A2 and A2→A1). Baselines: CNN, MMD-DA, DANN, OSBP. Evaluation metrics: test accuracy and H_score.
+- Most important reported quantitative results: For A1→A2, accuracy: Proposed 93.61, OSBP 84.64; for A2→A1, accuracy: Proposed 94.17. Average accuracy: Proposed 93.89. H_score: A1→A2: Proposed 0.926, A2→A1: Proposed 0.937, average 0.932.

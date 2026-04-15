@@ -1,0 +1,5 @@
+## Data / Experimental Setup
+- **Source Domain Data**: Lab-simulated faults on a ZN63A-12 vacuum circuit breaker. Four mechanical states: iron core jamming (Type I), closing spring fatigue (Type II), opening spring fatigue (Type III), and normal (Type IV). 200 samples collected for each state (800 total). Signals acquired for 400 ms at 10 kHz using a DH5922N system and a 1A102E acceleration sensor.
+- **Target Domain Data**: 40 groups of field data (10 per state) from a power company, used as the small-sample test set.
+- **Experimental Setup**: Python 3.7, PyTorch 1.6, CUDA 10.1, Windows 10. Training used 5-fold cross-validation; testing repeated 10 times for averaged results. Comparisons included different feature extractors (1DARCNN, 1DCNN, 1DACNN, 1DRCNN) and transfer methods (HTL-proposed, DAT, DAL).
+- **Key Quantitative Results**: The proposed Hybrid Transfer Learning (HTL) method achieved 94.36% accuracy (std 0.43%) on the small-sample target domain. This outperformed Domain Adversarial Transfer (DAT) at 92.64% and Domain Adaptation Learning (DAL) at 93.08%. On the source domain, the 1DARCNN feature extractor alone achieved 98.69% accuracy.

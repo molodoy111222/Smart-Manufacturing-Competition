@@ -1,0 +1,2 @@
+## Problem
+Aero-engine bearing fault diagnosis is critical for safety but faces challenges: scarcity of fault samples, poor signal quality due to complex environments and interference, and low generalization of existing transfer diagnosis algorithms which suffer from low source domain tolerance and negative transfer from weakly correlated or insufficient source data.

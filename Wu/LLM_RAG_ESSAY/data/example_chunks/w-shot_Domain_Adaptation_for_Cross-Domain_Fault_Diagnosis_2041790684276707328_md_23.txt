@@ -1,0 +1,9 @@
+n adaptation,” Advances in data science and information engineering: proceedings from ICDATA 2020 and IKE 2020, pp. 877–894, 2021.
+
+[18] A. Zhang, S. Li, Y. Cui, W. Yang, R. Dong, and J. Hu, “Limited data rolling bearing fault diagnosis with few-shot learning,” *IEEE Access*, vol. 7, pp. 110-895-110-904, 2019.
+
+[19] C. Lessmeier, J. K. Kimotho, D. Zimmer, and W. Sextro, "Condition monitoring of bearing damage in electromechanical drive systems by using motor current signals of electric motors: A benchmark data set for data-driven classification," in PHM Society European Conference, vol. 3, no. 1, 2016.
+
+[20] W. Jung, S.-H. Kim, S.-H. Yun, J. Bae, and Y.-H. Park, "Vibration, acoustic, temperature, and motor current dataset of rotating machine under varying operating conditions for fault diagnosis," Data in Brief, vol. 48, p. 109049, 2023.
+
+[21] M. Ragab, E. Eldele, W. L. Tan, C.-S. Foo, Z. Chen, M. Wu, C.- K. Kwoh, and X. Li, "Adatime: A benchmarking suite for domain adaptation on time series data," ACM Transactions on Knowledge Discovery from Data, vol. 17, no. 8, pp. 1-18, 2023.

@@ -1,0 +1,20 @@
+# A. SCFSL
+
+SCFSL [15] is the latest contrastive learning technique dedicated for high-frequency time series such as vibration sensor data of rotating machines. The authors specifically address the limited data scenario which is directly applicable to few-shot domain adaptation that is further explained in Section II-C. Moreover, the analysis of augmentations for diverse fault diagnostic data, and easily extensible framework made this approach an ideal candidate for our experiments. The authors introduced a new variant of supervised contrastive loss that accommodates multiple augmentations as
+
+well as induces spread in each class. Consider $B$ as a batch of data in which each original sample of the preprocessed data will have its feature representation obtained through the model. $z_{i}^{p}$ represents similarity between $i^{th}$ sample and all its positive pairs, $z_{i}^{pa}$ is its similarity only with its augmentations, and $z_{i}^{a}$ is its similarity with all other samples where $a \in A(i) \equiv B \setminus i$ . Two kinds of data sample pairs were incorporated in the proposed loss as defined in (1). Global pairs were defined based on the class label regardless of whether the sample is original or augmented and were considered in (2) to avoid sampling bias. Class-conditional pairs were defined within each class category based on whether the sample is original or augmented. Their component of the loss in (3) was shown to prevent class collapse and increase robustness.
+
+$$
+L ^ {s u p} = \frac {1}{\left| B _ {a u g} \right|} \sum_ {i \in B _ {a u g}} \alpha l _ {i} ^ {s u p} + \frac {1}{\left| B \right|} \sum_ {i \in B} (1 - \alpha) l _ {i} ^ {a u g} \tag {1}
+$$
+
+where $B_{\text{aug}}$ is augmented batch of data and $\alpha \in [0,1]$ is a weight factor.
+
+$$
+l _ {i} ^ {\text {s u p}} = - \frac {1}{| P (i) |} \sum_ {p \in P (i)} \log \frac {e ^ {z _ {i} ^ {p}}}{\sum_ {a \in A (i)} e ^ {z _ {i} ^ {a}}} \tag {2}
+$$
+
+where $P(i) \equiv p \in A_{\text{aug}}(i) : y_p = y_i, A_{\text{aug}}(i) \equiv B_{\text{aug}} \setminus i$ in which $y$ is the label of the sample and $|P(i)|$ is the cardinality.
+
+$$
+l _ {i} ^ {a u g} = - \frac {1}{\left| P _ {a u g} (i) \right|}

@@ -1,0 +1,6 @@
+## Data / Experimental Setup
+- Uses the CWRU rolling bearing dataset (12k sampling frequency, drive end data).
+- Source domains: Datasets A, B, C. Each has 96 samples (24 samples per fault state × 4 states). Each sample is 1000 data points.
+- Target domain: Dataset D. Has 48 total samples, split into training (12 samples per state, 48 total) and test sets.
+- Defines seven transfer tasks: A→D, B→D, C→D, AB→D, AC→D, BC→D, ABC→D. Compares against a no-transfer baseline trained only on target training data.
+- **Most important reported quantitative results**: No-transfer baseline accuracy: 70.83%. Best transfer task (ABC→D) accuracy: 95.83%. Dual-source tasks show ~20% accuracy gain over baseline; single-source tasks achieve ~80% accuracy.

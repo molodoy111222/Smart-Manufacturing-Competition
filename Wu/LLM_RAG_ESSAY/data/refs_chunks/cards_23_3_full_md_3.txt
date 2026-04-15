@@ -1,0 +1,2 @@
+## Key Contributions
+Presents a general framework for applying deep transfer learning to fault diagnosis of integrated transmission devices. Provides an experimental demonstration comparing CNN, LSTM, and autoencoder models on a real-world dataset, showing LSTM achieves the best accuracy. Shows that model fusion (voting) can further improve diagnostic accuracy.

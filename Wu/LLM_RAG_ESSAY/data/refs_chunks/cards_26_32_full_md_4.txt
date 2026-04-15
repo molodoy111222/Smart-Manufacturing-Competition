@@ -1,0 +1,9 @@
+## Data / Experimental Setup
+*   **Simulation Data:** Generated using a magnetic dipole model with 12 defect categories. Signals are axial, radial, and circumferential. Experiments run 100 times with a target domain sample number of 130.
+*   **Industrial MFL Data:** Three datasets: A (experimental platform, 26 datasets), B (in-service pipeline location 1, 25 datasets), C (in-service pipeline location 2, 24 datasets). All have 12 fault categories.
+*   **Baselines:** DNN, SVM, Random Forest, TCA, DAN.
+*   **Evaluation:** 65% of target samples for training, 30% for testing. Metrics: Accuracy and F1-score.
+*   **Most Important Reported Quantitative Results:**
+    *   On simulation data, SUDA achieved an average accuracy of 72.97% (sd 1.09) and F1 of 70.19% (sd 1.58), showing a ~1.2% average improvement over the best baseline (DAN).
+    *   On industrial dataset1, SUDA achieved 70.91% accuracy (sd 2.88); on dataset2, 67.83% accuracy (sd 1.59).
+    *   SUDA's average prediction time was 62.8 seconds, shorter than DNN.

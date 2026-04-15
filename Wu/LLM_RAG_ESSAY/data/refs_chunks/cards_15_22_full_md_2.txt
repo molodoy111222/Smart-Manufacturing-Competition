@@ -1,0 +1,2 @@
+## Method
+Proposes a Domain Adversarial Transfer Network (DATN). It uses two independent, asymmetric 1-D CNN encoder networks (G_s, G_t) to extract hierarchical features from the source and target domains separately. A classifier C (Softmax) is trained on labeled source data. A discriminator D (fully connected network) is used in an adversarial minmax game. The method employs weight transfer to initialize the target encoder and uses an inverted label GAN loss for adversarial training to minimize the distribution discrepancy between domains.

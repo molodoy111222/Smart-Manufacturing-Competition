@@ -1,0 +1,5 @@
+## Useful Ideas For Our Project
+- **Meta-transfer learning framework:** Highly relevant for our focus on cross-domain fault diagnosis with scarce labeled data in power/mechanical systems, as it systematically addresses few-shot learning and domain shift.
+- **MMD for domain adaptation:** Directly relevant for aligning feature distributions between different operational conditions (e.g., variable loads/speeds) in industrial sensor networks.
+- **Channel attention mechanism:** Partially relevant; can be adapted to prioritize informative sensor channels in multi-sensor condition monitoring setups.
+- **Time-frequency image input via STFT:** Weakly relevant if our project uses vibration or similar temporal signals; otherwise, the concept of transforming raw signals to a structured input is a useful preprocessing idea.

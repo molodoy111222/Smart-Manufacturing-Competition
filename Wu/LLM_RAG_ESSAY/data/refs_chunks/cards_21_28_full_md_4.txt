@@ -1,0 +1,6 @@
+## Data / Experimental Setup
+- **Datasets:** CWRU drive-end bearing 12K fault data (10 fault categories under different loads) and MFPT dataset (baseline, inner race fault, outer race fault conditions).
+- **Training/Test Split:** For CWRU, datasets A, B, C under different loads contained 660 training pairs and 25 test pairs. Experiments varied training samples per fault type (6, 9, 12, 20, 30, 60, 90, 150, 600), using 60% for training and a fixed test set of 750 samples.
+- **Noise Simulation:** Gaussian white noise added to primitive signals, tested across SNR levels from -4 dB to 10 dB.
+- **Compared Models:** SVM, WDCNN, a Siamese network based on WDCNN (five-shot WDCNN), and the proposed five-shot WRCNN.
+- **Key Quantitative Result:** With 60 training samples on CWRU, accuracies were: WDCNN 73.97%, five-shot WDCNN 82.80%, proposed five-shot WRCNN 85.33%. With 600 samples at 0 dB SNR, accuracies were: proposed model 76.77%, five-shot WDCNN 65.63%, WDCNN 78.21%. The proposed model achieved >93% accuracy with 90 training samples on both CWRU and MFPT datasets.

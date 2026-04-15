@@ -1,0 +1,2 @@
+## Problem
+The paper addresses cross-domain fault diagnosis (CFD) under a partial transfer scenario, which is common and difficult in practice. Here, the target domain's label space (health conditions) is a subset of the source domain's label space. Standard transfer learning methods suffer from negative transfer in this scenario because they blindly match distributions, including data from outlier source categories not present in the target.

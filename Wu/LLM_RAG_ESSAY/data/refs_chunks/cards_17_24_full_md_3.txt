@@ -1,0 +1,10 @@
+## Data / Experimental Setup
+- **Dataset:** Case Western Reserve University (CWRU) Bearing Datasets. 10 fault types (normal, inner race, outer race, ball faults with three diameters). Data collected under four load conditions (0-3 hp) at 12 kHz sampling frequency.
+- **Data Processing:** Used sliding windows of length 2048 points. For experiments, used 60 training and 75 test samples per fault type (600 training, 750 test total).
+- **Comparisons:** Evaluated against SVM, WDCNN, and a standard 2D CNN.
+- **Training Variants:** Trained and tested with different numbers of training samples per class (5, 10, 20, 30, 40, 60).
+- **Noise Experiment:** Added white Gaussian noise at SNR levels of 0 dB, 2 dB, 4 dB, 6 dB, and no noise.
+- **Key Quantitative Results:**
+    - With 50 total training samples (5 per fault type), the proposed method achieved 71.8% accuracy, outperforming 2D CNN (64.9%), WDCNN (56.8%), and SVM (35.7%).
+    - With 600 training samples, the standard 2D CNN slightly outperformed the few-shot method (~98.4% vs. 96.2%).
+    - Under 0 dB noise and 50 training samples, the few-shot model accuracy was 60.2%, outperforming the 2D CNN (47.3%) by 12.9%.

@@ -1,0 +1,2 @@
+## Problem
+Conventional deep learning for fault diagnosis requires sufficient labeled data and identical distributions between training and test data. In real bearing fault diagnosis, working conditions (load, speed) are variable, making it impossible to label all data for different tasks. Many existing methods require manual pre-processing of raw signals or annotated target data, which is often unavailable.

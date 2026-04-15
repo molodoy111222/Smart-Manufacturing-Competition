@@ -1,0 +1,5 @@
+## Useful Ideas For Our Project
+- Energy-based adversarial learning using an autoencoder energy discriminator to stabilize training.
+- CNN-GRU for 1-D temporal data as a fused spatio-temporal feature extractor.
+- Hyperparameter optimization via Optuna.
+- Ablation study design to evaluate model components.

@@ -1,0 +1,4 @@
+## Key Contributions
+1. Applies a subdomain adaptation model (LMMD) for fault diagnosis to align features at the class level.
+2. Introduces a feature transferring metric (LMMD) within the network for local feature alignment.
+3. Uses a two-stage feature extraction strategy: CNN for common features and FC layers for domain-specific features.

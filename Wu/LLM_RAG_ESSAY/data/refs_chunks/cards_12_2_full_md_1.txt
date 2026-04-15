@@ -1,0 +1,2 @@
+## Problem
+Diagnosing compound faults (multiple, simultaneous faults with coupling and propagation characteristics) in complex industrial processes is difficult due to sparse, imbalanced, and insufficient labeled fault data. Traditional data-driven methods require vast labeled samples and fail under few-sample or zero-sample conditions.

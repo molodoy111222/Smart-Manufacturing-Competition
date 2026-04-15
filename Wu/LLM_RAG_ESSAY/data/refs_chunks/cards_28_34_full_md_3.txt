@@ -1,0 +1,4 @@
+## Key Contributions
+1. Proposes EMSE, a hand-crafted feature extraction method using multiple statistics to enhance fault feature discriminability and cross-condition similarity.
+2. Develops BARTL, which jointly performs balanced distribution adaptation (dynamically weighting marginal and conditional discrepancies) and balanced label propagation (adaptively minimizing empirical risk on both domains).
+3. Demonstrates superior performance over several transfer learning baselines on two public rolling bearing datasets.

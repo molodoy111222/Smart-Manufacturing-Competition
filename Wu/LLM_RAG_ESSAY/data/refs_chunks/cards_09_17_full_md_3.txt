@@ -1,0 +1,5 @@
+## Key Contributions
+1. Benchmarks the performance of current versus vibration sensor modalities for cross-domain fault diagnosis under variable operating conditions.
+2. Studies the impact of few-shot domain adaptation on the relative performance of these modalities and their fusion.
+3. Shows that vibration is more effective than current for both baseline and domain-adapted scenarios.
+4. Demonstrates that few-shot domain adaptation can mitigate the negative impact of fusing with an underperforming modality (current), allowing sensor fusion to outperform standalone modalities.

@@ -1,0 +1,4 @@
+## Read Coverage
+- **mode**: chunked_body
+- **sections_seen**: Introduction, Background, 1) INPUT, 2) DISTANCE METRIC, 3) OUTPUT, 4) LOSS FUNCTION, 5) OPTIMIZATION, 6) TRAINING, 7) $N$ -SHOT $K$ -WAY TESTING, Experiments, A. EFFECT OF THE NUMBER OF TRAINING SAMPLES ON PERFORMANCE, B. PERFORMANCE UNDER NOISE ENVIRONMENT, C. PERFORMANCE UNDER NEW CATEGORIES, D. PERFORMANCE UNDER NEW WORK CONDITIONS, Conclusion
+- **evidence_quality**: Detailed methodological and experimental descriptions with quantitative results.

@@ -1,0 +1,4 @@
+## Key Contributions
+1. Proposes a hybrid transfer learning method combining global (MMD-based) and local (adversarial) domain alignment for small-sample fault diagnosis.
+2. Introduces a one-dimensional attention residual CNN (1DARCNN) for extracting discriminative temporal features from vibration signals.
+3. Applies Stacking ensemble learning to integrate the two transfer learning branches, improving diagnostic accuracy and stability.

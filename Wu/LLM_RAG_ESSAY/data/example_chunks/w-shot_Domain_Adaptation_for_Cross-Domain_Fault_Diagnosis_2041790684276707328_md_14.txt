@@ -1,0 +1,17 @@
+# D. Same-Domain Baseline Performance
+
+Same-domain baseline results are shown in Table IV and Table V. For both datasets, it can be observed that sensor fusion has the highest performance followed by vibration modality and the lowest performing model is based on current data. Difference between average current and vibration model performance is larger for KAIST dataset. This can be partly attributed to the smaller size of KAIST dataset as compared to PU dataset mentioned in Table II and Table III. Moreover, different amount of sensors and the variety
+
+of relevant diagnostic information provided by them also contributes to the absolute same-domain performance.
+
+Learning curves for same-domain training for one domain in each dataset are shown in Fig. 1 and Fig. 2. It can be seen that apart from having a higher performance, vibration modality model also has a more stable learning than current modality. Additionally, even though sensor fusion results in a better model performance, it slightly decreases the stability of the learning.
+
+Stability of learning is an important factor for performance of deep learning models as it reduces the influence of model selection approach. Higher stability allows the usage of simple selection approach during model training such as fixed number of training epochs. Taking into account such stability and performance factors, the above findings suggest that, with a fixed network size and identical data amounts, deep learning models may be trained more efficiently on vibration data.
+
+![image](https://cdn-mineru.openxlab.org.cn/result/2026-04-08/0ab61605-9664-4d41-af6c-489d81465b36/c32c7ac719c52f954b799630cefe2896bb11241293c2ab14d32e31c2a64617fe.jpg)
+
+Fig. 1. Learning curve for domain A in PU dataset
+
+![image](https://cdn-mineru.openxlab.org.cn/result/2026-04-08/0ab61605-9664-4d41-af6c-489d81465b36/e8a46b9bc5fb817178312a4043dee57db48f83924d0ff9eabae7ac8c274d8a97.jpg)
+
+Fig. 2. Learning curve for domain 0 in KAIST dataset

@@ -1,0 +1,2 @@
+## Method
+The method is a Convolutional Neural Network (CNN) with transfer learning (TL-CNN). A CNN is first trained on a source domain (non-parallel AC/DC hybrid system). For the target task (parallel system), the feature extraction layers are frozen, and only the fully connected layers are fine-tuned for 20 epochs using target domain data. Input data (three-phase voltage/current, zero-sequence signals) is sampled at 2.5 kHz, shaped into (10,10,8) tensors, and normalized via min-max scaling.

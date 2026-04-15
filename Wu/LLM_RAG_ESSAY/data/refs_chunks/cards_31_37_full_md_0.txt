@@ -1,0 +1,4 @@
+## Read Coverage
+- mode: chunked_body
+- sections_seen: Abstract, Introduction, A.The overall structure, B. One-dimensional attention residual CNN, C. Domain adaptive transfer network, $D$ Domain adversarial network, $E$ Ensemble learning, A. Data acquisition, Experiments, Conclusion
+- evidence_quality: Good. Contains specific method details, quantitative results, and experimental setup.

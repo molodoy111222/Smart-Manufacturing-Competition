@@ -1,0 +1,4 @@
+## Read Coverage
+- mode: full_body
+- sections_seen: Abstract, Introduction, sections on discrepancy-based, adversarial-based, and reconstruction-based DA methods in fault diagnosis, Conclusion.
+- evidence_quality: Complete for a review paper. The body summarizes methods and cites specific models (e.g., DWQDAN, CKADA, LDAM-MAN) and their purposes, but does not contain original experimental data, datasets, or quantitative results. Evidence is based on synthesis of cited works.

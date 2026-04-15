@@ -1,0 +1,2 @@
+## Method
+Proposes an Energy-Based Adversarial Transfer Network (EBATN). It has three modules: a state recognition module with a CNN-GRU spatio-temporal feature extractor and classifier, a discrepancy metric module using Maximum Mean Discrepancy (MMD), and a domain discrimination module using an energy discriminator (an autoencoder with an MSE energy function) to drive adversarial learning. The total loss combines supervised cross-entropy, unsupervised conditional entropy, MMD loss, and the adversarial energy loss.

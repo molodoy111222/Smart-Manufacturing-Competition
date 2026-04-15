@@ -1,0 +1,4 @@
+## Read Coverage
+- mode: full_body
+- sections_seen: Abstract, Introduction, A. TAISL, Dataset, Experiments, Conclusion
+- evidence_quality: Evidence is incomplete for detailed method implementation and exact numerical results; relies on figures for accuracy values, but key quantitative comparisons are described in text.

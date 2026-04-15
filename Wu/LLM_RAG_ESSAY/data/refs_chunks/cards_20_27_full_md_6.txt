@@ -1,0 +1,2 @@
+## Limitations
+The paper does not explicitly discuss limitations. Inferred limitations include: the method is validated only on one dataset (CWRU) and one specific domain shift (1HP to 2HP load); the comparison to prior work ([7], [8]) is not described in methodological detail; and the computational cost or sensitivity of the L1 regularization parameter (\(\lambda\)) is not analyzed.

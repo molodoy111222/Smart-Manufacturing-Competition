@@ -1,0 +1,2 @@
+## Method
+The authors propose SMOTE_FSL, a novel few-shot learning approach applicable to traditional machine learning models. It uses a "statistical inversion" technique, similar to adding noise, to generate synthetic samples beyond the original data distribution, enabling learning from small sample sizes. The method is compared against deep learning-based FSL methods like autoencoders and GANs on healthcare sensor datasets from robots and wearables.

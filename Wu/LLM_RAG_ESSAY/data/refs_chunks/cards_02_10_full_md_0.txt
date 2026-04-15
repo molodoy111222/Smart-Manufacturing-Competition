@@ -1,0 +1,2 @@
+## Problem
+Intelligent fault diagnosis for bearings faces challenges due to the scarcity of fault data (small number of fault samples), noisy vibration signals, and variable operating conditions of electric machines. Deep learning methods require large datasets, which are often unavailable for fault conditions.

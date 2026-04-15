@@ -1,0 +1,4 @@
+## Key Contributions
+- A novel preprocessing pipeline combining Mel spectrogram, histogram equalization, and gamma correction to enhance vibration signal images.
+- A gamma correction-based data augmentation method to artificially expand small fault datasets.
+- Application and improvement of a Siamese network for few-shot bearing fault diagnosis, demonstrating robustness to noise and data scarcity.

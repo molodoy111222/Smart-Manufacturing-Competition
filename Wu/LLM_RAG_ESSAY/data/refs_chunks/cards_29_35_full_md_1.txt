@@ -1,0 +1,2 @@
+## Problem
+The problem is fast and accurate fault diagnosis of key equipment, specifically rolling bearing faults, to prevent safety accidents. Original vibration signals are difficult to combine with advanced deep learning methods, creating a fusion problem of feature extraction and fault classification.

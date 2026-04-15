@@ -1,0 +1,4 @@
+## Useful Ideas For Our Project
+- The weighting strategy for handling unknown faults in target domains is relevant for cross-domain fault diagnosis in industrial systems (e.g., power systems, mechanical systems) where new fault types may emerge, addressing open-set domain adaptation.
+- Adversarial training with domain alignment is partially relevant for transfer learning in sensor-based condition monitoring, as it can reduce distribution shifts between different machines or environments.
+- The use of SCADA data and specific fault categories is weakly relevant if our project involves similar data types, but may require adaptation to other industrial processes.

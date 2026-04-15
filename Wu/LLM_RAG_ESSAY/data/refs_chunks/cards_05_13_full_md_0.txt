@@ -1,0 +1,2 @@
+## Method
+The method involves optimizing a mapping function to align cross-domain sample distributions, effectively mapping source domain samples to the target domain. Then, a 1D convolutional neural network is trained on the mapped source data and tested on the target domain for fault classification.

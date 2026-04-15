@@ -1,0 +1,4 @@
+## Key Contributions
+- Proposes a joint distribution alignment method (LMMD+MMD) for cross-domain fault diagnosis.
+- Integrates a Deep Residual Shrinkage Network for robust feature extraction and noise filtering.
+- Demonstrates improved performance over methods using only MMD or only LMMD on two bearing datasets.

@@ -1,0 +1,5 @@
+## Useful Ideas For Our Project
+- **Asymmetric Encoders with Weight Transfer**: Highly relevant. This architecture is designed for scenarios where source and target domains (e.g., different machines or operating conditions) have inherent differences, which is common in industrial systems. The weight transfer provides a sensible initialization.
+- **Domain Adversarial Training with Inverted Label Loss**: Highly relevant. This is a concrete method for feature-level domain adaptation to align distributions, directly applicable to cross-domain fault diagnosis tasks in power or mechanical systems.
+- **Evaluation Under Noisy Conditions**: Highly relevant. Testing with added Gaussian noise (SNR levels) is crucial for real-world industrial applications where sensor data is often contaminated, providing a robustness benchmark for our methods.
+- **Handling Identical Label Spaces Only**: Partially relevant as a limitation. Our project must consider if the target domain can contain unknown fault types; this method would not detect them, suggesting we may need to explore open-set or partial domain adaptation.

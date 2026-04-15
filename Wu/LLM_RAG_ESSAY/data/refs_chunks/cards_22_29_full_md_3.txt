@@ -1,0 +1,4 @@
+## Key Contributions
+- Proposes JMAN, a domain adaptive method tailored for fault diagnosis using SCADA data from wind turbines.
+- Introduces a data matching strategy using pseudo-labels to create a matched dataset for joint distribution alignment.
+- Demonstrates improved diagnostic accuracy over comparison methods (JAN, DDC, DaNN) in scenarios with small labeled data.

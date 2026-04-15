@@ -1,0 +1,4 @@
+## Read Coverage
+- mode: chunked_body
+- sections_seen: Introduction, A. Meta-learning principle, B. Meta-transfer network, Method, B. Channel Attention Mechanism, Experiments, Conclusion
+- evidence_quality: Comprehensive coverage of the method, experimental setup, and key results; quantitative results are provided in the final chunk.

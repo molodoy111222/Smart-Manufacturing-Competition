@@ -1,0 +1,3 @@
+## Useful Ideas For Our Project
+- Tensor-based domain adaptation is relevant for handling high-dimensional sensor data in power systems and mechanical systems, as it preserves structural information. TAISL's low computational cost and no need for hyperparameter tuning make it suitable for real-time industrial applications.
+- The focus on invariant subspace learning aligns with cross-domain fault diagnosis needs, but direct applicability to power systems may require validation on domain-specific datasets.

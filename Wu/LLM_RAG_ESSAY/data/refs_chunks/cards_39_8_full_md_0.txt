@@ -1,0 +1,4 @@
+## Read Coverage
+- mode: chunked_body
+- sections_seen: Abstract, Introduction, II. CONDITION MONITORING BASED ON Self-Sensing Motor Driver, Method (A. Overview, B. Extraction of operation state signal, C. Extraction of faulty signal, D. Estimation of noise component), Experiments, Conclusion
+- evidence_quality: Good. Includes specific method equations, experimental setup details, and quantitative results.

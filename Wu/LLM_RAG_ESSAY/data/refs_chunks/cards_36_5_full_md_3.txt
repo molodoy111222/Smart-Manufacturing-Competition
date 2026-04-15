@@ -1,0 +1,4 @@
+## Key Contributions
+1.  Introduces an evidential deep learning classifier for fault diagnosis to model second-order uncertainty and mitigate overconfident predictions.
+2.  Proposes an exponential evidence score-based mechanism to adaptively estimate a threshold for recognizing unknown target faults, removing the need for a manual, fixed threshold.
+3.  Develops a unified adversarial network framework (EDLAN) for Universal Domain Adaptation in fault diagnosis, handling scenarios where the label-set relationship across domains is unknown.

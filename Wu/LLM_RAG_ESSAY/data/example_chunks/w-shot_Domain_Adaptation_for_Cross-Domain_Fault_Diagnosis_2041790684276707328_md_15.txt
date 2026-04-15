@@ -1,0 +1,15 @@
+# E. Cross-Domain Baseline Performance
+
+Cross-domain baseline results are presented in Table VI and Table VII. These results show that even though the performance decreases for all modality scenarios, the current
+
+TABLE IV SAME-DOMAIN BASELINES FOR PU DATASET
+
+<table><tr><td>Domain</td><td>Current</td><td>Vibration</td><td>Sensor Fusion</td></tr><tr><td>A</td><td>0.60</td><td>0.93</td><td>0.96</td></tr><tr><td>B</td><td>0.76</td><td>0.86</td><td>0.92</td></tr><tr><td>C</td><td>0.82</td><td>0.90</td><td>0.98</td></tr><tr><td>D</td><td>0.63</td><td>0.92</td><td>0.95</td></tr><tr><td>Average</td><td>0.70</td><td>0.90</td><td>0.95</td></tr></table>
+
+TABLEV SAME-DOMAIN BASELINES FOR KAIST DATASET
+
+<table><tr><td>Domain</td><td>Current</td><td>Vibration</td><td>Sensor Fusion</td></tr><tr><td>0</td><td>0.62</td><td>1.00</td><td>1.00</td></tr><tr><td>1</td><td>0.06</td><td>0.78</td><td>0.91</td></tr><tr><td>2</td><td>0.46</td><td>1.00</td><td>1.00</td></tr><tr><td>Average</td><td>0.38</td><td>0.93</td><td>0.97</td></tr></table>
+
+modality suffers the biggest drop and the current model predicts majority of the target test samples as one of the class categories. It is interesting to note that for PU dataset, cross-domain baseline performance for sensor fusion is lower than that of vibration modality for most scenarios. Sensor fusion has the highest performance in $\mathrm{D} \rightarrow \mathrm{A}$ scenario in which the performance of current is highest as well. These observations imply that cross-domain baseline performance of sensor fusion model is influenced by that of standalone modalities being fused.
+
+For KAIST dataset, cross-domain baseline performance for both vibration and sensor fusion are similar. This can be attributed to the larger difference in same-domain baseline performance of current and vibration in KAIST dataset as compared to that in PU dataset mentioned in Section III-D. Such same-domain performance gap, which indicates the amount of diagnostic information provided by individual sensors, will cause the sensor fusion model to rely more on vibration data inputs during training. Consequently, poorly performing current sensor will not adversely affect the

@@ -1,0 +1,4 @@
+## Useful Ideas For Our Project
+- **Multi-representation alignment with MMD**: Highly relevant. Aligning multiple feature subspaces is a strong domain adaptation strategy that could be applied to fault diagnosis in power or mechanical systems where data distributions shift.
+- **CWT for time-frequency images**: Partially relevant. Converting 1D sensor data to 2D images is a common pre-processing step, but its utility depends on whether the fault signatures are best captured in the frequency domain for our specific systems.
+- **Unsupervised adaptation across operational conditions**: Highly relevant. The core problem of diagnosing faults under changing load/speed (e.g., in turbines or generators) directly matches our context of industrial and power systems.

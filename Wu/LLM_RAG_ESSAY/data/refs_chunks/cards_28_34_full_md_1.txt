@@ -1,0 +1,2 @@
+## Problem
+In fault diagnosis for rotating machinery (e.g., bearings), changing working conditions cause a distribution shift between labeled training (source) and unlabeled testing (target) data, degrading traditional and deep learning methods. Existing classical transfer learning methods often only perform distribution adaptation without label propagation, and Adaptation Regularization-based Transfer Learning (ARTL) minimizes only source domain empirical risk, risking overfitting.

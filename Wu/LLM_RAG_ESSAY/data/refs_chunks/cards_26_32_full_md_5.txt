@@ -1,0 +1,4 @@
+## Useful Ideas For Our Project
+*   **Subspace Alignment with GMM:** Relevant. The idea of using GMM to model latent, fine-grained data structures within a fault class is a novel take on feature alignment for domain adaptation. This could be valuable for power/mechanical systems where faults manifest in complex, multi-modal sensor patterns.
+*   **Pseudo-label Generation for Unsupervised Target Domain:** Partially relevant. The method of using model prediction confidence to generate target pseudo-labels is a common DA tactic. Its relevance depends on our specific scenario's label availability.
+*   **Structured Training (Frozen-Finetune-Adaptation):** Weakly relevant. This is a specific implementation detail for stabilizing training. The core idea of progressive adaptation is useful, but the exact layer strategy may not transfer directly to different network architectures.

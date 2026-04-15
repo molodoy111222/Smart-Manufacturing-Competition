@@ -1,0 +1,4 @@
+## Read Coverage
+- mode: chunked_body
+- sections_seen: Introduction, Related Work, III. CROSS-CATEGORY FAULT DIAGNOSIS NETWORK, A. Network Architecture, B. Loss Function, C. Training and Application of CFDM, Dataset, B. Fault Classification of Different Diagnosis Task, C. Parameter Analysis, Method, E. Fault Classification With Different Discrepancy Metrics, Conclusion
+- evidence_quality: High. Summaries provide detailed method description, experimental setup, and quantitative results from multiple sections.

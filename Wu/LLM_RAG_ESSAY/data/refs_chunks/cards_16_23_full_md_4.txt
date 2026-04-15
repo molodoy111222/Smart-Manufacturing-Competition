@@ -1,0 +1,10 @@
+## Data / Experimental Setup
+- **Dataset**: Paderborn bearing dataset, containing health, outer race (OR) damage, inner race (IR) damage, and artificial/real damages.
+- **Setup**: Two case studies. Case 1: Cross-condition diagnosis, training and testing under different working settings (e.g., N15_N07_F10, N15_N01_F10). Case 2: Artificial-to-real fault diagnosis, training on artificial fault data and testing on real fault data.
+- **Preprocessing**: Raw signals sampled at 48/64 kHz are split into sequences of length 4096 and normalized per sample.
+- **Network**: Feature extractors based on 1D LeNet with convolution, batch norm, Leaky ReLU, pooling, and dropout. Implemented in Keras/TensorFlow.
+- **Training**: Adam optimizer, batch size 8, learning rate 0.0005 (halved after epochs), retraining with pseudolabels (optimal confidence weights W_I=0.7, W_II=0.7).
+- **Most important reported quantitative results**:
+    - Case Study 1 (cross-condition): Proposed method accuracy ranged from 0.8921 to 0.9901, outperforming DAT (0.8806 to 0.9881) and MMD baselines.
+    - Case Study 2 (artificial-to-real): Proposed method achieved 0.7883 accuracy, higher than DAT (0.7764) and MMD (0.7283). Iterative retraining (10 times) increased accuracy to 0.9086.
+    - Prediction time was longer (~16-31 seconds) vs. DAT (~8-10 seconds) due to extra network components.

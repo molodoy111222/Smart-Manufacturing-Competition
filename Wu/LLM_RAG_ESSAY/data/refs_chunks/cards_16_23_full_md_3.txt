@@ -1,0 +1,4 @@
+## Key Contributions
+1. An improved domain adaptation architecture that fuses MMD and domain adversarial learning to minimize feature discrepancy while learning representative features.
+2. The use of ensemble learning to combine predictions from two classifiers (one per feature extractor) for more accurate fault diagnosis.
+3. A retraining strategy with confidence-weighted pseudolabels to leverage unlabeled target data.

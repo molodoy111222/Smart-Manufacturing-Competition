@@ -1,0 +1,4 @@
+## Useful Ideas For Our Project
+- **Wavelet Transform for Feature Reconstruction**: Relevant. Converting 1D time-series sensor data (vibration, current) into 2D time-frequency representations (scalograms) is a proven technique to make industrial fault data more suitable for pre-trained CNN architectures, addressing a core challenge in our domain.
+- **Transfer Learning with Architectural Tweaks**: Partially relevant. Using a pre-trained network (e.g., GoogLeNet) and fine-tuning it is a standard approach. The specific tweaks (global max pooling, optimizer swap) are less novel but highlight the need for customization when adapting large vision models to small, noisy industrial datasets.
+- **Experimental Protocol on a Standard Bearing Dataset**: Relevant. Using the MFPT dataset and comparing against a suite of standard CNN architectures (AlexNet, ResNet, etc.) provides a clear, reproducible benchmarking template we could adopt for our own MVP validation.

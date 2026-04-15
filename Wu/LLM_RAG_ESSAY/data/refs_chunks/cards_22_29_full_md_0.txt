@@ -1,0 +1,4 @@
+## Read Coverage
+- mode: chunked_body
+- sections_seen: Abstract, Introduction, A. Maximum Mean Discrepancy, B.Deep Domain Adaptive Method, Method, A. Data Matching, B. Jointc Maximum Mean Discrepancy, C. MMD solution process, Dataset, Experiments, Conclusion
+- evidence_quality: High, includes detailed method description, dataset specifics, and quantitative results from experiments.

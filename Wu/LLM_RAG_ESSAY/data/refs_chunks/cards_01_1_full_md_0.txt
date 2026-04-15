@@ -1,0 +1,2 @@
+## Problem
+The paper addresses open set compound fault diagnosis for gearboxes under variable working conditions. Key challenges include limited labeled fault data, the presence of unknown fault categories in the target domain not present in the source domain, and the failure of conventional deep learning and domain adaptation methods (which only align shared classes) to achieve high diagnostic accuracy in this setting.

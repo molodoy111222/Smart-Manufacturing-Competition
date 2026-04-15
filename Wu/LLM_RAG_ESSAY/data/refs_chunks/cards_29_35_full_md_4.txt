@@ -1,0 +1,7 @@
+## Data / Experimental Setup
+- **Dataset**: MFPT bearing fault diagnosis dataset. Uses the first 20 datasets: 3 normal, 7 inner ring failure, 10 outer ring failure.
+- **Data Split**: Training set: 14 datasets (2 normal, 5 inner, 7 outer). Test set: 6 datasets (1 normal, 2 inner, 3 outer).
+- **Preprocessing**: Vibration signals are converted to 2D scalograms via continuous wavelet transform with an Amor wavelet function.
+- **Baselines**: Compares against AlexNet, ResNet50, Vgg16, SqueezeNet, and two other GoogLeNet variants (GoogLeNet, GoogLeNet-365).
+- **Evaluation Metric**: Accuracy (Acc), defined as TP/(TP+FP)×100%.
+- **Key Quantitative Result**: The proposed IGoogLeNet achieved an average diagnostic accuracy of **99.4%** over five experiments, outperforming all compared models (e.g., 92.06% for AlexNet, 97.51% for SqueezeNet). It had a running time of 52.2 seconds.

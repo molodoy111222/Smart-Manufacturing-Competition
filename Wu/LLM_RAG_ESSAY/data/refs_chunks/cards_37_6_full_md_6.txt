@@ -1,0 +1,4 @@
+## Limitations
+- As a review, it lacks original experimental validation, comparative analysis, or detailed implementation specifics of the cited methods.
+- The boundaries between the three DA categories are noted as becoming blurred, suggesting the taxonomy may not be rigid.
+- Future challenges are noted but not deeply explored, such as the practical integration of methods for complex industrial scenarios.

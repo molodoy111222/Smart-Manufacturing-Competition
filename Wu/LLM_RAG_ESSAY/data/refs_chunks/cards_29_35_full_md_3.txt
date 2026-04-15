@@ -1,0 +1,4 @@
+## Key Contributions
+1. Proposes a two-stage framework combining wavelet transform-based feature reconstruction with transfer learning using a modified GoogLeNet (IGoogLeNet).
+2. Introduces architectural modifications to GoogLeNet (global maximum pooling, Adam optimizer) to improve performance on a small, specific fault dataset.
+3. Demonstrates the method's effectiveness on a public bearing dataset, achieving high accuracy.

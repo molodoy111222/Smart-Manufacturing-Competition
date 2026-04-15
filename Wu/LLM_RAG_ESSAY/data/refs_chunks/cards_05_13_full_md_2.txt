@@ -1,0 +1,3 @@
+## Useful Ideas For Our Project
+- **Use of current signals**: Relevant for power systems and industrial processes where current data is more accessible than vibration data, enabling easier fault monitoring.
+- **Domain mapping for transfer learning**: Highly relevant for cross-domain fault diagnosis in mechanical and power systems, as it addresses distribution shifts under variable conditions, aligning with our focus on domain adaptation.

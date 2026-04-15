@@ -1,0 +1,19 @@
+induction motor using modwt and a lightweight 1-d cnn," IEEE Transactions on Industrial Informatics, vol. 18, no. 7, pp. 4688-4697, 2021.
+
+[10] T. Xie, X. Huang, and S.-K. Choi, "Intelligent mechanical fault diagnosis using multisensor fusion and convolution neural network," IEEE Transactions on Industrial Informatics, vol. 18, no. 5, pp. 3213-3223, 2021.
+
+[11] L. Guan, X. Zhai, X. Tu, and F. Qiao, “A novel approach of fault diagnosis based on multi-source signals and attention mechanism,” in 2021 IEEE 17th International Conference on Automation Science and Engineering (CASE). IEEE, 2021, pp. 1213–1218.
+
+[12] J. Wang, P. Fu, L. Zhang, R. X. Gao, and R. Zhao, "Multilevel information fusion for induction motor fault diagnosis," IEEE/ASME Transactions on Mechatronics, vol. 24, no. 5, pp. 2139-2150, 2019.
+
+[13] J.-J. Saucedo-Dorantes, I. Zamudio-Ramirez, J. Cureno-Osornio, R. A. Osornio-Rios, and J. A. Antonino-Daviu, "Condition monitoring method for the detection of fault graduality in outer race bearing based on vibration-current fusion, statistical features and neural network," Applied Sciences, vol. 11, no. 17, p. 8033, 2021.
+
+[14] Z. Zhao, T. Li, J. Wu, C. Sun, S. Wang, R. Yan, and X. Chen, "Deep learning algorithms for rotating machinery intelligent diagnosis: An open source benchmark study," ISA transactions, vol. 107, pp. 224-255, 2020.
+
+[15] X. Chen, C. Ge, M. Wang, and J. Wang, "Supervised contrastive few-shot learning for high-frequency time series," in Proceedings of the AAAI Conference on Artificial Intelligence, vol. 37, no. 6, 2023, pp. 7069-7077.
+
+[16] J. Wang, D. Wang, and X. Wang, "Fault diagnosis of industrial robots based on multi-sensor information fusion and 1d convolutional neural network," in 2020 39th Chinese Control Conference (CCC). IEEE, 2020, pp. 3087-3091.
+
+[17] A. Farahani, S. Voghoei, K. Rasheed, and H. R. Arabnia, “A brief review of domain adaptation,” Advances in data science and information engineering: proceedings from ICDATA 2020 and IKE 2020, pp. 877–894, 2021.
+
+[18] A. Zhang, S. Li, Y. Cui, W. Yang, R. Dong, and J. Hu, “Limited data rolling bearing fault diagnosis with few-shot learning,” *IEEE Access*, vol. 7, pp. 110-895-110

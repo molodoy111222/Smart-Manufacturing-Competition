@@ -1,0 +1,222 @@
+{
+  "9846507|31_37_full.md|cards/31_37_full.md|Useful Ideas For Our Project": {
+    "title": "A Novel Hybrid Transfer Learning Approach for Small-Sample High-Voltage Circuit Breaker Fault Diagnosis On-site",
+    "authors": "Yanxin Wang, Jing Yan, Jianhua Wang, Yingsan Geng",
+    "year": "2022",
+    "doi": "10.1109/CIEEC54735.2022.9846507",
+    "arnumber": "9846507",
+    "document_url": "https://ieeexplore.ieee.org/document/9846507/",
+    "source_filename": "31_37_full.md",
+    "source": "cards/31_37_full.md",
+    "score": 0.6429620385169983
+  },
+  "9693742|27_33_full.md|cards/27_33_full.md|Useful Ideas For Our Project": {
+    "title": "Transfer Learning with Unsupervised Domain Adaptation Method for Bearing Fault Diagnosis",
+    "authors": "Xiaohan Chen, Rui Yang, Huiqing Wen, Steven Guan",
+    "year": "2021",
+    "doi": "10.1109/SAFEPROCESS52771.2021.9693742",
+    "arnumber": "9693742",
+    "document_url": "https://ieeexplore.ieee.org/document/9693742/",
+    "source_filename": "27_33_full.md",
+    "source": "cards/27_33_full.md",
+    "score": 0.5942331552505493
+  },
+  "9612836|25_31_full.md|cards/25_31_full.md|Useful Ideas For Our Project": {
+    "title": "Industrial fault diagnosis based on few shot learning",
+    "authors": "Liguo Zhao, Zhiming Yang, Yang Yu",
+    "year": "2021",
+    "doi": "10.1109/PHM-Nanjing52125.2021.9612836",
+    "arnumber": "9612836",
+    "document_url": "https://ieeexplore.ieee.org/document/9612836/",
+    "source_filename": "25_31_full.md",
+    "source": "cards/25_31_full.md",
+    "score": 0.6337207555770874
+  },
+  "9136845|16_23_full.md|cards/16_23_full.md|Useful Ideas For Our Project": {
+    "title": "Intelligent Fault Diagnosis by Fusing Domain Adversarial Training and Maximum Mean Discrepancy via Ensemble Learning",
+    "authors": "Yibin Li, Yan Song, Lei Jia, Shengyao Gao, Qiqiang Li, Meikang Qiu",
+    "year": "2021",
+    "doi": "10.1109/TII.2020.3008010",
+    "arnumber": "9136845",
+    "document_url": "https://ieeexplore.ieee.org/document/9136845/",
+    "source_filename": "16_23_full.md",
+    "source": "cards/16_23_full.md",
+    "score": 0.6330908536911011
+  },
+  "10345014|39_8_full.md|cards/39_8_full.md|Data / Experimental Setup": {
+    "title": "A Signal-End Data Augmentation Method for Mechanical Fault Diagnosis Based on Self-Sensing Motor Driver",
+    "authors": "Yuan Yao, Bin Xie, Yu Hao, Bing Li, Binquan Li, Yesong Li",
+    "year": "2023",
+    "doi": "10.1109/ICEMS59686.2023.10345014",
+    "arnumber": "10345014",
+    "document_url": "https://ieeexplore.ieee.org/document/10345014/",
+    "source_filename": "39_8_full.md",
+    "source": "cards/39_8_full.md",
+    "score": 0.5530736446380615
+  },
+  "9777526|29_35_full.md|cards/29_35_full.md|Method": {
+    "title": "A fault diagnosis method based on data feature reconstruction and deep transfer learning",
+    "authors": "Zongyao Wang, Wei Shangguan, Cong Peng, Baigen Cai",
+    "year": "2022",
+    "doi": "10.1109/IPEC54454.2022.9777526",
+    "arnumber": "9777526",
+    "document_url": "https://ieeexplore.ieee.org/document/9777526/",
+    "source_filename": "29_35_full.md",
+    "source": "cards/29_35_full.md",
+    "score": 0.5574584007263184
+  },
+  "10345014|39_8_full.md|cards/39_8_full.md|Method": {
+    "title": "A Signal-End Data Augmentation Method for Mechanical Fault Diagnosis Based on Self-Sensing Motor Driver",
+    "authors": "Yuan Yao, Bin Xie, Yu Hao, Bing Li, Binquan Li, Yesong Li",
+    "year": "2023",
+    "doi": "10.1109/ICEMS59686.2023.10345014",
+    "arnumber": "10345014",
+    "document_url": "https://ieeexplore.ieee.org/document/10345014/",
+    "source_filename": "39_8_full.md",
+    "source": "cards/39_8_full.md",
+    "score": 0.6033970713615417
+  },
+  "10558704|06_14_full.md|cards/06_14_full.md|Useful Ideas For Our Project": {
+    "title": "Fault Diagnosis for Hybrid AC/DC Power System Based on Convolutional Neural Network with Transfer Learning",
+    "authors": "Chang Sun, Yifan Zuo, Jinyue Lu, Yongxiang Xia, Haicheng Tu, Chunshan Liu",
+    "year": "2024",
+    "doi": "10.1109/ISCAS58744.2024.10558704",
+    "arnumber": "10558704",
+    "document_url": "https://ieeexplore.ieee.org/document/10558704/",
+    "source_filename": "06_14_full.md",
+    "source": "cards/06_14_full.md",
+    "score": 0.5539464354515076
+  },
+  "9846507|31_37_full.md|cards/31_37_full.md|Data / Experimental Setup": {
+    "title": "A Novel Hybrid Transfer Learning Approach for Small-Sample High-Voltage Circuit Breaker Fault Diagnosis On-site",
+    "authors": "Yanxin Wang, Jing Yan, Jianhua Wang, Yingsan Geng",
+    "year": "2022",
+    "doi": "10.1109/CIEEC54735.2022.9846507",
+    "arnumber": "9846507",
+    "document_url": "https://ieeexplore.ieee.org/document/9846507/",
+    "source_filename": "31_37_full.md",
+    "source": "cards/31_37_full.md",
+    "score": 0.5461927652359009
+  },
+  "10234006|37_6_full.md|cards/37_6_full.md|Data / Experimental Setup": {
+    "title": "A Review of Rotation Mechanical Fault Diagnosis Research Based on Deep Domain Adaptation",
+    "authors": "Shun Zhang, Gang Xie, Juan Tian, Hui Shi, Xiaohong Zhang, Xiaoyin Nie, Xinlin Xie",
+    "year": "2023",
+    "doi": "10.1109/BigDataService58306.2023.00051",
+    "arnumber": "10234006",
+    "document_url": "https://ieeexplore.ieee.org/document/10234006/",
+    "source_filename": "37_6_full.md",
+    "source": "cards/37_6_full.md",
+    "score": 0.5917237997055054
+  },
+  "9612836|25_31_full.md|cards/25_31_full.md|Limitations": {
+    "title": "Industrial fault diagnosis based on few shot learning",
+    "authors": "Liguo Zhao, Zhiming Yang, Yang Yu",
+    "year": "2021",
+    "doi": "10.1109/PHM-Nanjing52125.2021.9612836",
+    "arnumber": "9612836",
+    "document_url": "https://ieeexplore.ieee.org/document/9612836/",
+    "source_filename": "25_31_full.md",
+    "source": "cards/25_31_full.md",
+    "score": 0.5870774984359741
+  },
+  "9459024|21_28_full.md|cards/21_28_full.md|Method": {
+    "title": "Few-shot Learning for Rolling Bearing Fault Diagnosis Based on Residual Convolutional Neural Network",
+    "authors": "Zihao Cui, Xiangwei Kong, Peifeng Hao",
+    "year": "2021",
+    "doi": "10.1109/ICAIBD51990.2021.9459024",
+    "arnumber": "9459024",
+    "document_url": "https://ieeexplore.ieee.org/document/9459024/",
+    "source_filename": "21_28_full.md",
+    "source": "cards/21_28_full.md",
+    "score": 0.5864392518997192
+  },
+  "9612836|25_31_full.md|cards/25_31_full.md|Read Coverage": {
+    "title": "Industrial fault diagnosis based on few shot learning",
+    "authors": "Liguo Zhao, Zhiming Yang, Yang Yu",
+    "year": "2021",
+    "doi": "10.1109/PHM-Nanjing52125.2021.9612836",
+    "arnumber": "9612836",
+    "document_url": "https://ieeexplore.ieee.org/document/9612836/",
+    "source_filename": "25_31_full.md",
+    "source": "cards/25_31_full.md",
+    "score": 0.5830409526824951
+  },
+  "9296609|17_24_full.md|cards/17_24_full.md|Useful Ideas For Our Project": {
+    "title": "Few-shot Learning for Rolling Bearing Fault Diagnosis Via Siamese Two-dimensional Convolutional Neural Network",
+    "authors": "Yizhuo Yang, Huan Wang, Zhiliang Liu, Zeyu Yang",
+    "year": "2020",
+    "doi": "10.1109/PHM-Jinan48558.2020.00073",
+    "arnumber": "9296609",
+    "document_url": "https://ieeexplore.ieee.org/document/9296609/",
+    "source_filename": "17_24_full.md",
+    "source": "cards/17_24_full.md",
+    "score": 0.5784068703651428
+  },
+  "10128105|12_2_full.md|cards/12_2_full.md|Read Coverage": {
+    "title": "A Survey of Few-shot Learning-based Compound Fault Diagnosis Methods for Industrial Processes",
+    "authors": "Liang Ma, Fuzhong Shi, Zijing Wu, Kaixiang Peng",
+    "year": "2023",
+    "doi": "10.1109/ICPS58381.2023.10128105",
+    "arnumber": "10128105",
+    "document_url": "https://ieeexplore.ieee.org/document/10128105/",
+    "source_filename": "12_2_full.md",
+    "source": "cards/12_2_full.md",
+    "score": 0.5782713890075684
+  },
+  "10413425|40_9_full.md|cards/40_9_full.md|Limitations": {
+    "title": "A Deep Learning Based Fault Diagnosis Method Combining Domain Knowledge and Transfer Learning",
+    "authors": "Madhurjya Dev Choudhury, W. Bastiaan Kleijn, Kelly Blincoe, Jaspreet Singh Dhupia",
+    "year": "2023",
+    "doi": "10.1109/M2VIP58386.2023.10413425",
+    "arnumber": "10413425",
+    "document_url": "https://ieeexplore.ieee.org/document/10413425/",
+    "source_filename": "40_9_full.md",
+    "source": "cards/40_9_full.md",
+    "score": 0.5778617262840271
+  },
+  "10234006|37_6_full.md|cards/37_6_full.md|Key Contributions": {
+    "title": "A Review of Rotation Mechanical Fault Diagnosis Research Based on Deep Domain Adaptation",
+    "authors": "Shun Zhang, Gang Xie, Juan Tian, Hui Shi, Xiaohong Zhang, Xiaoyin Nie, Xinlin Xie",
+    "year": "2023",
+    "doi": "10.1109/BigDataService58306.2023.00051",
+    "arnumber": "10234006",
+    "document_url": "https://ieeexplore.ieee.org/document/10234006/",
+    "source_filename": "37_6_full.md",
+    "source": "cards/37_6_full.md",
+    "score": 0.5953725576400757
+  },
+  "10128105|12_2_full.md|cards/12_2_full.md|Key Contributions": {
+    "title": "A Survey of Few-shot Learning-based Compound Fault Diagnosis Methods for Industrial Processes",
+    "authors": "Liang Ma, Fuzhong Shi, Zijing Wu, Kaixiang Peng",
+    "year": "2023",
+    "doi": "10.1109/ICPS58381.2023.10128105",
+    "arnumber": "10128105",
+    "document_url": "https://ieeexplore.ieee.org/document/10128105/",
+    "source_filename": "12_2_full.md",
+    "source": "cards/12_2_full.md",
+    "score": 0.5949928760528564
+  },
+  "10430863|03_11_full.md|cards/03_11_full.md|Key Contributions": {
+    "title": "Fault Diagnosis of Controllable Pitch Propeller as Few-Shot Classification with Mechanism Simulation Data Augmentation",
+    "authors": "Yu Feng, Wei Chen, Huanglong Fu, Hua Wang, Chaojian Gao, Xinyu Sun, Jingcheng Wang",
+    "year": "2023",
+    "doi": "10.1109/ONCON60463.2023.10430863",
+    "arnumber": "10430863",
+    "document_url": "https://ieeexplore.ieee.org/document/10430863/",
+    "source_filename": "03_11_full.md",
+    "source": "cards/03_11_full.md",
+    "score": 0.5871376395225525
+  },
+  "9404081|20_27_full.md|cards/20_27_full.md|Useful Ideas For Our Project": {
+    "title": "A Bearing Fault Diagnosis Method Based on L1 Regularization Transfer Learning and LSTM Deep Learning",
+    "authors": "Daiie Zhu, Xudong Song, Jie Yang, Yuyang Cong, Lijuan Wang",
+    "year": "2021",
+    "doi": "10.1109/ICICSE52190.2021.9404081",
+    "arnumber": "9404081",
+    "document_url": "https://ieeexplore.ieee.org/document/9404081/",
+    "source_filename": "20_27_full.md",
+    "source": "cards/20_27_full.md",
+    "score": 0.5860577821731567
+  }
+}

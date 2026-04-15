@@ -1,0 +1,2 @@
+## Limitations
+The paper does not explicitly discuss limitations in the provided chunks. However, based on the method, potential limitations include: the computational cost of generating N(N-1)/2 sample pairs for training, and the assumption that the noise environment can be adequately simulated with additive Gaussian white noise, which may not capture all real-world noise characteristics.

@@ -1,0 +1,4 @@
+## Read Coverage
+- mode: chunked_body
+- sections_seen: Introduction, Related Work, Problem Setup, Domain Adversarial Training, Method, Preprocessing, Training Feature Representation Based on DAT, Training Feature Representation Based on MMD, Ensemble Learning for Final Prediction, Architectures, Dataset, Experiments, Conclusion
+- evidence_quality: Good coverage of method, architecture, and experimental results. Some details like venue/year are missing.

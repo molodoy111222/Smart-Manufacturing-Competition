@@ -1,0 +1,40 @@
+# Paper Note Card
+
+## Citation
+- title: Energy-Based Adversarial Transfer Network for Cross-Domain Fault Diagnosis of Electro-Mechanical Systems
+- source_file: 38/38/full.md
+- venue: Evidence incomplete
+- year: Evidence incomplete
+
+## Read Coverage
+- mode: chunked_body
+- sections_seen: Introduction, Problem Setup, Method, A. Case 1: Mechanical Systems, B. Case 2: Electronic Systems, Experiments, Conclusion
+- evidence_quality: High
+
+## Problem
+Fault diagnosis for electro-mechanical systems suffers from distribution shift when operating conditions change between source and target domains, violating the independent and identically distributed assumption. The target domain data is unlabeled.
+
+## Method
+Proposes an Energy-Based Adversarial Transfer Network (EBATN). It has three modules: a state recognition module with a CNN-GRU spatio-temporal feature extractor and classifier, a discrepancy metric module using Maximum Mean Discrepancy (MMD), and a domain discrimination module using an energy discriminator (an autoencoder with an MSE energy function) to drive adversarial learning. The total loss combines supervised cross-entropy, unsupervised conditional entropy, MMD loss, and the adversarial energy loss.
+
+## Key Contributions
+- Introduces an energy-based discrimination strategy into adversarial transfer learning for fault diagnosis.
+- Proposes a CNN-GRU fused feature extractor to capture spatio-temporal patterns from 1-D sensor data.
+- Replaces a standard domain discriminator with an autoencoder-based energy model to improve adversarial training stability and convergence speed.
+
+## Data / Experimental Setup
+- Datasets: CWRU bearing dataset, PU bearing dataset, and an Amplifier Board Circuit System (ABCS) dataset.
+- Preprocessing: Data transformed via FFT.
+- Tasks: 12 cross-domain tasks per mechanical dataset. 4 tasks for the electronic system.
+- Optimization: Hyperparameters tuned via Optuna.
+- Baselines: Compared against WDCNN, DAN, DCTLN, DATN, PSADAN.
+- EBATN achieved an average accuracy of 100% on the CWRU dataset and 95.93% on the PU dataset. EBATN converged in ~75 epochs with the energy discriminator vs. ~350 epochs with a probability-based discriminator.
+
+## Useful Ideas For Our Project
+- Energy-based adversarial learning using an autoencoder energy discriminator to stabilize training.
+- CNN-GRU for 1-D temporal data as a fused spatio-temporal feature extractor.
+- Hyperparameter optimization via Optuna.
+- Ablation study design to evaluate model components.
+
+## Limitations
+The complexity of tuning multiple loss coefficients; the computational cost of the CNN-GRU feature extractor and adversarial training; and the assumption that some unlabeled target data is available for adaptation.

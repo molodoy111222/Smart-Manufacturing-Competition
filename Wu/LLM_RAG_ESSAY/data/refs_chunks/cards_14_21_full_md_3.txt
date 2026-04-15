@@ -1,0 +1,10 @@
+## Data / Experimental Setup
+- **Datasets**: Experiments use the CWRU bearing fault diagnosis benchmark. Three datasets (A, B, C) correspond to loads of 1, 2, and 3 hp, each with 10 fault labels (normal, ball, inner race, outer race, each with three fault diameters). Dataset D combines them. Samples are 2048-point vibration segments.
+- **Training/Test Split**: For A, B, C: 660 training and 25 test samples per fault condition. For D: 1980 training and 75 test samples.
+- **Comparison Methods**: Baseline WDCNN (a deep CNN), proposed One-shot and Five-shot models, and an SVM.
+- **Key Quantitative Results**:
+    - With only 90 training samples: One-shot accuracy 88.41%, Five-shot 91.37%, compared to WDCNN's 77.39% and SVM's 26.56%.
+    - With 60 samples: Five-shot accuracy 82.80% vs. WDCNN's 73.97%.
+    - Under noise (SNR 10 dB) with small data, few-shot is over 10% better than WDCNN.
+    - With sufficient data (900+ samples), all deep methods perform similarly (>98% accuracy).
+    - In new working condition tests with limited data (90 samples), few-shot average accuracy is better than WDCNN across six domain shift scenarios.

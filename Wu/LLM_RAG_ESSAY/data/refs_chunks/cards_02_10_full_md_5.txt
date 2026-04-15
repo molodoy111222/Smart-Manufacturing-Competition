@@ -1,0 +1,2 @@
+## Limitations
+Hyperparameters (e.g., γ=2.5, network architecture) were optimized via sequential trial-and-error, which does not guarantee a global optimum. The study is specific to the CWRU bearing dataset and a particular Siamese network architecture; generalizability to other fault types or systems requires further validation.

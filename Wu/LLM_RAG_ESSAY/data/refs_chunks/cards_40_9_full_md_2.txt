@@ -1,0 +1,4 @@
+## Key Contributions
+- Integrates SES, a domain-knowledge tool from cyclostationary analysis, into a deep learning pipeline to highlight fault features.
+- Applies transfer learning with AlexNet to address small dataset limitations in fault diagnosis.
+- Demonstrates high accuracy on a standard bearing dataset, outperforming compared methods.

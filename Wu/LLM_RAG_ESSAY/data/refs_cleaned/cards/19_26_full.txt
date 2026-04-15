@@ -1,0 +1,36 @@
+# Paper Note Card
+
+## Citation
+- title: Research on Bearing Cross-domain Fault Diagnosis Based on Invariant Subspace Learning with Tensor Alignment
+- source_file: 26/26/full.md
+- venue: Not specified
+- year: Not specified
+
+## Read Coverage
+- mode: full_body
+- sections_seen: Abstract, Introduction, A. TAISL, Dataset, Experiments, Conclusion
+- evidence_quality: Evidence is incomplete for detailed method implementation and exact numerical results; relies on figures for accuracy values, but key quantitative comparisons are described in text.
+
+## Problem
+Existing fault diagnosis methods assume consistent data distribution between training and test sets, which is unrealistic in real applications due to varying loads, parts, and working conditions, leading to performance degradation under domain shifts.
+
+## Method
+Proposes TAISL (Tensor Invariant Subspace Learning): converts vibration signals into third-order tensors, uses tensor alignment to learn an invariant subspace narrowing the distance between source and target domains, and applies 2DCNN for fault classification. Includes intra-domain learning and transfer classifier modules for non-parametric adaptation.
+
+## Key Contributions
+- TAISL operates without parameter tuning or model selection, simplifying practical deployment.
+- Lower computational cost compared to traditional machine learning and deep learning methods.
+- Effective for small data scenarios as a transfer learning approach, mitigating negative transfer.
+
+## Data / Experimental Setup
+- Dataset 1: Gear test rig with four fault types (Missing Teeth, Chipped Teeth, Root Crack, Surface Abrasion) under four rotation frequencies (9.87 Hz, 19.84 Hz, 29.8 Hz, 39.8 Hz) corresponding to conditions C0-C3.
+- Dataset 2: Bearing fault data with three defect sizes (0.007, 0.014, 0.021 inches) under four motor loads.
+- Baselines: KNN, TCA (domain adaptive), CNN (deep learning), DAN (deep transfer learning).
+- Most important reported quantitative results: KNN accuracy was 79.44% in one case; TAISL achieved the highest classification accuracy across all experiments, outperforming other methods in both accuracy and computational efficiency.
+
+## Useful Ideas For Our Project
+- Tensor-based domain adaptation is relevant for handling high-dimensional sensor data in power systems and mechanical systems, as it preserves structural information. TAISL's low computational cost and no need for hyperparameter tuning make it suitable for real-time industrial applications.
+- The focus on invariant subspace learning aligns with cross-domain fault diagnosis needs, but direct applicability to power systems may require validation on domain-specific datasets.
+
+## Limitations
+Limitations are not explicitly discussed, but the method is validated only on bearing and gear datasets; generalization to other industrial systems (e.g., power grids) is untested, and the tensor approach may assume specific data structures.

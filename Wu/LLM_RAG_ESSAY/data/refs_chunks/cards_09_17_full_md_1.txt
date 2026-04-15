@@ -1,0 +1,2 @@
+## Problem
+Rotating machine fault diagnosis faces performance degradation due to inevitable distribution shifts in sensor data between source and target machines under different operating conditions. It is essential to evaluate which sensor modalities (current vs. vibration) are most robust in these cross-domain scenarios and to improve performance when only limited target data (few-shot) is available.

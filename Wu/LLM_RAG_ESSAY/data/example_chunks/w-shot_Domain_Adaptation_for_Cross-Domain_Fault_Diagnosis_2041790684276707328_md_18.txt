@@ -1,0 +1,13 @@
+><td>Vibration</td><td>Sensor Fusion</td></tr><tr><td>0→1</td><td>0.12</td><td>0.51</td><td>0.57</td></tr><tr><td>0→2</td><td>0.14</td><td>0.46</td><td>0.44</td></tr><tr><td>1→0</td><td>0.06</td><td>0.64</td><td>0.70</td></tr><tr><td>1→2</td><td>0.27</td><td>0.65</td><td>0.68</td></tr><tr><td>2→0</td><td>0.10</td><td>0.42</td><td>0.36</td></tr><tr><td>2→1</td><td>0.12</td><td>0.38</td><td>0.37</td></tr><tr><td>Average</td><td>0.13</td><td>0.51</td><td>0.52</td></tr></table>
+
+same as that observed for baselines. SCFSL outperforms fine-tuning for all modalities in each cross-domain scenario. The average cross-domain baseline performance in KAIST dataset is lower than that in PU dataset for current and vibration modalities which can be correlated to the higher rank of SCFSL, similar to the observations made in a couple of scenarios for PU dataset.
+
+All sensor modalities benefit from both few-shot domain adaptation methods and the increments in cross-domain performance correlate with their cross-domain baseline performances. Optimal method for domain adaptation is the same for all sensor modalities in each dataset. Even with improved performances via few-shot domain adaptation, the relative efficacy for each sensor modality remains the same for cross-domain fault diagnosis.
+
+TABLE VIII FINE-TUNING RESULTS FOR PU DATASET
+
+<table><tr><td>Scenario</td><td>Current</td><td>Vibration</td><td>Sensor Fusion</td></tr><tr><td>A→B</td><td>0.53</td><td>0.59</td><td>0.65</td></tr><tr><td>B→C</td><td>0.53</td><td>0.68</td><td>0.70</td></tr><tr><td>B→D</td><td>0.44</td><td>0.60</td><td>0.64</td></tr><tr><td>C→A</td><td>0.56</td><td>0.93</td><td>0.90</td></tr><tr><td>C→D</td><td>0.52</td><td>0.77</td><td>0.77</td></tr><tr><td>D→A</td><td>0.62</td><td>0.84</td><td>0.88</td></tr><tr><td>D→B</td><td>0.36</td><td>0.67</td><td>0.70</td></tr><tr><td>Average</td><td>0.51</td><td>0.72</td><td>0.75</td></tr></table>
+
+TABLE IX SCFSL RESULTS FOR PU DATASET
+
+<table><tr><td>Scenario</td><td>Current</td><td>Vibration</td><td>Sensor Fusion</td></tr><tr><td>A→B</td><td>0.37</td><td>0.64</td><td>0.69</td></tr><tr><td>B→C</td><td>0.49</td><td>0.63</td><td>0.68</td></tr><tr><td>B→D</td><td>0.40</td><

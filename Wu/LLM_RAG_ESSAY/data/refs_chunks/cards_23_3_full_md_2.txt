@@ -1,0 +1,2 @@
+## Method
+The proposed application involves a multi-step pipeline: data preprocessing (filtering, denoising, normalization), selection of transfer learning models, feature extraction using models like CNN, RNN (LSTM), or autoencoders, fault classification using classifiers like SVM, MLP, or neural networks, and model fusion via voting, weighted averaging, or stacking to boost accuracy. The paper surveys CNN, RNN/LSTM, autoencoders, SVM, and MLP but does not detail a novel transfer learning architecture.

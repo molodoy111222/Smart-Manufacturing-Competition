@@ -1,0 +1,4 @@
+## Key Contributions
+1. A novel DATN framework combining task-specific feature learning networks and domain adversarial training for cross-domain fault diagnosis.
+2. The use of asymmetric encoder networks and weight transfer to handle large domain shifts and allow black-box training of sensitive source data.
+3. Experimental validation on bearing and gearbox datasets showing superior performance under domain shifts and noisy conditions.

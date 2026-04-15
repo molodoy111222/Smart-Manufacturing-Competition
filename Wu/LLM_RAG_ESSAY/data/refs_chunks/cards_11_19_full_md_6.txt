@@ -1,0 +1,2 @@
+## Limitations
+No explicit limitations or caveats were discussed in the provided chunk summaries. The evaluation is confined to one bearing dataset (CWRU) under load variations; generalizability to other fault types, severities, or industrial systems (e.g., power transformers, pumps) is not validated.

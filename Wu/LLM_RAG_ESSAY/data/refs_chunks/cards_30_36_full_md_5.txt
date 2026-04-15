@@ -1,0 +1,5 @@
+## Useful Ideas For Our Project
+- **Partial Transfer Learning Formulation**: Highly relevant. Our context (power/industrial systems) often involves diagnosing a subset of known faults in a new domain (e.g., a new machine or operating condition). This paper provides a concrete framework for this realistic scenario.
+- **Reweighting Strategy for Negative Transfer**: Highly relevant. The reweighting module based on target pseudo-labels is a specific technique to address negative transfer, a core challenge in domain adaptation we are exploring.
+- **1D CNN for Time-Series Sensor Data**: Partially relevant. The use of a 1D CNN backbone for vibration/current signal processing is directly applicable to our sensor network data, though architecture details may need adjustment.
+- **Adversarial Training with GRL**: Relevant. This is a standard but effective component for domain-invariant feature learning, applicable across our target domains.

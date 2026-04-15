@@ -1,0 +1,4 @@
+## Read Coverage
+- mode: chunked_body
+- sections_seen: Title and Abstract, I. INTRODUCTION, and parts of later sections (Method, Dataset, Preprocessing, Setup, Baselines, Analysis, Conclusion).
+- evidence_quality: Good. Summaries provide core problem, method, key results, and specific dataset/experimental details.

@@ -1,0 +1,13 @@
+# F. Few-Shot Domain Adaptation Analysis
+
+The results of the domain adaptation methods for PU dataset in Table VIII and Table IX show that the performance ranking of all modality scenarios becomes the same as that for same-domain baseline. This also indicates that, regardless of method, domain adaptation can alleviate the negative impact of incorporating poorly performing standalone sensor data that was observed in Section III-E. Overall performance of fine-tuning method is better than SCFSL for PU dataset. In case of vibration and sensor fusion results, it is noteworthy that SCFSL outperforms fine-tuning in scenarios such as $\mathrm{A}\rightarrow \mathrm{B}$ and $\mathrm{D}\rightarrow \mathrm{B}$ where the cross-domain baseline performance is among the lowest. On the other hand, SCFSL has lower performance than even cross-domain baseline in scenarios such as $\mathrm{C}\rightarrow \mathrm{A}$ and $\mathrm{D}\rightarrow \mathrm{A}$ where the cross-domain baseline performance is already high.
+
+Comparison of domain adaptation methods for KAIST dataset can be done by considering Table X and Table XI. The performance ranking of all modality scenarios is the
+
+TABLE VI CROSS-DOMAIN BASELINES FOR PU DATASET
+
+<table><tr><td>Scenario</td><td>Current</td><td>Vibration</td><td>Sensor Fusion</td></tr><tr><td>A→B</td><td>0.18</td><td>0.31</td><td>0.21</td></tr><tr><td>B→C</td><td>0.11</td><td>0.54</td><td>0.27</td></tr><tr><td>B→D</td><td>0.30</td><td>0.52</td><td>0.46</td></tr><tr><td>C→A</td><td>0.10</td><td>0.92</td><td>0.36</td></tr><tr><td>C→D</td><td>0.10</td><td>0.75</td><td>0.32</td></tr><tr><td>D→A</td><td>0.56</td><td>0.84</td><td>0.87</td></tr><tr><td>D→B</td><td>0.21</td><td>0.39</td><td>0.38</td></tr><tr><td>Average</td><td>0.22</td><td>0.61</td><td>0.41</td></tr></table>
+
+TABLE VII CROSS-DOMAIN BASELINES FOR KAIST DATASET
+
+<table><tr><td>Scenario</td><td>Current</td><td>Vibration</td><td>Sensor Fusion</td></tr><tr><td>0→1</td><td>0.12</td><td>0.51</td><td>0.57</td></tr><tr><td>0→2</td><td>0.14</td><td>0.46</td><td>0.44</td></tr><tr><td>1→0</td><td>0.06</td><td>0.64</td><td>0.70</td></tr><tr><td>1→2</td><td>0.27</td><td>0.65</td><td>0.68</td></tr><tr><td>2→0</t

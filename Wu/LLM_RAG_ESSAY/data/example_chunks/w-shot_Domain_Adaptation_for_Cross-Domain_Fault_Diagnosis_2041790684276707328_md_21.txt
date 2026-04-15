@@ -1,0 +1,21 @@
+# REFERENCES
+
+[1] C. Lou, M. Atoui, and X. Li, "Recent deep learning models for diagnosis and health monitoring: a review of researches and future challenges," Transactions of the Institute of Measurement and Control, 2023.
+
+[2] X. Chen, R. Yang, Y. Xue, M. Huang, R. Ferrero, and Z. Wang, "Deep transfer learning for bearing fault diagnosis: A systematic review since 2016," IEEE Transactions on Instrumentation and Measurement, 2023.
+
+[3] J. Wu, Z. Zhao, C. Sun, R. Yan, and X. Chen, “Few-shot transfer learning for intelligent fault diagnosis of machine,” Measurement, vol. 166, p. 108202, 2020.
+
+[4] Z. Wu, H. Jiang, S. Zhang, X. Wang, H. Shao, and H. Dou, "Intelligent fault diagnosis of rolling bearing based on a deep transfer learning network," in 2023 IEEE International Conference on Prognostics and Health Management (ICPHM). IEEE, 2023, pp. 105-111.
+
+[5] Z. Wang, G. Xu, J. Wang, M. Liu, and Y. Ma, "Cross-domain fault diagnosis with one-dimensional convolutional neural network," in 2020 IEEE 16th International Conference on Automation Science and Engineering (CASE). IEEE, 2020, pp. 494-499.
+
+[6] T. Han, C. Liu, W. Yang, and D. Jiang, "Learning transferable features in deep convolutional neural networks for diagnosing unseen machine conditions," ISA transactions, vol. 93, pp. 341-353, 2019.
+
+[7] T. Ince, S. Kiranyaz, L. Eren, M. Askar, and M. Gabbouj, “Real-time motor fault detection by 1-d convolutional neural networks,” IEEE Transactions on Industrial Electronics, vol. 63, no. 11, pp. 7067–7075, 2016.
+
+[8] D. T. Hoang and H. J. Kang, “A motor current signal-based bearing fault diagnosis using deep learning and information fusion,” IEEE Transactions on Instrumentation and Measurement, vol. 69, no. 6, pp. 3325–3333, 2019.
+
+[9] M. Jiménez-Guarneros, C. Morales-Perez, and J. de Jesus Rangel-Magdaleno, "Diagnostic of combined mechanical and electrical faults in asd-powered induction motor using modwt and a lightweight 1-d cnn," IEEE Transactions on Industrial Informatics, vol. 18, no. 7, pp. 4688-4697, 2021.
+
+[10] T. Xie, X. Huang, and S.-K. Choi, "Intelligent mechanical fault diagnosis using multisensor fusion and convolution neural network," IEEE Transactions on In

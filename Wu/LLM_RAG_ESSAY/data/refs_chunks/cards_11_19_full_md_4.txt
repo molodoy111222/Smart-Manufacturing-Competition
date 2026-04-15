@@ -1,0 +1,10 @@
+## Data / Experimental Setup
+- **Dataset**: Case Western Reserve University (CWRU) Bearing Data Center dataset. Sampled at 12 kHz. Includes 10 fault types (including normal) across four load conditions (data_A, data_B, data_C, data_D).
+- **Tasks**: 12 cross-domain fault diagnosis tasks (TW1 to TW12) with different source-target domain pairs based on load conditions.
+- **Training**: Optimizer: SGD with initial LR=0.01 for 70 epochs, using a phased exponential decay strategy for convolutional layers.
+- **Comparative Models**: DAN, DAAN, MEDA.
+- **Key Quantitative Results**:
+    - DRDAN outperforms other models on all tasks except TW11.
+    - Achieves 100% accuracy on tasks TW5 and TW9.
+    - Shows notably better performance on tasks with large domain distribution differences (TW1, TW3, TW8, TW10).
+    - t-SNE visualizations show DRDAN features have improved category aggregation and separation compared to other models.

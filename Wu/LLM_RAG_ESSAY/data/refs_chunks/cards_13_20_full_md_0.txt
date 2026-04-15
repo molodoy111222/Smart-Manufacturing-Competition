@@ -1,0 +1,4 @@
+## Read Coverage
+- mode: chunked_body
+- sections_seen: Abstract, Introduction, II. DIAGNOSIS AND DEEP LEARNING, Method, Experiments, V. EQUIPMENT FAULT DIAGNOSIS AND TRANSFER LEARNING, Conclusion
+- evidence_quality: Good coverage of method and experimental setup; quantitative results reported for core experiment; transfer learning section is conceptual without experimental validation.

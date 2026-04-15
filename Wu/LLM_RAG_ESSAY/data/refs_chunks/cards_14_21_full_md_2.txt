@@ -1,0 +1,2 @@
+## Method
+A few-shot learning approach using a siamese neural network with twin WDCNN (wide first-layer kernels deep convolutional neural network) sub-networks sharing weights. It processes raw vibration signal pairs end-to-end. The model learns a distance metric (Euclidean distance between feature vectors) and outputs a similarity probability via a sigmoid. It is trained with a regularized cross-entropy loss using the Adam optimizer. For testing, it performs N-shot K-way classification by comparing a test sample to a support set of K classes with N examples each.

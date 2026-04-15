@@ -1,0 +1,4 @@
+## Limitations
+- Tested only on gearbox data from a single test-rig; generalizability to other mechanical systems or power systems is unverified.
+- Requires labeled source domain data; not designed for fully unsupervised or few-shot scenarios.
+- The paper notes future work on "virtual data augmentation based on physical model to solve the problem of limited samples," indicating current method may be data-hungry.

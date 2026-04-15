@@ -1,0 +1,2 @@
+## Problem
+Industrial mechanical fault diagnosis often lacks sufficient labeled fault examples. Models trained on one component (e.g., bearings) fail to classify new fault categories on a different component (e.g., gears), especially when only a few labeled examples (one or five per category) are available for the target component. This is a cross-category few-shot learning problem where training and testing sets have disjoint data distributions and fault category sets.

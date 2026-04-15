@@ -1,0 +1,9 @@
+# E. Model Details
+
+In recent years, 1D variant of the CNN has also become a popular choice for models developed for 1D data including in the field of machine fault diagnosis research [1]. 1D CNN has been shown to be extremely effective by comprehensively comparing it against other deep learning models along with relevant preprocessing methods and evaluation on nine fault diagnosis datasets [14]. Therefore, we selected 1D CNN as the deep learning model in this study as well and it consists of three convolutional blocks. Each convolutional block consists of a 1D convolutional layer, batch normalization layer, ReLU activation layer and a MaxPool layer, and details are given in Table I. The last MaxPool layer is followed by an AdaptivePool layer from which the output is reshaped to
+
+have a size of 128. This 128 dimensional feature vector is then fed into a ReLU activated fully connected layer of size 100 and finally an output layer gives class predictions. In case of SCFSL, this 128 dimensional feature vector is used for similarity measurement after being L2 normalized.
+
+TABLEI 1D CNN NETWORK ARCHITECTURE
+
+<table><tr><td>Layers</td><td>Kernel Size</td><td>Stride</td><td>Output Channels</td></tr><tr><td>Conv</td><td>33</td><td>6</td><td>32</td></tr><tr><td>MaxPool</td><td>3</td><td>3</td><td>32</td></tr><tr><td>Conv</td><td>9</td><td>3</td><td>64</td></tr><tr><td>MaxPool</td><td>3</td><td>3</td><td>64</td></tr><tr><td>Conv</td><td>3</td><td>1</td><td>128</td></tr><tr><td>MaxPool</td><td>2</td><td>2</td><td>128</td></tr></table>

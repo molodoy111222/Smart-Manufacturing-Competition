@@ -1,0 +1,2 @@
+## Limitations
+Performance degrades significantly when there is a large domain shift between training and test sets (e.g., training on low load, testing on high load). Test accuracy does not always increase monotonically with more training samples in these cases due to overfitting to the source domain. The model trained on a single working condition performs poorly on a new condition, indicating it does not inherently learn domain-invariant features without explicit adaptation.

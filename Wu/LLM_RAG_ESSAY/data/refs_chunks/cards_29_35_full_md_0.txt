@@ -1,0 +1,4 @@
+## Read Coverage
+- mode: chunked_body
+- sections_seen: Abstract, Introduction, Method, A. Data Feature Reconstruction, 1) GoogLeNet, 2) Deep Transfer Learning Based on GoogLeNet, Experiments, B. Performance Metrics, Dataset, D. Fault Diagnosis, Conclusion
+- evidence_quality: Good. The summaries provide specific method details, quantitative results, and dataset information.

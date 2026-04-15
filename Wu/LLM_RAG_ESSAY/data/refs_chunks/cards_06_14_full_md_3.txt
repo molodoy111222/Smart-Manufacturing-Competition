@@ -1,0 +1,4 @@
+## Useful Ideas For Our Project
+- **Transfer Learning Fine-tuning Protocol:** The method of freezing convolutional layers and retraining only fully connected layers is directly relevant for adapting fault diagnosis models to new, similar system configurations (e.g., different grid topologies or mechanical systems), reducing data and training time needs.
+- **Comprehensive Data Generation via Simulation:** The approach of systematically varying key fault parameters (resistance, angle, location) to build a large, diverse dataset is highly relevant for projects where real fault data is scarce, especially in power and mechanical systems.
+- **Input Signal Selection and Tensor Reshaping:** Using three-phase voltages/currents and zero-sequence components as inputs, formatted into a 3D tensor, is a concrete, transferable data preprocessing idea for multi-sensor condition monitoring tasks.

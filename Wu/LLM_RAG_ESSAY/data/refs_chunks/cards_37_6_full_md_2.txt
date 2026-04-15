@@ -1,0 +1,5 @@
+## Method
+The review categorizes deep domain adaptation (DA) methods for fault diagnosis into three types:
+1.  **Discrepancy-based DA**: Minimizes distribution distance between source and target domains using metrics like Maximum Mean Discrepancy (MMD) and its variants to align features.
+2.  **Adversarial-based DA**: Uses adversarial training to learn domain-invariant features. It includes Generative Adversarial Domain Adaptation (GADA) to generate fault data and Non-Generative Adversarial Domain Adaptation (non-GADA) where a feature extractor competes with a domain discriminator.
+3.  **Reconstruction-based DA**: Leverages autoencoders or tensor decomposition to reconstruct input data, ensuring the preservation of invariant features across domains.

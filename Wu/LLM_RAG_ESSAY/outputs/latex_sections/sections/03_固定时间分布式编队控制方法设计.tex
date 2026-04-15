@@ -1,0 +1,66 @@
+\section{固定时间分布式编队控制方法设计}
+本章提出一种能够协同处理环境扰动、执行器饱和与通信约束的固定时间分布式编队控制方法[7]。其核心在于构建一个由固定时间扩展状态观测器（FTESO）、辅助动态系统与分布式控制器组成的协同框架。FTESO在线估计并补偿集总扰动；辅助动态系统处理执行器饱和引起的控制偏差；最终，综合上述信息设计分布式固定时间控制律，驱动编队误差在预设的固定时间内收敛。
+
+\subsection{设计动机与整体思路}
+为实现多重实际约束下的高性能协同编队，本文提出一种集成化解决方案，其整体架构包含三个关键模块：
+1) \textbf{固定时间扩展状态观测器（FTESO）}：将集总扰动扩展为新状态进行估计，其估计误差被设计为在固定时间内收敛，实现对扰动的快速精确补偿；
+2) \textbf{辅助动态系统}：作为饱和补偿器，通过内部状态动态吸收实际控制输入与理想输入之间的偏差；
+3) \textbf{固定时间分布式编队控制律}：综合邻居的延迟状态信息、本地编队误差、辅助系统状态及扰动估计值，生成保证编队误差系统固定时间稳定的控制指令[2]。
+
+\subsection{固定时间扩展状态观测器设计}
+为在线估计并补偿集总扰动 $\delta_i(t)$，为第 $i$ 艘USV设计固定时间扩展状态观测器。将 $\delta_i$ 视为扩展状态，令 $x_{i1} = \nu_i$， $x_{i2} = \delta_i$。假设 $\dot{\delta}_i = h_i(t)$ 且有界，系统可重写为：
+\begin{equation}
+\begin{aligned}
+\dot{x}_{i1} &= M_i^{-1}(-C_i(\nu_i) \nu_i - D_i(\nu_i) \nu_i + \tau_i) + M_i^{-1} x_{i2}, \\
+\dot{x}_{i2} &= h_i(t).
+\end{aligned}
+\end{equation}
+基于此，设计固定时间扩展状态观测器（FTESO）如下：
+\begin{equation}
+\label{eq:fteso}
+\begin{aligned}
+\dot{\hat{x}}_{i1} &= M_i^{-1}(-C_i(\nu_i) \nu_i - D_i(\nu_i) \nu_i + \tau_i) + M_i^{-1} \hat{x}_{i2} + \beta_{i1} \phi_{i1}(e_{oi}), \\
+\dot{\hat{x}}_{i2} &= \beta_{i2} \phi_{i2}(e_{oi}),
+\end{aligned}
+\end{equation}
+其中，$\hat{x}_{i1}$ 和 $\hat{x}_{i2}$ 分别为对 $x_{i1}$（速度 $\nu_i$）和 $x_{i2}$（扰动 $\delta_i$）的估计值，$e_{oi} = \nu_i - \hat{x}_{i1}$ 为速度估计误差。函数 $\phi_{i1}(\cdot)$ 和 $\phi_{i2}(\cdot)$ 为实现固定时间收敛的非线性项，一种典型形式为：
+\begin{equation}
+\phi_{ik}(e_{oi}) = \alpha_{ik1} \lfloor e_{oi} \rceil^{\gamma_{ik1}} + \alpha_{ik2} \lfloor e_{oi} \rceil^{\gamma_{ik2}}, \quad k=1,2.
+\end{equation}
+其中，$\lfloor e_{oi} \rceil^{\gamma} = |e_{oi}|^{\gamma} \text{sign}(e_{oi})$，参数满足 $\alpha_{ik1}, \alpha_{ik2} > 0$， $0 < \gamma_{ik1} < 1$， $\gamma_{ik2} > 1$。$\beta_{i1}, \beta_{i2} > 0$ 为观测器增益矩阵。通过合理选择参数，观测误差 $\tilde{\nu}_i = \nu_i - \hat{x}_{i1}$ 和扰动估计误差 $\tilde{\delta}_i = \delta_i - \hat{x}_{i2}$ 能在与初始条件及系统规模无关的固定时间 $T_{o,i}$ 内收敛。观测器输出的扰动估计值 $\hat{\delta}_i = \hat{x}_{i2}$ 将用于控制律的前馈补偿[6]。
+
+\subsection{集成饱和补偿的固定时间分布式控制律设计}
+在获得扰动估计 $\hat{\delta}_i$ 的基础上，设计固定时间分布式编队控制律。首先，回顾用于处理执行器饱和的辅助动态系统：
+\begin{equation}
+\label{eq:aux_sys}
+\begin{aligned}
+\dot{\xi}_{i1} &= -L_{i1} \xi_{i1} + a_{id} R(\psi_i) \xi_{i2}, \\
+\dot{\xi}_{i2} &= -L_{i2} \xi_{i2} + M_i^{-1} \Delta\tau_i,
+\end{aligned}
+\end{equation}
+其中 $\Delta\tau_i = \tau_i - \tau_{ic}$， $a_{id} = d_i + a_{i0}$， $L_{i1}, L_{i2}$ 为正定对角矩阵。
+
+基于反步法思想并嵌入固定时间收敛特性，定义补偿后的跟踪误差变量：
+\begin{equation}
+z_{i1} = e_{f,i}^d - \xi_{i1}, \quad z_{i2} = \nu_i - \alpha_i,
+\end{equation}
+其中 $e_{f,i}^d(t)$ 是含时滞的编队误差，$\alpha_i$ 是为 $z_{i1}$ 子系统设计的虚拟控制律。
+
+虚拟控制律 $\alpha_i$ 设计为：
+\begin{equation}
+\alpha_i = R^{-1}(\psi_i) \left[ \sum_{j \in \mathcal{N}_i(t)} w_{ij} \dot{\eta}_j(t - \tau_{ij}(t)) - K_{i1} \phi_{c1}(z_{i1}) \right],
+\end{equation}
+其中 $K_{i1} > 0$ 为设计增益矩阵，$\phi_{c1}(z_{i1})$ 是固定时间收敛函数，例如 $\phi_{c1}(z_{i1}) = k_{i11} \lfloor z_{i1} \rceil^{\rho_{i11}} + k_{i12} \lfloor z_{i1} \rceil^{\rho_{i12}}$，参数满足 $k_{i11}, k_{i12}>0$， $0<\rho_{i11}<1$， $\rho_{i12}>1$。
+
+进而，设计实际固定时间分布式控制律 $\tau_{ic}$ 为：
+\begin{equation}
+\label{eq:control_law}
+\begin{aligned}
+\tau_{ic} = & C_i(\nu_i) \nu_i + D_i(\nu_i) \nu_i - \hat{\delta}_i + M_i \dot{\alpha}_i \\
+          & - K_{i2} \phi_{c2}(z_{i2}) - R^\top(\psi_i) z_{i1} - a_{id} M_i R^\top(\psi_i) \xi_{i1}.
+\end{aligned}
+\end{equation}
+其中，$K_{i2}>0$， $\phi_{c2}(z_{i2})$ 具有与 $\phi_{c1}$ 类似的结构。控制律 $\tau_{ic}$ 是分布式的，依赖于智能体 $i$ 自身的状态、辅助状态、扰动估计，以及其邻居的延迟状态信息[8]。
+
+\subsection{集成控制方案说明}
+完整的控制方案工作流程如下：FTESO \eqref{eq:fteso} 持续运行，在线生成扰动估计 $\hat{\delta}_i$；辅助动态系统 \eqref{eq:aux_sys} 根据饱和偏差 $\Delta\tau_i$ 更新状态 $\xi_{i1}$；控制律 \eqref{eq:control_law} 综合相关信息计算出理想控制指令 $\tau_{ic}$。该指令经过饱和函数限幅后作用于USV，同时其与 $\tau_{ic}$ 的差值 $\Delta\tau_i$ 反馈回辅助动态系统，形成闭环。该方案系统地应对了环境扰动、执行器饱和与通信时滞等多重约束。

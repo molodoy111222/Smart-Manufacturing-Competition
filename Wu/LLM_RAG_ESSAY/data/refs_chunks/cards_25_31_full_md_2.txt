@@ -1,0 +1,5 @@
+## Data / Experimental Setup
+- Uses the Tennessee Eastman (TE) process dataset with 21 fault types (52 variables each). Meta-training uses 16 faults, meta-testing uses 5 unseen faults.
+- Five experimental groups (A-E) with different fault splits. For each group, experiments run with 5, 10, and 15 randomly selected samples per fault (5-shot, 10-shot, 15-shot), averaged over 5 runs.
+- Baselines: KNN (k=3), SVM (default scikit-learn), and a prototype network.
+- **Key Quantitative Results**: The proposed method achieves average accuracies of 73.9% (5-shot), 81.41% (10-shot), and 84.7% (15-shot) across groups, with a mean of 80%. This outperforms KNN (68.63% mean), SVM (62.44% mean), and the prototype network baseline (77.26% mean).

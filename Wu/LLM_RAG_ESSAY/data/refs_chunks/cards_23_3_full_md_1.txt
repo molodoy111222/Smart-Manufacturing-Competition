@@ -1,0 +1,2 @@
+## Problem
+Fault diagnosis for integrated transmission devices in mechanical equipment is critical to prevent downtime, affect production efficiency, and affect the equipment's service life. Traditional methods require accurate models and rich domain knowledge, struggling in complex environments. The paper aims to apply deep transfer learning to improve detection accuracy and reduce data labeling costs.

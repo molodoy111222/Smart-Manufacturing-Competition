@@ -1,0 +1,4 @@
+## Key Contributions
+- Formulates and addresses the cross-category fault diagnosis problem where source and target components have disjoint fault categories.
+- Designs a Siamese network with a tailored loss function using adjustable distance margins to improve few-shot learning performance.
+- Demonstrates the method's effectiveness on public and lab-built datasets, showing it outperforms standard deep learning and transfer learning baselines in few-shot scenarios.

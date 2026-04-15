@@ -1,0 +1,4 @@
+## Read Coverage
+- mode: full_body
+- sections_seen: Title and Abstract, A. Fault Diagnosis, B. Controllable Pitch Propeller Structure, C. Experimental Platform, II. DIAGNOSIS METHOD, A. Contributions, A. Mechanical Model and Simulation, B. Platform Dataset, C. Network and Loss, IV. EXPERIMENTS, V. LIMITATIONS AND PROSPECTS
+- evidence_quality: High for method, datasets, and quantitative results. Evidence for venue and year is incomplete (not found in body). Quantitative results are explicitly reported.

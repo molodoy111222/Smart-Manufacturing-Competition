@@ -1,0 +1,2 @@
+## Method
+The proposed method converts raw vibration signals into 2D images using a Mel spectrogram (sr=6000, hop_length=64, n_mels=33, n_FFT=2048). The images are enhanced via histogram equalization and gamma correction (V_out = (V_in/255)^γ * 255). A data augmentation method generates 37 augmented samples per original by applying gamma correction with γ values from 1.1 to 2.9. This preprocessed data is used to train a Siamese neural network for few-shot learning. The network uses SELU activations, dropout, L2 regularization (λ=0.05), and is optimized with RMSprop.

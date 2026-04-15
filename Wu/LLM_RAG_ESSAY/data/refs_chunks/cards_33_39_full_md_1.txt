@@ -1,0 +1,2 @@
+## Problem
+Existing domain adaptation methods for cross-domain fault diagnosis align only single-scale representations, ignoring multi-scale information, which limits generalization across varying operating conditions (e.g., different speeds). Standard metrics like maximum mean discrepancy (MMD) only align marginal probability distributions, neglecting conditional differences.

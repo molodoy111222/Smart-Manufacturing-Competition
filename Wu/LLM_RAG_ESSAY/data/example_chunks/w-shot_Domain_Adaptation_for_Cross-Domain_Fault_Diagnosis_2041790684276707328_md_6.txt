@@ -1,0 +1,12 @@
+m_ {a \in A (i)} e ^ {z _ {i} ^ {a}}} \tag {2}
+$$
+
+where $P(i) \equiv p \in A_{\text{aug}}(i) : y_p = y_i, A_{\text{aug}}(i) \equiv B_{\text{aug}} \setminus i$ in which $y$ is the label of the sample and $|P(i)|$ is the cardinality.
+
+$$
+l _ {i} ^ {a u g} = - \frac {1}{\left| P _ {a u g} (i) \right|} \sum_ {p a \in P _ {a u g} (i)} \log \frac {e ^ {z _ {i} ^ {p a}}}{\sum_ {p \in P (i)} e ^ {z _ {i} ^ {p}}} \tag {3}
+$$
+
+where $P_{aug}(i) \equiv pa \in P(i) \setminus i$ and $|P_{aug}(i)|$ is the cardinality.
+
+SCFSL outperformed direct supervised learning and self-supervised learning in the study [15], particularly when the number of few-shot data samples from the target domain were small. For the classification task, inference is done through similarity measurement and classical machine learning models in the original study. In our experiments, dot product based similarity measurement is utilized in which similarity of a test sample is calculated with learned representations form training data and prediction is based on the highest similarity label.

@@ -1,0 +1,2 @@
+## Limitations
+The study excludes one fault type (outer race bearing fault) due to data availability issues, which may limit the completeness of the fault diagnosis evaluation. The specific contrastive learning framework (SCFSL) is noted as being designed for high-frequency data, which may not generalize to all sensor types without modification.

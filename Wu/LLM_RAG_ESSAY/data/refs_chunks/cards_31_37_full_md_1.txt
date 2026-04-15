@@ -1,0 +1,2 @@
+## Problem
+Data-driven fault diagnosis methods (e.g., CNNs) require massive labeled data, but performance degrades with small samples. On-site high-voltage circuit breakers (HVCBs) have low failure rates and switching frequencies, making massive fault data collection difficult. Existing transfer learning methods for this problem either focus only on global domain alignment (neglecting inter-category relationships) or only on local alignment (ignoring classification boundaries), leading to imperfect domain matching.

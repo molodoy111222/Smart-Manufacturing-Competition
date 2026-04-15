@@ -1,0 +1,6 @@
+## Data / Experimental Setup
+- **Dataset**: Mechanical-bearing dataset from University of Paderborn. Three health conditions: Normal (N), Inner Ring Fault (IRF), Outer Ring Fault (ORF).
+- **Setup**: Three datasets (A, B, C) with different load torques and radial forces. Each has 300 samples (100 per condition), each sample with 2560 timing points sampled at 64000 Hz.
+- **Tasks**: Six unsupervised domain adaptation tasks (e.g., A→B, B→C).
+- **Baselines**: Compared against JDA, GFK, TJM.
+- **Key Quantitative Result**: The proposed MRAN achieved an average accuracy of **98.49%** across all six tasks, significantly outperforming baselines (JDA: 63.39%, GFK: 70.33%, TJM: 70.22%). The highest task accuracy was 100.00% (C→A).

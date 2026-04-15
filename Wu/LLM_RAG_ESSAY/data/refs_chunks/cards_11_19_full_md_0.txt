@@ -1,0 +1,4 @@
+## Read Coverage
+- mode: chunked_body
+- sections_seen: Introduction, A. Formulation of Domain Adaptation, B. Overall Architecture of the Proposed DRDAN, C. Feature Fusion Module, D. Dynamic Domain Adaptation, E. Optimization of DRDAN, Dataset, Conclusion
+- evidence_quality: Good coverage of method, architecture, and experimental results. Quantitative results are specific.

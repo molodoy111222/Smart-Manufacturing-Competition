@@ -1,0 +1,5 @@
+## Useful Ideas For Our Project
+- **Siamese Network with Pairwise Input:** Relevant. This is a concrete few-shot learning method for fault diagnosis that directly addresses data scarcity, a core challenge in our domain (industrial/mechanical systems).
+- **Residual Blocks for Feature Representation:** Partially relevant. The use of residual blocks to prevent degradation and improve feature learning is a useful architectural insight for building robust deep learning models in condition monitoring.
+- **Noise Robustness Evaluation:** Relevant. Simulating noisy environments (e.g., with Gaussian white noise) and testing model robustness is a critical validation step for real-world industrial sensor data, aligning with our interest in practical deployment.
+- **Contrastive Loss for Relationship Learning:** Weakly relevant. While the specific loss function is tied to the Siamese architecture, the concept of using loss functions that leverage relationships between samples (like pairs) is a useful idea for few-shot or data-efficient learning paradigms we might explore.

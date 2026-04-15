@@ -1,0 +1,9 @@
+## Data / Experimental Setup
+- **Meta-training Datasets**: UCR Archive, ZeMA dataset, a centrifugal pump fault dataset.
+- **Target Dataset**: CPP experimental platform data. 5 conditions: 1 normal, 4 fault (reduced flow, two reduced pressure levels, electromagnetic valve stuck). ~51 records per condition. Each record is a ~2-minute time series from multiple sensors (pressure, flow, pitch, temperature).
+- **Experimental Setting**: N-shot classification. Randomly select n samples per class for training, rest for testing. Uses Reptile meta-learning method.
+- **Key Quantitative Results**:
+  - 1-shot accuracy: 73%
+  - 2-shot accuracy: ~78%
+  - 5-shot accuracy: ~100%
+  - Using meta-learning (2-shot) achieved test accuracy >80%, a significant improvement over conventional training.

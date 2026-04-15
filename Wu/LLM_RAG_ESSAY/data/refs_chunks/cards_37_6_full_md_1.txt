@@ -1,0 +1,2 @@
+## Problem
+In industrial rotating machinery, collecting sufficient and representative fault state data is difficult due to variable operating conditions, leading to scarce or imbalanced faulty samples. This creates a challenge for training reliable deep learning models for fault diagnosis under data distribution shifts between source and target domains.

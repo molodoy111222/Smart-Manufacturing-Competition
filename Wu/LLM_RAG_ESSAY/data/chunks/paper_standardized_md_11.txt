@@ -1,0 +1,17 @@
+#### 2.2.2 通信拓扑的形式化描述
+
+多USV系统间的通信关系可采用有向图 $\mathcal{G}(t) = (\mathcal{V}, \mathcal{E}(t), \mathcal{A}(t))$ 描述，其中 $\mathcal{V} = \{1, 2, \ldots, N\}$ 为节点集合，$\mathcal{E}(t) \subseteq \mathcal{V} \times \mathcal{V}$ 为时变边集合，$\mathcal{A}(t) = [a_{ij}(t)] \in \mathbb{R}^{N \times N}$ 为时变邻接矩阵。定义如下关系：
+
+$$
+a_{ij}(t) > 0 \Leftrightarrow (j, i) \in \mathcal{E}(t)
+$$
+
+这表示智能体 $i$ 在时刻 $t$ 能够接收来自智能体 $j$ 的信息。
+
+对于包含 $M$ 个虚拟领导者的包围控制场景，将节点集合划分为领导节点集 $\mathcal{V}_L = \{1, 2, \ldots, M\}$ 与跟随节点集 $\mathcal{V}_F = \{M+1, \ldots, N\}$。定义跟随节点 $i \in \mathcal{V}_F$ 的编队误差为：
+
+$$
+e_{f,i}(t) = \bar{\eta}_i(t) - \sum_{f=M+1}^{N} a_f \bar{\eta}_f(\psi_f)
+$$
+
+其中 $\bar{\eta}_i$ 表示第 $i$ 个跟随者的实际状态，$a_f \geq 0$ 为编队系数且满足 $\sum_{f=M+1}^{N} a_f = 1$。

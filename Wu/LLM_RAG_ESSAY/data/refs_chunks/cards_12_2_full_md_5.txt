@@ -1,0 +1,4 @@
+## Useful Ideas For Our Project
+- **Relevant**: The clear taxonomy of FSL methods (fine-tuning, augmentation, metric, meta) provides a structured framework for evaluating which technical approach might be most suitable for our cross-domain fault diagnosis tasks.
+- **Partially Relevant**: The discussion on **zero-shot learning** for unseen faults is relevant if our project aims to diagnose novel fault types not present in the source domain. The cited method [23] using fault characteristic semantics for encoding is a concrete idea.
+- **Weakly Relevant**: The emphasis on **compound faults** (multiple concurrent faults) is highly specific. Its relevance depends on whether our target systems (power/mechanical) are primarily concerned with single or compound faults.

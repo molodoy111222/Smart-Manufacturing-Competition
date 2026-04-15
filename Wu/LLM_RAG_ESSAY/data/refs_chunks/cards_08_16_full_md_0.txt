@@ -1,0 +1,4 @@
+## Read Coverage
+- mode: chunked_body
+- sections_seen: Abstract, Introduction, A. Deep Residual Shrinkage Network, B. Maximum Mean Discrepancy, C. Local Maximum Mean Discrepancy, Method, C. Fault Diagnosis Process, Dataset, Experiments, Conclusion
+- evidence_quality: Good. Summaries contain specific method details, dataset descriptions, and quantitative results from experiments.

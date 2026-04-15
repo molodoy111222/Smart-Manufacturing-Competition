@@ -1,0 +1,4 @@
+## Useful Ideas For Our Project
+- **Relevant**: The core transfer learning protocol (pre-train on available source data, replace classifier, fine-tune on small target data) is directly applicable to fault diagnosis in power/mechanical systems where labeled fault data for new conditions is limited.
+- **Partially Relevant**: The specific 1D CNN architecture for vibration signal processing is a useful reference, but may need adaptation for different sensor modalities or system dynamics in our domain.
+- **Weakly Relevant**: The finding that transfer from multiple, diverse source conditions (ABC) works best reinforces the idea of aggregating data from various operational states, which is a strategy we can explore.

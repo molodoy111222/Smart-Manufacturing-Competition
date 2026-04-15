@@ -1,0 +1,2 @@
+## Limitations
+The paper does not explicitly discuss limitations in the provided summaries. Potential limitations inferred from the method include reliance on pseudo-labels for the target domain, which may propagate errors, and evaluation being limited to bearing datasets, leaving generalizability to other industrial systems (like power systems) unverified.

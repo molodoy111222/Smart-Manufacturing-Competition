@@ -1,0 +1,73 @@
+\section{多无人艇系统模型与任务描述}
+本章旨在为全文的控制器设计与性能分析奠定数学模型基础。内容依次为：系统总体描述与基本假设、单艇动力学模型、通信拓扑与编队任务定义，以及控制目标与性能指标的形式化。
+
+\subsection{系统总体描述与基本假设}
+考虑一个由 $N$ 艘无人水面艇（USV）组成的多智能体系统，其集合记为 $\mathcal{V} = \{1, 2, \ldots, N\}$。系统采用分布式控制架构。为构建编队控制框架，采用领导者-跟随者结构，将智能体集合划分为领导者集合 $\mathcal{V}_L$ 与跟随者集合 $\mathcal{V}_F$，满足 $\mathcal{V} = \mathcal{V}_L \cup \mathcal{V}_F$ 且 $\mathcal{V}_L \cap \mathcal{V}_F = \emptyset$。领导者的运动独立于跟随者，其轨迹为已知的时变信号；跟随者的控制目标则是基于与邻居的信息交互，形成并保持期望的几何构型。
+
+为支撑后续的建模与分析，提出以下基本假设：
+\begin{enumerate}
+    \item \textbf{通信拓扑连通性假设}：描述智能体间信息交互的时变有向图 $\mathcal{G}(t)$ 在任意时刻 $t$，对于所有跟随者而言，均包含一条从至少一个领导者出发的有向路径。
+    \item \textbf{集总扰动有界性假设}：作用于每艘USV的集总扰动 $\delta_i(t)$ 及其一阶导数 $\dot{\delta}_i(t)$ 均有界，即存在正常数 $\bar{\delta}_i$ 和 $\bar{\delta}_{id}$，使得 $\|\delta_i(t)\| \leq \bar{\delta}_i$ 和 $\|\dot{\delta}_i(t)\| \leq \bar{\delta}_{id}$ 对所有 $t \geq 0$ 成立。
+    \item \textbf{执行器饱和界限已知假设}：每艘USV的执行器输出存在物理饱和限制，其控制输入 $\tau_i$ 需满足 $\|\tau_i\| \leq \tau_{i,\max}$，其中饱和界限 $\tau_{i,\max} > 0$ 为已知常数。
+\end{enumerate}
+
+\subsection{单无人艇动力学模型}
+定义第 $i$ 艘USV在惯性坐标系下的位姿向量为 $\eta_i = [x_i, y_i, \psi_i]^\top \in \mathbb{R}^3$，其中 $(x_i, y_i)$ 为水平面位置坐标，$\psi_i$ 为艏向角。定义其在体坐标系下的速度向量为 $\nu_i = [u_i, v_i, r_i]^\top \in \mathbb{R}^3$，分别对应纵荡速度、横荡速度和艏摇角速度。控制输入向量记为 $\tau_i \in \mathbb{R}^3$。
+
+基于三自由度（3-DOF）建模方法，第 $i$ 艘USV的运动学与动力学方程为：
+\begin{equation}
+    \dot{\eta}_i = R(\psi_i) \nu_i,
+    \label{eq:kinematics}
+\end{equation}
+\begin{equation}
+    M_i \dot{\nu}_i = -C_i(\nu_i) \nu_i - D_i(\nu_i) \nu_i + \tau_i + \delta_i.
+    \label{eq:dynamics}
+\end{equation}
+在运动学方程 \eqref{eq:kinematics} 中，$R(\psi_i) \in \mathbb{R}^{3 \times 3}$ 为从体坐标系到惯性坐标系的旋转矩阵：
+\begin{equation}
+    R(\psi_i) = \begin{bmatrix}
+        \cos(\psi_i) & -\sin(\psi_i) & 0 \\
+        \sin(\psi_i) & \cos(\psi_i)  & 0 \\
+        0 & 0 & 1
+    \end{bmatrix},
+\end{equation}
+满足 $R^{-1}(\psi_i) = R^\top(\psi_i)$。在动力学方程 \eqref{eq:dynamics} 中，$M_i = M_i^\top > 0$ 为包含附加质量的惯性矩阵，$C_i(\nu_i) = -C_i^\top(\nu_i)$ 为科里奥利与向心力矩阵，$D_i(\nu_i) > 0$ 为水动力阻尼矩阵。$\delta_i \in \mathbb{R}^3$ 为集总扰动项。
+
+执行器饱和约束表述为：
+\begin{equation}
+    \tau_i = \operatorname{sat}(\tau_{ic}) = \begin{cases}
+        \tau_{ic}, & \|\tau_{ic}\| \leq \tau_{i,\max} \\
+        \tau_{i,\max} \cdot \frac{\tau_{ic}}{\|\tau_{ic}\|}, & \|\tau_{ic}\| > \tau_{i,\max}
+    \end{cases},
+    \label{eq:actuator_saturation}
+\end{equation}
+其中 $\tau_{ic}$ 为控制器计算出的理想控制指令。饱和导致的控制偏差定义为 $\Delta\tau_i = \tau_i - \tau_{ic}$。
+
+\subsection{通信拓扑与编队任务定义}
+多USV间的信息交互关系用时变有向图 $\mathcal{G}(t) = (\mathcal{V}, \mathcal{E}(t), \mathcal{A}(t))$ 描述。其中，$\mathcal{E}(t) \subseteq \mathcal{V} \times \mathcal{V}$ 为边集，$(j, i) \in \mathcal{E}(t)$ 表示在时刻 $t$ 智能体 $i$ 能接收来自智能体 $j$ 的状态信息。$\mathcal{A}(t) = [a_{ij}(t)] \in \mathbb{R}^{N \times N}$ 为邻接矩阵，若 $(j, i) \in \mathcal{E}(t)$，则 $a_{ij}(t) > 0$，否则 $a_{ij}(t) = 0$。智能体 $i$ 的邻居集合记为 $\mathcal{N}_i(t) = \{j \in \mathcal{V} \mid (j, i) \in \mathcal{E}(t)\}$。
+
+在领导者-跟随者编队框架下，对于每个跟随者 $i \in \mathcal{V}_F$，定义其编队误差为：
+\begin{equation}
+    e_{f,i}(t) = \eta_i(t) - \sum_{j \in \mathcal{N}_i(t)} w_{ij} \eta_j(t),
+    \label{eq:formation_error}
+\end{equation}
+其中 $w_{ij} > 0$ 为给定的编队权重系数，满足 $\sum_{j \in \mathcal{N}_i(t)} w_{ij} = 1$。
+
+考虑到通信时滞，假设智能体 $i$ 接收到的来自邻居 $j$ 的状态信息存在时变时滞 $\tau_{ij}(t)$，且 $0 \leq \tau_{ij}(t) \leq \bar{\tau}$。此时，含时滞的编队误差定义为：
+\begin{equation}
+    e_{f,i}^d(t) = \eta_i(t) - \sum_{j \in \mathcal{N}_i(t)} w_{ij} \eta_j(t - \tau_{ij}(t)).
+    \label{eq:formation_error_delay}
+\end{equation}
+
+\subsection{控制目标与性能指标形式化}
+综合前文建立的系统模型与约束，将研究主线具体化为以下可验证的控制目标。
+
+\textbf{目标1（固定时间编队收敛）}：设计分布式控制律 $\tau_{ic}$，使得在理想通信（无时滞）条件下，编队误差系统是固定时间稳定的。即，存在一个与初始状态 $e_{f,i}(0)$ 及系统规模 $N$ 均无关的常数 $T_{\max} > 0$，使得对于所有 $i \in \mathcal{V}_F$，有 $\lim_{t \to T_i} e_{f,i}(t) = 0$ 且 $T_i \leq T_{\max}$。
+
+\textbf{目标2（鲁棒性）}：
+\begin{enumerate}
+    \item 设计扰动观测器 $\hat{\delta}_i$，使其估计误差 $\tilde{\delta}_i = \delta_i - \hat{\delta}_i$ 在固定时间内收敛至原点的一个小邻域内，即 $\|\tilde{\delta}_i(t)\| \leq \epsilon_\delta, \forall t \geq T_\delta$。
+    \item 在控制律设计中系统性地考虑通信时滞 $\tau_{ij}(t)$ 与拓扑切换 $\mathcal{G}(t)$ 的影响，保证在此类通信约束下闭环系统信号有界 [5]。
+\end{enumerate}
+
+\textbf{目标3（多约束联合处理）}：在控制输入严格满足饱和约束 $\|\tau_i\| \leq \tau_{i,\max}$ 的前提下，通过引入合适的补偿机制，协同处理由饱和引起的控制偏差 $\Delta\tau_i$，从而在保证闭环系统所有信号有界的基础上，有效实现前述的固定时间编队收敛与扰动抑制目标 [6]。

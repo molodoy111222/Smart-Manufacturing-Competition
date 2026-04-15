@@ -1,0 +1,2 @@
+## Limitations
+The study is focused on healthcare sensor data (Autism, neurotypical populations). The method's effectiveness on highly dynamic, mechanical fault data with different noise characteristics and failure modes is untested. The paper does not address domain adaptation or transfer across different operational conditions, which is central to our project's cross-domain focus.

@@ -1,0 +1,13 @@
+# A. Data Description
+
+Two motor fault diagnosis datasets are analysed in this study. First dataset is from Paderborn University (PU) [19] and it comprises of 32 kinds of bearings. There are three classes in the dataset: normal, outer ring bearing damage and inner ring bearing damage. It contains 2 current sensors and a single vibration sensor. The sampling frequency of all sensors is $64\mathrm{kHz}$ . The data were collected under four different operating conditions and the corresponding four domains are defined in Table II.
+
+The second dataset is from Korea Advanced Institute of Science and Technology (KAIST) [20]. Originally there are four kinds of fault categories: inner race bearing, outer race bearing, shaft misalignment and unbalanced rotor, and a normal category. In this study, outer race bearing fault was excluded as it did not have the same amount of sensor data as other categories. The dataset contains 3 current sensors and 4 vibration sensors where each sensor has a sampling frequency of $25.6\mathrm{kHz}$ . The data were collected under a constant rotating speed with varying load conditions and the domains are listed in Table III.
+
+TABLE II OPERATING CONDITIONS OF PU DATASET
+
+<table><tr><td>Domain</td><td>Rotating speed (rpm)</td><td>Load torque (Nm)</td><td>Radial force (N)</td><td>Data size</td></tr><tr><td>A</td><td>1500</td><td>0.7</td><td>1000</td><td>40960</td></tr><tr><td>B</td><td>900</td><td>0.7</td><td>1000</td><td>40960</td></tr><tr><td>C</td><td>1500</td><td>0.1</td><td>1000</td><td>40960</td></tr><tr><td>D</td><td>1500</td><td>0.7</td><td>400</td><td>40960</td></tr></table>
+
+TABLE III OPERATING CONDITIONS OF KAIST DATASET
+
+<table><tr><td>Domain</td><td>Rotating speed (rpm)</td><td>Load torque (Nm)</td><td>Data size</td></tr><tr><td>0</td><td>3100</td><td>0</td><td>7200</td></tr><tr><td>1</td><td>3100</td><td>2</td><td>6300</td></tr><tr><td>2</td><td>3100</td><td>4</td><td>6300</td></tr></table>

@@ -1,0 +1,4 @@
+## Useful Ideas For Our Project
+- **Few-shot learning via Siamese networks for data-scarce fault diagnosis:** Highly relevant. Our context involves industrial systems where fault data is limited. This paper provides a concrete architecture and training strategy (sample pairs, specific CNN design) that can be adapted for similar mechanical or power system components.
+- **Signal-to-image conversion for 1D time-series data:** Partially relevant. The method of reshaping a 1D signal into a 2D image (32x64) is a simple preprocessing technique that could be tested on our sensor data, though its general effectiveness compared to other feature extraction methods needs validation.
+- **Evaluation under different noise levels:** Relevant. Industrial environments are noisy. The paper's methodology for testing robustness by adding white Gaussian noise at specific SNRs is a useful experimental practice to adopt for assessing our own models' real-world viability.

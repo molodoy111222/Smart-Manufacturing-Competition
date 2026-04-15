@@ -1,0 +1,5 @@
+## Useful Ideas For Our Project
+* **End-to-end raw signal processing**: Highly relevant. Eliminates the need for manual feature engineering, which aligns with our interest in deep learning for fault diagnosis in power/mechanical systems.
+* **Unsupervised domain adaptation framework**: Highly relevant. Directly addresses the core problem of cross-domain fault diagnosis with unlabeled target data, a key task in our context.
+* **Use of gradient reversal layer for feature alignment**: Partially relevant. This is a specific technique for domain adversarial training that could be incorporated into our model architectures for domain adaptation.
+* **Evaluation on multiple public bearing datasets**: Weakly relevant. While the specific datasets are for bearings, the methodology of testing on multiple transfer tasks (different loads, speeds) is a good practice we can adopt.

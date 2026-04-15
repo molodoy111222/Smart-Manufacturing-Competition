@@ -1,0 +1,2 @@
+## Limitations
+The proposed few-shot learning method, while effective with very small samples, is outperformed by a standard 2D CNN when a larger amount of training data (600 samples) is available. This suggests the approach is primarily beneficial in the severely data-scarce regime. The study is also limited to one bearing dataset (CWRU).

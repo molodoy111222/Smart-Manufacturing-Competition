@@ -1,0 +1,2 @@
+## Method
+An end-to-end deep transfer learning method using a 1D convolutional neural network (CNN). The CNN has three convolutional layers (32, 64, 32 filters with lengths 8, 5, 3; ReLU activation; "same" padding) followed by max pooling (first two layers) and global average pooling. The model is first pre-trained on source domain data. For transfer, the final softmax classifier is replaced with a new one, and the entire network is fine-tuned on a small amount of labeled target domain data.

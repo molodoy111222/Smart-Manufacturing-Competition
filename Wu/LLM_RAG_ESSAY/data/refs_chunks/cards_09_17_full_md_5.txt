@@ -1,0 +1,4 @@
+## Useful Ideas For Our Project
+- **Relevance: Highly Relevant.** The direct benchmarking of sensor modalities (vibration vs. current) for cross-domain fault diagnosis in rotating machinery aligns perfectly with our domain of power systems and mechanical systems.
+- **Relevance: Highly Relevant.** The application of a contrastive learning-based few-shot domain adaptation framework (SCFSL) for high-frequency time-series data provides a concrete method for addressing limited target fault data, which is a core challenge in our project context.
+- **Relevance: Highly Relevant.** The finding that sensor fusion can outperform individual modalities after domain adaptation is a useful insight for designing robust multi-sensor monitoring systems in industrial processes.

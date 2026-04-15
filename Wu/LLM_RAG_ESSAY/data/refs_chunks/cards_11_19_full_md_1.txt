@@ -1,0 +1,2 @@
+## Problem
+Traditional supervised fault diagnosis methods struggle when data distributions change due to varying industrial operational environments (e.g., different load conditions). This creates a domain shift between labeled source domain data (e.g., from specific lab conditions) and unlabeled target domain data (e.g., from actual operation), degrading model performance.

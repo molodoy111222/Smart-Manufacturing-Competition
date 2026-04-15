@@ -1,0 +1,4 @@
+## Useful Ideas For Our Project
+- **Weighted adversarial training for open set recognition**: Partially relevant. Our project context (power/industrial systems) likely involves fault scenarios with unseen classes. This method's explicit mechanism for separating unknown classes via a weighting module is a directly applicable idea for cross-domain fault diagnosis.
+- **Using a similarity-based weighting module**: Partially relevant. The concept of dynamically weighting samples based on domain similarity could be adapted for few-shot or data-scarce scenarios in our domain to focus learning on more transferable examples.
+- **Validation on noise-affected industrial pump data**: Weakly relevant. While demonstrating anti-noise performance is good, the more critical limitation noted (performance drop across different equipment) is a larger concern for our likely multi-system context.

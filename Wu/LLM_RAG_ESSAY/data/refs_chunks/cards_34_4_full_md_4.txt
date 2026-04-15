@@ -1,0 +1,5 @@
+## Data / Experimental Setup
+- **Dataset:** Low-speed dynamic balance bearing test platform. Sampling frequency 51200 Hz. 10 health states: normal, outer ring fault, inner ring fault, rolling element fault, each with fault sizes of 1mm, 2mm, 3mm. Data collected under 3 speed conditions: 1500 rpm, 1500-2500 rpm, 2500 rpm.
+- **Preprocessing:** 1D vibration signals randomly sampled to 51200x1 slices, transformed via STFT to 128x128 time-frequency images.
+- **Setup:** Source domain uses 30 comparative bearing datasets. Target domain uses 15 types for training (10-shot samples per type) and 15 for testing. Batch size=64, learning rate=0.001, Epoch=200.
+- **Key Quantitative Results:** Reported diagnosis accuracy vs. DANN and DSAN: For 3 fault categories: 97.85% (vs. 68.32%, 82.73%). For 10 categories: 94.95% (vs. 50.38%, 62.82%). For 15 categories: 91.57% (vs. 45.63%, 54.47%).

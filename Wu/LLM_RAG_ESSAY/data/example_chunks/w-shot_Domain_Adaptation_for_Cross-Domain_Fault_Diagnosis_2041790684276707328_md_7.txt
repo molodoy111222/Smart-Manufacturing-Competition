@@ -1,0 +1,5 @@
+# B. Sensor Fusion
+
+Sensor fusion involves combining the information from multiple sensor modalities and it has been shown to improve the performance of fault diagnosis deep learning models specifically for same-domain scenarios [10], [11], [12]. It is mainly achieved by combining sensor data before being processed by the model, by combining features extracted from various sensor data or by combining the decisions made based on individual sensors [10]. Among these approaches, feature-level fusion has been the most prevalent [1]. For 1D CNN in particular, feeding the processed data from multiple sensors as multiple input channels of the model has been
+
+a strong benchmark method for sensor fusion [16] and the same approach has been implemented in our study as well.

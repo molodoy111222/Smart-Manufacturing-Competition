@@ -1,0 +1,4 @@
+## Key Contributions
+* A universal transfer learning model for bearing fault diagnosis that works across different facilities, loads, rotational speeds, and data types (vibration, current).
+* An end-to-end approach that processes raw signals directly, eliminating manual feature extraction.
+* Demonstrated effectiveness on three public bearing datasets under various cross-domain transfer tasks.

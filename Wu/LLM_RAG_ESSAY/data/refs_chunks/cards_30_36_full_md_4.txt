@@ -1,0 +1,5 @@
+## Data / Experimental Setup
+- **Dataset**: CWRU rolling element bearing dataset. Ten health conditions: normal, inner race fault (3 severities), ball fault (3 severities), outer race fault (3 severities). Each sample is 1024 data points; each condition has 200 samples.
+- **Tasks**: Four partial CFD tasks (T1-T4) constructed with different working loads (0, 1, 2, 3 hp) as domains and different subsets of fault categories.
+- **Model Details**: Feature extractor with three 1D conv-pool blocks, classifier (480→128→10), domain discriminator (480→128→1). Trained with Adam, 50 epochs.
+- **Key Quantitative Results**: PATLN achieved average accuracy of 95.19% across four tasks, outperforming DDC (78.72%), DCORAL (81.00%), and DANN (85.01%). On task T4, PATLN accuracy was 99.88%, misclassifying only one sample.

@@ -1,0 +1,4 @@
+## Read Coverage
+- mode: full_body
+- sections_seen: Abstract, Introduction, II. LOCAL DOMAIN ADAPTATION NETWORK, A. Feature Generator, B. Subdomain Adaptation, C. Fault Diagnosis, Experiments, B. Parameter Setup, Conclusion
+- evidence_quality: Complete for method, experimental setup, and results. The venue and year are missing from the provided body text.

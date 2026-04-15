@@ -1,0 +1,4 @@
+## Limitations
+- Performance degrades when the number of fault categories in the training (source) data is less than in the testing (target) data, especially with insufficient training samples.
+- The model struggles to distinguish fault categories with very similar data distributions (e.g., faults with different diameters but similar amplitude ranges in the CWRU dataset).
+- The loss function becomes ineffective at extreme values of m_r (0 or 1), leading to unstable performance and lower accuracy.

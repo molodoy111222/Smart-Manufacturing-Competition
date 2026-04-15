@@ -1,0 +1,13 @@
+75</td></tr></table>
+
+TABLE IX SCFSL RESULTS FOR PU DATASET
+
+<table><tr><td>Scenario</td><td>Current</td><td>Vibration</td><td>Sensor Fusion</td></tr><tr><td>A→B</td><td>0.37</td><td>0.64</td><td>0.69</td></tr><tr><td>B→C</td><td>0.49</td><td>0.63</td><td>0.68</td></tr><tr><td>B→D</td><td>0.40</td><td>0.62</td><td>0.61</td></tr><tr><td>C→A</td><td>0.54</td><td>0.73</td><td>0.73</td></tr><tr><td>C→D</td><td>0.44</td><td>0.72</td><td>0.65</td></tr><tr><td>D→A</td><td>0.55</td><td>0.69</td><td>0.73</td></tr><tr><td>D→B</td><td>0.39</td><td>0.68</td><td>0.70</td></tr><tr><td>Average</td><td>0.46</td><td>0.67</td><td>0.68</td></tr></table>
+
+TABLEX FINE-TUNING RESULTS FOR KAIST DATASET
+
+<table><tr><td>Scenario</td><td>Current</td><td>Vibration</td><td>Sensor Fusion</td></tr><tr><td>0→1</td><td>0.38</td><td>0.75</td><td>0.70</td></tr><tr><td>0→2</td><td>0.43</td><td>0.82</td><td>0.80</td></tr><tr><td>1→0</td><td>0.36</td><td>0.78</td><td>0.76</td></tr><tr><td>1→2</td><td>0.40</td><td>0.73</td><td>0.84</td></tr><tr><td>2→0</td><td>0.28</td><td>0.84</td><td>0.84</td></tr><tr><td>2→1</td><td>0.41</td><td>0.70</td><td>0.68</td></tr><tr><td>Average</td><td>0.38</td><td>0.77</td><td>0.77</td></tr></table>
+
+TABLE XI SCFSL RESULTS FOR KAIST DATASET
+
+<table><tr><td>Scenario</td><td>Current</td><td>Vibration</td><td>Sensor Fusion</td></tr><tr><td>0→1</td><td>0.48</td><td>0.76</td><td>0.78</td></tr><tr><td>0→2</td><td>0.48</td><td>0.96</td><td>0.98</td></tr><tr><td>1→0</td><td>0.49</td><td>0.90</td><td>0.91</td></tr><tr><td>1→2</td><td>0.51</td><td>0.97</td><td>0.97</td></tr><tr><td>2→0</td><td>0.39</td><td>0.94</td><td>0.95</td></tr><tr><td>2→1</td><td>0.49</td><td>0.73</td><td>0.76</td></tr><tr><td>Average</td><td>0.48</td><td>0.88</td><td>0.89</td></tr></table>

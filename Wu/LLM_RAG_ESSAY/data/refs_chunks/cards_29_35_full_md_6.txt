@@ -1,0 +1,2 @@
+## Limitations
+The authors note they did not perform an exhaustive hyperparameter search for GoogLeNet, leaving potential accuracy improvements unexplored. They also identify a need to optimize training time to improve fault diagnosis speed while maintaining high accuracy. The study is confined to one specific bearing dataset and fault types.

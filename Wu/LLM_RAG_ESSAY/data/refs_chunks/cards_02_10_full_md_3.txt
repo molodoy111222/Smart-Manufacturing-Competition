@@ -1,0 +1,6 @@
+## Data / Experimental Setup
+- Dataset: Case Western Reserve University (CWRU) 12k drive side sensor data from drive end bearing.
+- Data Splits: Half of each signal for training, half for testing. Training uses a sliding window of 2048 points with a step of 80. Testing uses a window of 2048 points with a step of 2048.
+- Created subsets (A, B, C) with 660 training and 25 test samples per fault condition under different loads, and a combined set (D) with 1980 training and 75 test samples per condition.
+- Experiments run 10 times; results reported as mean and standard deviation. Evaluated performance with varying training data sizes (60, 90, 600 total data) and noise levels (SNR from -4 dB to no noise).
+- **Key Quantitative Result**: The proposed method (MSHEGA) achieved 97.1% accuracy with only three training samples per fault class. At SNR = -4 dB, it was about 30% more accurate than the baseline method [15].

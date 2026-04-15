@@ -1,0 +1,180 @@
+\documentclass[a4paper,12pt]{article}
+\usepackage[UTF8]{ctex} % 中文支持
+% ===== 页面与排版 =====
+\usepackage{geometry}
+\geometry{left=2.54cm,right=2.54cm,top=2.54cm,bottom=2.54cm}
+\usepackage{setspace}
+\linespread{1.5}
+\usepackage{indentfirst}
+\setlength{\parindent}{2em}
+\setlength{\parskip}{0pt}
+
+% ===== 图片/表格 =====
+\usepackage{graphicx}
+\graphicspath{{figures/}{figure/}}
+\usepackage{float}
+\usepackage{tabularx}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{multirow}
+\usepackage{makecell}
+\usepackage{enumitem}
+\usepackage[table]{xcolor}
+\usepackage{colortbl}
+
+
+
+% ===== 数学/单位 =====
+\usepackage{amsmath,amssymb}
+\usepackage{amsthm}
+\usepackage{bm}
+\usepackage{siunitx}
+\newtheorem{theorem}{定理}
+
+% ===== 图表标题 =====
+\usepackage[font=small,labelfont=bf,labelsep=colon]{caption}
+\captionsetup[figure]{name=Figure}
+\captionsetup[table]{name=Table}
+\providecommand{\tightlist}{%
+  \setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+  
+% ===== 代码 =====
+\usepackage{xcolor}
+\usepackage{listings}
+
+% ===== 其他 =====
+\usepackage[normalem]{ulem}
+\usepackage[hidelinks]{hyperref}
+
+% ===== 字体（别再单独 load xeCJK）=====
+\usepackage{xeCJK}
+\setCJKmainfont[
+  AutoFakeBold = true
+]{SimSun}
+
+% ========= 章节编号深度：到 1.1.1 =========
+\setcounter{secnumdepth}{3}
+\setcounter{tocdepth}{3}
+
+% ===== 标题样式 =====
+\usepackage{titlesec}
+% section：1.1 自动编号；不缩进；字号与subsection相同
+\titleformat{\section}
+  {\heiti\zihao{4}\bfseries}
+  {\thesection}
+  {1em}
+  {}
+
+% subsection：1.1.1 自动编号；不缩进；与section同字号
+\titleformat{\subsection}
+  {\heiti\zihao{4}\bfseries}
+  {\thesubsection}
+  {1em}
+  {}
+
+\titlespacing*{\section}{0pt}{12pt}{6pt}
+\titlespacing*{\subsection}{0pt}{10pt}{4pt}
+% ===== 用于封面左侧竖排固定定位 =====
+\usepackage{eso-pic}
+
+
+
+
+
+% 自定义颜色
+\definecolor{codebg}{rgb}{0.95,0.95,0.95}
+\definecolor{codegray}{rgb}{0.5,0.5,0.5}
+\definecolor{keywords}{RGB}{0,0,180}
+\definecolor{comments}{RGB}{0,150,0}
+\definecolor{strings}{RGB}{180,0,0}
+\definecolor{torchvisiongreen}{RGB}{0,120,0}
+
+% 自定义样式
+\lstdefinelanguage{MyPython}{
+    language=Python,
+    keywordstyle=\color{keywords}\bfseries,        % 默认 Python 关键字（如 import）
+    commentstyle=\color{comments}\itshape,
+    stringstyle=\color{strings},
+    basicstyle=\ttfamily\small,
+    sensitive=true,
+    morekeywords=[1]{import,from,def,return,if,else,for,while,class,with,as,try,except,lambda},  % 主要关键字
+    emph={                                            % torchvision 类/函数（标为绿色）
+        torchvision, transforms,
+        Compose, RandomResizedCrop, RandomHorizontalFlip, RandomVerticalFlip,
+        RandomRotation, ColorJitter, RandomAffine,
+        RandomPerspective, RandomApply, GaussianBlur, ElasticTransform
+    },
+    emphstyle=\color{torchvisiongreen}
+}
+
+\lstdefinestyle{mypython}{
+    language=MyPython,
+    backgroundcolor=\color{codebg},
+    numberstyle=\tiny\color{codegray},
+    breaklines=true,
+    numbers=left,
+    numbersep=5pt,
+    tabsize=4,
+    showstringspaces=false,
+    frame=single,
+    rulecolor=\color{gray}
+}
+
+
+% 特别页眉
+\AddToShipoutPicture{%
+  \put(80,800){\includegraphics[height=1cm]{C://Users//ROG//Desktop//new//python_work//paperwork//工业大数据//figure//页眉.png}}  % 位置和大小
+}
+
+
+% 文档开始
+\begin{document}
+
+% 标题页
+\begin{titlepage}
+    % 图片插入
+    \centering
+    \vspace*{0.1mm}
+    \begin{figure}[H]
+        \centering
+        \begin{minipage}[c]{1.0\textwidth}
+        \centering
+        \includegraphics[width=0.85\textwidth]{C:/Users/ROG/Desktop/new/python_work/paperwork/selective_paper/tongji_logo.jpg}
+        \label{fig:sample-figure-a}
+        \end{minipage}
+        %\caption{下标图名}
+        \label{fig:sample-figure}
+     \end{figure}
+
+    \vspace{1.4cm}
+    \songti\zihao{1}\bf《人工智能》\\[8pt]
+    \songti\zihao{1}\bf 基于LLM的学术报告自动生成\\
+    \vspace{3cm}
+    \songti\zihao{3}\bf
+    \begin{tabular}{@{}rl@{}}
+        姓\hspace{2em}名： & \underline{汤泉} \\[10pt]
+        专业班级： & \underline{智能制造工程\hspace{9em}\,\,} \\[10pt]
+        所在院系： & \underline{机械工程与机器人学院\hspace{5em}\,\,} \\[10pt]
+        专业课程： & \underline{xxxx\hspace{11em}\,\,} \\[10pt]
+        指导教师： & \underline{xx\hspace{13em}\,\,} \\
+        
+    \end{tabular}
+    \vfill
+    \songti\zihao{-3}\bf 2026年1月10日\\
+\end{titlepage}
+
+% 目录
+\renewcommand{\contentsname}{目\,\,录}
+\tableofcontents
+\newpage
+
+% 报告题目
+
+\begin{center}
+    \songti\zihao{3}\bf{基于LLM的学术报告自动生成：任务拆解与实现逻辑}
+\end{center}
+
+$body$
+
+
+\end{document}

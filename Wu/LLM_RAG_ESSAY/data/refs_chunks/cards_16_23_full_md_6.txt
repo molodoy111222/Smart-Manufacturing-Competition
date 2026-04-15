@@ -1,0 +1,4 @@
+## Limitations
+- The method has higher computational complexity and longer prediction time (approximately double or more) compared to using DAT alone, due to the two feature extractors and classifiers.
+- The retraining strategy increases training time and may require many iterations (e.g., up to ten) for accuracy gains to plateau.
+- The paper identifies future needs: 1) Adaptation for more difficult scenarios like faults on different equipment (cross-machine). 2) Handling imbalanced data, as faulty samples are often scarce in practice.

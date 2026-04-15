@@ -1,0 +1,38 @@
+# Paper Note Card
+
+## Citation
+- title: Novel Preprocessing and Data Augmentation Method for Bearing Fault Diagnosis
+- source_file: 10/10/full.md
+- venue:
+- year:
+
+## Read Coverage
+- mode: chunked_body
+- sections_seen: Abstract, Introduction, Background, Dataset, Preprocessing, Data Augmentation, Method
+- evidence_quality: Good, includes specific method parameters, dataset splits, and quantitative results from multiple runs.
+
+## Problem
+Intelligent fault diagnosis for bearings faces challenges due to the scarcity of fault data (small number of fault samples), noisy vibration signals, and variable operating conditions of electric machines. Deep learning methods require large datasets, which are often unavailable for fault conditions.
+
+## Method
+The proposed method converts raw vibration signals into 2D images using a Mel spectrogram (sr=6000, hop_length=64, n_mels=33, n_FFT=2048). The images are enhanced via histogram equalization and gamma correction (V_out = (V_in/255)^γ * 255). A data augmentation method generates 37 augmented samples per original by applying gamma correction with γ values from 1.1 to 2.9. This preprocessed data is used to train a Siamese neural network for few-shot learning. The network uses SELU activations, dropout, L2 regularization (λ=0.05), and is optimized with RMSprop.
+
+## Key Contributions
+- A novel preprocessing pipeline combining Mel spectrogram, histogram equalization, and gamma correction to enhance vibration signal images.
+- A gamma correction-based data augmentation method to artificially expand small fault datasets.
+- Application and improvement of a Siamese network for few-shot bearing fault diagnosis, demonstrating robustness to noise and data scarcity.
+
+## Data / Experimental Setup
+- Dataset: Case Western Reserve University (CWRU) 12k drive side sensor data from drive end bearing.
+- Data Splits: Half of each signal for training, half for testing. Training uses a sliding window of 2048 points with a step of 80. Testing uses a window of 2048 points with a step of 2048.
+- Created subsets (A, B, C) with 660 training and 25 test samples per fault condition under different loads, and a combined set (D) with 1980 training and 75 test samples per condition.
+- Experiments run 10 times; results reported as mean and standard deviation. Evaluated performance with varying training data sizes (60, 90, 600 total data) and noise levels (SNR from -4 dB to no noise).
+- **Key Quantitative Result**: The proposed method (MSHEGA) achieved 97.1% accuracy with only three training samples per fault class. At SNR = -4 dB, it was about 30% more accurate than the baseline method [15].
+
+## Useful Ideas For Our Project
+- **Preprocessing Pipeline (Mel spectrogram + image enhancement)**: Relevant. Converting 1D sensor signals (vibration, current) to 2D representations like Mel spectrograms is a transferable technique for power/mechanical systems, and enhancement methods can improve feature clarity for noisy industrial data.
+- **Gamma Correction for Data Augmentation**: Partially relevant. It's a simple, parameterized augmentation technique that could be tested on other types of sensor-derived images or features to address data scarcity in fault diagnosis.
+- **Few-Shot Learning with a Siamese Network**: Relevant. The core challenge of scarce fault data is universal in industrial systems. This approach provides a blueprint for building models that require minimal fault examples, which is critical for real-world deployment.
+
+## Limitations
+Hyperparameters (e.g., γ=2.5, network architecture) were optimized via sequential trial-and-error, which does not guarantee a global optimum. The study is specific to the CWRU bearing dataset and a particular Siamese network architecture; generalizability to other fault types or systems requires further validation.

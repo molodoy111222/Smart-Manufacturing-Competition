@@ -1,0 +1,4 @@
+## Useful Ideas For Our Project
+- **Joint Distribution Alignment (LMMD+MMD)**: Highly relevant. Directly addresses cross-domain fault diagnosis for mechanical systems (bearings) under varying conditions, which is a core task in our context.
+- **Deep Residual Shrinkage Network (DRSN)**: Partially relevant. Its noise-filtering capability is useful for industrial sensor data, but its specific architecture may need adaptation for different system types (e.g., power systems).
+- **Use of Pseudo-Labels for Target Domain in LMMD**: Relevant. This is a practical technique for unsupervised domain adaptation when target labels are unavailable, applicable to our fault data generation and adaptation tasks.

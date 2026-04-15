@@ -1,0 +1,4 @@
+## Data / Experimental Setup
+- **Datasets**: Paderborn University Bearing Dataset (model 6203 bearings, 64 kHz sampling, four working conditions, five fault classes) and Jiangnan University Bearing Dataset (four health states, three speeds, 50 kHz sampling).
+- **Setup**: PyTorch, SGD optimizer (momentum 0.9, lr 0.001), batch size 64, 100 iterations. Transfer tasks between different working conditions (e.g., 0→1, 0→2).
+- **Key Quantitative Results**: On Paderborn dataset, LMMD+MMD achieved an average accuracy of 95.10% (vs. 94.57% for LMMD, 85.53% for MMD). On Jiangnan dataset, LMMD+MMD average accuracy was 93.66% (vs. 89.53% for LMMD, 90.70% for MMD).

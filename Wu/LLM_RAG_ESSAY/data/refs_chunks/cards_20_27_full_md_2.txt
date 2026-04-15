@@ -1,0 +1,2 @@
+## Method
+The method combines L1 regularization for transfer learning with an LSTM network for classification. It uses a three-stage process: 1) Pre-training an LSTM model on a mix of abundant source domain data (e.g., from 1HP load) and a small amount of target domain data (e.g., from 2HP load). 2) Applying L1 regularization to the loss function (\(J(w;X,y) = L(w;X,y) + \lambda \|w\|_1\)) to sparsify weights and enable parameter transfer. 3) Fine-tuning the model on the small target domain dataset.

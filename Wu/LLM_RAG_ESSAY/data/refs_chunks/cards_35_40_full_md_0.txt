@@ -1,0 +1,2 @@
+## Problem
+Cross-domain fault diagnosis under small-sample conditions is challenging. In real industrial settings, labeled data for specific working conditions is scarce, and distribution shifts between training (source) and test (target) data due to varying operational modes degrade model performance when using small samples directly or when naively combining data from different domains.

@@ -1,0 +1,4 @@
+## Data / Experimental Setup
+- Dataset: CWRU bearing dataset. DE accelerometer data at 12 kHz sampling frequency. Fault diameters: 0.007" and 0.021". Four health conditions: Healthy (H), Inner Race Fault (IF), Outer Race Fault (OF), Rolling Element Ball Fault (BF).
+- Setup: 600 segments per class, total 2400 samples. 70% for training, 30% for testing. Five independent trials. Model retrained for 100 epochs with SGD with momentum (learning rate 0.0001).
+- **Most important reported quantitative results**: The proposed method achieved an average classification accuracy of 99.2% ± 0.20 on balanced data. Under an imbalanced data scenario (50% healthy, 50% faults), it achieved 98.06% accuracy. It outperformed a KNN-based method (91.2%) and a 1D CNN with raw data (93.2%).

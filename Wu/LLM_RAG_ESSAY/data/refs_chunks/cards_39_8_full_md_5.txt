@@ -1,0 +1,2 @@
+## Limitations
+The method assumes stable operation at constant speed, neglecting speed fluctuations. It is designed specifically for periodic mechanical failures, extracting only the first five dominant frequency components. Noise is modeled as simple Gaussian, which may not capture real noise characteristics. The validation is limited to constant-speed conditions and lacks comparison with other state-of-the-art augmentation methods.
