@@ -70,20 +70,22 @@ def render_external_tool_notes(brief: ResearchBrief, settings: AgentSettings, pr
     lines.append("## Why These Files Exist")
     lines.append("")
     lines.append(
-        "The referenced downloader and MinerU scripts are useful, but they are currently standalone. "
-        "This project writes bridge files so you can adapt them without touching the original scripts."
+        "This project now writes a local literature retrieval runner for arXiv and Springer, "
+        "and keeps MinerU as the downstream PDF parsing bridge."
     )
     lines.append("")
-    lines.append("## Referenced Tools")
+    lines.append("## Retrieval Sources")
     lines.append("")
-    lines.append(f"- ieee_pipeline: `{settings.external_tools.ieee_pipeline}`")
-    lines.append(f"- config_ieee: `{settings.external_tools.ieee_config}`")
+    lines.append("- arXiv: direct API search + PDF download")
+    lines.append("- Springer: API-assisted search when `SPRINGER_API_KEY` is configured, otherwise HTML search fallback")
+    lines.append("")
+    lines.append("## Referenced External Parser")
+    lines.append("")
     lines.append(f"- mineru_convert: `{settings.external_tools.mineru_convert}`")
     lines.append("")
     lines.append("## Generated Bridge Files")
     lines.append("")
-    lines.append("- `02_search/runtime/ieee_runtime_config.py`")
-    lines.append("- `02_search/runtime/config_ieee.py`")
+    lines.append("- `02_search/runtime/run_literature_pipeline.py`")
     lines.append("- `02_search/runtime/run_ieee_pipeline.py`")
     lines.append("- `03_papers/runtime/mineru_job.yaml`")
     lines.append("- `03_papers/runtime/run_mineru_pipeline.py`")
@@ -94,12 +96,16 @@ def render_external_tool_notes(brief: ResearchBrief, settings: AgentSettings, pr
     lines.append(f"- metadata: `{project_dir / '03_papers' / 'metadata'}`")
     lines.append(f"- parsed markdown: `{project_dir / '03_papers' / 'parsed_markdown'}`")
     lines.append("")
-    lines.append("## Recommended Adaptation")
+    lines.append("## Environment")
     lines.append("")
-    lines.append("1. Use the generated IEEE runtime config as the term bucket reference.")
-    lines.append("2. Refactor or clone the downloader so it imports the runtime config instead of a fixed config file.")
-    lines.append("3. Run MinerU on the downloaded PDFs and place markdown into `parsed_markdown/`.")
-    lines.append("4. Convert parsed markdown into note cards inside `04_reading/cards/`.")
+    lines.append("- Optional: set `SPRINGER_API_KEY` for better Springer metadata coverage.")
+    lines.append("- Required for parsing: keep `external_tools.mineru_convert` valid if you still use MinerU.")
+    lines.append("")
+    lines.append("## Recommended Flow")
+    lines.append("")
+    lines.append("1. Run the local literature runner to retrieve PDFs from arXiv and Springer.")
+    lines.append("2. Run MinerU on the downloaded PDFs and place markdown into `parsed_markdown/`.")
+    lines.append("3. Convert parsed markdown into note cards inside `04_reading/cards/`.")
     lines.append("")
     lines.append("## Current Project")
     lines.append("")
@@ -107,6 +113,34 @@ def render_external_tool_notes(brief: ResearchBrief, settings: AgentSettings, pr
     lines.append(f"- domain: {brief.domain}")
     lines.append("")
     return "\n".join(lines)
+
+
+def render_literature_runner(project_dir: Path) -> str:
+    src_root = str(project_dir.parents[1] / "src").replace("\\", "\\\\")
+    return f"""import os
+import sys
+from pathlib import Path
+
+os.environ["PYTHONIOENCODING"] = "utf-8"
+os.environ.setdefault("PYTHONUTF8", "1")
+
+SRC_ROOT = Path(r"{src_root}")
+if str(SRC_ROOT) not in sys.path:
+    sys.path.insert(0, str(SRC_ROOT))
+
+from hr_research.integrations.literature_sources import run_project_literature_pipeline
+
+
+def _progress(message: str) -> None:
+    print(message, flush=True)
+
+
+result = run_project_literature_pipeline(
+    project_dir=Path(r"{project_dir}"),
+    progress=_progress,
+)
+print("[HR Bridge] retrieval summary:", result)
+"""
 
 
 def render_ieee_runner(settings: AgentSettings) -> str:
@@ -383,12 +417,17 @@ def render_mineru_runner(settings: AgentSettings, project_dir: Path) -> str:
     external_path = settings.external_tools.mineru_convert.replace("\\", "\\\\")
     pdf_dir = str(project_dir / "03_papers" / "pdfs").replace("\\", "\\\\")
     out_base = str(project_dir / "03_papers" / "parsed_markdown").replace("\\", "\\\\")
+    src_root = str(project_dir.parents[1] / "src").replace("\\", "\\\\")
     return f"""import os
 import sys
 from pathlib import Path
 
 os.environ["PYTHONIOENCODING"] = "utf-8"
 os.environ.setdefault("PYTHONUTF8", "1")
+
+SRC_ROOT = Path(r"{src_root}")
+if str(SRC_ROOT) not in sys.path:
+    sys.path.insert(0, str(SRC_ROOT))
 
 from hr_research.integrations.mineru_bridge import run_incremental_mineru
 
@@ -410,6 +449,7 @@ def write_runtime_files(
     search_runtime_dir = project_dir / "02_search" / "runtime"
     paper_runtime_dir = project_dir / "03_papers" / "runtime"
 
+    literature_runner_path = search_runtime_dir / "run_literature_pipeline.py"
     ieee_runtime_config_path = search_runtime_dir / "ieee_runtime_config.py"
     ieee_config_path = search_runtime_dir / "config_ieee.py"
     ieee_runner_path = search_runtime_dir / "run_ieee_pipeline.py"
@@ -418,9 +458,11 @@ def write_runtime_files(
     notes_path = paper_runtime_dir / "external_tool_notes.md"
 
     ieee_text = render_ieee_runtime_config(plan, project_dir)
+    runner_text = render_literature_runner(project_dir)
+    write_text(literature_runner_path, runner_text)
     write_text(ieee_runtime_config_path, ieee_text)
     write_text(ieee_config_path, ieee_text)
-    write_text(ieee_runner_path, render_ieee_runner(settings))
+    write_text(ieee_runner_path, runner_text)
     write_yaml(mineru_manifest_path, render_mineru_job_manifest(project_dir))
     write_text(mineru_runner_path, render_mineru_runner(settings, project_dir))
     write_text(notes_path, render_external_tool_notes(brief, settings, project_dir))

@@ -72,6 +72,9 @@ ARTIFACTS_BY_STAGE = {
         "02_search/live_search_refinement.md",
     ],
     "03_papers": [
+        "03_papers/metadata/literature_metadata.csv",
+        "03_papers/metadata/latest_literature_batch.json",
+        "03_papers/metadata/literature_run_log.txt",
         "03_papers/metadata/ieee_metadata.csv",
         "03_papers/metadata/latest_ieee_batch.json",
         "03_papers/metadata/ieee_run_log.txt",
@@ -680,7 +683,7 @@ def _render_actions(app_root: Path, project_dir: Path) -> None:
             cols[idx].caption(action["hint"])
 
     st.caption(
-        "IEEE 下载和 MinerU 解析在这个仓库里仍然是外部运行任务。如果你要执行它们，请使用 `02_search/runtime/` 和 `03_papers/runtime/` 下生成的桥接脚本。"
+        "arXiv / Springer 检索下载和 MinerU 解析都通过项目内生成的 runtime 脚本衔接。需要手动触发时，请使用 `02_search/runtime/` 和 `03_papers/runtime/` 下的桥接脚本。"
     )
 
 
@@ -714,6 +717,7 @@ def _run_progress_action(
 def _render_logs(project_dir: Path) -> None:
     paths = [
         project_dir / "09_session" / "session_log.md",
+        project_dir / "03_papers" / "metadata" / "literature_run_log.txt",
         project_dir / "03_papers" / "metadata" / "ieee_run_log.txt",
         project_dir / "03_papers" / "runtime" / "mineru_run_log.txt",
     ]

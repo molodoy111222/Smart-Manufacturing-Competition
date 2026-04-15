@@ -3,11 +3,12 @@ default_year_from: 2023
 default_year_to: 2026
 default_max_items: 40
 default_sources:
-  - "ieee"
+  - "arxiv"
+  - "springer"
 
 external_tools:
-  ieee_pipeline: "D:\\Smart Manufacturing Competition\\Yu\\DownloadPDF\\ieee_pipeline.py"
-  ieee_config: "D:\\Smart Manufacturing Competition\\Yu\\DownloadPDF\\config_ieee.py"
+  ieee_pipeline: ""
+  ieee_config: ""
   mineru_convert: "D:\\Smart Manufacturing Competition\\Yu\\DownloadPDF\\mineru_convert.py"
 
 paper_dirs:

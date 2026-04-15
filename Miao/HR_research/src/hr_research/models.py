@@ -81,7 +81,7 @@ class AgentSettings:
     default_year_from: int = 2023
     default_year_to: int = 2026
     default_max_items: int = 40
-    default_sources: List[str] = field(default_factory=lambda: ["ieee"])
+    default_sources: List[str] = field(default_factory=lambda: ["arxiv", "springer"])
     external_tools: ExternalToolPaths = field(default_factory=ExternalToolPaths)
     llm_base_url: str = "https://api.siliconflow.cn/v1"
     llm_model: str = "Pro/deepseek-ai/DeepSeek-V3.2"

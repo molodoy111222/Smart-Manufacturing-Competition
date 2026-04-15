@@ -49,6 +49,9 @@ ARTIFACTS_BY_STAGE = {
         "02_search/live_search_refinement.md",
     ],
     "03_papers": [
+        "03_papers/metadata/literature_metadata.csv",
+        "03_papers/metadata/latest_literature_batch.json",
+        "03_papers/metadata/literature_run_log.txt",
         "03_papers/metadata/ieee_metadata.csv",
         "03_papers/metadata/latest_ieee_batch.json",
         "03_papers/metadata/ieee_run_log.txt",
@@ -589,7 +592,7 @@ def _render_actions(app_root: Path, project_dir: Path) -> None:
         st.rerun()
 
     st.caption(
-        "IEEE download and MinerU parsing remain external-runtime tasks in this repo. Use the generated bridge scripts under `02_search/runtime/` and `03_papers/runtime/` when you want to run those pipelines."
+        "arXiv / Springer retrieval and MinerU parsing are both wired through generated runtime scripts in this repo. Use the bridge scripts under `02_search/runtime/` and `03_papers/runtime/` when you want to run those pipelines."
     )
 
 
@@ -623,6 +626,7 @@ def _run_progress_action(
 def _render_logs(project_dir: Path) -> None:
     paths = [
         project_dir / "09_session" / "session_log.md",
+        project_dir / "03_papers" / "metadata" / "literature_run_log.txt",
         project_dir / "03_papers" / "metadata" / "ieee_run_log.txt",
         project_dir / "03_papers" / "runtime" / "mineru_run_log.txt",
     ]

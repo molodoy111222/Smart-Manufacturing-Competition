@@ -194,8 +194,9 @@ def _build_source_queries(base_query: str, settings: AgentSettings) -> list[Sear
     source_queries: list[SearchBucket] = []
     for source in settings.default_sources:
         rationale = {
-            "ieee": "Primary engineering source; query follows IEEE bucket style: TOPIC AND (CONTROL AND METHOD).",
-            "arxiv": "Planning-only reference at the moment; no runnable arXiv acquisition bridge is implemented yet.",
+            "ieee": "Legacy source retained for backward compatibility; the active retrieval bridge now targets arXiv and Springer by default.",
+            "arxiv": "Runnable source. Use the LLM-shaped term buckets to query arXiv and download openly accessible PDFs directly.",
+            "springer": "Runnable source. Prefer Springer pages with accessible PDF links, using the Springer API when an API key is configured.",
             "semantic_scholar": "Planning-only reference at the moment; no runnable Semantic Scholar bridge is implemented yet.",
             "crossref": "Planning-only reference at the moment; no runnable Crossref bridge is implemented yet.",
         }.get(source, "General literature source.")
@@ -223,13 +224,13 @@ def _llm_search_plan_terms(
         return None
 
     system_prompt = (
-        "You generate search term buckets for IEEE Xplore style literature retrieval.\n"
-        "The downstream query format is exactly:\n"
+        "You generate search term buckets for literature retrieval across arXiv and Springer.\n"
+        "The downstream runner reshapes these buckets into source-specific queries, but the base structure is:\n"
         "TOPIC_TERMS AND (CONTROL_TERMS AND METHOD_TERMS)\n\n"
         "Your job is to infer concise English keyword buckets directly from the research brief and optional user feedback.\n"
         "Do not translate Chinese input word-by-word. Infer professional search language used in papers.\n"
         "Do not output database names, whole sentences, or long natural-language phrases.\n"
-        "Every term must be an English search phrase of 1 to 5 words, usable inside an IEEE boolean query.\n"
+        "Every term must be an English search phrase of 1 to 5 words, suitable for academic search queries.\n"
         "Prefer domain-specific phrases that researchers would actually search.\n"
         "Return JSON only with these keys:\n"
         "topic_terms, task_terms, method_terms, exclusion_terms, year_from, year_to.\n\n"
@@ -349,16 +350,17 @@ def build_search_plan(
 
 def render_search_queries_markdown(plan: SearchPlan) -> str:
     lines = ["# Search Queries", ""]
-    lines.append("## IEEE Buckets")
+    lines.append("## Search Buckets")
     lines.append("")
     lines.append(f"- topic_terms: {', '.join(plan.topic_terms) or '(empty)'}")
     lines.append(f"- task_terms: {', '.join(plan.task_terms) or '(empty)'}")
     lines.append(f"- method_terms: {', '.join(plan.method_terms) or '(empty)'}")
     lines.append(f"- exclusion_terms: {', '.join(plan.exclusion_terms) or '(empty)'}")
     lines.append("")
-    lines.append("## IEEE Query Shape")
+    lines.append("## Query Shape")
     lines.append("")
-    lines.append("- format: `TOPIC_TERMS AND (CONTROL_TERMS AND METHOD_TERMS)`")
+    lines.append("- base format: `TOPIC_TERMS AND (CONTROL_TERMS AND METHOD_TERMS)`")
+    lines.append("- note: source-specific runners will reshape this into arXiv- or Springer-friendly retrieval queries.")
     lines.append("")
     lines.append("## Source Queries")
     lines.append("")

@@ -233,6 +233,10 @@ def _merge_settings_with_runtime(stored: dict, runtime_settings: AgentSettings) 
     for key, value in stored.items():
         if key in {"external_tools", "paper_dirs"}:
             continue
+        if key == "default_sources":
+            normalized = [str(item).strip().lower() for item in (value or []) if str(item).strip()]
+            if normalized in ([], ["ieee"]):
+                continue
         if value not in ("", None, [], {}):
             merged[key] = value
 
@@ -330,6 +334,16 @@ def _llm_search_plan(
         'topic_terms, task_terms, method_terms, exclusion_terms, year_from, year_to。'
         "每个 term 应尽量是 1 到 5 个英文词。topic_terms 4-6 个，task_terms 2-4 个，method_terms 2-4 个，exclusion_terms 0-4 个。"
         "如果用户只给了方向性反馈，也要把它吸收进更合理的英文检索词。"
+    )
+    prompt = (
+        "你要为学术检索生成英文关键词桶，目标数据库是 arXiv 和 Springer。"
+        "请根据研究 brief、已有 search plan，以及最新用户反馈，输出精炼、专业、适合布尔检索的英文术语。"
+        "不要逐字翻译中文，不要输出数据库名，不要输出长句。"
+        "只返回 JSON，对应字段为: "
+        "topic_terms, task_terms, method_terms, exclusion_terms, year_from, year_to。"
+        "每个 term 尽量控制在 1 到 5 个英文词。"
+        "topic_terms 建议 4-6 个，task_terms 2-4 个，method_terms 2-4 个，exclusion_terms 0-4 个。"
+        "如果用户只给了方向性反馈，也要把它吸收成更合理的英文检索词。"
     )
     user = (
         f"brief={json.dumps(brief, ensure_ascii=False)}\n"
@@ -576,16 +590,26 @@ def _paper_identity(row: dict) -> str:
     arnumber = str(row.get("arnumber", "") or "").strip()
     if arnumber:
         return f"arnumber:{arnumber}"
-    return f"title:{_normalize_title_key(row.get('title', ''))}"
+    source = str(row.get("source", "") or "").strip().lower()
+    source_id = str(row.get("source_id", "") or row.get("paper_id", "") or "").strip()
+    if source_id:
+        return f"{source}:{source_id}" if source else source_id
+    title_key = _normalize_title_key(row.get("title", ""))
+    return f"{source}:title:{title_key}" if source else f"title:{title_key}"
 
 
-def _read_ieee_metadata_rows(project_dir: Path) -> list[dict[str, str]]:
-    csv_path = project_dir / "03_papers" / "metadata" / "ieee_metadata.csv"
-    if not csv_path.exists():
-        return []
-    with csv_path.open("r", encoding="utf-8-sig", errors="ignore", newline="") as handle:
-        reader = csv.DictReader(handle)
-        return [dict(row) for row in reader]
+def _read_literature_metadata_rows(project_dir: Path) -> list[dict[str, str]]:
+    candidates = [
+        project_dir / "03_papers" / "metadata" / "literature_metadata.csv",
+        project_dir / "03_papers" / "metadata" / "ieee_metadata.csv",
+    ]
+    for csv_path in candidates:
+        if not csv_path.exists():
+            continue
+        with csv_path.open("r", encoding="utf-8-sig", errors="ignore", newline="") as handle:
+            reader = csv.DictReader(handle)
+            return [dict(row) for row in reader]
+    return []
 
 
 def _seed_download_registry_from_existing_project(project_dir: Path) -> None:
@@ -593,7 +617,7 @@ def _seed_download_registry_from_existing_project(project_dir: Path) -> None:
     if registry:
         return
 
-    rows = _read_ieee_metadata_rows(project_dir)
+    rows = _read_literature_metadata_rows(project_dir)
     snapshot = _project_snapshot(project_dir)
     if not rows or snapshot["pdf_count"] <= 0:
         return
@@ -604,13 +628,14 @@ def _seed_download_registry_from_existing_project(project_dir: Path) -> None:
         identity = _paper_identity(row)
         seeded_registry[identity] = {
             "identity": identity,
-            "source": "seeded_from_existing_project",
+            "source": str(row.get("source", "") or "seeded_from_existing_project"),
             "title": str(row.get("title", "") or "").strip(),
             "arnumber": str(row.get("arnumber", "") or "").strip(),
+            "source_id": str(row.get("source_id", "") or "").strip(),
             "doi": str(row.get("doi", "") or "").strip(),
             "year": str(row.get("year", "") or "").strip(),
             "document_url": str(row.get("document_url", "") or "").strip(),
-            "pdfLink": str(row.get("pdfLink", "") or "").strip(),
+            "pdf_url": str(row.get("pdf_url", "") or row.get("pdfLink", "") or "").strip(),
             "downloaded": True,
             "first_seen_at": seeded_at,
             "last_seen_at": seeded_at,
@@ -619,8 +644,23 @@ def _seed_download_registry_from_existing_project(project_dir: Path) -> None:
     _save_download_registry(project_dir, seeded_registry)
 
 
-def _record_ieee_batch(project_dir: Path) -> dict[str, int | str]:
-    rows = _read_ieee_metadata_rows(project_dir)
+def _record_literature_batch(project_dir: Path) -> dict[str, int | str]:
+    latest_batch_path = project_dir / "03_papers" / "metadata" / "latest_literature_batch.json"
+    if latest_batch_path.exists():
+        try:
+            payload = json.loads(latest_batch_path.read_text(encoding="utf-8"))
+        except Exception:
+            payload = {}
+        if isinstance(payload, dict):
+            return {
+                "item_count": int(payload.get("item_count", 0) or 0),
+                "new_entries": int(payload.get("new_entries", 0) or 0),
+                "known_entries": int(payload.get("known_entries", 0) or 0),
+                "downloaded_entries": int(payload.get("downloaded_entries", 0) or 0),
+                "batch_path": str(latest_batch_path),
+            }
+
+    rows = _read_literature_metadata_rows(project_dir)
     registry = _load_download_registry(project_dir)
     batch_dir = _download_batch_dir(project_dir)
     ensure_dir(batch_dir)
@@ -639,16 +679,17 @@ def _record_ieee_batch(project_dir: Path) -> dict[str, int | str]:
         else:
             new_entries += 1
 
-        downloaded = bool(existing.get("downloaded"))
+        downloaded = bool(str(row.get("downloaded", "")).strip().lower() in {"1", "true", "yes"}) or bool(existing.get("downloaded"))
         entry = {
             "identity": identity,
-            "source": "ieee",
+            "source": str(row.get("source", "") or "literature").strip(),
             "title": str(row.get("title", "") or "").strip(),
             "arnumber": str(row.get("arnumber", "") or "").strip(),
+            "source_id": str(row.get("source_id", "") or "").strip(),
             "doi": str(row.get("doi", "") or "").strip(),
             "year": str(row.get("year", "") or "").strip(),
             "document_url": str(row.get("document_url", "") or "").strip(),
-            "pdfLink": str(row.get("pdfLink", "") or "").strip(),
+            "pdf_url": str(row.get("pdf_url", "") or row.get("pdfLink", "") or "").strip(),
             "downloaded": downloaded,
             "first_seen_at": existing.get("first_seen_at") or now,
             "last_seen_at": now,
@@ -660,7 +701,7 @@ def _record_ieee_batch(project_dir: Path) -> dict[str, int | str]:
 
     batch_payload = {
         "created_at": now,
-        "source": "ieee",
+        "source": "literature",
         "item_count": len(batch_items),
         "new_entries": new_entries,
         "known_entries": known_entries,
@@ -668,15 +709,15 @@ def _record_ieee_batch(project_dir: Path) -> dict[str, int | str]:
         "items": batch_items,
     }
     safe_stamp = re.sub(r"[^0-9T]", "-", now)
-    write_json(batch_dir / f"ieee_batch_{safe_stamp}.json", batch_payload)
-    write_json(project_dir / "03_papers" / "metadata" / "latest_ieee_batch.json", batch_payload)
+    write_json(batch_dir / f"literature_batch_{safe_stamp}.json", batch_payload)
+    write_json(project_dir / "03_papers" / "metadata" / "latest_literature_batch.json", batch_payload)
     _save_download_registry(project_dir, registry)
     return {
         "item_count": len(batch_items),
         "new_entries": new_entries,
         "known_entries": known_entries,
         "downloaded_entries": downloaded_entries,
-        "batch_path": str(project_dir / "03_papers" / "metadata" / "latest_ieee_batch.json"),
+        "batch_path": str(project_dir / "03_papers" / "metadata" / "latest_literature_batch.json"),
     }
 
 
@@ -930,7 +971,7 @@ def _context_bundle(project_dir: Path, state: dict) -> str:
         f"writing_packet_latest_source={packet_status.get('latest_source', '')}",
         f"latest_user_focus={latest_user_focus}",
         f"memory_focus_query={memory_focus}",
-        "runtime_capabilities=IEEE retrieval executable; MinerU parsing executable; summarization executable; assessment executable; writing support packet executable only after the code blueprint is ready; arXiv/Semantic Scholar/Crossref planning-only unless local artifacts explicitly show they were run.",
+        "runtime_capabilities=arXiv retrieval executable; Springer retrieval executable; MinerU parsing executable; summarization executable; assessment executable; writing support packet executable only after the code blueprint is ready; any other source remains planning-only unless local artifacts explicitly show it was run.",
     ]
 
     search_queries = _file_excerpt(project_dir / "02_search" / "search_queries.md", limit=3000)
@@ -1158,7 +1199,7 @@ def _agent_message(client: OpenAICompatClient, project_dir: Path, state: dict) -
             "If the project only has local note cards or assessments, ground your answer in them and cite local evidence labels or filenames when possible. "
             "Do not claim that a search, download, parsing run, or paper reading has happened unless the local context explicitly shows completed artifacts. "
             "Do not invent candidate papers, retrieval counts, or execution outcomes. "
-            "Executable retrieval currently supports IEEE only; do not claim that arXiv, Semantic Scholar, or Crossref were executed unless local artifacts explicitly show it. "
+            "Executable retrieval currently supports arXiv and Springer; do not claim that any other source was executed unless local artifacts explicitly show it. "
             "If evidence is incomplete, say so directly. "
             "Give the current judgment first, then ask only one most important next-step question."
         )
@@ -1252,24 +1293,26 @@ def _execute_ieee(project_dir: Path, state: dict) -> None:
     manifest = load_project_manifest(project_dir) or {}
     _refresh_search_runtime(project_dir, manifest)
     _seed_download_registry_from_existing_project(project_dir)
-    runner = project_dir / "02_search" / "runtime" / "run_ieee_pipeline.py"
+    runner = project_dir / "02_search" / "runtime" / "run_literature_pipeline.py"
+    if not runner.exists():
+        runner = project_dir / "02_search" / "runtime" / "run_ieee_pipeline.py"
     print(
         "\n[Agent]\n"
-        "????? IEEE ???????????\n"
-        "??????????? IEEE ???????????????? Enter ???\n"
+        "Starting literature retrieval for arXiv + Springer.\n"
+        "This will use the current LLM-shaped search plan, download PDFs into the project, and keep them ready for MinerU/RAG.\n"
     )
     code, output = _run_python_script_live(runner, runner.parent)
     state["actions"]["ieee_run"] = code == 0
-    _append_session(project_dir, "System", f"IEEE runner exit={code}\n\n{output}")
-    _append_stage_note(project_dir, "acquisition", "System", f"IEEE runner exit={code}\n\n{output}")
-    write_text(project_dir / "03_papers" / "metadata" / "ieee_run_log.txt", output + "\n")
-    batch_summary = _record_ieee_batch(project_dir)
+    _append_session(project_dir, "System", f"Literature runner exit={code}\n\n{output}")
+    _append_stage_note(project_dir, "acquisition", "System", f"Literature runner exit={code}\n\n{output}")
+    write_text(project_dir / "03_papers" / "metadata" / "literature_run_log.txt", output + "\n")
+    batch_summary = _record_literature_batch(project_dir)
     _update_stage(project_dir, "search", "completed" if code == 0 else "failed")
     print(
         "\n[Agent]\n"
-        f"IEEE ???????exit={code}?\n"
-        f"?? metadata ?? {batch_summary['item_count']} ?????? {batch_summary['new_entries']} ???? {batch_summary['known_entries']} ??\n"
-        f"??????? {batch_summary['batch_path']}\n"
+        f"Literature retrieval finished with exit={code}.\n"
+        f"Metadata rows: {batch_summary['item_count']} | new={batch_summary['new_entries']} | known={batch_summary['known_entries']} | downloaded={batch_summary['downloaded_entries']}\n"
+        f"Batch summary: {batch_summary['batch_path']}\n"
     )
 
 
@@ -1459,7 +1502,8 @@ def _show_help() -> str:
         "Available commands:\n"
         "/help        Show command help\n"
         "/status      Show current stage and local artifact status\n"
-        "/run_ieee    Run the paper retrieval/download bridge\n"
+        "/run_retrieve Run the paper retrieval/download bridge\n"
+        "/run_ieee    Compatibility alias for /run_retrieve\n"
         "/run_mineru  Run the PDF parsing bridge\n"
         "/summarize   Generate paper note cards, reading digest, and assessment\n"
         "/assess      Regenerate the paper-grounded assessment\n"
@@ -1474,6 +1518,14 @@ def _show_help() -> str:
 def _manual_next_message(project_dir: Path, state: dict) -> str | None:
     snapshot = _project_snapshot(project_dir)
     stage = state["current_stage"]
+    if stage == "acquisition" and snapshot["pdf_count"] == 0 and snapshot["parsed_count"] == 0:
+        return "还没有本地论文。先执行 `/run_retrieve`，或者直接回复 `yes` 开始检索并下载 arXiv / Springer 论文。"
+    if stage == "reading" and snapshot["parsed_count"] == 0:
+        return "还没有解析文本。先执行 `/run_mineru`，或者直接回复 `yes` 开始解析 PDF。"
+    if stage == "reading" and snapshot["card_count"] <= 0:
+        return "还没有论文卡片。先执行 `/summarize`，或者直接回复 `yes` 生成阅读摘要和文献判断。"
+    if stage == "assessment" and state["stage_rounds"].get("assessment", 0) <= 0:
+        return "先看一轮 paper-grounded assessment，再决定保留哪条研究路线。"
 
     if stage == "acquisition" and snapshot["pdf_count"] == 0 and snapshot["parsed_count"] == 0:
         return "还没有本地论文。先执行 `/run_ieee`，或者直接回复 `yes` 开始下载。"
@@ -1481,6 +1533,23 @@ def _manual_next_message(project_dir: Path, state: dict) -> str | None:
         return "还没有解析文本。先执行 `/run_mineru`，或者直接回复 `yes` 开始解析 PDF。"
     if stage == "reading" and snapshot["card_count"] <= 0:
         return "还没有论文卡片。先执行 `/summarize`，或者直接回复 `yes` 生成摘要与文献判断。"
+    if stage == "assessment" and state["stage_rounds"].get("assessment", 0) <= 0:
+        return "先看一轮 paper-grounded assessment，再决定保留哪条研究路线。"
+    if stage == "code" and not _code_blueprint_ready(project_dir):
+        return code_stage_gate_message(project_dir)
+    return None
+
+
+def _manual_next_message_compat(project_dir: Path, state: dict) -> str | None:
+    snapshot = _project_snapshot(project_dir)
+    stage = state["current_stage"]
+
+    if stage == "acquisition" and snapshot["pdf_count"] == 0 and snapshot["parsed_count"] == 0:
+        return "还没有本地论文。先执行 `/run_retrieve`，或者直接回复 `yes` 开始检索并下载 arXiv / Springer 论文。"
+    if stage == "reading" and snapshot["parsed_count"] == 0:
+        return "还没有解析文本。先执行 `/run_mineru`，或者直接回复 `yes` 开始解析 PDF。"
+    if stage == "reading" and snapshot["card_count"] <= 0:
+        return "还没有论文卡片。先执行 `/summarize`，或者直接回复 `yes` 生成阅读摘要和文献判断。"
     if stage == "assessment" and state["stage_rounds"].get("assessment", 0) <= 0:
         return "先看一轮 paper-grounded assessment，再决定保留哪条研究路线。"
     if stage == "code" and not _code_blueprint_ready(project_dir):
@@ -1513,7 +1582,7 @@ def _handle_command(project_dir: Path, state: dict, client: OpenAICompatClient, 
         )
         return True
 
-    if command == "/run_ieee":
+    if command in {"/run_ieee", "/run_retrieve"}:
         _execute_ieee(project_dir, state)
         _advance_stage_if_ready(project_dir, state)
         return True
@@ -1544,7 +1613,7 @@ def _handle_command(project_dir: Path, state: dict, client: OpenAICompatClient, 
         return True
 
     if command == "/next":
-        block_message = _manual_next_message(project_dir, state)
+        block_message = _manual_next_message_compat(project_dir, state)
         if block_message:
             print(f"\n[Agent]\n{block_message}\n")
             return True
@@ -1607,11 +1676,11 @@ def _handle_followup_search_request(
     )
     _update_search_plan_from_feedback(project_dir, user_text, stage="search_followup", client=client)
     state["current_stage"] = "acquisition"
-    _append_session(project_dir, "System", "Follow-up search requested; search plan refreshed and IEEE pipeline started.")
+    _append_session(project_dir, "System", "Follow-up search requested; search plan refreshed and the arXiv / Springer retrieval runner started.")
     print(
         "\n[Agent]\n"
-        "?????????????????? search plan??????? IEEE ?????\n"
-        "????????????????????????????????\n"
+        "Follow-up retrieval requested. I refreshed the search plan and started the arXiv / Springer retrieval runner.\n"
+        "The new PDFs will still land in the same project folders for parsing and later RAG use.\n"
     )
     _execute_ieee(project_dir, state)
     _advance_stage_if_ready(project_dir, state)

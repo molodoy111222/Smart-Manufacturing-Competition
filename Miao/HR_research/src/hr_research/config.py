@@ -22,7 +22,7 @@ def load_settings(config_path: Path | None = None, root: Path | None = None) -> 
         default_year_from=int(data.get("default_year_from", 2023)),
         default_year_to=int(data.get("default_year_to", 2026)),
         default_max_items=int(data.get("default_max_items", 40)),
-        default_sources=list(data.get("default_sources", ["ieee"])),
+        default_sources=list(data.get("default_sources", ["arxiv", "springer"])),
         external_tools=ExternalToolPaths(
             ieee_pipeline=str(external.get("ieee_pipeline", "")),
             ieee_config=str(external.get("ieee_config", "")),

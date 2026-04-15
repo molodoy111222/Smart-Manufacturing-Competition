@@ -22,11 +22,11 @@ candidate_methods:
   - "multi-round refinement"
 available_assets:
   - "existing writing workflow in LLM_RAG_ESSAY"
-  - "IEEE download and MinerU parsing scripts"
+  - "arXiv / Springer retrieval runner and MinerU parsing scripts"
 seed_papers: []
 preferred_venues:
   - "arXiv"
-  - "IEEE"
+  - "Springer"
 evaluation_targets:
   - "quality of idea refinement"
   - "quality of code blueprint"

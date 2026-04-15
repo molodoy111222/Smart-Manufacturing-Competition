@@ -40,24 +40,14 @@
     ],
     "source_queries": [
       {
-        "source": "ieee",
-        "query": "(\"fault diagnosis\" OR \"condition monitoring\" OR \"industrial systems\" OR \"mechanical systems\" OR \"power systems\" OR \"sensor networks\") AND ((cross-domain OR \"domain adaptation\" OR \"few-shot learning\" OR \"transfer learning\" OR \"fault data generation\") AND (\"style transfer\" OR \"domain adversarial training\" OR \"feature alignment\" OR \"deep learning\" OR \"data augmentation\")) NOT (\"software engineering\" OR \"natural language processing\" OR \"computer vision\" OR \"medical imaging\")",
-        "rationale": "Primary engineering source; query follows IEEE bucket style: TOPIC AND (CONTROL AND METHOD)."
-      },
-      {
         "source": "arxiv",
         "query": "(\"fault diagnosis\" OR \"condition monitoring\" OR \"industrial systems\" OR \"mechanical systems\" OR \"power systems\" OR \"sensor networks\") AND ((cross-domain OR \"domain adaptation\" OR \"few-shot learning\" OR \"transfer learning\" OR \"fault data generation\") AND (\"style transfer\" OR \"domain adversarial training\" OR \"feature alignment\" OR \"deep learning\" OR \"data augmentation\")) NOT (\"software engineering\" OR \"natural language processing\" OR \"computer vision\" OR \"medical imaging\")",
-        "rationale": "Useful for recent preprints once the IEEE-style terms are stable."
+        "rationale": "Runnable source. Use the LLM-shaped term buckets to query arXiv and download openly accessible PDFs directly."
       },
       {
-        "source": "semantic_scholar",
+        "source": "springer",
         "query": "(\"fault diagnosis\" OR \"condition monitoring\" OR \"industrial systems\" OR \"mechanical systems\" OR \"power systems\" OR \"sensor networks\") AND ((cross-domain OR \"domain adaptation\" OR \"few-shot learning\" OR \"transfer learning\" OR \"fault data generation\") AND (\"style transfer\" OR \"domain adversarial training\" OR \"feature alignment\" OR \"deep learning\" OR \"data augmentation\")) NOT (\"software engineering\" OR \"natural language processing\" OR \"computer vision\" OR \"medical imaging\")",
-        "rationale": "Useful for citation expansion around the IEEE seed results."
-      },
-      {
-        "source": "crossref",
-        "query": "(\"fault diagnosis\" OR \"condition monitoring\" OR \"industrial systems\" OR \"mechanical systems\" OR \"power systems\" OR \"sensor networks\") AND ((cross-domain OR \"domain adaptation\" OR \"few-shot learning\" OR \"transfer learning\" OR \"fault data generation\") AND (\"style transfer\" OR \"domain adversarial training\" OR \"feature alignment\" OR \"deep learning\" OR \"data augmentation\")) NOT (\"software engineering\" OR \"natural language processing\" OR \"computer vision\" OR \"medical imaging\")",
-        "rationale": "Useful for metadata cleanup and DOI coverage."
+        "rationale": "Runnable source. Prefer Springer pages with accessible PDF links, using the Springer API when an API key is configured."
       }
     ],
     "year_from": 2018,
@@ -80,10 +70,8 @@
     "default_year_to": 2026,
     "default_max_items": 40,
     "default_sources": [
-      "ieee",
       "arxiv",
-      "semantic_scholar",
-      "crossref"
+      "springer"
     ],
     "external_tools": {
       "ieee_pipeline": "D:\\\\Smart Manufacturing Competition\\\\Yu\\\\DownloadPDF\\\\ieee_pipeline.py",
@@ -132,7 +120,10 @@
     ],
     "available_assets": [],
     "seed_papers": [],
-    "preferred_venues": [],
+    "preferred_venues": [
+      "arXiv",
+      "Springer"
+    ],
     "evaluation_targets": [],
     "questions_for_agent": [
       "Which search terms should be refined first?",

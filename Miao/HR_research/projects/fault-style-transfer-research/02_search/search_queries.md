@@ -1,36 +1,27 @@
 # Search Queries
 
-## IEEE Buckets
+## Search Buckets
 
 - topic_terms: fault diagnosis, condition monitoring, industrial systems, mechanical systems, power systems, sensor networks
 - task_terms: cross-domain, domain adaptation, few-shot learning, transfer learning, fault data generation
 - method_terms: style transfer, domain adversarial training, feature alignment, deep learning, data augmentation
 - exclusion_terms: software engineering, natural language processing, computer vision, medical imaging
 
-## IEEE Query Shape
+## Query Shape
 
-- format: `TOPIC_TERMS AND (CONTROL_TERMS AND METHOD_TERMS)`
+- base format: `TOPIC_TERMS AND (CONTROL_TERMS AND METHOD_TERMS)`
+- note: source-specific runners will reshape this into arXiv- or Springer-friendly retrieval queries.
 
 ## Source Queries
 
-### ieee
-
-- rationale: Primary engineering source; query follows IEEE bucket style: TOPIC AND (CONTROL AND METHOD).
-- query: `("fault diagnosis" OR "condition monitoring" OR "industrial systems" OR "mechanical systems" OR "power systems" OR "sensor networks") AND ((cross-domain OR "domain adaptation" OR "few-shot learning" OR "transfer learning" OR "fault data generation") AND ("style transfer" OR "domain adversarial training" OR "feature alignment" OR "deep learning" OR "data augmentation")) NOT ("software engineering" OR "natural language processing" OR "computer vision" OR "medical imaging")`
-
 ### arxiv
 
-- rationale: Useful for recent preprints once the IEEE-style terms are stable.
+- rationale: Runnable source. Use the LLM-shaped term buckets to query arXiv and download openly accessible PDFs directly.
 - query: `("fault diagnosis" OR "condition monitoring" OR "industrial systems" OR "mechanical systems" OR "power systems" OR "sensor networks") AND ((cross-domain OR "domain adaptation" OR "few-shot learning" OR "transfer learning" OR "fault data generation") AND ("style transfer" OR "domain adversarial training" OR "feature alignment" OR "deep learning" OR "data augmentation")) NOT ("software engineering" OR "natural language processing" OR "computer vision" OR "medical imaging")`
 
-### semantic_scholar
+### springer
 
-- rationale: Useful for citation expansion around the IEEE seed results.
-- query: `("fault diagnosis" OR "condition monitoring" OR "industrial systems" OR "mechanical systems" OR "power systems" OR "sensor networks") AND ((cross-domain OR "domain adaptation" OR "few-shot learning" OR "transfer learning" OR "fault data generation") AND ("style transfer" OR "domain adversarial training" OR "feature alignment" OR "deep learning" OR "data augmentation")) NOT ("software engineering" OR "natural language processing" OR "computer vision" OR "medical imaging")`
-
-### crossref
-
-- rationale: Useful for metadata cleanup and DOI coverage.
+- rationale: Runnable source. Prefer Springer pages with accessible PDF links, using the Springer API when an API key is configured.
 - query: `("fault diagnosis" OR "condition monitoring" OR "industrial systems" OR "mechanical systems" OR "power systems" OR "sensor networks") AND ((cross-domain OR "domain adaptation" OR "few-shot learning" OR "transfer learning" OR "fault data generation") AND ("style transfer" OR "domain adversarial training" OR "feature alignment" OR "deep learning" OR "data augmentation")) NOT ("software engineering" OR "natural language processing" OR "computer vision" OR "medical imaging")`
 
 ## Reading Questions
