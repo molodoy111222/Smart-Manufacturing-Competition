@@ -1,0 +1,1191 @@
+[
+    {
+        "type": "text",
+        "text": "Few-shot Learning for Rolling Bearing Fault Diagnosis Via Siamese Two-dimensional Convolutional Neural Network ",
+        "text_level": 1,
+        "bbox": [
+            165,
+            126,
+            831,
+            222
+        ],
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "Yizhuo Yang   \nGlasgow Colledge   \nUniversity of Electronic   \nScience and Technology of   \nChina   \nChengdu, PR China   \nyangyizhuo@std.uestc.edu.cn Huan Wang   \nSchool of Mechanical and Electrical Engineering   \nUniversity of Electronic   \nScience and Technology of China Chengdu, PR China   \nwh.huanwang@gmail.com Corresponding authors Zhiliang Liu   \nSchool of Mechanical and Electrical Engineering   \nUniversity of Electronic   \nScience and Technology of China Chengdu, PR China   \nzhiliang_liu@uestc.edu.cn   \nCorresponding authors   \nZeyu Yang   \nGlasgow Colledge   \nUniversity of Electronic   \nScience and Technology of   \nChina   \nChengdu, PR China   \nzeyuyang8@gmail.com ",
+        "bbox": [
+            98,
+            268,
+            282,
+            369
+        ],
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "",
+        "bbox": [
+            308,
+            271,
+            482,
+            398
+        ],
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "",
+        "bbox": [
+            514,
+            271,
+            686,
+            398
+        ],
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "",
+        "bbox": [
+            718,
+            272,
+            892,
+            372
+        ],
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "Abstract—Data-driven approaches such as deep learning have made great achievements in the field of fault diagnosis. However, most deep learning models acquire a large number of annotated samples to support their training. And for bearing fault detection, it is often difficult or even impossible to collect enough signals for each fault type. In this paper, we demonstrate how a few-shot learning method can be applied in fault diagnosis to lower the amounts of data required to make meaningful predictions. Specifically, we first use a Siamese two-dimensional convolutional neural network to extract the feature vectors of the input fault signal pairs. Second, the absolute difference (L1 distance) between the feature vectors is computed and then input to a fully connected layer with a sigmoid activation function to assess whether the input signal pairs belong to the same class. The Case Western Reserve University bearing data set is used to test the performance of the proposed method. Experimental results show that the proposed few-shot learning approach can obtain good accuracy when training samples are limited. ",
+        "bbox": [
+            96,
+            422,
+            485,
+            643
+        ],
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "Keywords—few-shot learning, convolutional neural network, limited data, bearing fault diagnosis ",
+        "bbox": [
+            96,
+            655,
+            483,
+            679
+        ],
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "I. INTRODUCTION ",
+        "text_level": 1,
+        "bbox": [
+            232,
+            690,
+            339,
+            702
+        ],
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "Rolling bearing is one of the most important parts of a mechanical system. Due to the complex working condition and long-time operation, rolling bearings are also easily damaged. The unexpected failure may harm the production and stability of machines [1]. Therefore, detecting the faults in rolling bearings is essential to ensure the mechanical system works in normal conditions. ",
+        "bbox": [
+            96,
+            708,
+            483,
+            797
+        ],
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "In recent years, many intelligent methods have been developed for the field of fault diagnosis. Among them, deep learning-based methods have developed rapidly and gained increasing popularity. Different from traditional intelligent models, deep learning can learn high-level representations of the input data automatically through multiple nonlinear layers, which could avoid signal processing and heavy manual feature extraction work [2]. Commonly used deep learning techniques include convolutional neural networks (CNN) [3-6], recurrent networks (RNN) [7], and auto-encoders. For example, Wen et al. [3] proposed a LeNet-5 based two-dimensional convolutional network to perform feature extraction for fault diagnosis. Qu et al. [7] applied an RNN-LSTM based network to realize the intelligent fault diagnosis of a grinding system. Although deep neural networks (DNN) have a strong ability to extract features and have achieved remarkable results in the field of fault diagnosis, most of the intelligent fault diagnosis methods base on DNN need a large number of samples to train the model. ",
+        "bbox": [
+            96,
+            806,
+            485,
+            910
+        ],
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "",
+        "bbox": [
+            509,
+            421,
+            898,
+            564
+        ],
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "However, in a practical situation, it is difficult to gather sufficient labeled training samples for each fault type. The reasons are concluded as follows: (1) Mechanical system usually works in normal condition while working in the fault condition is not allowed. Therefore, most of the collected data are healthy data and the collected fault data are limited. (2) The working conditions and fault types are unbalanced. As a result, it is unrealistic to gather sufficient samples for each fault type. (3) Manually labeling massive data can be a tough work since it needs corresponding knowledge and huge human labor. Thus, most of the sampled data are unlabeled [8]. ",
+        "bbox": [
+            509,
+            571,
+            898,
+            715
+        ],
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "To solve the problem of data scarcity, few-shot learning based deep learning methods are addressed and show great potential in many areas. Finn et al. [9] proposed a Model-Agnostic Meta-Learning model, which can learn how to initialize parameters from various few-shot learning tasks, so the trained model can find the optimal mapping function for a new task with few training samples. Snell et al. [10] designed a Prototypical network for few-shot learning, which maps inputs into embedding space, and then it uses the distance between samples to do classification. Xiong et al. [11] developed a multi-modal one-shot learning method and applied the model in the field of texture recognition. Zhang et al. [12] built a Siamese neural network model based on one-dimensional CNN for few-shot learning to realize fault diagnosis. ",
+        "bbox": [
+            511,
+            722,
+            898,
+            904
+        ],
+        "page_idx": 0
+    },
+    {
+        "type": "discarded",
+        "text": "2166-5656/20/\\$31.00 ©2020 IEEE 373 DOI 10.1109/PHM-Jinan48558.2020.00073 Authorized licensed use limited to: TONGJI UNIVERSITY. Downloaded on April 02,2026 at 00:50:03 UTC from IEEE Xplore. Restrictions apply. ",
+        "bbox": [
+            73,
+            940,
+            866,
+            974
+        ],
+        "page_idx": 0
+    },
+    {
+        "type": "discarded",
+        "text": "2020 11th International Conference on Prognostics and System Health Management (PHM-2020 Jinan) ",
+        "bbox": [
+            125,
+            25,
+            874,
+            40
+        ],
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "Inspired by the work of Zhang et al. [12] and the neural network developed by Wen et al. [3]. In this paper, a few-shot learning method is developed for rolling bearing fault diagnosis with limited training data. The contributions of this paper are summarized below: ",
+        "bbox": [
+            94,
+            88,
+            482,
+            154
+        ],
+        "page_idx": 1
+    },
+    {
+        "type": "text",
+        "text": "(1) A few-shot learning method is developed for rolling bearing fault diagnosis to deal with the data scarcity problem via a Siamese neural network based on two-dimensional (2D) CNN. ",
+        "bbox": [
+            94,
+            161,
+            482,
+            213
+        ],
+        "page_idx": 1
+    },
+    {
+        "type": "text",
+        "text": "(2) A novel 2D CNN is proposed to better learn high-level features of different fault types’ signals. ",
+        "bbox": [
+            94,
+            219,
+            483,
+            246
+        ],
+        "page_idx": 1
+    },
+    {
+        "type": "text",
+        "text": "(3) The proposed model can effectively improve the fault diagnosis accuracy with limited training samples compared with other methods. ",
+        "bbox": [
+            94,
+            252,
+            483,
+            292
+        ],
+        "page_idx": 1
+    },
+    {
+        "type": "text",
+        "text": "II. PROPOSED METHOD ",
+        "text_level": 1,
+        "bbox": [
+            214,
+            301,
+            356,
+            315
+        ],
+        "page_idx": 1
+    },
+    {
+        "type": "text",
+        "text": "A. Siamese network based few-shot learning framework ",
+        "text_level": 1,
+        "bbox": [
+            96,
+            323,
+            441,
+            337
+        ],
+        "page_idx": 1
+    },
+    {
+        "type": "text",
+        "text": "The proposed few-shot learning model architecture is shown in Fig. 1. The input of the model is a sample pair from the same or different categories. Then a Siamese network is set up to obtain the feature vectors and measure the similarity for the input sample pair. The output of the model is the probability that two samples are from the same category. The whole learning process can be divided into four stages in total, including the input stage, feature extraction, distance measurement, and the output stage. This subsection gives a detailed explanation for each stage. ",
+        "bbox": [
+            94,
+            339,
+            483,
+            469
+        ],
+        "page_idx": 1
+    },
+    {
+        "type": "image",
+        "img_path": "images/6e892528b52a69b1e3cce02168b8e58b7aeb1a202f1a7463048c8de44b9a709d.jpg",
+        "image_caption": [
+            "Fig. 1. The structure of the Siamese network-based few-shot learning mode "
+        ],
+        "image_footnote": [],
+        "bbox": [
+            94,
+            478,
+            483,
+            646
+        ],
+        "page_idx": 1
+    },
+    {
+        "type": "text",
+        "text": "1) Input stage: ",
+        "text_level": 1,
+        "bbox": [
+            117,
+            675,
+            209,
+            689
+        ],
+        "page_idx": 1
+    },
+    {
+        "type": "text",
+        "text": "Unlike traditional classification networks, the input for the proposed network is a sample pair $( x _ { i } , x _ { j } )$ which contains two samples from the same or different classes, instead of a single sample $x _ { i }$ and its corresponding category’s label $c _ { i }$ . Thus, for a training set $X$ contains $N$ training data, the total number of training sample pairs can be input into the Siamese network is $C _ { N } ^ { 2 } = N \\big ( N { - } 1 \\big ) \\big / 2$ , which is $( N - 1 ) / 2$ times than that of traditional classification neural networks. For example, for a ten categories classification task, if the number of training samples for each category is 5. Then, there are 50 samples for training a traditional classification network, while the amount of training data for the proposed few-shot learning architecture is 1225. Therefore, adopting this strategy can significantly increase the amount of data used to train the model. ",
+        "bbox": [
+            94,
+            689,
+            485,
+            875
+        ],
+        "page_idx": 1
+    },
+    {
+        "type": "text",
+        "text": "",
+        "bbox": [
+            513,
+            89,
+            825,
+            102
+        ],
+        "page_idx": 1
+    },
+    {
+        "type": "text",
+        "text": "In the proposed few-shot learning model, 2D CNNs are used to extract feature vectors, so reshape operation is involved in the input stage to covert one-dimensional signals into images with the shape of $3 2 ~ 6 4$ . The conversion method is shown in Fig. 2. For a time-domain signal with the length of 2048, the whole signal is divided into 32 blocks, and each block contains 64 data points. Then the nth block forms the nth row of the image. ",
+        "bbox": [
+            511,
+            108,
+            900,
+            213
+        ],
+        "page_idx": 1
+    },
+    {
+        "type": "image",
+        "img_path": "images/72df723e21a36a0bd66bc34abcd2c4d07e824ddd90a3b34dfa27540949b38320.jpg",
+        "image_caption": [
+            "Fig. 2. The signal to image conversion method used for processing data "
+        ],
+        "image_footnote": [],
+        "bbox": [
+            511,
+            218,
+            897,
+            368
+        ],
+        "page_idx": 1
+    },
+    {
+        "type": "text",
+        "text": "2) Feature extraction: ",
+        "bbox": [
+            534,
+            402,
+            671,
+            415
+        ],
+        "page_idx": 1
+    },
+    {
+        "type": "text",
+        "text": "In this stage, a Siamese network architecture is used to extract features for the input sample pairs. The Siamese network consists of two identical CNNs with the same network structure. For a sample pair $( x _ { i } ^ { k } , x _ { j } ^ { k } )$ , the two samples are fed into two CNNs to generate $F \\left( x _ { i } ^ { k } \\right)$ and $F \\left( x _ { j } ^ { k } \\right)$ respectively, where $k$ denotes the kth sample pair and $F ( x )$ represents the feature vector got by one of the CNN when the input is $x$ . The weights are shared between two twine CNNs. Thus, the feature mapping functions are also the same. As a result, for samples with high similarity, the output vector features are also similar even if they are input into different sub-networks. ",
+        "bbox": [
+            511,
+            416,
+            900,
+            590
+        ],
+        "page_idx": 1
+    },
+    {
+        "type": "table",
+        "img_path": "images/61fbb50a71b688125cc40116eaa3c02797cfcd7ce564a3f4e0ab3e80de95a6a7.jpg",
+        "table_caption": [
+            "TABLE I. DETAILS OF THE PROPOSED 2D CNN "
+        ],
+        "table_footnote": [],
+        "table_body": "<table><tr><td rowspan=1 colspan=1>Layer</td><td rowspan=1 colspan=1>Kernel size/stride</td><td rowspan=1 colspan=1>Kernelnumber</td><td rowspan=1 colspan=1>Output size</td></tr><tr><td rowspan=1 colspan=1>Covolutionl 1</td><td rowspan=1 colspan=1>3×3/1×1</td><td rowspan=1 colspan=1>32</td><td rowspan=1 colspan=1>30×62×32</td></tr><tr><td rowspan=1 colspan=1>Covolutionl 2</td><td rowspan=1 colspan=1>3×3/1X1</td><td rowspan=1 colspan=1>32</td><td rowspan=1 colspan=1>28×60×32</td></tr><tr><td rowspan=1 colspan=1>Maxpooling1</td><td rowspan=1 colspan=1>4×4</td><td rowspan=1 colspan=1>32</td><td rowspan=1 colspan=1>7×15×32</td></tr><tr><td rowspan=1 colspan=1>Convolution 3</td><td rowspan=1 colspan=1>3×3/1×1</td><td rowspan=1 colspan=1>64</td><td rowspan=1 colspan=1>5×13×64</td></tr><tr><td rowspan=1 colspan=1>Convolution 4</td><td rowspan=1 colspan=1>3×3/1×1</td><td rowspan=1 colspan=1>128</td><td rowspan=1 colspan=1>3×11×128</td></tr><tr><td rowspan=1 colspan=1>Maxpooling2</td><td rowspan=1 colspan=1>2×2</td><td rowspan=1 colspan=1>128</td><td rowspan=1 colspan=1>2×6×128</td></tr><tr><td rowspan=1 colspan=1>Fully connected</td><td rowspan=1 colspan=1>512</td><td rowspan=1 colspan=1>1</td><td rowspan=1 colspan=1>512×1</td></tr></table>",
+        "bbox": [
+            514,
+            622,
+            901,
+            731
+        ],
+        "page_idx": 1
+    },
+    {
+        "type": "text",
+        "text": "Inspired by the work of Wen et al. [3], in this paper, we proposed a 2D CNN as the sub-network to extract features for each sample. The proposed network architecture consists of a sequence of convolutional layers with varying kernel numbers and a fixed stride of 1 as shown in TABLE I. In the network, two convolutional layers are connected to compute the feature map. And a pooling layer is followed by two convolutional layers to improve the computation efficiency and make features more robust. The typical pooling operations are averagepooling and max pooling. To optimize the performance of the network, we adopt maxpooling to complete the pooling operation. The feature map in the final maxpooling layer is flattened into a single vector and then fed into a fully connected layer to generate the final feature vector $F ( x )$ for the input $x$ . ",
+        "bbox": [
+            511,
+            738,
+            900,
+            876
+        ],
+        "page_idx": 1
+    },
+    {
+        "type": "discarded",
+        "text": "",
+        "bbox": [
+            486,
+            943,
+            509,
+            952
+        ],
+        "page_idx": 1
+    },
+    {
+        "type": "discarded",
+        "text": "Authorized licensed use limited to: TONGJI UNIVERSITY. Downloaded on April 02,2026 at 00:50:03 UTC from IEEE Xplore. Restrictions apply. ",
+        "bbox": [
+            127,
+            962,
+            864,
+            974
+        ],
+        "page_idx": 1
+    },
+    {
+        "type": "text",
+        "text": "",
+        "bbox": [
+            96,
+            88,
+            486,
+            165
+        ],
+        "page_idx": 2
+    },
+    {
+        "type": "text",
+        "text": "In addition, each convolutional layer is followed by a batch normalization layer to avoid gradient vanishing and accelerate training speed. For the choice of activation function, we use -\u0003\u0004\u0005\u0006\u0007\u0003\b\t\n\u0006\u000b\u0003\f-\t\r\u000b\u0006\u0005\u000e\t\u000f\u0010\u0003\u0011\u0012\u0013\t\u0014\u0015-\t\u0003\f\u0004\u0016\t\u0004\u0015\u000b\u0017\u0015\n\r\u0005\u0006\u0015\u000b\f\n\t\n\f\u0018\u0003-\t \f\u000b\b sigmoidal function for the fully connected layer. ",
+        "bbox": [
+            98,
+            172,
+            486,
+            241
+        ],
+        "page_idx": 2
+    },
+    {
+        "type": "text",
+        "text": "3) Distance measurement: ",
+        "text_level": 1,
+        "bbox": [
+            120,
+            248,
+            284,
+            262
+        ],
+        "page_idx": 2
+    },
+    {
+        "type": "text",
+        "text": "The feature vectors $F \\left( x _ { i } ^ { k } \\right)$ and $F { \\left( x _ { j } ^ { k } \\right) }$ got from twin subnetworks are then input into a layer to compute the distance between them. ",
+        "bbox": [
+            96,
+            263,
+            486,
+            311
+        ],
+        "page_idx": 2
+    },
+    {
+        "type": "text",
+        "text": "In the proposed network, we adopt L1 distance as our distance matrix. The distance between the input vectors $D _ { i , j } ^ { k }$ is calculated by Eq. (1). ",
+        "bbox": [
+            96,
+            316,
+            486,
+            364
+        ],
+        "page_idx": 2
+    },
+    {
+        "type": "equation",
+        "img_path": "images/485fa4bf3047b450a6b388118da27e9f32143ab2b88e1d2f18d10abf0ea50754.jpg",
+        "text": "$$\nD _ { i , j } ^ { k } = \\left\\| F \\big ( x _ { i } ^ { k } \\big ) - F \\big ( x _ { j } ^ { k } \\big ) \\right\\|\n$$",
+        "text_format": "latex",
+        "bbox": [
+            214,
+            377,
+            366,
+            402
+        ],
+        "page_idx": 2
+    },
+    {
+        "type": "text",
+        "text": "4) Output stage: ",
+        "bbox": [
+            117,
+            417,
+            220,
+            433
+        ],
+        "page_idx": 2
+    },
+    {
+        "type": "text",
+        "text": "After the distance $D _ { i , j } ^ { k }$ is measured, a fully connected layer with one neural is applied on $D _ { i , j } ^ { k }$ to convert it to a scaler $H _ { i , j } ^ { k }$ . And a sigmoid function is used to compute the similarity $P _ { i , j } ^ { k }$ for the sample pair. The calculation is given by Eq. (2). ",
+        "bbox": [
+            94,
+            434,
+            483,
+            506
+        ],
+        "page_idx": 2
+    },
+    {
+        "type": "equation",
+        "img_path": "images/60e6a95e2f1eb36b1077988f8923e2fe80e6efa4f5fe0a03a845530b20b95733.jpg",
+        "text": "$$\n\\begin{array} { r } { P _ { i , j } ^ { k } = \\sigma \\Big ( H _ { i , j } ^ { k } \\Big ) } \\end{array}\n$$",
+        "text_format": "latex",
+        "bbox": [
+            243,
+            518,
+            336,
+            540
+        ],
+        "page_idx": 2
+    },
+    {
+        "type": "text",
+        "text": "Where $\\sigma ( . )$ denotes the sigmoid function, which is defined as Eq. (3). ",
+        "bbox": [
+            93,
+            556,
+            483,
+            589
+        ],
+        "page_idx": 2
+    },
+    {
+        "type": "equation",
+        "img_path": "images/c0049e2fb79ff96bb5d5e8312f72e3345f5c729443084103861daa6266716599.jpg",
+        "text": "$$\n\\sigma ( x ) = \\frac { 1 } { 1 + e ^ { - x } }\n$$",
+        "text_format": "latex",
+        "bbox": [
+            243,
+            603,
+            338,
+            632
+        ],
+        "page_idx": 2
+    },
+    {
+        "type": "text",
+        "text": "The output $P _ { i , j } ^ { k }$ ranges from 0 to 1, and the closer $P _ { i , j } ^ { k }$ is to 1, the higher the probability that two samples belong to the same category. ",
+        "bbox": [
+            96,
+            648,
+            486,
+            694
+        ],
+        "page_idx": 2
+    },
+    {
+        "type": "text",
+        "text": "B. Model training and testing ",
+        "text_level": 1,
+        "bbox": [
+            98,
+            700,
+            282,
+            714
+        ],
+        "page_idx": 2
+    },
+    {
+        "type": "text",
+        "text": "As shown in Fig. 3, the general workflow for the Siamese network-based few-shot learning method can be summarized as three main steps: data preparation, model training, and model testing. In this subsection, the detailed explanation for model training and testing is given, while the detailed information of data preparation will be presented \u0006\u000b\t\u0019\u0003\u0004\u0005\u0006\u0015\u000b\t\u001a\u0011 ",
+        "bbox": [
+            98,
+            717,
+            486,
+            796
+        ],
+        "page_idx": 2
+    },
+    {
+        "type": "text",
+        "text": "1) Model training: ",
+        "text_level": 1,
+        "bbox": [
+            120,
+            805,
+            235,
+            818
+        ],
+        "page_idx": 2
+    },
+    {
+        "type": "text",
+        "text": "The input for model training is a sample pair with samples from different or the same categories. The output of the model is a probability $P _ { i , j } ^ { k }$ calculated by Eq. (2), which used to judge whether the input sample pair is from the same class. Let the ground truth $T _ { i , j } ^ { k }$ defined as follow: if $x _ { i } ^ { j }$ and $\\boldsymbol { x } _ { j } ^ { k }$ have the same fault type, $T _ { i , j } ^ { k } { = } 1$ , and $T _ { i , j } ^ { k } { = } 0$ otherwise. Then by calculating the loss $L$ between $P _ { i , j } ^ { k }$ and the ground truth $T _ { i , j } ^ { k }$ , the weights of the network can be updated using the gradient descent algorithm. ",
+        "bbox": [
+            96,
+            819,
+            486,
+            878
+        ],
+        "page_idx": 2
+    },
+    {
+        "type": "text",
+        "text": "",
+        "bbox": [
+            511,
+            89,
+            901,
+            176
+        ],
+        "page_idx": 2
+    },
+    {
+        "type": "image",
+        "img_path": "images/b8b28d5ac3361b47586eeb2a93aabc194b5a4f728980d1b293014edcd5d74406.jpg",
+        "image_caption": [
+            "Fig. 3. General workflow for Siamese network-based few-shot learning model "
+        ],
+        "image_footnote": [],
+        "bbox": [
+            513,
+            186,
+            903,
+            582
+        ],
+        "page_idx": 2
+    },
+    {
+        "type": "text",
+        "text": "In the proposed network, we use Adam optimizer to optimize the network and adopt cross-entropy loss as our loss function, which is calculated by Eq. (4). ",
+        "bbox": [
+            511,
+            619,
+            900,
+            660
+        ],
+        "page_idx": 2
+    },
+    {
+        "type": "equation",
+        "img_path": "images/6c1231b64dd26ed70e0f153461c52c53b3d21c57befe1f48fe9fcd5c8544f749.jpg",
+        "text": "$$\nL \\left( x _ { i } ^ { k } , x _ { j } ^ { k } \\right) = T _ { i , j } ^ { k } \\log ( P _ { i , j } ^ { k } ) + \\left( 1 - T _ { i , j } ^ { k } \\right) \\log \\left( 1 - P _ { i , j } ^ { k } \\right)\n$$",
+        "text_format": "latex",
+        "bbox": [
+            562,
+            671,
+            849,
+            694
+        ],
+        "page_idx": 2
+    },
+    {
+        "type": "text",
+        "text": "2) Model testing: ",
+        "text_level": 1,
+        "bbox": [
+            534,
+            710,
+            640,
+            723
+        ],
+        "page_idx": 2
+    },
+    {
+        "type": "text",
+        "text": "Different from the traditional classification network, the test strategy for $\\mathrm { K }$ -way few-shot learning is shown on the bottom of Fig. 3, where K-way means there are K fault types in total. Firstly, a support set $S$ , which contains $\\mathrm { K }$ samples is established as shown in Eq. (5), and all the samples in the support set are from different categories. ",
+        "bbox": [
+            511,
+            723,
+            900,
+            803
+        ],
+        "page_idx": 2
+    },
+    {
+        "type": "equation",
+        "img_path": "images/18e4329a8a324772192085e68a2b34df21bb661fa582b7e5fccfd93be06f36ac.jpg",
+        "text": "$$\n{ \\cal { S } } = \\left\\{ s _ { 1 } , s _ { 2 } , . . . , s _ { k } \\right\\}\n$$",
+        "text_format": "latex",
+        "bbox": [
+            653,
+            816,
+            758,
+            837
+        ],
+        "page_idx": 2
+    },
+    {
+        "type": "text",
+        "text": "For a given test sample $x _ { t }$ , it will combine with each ",
+        "bbox": [
+            532,
+            853,
+            900,
+            867
+        ],
+        "page_idx": 2
+    },
+    {
+        "type": "discarded",
+        "text": "375 ",
+        "bbox": [
+            486,
+            941,
+            511,
+            952
+        ],
+        "page_idx": 2
+    },
+    {
+        "type": "discarded",
+        "text": "Authorized licensed use limited to: TONGJI UNIVERSITY. Downloaded on April 02,2026 at 00:50:03 UTC from IEEE Xplore. Restrictions apply. ",
+        "bbox": [
+            127,
+            962,
+            864,
+            974
+        ],
+        "page_idx": 2
+    },
+    {
+        "type": "text",
+        "text": "sample in the support set to create the test set $S _ { t }$ , which contains K test pairs as shown in Eq. (6). ",
+        "bbox": [
+            96,
+            89,
+            485,
+            119
+        ],
+        "page_idx": 3
+    },
+    {
+        "type": "equation",
+        "img_path": "images/bd9990dc2dbedcad99fe39622ee92d6f3161e8f30f082b064deb8bec0bdb60da.jpg",
+        "text": "$$\n{ \\cal { S } } _ { t } = \\left\\{ \\left( x _ { t } , s _ { 1 } \\right) , \\left( x _ { t } , s _ { 2 } \\right) , . . . , \\left( x _ { t } , s _ { K } \\right) \\right\\}\n$$",
+        "text_format": "latex",
+        "bbox": [
+            187,
+            132,
+            392,
+            154
+        ],
+        "page_idx": 3
+    },
+    {
+        "type": "text",
+        "text": "Then the sample pairs in the test set are input into the Siamese network to get a probability vector $P$ as shown in Eq. (7), where $p _ { k }$ represents the probability that $x _ { t }$ and $s _ { k }$ belong to the same class. ",
+        "bbox": [
+            94,
+            169,
+            485,
+            226
+        ],
+        "page_idx": 3
+    },
+    {
+        "type": "equation",
+        "img_path": "images/e244191ef6ac2a6a8491087968dc0c0f01441e131a3d3da6e42f12f32401b8dc.jpg",
+        "text": "$$\nP = \\left\\{ p _ { 1 } , p _ { 2 } , . . . , p _ { K } \\right\\}\n$$",
+        "text_format": "latex",
+        "bbox": [
+            230,
+            239,
+            351,
+            261
+        ],
+        "page_idx": 3
+    },
+    {
+        "type": "text",
+        "text": "Finally, the predicted category $C ^ { * }$ for the test sample $x _ { t }$ is calculated by Eq. (8). ",
+        "bbox": [
+            94,
+            277,
+            485,
+            309
+        ],
+        "page_idx": 3
+    },
+    {
+        "type": "equation",
+        "img_path": "images/fdb79083f33c39a40bc3fc3a6779ae1a6f42ec2bb21d777c09b77591cdf4cb44.jpg",
+        "text": "$$\nC ^ { * } = \\arg \\operatorname* { m a x } _ { c } \\left( P \\right)\n$$",
+        "text_format": "latex",
+        "bbox": [
+            222,
+            321,
+            361,
+            342
+        ],
+        "page_idx": 3
+    },
+    {
+        "type": "text",
+        "text": "III. EXPERIMENTS AND RESULTS ",
+        "text_level": 1,
+        "bbox": [
+            183,
+            358,
+            385,
+            371
+        ],
+        "page_idx": 3
+    },
+    {
+        "type": "text",
+        "text": "To verify the effectiveness of the proposed method, we designed two experiments and validate the performances under Case Western Reserve University (CWRU) Bearing Datasets [13]. In this section, the description of the dataset is first given. Then the experimental results and analysis are presented. ",
+        "bbox": [
+            96,
+            376,
+            485,
+            441
+        ],
+        "page_idx": 3
+    },
+    {
+        "type": "text",
+        "text": "A. Dataset description ",
+        "text_level": 1,
+        "bbox": [
+            96,
+            449,
+            236,
+            462
+        ],
+        "page_idx": 3
+    },
+    {
+        "type": "text",
+        "text": "The experimental rolling bearings in CWRU bearing dataset have four conditions: normal, inner race fault, outer race fault, and ball fault. For every fault condition, there are three fault diameters: 0.007inch, 0.014inch, and 0.021 inch respectively. Thus, the dataset contains ten types of fault labels in total as shown in \u001b\u001c\u001d\u0011\u001e\t\u001f, where C1, C2, … and C10 are corresponding to ten fault types. ",
+        "bbox": [
+            96,
+            465,
+            485,
+            556
+        ],
+        "page_idx": 3
+    },
+    {
+        "type": "table",
+        "img_path": "images/cc83734c6328cdb390db98aaf2d6d72a8da1a986991568493e59ad45b0fd307a.jpg",
+        "table_caption": [
+            "TABLE II. THE FAULT TYPE IN CWRU BEARING DATASET "
+        ],
+        "table_footnote": [],
+        "table_body": "<table><tr><td rowspan=1 colspan=1>Fault type</td><td rowspan=1 colspan=1>Faultdiameter(inch)</td><td rowspan=1 colspan=1>Class label</td></tr><tr><td rowspan=1 colspan=1>Normal</td><td rowspan=1 colspan=1>0</td><td rowspan=1 colspan=1>C1</td></tr><tr><td rowspan=1 colspan=1>Ball fault</td><td rowspan=1 colspan=1>0.007</td><td rowspan=1 colspan=1>C2</td></tr><tr><td rowspan=1 colspan=1>Ball fault</td><td rowspan=1 colspan=1>0.014</td><td rowspan=1 colspan=1>C3</td></tr><tr><td rowspan=1 colspan=1>Ball fault</td><td rowspan=1 colspan=1>0.021</td><td rowspan=1 colspan=1>C4</td></tr><tr><td rowspan=1 colspan=1>Innner race fault</td><td rowspan=1 colspan=1>0.007</td><td rowspan=1 colspan=1>C5</td></tr><tr><td rowspan=1 colspan=1>Innner race fault</td><td rowspan=1 colspan=1>0.014</td><td rowspan=1 colspan=1>C6</td></tr><tr><td rowspan=1 colspan=1>Innner race fault</td><td rowspan=1 colspan=1>0.021</td><td rowspan=1 colspan=1>C7</td></tr><tr><td rowspan=1 colspan=1>Outer race fault</td><td rowspan=1 colspan=1>0.007</td><td rowspan=1 colspan=1>C8</td></tr><tr><td rowspan=1 colspan=1>Outer race fault</td><td rowspan=1 colspan=1>0.014</td><td rowspan=1 colspan=1>C9</td></tr><tr><td rowspan=1 colspan=1>Outer race fault</td><td rowspan=1 colspan=1>0.021</td><td rowspan=1 colspan=1>C10</td></tr></table>",
+        "bbox": [
+            99,
+            585,
+            480,
+            712
+        ],
+        "page_idx": 3
+    },
+    {
+        "type": "text",
+        "text": "In experiments, we collected the data under four load conditions from 0 to $3 ~ \\mathrm { h p }$ at a sampling frequency of $1 2 \\mathrm { k H z }$ . Then all the samples are obtained by a sliding window with the length of 2048. For each fault type, 60 samples are selected to create the training set, while 75 samples are collected to create the test set. Therefore, the overall data used in experiments contain 600 samples for training and 750 samples for testing. ",
+        "bbox": [
+            96,
+            718,
+            485,
+            809
+        ],
+        "page_idx": 3
+    },
+    {
+        "type": "text",
+        "text": "B. Performance under different training samples ",
+        "text_level": 1,
+        "bbox": [
+            96,
+            816,
+            398,
+            830
+        ],
+        "page_idx": 3
+    },
+    {
+        "type": "text",
+        "text": "In this experiment, we tested the performance of the proposed few-shot learning model under different training samples. The results were then compared with other machine learning and deep learning models, which include support vector machines (SVM) [12], WDCNN [14], and the proposed 2D CNN. We selected 5, 10, 20, 30, 40, and 60 training samples for each fault type respectively from the training dataset to create six sub-training sets. Each model will be fitted under these six sub-training sets and the whole test set (750 test samples) is then used to evaluate the classification accuracy. When training WDCNN, 2D CNN and few-shot learning model, we use Adam optimizer and set the learning rate as 0.0006. The batch size is determined to be 32. For WDCNN and 2D CNN, the models are trained for 100 epochs, while for few-shot learning, the model is trained for 5000 epochs. ",
+        "bbox": [
+            96,
+            833,
+            485,
+            872
+        ],
+        "page_idx": 3
+    },
+    {
+        "type": "text",
+        "text": "",
+        "bbox": [
+            511,
+            88,
+            898,
+            244
+        ],
+        "page_idx": 3
+    },
+    {
+        "type": "image",
+        "img_path": "images/7925f8f501af015785c05656de55c580076f0417dc84faadd8980fc5c4afbee6.jpg",
+        "image_caption": [
+            "Fig. 4. The comparison results under different training samples in noise-free environment "
+        ],
+        "image_footnote": [],
+        "bbox": [
+            513,
+            253,
+            897,
+            434
+        ],
+        "page_idx": 3
+    },
+    {
+        "type": "text",
+        "text": "Firstly, we made a comparison between the performance of the proposed few-shot learning model and the traditional machine learning algorithm SVM. In the experiment, we set the decision function shape of SVM into one versus one (ovo). As shown in Fig. 4, the classification accuracy of SVM is much lower compared with that of the proposed method and other deep learning models. For the sub-training set with 50 training samples (5 samples for each fault type), the accuracies of WDCNN, 2D CNN, and few-shot learning model are $5 6 . 8 \\%$ $6 4 . 9 \\%$ , and $7 1 . 8 \\%$ respectively, while the accuracy for SVM is only $3 5 . 7 \\%$ . When using 600 training samples to fit the model, the few-shot learning method achieved an accuracy of $9 6 . 2 \\%$ which is $2 7 \\%$ higher than that of SVM. ",
+        "bbox": [
+            511,
+            474,
+            900,
+            643
+        ],
+        "page_idx": 3
+    },
+    {
+        "type": "text",
+        "text": "Next, we verified whether the proposed method has a better performance compared with 2D CNN and WDCNN. When using the sub-training set that contains 50 samples to fit the models, the few-shot learning method could achieve accuracy of $7 1 . 8 \\%$ , which is $6 . 9 \\%$ higher than that of 2D CNN and $1 5 \\%$ higher than that of WDCNN. When the number of training samples is set to 100, the classification accuracy of the proposed method is $8 . 7 \\%$ higher than 2D CNN and $1 9 . 6 \\%$ higher than that of WDCNN. As the number of training samples adds to 300, the classification accuracy of the few-shot learning model and 2D CNN are very close, with the figure of $9 5 . 4 \\%$ and $9 4 . 9 \\%$ . When the training samples finally increase to 600, these three algorithms all achieved accuracies over $9 5 \\%$ and 2D CNN outperforms few-shot learning model by $2 . 2 \\%$ in accuracy. ",
+        "bbox": [
+            509,
+            650,
+            898,
+            844
+        ],
+        "page_idx": 3
+    },
+    {
+        "type": "text",
+        "text": "The experimental results show that the proposed few-shot learning model achieves much higher accuracy than SVM and has a better performance compared with traditional deep learning classification networks when training data are limited. ",
+        "bbox": [
+            509,
+            852,
+            900,
+            878
+        ],
+        "page_idx": 3
+    },
+    {
+        "type": "discarded",
+        "text": "376 ",
+        "bbox": [
+            486,
+            943,
+            511,
+            952
+        ],
+        "page_idx": 3
+    },
+    {
+        "type": "discarded",
+        "text": "Authorized licensed use limited to: TONGJI UNIVERSITY. Downloaded on April 02,2026 at 00:50:03 UTC from IEEE Xplore. Restrictions apply. ",
+        "bbox": [
+            129,
+            962,
+            864,
+            974
+        ],
+        "page_idx": 3
+    },
+    {
+        "type": "text",
+        "text": "",
+        "bbox": [
+            96,
+            88,
+            485,
+            114
+        ],
+        "page_idx": 4
+    },
+    {
+        "type": "text",
+        "text": "C. Performance under different noise ",
+        "text_level": 1,
+        "bbox": [
+            98,
+            122,
+            328,
+            136
+        ],
+        "page_idx": 4
+    },
+    {
+        "type": "text",
+        "text": "To simulate the complex working environment of rolling bearings, white Gaussian noise is added to the original signal with different signal-noise ratio (SNR), where a smaller value of SNR represents a stronger noise. In this experiment, the effectiveness of the proposed few-shot learning model is verified in different noise environment with SNR ranges from $0 { \\mathrm { ~ d B } }$ to $6 { \\mathrm { ~ d B ~ } }$ and the results will be compared with the 2D CNN. For each noise environment, the model will also be trained under different training samples as the first experiment. ",
+        "bbox": [
+            96,
+            138,
+            485,
+            255
+        ],
+        "page_idx": 4
+    },
+    {
+        "type": "text",
+        "text": "The experimental results are shown in \u001b\u001c\u001d\u0011\u001e\t \u001a. It is clearly shown that the stronger the noise is, the lower the classification accuracy will be. Under the 0 dB noise environment, the few-shot learning model achieves $8 4 . 0 \\%$ accuracy in 600 training samples while the accuracy for the 6 dB noise environment is much larger, with the figure of $9 4 . 4 \\%$ . ",
+        "bbox": [
+            96,
+            262,
+            485,
+            340
+        ],
+        "page_idx": 4
+    },
+    {
+        "type": "table",
+        "img_path": "images/895d710728a3b93d8d9b4a5e9985fe6913d52a8810caaa1482615d111875333d.jpg",
+        "table_caption": [
+            "TABLE III. THE CLASSIFICATION ACCURACY UNDER DIFFERENT NOISE "
+        ],
+        "table_footnote": [],
+        "table_body": "<table><tr><td rowspan=2 colspan=1>model</td><td rowspan=2 colspan=1>Trainingsamples</td><td rowspan=1 colspan=5>SNR (dB)</td></tr><tr><td rowspan=1 colspan=1>0</td><td rowspan=1 colspan=1>2</td><td rowspan=1 colspan=1>4</td><td rowspan=1 colspan=1>6</td><td rowspan=1 colspan=1>None</td></tr><tr><td rowspan=6 colspan=1>2DCNN</td><td rowspan=1 colspan=1>50</td><td rowspan=1 colspan=1>47.3</td><td rowspan=1 colspan=1>55.3</td><td rowspan=1 colspan=1>59.2</td><td rowspan=1 colspan=1>61.2</td><td rowspan=1 colspan=1>64.9</td></tr><tr><td rowspan=1 colspan=1>100</td><td rowspan=1 colspan=1>57.7</td><td rowspan=1 colspan=1>61.7</td><td rowspan=1 colspan=1>66.4</td><td rowspan=1 colspan=1>70.6</td><td rowspan=1 colspan=1>76.3</td></tr><tr><td rowspan=1 colspan=1>200</td><td rowspan=1 colspan=1>75.1</td><td rowspan=1 colspan=1>77.1</td><td rowspan=1 colspan=1>79.3</td><td rowspan=1 colspan=1>82.3</td><td rowspan=1 colspan=1>91.7</td></tr><tr><td rowspan=1 colspan=1>300</td><td rowspan=1 colspan=1>76.4</td><td rowspan=1 colspan=1>84.0</td><td rowspan=1 colspan=1>88.7</td><td rowspan=1 colspan=1>89.5</td><td rowspan=1 colspan=1>94.9</td></tr><tr><td rowspan=1 colspan=1>400</td><td rowspan=1 colspan=1>80.7</td><td rowspan=1 colspan=1>85.9</td><td rowspan=1 colspan=1>89.1</td><td rowspan=1 colspan=1>90.3</td><td rowspan=1 colspan=1>95.7</td></tr><tr><td rowspan=1 colspan=1>600</td><td rowspan=1 colspan=1>81.7</td><td rowspan=1 colspan=1>86.1</td><td rowspan=1 colspan=1>91.6</td><td rowspan=1 colspan=1>92.2</td><td rowspan=1 colspan=1>98.4</td></tr><tr><td rowspan=1 colspan=1></td><td rowspan=1 colspan=1></td><td rowspan=1 colspan=1></td><td rowspan=1 colspan=1></td><td rowspan=1 colspan=1></td><td rowspan=1 colspan=1></td><td rowspan=1 colspan=1></td></tr><tr><td rowspan=6 colspan=1>Few-shot</td><td rowspan=1 colspan=1>50</td><td rowspan=1 colspan=1>60.2</td><td rowspan=1 colspan=1>71.8</td><td rowspan=1 colspan=1>64.0</td><td rowspan=1 colspan=1>65.2</td><td rowspan=1 colspan=1>71.8</td></tr><tr><td rowspan=1 colspan=1>100</td><td rowspan=1 colspan=1>65.0</td><td rowspan=1 colspan=1>67.1</td><td rowspan=1 colspan=1>74.6</td><td rowspan=1 colspan=1>76.6</td><td rowspan=1 colspan=1>87.6</td></tr><tr><td rowspan=1 colspan=1>200</td><td rowspan=1 colspan=1>75.0</td><td rowspan=1 colspan=1>80.4</td><td rowspan=1 colspan=1>85.0</td><td rowspan=1 colspan=1>89.6</td><td rowspan=1 colspan=1>93.4</td></tr><tr><td rowspan=1 colspan=1>300</td><td rowspan=1 colspan=1>80.1</td><td rowspan=1 colspan=1>83.1</td><td rowspan=1 colspan=1>89.0</td><td rowspan=1 colspan=1>91.0</td><td rowspan=1 colspan=1>95.4</td></tr><tr><td rowspan=1 colspan=1>400</td><td rowspan=1 colspan=1>81.8</td><td rowspan=1 colspan=1>85.2</td><td rowspan=1 colspan=1>89.6</td><td rowspan=1 colspan=1>93.8</td><td rowspan=1 colspan=1>96.0</td></tr><tr><td rowspan=1 colspan=1>600</td><td rowspan=1 colspan=1>84.0</td><td rowspan=1 colspan=1>89.0</td><td rowspan=1 colspan=1>92.0</td><td rowspan=1 colspan=1>94.4</td><td rowspan=1 colspan=1>96.2</td></tr></table>",
+        "bbox": [
+            93,
+            369,
+            485,
+            540
+        ],
+        "page_idx": 4
+    },
+    {
+        "type": "image",
+        "img_path": "images/f5f1d095270e11a18f64d40d95014f7be9b01f973c5e29a7f5b8435947db127a.jpg",
+        "image_caption": [
+            "Fig. 5. The comparison results under different noise environment "
+        ],
+        "image_footnote": [],
+        "bbox": [
+            98,
+            549,
+            473,
+            753
+        ],
+        "page_idx": 4
+    },
+    {
+        "type": "text",
+        "text": "To have a better insight into the comparison results of two models when different intensity of noise is added, Fig. 5 is plotted. As Fig.5 shows, the few-shot learning model always obtains higher accuracies than 2D CNN when using subtraining sets which contain 50 to 200 samples to fit the model. Especially, under 0 dB noise environment with 50 training samples, the proposed model performs $1 2 . 9 \\%$ higher in accuracy with 2D CNN. However, when the number of samples used to train the model adds to 300, the accuracies got by two models are close under all noise environments. ",
+        "bbox": [
+            96,
+            787,
+            485,
+            878
+        ],
+        "page_idx": 4
+    },
+    {
+        "type": "text",
+        "text": "",
+        "bbox": [
+            509,
+            88,
+            898,
+            127
+        ],
+        "page_idx": 4
+    },
+    {
+        "type": "text",
+        "text": "IV. CONCLUSIONS ",
+        "text_level": 1,
+        "bbox": [
+            642,
+            137,
+            754,
+            150
+        ],
+        "page_idx": 4
+    },
+    {
+        "type": "text",
+        "text": "In this paper, a Siamese network-based few-shot learning method is proposed to address the data scarcity problem for rolling bearing fault diagnosis. The model is trained to judge whether two samples belong to the same category, which is achieved by measuring the distance between the feature vectors of the sample pair input into the Siamese 2D CNN network. ",
+        "bbox": [
+            511,
+            155,
+            898,
+            233
+        ],
+        "page_idx": 4
+    },
+    {
+        "type": "text",
+        "text": "Our model was validated on CWRU bearing datasets and two experiments are conducted to compare its performance with other machine learning and deep learning algorithms. The experimental results show that the proposed model has higher classification accuracies under different noise environment for bearing fault diagnosis with limited training samples, proving the effectiveness of our few-shot learning method. ",
+        "bbox": [
+            511,
+            239,
+            898,
+            330
+        ],
+        "page_idx": 4
+    },
+    {
+        "type": "text",
+        "text": "ACKNOWLEDGMENT ",
+        "text_level": 1,
+        "bbox": [
+            643,
+            342,
+            767,
+            353
+        ],
+        "page_idx": 4
+    },
+    {
+        "type": "text",
+        "text": "This work was supported by The National Key Research and Development Program of China (2018YFB1702401). ",
+        "bbox": [
+            509,
+            358,
+            898,
+            385
+        ],
+        "page_idx": 4
+    },
+    {
+        "type": "text",
+        "text": "REFERENCES ",
+        "text_level": 1,
+        "bbox": [
+            665,
+            395,
+            745,
+            406
+        ],
+        "page_idx": 4
+    },
+    {
+        "type": "text",
+        "text": "[1] A. Rai and S.H. Upadhyay, \"A Review On Signal Processing Techniques Utilized in the Fault Diagnosis of Rolling Element Bearings,\" Tribol. Int., vol. 96, pp. 289-306, 2016.   \n[2] Y. LeCun, Y. Bengio and G. Hinton, \"Deep Learning,\" Nature, vol. 521, no. 7553, pp. 436-444, 2015.   \n[3] L. Wen, X. Li, L. Gao and Y. Zhang, \"A New Convolutional Neural Network-Based Data-Driven Fault Diagnosis Method,\" IEEE T. Ind. Electron., vol. 65, no. 7, pp. 5990-5998, 2018.   \n[4] H. Wang, Z. Liu, D. Peng and Y. Qin, \"Understanding and Learning Discriminant Features based on Multiattention 1DCNN for Wheelset Bearing Fault Diagnosis,\" in IEEE Transactions on Industrial Informatics, vol. 16, no. 9, pp. 5735-5745, Sept. 2020.   \n[5] D. Peng, Z. Liu, H. Wang, Y. Qin and L. Jia, \"A Novel Deeper One-Dimensional CNN With Residual Learning for Fault Diagnosis of Wheelset Bearings in High-Speed Trains,\" in IEEE Access, vol. 7, pp. 10278-10293, 2019.   \n[6] D. Peng, H. Wang, Z. Liu, W. Zhang, M.J. Zuo and J. Chen, \"Multibranch and Multiscale CNN for Fault Diagnosis of Wheelset Bearings Under Strong Noise and Variable Load Condition,\" IEEE Transactions on Industrial Informatics, vol. 16; no. 7, pp. 4949-4960, 2020.   \n[7] Q. Xing-yu, Z. Peng, X. Chengcheng and F. Dong-dong, \"RNN-Based Method for Fault Diagnosis of Grinding System,\" in, 2017, pp. 673-678.   \n[8] B. Yang, Y. Lei, F. Jia and S. Xing, \"An Intelligent Fault Diagnosis Approach Based On Transfer Learning From Laboratory Bearings to Locomotive Bearings,\" Mech. Syst. Signal $P r$ ., vol. 122, pp. 692-706, 2019.   \n[9] C. Finn, P. Abbeel and S. Levine, \"Model-agnostic meta-learning for fast adaptation of deep networks\", Proceedings of the 34th International Conference on Machine Learning (ICML), vol. 70, pp. 1126-1135, 2017.   \n[10] Snell Jake, Kevin Swersky and Richard Zemel, \"Prototypical networks for few-shot learning\", Advances in Neural Information Processing Systems, pp. 4080-4090, 2017.   \n[11] P. Xiong, K. He, A. Song and P.X. Liu, \"A Novel Multi-Modal One-Shot Learning Method for Texture Recognition,\" IEEE Access, vol. 7, pp. 182538-182547, 2019.   \n[12] A. Zhang, S. Li, Y. Cui, W. Yang, R. Dong and J. Hu, \"Limited Data Rolling Bearing Fault Diagnosis with Few-Shot Learning,\" IEEE Access, vol. 7, pp. 110895-110904, 2019.   \n[13] X. Lou and K.A. Loparo, \"Bearing Fault Diagnosis Based On Wavelet ",
+        "bbox": [
+            509,
+            411,
+            900,
+            878
+        ],
+        "page_idx": 4
+    },
+    {
+        "type": "discarded",
+        "text": "",
+        "bbox": [
+            486,
+            943,
+            509,
+            952
+        ],
+        "page_idx": 4
+    },
+    {
+        "type": "discarded",
+        "text": "Authorized licensed use limited to: TONGJI UNIVERSITY. Downloaded on April 02,2026 at 00:50:03 UTC from IEEE Xplore. Restrictions apply. ",
+        "bbox": [
+            127,
+            962,
+            864,
+            974
+        ],
+        "page_idx": 4
+    },
+    {
+        "type": "text",
+        "text": "Transform and Fuzzy Inference,\" Mechanical Systems & Signal Processing, vol. 18, no. 5, pp. 1077-1095, 2004. [14] W. Zhang, G. Peng, C. Li, Y. Chen and Z. Zhang, \"A New Deep ",
+        "bbox": [
+            96,
+            89,
+            485,
+            126
+        ],
+        "page_idx": 5
+    },
+    {
+        "type": "discarded",
+        "text": "378 ",
+        "bbox": [
+            486,
+            943,
+            511,
+            952
+        ],
+        "page_idx": 5
+    },
+    {
+        "type": "discarded",
+        "text": "Authorized licensed use limited to: TONGJI UNIVERSITY. Downloaded on April 02,2026 at 00:50:03 UTC from IEEE Xplore. Restrictions apply. ",
+        "bbox": [
+            130,
+            962,
+            864,
+            974
+        ],
+        "page_idx": 5
+    },
+    {
+        "type": "discarded",
+        "text": "Learning Model for Fault Diagnosis with Good Anti-Noise and Domain Adaptation Ability On Raw Vibration Signals,\" Sensors-Basel, vol. 17, no. 2, pp. 425, 2017. ",
+        "bbox": [
+            537,
+            89,
+            898,
+            121
+        ],
+        "page_idx": 5
+    }
+]

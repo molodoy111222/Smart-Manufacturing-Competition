@@ -1,0 +1,1076 @@
+[
+    {
+        "type": "text",
+        "text": "Novel Preprocessing and Data Augmentation Method for Bearing Fault Diagnosis ",
+        "text_level": 1,
+        "bbox": [
+            132,
+            59,
+            865,
+            121
+        ],
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "Mohammad Mahdi Montasseri School of Electrical and Computer Engineering University of Tehran Tehran, Iran m.montaseri@ut.ac.ir ",
+        "bbox": [
+            126,
+            159,
+            418,
+            220
+        ],
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "Jawad Faiz School of Electrical and Computer Engineering University of Tehran Tehran, Iran jfaiz@ut.ac.ir ",
+        "bbox": [
+            579,
+            159,
+            873,
+            222
+        ],
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "Farbod Parvin School of Electrical and Computer Engineering University of Tehran Tehran, Iran farbod.parvin@ut.ac.ir ",
+        "bbox": [
+            126,
+            237,
+            418,
+            299
+        ],
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "Ahmad Kalhor School of Electrical and Computer Engineering University of Tehran Tehran, Iran akalhor@ut.ac.ir ",
+        "bbox": [
+            581,
+            237,
+            873,
+            299
+        ],
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "Abstract—To avoid financial and life risks, early diagnose of bearing faults is particularly important, and this has made intelligent fault diagnosis popular. Intelligent fault diagnosis faces challenges such as the need for sufficient data and suitable performance for noisy data. This paper presents a preprocessing and data augmentation method to improve the performance of a few-shot learning method based on these two challenges. In this method first vibration signal is converted to twodimensional images by means of mel spectrogram, then two image processing methods, namely, histogram equalization and gamma correction are applied. Finally, a data augmentation method based on gamma correction method is used. By using the Case Western Reserve University dataset, it is shown that the proposed method can improve the fault diagnosis process. ",
+        "bbox": [
+            75,
+            343,
+            484,
+            515
+        ],
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "Keywords—bearing fault detection, signal processing, image enhancement, few-shot learning, deep learning ",
+        "bbox": [
+            73,
+            527,
+            484,
+            552
+        ],
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "I. INTRODUCTION ",
+        "text_level": 1,
+        "bbox": [
+            213,
+            561,
+            339,
+            573
+        ],
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "Bearings are an important part of rotating equipment in industry that are easily damaged due to exposure to forces on them. In general, fault detection methods include: methods based on physical models, methods based on signal processing, data-driven methods, and hybrid methods. Datadriven methods have attracted a lot of attention. Deep learning methods are one of the data-driven methods that are a branch of machine learning and have grown strongly in recent years and achieved many achievements in different fields such as image processing, machine vision, and speech recognition. Compared with traditional fault detection methods that require feature engineering and expertise, deep learning-based methods can achieve higher accuracy [1]. ",
+        "bbox": [
+            75,
+            586,
+            484,
+            755
+        ],
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "Fault detection using deep learning faces challenges such as the small number of fault data, the noise of the vibration signal, and the variability of the operating conditions of electric machines. ",
+        "bbox": [
+            73,
+            762,
+            485,
+            813
+        ],
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "Deep neural networks need a large number of data to perform properly, but electric machines cannot be used in fault conditions, and it is not possible to collect a large number of fault data. To solve this problem, solutions have been proposed, which include data augmentation, transfer learning, and few-shot learning [2]. In data augmentation methods, it is tried to generate additional data using different methods based on the existing data to increase the amount of data. One of the data generation methods is the use of generative adversarial network (GAN), which use existing data to produce artificial data; in this case, the proper performance of the network depends on the quality of the generated data. In transfer learning, pre-trained networks are used. In this case, a network should be used that is trained on a similar task with a large amount of data. In the few-shot learning method, a method is used based on learning similarity of input pairs that can be trained well with a small amount of data, which is also used in this paper and will be more explained further. ",
+        "bbox": [
+            75,
+            820,
+            485,
+            912
+        ],
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "",
+        "bbox": [
+            514,
+            343,
+            924,
+            484
+        ],
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "In data-driven methods, one of the important challenges to achieve the desired results is the used type. By applying appropriate pre-processing, the collected raw data can be transferred into data that can achieve more favorable results for various reasons. For example, by using signal processing methods, the signal can be converted from the time domain to the frequency domain. The advantage of frequency-domain over the time-domain analysis is that the frequency-domain method can detect the required specific frequency components effortlessly [3]. The bearing vibration signals are the combination of periodic components, which are cyclic, time invariance and non-stationary, leading to the development of time-frequency analysis approaches [3]. Some data preprocessing techniques have been discussed in [4]. ",
+        "bbox": [
+            514,
+            492,
+            924,
+            674
+        ],
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "A bearing fault detection method based on a pattern recognition technique for time-domain features through the artificial neural networks (ANNs) has been proposed in [5]. Wavelet packet transform (WPT) energy of stator current of induction motor can be used for bearing fault detection [6]. A method based on Park’s vector approach for bearing fault detection using three-phase stator current analysis has been introduced in [7]. Time-domain features of the vibration signal for bearing fault detection using an intelligent filter which is a cascade neural network, has been used in [8]. A fusion model has been presented in [9] to increase the classification accuracy of support vector machines (SVMs) for induction motor bearing fault detection in which time-domain features of stator current signals has been used. The siamese network has been presented in [10], for the one-shot image recognition. A siamese neural network as an ANN contains two identical networks uses the same weights to compute comparable output vectors for two different inputs [11]. Few-shot learning methods have been successfully applied to a wide variety of tasks, including fault detection [12-15]. The challenge of the limited number of data has been considered in [15] and presented a few-shot learning method based on the Siamese neural network, which is based on a deep convolutional neural network with wide first layer kernels. ",
+        "bbox": [
+            514,
+            682,
+            924,
+            901
+        ],
+        "page_idx": 0
+    },
+    {
+        "type": "discarded",
+        "text": "979-8-3503-9374-3/23/\\$31.00 ©2023 IEEE",
+        "bbox": [
+            72,
+            946,
+            310,
+            954
+        ],
+        "page_idx": 0
+    },
+    {
+        "type": "discarded",
+        "text": "Authorized licensed use limited to: TONGJI UNIVERSITY. Downloaded on April 02,2026 at 00:52:12 UTC from IEEE Xplore. Restrictions apply. ",
+        "bbox": [
+            100,
+            964,
+            872,
+            975
+        ],
+        "page_idx": 0
+    },
+    {
+        "type": "discarded",
+        "text": "2023 3rd International Conference on Electrical Machines and Drives (ICEMD), 20-21 December 2023, Tehran, Iran. ",
+        "bbox": [
+            70,
+            41,
+            865,
+            55
+        ],
+        "page_idx": 0
+    },
+    {
+        "type": "discarded",
+        "text": "2023 3rd International Conference on Electrical Machines and Drives (ICEMD) | 979-8-3503-9374-3/23/\\$31.00 ©2023 IEEE | DOI: 10.1109/ICEMD60816.2023.10429509 ",
+        "bbox": [
+            15,
+            254,
+            35,
+            842
+        ],
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "",
+        "bbox": [
+            75,
+            62,
+            485,
+            154
+        ],
+        "page_idx": 1
+    },
+    {
+        "type": "text",
+        "text": "In the present paper, according to the challenges raised, a data pre-processing and a data augmentation method for the few-shot learning method introduced in [15] are used aiming to improve the performance of the method. ",
+        "bbox": [
+            73,
+            161,
+            485,
+            213
+        ],
+        "page_idx": 1
+    },
+    {
+        "type": "text",
+        "text": "The rest of the paper is organized as follows: section Ⅱ explains some theoretical concepts, required prerequisites, the proposed method and implementation of desired model in details. In section Ⅲ experiments and results are discussed. Finally, section Ⅳ concludes the paper. ",
+        "bbox": [
+            73,
+            219,
+            485,
+            286
+        ],
+        "page_idx": 1
+    },
+    {
+        "type": "text",
+        "text": "II. THEORETICAL BACKGROUNDS AND PROPOSED METHOD ",
+        "text_level": 1,
+        "bbox": [
+            78,
+            295,
+            472,
+            307
+        ],
+        "page_idx": 1
+    },
+    {
+        "type": "text",
+        "text": "A. Few-shot learning ",
+        "text_level": 1,
+        "bbox": [
+            73,
+            323,
+            225,
+            336
+        ],
+        "page_idx": 1
+    },
+    {
+        "type": "text",
+        "text": "In few-shot learning, the model is trained using pairs of similar pairs of different class data, and the output of the model is the probability that the pairs of data are similar [5]. To determine the class of the query data in the testing process, first it is paired with each data of the support set, then, each pair given to the model, and according to the obtained probabilities, class of query data determined as follows [15]: ",
+        "bbox": [
+            73,
+            339,
+            485,
+            431
+        ],
+        "page_idx": 1
+    },
+    {
+        "type": "equation",
+        "img_path": "images/6a6e1c5aecc8fb2192575d117439c032cf96b1f41abe8f81ec111aeda9c1d54a.jpg",
+        "text": "$$\nC { \\big ( } { \\hat { x } } , ( S _ { 1 } , \\ldots , S _ { N } ) { \\big ) } = a r g m a x ( \\sum _ { n = 1 } ^ { N } P ( { \\hat { x } } , x _ { c n } ) ) , x _ { c n } \\in S _ { n }\n$$",
+        "text_format": "latex",
+        "bbox": [
+            72,
+            435,
+            460,
+            460
+        ],
+        "page_idx": 1
+    },
+    {
+        "type": "text",
+        "text": "where $S$ is the support set, $C$ is the number of classes, $N$ is the number of shots, and $\\widehat { x }$ is the query data. The support set contains $N$ data of each class, each data of $S$ forms a pair with the query data and that pair given as input to the Siamese network. The following equation shows support set for $N { = } 1$ [15]. ",
+        "bbox": [
+            73,
+            471,
+            485,
+            554
+        ],
+        "page_idx": 1
+    },
+    {
+        "type": "equation",
+        "img_path": "images/f797c82a578cd773741561d31c8c3715cf13e9e1a1f713051f32e677b40705e4.jpg",
+        "text": "$$\nS = \\{ ( x _ { 1 } , y _ { 1 } ) , \\dots , ( x _ { K } , y _ { K } ) \\}\n$$",
+        "text_format": "latex",
+        "bbox": [
+            72,
+            559,
+            260,
+            577
+        ],
+        "page_idx": 1
+    },
+    {
+        "type": "text",
+        "text": "B. Prepared dataset ",
+        "text_level": 1,
+        "bbox": [
+            73,
+            586,
+            216,
+            599
+        ],
+        "page_idx": 1
+    },
+    {
+        "type": "text",
+        "text": "Similar to [15], the 12k drive side sensor data related to the drive end bearing fault from the Case Western Reserve University (CWRU) dataset [16] is used as input data. A half of the signal is considered for training and a half for testing. In the training part, a sliding window with a size of 2048 points and a sliding size of 80 points is used, and in the testing part, a window with a size of 2048 and a sliding size of 2048 points is employed. By applying this method, a set according to Table Ⅰ is obtained. The input data of the model is a set of pairs that are from the same class or from different classes. ",
+        "bbox": [
+            73,
+            603,
+            485,
+            733
+        ],
+        "page_idx": 1
+    },
+    {
+        "type": "text",
+        "text": "III. DATA PREPROCESSING ",
+        "text_level": 1,
+        "bbox": [
+            75,
+            741,
+            248,
+            752
+        ],
+        "page_idx": 1
+    },
+    {
+        "type": "text",
+        "text": "Fig. 1 shows the data processing stage. In the proposed method, the raw signal is first converted to the time-frequency domain using the Mel Spectrogram used [17-19]. Then, the obtained two-dimensional (2D) array (a gray level image) is converted to better quality images by using two histogram equalization and gamma correction transformations respectively. Finally, data augmentation is performed based on the gamma correction method. Table Ⅱ presents the parameters used to calculate the mel-spectrogram; these parameters are optimized based on Table Ⅳ. ",
+        "bbox": [
+            73,
+            760,
+            485,
+            890
+        ],
+        "page_idx": 1
+    },
+    {
+        "type": "table",
+        "img_path": "images/1198a58ab4f7f8f8a9ecaf52bc6899d8d33ab5c1f252f67e0a0423c39f1f182b.jpg",
+        "table_caption": [
+            "Table Ⅰ. DESCRIPTION OF ROLLING BEARING DATASETS [15] "
+        ],
+        "table_footnote": [],
+        "table_body": "<table><tr><td colspan=\"2\">Fault Location</td><td>None</td><td></td><td>Ball</td><td></td><td>Inner Race</td><td></td><td></td><td>Outer Race</td><td></td><td></td><td>Load</td></tr><tr><td colspan=\"2\">Fault Diameter (inch) Fault Labels</td><td>0 1</td><td>2</td><td>0.007 0.014 0.021 0.0070.014 0.021 0.0070.014 0.021 3</td><td>4</td><td>5</td><td>6</td><td>7</td><td>8</td><td>9</td><td>10</td><td></td></tr><tr><td rowspan=\"2\">Dataset A</td><td>Train Test</td><td>660</td><td>660</td><td>660</td><td>660</td><td>660</td><td>660</td><td>660</td><td>660</td><td>660</td><td>660</td><td>1</td></tr><tr><td></td><td>25</td><td>25</td><td>25</td><td>25</td><td>25</td><td>25</td><td>25</td><td>25</td><td>25</td><td>25</td><td></td></tr><tr><td rowspan=\"2\">Dataset B</td><td>Train</td><td>660</td><td>660</td><td>660</td><td>660</td><td>660</td><td>660</td><td>660</td><td>660</td><td>660</td><td>660</td><td>2</td></tr><tr><td>Test</td><td>25</td><td>25</td><td>25</td><td>25</td><td>25</td><td>25</td><td>25</td><td>25</td><td>25</td><td>25</td><td></td></tr><tr><td rowspan=\"2\">Dataset C</td><td>Train</td><td>660</td><td>660</td><td>660</td><td>660</td><td>660</td><td>660</td><td>660</td><td>660</td><td>660</td><td>660</td><td></td></tr><tr><td>Test</td><td>25</td><td>25</td><td>25</td><td>25</td><td>25</td><td>25</td><td>25</td><td>25</td><td>25</td><td>25</td><td>3</td></tr><tr><td rowspan=\"2\">Dataset D</td><td>Train</td><td>1980</td><td>1980</td><td>1980</td><td>1980</td><td>1980</td><td>1980</td><td>1980</td><td>1980</td><td>1980</td><td>1980</td><td></td></tr><tr><td>Test</td><td>75</td><td>75</td><td>75</td><td>75</td><td>75</td><td>75</td><td>75</td><td>75</td><td>75</td><td>75</td><td>1,2.3</td></tr></table>",
+        "bbox": [
+            515,
+            81,
+            922,
+            207
+        ],
+        "page_idx": 1
+    },
+    {
+        "type": "table",
+        "img_path": "images/704e1b3033ba7d82a00c74564a4be22500fa243b30217da4237ce505688ffcc1.jpg",
+        "table_caption": [
+            "TABLE Ⅱ. PARAMETERS USED FOR CALCULATION OF MEL-SPECTROGRAM "
+        ],
+        "table_footnote": [],
+        "table_body": "<table><tr><td>sr</td><td>hop length</td><td>n_mels</td><td>window</td><td>n_FFT</td></tr><tr><td>6000</td><td>64</td><td>33</td><td>Hanning window</td><td>2048</td></tr></table>",
+        "bbox": [
+            512,
+            241,
+            924,
+            290
+        ],
+        "page_idx": 1
+    },
+    {
+        "type": "image",
+        "img_path": "images/a40a175074560340b47b9f5b2cd04a79b1dca79afb6d39522bac0530115c6b77.jpg",
+        "image_caption": [
+            "Fig. 1. Preprocess of each data "
+        ],
+        "image_footnote": [],
+        "bbox": [
+            547,
+            308,
+            939,
+            573
+        ],
+        "page_idx": 1
+    },
+    {
+        "type": "text",
+        "text": "In Table Ⅱ, sr is the sampling rate, hop length is the number of samples between successive frames, n_mels is the number of generated Mel bands, window is the window that is considered to calculate the Fourier transform., and n_FFT is the length of the FFT window. ",
+        "bbox": [
+            512,
+            602,
+            924,
+            667
+        ],
+        "page_idx": 1
+    },
+    {
+        "type": "text",
+        "text": "After obtaining Mel-spectrogram in the data preprocessing, the values are scaled to the range of 0 to 255 ",
+        "bbox": [
+            512,
+            674,
+            924,
+            701
+        ],
+        "page_idx": 1
+    },
+    {
+        "type": "text",
+        "text": "numbers to reach a 2D array, or a grayscale image. Considering that only the parameters from the training data can be used and there is no information from the test data, the minimum and maximum values in all training data are used as the minimum and maximum values in following equation: ",
+        "bbox": [
+            512,
+            707,
+            924,
+            773
+        ],
+        "page_idx": 1
+    },
+    {
+        "type": "equation",
+        "img_path": "images/76920e25e16c02f7a6ccff49029c20a0fb89e714142d2afa6cd628ffaeced802.jpg",
+        "text": "$$\n\\begin{array} { r } { X _ { n e w } = \\frac { X - \\operatorname* { m i n } ( X ) } { \\operatorname* { m a x } ( X ) - \\operatorname* { m i n } ( X ) } ( 2 5 5 ) } \\end{array}\n$$",
+        "text_format": "latex",
+        "bbox": [
+            534,
+            779,
+            734,
+            804
+        ],
+        "page_idx": 1
+    },
+    {
+        "type": "text",
+        "text": "for each data entered into this process. Finally, the resulting values are clip between 0 and 255. ",
+        "bbox": [
+            512,
+            808,
+            924,
+            834
+        ],
+        "page_idx": 1
+    },
+    {
+        "type": "text",
+        "text": "After performing the mentioned transformations, our data transforms to grayscale images and now the image processing methods can be used to improve the quality of the images. ",
+        "bbox": [
+            512,
+            842,
+            924,
+            881
+        ],
+        "page_idx": 1
+    },
+    {
+        "type": "discarded",
+        "text": "Authorized licensed use limited to: TONGJI UNIVERSITY. Downloaded on April 02,2026 at 00:52:12 UTC from IEEE Xplore. Restrictions apply. ",
+        "bbox": [
+            122,
+            964,
+            870,
+            976
+        ],
+        "page_idx": 1
+    },
+    {
+        "type": "text",
+        "text": "C. Histogram equalization ",
+        "text_level": 1,
+        "bbox": [
+            75,
+            64,
+            260,
+            77
+        ],
+        "page_idx": 2
+    },
+    {
+        "type": "text",
+        "text": "Histogram equalization is an image processing method that results in better quality and high contrast [20]. To perform the histogram equalization, the histogram of the image and its cumulative distribution function (CDF) are obtained and then the following equation is applied: ",
+        "bbox": [
+            73,
+            80,
+            485,
+            146
+        ],
+        "page_idx": 2
+    },
+    {
+        "type": "equation",
+        "img_path": "images/1089780e35c8a82cc65171197e93385669f68d0333669c2328eb6a7ae1185669.jpg",
+        "text": "$$\n\\begin{array} { r } { h ( \\nu ) = \\mathrm { r o u n d } ( \\frac { C D F ( \\nu ) - \\operatorname* { m i n } ( C D F ) } { \\operatorname* { m a x } ( C D F ) - \\operatorname* { m i n } ( C D F ) } ( 2 5 5 ) ) } \\end{array}\n$$",
+        "text_format": "latex",
+        "bbox": [
+            112,
+            155,
+            394,
+            180
+        ],
+        "page_idx": 2
+    },
+    {
+        "type": "text",
+        "text": "Fig. Ⅱ shows the effect of histogram equalization on image contrast. ",
+        "bbox": [
+            82,
+            191,
+            477,
+            218
+        ],
+        "page_idx": 2
+    },
+    {
+        "type": "text",
+        "text": "D. Gamma correction ",
+        "text_level": 1,
+        "bbox": [
+            75,
+            228,
+            228,
+            241
+        ],
+        "page_idx": 2
+    },
+    {
+        "type": "text",
+        "text": "Gamma correction is a non-linear transformation that change the luminance of image and in our application, it acts as a filter that reduces the effect of low or high frequencies based on the gamma parameter value. The following equation shows this non-linear transformation [21]: ",
+        "bbox": [
+            73,
+            244,
+            485,
+            309
+        ],
+        "page_idx": 2
+    },
+    {
+        "type": "equation",
+        "img_path": "images/eff3fc88d0e22afde271df1faa9fd850d709a46a37c8b742f736722b52432a07.jpg",
+        "text": "$$\n\\begin{array} { r } { V _ { o u t } = \\left( \\frac { V _ { i n } } { 2 5 5 } \\right) ^ { \\gamma } * 2 5 5 } \\end{array}\n$$",
+        "text_format": "latex",
+        "bbox": [
+            110,
+            319,
+            257,
+            344
+        ],
+        "page_idx": 2
+    },
+    {
+        "type": "text",
+        "text": "Finally, all values are divided by 255, so, the values are scaled between 0 and 1, and the network can perform learning better. Fig. Ⅲ presents the effect of some gamma values on an image. ",
+        "bbox": [
+            73,
+            350,
+            484,
+            390
+        ],
+        "page_idx": 2
+    },
+    {
+        "type": "text",
+        "text": "$E$ . Data augmentation ",
+        "text_level": 1,
+        "bbox": [
+            73,
+            397,
+            230,
+            410
+        ],
+        "page_idx": 2
+    },
+    {
+        "type": "text",
+        "text": "Based on the gamma correction method, a data augmentation method is used in this paper. In this method, for each data, gamma correction is applied to that data with gamma values between 1.1 and 2.9 and steps of 0.05 and all are added to the dataset, all have the same label as the label of that data. Using this method, 37 data are generated for each data. The use of gamma values in the range of 1.1 to 2.9 and steps of 0.05 has been obtained by trial and error. ",
+        "bbox": [
+            73,
+            414,
+            485,
+            519
+        ],
+        "page_idx": 2
+    },
+    {
+        "type": "text",
+        "text": "A. Implementing deep learning model ",
+        "text_level": 1,
+        "bbox": [
+            77,
+            524,
+            332,
+            538
+        ],
+        "page_idx": 2
+    },
+    {
+        "type": "text",
+        "text": "Fig. 4 shows the proposed model, which is a Siamese neural network inspired by the model used in [15]. A Siamese neural network is an artificial neural network contain two identical networks uses the same weights to compute comparable output vectors for two different inputs [11]. This network is designed based on the architecture used in [2]. Table Ⅲ shows the architecture used here. The total number of parameters of this network is 38643, which is less compared to [15], which is 51897. In the output of each convolutional layer and first two fully connected layers of the model, the SELU activation function, introduced in [22], is used. After first two fully connected layer, drop out layer is used with 0.2 and 0.1 rates respectively. Convolutional networks are optimized based on the distance between their outputs. The distance of the outputs is as follows: ",
+        "bbox": [
+            75,
+            545,
+            485,
+            749
+        ],
+        "page_idx": 2
+    },
+    {
+        "type": "equation",
+        "img_path": "images/2699bf05cfcd4e24e87580023b7dd1553cd516ce7eea91532540cf4e07efa8d4.jpg",
+        "text": "$$\nd _ { f } ^ { 2 } \\bigl ( x _ { 1 } ^ { i } , x _ { 2 } ^ { i } \\bigr ) = \\bigl \\| f \\bigl ( x _ { 1 } ^ { i } \\bigr ) - f \\bigl ( x _ { 2 } ^ { i } \\bigr ) \\bigr \\|\n$$",
+        "text_format": "latex",
+        "bbox": [
+            72,
+            762,
+            292,
+            782
+        ],
+        "page_idx": 2
+    },
+    {
+        "type": "text",
+        "text": "where $f$ is the network used and $i$ is the $i$ -th mini batch. The output of the model is distance of the feature vectors, which determines the degree of similarity of the feature vectors. This measure is calculated as follows [15]: ",
+        "bbox": [
+            73,
+            792,
+            485,
+            846
+        ],
+        "page_idx": 2
+    },
+    {
+        "type": "equation",
+        "img_path": "images/d01a088f300ed2a93aaebe51e81234a3cb51e87d30303804b9153701c46a737c.jpg",
+        "text": "$$\nP \\big ( x _ { 1 } ^ { i } , x _ { 2 } ^ { i } \\big ) = s i g m ( F C ( d _ { f } ^ { 2 } \\big ( x _ { 1 } ^ { i } , x _ { 2 } ^ { i } \\big ) ) )\n$$",
+        "text_format": "latex",
+        "bbox": [
+            72,
+            852,
+            321,
+            871
+        ],
+        "page_idx": 2
+    },
+    {
+        "type": "text",
+        "text": "where sigm is sigmoid function and $F C$ is fully connected layer. Eqn. (7) gives the probability of similarity of input pair. ",
+        "bbox": [
+            73,
+            877,
+            484,
+            904
+        ],
+        "page_idx": 2
+    },
+    {
+        "type": "text",
+        "text": "Binary cross entropy is used for loss function and RMSprop optimizer is utilized for network optimization, as presented in [23], and l2 regularization method with $1 2 \\mathrm { = } \\ 0 . 0 5$ is used to avoid overfitting. ",
+        "bbox": [
+            512,
+            62,
+            924,
+            117
+        ],
+        "page_idx": 2
+    },
+    {
+        "type": "text",
+        "text": "Table Ⅳ shows some optimizations made for some hyperparameters, which were tried to select the appropriate values for the hyper-parameters by trial and error to achieve the best results. To perform the optimization, first the parameter value of the first row of Table Ⅳ has been selected by trial and error, then we have considered this parameter constant and adjusted the parameter of the second row, and in the same way each parameter is adjusted according to the table. This method does not necessarily give the best parameters and there may be better values, but it is a simple method that gives suitable values. It should be noted that about the number of neurons in fully connected layers, after examining several different architectures, the architecture was considered in such a way that first there is a connected layer with n neurons, then a layer with half that number and finally a layer with a quarter of that number. This architecture was chosen only by trial and error and checking the results, and that is why only the number of neurons of the first fully connected layer is shown in Table Ⅳ. ",
+        "bbox": [
+            514,
+            118,
+            924,
+            260
+        ],
+        "page_idx": 2
+    },
+    {
+        "type": "table",
+        "img_path": "images/0d5db83f770b7eba6393b162e47b4a525728434eb528fa08d2b81ef6ef8fda6b.jpg",
+        "table_caption": [
+            "TABLE Ⅲ PROPOSED MODEL ARCHITECTURE "
+        ],
+        "table_footnote": [],
+        "table_body": "<table><tr><td rowspan=\"2\">N 0.</td><td rowspan=\"2\">Layer Type</td><td rowspan=\"2\">Kernel Size/ Stride</td><td rowspan=\"2\">Kerne 1 Numb er</td><td rowspan=\"2\">Output</td><td rowspan=\"2\">Paddi ng</td><td rowspan=\"2\">Paramet ers</td></tr><tr><td>Size</td></tr><tr><td>1</td><td>Convoluti onl</td><td>11*11/1 *1</td><td>16</td><td>33*33* 16</td><td>Same</td><td>1952</td></tr><tr><td>2</td><td>Max Pooling1</td><td>2*2/2*2</td><td>16</td><td>16*16* 16</td><td>Valid</td><td>0</td></tr><tr><td>3</td><td>Convoluti on2</td><td>3*3/1*1</td><td>16</td><td>16*16* 16</td><td>Same</td><td>2320</td></tr><tr><td>4</td><td>Max Pooling2</td><td>2*2/2*2</td><td>16</td><td>8*8*16</td><td>Valid</td><td>0</td></tr><tr><td>5</td><td>Convoluti on3</td><td>3*3/1*1</td><td>16</td><td>8*8*16</td><td>Same</td><td>2320</td></tr><tr><td>6</td><td>Max Pooling3</td><td>2*2/2*2</td><td>16</td><td>4*4*16</td><td>Valid</td><td>0</td></tr><tr><td>7</td><td>Fully connected</td><td>100</td><td>1</td><td>100*1</td><td></td><td>25700</td></tr><tr><td>8</td><td>Fully connected</td><td>50</td><td>1</td><td>50*1</td><td></td><td>5050</td></tr><tr><td>9</td><td>Fully connected</td><td>25</td><td>1</td><td>25*1</td><td></td><td>1275</td></tr></table>",
+        "bbox": [
+            515,
+            296,
+            926,
+            600
+        ],
+        "page_idx": 2
+    },
+    {
+        "type": "image",
+        "img_path": "images/9e685cd12ec2240717c411ec05b15c1e5f4a368a902b8d0e505ce3c5161dfeaf.jpg",
+        "image_caption": [
+            "Fig. 2. Histogram equation (a) original image (b) after equalization [24] "
+        ],
+        "image_footnote": [],
+        "bbox": [
+            539,
+            617,
+            836,
+            868
+        ],
+        "page_idx": 2
+    },
+    {
+        "type": "discarded",
+        "text": "Authorized licensed use limited to: TONGJI UNIVERSITY. Downloaded on April 02,2026 at 00:52:12 UTC from IEEE Xplore. Restrictions apply. ",
+        "bbox": [
+            122,
+            964,
+            870,
+            976
+        ],
+        "page_idx": 2
+    },
+    {
+        "type": "image",
+        "img_path": "images/29ba8429b254aeb62acb2cc21c98e6908a75719cf444de3e6e0786e3a7718de7.jpg",
+        "image_caption": [
+            "Fig. 3. Examples of gamma corrections [25] "
+        ],
+        "image_footnote": [],
+        "bbox": [
+            84,
+            61,
+            418,
+            323
+        ],
+        "page_idx": 3
+    },
+    {
+        "type": "text",
+        "text": "",
+        "bbox": [
+            75,
+            357,
+            485,
+            453
+        ],
+        "page_idx": 3
+    },
+    {
+        "type": "table",
+        "img_path": "images/75dd58ddee0b55f037b58443586159dfbc7c97c6307b6975255fa6c41dfb6537.jpg",
+        "table_caption": [
+            "TABLE IV DETERMINING OPTIMAL VALUE FOR HYPERPARAMETERS "
+        ],
+        "table_footnote": [],
+        "table_body": "<table><tr><td>Hyper parameter</td><td>Search space</td><td>Selected</td></tr><tr><td>y (for gamma correction)</td><td>0.5,1,1.7,2.5,3</td><td>2.5</td></tr><tr><td>Neurons of first fully</td><td>52,80,100,120,148,200</td><td>100</td></tr><tr><td>Batch size</td><td>8,16,32,64</td><td>32</td></tr><tr><td>activation function</td><td>ReLU,ELU,SELU</td><td>SELU</td></tr><tr><td>12 (for l2 regularization)</td><td>0,0.05,0.1, 0.2</td><td>0.05</td></tr><tr><td>Optimizer</td><td>Adam,Nadam,RMSProp,</td><td>RMSprop</td></tr><tr><td>Learning rate</td><td>fe-2, 1e-3,1e-4</td><td>1e-3</td></tr><tr><td>Sampling rate (sr)</td><td>3000,6000,7000,8000,</td><td>6000</td></tr><tr><td>Hop length</td><td>32,64,100,128</td><td>64</td></tr><tr><td>n_mels</td><td>17,21,30,33,65</td><td>33</td></tr><tr><td>n_fft</td><td>256,512,1024,2048</td><td>2048</td></tr></table>",
+        "bbox": [
+            80,
+            482,
+            478,
+            647
+        ],
+        "page_idx": 3
+    },
+    {
+        "type": "text",
+        "text": "In this section, based on the challenges that were raised, the superiority of the presented method compared to [15] is shown. To validate the results, each test is performed 10 times and the results are reported as the mean and standard deviation of the results from different runs. Accuracy of all reported in the tables and graphs refer to the accuracy of the models for the test data. Experiments are executed under Windows10 and Tensorflow 2.6 through running on a laptop with an Intel Core i7-6500U, GeForce 940MX, and 16G RAM. ",
+        "bbox": [
+            514,
+            87,
+            924,
+            205
+        ],
+        "page_idx": 3
+    },
+    {
+        "type": "text",
+        "text": "Considering the challenge of the shortage of fault data and the impossibility of operating electric machines in fault conditions, the performance of the proposed method is demonstrated by selecting different numbers of data. The desired number of data is randomly selected from the existing dataset and the network performance is evaluated. In this experiment, the number of training and validation data used in each experiment is shown in Table V. ",
+        "bbox": [
+            514,
+            212,
+            924,
+            315
+        ],
+        "page_idx": 3
+    },
+    {
+        "type": "text",
+        "text": "Considering the noise of industrial environments and the noise from data acquisition, the performance of the proposed method is demonstrated by applying different levels of the noise. The signal-to-noise ratio (SNR) calculated as follows: ",
+        "bbox": [
+            512,
+            323,
+            924,
+            375
+        ],
+        "page_idx": 3
+    },
+    {
+        "type": "equation",
+        "img_path": "images/1e521209e5144a1a5e0f09bcec8ba4f02fa94f200898054010063ca5ccbe7fd2.jpg",
+        "text": "$$\nS N R _ { d B } = 1 0 l o g _ { 1 0 } ( P _ { s i g n a l } / P _ { n o i s e } )\n$$",
+        "text_format": "latex",
+        "bbox": [
+            534,
+            381,
+            779,
+            397
+        ],
+        "page_idx": 3
+    },
+    {
+        "type": "table",
+        "img_path": "images/786a4705f5c8393babf17cbc0bb980a850eb6d65bc53c7503504d858150bcdd9.jpg",
+        "table_caption": [
+            "TABLE V NUMBER OF TRAIN AND VALIDATION SAMPLES IN EACHEXPERIMENT"
+        ],
+        "table_footnote": [],
+        "table_body": "<table><tr><td rowspan=\"2\">Experiment with 60 training data</td><td>Train</td><td>30</td><td>Train per each class</td><td>3</td></tr><tr><td>Validation</td><td>30</td><td>Validation per each class</td><td>3</td></tr><tr><td rowspan=\"2\">Experiment with 90 training data</td><td>Train</td><td>50</td><td>Train per each class</td><td>5</td></tr><tr><td>Validation</td><td>40</td><td>Validation per each class</td><td>4</td></tr><tr><td rowspan=\"2\">Experiment with 600 training data</td><td>Train</td><td>360</td><td>Train per each class</td><td>36</td></tr><tr><td>Validation</td><td>240</td><td>Validation per each class</td><td>24</td></tr></table>",
+        "bbox": [
+            542,
+            460,
+            895,
+            634
+        ],
+        "page_idx": 3
+    },
+    {
+        "type": "text",
+        "text": "different levels of noise are added to the data and the performance is evaluated in each case. ",
+        "bbox": [
+            510,
+            647,
+            924,
+            673
+        ],
+        "page_idx": 3
+    },
+    {
+        "type": "image",
+        "img_path": "images/e46d17e04c629dbcd23fadff4ae4d5370e9dbd94bfbef138bbcb03ad43861d99.jpg",
+        "image_caption": [
+            "Fig. 4. Proposed deep learning model. "
+        ],
+        "image_footnote": [],
+        "bbox": [
+            72,
+            723,
+            894,
+            874
+        ],
+        "page_idx": 3
+    },
+    {
+        "type": "discarded",
+        "text": "Authorized licensed use limited to: TONGJI UNIVERSITY. Downloaded on April 02,2026 at 00:52:12 UTC from IEEE Xplore. Restrictions apply. ",
+        "bbox": [
+            121,
+            964,
+            872,
+            976
+        ],
+        "page_idx": 3
+    },
+    {
+        "type": "discarded",
+        "text": "IV. CASE STUDY ",
+        "bbox": [
+            658,
+            64,
+            784,
+            76
+        ],
+        "page_idx": 3
+    },
+    {
+        "type": "text",
+        "text": "Fig. 5 shows results in different dataset size and different levels of noise. Word ‘RefPaper’ in figures means reference [15]. In figures MS shows the results of Mel-spectrogram, MSHE means MS $^ +$ Histogram Equalization, MSG means MS $^ +$ Gamma correction, MSHEG means $\\mathrm { M S { + } H E { + } G }$ , MSHEGA means MSHEG $^ +$ data augmentation. All tests are done for the 5-shot method. ",
+        "bbox": [
+            73,
+            62,
+            485,
+            153
+        ],
+        "page_idx": 4
+    },
+    {
+        "type": "text",
+        "text": "As seen in Fig. 5 and Fig. 6, the performance of the network becomes weaker with increasing noise level, and the more the number of data, the better the performance of the network. The proposed method clearly achieves better results than [15] and can reach to accuracy of $9 7 . 1 \\%$ with only three training data from each fault classes. The superiority of the proposed method is more prominent in less data and higher noise level. For $\\mathrm { S N R } = - 4$ dB, the proposed method is about $30 \\%$ more accurate than [15]. For higher noise level, the use of Mel Spectrogram offers better results than the proposed pre-processing, but considering that adding a small amount of noise, the proposed method gives much better results, the superiority of the proposed method is clear. ",
+        "bbox": [
+            75,
+            161,
+            485,
+            330
+        ],
+        "page_idx": 4
+    },
+    {
+        "type": "text",
+        "text": "Fig. 7 shows the features extracted by the proposed method and the method [15] using the t-SNE visualization method. This figure is obtained for testing with a dataset that has 90 data. The t-SNE is a statistical method for visualizing highdimensional data in lower dimensions, which was first introduced in [26]. Fig. 7 presents the features in 2D by this method. Fig. 8 shows the confusion matrix related to these two methods. The superiority of the proposed method can be clearly seen from Fig. 7 and 8. Fig. 7 clearly shows that the proposed method separates different fault classes well and their classification becomes simple, and in Fig. 7, it is clear that the confusion matrix of the proposed method is more diagonal and has much less error. Fig. 8 shows the fault detection accuracy of each class. Fig. 7 and 8 show the method used in [15] cannot distinguish classes 2 and 5, which are related to ball damage and inner race damage, respectively. So, it has no good accuracy in detecting these two classes and classes 2 and 3, which are both related to ball damage and correspond to $0 . 0 1 4 \"$ and $0 . 0 2 1 \"$ severities, respectively. It means that it does not perform well. It should be noted that the images related to the model [15] used in Figs. 7 and 8 taken from [15]. The labels in Fig. VII are from 0 to 9, which are equivalent to the values in Fig. Ⅰ that are from 1 to 10. ",
+        "bbox": [
+            75,
+            336,
+            485,
+            635
+        ],
+        "page_idx": 4
+    },
+    {
+        "type": "image",
+        "img_path": "images/a05bffdb713312e950079dcedf5f8c30c602026a23488b3a5482f9d169a55867.jpg",
+        "image_caption": [
+            "Fig. 5. Comparison of different methods’ performance under noisy condition "
+        ],
+        "image_footnote": [],
+        "bbox": [
+            102,
+            643,
+            480,
+            838
+        ],
+        "page_idx": 4
+    },
+    {
+        "type": "image",
+        "img_path": "images/8079ca40d1fcd0f9c6acda4d2a0ccffbeb4b78b36d77e202a573f74099c89f1b.jpg",
+        "image_caption": [
+            "Fig. 6. Comparison of different methods’ performance under noisy condition (A) without additional noise (b) $\\mathrm { S N R } { = } 6 \\mathrm { d B }$ (c) $\\scriptstyle \\operatorname { s n r } = 0 \\mathrm { d b }$ (D) SNR=-4dB "
+        ],
+        "image_footnote": [],
+        "bbox": [
+            532,
+            17,
+            902,
+            834
+        ],
+        "page_idx": 4
+    },
+    {
+        "type": "discarded",
+        "text": "Authorized licensed use limited to: TONGJI UNIVERSITY. Downloaded on April 02,2026 at 00:52:12 UTC from IEEE Xplore. Restrictions apply. ",
+        "bbox": [
+            121,
+            964,
+            872,
+            976
+        ],
+        "page_idx": 4
+    },
+    {
+        "type": "image",
+        "img_path": "images/a48ff9264f4bfc4e090e4d7919ac3aa094ddc79e9d75273dc8dbaf88b9c33081.jpg",
+        "image_caption": [
+            "Fig. 7. Extracted features visualizing in two dimensions by t_SNE for (a) proposed method , (b) [15]. "
+        ],
+        "image_footnote": [],
+        "bbox": [
+            124,
+            65,
+            389,
+            439
+        ],
+        "page_idx": 5
+    },
+    {
+        "type": "image",
+        "img_path": "images/84dc843735daad80ce0b2e16f716426ee59dd544ee2158dd72e5a513a998592a.jpg",
+        "image_caption": [
+            "Fig. 8. Confusion matrix for (a) proposed method, (b) [15]. "
+        ],
+        "image_footnote": [],
+        "bbox": [
+            89,
+            480,
+            442,
+            880
+        ],
+        "page_idx": 5
+    },
+    {
+        "type": "text",
+        "text": "In this paper, a pre-processing method and a data augmentation method were presented, which can be used for bearing fault detection using the few-shot learning method. CWRU dataset was used to check the performance of the proposed method. The proposed method outperforms similar few-shot learning studies in numerous criteria such as number of network parameters, performance in noisy environment, discrepancy in the extracted features. The performance of the proposed method is clearly outstanding, especially with a small amount of data and with a large amount of noise. ",
+        "bbox": [
+            514,
+            89,
+            924,
+            225
+        ],
+        "page_idx": 5
+    },
+    {
+        "type": "text",
+        "text": "REFERENCES ",
+        "text_level": 1,
+        "bbox": [
+            675,
+            237,
+            763,
+            249
+        ],
+        "page_idx": 5
+    },
+    {
+        "type": "text",
+        "text": "[1] J. Jiao, M. Zhao, J. Lin, and K. Liang, \"A comprehensive review on convolutional neural network in machine fault diagnosis,\" Neurocomputing, vol. 417, pp. 36-63, 2020.   \n[2] C. Li, S. Li, A. Zhang, Q. He, Z. Liao, and J. Hu, \"Meta-learning for few-shot bearing fault diagnosis under complex working conditions,\" Neurocomputing, vol. 439, pp. 197-211, 2021.   \n[3] D. Neupane and J. Seok, \"Bearing fault detection and diagnosis using case western reserve university dataset with deep learning approaches: A review,\" IEEE Access, vol. 8, pp. 93155-93178, 2020.   \n[4] S. Tang, S. Yuan, and Y. Zhu, \"Data preprocessing techniques in convolutional neural network based on fault diagnosis towards rotating machinery,\" IEEE Access, vol. 8, pp. 149487-149496, 2020.   \n[5] J. Zarei, \"Induction motors bearing fault detection using pattern recognition techniques,\" Expert systems with Applications, vol. 39, no. 1, pp. 68-73, 2012.   \n[6] J. Zarei and J. Poshtan, \"Bearing fault detection using wavelet packet transform of induction motor stator current,\" Tribology international, vol. 40, no. 5, pp. 763-769, 2007.   \n[7] J. Zarei and J. Poshtan, \"An advanced Park's vectors approach for bearing fault detection,\" Tribology International, vol. 42, no. 2, pp. 213-219, 2009.   \n[8] J. Zarei, M. A. Tajeddini, and H. R. Karimi, \"Vibration analysis for bearing fault detection and classification using an intelligent filter,\" Mechatronics, vol. 24, no. 2, pp. 151-157, 2014.   \n[9] H. Hassani, J. Zarei, M. M. Arefi, and R. Razavi-Far, \"zSlicesbased general type-2 fuzzy fusion of support vector machines with application to bearing fault detection,\" IEEE Transactions on Industrial Electronics, vol. 64, no. 9, pp. 7210-7217, 2017.   \n[10] G. Koch, R. Zemel, and R. Salakhutdinov, \"Siamese neural networks for one-shot image recognition,\" in ICML deep learning workshop, Jul. 2015, vol. 2, no. 1, pp. 1-30.   \n[11] D. Chicco, \"Siamese neural networks: An overview,\" Artificial neural networks, vol. 2190, pp. 73-94, 2021.   \n[12] T. Hu, T. Tang, R. Lin, M. Chen, S. Han, and J. Wu, \"A simple data augmentation algorithm and a self-adaptive convolutional architecture for few-shot fault diagnosis under different working conditions,\" Measurement, vol. 156, May 2020, Art no. 107539, doi: 10.1016/j.measurement.2020.107539.   \n[13] Z. Ren et al., \"A novel model with the ability of few-shot learning and quick updating for intelligent fault diagnosis,\" Mechanical Systems and Signal Processing, vol. 138, Apr. 2020, Art no. 106608.   \n[14] H. Wang, X. Bai, J. Tan, and J. Yang, \"Deep prototypical networks based domain adaptation for fault diagnosis,\" Journal of Intelligent Manufacturing, vol. 33, pp. 973-983, Nov. 2022, doi: 10.1007/s10845-020-01709-4.   \n[15] A. Zhang, S. Li, Y. Cui, W. Yang, R. Dong, and J. Hu, \"Limited data rolling bearing fault diagnosis with few-shot learning,\" IEEE Access, vol. 7, pp. 110895-110904, Aug. 2019, doi: 10.1109/ACCESS.2019.2934233.   \n[16] \"Case Western Reserve University Bearing Data Center.\" https://engineering.case.edu/bearingdatacenter (accessed 6 Jan 2023).   \n[17] G. Hong and D. Suh, \"Mel Spectrogram-based advanced deep temporal clustering model with unsupervised data for fault diagnosis,\" Expert Systems with Applications, vol. 217, p. 119551, 2023.   \n[18] M. S. Hossain and G. Muhammad, \"Emotion recognition using deep learning approach from audio–visual emotional big data,\" Information Fusion, vol. 49, pp. 69-78, 2019.   \n[19] T. Tran and J. Lundgren, \"Drill fault diagnosis based on the scalogram and mel spectrogram of sound signals using artificial intelligence,\" IEEE Access, vol. 8, pp. 203655-203666, 2020.   \n[20] R. C. Gonzalez, Digital image processing, 2 ed. Pearson education india, 2009, pp. 91-94.   \n[21] F. Z. David R. Bull, Intelligent Image and Video Compression, 2 ed. Academic Press, 2021, pp. 121-122.   \n[22] G. Klambauer, T. Unterthiner, A. Mayr, and S. Hochreiter, \"Selfnormalizing neural networks,\" Advances in neural information processing systems, vol. 30, 2017.   \n[23] G. Hinton, N. Srivastava, and K. Swersky, \"Neural networks for machine learning lecture 6a overview of mini-batch gradient descent,\" vol. 14, no. 8, p. 2, Feb 2012.   \n[24] J. C. Russ and F. B. Neal, The Image Processing Handbook, Seventh Edition. Taylor & Francis, 2015, p. 254.   \n[25] D. Bull and F. Zhang, Intelligent Image and Video Compression: Communicating Pictures. Elsevier Science, 2021, p. 123.   \n[26] L. Van der Maaten and G. Hinton, \"Visualizing data using t-SNE,\" Journal of machine learning research, vol. 9, no. 11, Nov. 2008. ",
+        "bbox": [
+            510,
+            251,
+            924,
+            900
+        ],
+        "page_idx": 5
+    },
+    {
+        "type": "discarded",
+        "text": "Authorized licensed use limited to: TONGJI UNIVERSITY. Downloaded on April 02,2026 at 00:52:12 UTC from IEEE Xplore. Restrictions apply. ",
+        "bbox": [
+            122,
+            964,
+            872,
+            976
+        ],
+        "page_idx": 5
+    },
+    {
+        "type": "discarded",
+        "text": "V. CONCLUSION ",
+        "bbox": [
+            655,
+            64,
+            773,
+            76
+        ],
+        "page_idx": 5
+    },
+    {
+        "type": "text",
+        "text": "",
+        "bbox": [
+            72,
+            62,
+            487,
+            205
+        ],
+        "page_idx": 6
+    },
+    {
+        "type": "text",
+        "text": "",
+        "bbox": [
+            510,
+            62,
+            926,
+            172
+        ],
+        "page_idx": 6
+    },
+    {
+        "type": "discarded",
+        "text": "Authorized licensed use limited to: TONGJI UNIVERSITY. Downloaded on April 02,2026 at 00:52:12 UTC from IEEE Xplore. Restrictions apply. ",
+        "bbox": [
+            126,
+            964,
+            870,
+            976
+        ],
+        "page_idx": 6
+    }
+]

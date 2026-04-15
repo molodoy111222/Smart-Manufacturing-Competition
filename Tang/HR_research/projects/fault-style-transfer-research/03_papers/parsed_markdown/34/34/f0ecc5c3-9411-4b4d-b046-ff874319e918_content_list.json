@@ -1,0 +1,2013 @@
+[
+    {
+        "type": "text",
+        "text": "Balanced Adaptation Regularization Based Transfer Learning for Unsupervised Cross-Domain Fault Diagnosis ",
+        "text_level": 1,
+        "bbox": [
+            129,
+            79,
+            872,
+            183
+        ],
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "Qin Hu , Xiaosheng $\\mathsf { S i } ^ { \\mathbb { \\oplus } }$ , Aisong $\\mathsf { Q i n } ^ { \\mathbb { \\oplus } }$ , Yunrong $\\mathsf { L } \\mathsf { v } ^ { \\mathbb { \\oplus } }$ , and Mei Liu ",
+        "bbox": [
+            233,
+            195,
+            764,
+            214
+        ],
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "Abstract-In fault diagnosis field, inconsistent distribution between training and testing data, resulted from variable working conditions of rotating machinery, inevitably leads to degradationof diagnostic performance. To address this issue, this study proposes a novel fault diagnosis method based on enhanced multi-scale sample entropies and balanced adaptation regularization based transfer learning. Specifically, different statistics-based multi-scale sample entropies are used to improve feature discriminability for different fault patterns under each working condition and enhance similarity of fault information between different working conditions. Then, based on these hand-crafted features, an improved transfer learning algorithm, referred to as balancedadaptation regularization based transfer learning, simultaneously exploring balanced distribution adaptation and balanced label propagation, is utilized to learn an adaptive classifier to perform cross-domain fault diagnosis. Finally, two public rolling bearing datasets verify that the proposed method can achieve an accurate diagnosis and outperform several existing transfer learning methods. ",
+        "bbox": [
+            80,
+            281,
+            506,
+            444
+        ],
+        "page_idx": 0
+    },
+    {
+        "type": "image",
+        "img_path": "images/578eeb3d051bfbfb3e8b6863a20f31029690ea882ed9b2497ec7a4b7f244e94f.jpg",
+        "image_caption": [],
+        "image_footnote": [],
+        "bbox": [
+            519,
+            281,
+            915,
+            434
+        ],
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "",
+        "bbox": [
+            78,
+            444,
+            918,
+            494
+        ],
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "Index Terms-Enhanced multi-scale sample entropies,balanced distribution adaptation,balanced label propagation, balanced adaptation regularization, transfer learning. ",
+        "bbox": [
+            83,
+            501,
+            913,
+            527
+        ],
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "",
+        "text_level": 1,
+        "bbox": [
+            217,
+            560,
+            349,
+            574
+        ],
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "F AULT diagnosis technology of rolling bearings is crit-",
+        "bbox": [
+            78,
+            577,
+            488,
+            606
+        ],
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "Manuscript received May 1, 2022; accepted May 9, 2022. Date of publication May 11, 2022; date of current version June 14, 2022. This work was supported in part by the National Natural Science Foundation of China under Grant 61922089, Grant 61933013, Grant 62073090, and Grant 62073091; in part by the Young Innovative Talents Program of Guangdong University under Grant 2019KQNCX088; and in part by the Open Foundation of Guangdong Provincial Key Laboratory of Petrochemical Equipment and Fault Diagnosis under Grant 702/91720211. The associate editor coordinating the review of this article and approving it for publication was Dr. Dong Wang. (Corresponding author: Xiaosheng Si.) ",
+        "bbox": [
+            78,
+            626,
+            490,
+            750
+        ],
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "Qin Hu is with the Guangdong Key Laboratory of Petrochemical Equipment Fault Diagnosis, Guangdong University of Petrochemical Technology, Maoming 525000, China, and also with the Department of Automation, Rocket Force University of Engineering, Xi’an, Shaanxi 710025, China (e-mail: huqinbinzhou@163.com). ",
+        "bbox": [
+            76,
+            751,
+            490,
+            806
+        ],
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "Xiaosheng Si is with the Department of Automation, Rocket Force University of Engineering, Xi’an, Shaanxi 710025, China (e-mail: sxs09 $@$ mails.tsinghua.edu.cn). ",
+        "bbox": [
+            76,
+            808,
+            488,
+            840
+        ],
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "Aisong Qin is with the School of Mechanical Engineering, Guangxi University, Nanning 530004, China (e-mail: qinaisong66 $@$ 163.com). ",
+        "bbox": [
+            76,
+            842,
+            488,
+            863
+        ],
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "Yunrong Lv and Mei Liu are with the Guangdong Key Laboratory of Petrochemical Equipment Fault Diagnosis, Guangdong University of Petrochemical Technology, Maoming 525000, China (e-mail: lyclyr $@$ yeah.net; 879643579@qq.com). ",
+        "bbox": [
+            78,
+            863,
+            488,
+            911
+        ],
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "Digital Object Identifier 10.1109/JSEN.2022.3174396 systems. It is significant to accurately diagnose fault and improve reliability to avoid catastrophic machine breakdown. In fault diagnosis field, it is often assumed that training and testing samples share a same distribution [1]–[5]. However, this assumption is unrealistic in real scenarios due to the changing working conditions. The data distributions of the training and testing samples usually are different to each other, making most traditional machine learning methods inapplicable. Transfer learning can address this issue by using knowledge from relevant domain to target domain. To date, transfer learning has been extensively used for cross-domain fault diagnosis [6]–[10]. Among them, manually extracted features-based classical transfer learning method [11]–[13] and deep transfer learning method [14]–[17] are two main crossdomain diagnosis methods. Deep transfer learning methods usually suffer from an expensive and time-consuming process to adjust a large number of hyperparameters [18]. Besides, considering the limited data available in this study, we focus on classical transfer learning to deal with the unsupervised crossdomain fault diagnosis. With regard to the manually extracted features, discriminative and similar fault features are usually required for cross-domain fault diagnosis. For this reason, enhanced multi-scale sample entropy (EMSE) is proposed to extract fault information from raw vibration signals for each domain. For the proposed EMSE, different statistics including mean, root mean square (RMS), variance, root amplitude (RA) and maximum are used in coarse graining process [19], which can better characterize different fault types under each domain and find more similar fault information between different domains. As such, EMSE can enhance the performance of cross-domain fault diagnosis. ",
+        "bbox": [
+            86,
+            909,
+            397,
+            920
+        ],
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "",
+        "bbox": [
+            508,
+            563,
+            919,
+            921
+        ],
+        "page_idx": 0
+    },
+    {
+        "type": "discarded",
+        "text": "1558-1748 $\\circledcirc$ 2022 IEEE. Personal use is permitted, but republication/redistribution requires IEEE permission. See https://www.ieee.org/publications/rights/index.html for more information. ",
+        "bbox": [
+            173,
+            930,
+            813,
+            954
+        ],
+        "page_idx": 0
+    },
+    {
+        "type": "discarded",
+        "text": "IEEE IEEE SENSORS JOURNAL, VOL. 22, NO. 12, JUNE 15, 2022 SensorsCouncil ",
+        "bbox": [
+            76,
+            40,
+            524,
+            66
+        ],
+        "page_idx": 0
+    },
+    {
+        "type": "discarded",
+        "text": "12139 ",
+        "bbox": [
+            887,
+            44,
+            918,
+            54
+        ],
+        "page_idx": 0
+    },
+    {
+        "type": "discarded",
+        "text": "Authorized licensed use limited to: TONGJI UNIVERSITY. Downloaded on April 02,2026 at 00:49:26 UTC from IEEE Xplore. Restrictions apply. ",
+        "bbox": [
+            133,
+            962,
+            859,
+            973
+        ],
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "",
+        "bbox": [
+            78,
+            70,
+            490,
+            176
+        ],
+        "page_idx": 1
+    },
+    {
+        "type": "text",
+        "text": "Based on hand-crafted features, classical transfer learning methods are usually used for cross-domain fault diagnosis. In [20], weighted transfer component analysis with time-frequency domain features was developed, which can effectively minimize the differences in both marginal and conditional distributions. In [21], improved joint distribution adaptation with frequency-domain features was used to align both the marginal and conditional distributions of datasets. Essentially, the improved joint distribution adaptation is a kernel-based joint distribution adaptation. In [22], an improved transfer joint matching with enhanced hierarchical symbolic dynamic entropy was utilized to reduce feature distribution between two domains. In [23], a least square support vector machine framework was used to reduce the discrepancy on frequency domain features between two domains. However, the above-mentioned literatures only explore the distribution adaptation for cross-domain fault diagnosis, but without considering the label propagation. Only reducing the distribution discrepancies between source and target domains cannot guarantee the pattern classifiers that correctly identify target domain samples, and may cause performance degradation of the classical transfer learning method. Long et al. [24] proposed an adaptation regularization-based transfer learning (ARTL), simultaneously considering the distribution adaptation and label propagation to build an adaptive classifier for classifying cross-domain document. However, for the label propagation in ARTL, it only considers the empirical risk loss of source domain, but fails to consider the empirical risk loss of target domain. Only minimizing the empirical risk loss of source domain, the adaptive classifier may cause overfitting problem, resulting in biased classifications for target domain samples. The empirical risk loss of target domain should be explicitly minimized to train the adaptive classifier. Besides, simply minimizing both empirical risk losses is not enough. These two empirical risk losses are treated equally may result in poor performance in some applications. Therefore, in this study a novel transfer learning approach termed balanced adaptation regularization based transfer learning (BARTL) is proposed for unsupervised cross-domain fault diagnosis. In BARTL framework, the empirical risk losses of source and target domains are comprehensively considered, and meanwhile the importance of each other is adaptively adjusted, which is more beneficial to accurately identify the target domain samples. Specifically, the proposed BARTL designs an adaptive classifier by simultaneously exploring two learning strategies: balanced distribution adaptation and balanced label propagation. Balanced distribution adaptation solves the transfer learning problem by dynamically minimizing the marginal and conditional distribution discrepancy between domains, and balanced label propagation by adaptively minimizing the empirical risk losses of source and target domains. ARTL has improved many classification tasks, including text classification and image recognition, but its use in fault diagnosis problem has been less exploited, let alone the proposed BARTL. ",
+        "bbox": [
+            78,
+            171,
+            490,
+            960
+        ],
+        "page_idx": 1
+    },
+    {
+        "type": "text",
+        "text": "",
+        "bbox": [
+            506,
+            71,
+            918,
+            116
+        ],
+        "page_idx": 1
+    },
+    {
+        "type": "text",
+        "text": "Through above analysis, a novel cross-domain fault diagnosis method based on EMSE and BARTL is proposed. Two public rolling bearing datasets have verified the effectiveness and superiority of the proposed method. The merits of this study are listed as follows: (1) Different statistics-based multiscale sample entropies are used to improve feature discriminability for different fault types under each working condition and enhance similarity of fault information between different working conditions. (2) A novel transfer learning approach termed BARTL is proposed for cross-domain fault diagnosis. To our best knowledge, this study is the first attempt to explore balanced distribution adaptation and balanced label propagation in a unified framework to learn an adaptive classifier that can classify target samples more correctly. ",
+        "bbox": [
+            508,
+            117,
+            919,
+            327
+        ],
+        "page_idx": 1
+    },
+    {
+        "type": "text",
+        "text": "The remainder of this paper is organized as follows. In Section II, the detailed steps of the proposed method are described. Section III presents the EMSE approach. The theory of BARTL is given in Section IV. In Section V, two public datasets validate the proposed method’s effectiveness and superiority. Finally, conclusions and future directions are drawn in Section VI. ",
+        "bbox": [
+            508,
+            329,
+            919,
+            433
+        ],
+        "page_idx": 1
+    },
+    {
+        "type": "text",
+        "text": "II. UNSUPERVISED CROSS-DOMAIN FAULT DIAGNOSIS METHOD ",
+        "text_level": 1,
+        "bbox": [
+            514,
+            446,
+            911,
+            476
+        ],
+        "page_idx": 1
+    },
+    {
+        "type": "text",
+        "text": "For unsupervised cross-domain fault diagnosis, classical transfer learning method mainly consists of two parts: handcrafted features and domain adaptation. In terms of handcrafted features, discriminability and transferability usually are two key principles for characterizing the superiority of fault features. Multi-scale sample entropy (MSE), as a significant complexity measure tool of time sequences, is widely utilized to extract fault features of mechanical vibration signal [25]. However, MSE only with mean used in coarse graining process may inevitably lead to the loss of potential useful fault information. In this study, different statisticsbased multi-scale sample entropies are used to improve feature discriminability for different fault types under each domain and enhance similarity of fault information between different domains. As such, EMSEs can provide more probability to achieve better fault diagnosis. In order to further improve the knowledge transferability, BARTL is proposed to construct an adaptive classifier by simultaneously exploring balanced distribution adaptation and balanced label propagation. Balanced distribution adaptation can only reduce but not eliminate cross-domain distribution differences. Thus, balanced label propagation is incorporated into the balanced distribution adaptation to improve the transfer performance. During the construction process of the adaptive classifier, a nonparametric classifier based on a probability annotation matrix is utilized to generate initial pseudo labels for target domain samples. A more detailed description regarding the probability annotation matrix can be found in [18]. Compared with some base classifiers such as K-nearest neighbor and support vector machine, the non-parametric classifier does not involve any parameters to tune, and has high computation efficiency. BARTL then accepts diagnosis result of the adaptive classifier as its inputs to iteratively converge to a final solution. The iterative structure of BARTL improves the label assignment of target domain samples. Experimental results verify that the proposed BARTL significantly outperforms several existing transfer learning methods. Flow chart of the proposed crossdomain fault diagnosis method is illustrated in Fig. 1. The procedures of the proposed method are given as follows. ",
+        "bbox": [
+            508,
+            477,
+            919,
+            962
+        ],
+        "page_idx": 1
+    },
+    {
+        "type": "discarded",
+        "text": "IEEE SENSORS JOURNAL, VOL. 22, NO. 12, JUNE 15, 2022 ",
+        "bbox": [
+            604,
+            25,
+            919,
+            35
+        ],
+        "page_idx": 1
+    },
+    {
+        "type": "discarded",
+        "text": "12140 ",
+        "bbox": [
+            78,
+            25,
+            111,
+            34
+        ],
+        "page_idx": 1
+    },
+    {
+        "type": "discarded",
+        "text": "Authorized licensed use limited to: TONGJI UNIVERSITY. Downloaded on April 02,2026 at 00:49:26 UTC from IEEE Xplore. Restrictions apply. ",
+        "bbox": [
+            129,
+            962,
+            879,
+            974
+        ],
+        "page_idx": 1
+    },
+    {
+        "type": "image",
+        "img_path": "images/8c00d10e37866563e4bbc076e069452a6d194bd99cc865809ba04e431de9e417.jpg",
+        "image_caption": [
+            "Fig. 1. Flow chart of the proposed method. "
+        ],
+        "image_footnote": [],
+        "bbox": [
+            148,
+            64,
+            848,
+            712
+        ],
+        "page_idx": 2
+    },
+    {
+        "type": "text",
+        "text": "",
+        "bbox": [
+            78,
+            746,
+            490,
+            851
+        ],
+        "page_idx": 2
+    },
+    {
+        "type": "text",
+        "text": "Step 1: Vibration signals of rolling bearings under different working conditions are measured, including labeled vibration signals under one working condition as source domain, and unlabeled vibration signals under another working condition as target domain. ",
+        "bbox": [
+            78,
+            852,
+            490,
+            926
+        ],
+        "page_idx": 2
+    },
+    {
+        "type": "text",
+        "text": "Step 2: EMSE is developed to directly capture the fault feature for vibration signals in both domains. ",
+        "bbox": [
+            508,
+            746,
+            919,
+            775
+        ],
+        "page_idx": 2
+    },
+    {
+        "type": "text",
+        "text": "Step 3: A non-parametric classifier based on a probability annotation matrix is utilized to obtain initial pseudo labels for target domain. ",
+        "bbox": [
+            508,
+            776,
+            918,
+            820
+        ],
+        "page_idx": 2
+    },
+    {
+        "type": "text",
+        "text": "Step 4: BARTL is utilized to construct an adaptive classifier and achieve the final diagnosis for the unlabeled target samples. ",
+        "bbox": [
+            508,
+            821,
+            919,
+            866
+        ],
+        "page_idx": 2
+    },
+    {
+        "type": "text",
+        "text": "III. ENHANCED MULTI-SCALE SAMPLE ENTROPY ",
+        "text_level": 1,
+        "bbox": [
+            535,
+            881,
+            893,
+            895
+        ],
+        "page_idx": 2
+    },
+    {
+        "type": "text",
+        "text": "In order to fully obtain fault information, EMSE is proposed to improve feature discriminability for different fault types under each domain and enhance similarity of fault information between different domains. Compared with MSE, the proposed EMSE is improved using multiple features including mean, root mean square (RMS), variance, root amplitude (RA) and maximum in coarse graining process. The detailed calculation process of the proposed EMSE is as follows: ",
+        "bbox": [
+            508,
+            898,
+            919,
+            926
+        ],
+        "page_idx": 2
+    },
+    {
+        "type": "discarded",
+        "text": "HU et al.: BARTL FOR UNSUPERVISED CROSS-DOMAIN FAULT DIAGNOSIS ",
+        "bbox": [
+            76,
+            23,
+            485,
+            35
+        ],
+        "page_idx": 2
+    },
+    {
+        "type": "discarded",
+        "text": "12141 ",
+        "bbox": [
+            887,
+            25,
+            918,
+            34
+        ],
+        "page_idx": 2
+    },
+    {
+        "type": "discarded",
+        "text": "Authorized licensed use limited to: TONGJI UNIVERSITY. Downloaded on April 02,2026 at 00:49:26 UTC from IEEE Xplore. Restrictions apply. ",
+        "bbox": [
+            130,
+            962,
+            862,
+            974
+        ],
+        "page_idx": 2
+    },
+    {
+        "type": "text",
+        "text": "",
+        "bbox": [
+            78,
+            70,
+            490,
+            161
+        ],
+        "page_idx": 3
+    },
+    {
+        "type": "text",
+        "text": "Step 1: Given an original vibration signal $\\begin{array} { r l } { X } & { { } = } \\end{array}$ $\\{ x _ { i } , i = 1 , 2 , \\ldots , n \\}$ , the coarse-grained sequences based on different statistics are respectively defined as formulas (1-5). ",
+        "bbox": [
+            76,
+            162,
+            490,
+            207
+        ],
+        "page_idx": 3
+    },
+    {
+        "type": "equation",
+        "img_path": "images/317298f09525bbbc4822b09a2511647485fae5c6ee7324a6fc98d76eb022932a.jpg",
+        "text": "$$\n\\begin{array} { r l } & { a _ { j } ^ { ( c ) } = \\displaystyle \\frac { 1 } { \\tau } \\sum _ { i = ( j - 1 ) \\tau + 1 } ^ { j \\tau } x _ { i } } \\\\ & { \\beta _ { j } ^ { ( c ) } = \\displaystyle \\sqrt { \\frac { 1 } { \\tau } \\sum _ { i = ( j - 1 ) \\tau + 1 } ^ { j \\tau } x _ { i } ^ { 2 } } } \\\\ & { \\gamma _ { j } ^ { ( c ) } = \\displaystyle \\frac { 1 } { \\tau } \\sum _ { i = ( j - 1 ) \\tau + 1 } ^ { j \\tau } ( x _ { i } - \\bar { x } ) ^ { 2 } } \\\\ & { \\eta _ { j } ^ { ( c ) } = \\left( \\displaystyle \\frac { 1 } { \\tau } \\sum _ { i = ( j - 1 ) \\tau + 1 } ^ { j \\tau } \\sqrt { 1 x _ { i } } \\right) ^ { 2 } } \\\\ & { \\gamma _ { j } ^ { ( c ) } = \\displaystyle \\mathrm { m a x } _ { ( j - 1 ) \\tau + 1 } \\sum _ { i = ( j - 1 ) \\tau + 1 } ^ { j \\tau } \\left( x _ { i } \\right) } \\end{array}\n$$",
+        "text_format": "latex",
+        "bbox": [
+            174,
+            210,
+            387,
+            439
+        ],
+        "page_idx": 3
+    },
+    {
+        "type": "text",
+        "text": "where $1 \\leq j \\leq n _ { \\tau } , n _ { \\tau }$ is the largest integer less than $n / \\tau$ and $\\bar { x } = \\alpha _ { j } ^ { ( \\tau ) }$ . For each scale factor $\\tau$ , the sample entropies $\\alpha ^ { ( \\tau ) } ~ = ~ \\left\\{ \\alpha _ { j } ^ { ( \\tau ) } \\right\\} _ { j = 1 } ^ { n _ { \\tau } } , ~ \\beta ^ { ( \\tau ) } ~ = ~ \\left\\{ \\beta _ { j } ^ { ( \\tau ) } \\right\\} _ { j = 1 } ^ { n _ { \\tau } } ;$ $\\gamma ^ { ( \\tau ) } = \\left\\{ \\gamma _ { j } ^ { ( \\tau ) } \\right\\} _ { j = 1 } ^ { n _ { \\tau } } , \\eta ^ { ( \\tau ) } = \\left\\{ \\eta _ { j } ^ { ( \\tau ) } \\right\\} _ { j = 1 } ^ { n _ { \\tau } }$ and ζ (τ ) = \u000b ζ (τ )j \fnτ calculated. We take ${ \\pmb { \\alpha } } ^ { ( \\tau ) }$ as an example to introduce the calculation process of EMSE. ",
+        "bbox": [
+            76,
+            440,
+            490,
+            560
+        ],
+        "page_idx": 3
+    },
+    {
+        "type": "text",
+        "text": "Step 2: Based on the new sequence ${ \\pmb { \\alpha } } ^ { ( \\pmb { \\tau } ) }$ and the embedding dimension $\\pmb { \\alpha } _ { m } ^ { ( \\tau ) } ( 1 ) , \\ \\pmb { \\alpha } _ { m } ^ { ( \\tau ) } ( 2 ) , \\ldots , \\pmb { \\alpha } _ { m } ^ { ( \\tau ) } ( n _ { \\tau } - m + 1 )$ $m$ , a set of vectors are constructed, where $\\pmb { \\alpha } _ { m } ^ { ( \\tau ) } ( i ) = \\left\\{ \\alpha _ { i } ^ { ( \\tau ) } , \\alpha _ { i + 1 } ^ { ( \\tau ) } , \\dots , \\alpha _ { i + m - 1 } ^ { ( \\tau ) } \\right\\}$ $1 \\leq i \\leq n _ { \\tau } - m + 1$ The distance between the two vectors ${ \\pmb { \\alpha } } _ { m } ^ { ( \\tau ) } ( i )$ and $\\pmb { \\alpha } _ { m } ^ { ( \\tau ) } ( j )$ is calculated by ",
+        "bbox": [
+            76,
+            561,
+            491,
+            666
+        ],
+        "page_idx": 3
+    },
+    {
+        "type": "equation",
+        "img_path": "images/8be75424e229d405863e7698de3c206d4f94317c0d2f42ef02a5178698b2c379.jpg",
+        "text": "$$\nd \\left[ { \\pmb { \\alpha } } _ { m } ^ { ( \\tau ) } ( i ) , \\ { \\pmb { \\alpha } } _ { m } ^ { ( \\tau ) } ( j ) \\right] = \\operatorname* { m a x } _ { h = 0 , \\ \\ldots , m - 1 } \\left( \\left| \\alpha _ { i + h } ^ { ( \\tau ) } - \\alpha _ { j + h } ^ { ( \\tau ) } \\right| \\right)\n$$",
+        "text_format": "latex",
+        "bbox": [
+            102,
+            670,
+            452,
+            699
+        ],
+        "page_idx": 3
+    },
+    {
+        "type": "text",
+        "text": "Step 3: Let $B _ { i }$ represent the total number of $j ( 1 \\leq j \\leq n _ { \\tau } -$ $m , ~ j \\neq i )$ ) in $d \\left[ \\pmb { \\alpha } _ { m } ^ { ( \\tau ) } ( i ) , \\pmb { \\alpha } _ { m } ^ { ( \\tau ) } ( j ) \\right] \\leq r$ , where $r$ represents a similar tolerance. The probability that there are $m$ points matching between two sequences is calculated by ",
+        "bbox": [
+            76,
+            703,
+            491,
+            779
+        ],
+        "page_idx": 3
+    },
+    {
+        "type": "equation",
+        "img_path": "images/59b245c0ba7a42708235ded33d270813a75cd181d70c77a8cee5c155c7210f8a.jpg",
+        "text": "$$\nB ^ { \\left( m \\right) } \\left( r \\right) = \\frac { 1 } { n _ { \\tau } - m } \\sum _ { i = 1 } ^ { n _ { \\tau } - m } B _ { i } ^ { m } \\left( r \\right)\n$$",
+        "text_format": "latex",
+        "bbox": [
+            171,
+            782,
+            387,
+            828
+        ],
+        "page_idx": 3
+    },
+    {
+        "type": "text",
+        "text": "where $B _ { i } ^ { m } ( r ) = { B _ { i } } / ( { n _ { \\tau } } - m - 1 ) , 1 \\le i \\le n _ { \\tau } - m + 1$ ",
+        "bbox": [
+            78,
+            833,
+            452,
+            849
+        ],
+        "page_idx": 3
+    },
+    {
+        "type": "text",
+        "text": "Step 4: For the embedding dimension $m + 1$ , we repeat steps (2) to (3) to calculate the probability $B ^ { ( m + 1 ) } \\left( r \\right)$ that there are $m + 1$ points matching between two sequences. ",
+        "bbox": [
+            76,
+            851,
+            488,
+            893
+        ],
+        "page_idx": 3
+    },
+    {
+        "type": "text",
+        "text": "Step 5: The EMSE with mean used in coarse graining is expressed as ",
+        "bbox": [
+            76,
+            895,
+            490,
+            924
+        ],
+        "page_idx": 3
+    },
+    {
+        "type": "equation",
+        "img_path": "images/9e7735f9f5f024c7e76a9412831646ab31c0f14bd7a99304dbc8c07826cdf465.jpg",
+        "text": "$$\nE M S E _ { \\alpha } = - \\ln \\left[ \\frac { B ^ { \\left( m + 1 \\right) } \\left( r \\right) } { B ^ { \\left( m \\right) } \\left( r \\right) } \\right]\n$$",
+        "text_format": "latex",
+        "bbox": [
+            174,
+            928,
+            383,
+            964
+        ],
+        "page_idx": 3
+    },
+    {
+        "type": "text",
+        "text": "Step 6: For the coarse-grained sequences $\\beta ^ { ( \\tau ) } , \\ \\gamma ^ { ( \\tau ) } , \\ \\eta ^ { ( \\tau ) }$ and $\\zeta ^ { ( \\tau ) }$ , the EMSEs with RMS, variance, RA and maximum used in coarse graining process are calculated by repeated steps (2) to (5) and recorded as $E M S E _ { \\beta } , E M S E _ { \\gamma } , E M S E _ { \\eta }$ and $E M S E _ { \\xi }$ , respectively. Finally, these five types of statisticsbased multi-scale sample entropies together constitute the fault feature set. ",
+        "bbox": [
+            508,
+            70,
+            919,
+            178
+        ],
+        "page_idx": 3
+    },
+    {
+        "type": "text",
+        "text": "IV. BALANCED ADAPTATION REGULARIZATION BASED TRANSFER LEARNING ",
+        "text_level": 1,
+        "bbox": [
+            517,
+            196,
+            908,
+            227
+        ],
+        "page_idx": 3
+    },
+    {
+        "type": "text",
+        "text": "BARTL aims to construct an adaptive classifier in a reproducing kernel Hilbert space to achieve the cross-domain fault diagnosis. Specifically, BARTL dynamically reduces the marginal and conditional distributions between two domains, and adaptively minimizes the empirical risk losses of the labeled source domain data and pseudo label data of target domain, to construct an adaptive classifier to identify target domain samples. Iterative procedure is employed to refine parameter matrix of the adaptive classifier, and five terms are optimized in each iteration: (1) marginal distribution adaptation term; (2) conditional distribution adaptation term; (3) empirical risk loss term of source domain; (4) empirical risk loss term of target domain and (5) L2 regularization term. The iterative procedure is repeated until convergence. The details of the balanced distribution adaptation and balanced label propagation are outlined as follows. ",
+        "bbox": [
+            508,
+            231,
+            919,
+            470
+        ],
+        "page_idx": 3
+    },
+    {
+        "type": "text",
+        "text": "Given a labeled source domain $\\begin{array} { r l r l } { D _ { s } } & { { } } & { = } \\end{array}$ $\\left\\{ \\left( \\mathbf { x } _ { 1 } ^ { s } , \\mathbf { y } _ { 1 } ^ { s } \\right) , \\mathbf { \\Phi } \\cdot \\mathbf { \\Phi } \\cdot \\mathbf { \\Phi } \\right.$ , $\\left( \\mathbf { x } _ { n _ { s } } ^ { \\mathbf { s } } , \\mathbf { y } _ { n _ { s } } ^ { \\mathbf { s } } \\right) \\}$ and an unlabeled target domain $D _ { t } \\ = \\ \\left\\{ \\left( \\mathbf { x } _ { 1 } ^ { \\mathbf { t } } \\right) , \\ \\ldots , \\ \\left( \\mathbf { x } _ { n _ { t } } ^ { \\mathbf { t } } \\right) \\right\\}$ . Suppose the classifier $f$ can be represented as [26] ",
+        "bbox": [
+            506,
+            472,
+            919,
+            535
+        ],
+        "page_idx": 3
+    },
+    {
+        "type": "equation",
+        "img_path": "images/79d7bb95f1305faca0dde05cf0757285f79d38482f2c41f9a4bba2268c06c8e1.jpg",
+        "text": "$$\nf ( x ) = { \\boldsymbol { \\omega } } ^ { T } \\varphi ( \\mathbf { x } ) = \\sum _ { i = 1 } ^ { n _ { s } + n _ { t } } \\mathbf { v _ { i } } \\mathbf { K } ( \\mathbf { x _ { i } } , \\mathbf { x } )\n$$",
+        "text_format": "latex",
+        "bbox": [
+            589,
+            540,
+            826,
+            585
+        ],
+        "page_idx": 3
+    },
+    {
+        "type": "text",
+        "text": "where $\\omega ^ { T }$ is the classifier parameters, $\\varphi ( \\mathbf { x } )$ is the mapping function, $n _ { s }$ and $n _ { t }$ are the number of samples in source domain and target domain, respectively, ${ \\mathfrak { v } } _ { \\mathrm { i } }$ is a coefficients and $\\mathbf { K }$ is a kernel function. ",
+        "bbox": [
+            506,
+            592,
+            919,
+            654
+        ],
+        "page_idx": 3
+    },
+    {
+        "type": "text",
+        "text": "A. Balanced Distribution Adaptation ",
+        "text_level": 1,
+        "bbox": [
+            508,
+            674,
+            767,
+            689
+        ],
+        "page_idx": 3
+    },
+    {
+        "type": "text",
+        "text": "Balanced distribution adaptation minimizes the marginal and conditional distribution differences between two domains in a reproducing kernel Hilbert space, which is expressed as follows ",
+        "bbox": [
+            508,
+            693,
+            919,
+            751
+        ],
+        "page_idx": 3
+    },
+    {
+        "type": "equation",
+        "img_path": "images/9eb6aa60f28282a41875386e3ced725b9e8fe1bdb3fb88597b30731c8abf8fac.jpg",
+        "text": "$$\n\\begin{array} { r l } & { \\quad ( 1 - \\mu ) \\left| \\displaystyle \\frac { 1 } { n _ { s } } \\sum _ { i = 1 } ^ { n _ { s } } \\omega ^ { T } \\varphi ( \\mathbf { x } _ { i } ) - \\frac { 1 } { n _ { t } } \\sum _ { j = n , + 1 } ^ { n _ { s } + n _ { t } } \\omega ^ { T } \\varphi ( \\mathbf { x } _ { j } ) \\right| _ { \\mathbb { H } } ^ { 2 } } \\\\ & { \\quad + \\mu \\left| \\displaystyle \\frac { 1 } { n _ { x } ^ { ( c ) } } \\sum _ { x \\in \\mathcal { X } _ { s } ^ { [ n _ { s } ] } } \\omega ^ { T } \\varphi ( \\mathbf { x } _ { i } ) - \\frac { 1 } { n _ { t } ^ { ( c ) } } \\sum _ { x \\in \\mathcal { X } _ { t } ^ { [ n _ { s } ] } } \\omega ^ { T } \\varphi ( \\mathbf { x } _ { j } ) \\right| _ { \\mathbb { H } } ^ { 2 } } \\\\ & { = ( 1 - \\mu ) \\left| \\displaystyle \\frac { 1 } { n _ { s } } \\sum _ { i = 1 } ^ { n _ { s } } \\sum _ { t = 1 } ^ { n _ { s } + n _ { t } } \\nu _ { i k } ( \\mathbf { x } _ { i } , \\mathbf { x } _ { i } ) \\right. } \\\\ & { \\quad \\left. - \\frac { 1 } { n _ { t } } \\sum _ { j = n , + 1 } ^ { n _ { s } + n _ { t } } \\sum _ { t = 1 } ^ { n _ { s } + n _ { t } } \\nu _ { i k } ( \\mathbf { x } _ { i } , \\mathbf { x } _ { j } ) \\right| _ { \\mathbb { H } } ^ { 2 } . } \\end{array}\n$$",
+        "text_format": "latex",
+        "bbox": [
+            521,
+            756,
+            893,
+            965
+        ],
+        "page_idx": 3
+    },
+    {
+        "type": "discarded",
+        "text": "IEEE SENSORS JOURNAL, VOL. 22, NO. 12, JUNE 15, 2022 ",
+        "bbox": [
+            604,
+            23,
+            919,
+            35
+        ],
+        "page_idx": 3
+    },
+    {
+        "type": "discarded",
+        "text": "12142 ",
+        "bbox": [
+            78,
+            25,
+            111,
+            34
+        ],
+        "page_idx": 3
+    },
+    {
+        "type": "discarded",
+        "text": "HAuthorized licensed use limited to: TONGJI UNIVERSITY. Downloaded on April 02,2026 at 00:49:26 UTC from IEEE Xplore. Restrictions apply. ",
+        "bbox": [
+            129,
+            962,
+            866,
+            974
+        ],
+        "page_idx": 3
+    },
+    {
+        "type": "equation",
+        "img_path": "images/b1c5a923ff97cd84d0a5120276f35f5146eab6178193d2796309b39be1fa96f6.jpg",
+        "text": "$$\n\\begin{array} { r l } & { + \\mu \\left. \\displaystyle \\frac { 1 } { n _ { s } ( c ) } \\sum _ { x _ { i } \\in \\mathcal { D } _ { s } ^ { ( c ) } } \\sum _ { l = 1 } ^ { n _ { s } + n _ { t } } \\nu _ { l } \\mathbf { K } ( \\mathbf { x } _ { l } , \\mathbf { x } _ { i } ) \\right. } \\\\ & { \\left. - \\frac { 1 } { n _ { t } ^ { ( c ) } } \\sum _ { x _ { j } \\in \\mathcal { D } _ { t } ^ { ( c ) } } \\sum _ { l = 1 } ^ { n _ { s } + n _ { t } } \\nu _ { l } \\mathbf { K } ( \\mathbf { x } _ { l } , \\mathbf { x } _ { j } ) \\right. _ { \\mathcal { H } } ^ { 2 } } \\\\ & { = ( 1 - \\mu ) * t r ( \\nu ^ { \\mathbf { T } } \\mathbf { K } \\mathbf { M } _ { 0 } \\mathbf { K } ^ { \\mathbf { T } } \\nu ) + \\mu * \\displaystyle \\sum _ { c = 1 } ^ { C } t r ( \\nu ^ { \\mathbf { T } } \\mathbf { K } \\mathbf { M } _ { \\mathrm { c } } \\mathbf { K } ^ { \\mathbf { T } } \\nu ) } \\end{array}\n$$",
+        "text_format": "latex",
+        "bbox": [
+            96,
+            64,
+            477,
+            227
+        ],
+        "page_idx": 4
+    },
+    {
+        "type": "text",
+        "text": "where ",
+        "bbox": [
+            78,
+            252,
+            120,
+            265
+        ],
+        "page_idx": 4
+    },
+    {
+        "type": "equation",
+        "img_path": "images/b0b784816a7c2b0a160b3543738bf095f649906e9e0652ac4935a0cd21fb0a9f.jpg",
+        "text": "$$\n\\begin{array} { r l } & { ( \\mathbf { M } _ { 0 } ) _ { i j } = \\left\\{ \\begin{array} { l l } { 1 \\bigg / n _ { s } ^ { 2 } , \\ \\mathbf { x } _ { i } , \\ \\mathbf { x } _ { j } \\in \\mathcal { D } _ { s } } \\\\ { 1 \\bigg / n _ { f } ^ { 2 } , \\ \\mathbf { x } _ { i } , \\ \\mathbf { x } _ { j } \\in \\mathcal { D } _ { l } } \\\\ { - 1 \\bigg / ( n _ { s } n _ { i } ) , \\ \\mathrm { o t h e r w i s e } } \\end{array} \\right. } \\\\ & { ( \\mathbf { M } _ { c } ) _ { i j } = \\left\\{ \\begin{array} { l l } { 1 \\bigg / \\bigg ( n _ { s } ^ { ( c ) } n _ { s } ^ { ( c ) } \\bigg ) , \\ \\mathbf { x } _ { i } , \\ \\mathbf { x } _ { j } \\in \\mathcal { D } _ { s } ^ { ( c ) } } \\\\ { 1 \\bigg / \\bigg ( n _ { t } ^ { ( c ) } n _ { t } ^ { ( c ) } \\bigg ) , \\ \\mathbf { x } _ { i } , \\ \\mathbf { x } _ { j } \\in \\mathcal { D } _ { t } ^ { ( c ) } } \\\\ { - 1 \\bigg / \\bigg ( n _ { s } ^ { ( c ) } n _ { t } ^ { ( c ) } \\bigg ) , \\ \\bigg \\{ \\mathbf { x } _ { i } \\in \\mathcal { D } _ { s } ^ { ( c ) } , \\ \\mathbf { x } _ { j } \\in \\mathcal { D } _ { t } ^ { ( c ) } } \\\\ { 0 , \\ \\ \\mathrm { o t h e r w i s e } } \\end{array} \\right. } \\end{array}\n$$",
+        "text_format": "latex",
+        "bbox": [
+            88,
+            270,
+            449,
+            443
+        ],
+        "page_idx": 4
+    },
+    {
+        "type": "text",
+        "text": "and $\\textbf {  { v } } = \\mathbf { \\nabla } \\left( \\mathbf { v } _ { 1 } , \\mathbf { \\pi } , \\mathbf { \\pi } , \\mathbf { \\pi } , \\mathbf { \\pi } _ { \\mathbf { \\mu } _ { \\mathbf { \\Lambda } } } , \\mathbf { \\pi } _ { \\mathbf { \\mu } _ { \\mathbf { \\Lambda } } } \\right) ^ { \\mathrm { T } } \\ \\in \\ \\mathbb { R } ^ { ( n _ { s } + n _ { t } ) \\times C }$ is classifier parameters, $C$ and $c$ represent the total number of fault types and one certain type, respectively. $\\mathcal { D } _ { s } ^ { ( c ) } = \\{ \\mathbf { x } _ { i } : \\mathbf { x } _ { i } \\in \\tilde { \\mathcal { D } _ { s } } \\cap$ $y _ { s } \\left( \\mathbf { x } _ { i } \\right) = c \\}$ is the sample set belonging to class cin source domain, $y _ { s } \\left( \\mathbf { x } _ { i } \\right)$ is the true label of $\\mathbf { x } _ { i }$ , and $n _ { s } ^ { ( c ) } = \\left| D _ { s } ^ { ( c ) } \\right|$ Correspondingly, ${ \\mathcal D } _ { t } ^ { ( c ) } = \\{ \\mathbf x _ { j } \\ : \\ \\mathbf x _ { j } \\ \\in \\ { \\mathcal D } _ { t } \\cap \\hat { y } _ { t } \\left( \\mathbf x _ { j } \\right) = \\ { c } \\}$ is the set sample belonging to class $c$ in target domain, $\\hat { y } _ { t } \\left( \\mathbf { x } _ { j } \\right)$ is the pseudo label of $\\mathbf { x } _ { j }$ , and $n _ { t } ^ { ( c ) } = \\left| \\mathcal { D } _ { t } ^ { ( c ) } \\right|$ . $\\mu \\in ( 0 , 1 )$ adaptively adjusts the influence of marginal and conditional distributions, and can be estimated as follows [26], [27]. ",
+        "bbox": [
+            78,
+            450,
+            491,
+            618
+        ],
+        "page_idx": 4
+    },
+    {
+        "type": "equation",
+        "img_path": "images/7f75463bc8567e621b0ed4b0be23f8b57752f12322cc704d69064c08340249ad.jpg",
+        "text": "$$\n\\mu \\approx \\sum _ { c = 1 } ^ { C } d _ { c } \\bigg / ( d _ { M } + \\sum _ { c = 1 } ^ { C } d _ { c } )\n$$",
+        "text_format": "latex",
+        "bbox": [
+            181,
+            625,
+            375,
+            670
+        ],
+        "page_idx": 4
+    },
+    {
+        "type": "text",
+        "text": "where $d _ { M }$ is the marginal $\\mathcal { A }$ -distance and $d _ { c }$ the $\\mathcal { A }$ -distance for the $c$ th class. ",
+        "bbox": [
+            76,
+            676,
+            490,
+            705
+        ],
+        "page_idx": 4
+    },
+    {
+        "type": "text",
+        "text": "B. Balanced Label Propagation ",
+        "text_level": 1,
+        "bbox": [
+            80,
+            729,
+            307,
+            744
+        ],
+        "page_idx": 4
+    },
+    {
+        "type": "text",
+        "text": "Balanced label propagation aims at adaptively minimizing empirical risk losses of source and target domains. That is, the empirical risk losses of the labeled data in the source domain and the pseudo label data in target domain are dynamically minimized. Squared loss $\\ell ( h , \\ q ) = ( h - q ) ^ { 2 } .$ is used to design balanced label propagation, and variables $h$ and $q$ are scalars. The balanced label propagation can be formulated as follows. ",
+        "bbox": [
+            78,
+            747,
+            490,
+            852
+        ],
+        "page_idx": 4
+    },
+    {
+        "type": "equation",
+        "img_path": "images/6eb444303cd90b68b7961881dbd401bc287355433f5bfd821a7b6f01e80f78dc.jpg",
+        "text": "$$\n\\begin{array} { l } { { \\displaystyle \\left( 1 - \\delta \\right) * \\sum _ { i = 1 } ^ { n _ { s } } \\ell \\left( f ( { \\bf x _ { i } } ) , { \\bf { \\Theta } } _ { y _ { i } } ^ { s } \\right) + \\delta * \\sum _ { j = n _ { s } + 1 } ^ { n _ { s } + n _ { t } } \\ell \\left( f ( { \\bf x _ { j } } ) , { \\bf { \\Theta } } _ { y _ { j } } ^ { p s e u d o } \\right) } } \\\\ { { \\displaystyle = \\left( 1 - \\delta \\right) * \\sum _ { i = 1 } ^ { n _ { s } + n _ { t } } E _ { i i } ^ { s } \\left( y _ { i } ^ { s } - f ( { \\bf x _ { i } } ) \\right) ^ { 2 } } } \\end{array}\n$$",
+        "text_format": "latex",
+        "bbox": [
+            75,
+            859,
+            473,
+            950
+        ],
+        "page_idx": 4
+    },
+    {
+        "type": "equation",
+        "img_path": "images/733769cd2dcb76f9fbaf4d3f2d19d23624ba1435de06425e1d8ae45e02922dde.jpg",
+        "text": "$$\n\\begin{array} { l } { { \\displaystyle + \\delta * \\sum _ { j = 1 } ^ { n _ { s } + n _ { t } } E _ { j j } ^ { t } \\left( y _ { j } ^ { p s e u d o } - f ( { \\bf x _ { j } } ) \\right) ^ { 2 } } \\ ~ } \\\\ { { \\displaystyle = \\left( 1 - \\delta \\right) * \\left\\| \\left( { \\bf Y } ^ { s } - \\nu { } ^ { \\bf T } { \\bf K } \\right) { \\bf E } ^ { s } \\right\\| _ { \\mathrm { F } } ^ { 2 } + \\delta * \\left\\| \\left( { \\bf Y } ^ { \\mathrm { p s e u d o } } - \\nu ^ { \\bf T } { \\bf K } \\right) { \\bf E } ^ { t } \\right\\| _ { \\mathrm { F } } ^ { 2 } } \\ ~ } \\end{array}\n$$",
+        "text_format": "latex",
+        "bbox": [
+            509,
+            64,
+            921,
+            142
+        ],
+        "page_idx": 4
+    },
+    {
+        "type": "text",
+        "text": "where ${ \\bf E ^ { s } }$ is a diagonal label indicator matrix with each element $E _ { i i } ^ { s } = 1$ if $\\mathbf { x _ { i } } \\in D ^ { s }$ , and $E _ { i i } ^ { s } = 0$ otherwise. ${ { \\bf { E } } ^ { \\bf { t } } }$ is a diagonal label indicator matrix with each element $E _ { j j } ^ { t } = 1$ if $\\mathbf { x _ { j } } \\in D ^ { t }$ , and $E _ { j j } ^ { t } = 0$ otherwise. In addition, denote $\\mathbf { y } \\in \\mathbb { R } ^ { C }$ a label vector such that $y _ { c } = 1$ if $y \\left( \\mathbf { x } \\right) = c$ , and $y _ { c } = 0$ otherwise. $\\mathbf { Y ^ { s } } = [ \\mathbf { Y } ^ { s 1 } , \\mathbf { Y } ^ { s 2 } ]$ and $\\mathbf { Y ^ { p s e u d o } } = [ \\mathbf { Y } ^ { t 1 } , \\mathbf { Y } ^ { t 2 } ]$ are label matrices, where $\\mathbf { Y } ^ { s 1 } = [ \\mathbf { y } _ { 1 } , \\ldots , \\mathbf { y } _ { n _ { s } } ]$ , $\\mathbf { Y } ^ { s 2 } = \\mathbf { 0 } ^ { C \\times n _ { t } }$ , $\\mathbf { Y } ^ { t 1 } =$ ${ \\bf 0 } ^ { C \\times n _ { s } }$ and $\\mathbf Y ^ { t { 2 } } \\ = \\ [ \\mathbf y _ { n _ { s } + 1 } , \\dots , \\mathbf y _ { n _ { s } + n _ { t } } ]$ . $\\mathbf { Y ^ { s } }$ and Ypseudo can be obtained by using the actual labels of source domain and pseudo labels of target domain, respectively. $\\delta \\in ( 0 , 1 )$ adaptively controls the importance of the empirical risk losses. ",
+        "bbox": [
+            508,
+            161,
+            919,
+            330
+        ],
+        "page_idx": 4
+    },
+    {
+        "type": "text",
+        "text": "C. Improved Optimization Problem ",
+        "text_level": 1,
+        "bbox": [
+            511,
+            342,
+            759,
+            357
+        ],
+        "page_idx": 4
+    },
+    {
+        "type": "text",
+        "text": "Summarizing above, an improved optimization problem is obtained to iteratively refine the parameter matrix of the adaptive classifier $f$ . ",
+        "bbox": [
+            508,
+            359,
+            919,
+            405
+        ],
+        "page_idx": 4
+    },
+    {
+        "type": "equation",
+        "img_path": "images/891e002c26f47fe649c397ffe2dbec87c81d3e38e8912c52339eefd2263c16cc.jpg",
+        "text": "$$\n\\begin{array} { r l } { r _ { 1 } = \\mathrm { R e a n a t ~ } ~ } & { \\rho _ { 1 } \\frac { 1 } { r _ { 2 } } \\frac { \\rho _ { 2 } ^ { \\prime } } { \\rho _ { 3 } r _ { 3 } ^ { \\prime } } \\frac { \\rho _ { 3 } r _ { 4 } ^ { \\prime } } { \\rho _ { 3 } r _ { 4 } ^ { \\prime } } \\exp ( - \\frac { r _ { 1 } ^ { 2 } } { r _ { 2 } } \\frac { \\rho _ { 3 } r _ { 4 } ^ { \\prime } } { \\rho _ { 3 } r _ { 5 } ^ { \\prime } } ) } \\\\ & { - \\frac { 1 } { r _ { 3 } } \\sum _ { i = 1 } ^ { n } e ^ { - \\rho _ { i } \\phi _ { i } } \\exp \\Biggl [ _ { i } } \\\\ & { - \\rho _ { 3 } ( \\frac { 1 } { r _ { 2 } } \\int _ { 0 } ^ { \\infty } \\exp { - \\frac { 1 } { r _ { 3 } } \\int _ { 0 } ^ { \\infty } \\exp { - \\frac { 1 } { d t } } \\sum _ { i = 1 } ^ { n } e ^ { - \\rho _ { i } \\phi _ { i } } } ) \\Biggr ] } \\\\ & { - \\rho _ { 3 } ( \\frac { 1 } { r _ { 3 } } \\int _ { 0 } ^ { \\infty } \\exp { - \\frac { 1 } { r _ { 3 } } \\int _ { 0 } ^ { \\infty } \\exp { - \\frac { 1 } { d t } } \\sum _ { i = 1 } ^ { n } e ^ { - \\rho _ { i } \\phi _ { i } } } ) \\times } \\\\ & { - ( 1 - r _ { 3 } ) \\sum _ { i = 1 } ^ { n } e ^ { - \\rho _ { i } \\phi _ { i } } \\exp ( - \\frac { 1 } { r _ { 3 } } \\int _ { 0 } ^ { \\infty } \\exp { - \\frac { 1 } { r _ { 3 } } \\int _ { 0 } ^ { \\infty } \\exp { - \\frac { 1 } { d t } } \\sum _ { i = 1 } ^ { n } e ^ { - \\rho _ { i } \\phi _ { i } } } ) } \\\\ &  \\rho _ { 3 } ( \\exp  \\frac { 1 } { r _ { 2 } } \\int _ { 0 } ^  \\infty  \\end{array}\n$$",
+        "text_format": "latex",
+        "bbox": [
+            526,
+            410,
+            911,
+            756
+        ],
+        "page_idx": 4
+    },
+    {
+        "type": "text",
+        "text": "where $\\lambda \\ \\in \\ ( 0 , + \\infty )$ represents the tradeoff parameter. The empirical risk losses of source and target domains have been comprehensively considered in the optimization problem, and we found that adaptively minimizing the empirical risk losses of both domains is more beneficial to improve the transfer performance. In summary, BARTL is much more general than the existing ARTL. ",
+        "bbox": [
+            508,
+            751,
+            919,
+            857
+        ],
+        "page_idx": 4
+    },
+    {
+        "type": "text",
+        "text": "To solve Eq. (13) effectively, setting the derivative of the objective function to 0, we can obtain ",
+        "bbox": [
+            508,
+            858,
+            919,
+            887
+        ],
+        "page_idx": 4
+    },
+    {
+        "type": "equation",
+        "img_path": "images/9d99eebb0cecc8bc1374511112c749f6a6d8d1bd60ca67f9761637e62e1c31b7.jpg",
+        "text": "$$\n\\begin{array} { r } { \\nu = \\left( \\begin{array} { l } { ( 1 - \\mu ) * \\mathbf { K } * \\mathbf { M _ { 0 } } * \\mathbf { K } + \\mu * \\mathbf { K } * \\mathbf { M _ { c } } * \\mathbf { K } + } \\\\ { ( 1 - \\delta ) * \\mathbf { K } * \\mathbf { E } ^ { s } * \\mathbf { K } + \\delta * \\mathbf { K } * \\mathbf { E ^ { \\ell } } * \\mathbf { K } + \\lambda * \\mathbf { I } } \\end{array} \\right) ^ { - 1 } } \\\\ { * ( ( 1 - \\delta ) * \\mathbf { K } * \\mathbf { E ^ { \\mathcal { S } } } * \\mathbf { Y ^ { \\mathcal { S } } } + \\delta * \\mathbf { K } * \\mathbf { E ^ { \\ell } } * \\mathbf { Y ^ { \\mathcal { P } \\mathcal { S } \\it { e u d o } } } ) } \\end{array}\n$$",
+        "text_format": "latex",
+        "bbox": [
+            506,
+            892,
+            893,
+            949
+        ],
+        "page_idx": 4
+    },
+    {
+        "type": "discarded",
+        "text": "HU et al.: BARTL FOR UNSUPERVISED CROSS-DOMAIN FAULT DIAGNOSIS ",
+        "bbox": [
+            76,
+            23,
+            485,
+            35
+        ],
+        "page_idx": 4
+    },
+    {
+        "type": "discarded",
+        "text": "12143 ",
+        "bbox": [
+            887,
+            25,
+            919,
+            34
+        ],
+        "page_idx": 4
+    },
+    {
+        "type": "discarded",
+        "text": "Authorized licensed use limited to: TONGJI UNIVERSITY. Downloaded on April 02,2026 at 00:49:26 UTC from IEEE Xplore. Restrictions apply. ",
+        "bbox": [
+            129,
+            962,
+            861,
+            974
+        ],
+        "page_idx": 4
+    },
+    {
+        "type": "image",
+        "img_path": "images/cdf93198caa4eef89eed482217b814af6c3b8a86ed4ce3b11266827949191307.jpg",
+        "image_caption": [
+            "Fig. 2. Experiment equipment. "
+        ],
+        "image_footnote": [],
+        "bbox": [
+            88,
+            70,
+            480,
+            227
+        ],
+        "page_idx": 5
+    },
+    {
+        "type": "table",
+        "img_path": "images/53a3765ff7115e7564efc1cd851ff139c7536259685ac1378f75ada82111c0b6.jpg",
+        "table_caption": [
+            "TABLE I DETAILED DESCRIPTION OF TRANSFER TASKS "
+        ],
+        "table_footnote": [],
+        "table_body": "<table><tr><td>Transfer tasks</td><td>Source domain</td><td>Target domain</td><td>Fault patterns</td></tr><tr><td>A</td><td>600 rpm</td><td>800 rpm</td><td rowspan=\"5\">NC, IF,OF,RF</td></tr><tr><td>B</td><td>600rpm</td><td>1000 rpm</td></tr><tr><td>C</td><td>800 rpm</td><td>600 rpm</td></tr><tr><td>D</td><td>800 rpm</td><td>1000 rpm</td></tr><tr><td>E</td><td>1000 rpm</td><td>600 rpm</td></tr><tr><td>F</td><td>1000 rpm</td><td>800rpm</td><td></td></tr></table>",
+        "bbox": [
+            91,
+            304,
+            477,
+            391
+        ],
+        "page_idx": 5
+    },
+    {
+        "type": "text",
+        "text": "Once the adaptive classifier is obtained, BARTL can achieve final diagnosis. Similar to ARTL, manifold regularization can also be incorporated in BARTL. However, it was not able to achieve improved performance in our application, thus we excluded it in this study. ",
+        "bbox": [
+            78,
+            421,
+            490,
+            496
+        ],
+        "page_idx": 5
+    },
+    {
+        "type": "text",
+        "text": "V. EXPERIMENTS ",
+        "text_level": 1,
+        "bbox": [
+            220,
+            513,
+            348,
+            529
+        ],
+        "page_idx": 5
+    },
+    {
+        "type": "text",
+        "text": "Two public rolling bearing datasets from Jiangnan University (JNU) and Politecnico di Torino (PoliTO) are used to verify the effectiveness of the proposed approach. For each dataset, the effectiveness of EMSEs as feature representations has been discussed. Besides, in order to validate the superiority of BARTL, we compare it with several existing transfer learning methods and give a detailed discussion and analysis. ",
+        "bbox": [
+            78,
+            531,
+            490,
+            636
+        ],
+        "page_idx": 5
+    },
+    {
+        "type": "text",
+        "text": "A. Case 1: Cross-Domain Fault Diagnosis of Rolling Bearing Dataset From JNU ",
+        "text_level": 1,
+        "bbox": [
+            78,
+            657,
+            454,
+            688
+        ],
+        "page_idx": 5
+    },
+    {
+        "type": "text",
+        "text": "1) Data Preparation: In this subsection， rolling bearing dataset from JNU [28] is used to verify the effectiveness of the proposed method. The acquisition equipment is shown in Fig. 2. Fault position is in front bearing. This dataset is collected under three different motor speeds (600, 800 and $1 0 0 0 \\mathrm { r p m } ,$ ). Therefore, 6 transfer tasks are implemented and the details about these tasks are described in Table I. In addition, for each motor speed, this dataset contains four conditions, normal condition (NC), inner race fault (IF), outer race fault (OF) and rolling ball fault (RF). The sampling frequency is $5 0 \\mathrm { k H z }$ . For each fault pattern, the original vibration signals are divided into 200 segments with each containing 2,500 sampling points. ",
+        "bbox": [
+            78,
+            690,
+            490,
+            886
+        ],
+        "page_idx": 5
+    },
+    {
+        "type": "text",
+        "text": "2) Effectiveness Analysis of the Extracted EMSEs: Original vibration signals are processed by using EMSE method. The EMSEs calculation is related with embedding dimension, scale factor, and tolerance threshold. In this study, the embedding dimension, scale factor and tolerance threshold are set to 2, 10 and 0.15SD, respectively. SD is standard deviation of original vibration signal. Using principal component analysis method [29], the feature visualization for EMSEs and original MSEs under different working conditions is illustrated in Fig. 3. It can be seen that under each working condition, EMSEs has better distinguishability than original MSEs for different fault patterns. It is reasonable to make the source domain features more discriminative under each working condition, such that the target domain features maximally aligned with the source domain features will become discriminative automatically. Since the EMSEs possess better distinguishability for different fault patterns, they can provide more effective fault information than original MSEs to enhance diagnosis performance. ",
+        "bbox": [
+            78,
+            887,
+            488,
+            945
+        ],
+        "page_idx": 5
+    },
+    {
+        "type": "image",
+        "img_path": "images/bc437af9690aa8a052b34bd8de3f456d6617ed447fcbd3127e097fe8cdcc9222.jpg",
+        "image_caption": [
+            "Fig. 3. Visualization results under different working conditions: (a) original MSEs; (b) developed EMSEs. "
+        ],
+        "image_footnote": [],
+        "bbox": [
+            516,
+            74,
+            913,
+            444
+        ],
+        "page_idx": 5
+    },
+    {
+        "type": "text",
+        "text": "",
+        "bbox": [
+            508,
+            510,
+            919,
+            734
+        ],
+        "page_idx": 5
+    },
+    {
+        "type": "text",
+        "text": "A non-transferred method is used to test the diagnosis performance of original MSEs and developed EMSEs. A nonparametric classifier using the probability annotation matrix is utilized to perform the non-transferred fault diagnosis. The non-parametric classifier is trained by the source domain dataset and directly applied to the target domain dataset. For original MSEs, diagnosis accuracies for the 6 transfer tasks are $6 6 . 1 3 \\%$ , $6 5 . 3 8 \\%$ , $7 6 . 2 5 \\%$ , $7 3 . 6 2 \\%$ , $7 4 . 6 2 \\%$ and $6 8 . 7 5 \\%$ However, for the EMSEs, the diagnosis accuracies for the 6 transfer tasks are $93 \\%$ , $90 \\%$ , $8 6 . 6 2 \\%$ , $8 4 . 3 8 \\%$ , $8 7 . 6 2 \\%$ and $9 4 . 5 0 \\%$ . For each transfer task, the diagnosis accuracy of EMSEs is higher than that of original MSEs. The average accuracy of using EMSEs is $1 8 . 5 6 \\%$ higher than that of using original MSEs. This result illustrates that EMSEs can provide more similar fault information than original MSEs between different working conditions, which is beneficial to achieve a good data alignment using transfer learning method. ",
+        "bbox": [
+            508,
+            736,
+            919,
+            945
+        ],
+        "page_idx": 5
+    },
+    {
+        "type": "discarded",
+        "text": "IEEE SENSORS JOURNAL, VOL. 22, NO. 12, JUNE 15, 2022 ",
+        "bbox": [
+            604,
+            25,
+            919,
+            35
+        ],
+        "page_idx": 5
+    },
+    {
+        "type": "discarded",
+        "text": "Authorized licensed use limited to: TONGJI UNIVERSITY. Downloaded on April 02,2026 at 00:49:26 UTC from IEEE Xplore. Restrictions apply. ",
+        "bbox": [
+            132,
+            962,
+            861,
+            974
+        ],
+        "page_idx": 5
+    },
+    {
+        "type": "discarded",
+        "text": "12144 ",
+        "bbox": [
+            78,
+            25,
+            111,
+            34
+        ],
+        "page_idx": 5
+    },
+    {
+        "type": "image",
+        "img_path": "images/12bc01a2eeffb4983487e71aa63936de01efd696e9b6a696d15207aaa3503486.jpg",
+        "image_caption": [
+            "Fig. 4. Diagnosis accuracy of all compared methods on different transfer tasks. "
+        ],
+        "image_footnote": [],
+        "bbox": [
+            80,
+            71,
+            486,
+            252
+        ],
+        "page_idx": 6
+    },
+    {
+        "type": "text",
+        "text": "",
+        "bbox": [
+            78,
+            311,
+            488,
+            356
+        ],
+        "page_idx": 6
+    },
+    {
+        "type": "text",
+        "text": "3) Diagnosis Results of the BARTLand Comparison Methods: BARTL involves four parameters that need to be determined beforehand: balance factors $\\mu$ and $\\delta$ , regularization parameter $\\lambda$ and number of iterations $T$ . In this experiment, balance factor $\\mu$ can be estimated according to Eq. (11). Balance factor $\\delta$ and regularization parameter $\\lambda$ are searched in $\\{ 0 , 0 . 1 , \\ . . . , \\ 0 . 9 , 1 . 0 \\}$ and $\\lambda ~ \\in ~ \\{ 0 . 1 , ~ 0 . 5 , ~ 1 . 0 , ~ 5 . 0 , ~ 1 0 \\} ,$ respectively. The number of iterations $T$ is set to 10, which can ensure sufficient number of iterations for convergence in our application. Linear kernel is selected as the kernel function. In order to validate the advantage of BARTL, we compare BARTL approaches with several transfer learning methods: transfer component analysis (TCA) [30], joint distribution adaptation (JDA) [21], [31], transfer joint matching (TJM) [32], geodesic flow kernel (GFK) [33], correlation alignment (CORAL) [34], manifold embedded distribution alignment (MEDA) [35], and ARTL [24]. For a fair comparison, kernel versions of these transfer learning methods are used to conduct cross-domain fault diagnosis. Before performing these transfer learning methods, each EMSE is normalized to $[ - 1 , 1 ]$ . Diagnosis results of all compared methods are given in Table II and visualized in Fig. 4 for better interpretation. ",
+        "bbox": [
+            78,
+            358,
+            490,
+            689
+        ],
+        "page_idx": 6
+    },
+    {
+        "type": "image",
+        "img_path": "images/154ccda0ef6272cb0b0036ddabdcba1b67e249a290995e9db92f0f8a23229626.jpg",
+        "image_caption": [
+            "Fig. 5. Parameter sensitivity analysis for balance factor $\\delta$ and regularization parameter λ. "
+        ],
+        "image_footnote": [],
+        "bbox": [
+            575,
+            70,
+            852,
+            242
+        ],
+        "page_idx": 6
+    },
+    {
+        "type": "text",
+        "text": "From those results, we can draw the following observations. The average accuracy of BARTL for the 6 transfer tasks is $9 8 . 7 3 \\%$ . Compared to the comparison methods TCA $( 8 6 . 5 8 \\% )$ , JDA $( 9 2 . 2 1 \\% )$ , TJM $( 7 5 . 8 5 \\% )$ , GFK $( 8 9 . 2 5 \\% )$ , CORAL $( 8 9 . 9 8 \\% )$ , MEDA $( 9 4 . 2 5 \\% )$ and ARTL $( 9 5 . 0 6 \\% )$ , the average performance improvement is $1 2 . 1 5 \\%$ , $6 . 5 2 \\%$ , $2 2 . 8 8 \\%$ $9 . 4 8 \\%$ , $8 . 7 5 \\%$ , $4 . 4 8 \\%$ and $3 . 6 7 \\%$ , respectively. TCA only focus on marginal distribution alignment, therefore the diagnosis performance is bad. JDA is only capable of adapting the marginal and conditional distributions but lack of considering label matching, thus may causing the performance degradation. TJM only considers marginal distribution and instance weighting, which fails to consider conditional distribution discrepancy. GFK only considers the infinity of transformed subspaces along the geodesic path, and CORAL minimizes domain shift only by aligning the second-order statistics of source and target distributions. They may not be effective enough when the domain difference is substantially large. MEDA performs dynamic distribution alignment for manifold domain adaptation, but failing to consider the empirical risk loss of target domain as well. BARTL adaptively minimizes the empirical risk losses of both domains, and jointly adapts marginal and conditional distributions between source and target domains. Therefore, BARTL can improve the diagnosis accuracy by dramatically adjusting the balance parameter $\\delta$ to adapt various scenarios. Besides, experiment results verify that BARTL can construct a more flexible classifier than ARTL for cross-domain fault diagnosis, thus classifying target samples more correctly. This improvement stems from exploring the balanced label propagation regularization term. It is noted that ARTL considers the manifold regularization term. However, we found that it was not able to achieve improved performance and excluded it in ARTL in our application for fair comparison. Besides, compared with the non-transfer method, BARTL is able to improve $9 . 3 8 \\%$ of accuracy for cross-domain fault diagnosis. The improvement from non-transfer learning to our proposed method is significant. In addition, the total execution time of BARTL for all transfer tasks is $4 8 . 0 9 \\mathrm { s }$ , which is longer than that of ARTL, but acceptable because it leads to more accurate diagnosis accuracy. ",
+        "bbox": [
+            78,
+            690,
+            490,
+            945
+        ],
+        "page_idx": 6
+    },
+    {
+        "type": "text",
+        "text": "",
+        "bbox": [
+            508,
+            297,
+            919,
+            643
+        ],
+        "page_idx": 6
+    },
+    {
+        "type": "text",
+        "text": "4) Parameter Sensitivity of the BARTL: As the above analysis shows, values of balance factor $\\delta$ and regularization parameterλ for BARTL need to be determined beforehand: the former balances the empirical risk losses of the source and target domains, while the latter controls the complexity of the adaptive classifier. Diagnosis results of BARTL with different parameter values are displayed in Fig. 5. It can be observed that the best diagnosis accuracy $9 8 . 7 3 \\%$ occurs when the balance factor and regularization parameter are $\\delta = 1$ and $\\lambda { = } 1$ , respectively. The diagnosis accuracy gradually increases with increasing values of balance factor $\\delta$ . When $\\delta \\ \\to \\ 0$ , the empirical risk loss of source domain is more dominant. When $\\delta \\ \\to \\ 1$ , it means the empirical risk loss of target domain is more important to adapt. ARTL only minimizes the empirical loss of source domain, which can be considered as a special case of BARTL $\\delta = 0$ ). The proposed BARTL can significantly improve the performance of ARTL, indicating that the introduction of balanced label propagation can boost diagnosis performance. Note that $\\delta$ is technically not a free parameter like λ. We evaluate the performance of $\\delta$ by searching its values in experiment. For real application, we recommend getting the optimal $\\delta$ through cross-validation. ",
+        "bbox": [
+            508,
+            645,
+            919,
+            945
+        ],
+        "page_idx": 6
+    },
+    {
+        "type": "discarded",
+        "text": "HU et al.: BARTL FOR UNSUPERVISED CROSS-DOMAIN FAULT DIAGNOSIS ",
+        "bbox": [
+            76,
+            23,
+            485,
+            35
+        ],
+        "page_idx": 6
+    },
+    {
+        "type": "discarded",
+        "text": "Authorized licensed use limited to: TONGJI UNIVERSITY. Downloaded on April 02,2026 at 00:49:26 UTC from IEEE Xplore. Restrictions apply. ",
+        "bbox": [
+            132,
+            962,
+            861,
+            974
+        ],
+        "page_idx": 6
+    },
+    {
+        "type": "discarded",
+        "text": "12145 ",
+        "bbox": [
+            887,
+            25,
+            919,
+            34
+        ],
+        "page_idx": 6
+    },
+    {
+        "type": "table",
+        "img_path": "images/ace3e4c0763184c28c0f838f680ffb57c0c40f269c7e03c557063387219d43fc.jpg",
+        "table_caption": [
+            "TABLE II SPECIFIC DIAGNOSIS RESULTS OF ALL COMPARED METHODS "
+        ],
+        "table_footnote": [],
+        "table_body": "<table><tr><td rowspan=\"2\">Transfer tasks</td><td colspan=\"8\">Different cross-domain fault diagnosis methods</td></tr><tr><td>1: TCA</td><td>2: JDA</td><td>3: TJM</td><td>4:GFK</td><td>5:CORAL</td><td>6: MEDA</td><td>7: ARTL</td><td>8:BARTL</td></tr><tr><td>A</td><td>97.87%</td><td>98.75%</td><td>73.50%</td><td>93.00%</td><td>92.75%</td><td>92.375%</td><td>93.25%</td><td>99.50%</td></tr><tr><td>B</td><td>78.63%</td><td>93.75%</td><td>60.37%</td><td>76.25%</td><td>86.75%</td><td>93.375%</td><td>93.87%</td><td>99.25%</td></tr><tr><td>C</td><td>95.87%</td><td>96.13%</td><td>77.75%</td><td>98.25%</td><td>91.37%</td><td>92.00%</td><td>92.87%</td><td>97.87%</td></tr><tr><td>D</td><td>95.38%</td><td>96.50%</td><td>93.25%</td><td>95.00%</td><td>86.00%</td><td>96.00%</td><td>98.75%</td><td>99.12%</td></tr><tr><td>E</td><td>62.25%</td><td>70.25%</td><td>56.0%</td><td>82.13%</td><td>89.12%</td><td>93.62%</td><td>93.62%</td><td>97.37%</td></tr><tr><td>F</td><td>89.5%</td><td>97.88%</td><td>94.25%</td><td>90.87%</td><td>93.87%</td><td>98.12%</td><td>98.00%</td><td>99.25%</td></tr><tr><td>Execution time</td><td>2.08s</td><td>56.05s</td><td>52.17s</td><td>1.55s</td><td>1.76s</td><td>27.30s</td><td>21.50s</td><td>48.09s</td></tr><tr><td>Average accuracy</td><td>86.58%</td><td>92.21%</td><td>75.85%</td><td>89.25%</td><td>89.98%</td><td>94.25%</td><td>95.06%</td><td>98.73%</td></tr></table>",
+        "bbox": [
+            183,
+            106,
+            815,
+            232
+        ],
+        "page_idx": 7
+    },
+    {
+        "type": "image",
+        "img_path": "images/0360c0379d58df2cfb55fc2d7863b1089d0c2aafbeb42d0643de090387e05694.jpg",
+        "image_caption": [
+            "Fig. 6. Concrete diagnosis results with respect to the number of iterations. "
+        ],
+        "image_footnote": [],
+        "bbox": [
+            143,
+            262,
+            421,
+            433
+        ],
+        "page_idx": 7
+    },
+    {
+        "type": "text",
+        "text": "",
+        "bbox": [
+            78,
+            494,
+            490,
+            523
+        ],
+        "page_idx": 7
+    },
+    {
+        "type": "text",
+        "text": "Fig. 6 illustrates the diagnosis results of BARTL with respect to the number of iterations when the balance factor and regularization parameter are $\\delta = 1$ and $\\lambda { = } 1$ , respectively. The average diagnosis accuracies from first iteration to tenth iteration are $9 4 . 1 3 \\%$ , $9 6 . 3 1 \\%$ , $9 7 . 4 8 \\%$ , $9 8 . 0 2 \\%$ , $9 8 . 5 6 \\%$ , $9 8 . 7 3 \\%$ , $9 8 . 7 3 \\%$ , $9 8 . 7 3 \\%$ , $9 8 . 7 3 \\%$ and $9 8 . 7 3 \\%$ , respectively. It can be concluded that the iterative produce can significantly boost diagnosis accuracy. After about 6 iterations, stable diagnosis accuracy has been reached. For the first iteration, a nonparametric classifier using the probability annotation matrix is utilized to acquire initial pseudo labels of target domain. Since the information of target domain are unknown, the matching degree between the obtained pseudo labels and the real labels is poor, resulting in the lower diagnosis accuracy. However, with increasing number of iterations, the diagnosis performance gradually improves, indicating that more accurate pseudo labels of target domain are obtained using the adaptive classifier. BARTL tends to converge based on increasing the amount of true labels and number of iterations completed. ",
+        "bbox": [
+            78,
+            523,
+            490,
+            809
+        ],
+        "page_idx": 7
+    },
+    {
+        "type": "text",
+        "text": "5) Confusion Matrices Using the BARTL: In addition, for the 6 transfer tasks, the confusion matrices using the BARTL with original MSEs and developed EMSEs are presented in Fig. 7 and Fig. 8, respectively. The true fault patterns are represented by the rows and the predicted fault patterns are denoted by the columns. For BARTL with MSEs, it is evident that there are many misclassified samples for each transfer task. However, for BARTL with the developed EMSEs, there are few misclassified samples for each transfer task, illustrating that the diagnosis performance of using BARTL with the developed EMSEs is superior to that of using BARTL with MSEs. Based on the comprehensive analysis of the above experimental results, the proposed method can accurately diagnose faults and significantly outperform several existing transfer learning methods. ",
+        "bbox": [
+            78,
+            811,
+            490,
+            945
+        ],
+        "page_idx": 7
+    },
+    {
+        "type": "image",
+        "img_path": "images/cc39162a650c9e768859de2643f62a198b3fd710a59c4fcc22c7f58ef0da3e69.jpg",
+        "image_caption": [
+            "Fig. 7. Confusion matrices of different transfer tasks using the BARTL with original MSEs. "
+        ],
+        "image_footnote": [],
+        "bbox": [
+            521,
+            263,
+            901,
+            635
+        ],
+        "page_idx": 7
+    },
+    {
+        "type": "text",
+        "text": "",
+        "bbox": [
+            508,
+            700,
+            919,
+            790
+        ],
+        "page_idx": 7
+    },
+    {
+        "type": "text",
+        "text": "B. Case 2: Cross-Domain Fault Diagnosis of Roling Bearing Dataset From PoliTO ",
+        "text_level": 1,
+        "bbox": [
+            508,
+            809,
+            885,
+            838
+        ],
+        "page_idx": 7
+    },
+    {
+        "type": "text",
+        "text": "1) Data Preparation: In order to further demonstrate the effectiveness of the proposed method, several experiments on a public rolling bearing dataset provided by Politecnico di Torino [36] are performed. This dataset is measured at high speeds containing $6 0 0 0 ~ \\mathrm { r p m }$ (100Hz), $1 2 0 0 0 \\ \\mathrm { r p m }$ (200Hz) and $1 8 0 0 0 \\ \\mathrm { r p m } \\ ( 3 0 0 \\mathrm { H z } )$ . Under each speed, there are three conditions, normal condition (NC), inner race fault (IF) and rolling element fault (RF). The experimental rig is presented in Fig. 9. For each channel, vibration signals are collected with sampling frequency $5 1 2 0 0 ~ \\mathrm { H z }$ for a duration of $1 0 \\mathrm { ~ s ~ }$ and there are 512000 sampling points. Thus, we can obtain 200 samples for each fault type and each sample contains 2560 sampling points. Vibration signals of the fifth channel and faulty components that possess indentation diameter of $4 5 0 ~ \\mathrm { m m }$ on the inner ring and a single roller are used in this experiment. Detailed description of these tasks is illustrated in Table III. ",
+        "bbox": [
+            508,
+            842,
+            919,
+            946
+        ],
+        "page_idx": 7
+    },
+    {
+        "type": "discarded",
+        "text": "IEEE SENSORS JOURNAL, VOL. 22, NO. 12, JUNE 15, 2022 ",
+        "bbox": [
+            604,
+            23,
+            919,
+            35
+        ],
+        "page_idx": 7
+    },
+    {
+        "type": "discarded",
+        "text": "Authorized licensed use limited to: TONGJI UNIVERSITY. Downloaded on April 02,2026 at 00:49:26 UTC from IEEE Xplore. Restrictions apply. ",
+        "bbox": [
+            130,
+            962,
+            861,
+            974
+        ],
+        "page_idx": 7
+    },
+    {
+        "type": "discarded",
+        "text": "12146 ",
+        "bbox": [
+            78,
+            25,
+            111,
+            34
+        ],
+        "page_idx": 7
+    },
+    {
+        "type": "image",
+        "img_path": "images/9137ffde14f9670433d9e97d4adb87390da1f830a6f054b55a6689acab89da21.jpg",
+        "image_caption": [
+            "Fig. 8. Confusion matrices of different transfer tasks using the BARTL with the developed EMSEs. "
+        ],
+        "image_footnote": [],
+        "bbox": [
+            94,
+            71,
+            468,
+            441
+        ],
+        "page_idx": 8
+    },
+    {
+        "type": "table",
+        "img_path": "images/b28e662425accaf57d2af90ddd414d4b100af3a4557ab695bc6034db7deb1c34.jpg",
+        "table_caption": [
+            "TABLE III DETAILED DESCRIPTION OF SIX TRANSFER TASKS "
+        ],
+        "table_footnote": [],
+        "table_body": "<table><tr><td>Transfer tasks</td><td>Source domain</td><td>Target domain</td><td>Fault patterns</td></tr><tr><td>G</td><td>6000 rpm</td><td>12000 rpm</td><td rowspan=\"5\">NC, IF,RF</td></tr><tr><td>H</td><td>6000 rpm</td><td>18000 rpm</td></tr><tr><td>I</td><td>12000 rpm</td><td>6000 rpm</td></tr><tr><td>J</td><td>12000 rpm</td><td>18000 rpm</td></tr><tr><td>K</td><td>18000 rpm</td><td>6000 rpm</td></tr><tr><td>L</td><td>18000 rpm</td><td>12000 rpm</td><td></td></tr></table>",
+        "bbox": [
+            96,
+            537,
+            470,
+            626
+        ],
+        "page_idx": 8
+    },
+    {
+        "type": "text",
+        "text": "",
+        "bbox": [
+            78,
+            659,
+            490,
+            808
+        ],
+        "page_idx": 8
+    },
+    {
+        "type": "text",
+        "text": "2) Effectiveness Analysis of the Extracted EMSEs: Original vibration signals are processed by using EMSE method. The parameter settings of EMSEs are the same as case 1. In this case, since there exist some infinite values in calculation of variance value-based multi-scale sample entropy, thus this kind of MSEs does not take into consideration. Using the principal component analysis method, the feature visualization for EMSEs and original MSEs under different working conditions is illustrated in Fig. 10. It can be seen that under each working condition, the EMSEs and original MSEs both have better distinguishability for different bearing faults. It is reasonable to make the source domain features more discriminative for cross-domain fault diagnosis, such that the target domain features maximally aligned with the source domain features will become discriminative automatically. In this experiment, although the EMSEs and original MSEs both have better distinguishability, however, the EMSEs can extract more similar fault information between different working conditions than original MSEs, which are demonstrated using the following non-transferred fault diagnosis. ",
+        "bbox": [
+            78,
+            811,
+            490,
+            945
+        ],
+        "page_idx": 8
+    },
+    {
+        "type": "image",
+        "img_path": "images/85ff2ceb89c58898d3bacba443526effe580af386f20c2446a59b7da254aaa17.jpg",
+        "image_caption": [
+            "Fig. 9. The test rig. "
+        ],
+        "image_footnote": [],
+        "bbox": [
+            575,
+            71,
+            854,
+            233
+        ],
+        "page_idx": 8
+    },
+    {
+        "type": "image",
+        "img_path": "images/c6c24573b7b9f32b5e259d6121732095e7ef172e613d67f9b58aac33ba0cc7b0.jpg",
+        "image_caption": [
+            "Fig. 10. Visualization results under different working conditions: (a) original MSEs; (b) developed EMSEs. "
+        ],
+        "image_footnote": [],
+        "bbox": [
+            509,
+            276,
+            911,
+            655
+        ],
+        "page_idx": 8
+    },
+    {
+        "type": "text",
+        "text": "",
+        "bbox": [
+            508,
+            720,
+            919,
+            885
+        ],
+        "page_idx": 8
+    },
+    {
+        "type": "text",
+        "text": "The non-parametric classifier using the probability annotation matrix is utilized to perform the non-transferred fault diagnosis. The non-parametric classifier is trained by the source domain dataset and directly applied to the target domain dataset. For original MSEs, diagnosis accuracies for the 6 transfer tasks are $41 \\%$ , $9 7 . 3 3 \\%$ , $63 \\%$ , $5 7 . 6 7 \\%$ , $9 5 \\%$ and $3 4 . 5 \\%$ . However, for the EMSEs, the diagnosis accuracies for the 6 transfer tasks are $9 7 \\%$ , $9 4 . 6 7 \\%$ , $9 8 . 1 7 \\%$ , $7 9 . 8 3 \\%$ $9 8 . 6 7 \\%$ and $8 1 . 8 3 \\%$ . For each transfer task, the diagnosis accuracy of EMSEs is higher than that of original MSEs. The average accuracy of using EMSEs is $2 6 . 9 4 \\%$ higher than that of using original MSEs. This result illustrates that EMSEs can provide more similar fault information than original MSEs between different working conditions, which is beneficial to achieve a good data alignment using transfer learning method. ",
+        "bbox": [
+            508,
+            887,
+            918,
+            946
+        ],
+        "page_idx": 8
+    },
+    {
+        "type": "discarded",
+        "text": "HU et al.: BARTL FOR UNSUPERVISED CROSS-DOMAIN FAULT DIAGNOSIS ",
+        "bbox": [
+            76,
+            23,
+            485,
+            35
+        ],
+        "page_idx": 8
+    },
+    {
+        "type": "discarded",
+        "text": "Authorized licensed use limited to: TONGJI UNIVERSITY. Downloaded on April 02,2026 at 00:49:26 UTC from IEEE Xplore. Restrictions apply. ",
+        "bbox": [
+            129,
+            962,
+            861,
+            974
+        ],
+        "page_idx": 8
+    },
+    {
+        "type": "discarded",
+        "text": "12147 ",
+        "bbox": [
+            887,
+            25,
+            919,
+            34
+        ],
+        "page_idx": 8
+    },
+    {
+        "type": "image",
+        "img_path": "images/b50d03057d872c82cca6f11dca58245d23343315208bd400c138b8b7958f8a03.jpg",
+        "image_caption": [
+            "Fig. 11. Diagnosis accuracy of all compared methods on different transfer tasks. "
+        ],
+        "image_footnote": [],
+        "bbox": [
+            81,
+            73,
+            486,
+            252
+        ],
+        "page_idx": 9
+    },
+    {
+        "type": "text",
+        "text": "",
+        "bbox": [
+            78,
+            325,
+            490,
+            491
+        ],
+        "page_idx": 9
+    },
+    {
+        "type": "text",
+        "text": "3) Diagnosis Results of the BARTL and Comparison Methods: In this experiment, balance factor $\\mu$ can be estimated according to Eq. (11). Balance factor $\\delta$ and regularization parameter $\\lambda$ are searched in $\\{ 0 , 0 . 1 , \\ . . . , \\ 0 . 9 , 1 . 0 \\}$ and $\\lambda \\ \\in$ {0.1, 0.5, 1.0, 5.0, 10}, respectively. The number of iterations $T$ is set to 10, which can ensure sufficient number of iterations for convergence in our application. Linear kernel is selected as the kernel function. Diagnosis results of all compared methods are given in Table IV and visualized in Fig. 11. From those results, we can make several observations as follows. For TCA, TJM, GFK and MEDA, the average classification accuracies of them are all under $9 5 \\%$ . High average diagnosis accuracies can be obtained for JDA, CORAL and ARTL, which are $9 7 \\%$ , $9 6 . 3 3 \\%$ and $9 6 . 1 1 \\%$ respectively. By comparison, it shows that although JDA is also effective but inferior to BARTL in some transfer tasks. For ARTL method, the average accuracy can reach $9 6 . 1 1 \\%$ However, it is still $2 . 3 3 \\%$ lower than BARTL. BARTL can improve the accuracy by dramatically adjusting the balance parameter $\\delta$ to adapt various scenarios, and thus can construct a more flexible classifier than original ARTL to enhance the fault diagnosis performance. Besides, compared with the nontransfer method, using BARTL is able to improve $6 . 7 5 \\%$ o f accuracy. The improvement from non-transfer method to our proposed method is significant. In addition, the total execution time of BARTL for all transfer tasks is 22.08s, which is longer than that of ARTL, but acceptable because it leads to more accurate diagnosis accuracy. Experiment results further validate the effectiveness and superiority of the proposed method. ",
+        "bbox": [
+            78,
+            494,
+            490,
+            944
+        ],
+        "page_idx": 9
+    },
+    {
+        "type": "image",
+        "img_path": "images/3bbf3e5f95d267886b2b4912e84c44fe0452ac8fea43e1c14d85b8cfb625078c.jpg",
+        "image_caption": [
+            "Fig. 12. Parameter sensitivity analysis for balance factor $\\delta$ and regularization parameter $\\lambda$ . "
+        ],
+        "image_footnote": [],
+        "bbox": [
+            570,
+            74,
+            854,
+            248
+        ],
+        "page_idx": 9
+    },
+    {
+        "type": "image",
+        "img_path": "images/444fd5e330bf632aa8a80581bf3d426408774f29bdcb952ebf2d088bff144419.jpg",
+        "image_caption": [
+            "Fig. 13. Concrete diagnosis results with respect to the number of iterations. "
+        ],
+        "image_footnote": [],
+        "bbox": [
+            575,
+            290,
+            852,
+            458
+        ],
+        "page_idx": 9
+    },
+    {
+        "type": "image",
+        "img_path": "images/dbe1f2aea4de05ec7aa7db7aa479d618892389a7bdd89a91afa48c8e3027b243.jpg",
+        "image_caption": [
+            "Fig. 14. Confusion matrices of different transfer tasks using BARTL with original MSEs. "
+        ],
+        "image_footnote": [],
+        "bbox": [
+            524,
+            498,
+            900,
+            863
+        ],
+        "page_idx": 9
+    },
+    {
+        "type": "text",
+        "text": "4) Parameter Sensitivity of the BARTL: The diagnosis results of BARTL with different balance factor $\\delta$ and regularization parameterλ are displayed in Fig. 12. It can be seen that BARTL can obtain best diagnosis accuracy of $9 8 . 5 3 \\%$ with the balance factor $\\delta = 0 . 6$ and regularization parameter $\\lambda { = } 5$ . However, BARTL with $\\delta \\ = \\ 0 . 5 \\mathrm { c a n }$ obtain more stable diagnosis performance than BARTL with $\\delta \\ = \\ 0 . 6$ . Thus, the optimum balance factor and regularization parameter for BARTL are set to $\\delta = 0 . 5$ and $\\lambda { = } 1$ , respectively. From Fig. 12, it can be concluded that adaptively minimizing the empirical risk losses of source and target domains are beneficial to identify target domain samples. Thus, the proposed BARTL can improve the performance of ARTL for cross-domain fault diagnosis. ",
+        "bbox": [
+            508,
+            916,
+            919,
+            945
+        ],
+        "page_idx": 9
+    },
+    {
+        "type": "discarded",
+        "text": "IEEE SENSORS JOURNAL, VOL. 22, NO. 12, JUNE 15, 2022 ",
+        "bbox": [
+            604,
+            23,
+            919,
+            35
+        ],
+        "page_idx": 9
+    },
+    {
+        "type": "discarded",
+        "text": "Authorized licensed use limited to: TONGJI UNIVERSITY. Downloaded on April 02,2026 at 00:49:26 UTC from IEEE Xplore. Restrictions apply. ",
+        "bbox": [
+            129,
+            962,
+            859,
+            974
+        ],
+        "page_idx": 9
+    },
+    {
+        "type": "discarded",
+        "text": "12148 ",
+        "bbox": [
+            78,
+            25,
+            111,
+            34
+        ],
+        "page_idx": 9
+    },
+    {
+        "type": "table",
+        "img_path": "images/712fef6901da218a6d4461cacb03856b2b7644069a5a5b30ffd663b1184cbb0e.jpg",
+        "table_caption": [
+            "TABLE IV SPECIFIC DIAGNOSIS RESULTS OF ALL COMPARED METHODS "
+        ],
+        "table_footnote": [],
+        "table_body": "<table><tr><td rowspan=\"2\">Transfer tasks</td><td colspan=\"8\">Different cross-domain fault diagnosis methods</td></tr><tr><td>1: TCA</td><td>2: JDA</td><td>3: TJM</td><td>4:GFK</td><td>5:CORAL</td><td>6:MEDA</td><td>7: ARTL</td><td>8:BARTL</td></tr><tr><td>G</td><td>96.16%</td><td>99%</td><td>93.16%</td><td>96.50%</td><td>99.33%</td><td>93.66%</td><td>95.50%</td><td>99%</td></tr><tr><td>H</td><td>95%</td><td>95%</td><td>89.66%</td><td>94.33%</td><td>93.33%</td><td>95.0%</td><td>95.66%</td><td>96.83%</td></tr><tr><td>I</td><td>92.83%</td><td>97.83%</td><td>90.50%</td><td>93.00%</td><td>100%</td><td>96.33%</td><td>98.16%</td><td>100%</td></tr><tr><td>J</td><td>81.66%</td><td>93.83%</td><td>88.33%</td><td>75.67%</td><td>85.67%</td><td>83.33%</td><td>92%</td><td>95.33%</td></tr><tr><td>K</td><td>100%</td><td>95.17%</td><td>99.16%</td><td>99.33%</td><td>99.67%</td><td>99.33%</td><td>99.33%</td><td>100%</td></tr><tr><td>L</td><td>90.5%</td><td>99.17%</td><td>93.16%</td><td>67.83%</td><td>100%</td><td>95.83%</td><td>96.0%</td><td>99.5%</td></tr><tr><td>Execution time</td><td>1.46s</td><td>24.59s</td><td>22.45s</td><td>1.26s</td><td>1.55s</td><td>14.59s</td><td>11.32s</td><td>22.08s</td></tr><tr><td>Averageaccuracy</td><td>92.69%</td><td>97%</td><td>92.33%</td><td>87.78%</td><td>96.33%</td><td>93.91%</td><td>96.11%</td><td>98.44%</td></tr></table>",
+        "bbox": [
+            183,
+            107,
+            815,
+            232
+        ],
+        "page_idx": 10
+    },
+    {
+        "type": "image",
+        "img_path": "images/316f560c4a5d64875f8d2d96bda084570500384d2b2966eb346b139306660e57.jpg",
+        "image_caption": [
+            "Fig. 15. Confusion matrices of different transfer tasks using BARTL with developed EMSEs. "
+        ],
+        "image_footnote": [],
+        "bbox": [
+            94,
+            262,
+            468,
+            632
+        ],
+        "page_idx": 10
+    },
+    {
+        "type": "text",
+        "text": "",
+        "bbox": [
+            78,
+            708,
+            490,
+            887
+        ],
+        "page_idx": 10
+    },
+    {
+        "type": "text",
+        "text": "Fig. 13 illustrates the diagnosis results of BARTL with respect to the number of iterations when the balance factor and regularization parameter are $\\delta = 0 . 5$ and $\\lambda { = } 1$ , respectively. ",
+        "bbox": [
+            76,
+            890,
+            490,
+            933
+        ],
+        "page_idx": 10
+    },
+    {
+        "type": "text",
+        "text": "The average diagnosis accuracies from first iteration to tenth iteration are $9 4 . 1 7 \\%$ , $9 5 . 8 9 \\%$ , $9 6 . 6 4 \\%$ , $9 7 . 0 8 \\%$ , $9 7 . 4 7 \\%$ , $9 7 . 8 3 \\%$ , $9 8 . 2 5 \\%$ , $9 8 . 5 0 \\%$ , $9 8 . 4 2 \\%$ and $9 8 . 4 4 \\%$ , respectively. After about 8 iterations, stable diagnosis accuracy has been reached. With increasing number of iterations, the diagnosis performance continues to increase, indicating that more accurate pseudo labels of target domain are obtained. BARTL tends to converge based on increasing the amount of true labels and number of iterations completed. ",
+        "bbox": [
+            508,
+            261,
+            919,
+            395
+        ],
+        "page_idx": 10
+    },
+    {
+        "type": "text",
+        "text": "5) Confusion Matrices Using the BARTL: In addition， for the 6 transfer tasks, the confusion matrices using the BARTL with original MSEs and developed EMSEs are presented in Fig. 14 and Fig. 15, respectively. For BARTL with original MSEs, it is evident that there are many misclassified samples for each transfer task. However, for BARTL with the developed EMSEs, there are few misclassified samples for each transfer task, illustrating that the diagnosis performance of using BARTL with the developed EMSEs is superior to that of using BARTL with original MSEs. Based on the comprehensive analysis of the above experimental results, the proposed method can accurately diagnose faults and significantly outperform several existing transfer learning methods. ",
+        "bbox": [
+            508,
+            397,
+            919,
+            606
+        ],
+        "page_idx": 10
+    },
+    {
+        "type": "text",
+        "text": "VI. CONCLUDING REMARKS ",
+        "text_level": 1,
+        "bbox": [
+            611,
+            614,
+            816,
+            630
+        ],
+        "page_idx": 10
+    },
+    {
+        "type": "text",
+        "text": "An unsupervised cross-domain fault diagnosis method based on a novel BARTL and hand-crafted EMSEs is proposed. EMSEs possess better distinguishability for different fault patterns under each working condition and can provide more similar fault information between different working conditions. BARTL can improve transfer performance by extra exploring balanced label propagation based on balanced distribution adaptation, which encourages the adaptive classifier to be more flexible, thus being good for final diagnosis. Extensive experiments on two public rolling bearing datasets have verified the effectiveness and superiority of the proposed method. However, unlike the deep learning method that can automatically extract features, EMSEs extraction is greatly influenced by human subjectivity, and it is difficult to determine the optimal number of the used features. Besides, how to analytically determine the balance factor of the empirical risk losses needs be further studied. In the future, we plan to design more general adaptation regularization based transfer learning to achieve cross-domain fault diagnosis. ",
+        "bbox": [
+            508,
+            632,
+            919,
+            933
+        ],
+        "page_idx": 10
+    },
+    {
+        "type": "discarded",
+        "text": "HU et al.: BARTL FOR UNSUPERVISED CROSS-DOMAIN FAULT DIAGNOSIS ",
+        "bbox": [
+            76,
+            23,
+            485,
+            35
+        ],
+        "page_idx": 10
+    },
+    {
+        "type": "discarded",
+        "text": "12149 ",
+        "bbox": [
+            887,
+            25,
+            919,
+            34
+        ],
+        "page_idx": 10
+    },
+    {
+        "type": "discarded",
+        "text": "Authorized licensed use limited to: TONGJI UNIVERSITY. Downloaded on April 02,2026 at 00:49:26 UTC from IEEE Xplore. Restrictions apply. ",
+        "bbox": [
+            130,
+            962,
+            861,
+            974
+        ],
+        "page_idx": 10
+    },
+    {
+        "type": "text",
+        "text": "REFERENCES [1] Q. Hu, X.-S. Si, Q.-H. Zhang, and A.-S. Qin, “A rotating machinery fault diagnosis method based on multi-scale dimensionless indicators and random forests,” Mech. Syst. Signal Process., vol. 139, May 2020, Art. no. 106609.   \n[2] D. Wang, Y. Chen, C. Shen, J. Zhong, Z. Peng, and C. Li, “Fully interpretable neural network for locating resonance frequency bands for machine condition monitoring,” Mech. Syst. Signal Process., vol. 168, Apr. 2022, Art. no. 108673.   \n[3] Y. Lei, B. Yang, X. Jiang, F. Jia, N. Li, and A. K. Nandi, “Applications of machine learning to machine fault diagnosis: A review and roadmap,” Mech. Syst. Signal Process., vol. 138, Apr. 2020, Art. no. 106587. [4] D. Wang, J. Zhong, C. Li, and Z. Peng, “Box-Cox sparse measures: A new family of sparse measures constructed from kurtosis and negative entropy,” Mech. Syst. Signal Process., vol. 160, Nov. 2021, Art. no. 107930.   \n[5] Y. Lei, X. L. Liang, and F. Chaari, “Special feature on rotating machinery condition monitoring by connecting physics-based and data-driven methods,” Meas. Sci. Technol., vol. 33, no. 1, p. 10103, 2021. [6] R. Yan, F. Shen, C. Sun, and X. Chen, “Knowledge transfer for rotary machine fault diagnosis,” IEEE Sensors J., vol. 20, no. 15, pp. 8374–8393, Aug. 2020. [7] B. Yang, Y. Lei, F. Jia, and S. Xing, “An intelligent fault diagnosis approach based on transfer learning from laboratory bearings to locomotive bearings,” Mech. Syst. Signal Process., vol. 122, pp. 692–706, May 2019. [8] H. Zheng et al., “Cross-domain fault diagnosis using knowledge transfer strategy: A review,” IEEE Access, vol. 7, pp. 129260–129290, 2019. [9] S. Schwendemann, Z. Amjad, and A. Sikora, “Bearing fault diagnosis with intermediate domain based layered maximum mean discrepancy: A new transfer learning approach,” Eng. Appl. Artif. Intell., vol. 105, Oct. 2021, Art. no. 104415.   \n[10] M. Azamfar, J. Singh, X. Li, and J. Lee, “Cross-domain gearbox diagnostics under variable working conditions with deep convolutional transfer learning,” J. Vibrat. Control, vol. 27, nos. 7–8, pp. 854–864, Apr. 2021.   \n[11] Y. Li, Y. Ren, H. Zheng, Z. Deng, and S. Wang, “A novel crossdomain intelligent fault diagnosis method based on entropy features and transfer learning,” IEEE Trans. Instrum. Meas., vol. 70, pp. 1–14, 2021.   \n[12] A.-S. Qin, H.-L. Mao, and Q. Hu, “Cross-domain fault diagnosis of rolling bearing using similar features-based transfer approach,” Measurement, vol. 172, Feb. 2021, Art. no. 108900.   \n[13] S. Jia, Y. Deng, J. Lv, S. Du, and Z. Xie, “Joint distribution adaptation with diverse feature aggregation: A new transfer learning framework for bearing diagnosis across different machines,” Measurement, vol. 187, Jan. 2022, Art. no. 110332.   \n[14] W. Li et al., “A perspective survey on deep transfer learning for fault diagnosis in industrial scenarios: Theories, applications and challenges,” Mech. Syst. Signal Process., vol. 167, Mar. 2022, Art. no. 108487.   \n[15] J. He, M. Ouyang, Z. Chen, D. Chen, and S. Liu, “A deep transfer learning fault diagnosis method based on WGAN and minimum singular value for non-homologous bearing,” IEEE Trans. Instrum. Meas., vol. 71, pp. 1–9, 2022.   \n[16] J. Zhu, N. Chen, and C. Shen, “A new deep transfer learning method for bearing fault diagnosis under different working conditions,” IEEE Sensors J., vol. 20, no. 5, pp. 1–10, Aug. 2019.   \n[17] X. Li, H. Jiang, R. Wang, and M. Niu, “Rolling bearing fault diagnosis using optimal ensemble deep transfer network,” Knowl.-Based Syst., vol. 213, Feb. 2021, Art. no. 106695.   \n[18] J. Wang, Y. Chen, H. Yu, M. Huang, and Q. Yang, “Easy transfer learning by exploiting intra-domain structures,” in Proc. IEEE Int. Conf. Multimedia Expo (ICME), Jul. 2019, pp. 1210–1215.   \n[19] A. Qin, H. Mao, and M. Liu, “Bearing fault diagnosis using modified multi-scale sample entropy and one-against-rest feature selection,” in Proc. CAA Symp. Fault Detection, Supervision, Saf. Tech. Processes (SAFEPROCESS), Dec. 2021, pp. 1–6.   \n[20] P. Ma, H. Zhang, W. Fan, and C. Wang, “A diagnosis framework based on domain adaptation for bearing fault diagnosis across diverse domains,” ISA Trans., vol. 99, pp. 465–478, Apr. 2020.   \n[21] W. Qian, S. Li, P. Yi, and K. Zhang, “A novel transfer learning method for robust fault diagnosis of rotating machines under variable working conditions,” Measurement, vol. 138, pp. 514–525, May 2019.   \n[22] C. Yang, M. Jia, Z. Li, and M. Gabbouj, “Enhanced hierarchical symbolic dynamic entropy and maximum mean and covariance discrepancy-based transfer joint matching with Welsh loss for intelligent cross-domain bearing health monitoring,” Mech. Syst. Signal Process., vol. 165, Feb. 2022, Art. no. 108343.   \n[23] C. Chen, F. Shen, J. Xu, and R. Yan, “Domain adaptation-based transfer learning for gear fault diagnosis under varying working conditions,” IEEE Trans. Instrum. Meas., vol. 70, pp. 1–10, 2020.   \n[24] M. Long, J. Wang, G. Ding, S. J. Pan, and P. S. Yu, “Adaptation regularization: A general framework for transfer learning,” IEEE Trans. Knowl. Data Eng., vol. 26, no. 5, pp. 1076–1089, May 2014.   \n[25] M. Costa, A. L. Goldberger, and C.-K. Peng, “Multiscale entropy analysis of biological signals,” Phys. Rev. E, Stat. Phys. Plasmas Fluids Relat. Interdiscip. Top., vol. 71, no. 2, p. 21906, Feb. 2005.   \n[26] M. Belkin, P. Niyogi, and V. Sindhwani, “Manifold regularization: A geometric framework for learning from labeled and unlabeled examples,” J. Mach. Learn. Res., vol. 7, pp. 2399–2434, Jan. 2006.   \n[27] J. Wang, Y. Chen, S. Hao, W. Feng, and Z. Shen, “Balanced distribution adaptation for transfer learning,” in Proc. IEEE Int. Conf. Data Mining (ICDM), Nov. 2017, pp. 1129–1134.   \n[28] K. Li, M. Xiong, F. Li, L. Su, and J. Wu, “A novel fault diagnosis algorithm for rotating machinery based on a sparsity and neighborhood preserving deep extreme learning machine,” Neurocomputing, vol. 350, pp. 261–270, Jul. 2019.   \n[29] S. Wold, K. Esbensen, and P. Geladi, “Principal component analysis,” Chemometrics Intell. Lab. Syst., vol. 2, nos. 1–3, pp. 37–52, 1987.   \n[30] S. J. Pan, I. W. Tsang, J. T. Kwok, and Q. Yang, “Domain adaptation via transfer component analysis,” IEEE Trans. Neural Netw., vol. 22, no. 2, pp. 199–210, Feb. 2010.   \n[31] M. Long, J. Wang, G. Ding, J. Sun, and P. S. Yu, “Transfer feature learning with joint distribution adaptation,” in Proc. IEEE Int. Conf. Comput. Vis., Dec. 2013, pp. 2200–2207.   \n[32] M. Long, J. Wang, G. Ding, J. Sun, and P. S. Yu, “Transfer joint matching for unsupervised domain adaptation,” in Proc. IEEE Conf. Comput. Vis. Pattern Recognit., Jun. 2014, pp. 1410–1417.   \n[33] B. Gong, Y. Shi, F. Sha, and K. Grauman, “Geodesic flow kernel for unsupervised domain adaptation,” in Proc. IEEE Conf. Comput. Vis. Pattern Recognit., Jun. 2012, pp. 2066–2073.   \n[34] B. Sun, J. Feng, and K. Saenko, “Return of frustratingly easy domain adaptation,” in Proc. AAAI Conf. Artif. Intell., vol. 30, no. 1, 2016, pp. 1–8.   \n[35] J. Wang, W. Feng, Y. Chen, H. Yu, M. Huang, and P. S. Yu, “Visual domain adaptation with manifold embedded distribution alignment,” in Proc. 26th ACM Int. Conf. Multimedia, Oct. 2018, pp. 402–410.   \n[36] A. P. Daga, A. Fasana, S. Marchesiello, and L. Garibaldi, “The Politecnico di Torino rolling bearing test rig: Description and analysis of open access data,” Mech. Syst. Signal Process., vol. 120, pp. 252–273, Apr. 2019. ",
+        "bbox": [
+            76,
+            70,
+            490,
+            933
+        ],
+        "page_idx": 11
+    },
+    {
+        "type": "text",
+        "text": "",
+        "bbox": [
+            506,
+            70,
+            919,
+            661
+        ],
+        "page_idx": 11
+    },
+    {
+        "type": "image",
+        "img_path": "images/71966f664ad26673113004141f0e82c347d69683c4d9cd32f3e86a2b340f3bdb.jpg",
+        "image_caption": [],
+        "image_footnote": [],
+        "bbox": [
+            508,
+            815,
+            627,
+            930
+        ],
+        "page_idx": 11
+    },
+    {
+        "type": "text",
+        "text": "Qin Hu received the master’s degree in control theory and control engineering from the Guangdong University of Technology, China, in 2013. He is currently pursuing the Ph.D. degree with the Department of Automation, Rocket Force University of Engineering, China. His research interests include fault diagnosis, signal processing, and machine learning. ",
+        "bbox": [
+            640,
+            811,
+            921,
+            904
+        ],
+        "page_idx": 11
+    },
+    {
+        "type": "discarded",
+        "text": "IEEE SENSORS JOURNAL, VOL. 22, NO. 12, JUNE 15, 2022 ",
+        "bbox": [
+            604,
+            23,
+            919,
+            35
+        ],
+        "page_idx": 11
+    },
+    {
+        "type": "discarded",
+        "text": "12150 ",
+        "bbox": [
+            78,
+            25,
+            111,
+            34
+        ],
+        "page_idx": 11
+    },
+    {
+        "type": "discarded",
+        "text": "Authorized licensed use limited to: TONGJI UNIVERSITY. Downloaded on April 02,2026 at 00:49:26 UTC from IEEE Xplore. Restrictions apply. ",
+        "bbox": [
+            133,
+            962,
+            861,
+            974
+        ],
+        "page_idx": 11
+    },
+    {
+        "type": "image",
+        "img_path": "images/a90a44564a1ecdd3b8393a47327ed18fa554c157ba5c88143fa7059d246ca25c.jpg",
+        "image_caption": [],
+        "image_footnote": [],
+        "bbox": [
+            78,
+            77,
+            196,
+            193
+        ],
+        "page_idx": 12
+    },
+    {
+        "type": "text",
+        "text": "Xiaosheng Si received the B.Eng., M.Eng., and Ph.D. degrees in control science and engineering from the Department of Automation, Rocket Force University of Engineering, Xi’an, China, in 2006, 2009, and 2014, respectively. He is currently a Professor in control science and engineering with the Rocket Force University of Engineering. He has authored or coauthored more than 50 articles in several journals, including European Journal of Operational ReSearCh, IEEE TRANSACTIONS ON INDUSTRIAL ",
+        "bbox": [
+            210,
+            71,
+            490,
+            196
+        ],
+        "page_idx": 12
+    },
+    {
+        "type": "text",
+        "text": "ELECTRONICS, IEEE TRANSACTIONS ON RELIABILITY, IEEE TRANSACTIONS ON FUZZY SYSTEMS, IEEE TRANSACTIONS ON SYSTEMS, MAN AND CYBERNETICS—PART A: SYSTEMS AND HUMANS, IEEE TRANSACTIONS ON AUTOMATION SCIENCE AND ENGINEERING, Reliability Engineering and System Safety,and Mechanical Systems and Signal Processing.His research interests include evidence theory, expert systems, prognostics and health management, reliability estimation, predictive maintenance, and lifetime estimation. He is an active reviewer of a number of international journals. ",
+        "bbox": [
+            78,
+            198,
+            491,
+            300
+        ],
+        "page_idx": 12
+    },
+    {
+        "type": "image",
+        "img_path": "images/0f233db4139c71fe876cfffbce5f90ded74c1d0dea3e3b658e99a8105263c4ff.jpg",
+        "image_caption": [],
+        "image_footnote": [],
+        "bbox": [
+            508,
+            74,
+            627,
+            191
+        ],
+        "page_idx": 12
+    },
+    {
+        "type": "text",
+        "text": "Yunrong Lv received the M.Sc. degree in chemical engineering from the South China University of Technology, China, in 2001, and the Ph.D. degree in chemical machinery from Zhejiang University, China, in 2018. Her research interests include corrosion and protection of mechanical equipment, and fault diagnosis of rotating machinery. ",
+        "bbox": [
+            640,
+            71,
+            919,
+            165
+        ],
+        "page_idx": 12
+    },
+    {
+        "type": "image",
+        "img_path": "images/b062b6d2e59c98981ea93b683fde2328cf08889534520b6f013680ebd062f762.jpg",
+        "image_caption": [],
+        "image_footnote": [],
+        "bbox": [
+            78,
+            348,
+            196,
+            463
+        ],
+        "page_idx": 12
+    },
+    {
+        "type": "text",
+        "text": "Aisong Qin received the B.Sc. and M.Sc. degrees in control theory and control engineering from the Taiyuan University of Technology, China, in 2010 and 2013, respectively. She is currently pursuing the Ph.D. degree in mechanical engineering with Guangxi University, China. Her research interests include fault diagnosis, signal processing, and transfer learning. ",
+        "bbox": [
+            210,
+            344,
+            490,
+            436
+        ],
+        "page_idx": 12
+    },
+    {
+        "type": "image",
+        "img_path": "images/9dfc402088681e52c8bcc89f333b9c2265a4120eaf51d91b401c9188c4bcf604.jpg",
+        "image_caption": [],
+        "image_footnote": [],
+        "bbox": [
+            508,
+            345,
+            627,
+            460
+        ],
+        "page_idx": 12
+    },
+    {
+        "type": "text",
+        "text": "Mei Liu received the B.S. degree in measurement and control technology and instrument from Tianjin University, Tianjin, China, in 1990, and the M.S. and Ph.D. degrees in control theory and control engineering from the South China University of Technology, Guangzhou, China, in 2004 and 2010, respectively. Her research interests include control theory and control engineering, intelligent detection, and fault diagnosis. ",
+        "bbox": [
+            640,
+            342,
+            921,
+            445
+        ],
+        "page_idx": 12
+    },
+    {
+        "type": "discarded",
+        "text": "HU et al.: BARTL FOR UNSUPERVISED CROSS-DOMAIN FAULT DIAGNOSIS ",
+        "bbox": [
+            76,
+            23,
+            485,
+            35
+        ],
+        "page_idx": 12
+    },
+    {
+        "type": "discarded",
+        "text": "12151 ",
+        "bbox": [
+            887,
+            25,
+            918,
+            34
+        ],
+        "page_idx": 12
+    },
+    {
+        "type": "discarded",
+        "text": "Authorized licensed use limited to: TONGJI UNIVERSITY. Downloaded on April 02,2026 at 00:49:26 UTC from IEEE Xplore. Restrictions apply. ",
+        "bbox": [
+            130,
+            962,
+            861,
+            974
+        ],
+        "page_idx": 12
+    }
+]
