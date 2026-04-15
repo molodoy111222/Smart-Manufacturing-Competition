@@ -428,12 +428,12 @@ def _normalize_match_key(text: str) -> str:
 
 
 def _note_source_file_value(text: str) -> str:
-    match = re.search(r"(?im)^-\s*source_file\s*:\s*(.+)$", _strip_wrapping_fence(text))
+    match = re.search(r"(?im)^-\s*(?:\*\*)?source_file(?:\*\*)?\s*:\s*(.+)$", _strip_wrapping_fence(text))
     return match.group(1).strip() if match else ""
 
 
 def _note_title_value(text: str) -> str:
-    match = re.search(r"(?im)^- title:\s*(.+)$", _strip_wrapping_fence(text))
+    match = re.search(r"(?im)^-\s*(?:\*\*)?title(?:\*\*)?\s*:\s*(.+)$", _strip_wrapping_fence(text))
     return match.group(1).strip() if match else ""
 
 
@@ -735,7 +735,7 @@ def _llm_note_from_chunk_summaries(
 
 
 def _note_card_title(text: str, fallback: str) -> str:
-    citation_match = re.search(r"^- title:\s*(.+)$", text, flags=re.MULTILINE)
+    citation_match = re.search(r"^-\s*(?:\*\*)?title(?:\*\*)?\s*:\s*(.+)$", text, flags=re.MULTILINE)
     if citation_match:
         return citation_match.group(1).strip()
     heading_match = re.search(r"^#\s+Note Card:\s*(.+)$", text, flags=re.MULTILINE)
@@ -977,7 +977,7 @@ def _note_card_paths(project_dir: Path) -> list[Path]:
 
 
 def _citation_field(text: str, field: str) -> str:
-    match = re.search(rf"(?im)^-\s*{re.escape(field)}\s*:\s*(.+)$", text)
+    match = re.search(rf"(?im)^-\s*(?:\*\*)?{re.escape(field)}(?:\*\*)?\s*:\s*(.+)$", text)
     return match.group(1).strip() if match else ""
 
 

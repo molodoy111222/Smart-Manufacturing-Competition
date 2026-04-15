@@ -46,12 +46,12 @@
   "project_slug": "rl_in_roboarm_research",
   "search_plan": {
     "topic_terms": [
-      "robotic manipulation",
-      "robot arm control",
+      "robotic arm control",
       "reinforcement learning",
+      "manipulation tasks",
       "industrial robotics",
       "motion planning",
-      "task automation"
+      "control systems"
     ],
     "task_terms": [
       "pick-and-place",
@@ -86,17 +86,17 @@
     "source_queries": [
       {
         "source": "ieee",
-        "query": "(\"robotic manipulation\" OR \"robot arm control\" OR \"reinforcement learning\" OR \"industrial robotics\" OR \"motion planning\" OR \"task automation\") AND ((pick-and-place OR \"trajectory tracking\" OR \"sim-to-real transfer\" OR \"contact-rich manipulation\" OR \"multi-task learning\") AND (\"deep reinforcement learning\" OR \"policy gradient methods\" OR \"model-based RL\" OR \"imitation learning\" OR \"hierarchical control\")) NOT (\"humanoid robots\" OR \"mobile robots\" OR \"swarm robotics\" OR \"biological systems\")",
+        "query": "(\"robotic arm control\" OR \"reinforcement learning\" OR \"manipulation tasks\" OR \"industrial robotics\" OR \"motion planning\" OR \"control systems\") AND ((pick-and-place OR \"trajectory tracking\" OR \"sim-to-real transfer\" OR \"contact-rich manipulation\" OR \"multi-task learning\") AND (\"deep reinforcement learning\" OR \"policy gradient methods\" OR \"model-based RL\" OR \"imitation learning\" OR \"hierarchical control\")) NOT (\"humanoid robots\" OR \"mobile robots\" OR \"swarm robotics\" OR \"biological systems\")",
         "rationale": "Primary engineering source; query follows IEEE bucket style: TOPIC AND (CONTROL AND METHOD)."
       }
     ],
-    "year_from": 2023,
-    "year_to": 2026,
+    "year_from": 2020,
+    "year_to": 2024,
     "max_items": 40
   },
   "stage_status": {
     "01_scoping": "in_progress",
-    "02_search": "completed",
+    "02_search": "in_progress",
     "03_papers": "completed"
   }
 }
