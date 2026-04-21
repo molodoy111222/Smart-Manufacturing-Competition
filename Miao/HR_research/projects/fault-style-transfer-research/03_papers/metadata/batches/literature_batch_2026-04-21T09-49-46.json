@@ -1,0 +1,132 @@
+{
+  "created_at": "2026-04-21T09:49:46",
+  "sources": [
+    "arxiv",
+    "springer"
+  ],
+  "item_count": 6,
+  "noise_count": 2,
+  "downloaded_entries": 6,
+  "items": [
+    {
+      "identity": "arxiv:2406.11023v1",
+      "source": "arxiv",
+      "source_id": "2406.11023v1",
+      "title": "Physics-Informed Deep Learning and Partial Transfer Learning for Bearing Fault Diagnosis in the Presence of Highly Missing Data",
+      "doi": "",
+      "year": "2024",
+      "document_url": "http://arxiv.org/abs/2406.11023v1",
+      "pdf_url": "https://arxiv.org/pdf/2406.11023v1",
+      "downloaded": true,
+      "local_pdf_path": "C:\\Code\\Smart-Manufacturing-Competition\\Miao\\HR_research\\projects\\fault-style-transfer-research\\03_papers\\pdfs\\arxiv_2406.11023v1_Physics-Informed Deep Learning and Partial Transfer Learning for Bearing.pdf",
+      "relevance_label": "bridge_relevance",
+      "relevance_score": 13,
+      "relevance_reason": "topic+task_or_method"
+    },
+    {
+      "identity": "arxiv:2405.16114v1",
+      "source": "arxiv",
+      "source_id": "2405.16114v1",
+      "title": "Multi-scale Quaternion CNN and BiGRU with Cross Self-attention Feature Fusion for Fault Diagnosis of Bearing",
+      "doi": "",
+      "year": "2024",
+      "document_url": "http://arxiv.org/abs/2405.16114v1",
+      "pdf_url": "https://arxiv.org/pdf/2405.16114v1",
+      "downloaded": true,
+      "local_pdf_path": "C:\\Code\\Smart-Manufacturing-Competition\\Miao\\HR_research\\projects\\fault-style-transfer-research\\03_papers\\pdfs\\arxiv_2405.16114v1_Multi-scale Quaternion CNN and BiGRU with Cross Self-attention Feature F.pdf",
+      "relevance_label": "bridge_relevance",
+      "relevance_score": 7,
+      "relevance_reason": "topic+task_or_method"
+    },
+    {
+      "identity": "arxiv:2312.02826v2",
+      "source": "arxiv",
+      "source_id": "2312.02826v2",
+      "title": "Calibrated Adaptive Teacher for Domain Adaptive Intelligent Fault Diagnosis",
+      "doi": "",
+      "year": "2023",
+      "document_url": "http://arxiv.org/abs/2312.02826v2",
+      "pdf_url": "https://arxiv.org/pdf/2312.02826v2",
+      "downloaded": true,
+      "local_pdf_path": "C:\\Code\\Smart-Manufacturing-Competition\\Miao\\HR_research\\projects\\fault-style-transfer-research\\03_papers\\pdfs\\arxiv_2312.02826v2_Calibrated Adaptive Teacher for Domain Adaptive Intelligent Fault Diagno.pdf",
+      "relevance_label": "bridge_relevance",
+      "relevance_score": 7,
+      "relevance_reason": "topic+task_or_method"
+    },
+    {
+      "identity": "arxiv:2304.14398v2",
+      "source": "arxiv",
+      "source_id": "2304.14398v2",
+      "title": "Maximizing Model Generalization for Machine Condition Monitoring with Self-Supervised Learning and Federated Learning",
+      "doi": "",
+      "year": "2023",
+      "document_url": "http://arxiv.org/abs/2304.14398v2",
+      "pdf_url": "https://arxiv.org/pdf/2304.14398v2",
+      "downloaded": true,
+      "local_pdf_path": "C:\\Code\\Smart-Manufacturing-Competition\\Miao\\HR_research\\projects\\fault-style-transfer-research\\03_papers\\pdfs\\arxiv_2304.14398v2_Maximizing Model Generalization for Machine Condition Monitoring with Se.pdf",
+      "relevance_label": "bridge_relevance",
+      "relevance_score": 11,
+      "relevance_reason": "topic+task_or_method"
+    },
+    {
+      "identity": "arxiv:1912.11235v3",
+      "source": "arxiv",
+      "source_id": "1912.11235v3",
+      "title": "Intelligent Condition Based Monitoring Techniques for Bearing Fault Diagnosis",
+      "doi": "",
+      "year": "2019",
+      "document_url": "http://arxiv.org/abs/1912.11235v3",
+      "pdf_url": "https://arxiv.org/pdf/1912.11235v3",
+      "downloaded": true,
+      "local_pdf_path": "C:\\Code\\Smart-Manufacturing-Competition\\Miao\\HR_research\\projects\\fault-style-transfer-research\\03_papers\\pdfs\\arxiv_1912.11235v3_Intelligent Condition Based Monitoring Techniques for Bearing Fault Diag.pdf",
+      "relevance_label": "bridge_relevance",
+      "relevance_score": 9,
+      "relevance_reason": "topic+task_or_method"
+    },
+    {
+      "identity": "arxiv:1804.07265v1",
+      "source": "arxiv",
+      "source_id": "1804.07265v1",
+      "title": "Deep Transfer Network with Joint Distribution Adaptation: A New Intelligent Fault Diagnosis Framework for Industry Application",
+      "doi": "",
+      "year": "2018",
+      "document_url": "http://arxiv.org/abs/1804.07265v1",
+      "pdf_url": "https://arxiv.org/pdf/1804.07265v1",
+      "downloaded": true,
+      "local_pdf_path": "C:\\Code\\Smart-Manufacturing-Competition\\Miao\\HR_research\\projects\\fault-style-transfer-research\\03_papers\\pdfs\\arxiv_1804.07265v1_Deep Transfer Network with Joint Distribution Adaptation_ A New Intellig.pdf",
+      "relevance_label": "high_relevance",
+      "relevance_score": 12,
+      "relevance_reason": "topic+task+method"
+    }
+  ],
+  "noise_items": [
+    {
+      "identity": "arxiv:2408.00753v2",
+      "source": "arxiv",
+      "source_id": "2408.00753v2",
+      "title": "A deep learning-enabled smart garment for accurate and versatile sleep conditions monitoring in daily life",
+      "doi": "",
+      "year": "2024",
+      "document_url": "http://arxiv.org/abs/2408.00753v2",
+      "pdf_url": "https://arxiv.org/pdf/2408.00753v2",
+      "noise_pdf_path": "C:\\Code\\Smart-Manufacturing-Competition\\Miao\\HR_research\\projects\\fault-style-transfer-research\\03_papers\\noise_pdfs\\arxiv_2408.00753v2_A deep learning-enabled smart garment for accurate and versatile sleep c_1.pdf",
+      "relevance_label": "noise",
+      "relevance_score": 7,
+      "relevance_reason": "no_topic_match"
+    },
+    {
+      "identity": "arxiv:2302.11021v1",
+      "source": "arxiv",
+      "source_id": "2302.11021v1",
+      "title": "MVMTnet: A Multi-variate Multi-modal Transformer for Multi-class Classification of Cardiac Irregularities Using ECG Waveforms and Clinical Notes",
+      "doi": "",
+      "year": "2023",
+      "document_url": "http://arxiv.org/abs/2302.11021v1",
+      "pdf_url": "https://arxiv.org/pdf/2302.11021v1",
+      "noise_pdf_path": "C:\\Code\\Smart-Manufacturing-Competition\\Miao\\HR_research\\projects\\fault-style-transfer-research\\03_papers\\noise_pdfs\\arxiv_2302.11021v1_MVMTnet_ A Multi-variate Multi-modal Transformer for Multi-class Classif.pdf",
+      "relevance_label": "noise",
+      "relevance_score": 0,
+      "relevance_reason": "matched_exclusion_terms"
+    }
+  ]
+}

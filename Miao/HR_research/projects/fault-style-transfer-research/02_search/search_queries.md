@@ -2,10 +2,10 @@
 
 ## Search Buckets
 
-- topic_terms: fault diagnosis, condition monitoring, industrial systems, mechanical systems, power systems, sensor networks
-- task_terms: cross-domain, domain adaptation, few-shot learning, transfer learning, fault data generation
-- method_terms: style transfer, domain adversarial training, feature alignment, deep learning, data augmentation
-- exclusion_terms: software engineering, natural language processing, computer vision, medical imaging
+- topic_terms: fault diagnosis, condition monitoring, rotating machinery, mechanical systems, industrial systems, bearing fault diagnosis
+- task_terms: cross-domain, domain adaptation, transfer learning, few-shot learning, operating condition variation
+- method_terms: deep learning, style transfer, feature alignment, domain adversarial training, data augmentation, representation learning
+- exclusion_terms: software engineering, natural language processing, medical, wearable health, clinical notes, computer vision
 
 ## Query Shape
 
@@ -17,12 +17,12 @@
 ### arxiv
 
 - rationale: Runnable source. Use the LLM-shaped term buckets to query arXiv and download openly accessible PDFs directly.
-- query: `("fault diagnosis" OR "condition monitoring" OR "industrial systems" OR "mechanical systems" OR "power systems" OR "sensor networks") AND ((cross-domain OR "domain adaptation" OR "few-shot learning" OR "transfer learning" OR "fault data generation") AND ("style transfer" OR "domain adversarial training" OR "feature alignment" OR "deep learning" OR "data augmentation")) NOT ("software engineering" OR "natural language processing" OR "computer vision" OR "medical imaging")`
+- query: `("fault diagnosis" OR "condition monitoring" OR "industrial systems" OR "mechanical systems" OR "rotating machinery" OR "bearing fault diagnosis") AND ((cross-domain OR "domain adaptation" OR "transfer learning" OR "few-shot learning" OR "operating condition variation") AND ("deep learning" OR "style transfer" OR "feature alignment" OR "domain adversarial training" OR "data augmentation")) NOT ("software engineering" OR "natural language processing" OR medical OR "wearable health" OR "clinical notes" OR "computer vision")`
 
 ### springer
 
 - rationale: Runnable source. Prefer Springer pages with accessible PDF links, using the Springer API when an API key is configured.
-- query: `("fault diagnosis" OR "condition monitoring" OR "industrial systems" OR "mechanical systems" OR "power systems" OR "sensor networks") AND ((cross-domain OR "domain adaptation" OR "few-shot learning" OR "transfer learning" OR "fault data generation") AND ("style transfer" OR "domain adversarial training" OR "feature alignment" OR "deep learning" OR "data augmentation")) NOT ("software engineering" OR "natural language processing" OR "computer vision" OR "medical imaging")`
+- query: `("fault diagnosis" OR "condition monitoring" OR "industrial systems" OR "mechanical systems" OR "rotating machinery" OR "bearing fault diagnosis") AND ((cross-domain OR "domain adaptation" OR "transfer learning" OR "few-shot learning" OR "operating condition variation") AND ("deep learning" OR "style transfer" OR "feature alignment" OR "domain adversarial training" OR "data augmentation")) NOT ("software engineering" OR "natural language processing" OR medical OR "wearable health" OR "clinical notes" OR "computer vision")`
 
 ## Reading Questions
 

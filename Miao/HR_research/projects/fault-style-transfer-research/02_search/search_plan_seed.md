@@ -1,7 +1,7 @@
 # Search Plan Seed
 
 - year_from: 2018
-- year_to: 2024
+- year_to: 2026
 - max_items: 40
 
 ## Reading Questions

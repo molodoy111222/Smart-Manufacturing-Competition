@@ -1,0 +1,35 @@
+{
+  "created_at": "2026-04-15T16:55:33",
+  "sources": [
+    "arxiv",
+    "springer"
+  ],
+  "item_count": 2,
+  "downloaded_entries": 1,
+  "items": [
+    {
+      "identity": "arxiv:1907.09204v2",
+      "source": "arxiv",
+      "source_id": "1907.09204v2",
+      "title": "Domain Adaptation for One-Class Classification: Monitoring the Health of Critical Systems Under Limited Information",
+      "doi": "",
+      "year": "2019",
+      "document_url": "http://arxiv.org/abs/1907.09204v2",
+      "pdf_url": "https://arxiv.org/pdf/1907.09204v2",
+      "downloaded": true,
+      "local_pdf_path": "C:\\Code\\Smart-Manufacturing-Competition\\Miao\\HR_research\\projects\\fault-style-transfer-research\\03_papers\\pdfs\\arxiv_1907.09204v2_Domain Adaptation for One-Class Classification_ Monitoring the Health of.pdf"
+    },
+    {
+      "identity": "doi:10.1007/s40747-022-00733-6",
+      "source": "springer",
+      "source_id": "doi:10.1007/s40747-022-00733-6",
+      "title": "A wavelet convolutional capsule network with modified super resolution generative adversarial network for fault diagnosis and classification",
+      "doi": "10.1007/s40747-022-00733-6",
+      "year": "2022",
+      "document_url": "https://link.springer.com/doi:10.1007/s40747-022-00733-6",
+      "pdf_url": "",
+      "downloaded": false,
+      "local_pdf_path": ""
+    }
+  ]
+}

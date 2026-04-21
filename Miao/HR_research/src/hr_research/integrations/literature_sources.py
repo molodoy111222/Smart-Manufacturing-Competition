@@ -6,6 +6,7 @@ import json
 import math
 import os
 import re
+import shutil
 import time
 import xml.etree.ElementTree as ET
 from pathlib import Path
@@ -26,6 +27,22 @@ HTTP_USER_AGENT = (
     "HRResearchBot/0.1 (+https://example.invalid; "
     "local research retrieval for project bootstrapping)"
 )
+SPRINGER_TITLE_BLACKLIST = [
+    r"\babstract book\b",
+    r"\bbook of abstracts\b",
+    r"\bmeeting abstracts\b",
+    r"\bannual meeting\b",
+    r"\bproceedings\b",
+    r"\bconference\b",
+    r"\bcongress\b",
+    r"\bworkshop\b",
+    r"\bsymposium\b",
+    r"\beditorial\b",
+    r"\berratum\b",
+    r"\bcorrection\b",
+    r"\bpreface\b",
+    r"\bforeword\b",
+]
 
 
 def _load_env_file(path: Path) -> dict[str, str]:
@@ -61,6 +78,16 @@ def _normalize_title_key(text: str) -> str:
     return re.sub(r"\s+", " ", str(text or "").strip().lower())
 
 
+def _text_variants(term: str) -> set[str]:
+    cleaned = _normalize_title_key(term)
+    variants = {cleaned}
+    if "-" in cleaned:
+        variants.add(cleaned.replace("-", " "))
+    if " " in cleaned:
+        variants.add(cleaned.replace(" ", "-"))
+    return {item for item in variants if item}
+
+
 def _paper_identity(record: dict) -> str:
     doi = str(record.get("doi", "") or "").strip().lower()
     if doi:
@@ -90,6 +117,17 @@ def _http_get_text(url: str, *, headers: dict[str, str] | None = None, timeout: 
     with request.urlopen(req, timeout=timeout) as resp:
         charset = resp.headers.get_content_charset() or "utf-8"
         return resp.read().decode(charset, errors="ignore")
+
+
+def _retry_after_seconds(exc: Exception, default: float = 2.0) -> float:
+    if isinstance(exc, error.HTTPError):
+        retry_after = exc.headers.get("Retry-After") if getattr(exc, "headers", None) else None
+        if retry_after:
+            try:
+                return max(1.0, float(retry_after))
+            except ValueError:
+                pass
+    return default
 
 
 def _http_get_bytes(url: str, *, headers: dict[str, str] | None = None, timeout: int = DEFAULT_TIMEOUT_S) -> tuple[bytes, str]:
@@ -123,6 +161,43 @@ def _within_year_window(record: dict, plan: SearchPlan) -> bool:
     return int(plan.year_from) <= year <= int(plan.year_to)
 
 
+def _normalize_plan_year_window(
+    plan: SearchPlan,
+    *,
+    progress: Callable[[str], None] | None = None,
+) -> SearchPlan:
+    current_year = int(time.localtime().tm_year)
+    year_from = int(plan.year_from)
+    year_to = int(plan.year_to)
+    changed = False
+
+    if year_to < current_year:
+        year_to = current_year
+        changed = True
+
+    if year_from > year_to:
+        year_from = year_to
+        changed = True
+
+    if changed:
+        _log(
+            progress,
+            f"[retrieve] year window auto-corrected to {year_from}-{year_to}",
+        )
+        return SearchPlan(
+            topic_terms=list(plan.topic_terms),
+            task_terms=list(plan.task_terms),
+            method_terms=list(plan.method_terms),
+            exclusion_terms=list(plan.exclusion_terms),
+            reading_questions=list(plan.reading_questions),
+            source_queries=list(plan.source_queries),
+            year_from=year_from,
+            year_to=year_to,
+            max_items=int(plan.max_items),
+        )
+    return plan
+
+
 def _term_groups(plan: SearchPlan) -> list[list[str]]:
     groups: list[list[str]] = []
     for values, limit in [
@@ -145,6 +220,27 @@ def _source_query_text(plan: SearchPlan, bucket: SearchBucket) -> str:
     for group in groups:
         flattened.extend(group[:2])
     return " ".join(flattened[:8]).strip()
+
+
+def _springer_query_candidates(plan: SearchPlan, base_query: str) -> list[str]:
+    groups = _term_groups(plan)
+    topic_terms = groups[0] if len(groups) >= 1 else []
+    task_terms = groups[1] if len(groups) >= 2 else []
+    method_terms = groups[2] if len(groups) >= 3 else []
+
+    candidates: list[str] = []
+
+    def _add(query: str) -> None:
+        cleaned = _normalize_space(query)
+        if cleaned and cleaned not in candidates:
+            candidates.append(cleaned)
+
+    _add(base_query)
+    _add(" ".join(topic_terms[:2] + task_terms[:1] + method_terms[:1]))
+    _add(" ".join(topic_terms[:1] + task_terms[:1]))
+    _add(" ".join(topic_terms[:1] + method_terms[:1]))
+    _add(" ".join(topic_terms[:1]))
+    return candidates
 
 
 def _arxiv_search_query(plan: SearchPlan) -> str:
@@ -238,7 +334,6 @@ def _parse_springer_record(record: dict, *, query_text: str) -> dict:
 
     abstract = _normalize_space(record.get("abstract", "") or record.get("summary", ""))
     source_id = _normalize_space(record.get("identifier", "") or record.get("publicationName", "") or doi)
-
     return {
         "source": "springer",
         "source_id": source_id,
@@ -256,6 +351,208 @@ def _parse_springer_record(record: dict, *, query_text: str) -> dict:
     }
 
 
+def _count_term_hits(text: str, terms: list[str]) -> int:
+    normalized = _normalize_title_key(text)
+    if not normalized:
+        return 0
+
+    hits = 0
+    seen: set[str] = set()
+    for term in terms:
+        cleaned = _normalize_title_key(term)
+        if not cleaned or cleaned in seen:
+            continue
+        if any(variant in normalized for variant in _text_variants(cleaned)):
+            hits += 1
+            seen.add(cleaned)
+    return hits
+
+
+def _springer_document_url_from_identifier(identifier: str, doi: str = "") -> str:
+    cleaned = _normalize_space(identifier)
+    clean_doi = _normalize_space(doi)
+
+    if cleaned.startswith("http://") or cleaned.startswith("https://"):
+        return cleaned
+    if cleaned.lower().startswith("doi:"):
+        cleaned = cleaned.split(":", 1)[1].strip()
+    if clean_doi:
+        return f"https://link.springer.com/article/{clean_doi}"
+    if cleaned:
+        return f"https://link.springer.com/article/{cleaned.lstrip('/')}"
+    return ""
+
+
+def _enrich_springer_record_from_detail(
+    record: dict,
+    *,
+    progress: Callable[[str], None] | None = None,
+) -> dict:
+    if _normalize_space(record.get("source", "")).lower() != "springer":
+        return record
+    if _normalize_space(record.get("pdf_url", "")):
+        return record
+
+    enriched = dict(record)
+    document_url = _normalize_space(enriched.get("document_url", ""))
+    doi = _normalize_space(enriched.get("doi", ""))
+
+    if not document_url:
+        document_url = _springer_document_url_from_identifier(
+            _normalize_space(enriched.get("source_id", "")),
+            doi=doi,
+        )
+        enriched["document_url"] = document_url
+    if not document_url:
+        return enriched
+
+    try:
+        page_html = _http_get_text(document_url, headers={"Accept": "text/html,*/*;q=0.8"})
+    except Exception as exc:
+        _log(progress, f"[retrieve] Springer detail fetch skipped: {type(exc).__name__}: {exc}")
+        return enriched
+
+    meta = _meta_tag_map(page_html)
+    pdf_url = (
+        _first_meta(meta, "citation_pdf_url")
+        or _extract_pdf_url_from_html(page_html)
+    )
+    if pdf_url:
+        enriched["pdf_url"] = pdf_url
+
+    if not _normalize_space(enriched.get("abstract", "")):
+        abstract = (
+            _first_meta(meta, "dc.description")
+            or _first_meta(meta, "description")
+            or _first_meta(meta, "og:description")
+        )
+        if abstract:
+            enriched["abstract"] = abstract
+
+    return enriched
+
+
+def _springer_record_is_relevant(record: dict, plan: SearchPlan) -> bool:
+    title = _normalize_title_key(record.get("title", ""))
+    abstract = _normalize_title_key(record.get("abstract", ""))
+    combined = f"{title} {abstract}".strip()
+
+    if not title:
+        return False
+    if any(re.search(pattern, title) for pattern in SPRINGER_TITLE_BLACKLIST):
+        return False
+    if _count_term_hits(combined, plan.exclusion_terms[:6]) > 0:
+        return False
+
+    topic_hits = _count_term_hits(combined, plan.topic_terms[:6])
+    task_hits = _count_term_hits(combined, plan.task_terms[:5])
+    method_hits = _count_term_hits(combined, plan.method_terms[:5])
+    return topic_hits >= 1 and (task_hits + method_hits) >= 1
+
+
+def _filter_springer_records(records: list[dict], plan: SearchPlan) -> list[dict]:
+    kept: list[dict] = []
+    for record in records:
+        if _springer_record_is_relevant(record, plan):
+            kept.append(record)
+    return kept
+
+
+def _classify_relevance(record: dict, plan: SearchPlan) -> tuple[str, int, str]:
+    title = _normalize_title_key(record.get("title", ""))
+    abstract = _normalize_title_key(record.get("abstract", ""))
+    combined = f"{title} {abstract}".strip()
+
+    if not title:
+        return ("noise", 0, "missing_title")
+    if any(re.search(pattern, title) for pattern in SPRINGER_TITLE_BLACKLIST):
+        return ("noise", 0, "title_blacklist")
+
+    exclusion_hits = _count_term_hits(combined, plan.exclusion_terms[:6])
+    if exclusion_hits > 0:
+        return ("noise", 0, "matched_exclusion_terms")
+
+    topic_hits = _count_term_hits(combined, plan.topic_terms[:6])
+    task_hits = _count_term_hits(combined, plan.task_terms[:5])
+    method_hits = _count_term_hits(combined, plan.method_terms[:5])
+    title_topic_hits = _count_term_hits(title, plan.topic_terms[:6])
+    title_task_hits = _count_term_hits(title, plan.task_terms[:5])
+    title_method_hits = _count_term_hits(title, plan.method_terms[:5])
+
+    score = (
+        topic_hits * 3
+        + (task_hits + method_hits) * 2
+        + title_topic_hits * 2
+        + title_task_hits
+        + title_method_hits
+    )
+
+    if topic_hits == 0:
+        return ("noise", score, "no_topic_match")
+    if topic_hits >= 2 and task_hits >= 1 and method_hits >= 1:
+        return ("high_relevance", score, "topic+task+method")
+    if topic_hits >= 1 and (task_hits >= 1 or method_hits >= 1):
+        return ("bridge_relevance", score, "topic+task_or_method")
+    if topic_hits >= 1:
+        return ("weak_relevance", score, "topic_only")
+    return ("noise", score, "default_noise")
+
+
+def _annotate_relevance(record: dict, plan: SearchPlan) -> dict:
+    annotated = dict(record)
+    label, score, reason = _classify_relevance(annotated, plan)
+    annotated["relevance_label"] = label
+    annotated["relevance_score"] = score
+    annotated["relevance_reason"] = reason
+    return annotated
+
+
+def _move_noise_pdf(record: dict, noise_dir: Path) -> dict:
+    updated = dict(record)
+    local_path = _normalize_space(updated.get("local_pdf_path", ""))
+    if not local_path:
+        updated["noise_removed"] = False
+        updated["noise_pdf_path"] = ""
+        return updated
+
+    src = Path(local_path)
+    if not src.exists():
+        updated["noise_removed"] = False
+        updated["noise_pdf_path"] = ""
+        return updated
+
+    ensure_dir(noise_dir)
+    target = noise_dir / src.name
+    if target.resolve() != src.resolve():
+        counter = 1
+        while target.exists():
+            target = noise_dir / f"{src.stem}_{counter}{src.suffix}"
+            counter += 1
+        shutil.move(str(src), str(target))
+    else:
+        target = src
+
+    updated["noise_removed"] = True
+    updated["noise_pdf_path"] = str(target.resolve())
+    updated["local_pdf_path"] = ""
+    updated["downloaded"] = False
+    return updated
+
+
+def _split_and_cleanup_records(rows: list[dict], plan: SearchPlan, noise_dir: Path) -> tuple[list[dict], list[dict]]:
+    kept: list[dict] = []
+    noise: list[dict] = []
+    for row in rows:
+        annotated = _annotate_relevance(row, plan)
+        if annotated.get("relevance_label") == "noise":
+            noise.append(_move_noise_pdf(annotated, noise_dir))
+        else:
+            annotated["noise_removed"] = False
+            annotated["noise_pdf_path"] = ""
+            kept.append(annotated)
+    return kept, noise
+
+
 def _search_arxiv(plan: SearchPlan, *, limit: int, progress: Callable[[str], None] | None = None) -> list[dict]:
     query = _arxiv_search_query(plan)
     params = {
@@ -268,7 +565,31 @@ def _search_arxiv(plan: SearchPlan, *, limit: int, progress: Callable[[str], Non
     url = f"{ARXIV_API_URL}?{parse.urlencode(params)}"
     _log(progress, f"[retrieve] arXiv query: {query}")
 
-    xml_text = _http_get_text(url, headers={"Accept": "application/atom+xml"})
+    xml_text = ""
+    last_exc: Exception | None = None
+    for attempt in range(1, 4):
+        try:
+            xml_text = _http_get_text(url, headers={"Accept": "application/atom+xml"})
+            break
+        except Exception as exc:
+            last_exc = exc
+            if isinstance(exc, error.HTTPError) and exc.code == 429:
+                wait_s = _retry_after_seconds(exc, default=3.0 * attempt)
+                _log(progress, f"[retrieve] arXiv rate limited (429), retry {attempt}/3 after {wait_s:.1f}s")
+                if attempt < 3:
+                    time.sleep(wait_s)
+                    continue
+            elif attempt < 3:
+                _log(progress, f"[retrieve] arXiv transient error retry {attempt}/3: {type(exc).__name__}: {exc}")
+                time.sleep(min(4.0, 1.5 * attempt))
+                continue
+            break
+
+    if not xml_text:
+        if last_exc is not None:
+            _log(progress, f"[retrieve] arXiv skipped after retries: {type(last_exc).__name__}: {last_exc}")
+        return []
+
     root = ET.fromstring(xml_text)
     ns = {
         "atom": "http://www.w3.org/2005/Atom",
@@ -357,10 +678,7 @@ def _springer_api_candidates(query_text: str, *, limit: int, project_dir: Path |
         "s": "1",
         "api_key": api_key,
     }
-    return [
-        f"{SPRINGER_OPENACCESS_API_URL}?{parse.urlencode(params)}",
-        f"{SPRINGER_META_API_URL}?{parse.urlencode(params)}",
-    ]
+    return [f"{SPRINGER_OPENACCESS_API_URL}?{parse.urlencode(params)}"]
 
 
 def _search_springer_via_api(
@@ -372,23 +690,27 @@ def _search_springer_via_api(
     progress: Callable[[str], None] | None = None,
 ) -> list[dict]:
     records: list[dict] = []
-    for url in _springer_api_candidates(query_text, limit=limit, project_dir=project_dir):
-        try:
-            _log(progress, f"[retrieve] Springer API query: {query_text}")
-            data = json.loads(_http_get_text(url, headers={"Accept": "application/json"}))
-        except Exception as exc:
-            _log(progress, f"[retrieve] Springer API fallback triggered: {type(exc).__name__}: {exc}")
-            continue
+    for candidate_query in _springer_query_candidates(plan, query_text):
+        for url in _springer_api_candidates(candidate_query, limit=limit, project_dir=project_dir):
+            try:
+                _log(progress, f"[retrieve] Springer API query: {candidate_query}")
+                data = json.loads(_http_get_text(url, headers={"Accept": "application/json"}))
+            except Exception as exc:
+                _log(progress, f"[retrieve] Springer API fallback triggered: {type(exc).__name__}: {exc}")
+                continue
 
-        for item in data.get("records", []) or []:
-            record = _parse_springer_record(item, query_text=query_text)
-            if not record.get("document_url") and item.get("identifier"):
-                identifier = _normalize_space(item.get("identifier", ""))
-                record["document_url"] = f"https://link.springer.com/{identifier.lstrip('/')}"
-            if _within_year_window(record, plan):
-                records.append(record)
-        if records:
-            break
+            batch: list[dict] = []
+            for item in data.get("records", []) or []:
+                record = _parse_springer_record(item, query_text=candidate_query)
+                if not record.get("document_url") and item.get("identifier"):
+                    identifier = _normalize_space(item.get("identifier", ""))
+                    record["document_url"] = _springer_document_url_from_identifier(identifier, doi=str(record.get("doi", "") or ""))
+                if _within_year_window(record, plan):
+                    batch.append(record)
+            filtered = _filter_springer_records(batch, plan)
+            if filtered:
+                records.extend(filtered)
+                return records[:limit]
     return records[:limit]
 
 
@@ -399,74 +721,8 @@ def _search_springer_via_html(
     limit: int,
     progress: Callable[[str], None] | None = None,
 ) -> list[dict]:
-    collected: list[dict] = []
-    seen_urls: set[str] = set()
-
-    for page in range(1, 4):
-        params = {
-            "query": query_text,
-            "facet-content-type": '"Article"',
-            "page": str(page),
-        }
-        search_url = f"{SPRINGER_SEARCH_URL}?{parse.urlencode(params)}"
-        _log(progress, f"[retrieve] Springer HTML query: {query_text} | page={page}")
-        try:
-            page_html = _http_get_text(search_url)
-        except Exception as exc:
-            _log(progress, f"[retrieve] Springer HTML page failed: {type(exc).__name__}: {exc}")
-            break
-
-        urls = re.findall(r'href="(/article/[^"#?]+)"', page_html, flags=re.I)
-        if not urls:
-            break
-
-        for rel_url in urls:
-            article_url = parse.urljoin("https://link.springer.com", rel_url)
-            if article_url in seen_urls:
-                continue
-            seen_urls.add(article_url)
-
-            try:
-                article_html = _http_get_text(article_url)
-            except Exception as exc:
-                _log(progress, f"[retrieve] Springer detail failed: {type(exc).__name__}: {exc}")
-                continue
-
-            meta = _meta_tag_map(article_html)
-            pdf_url = _first_meta(meta, "citation_pdf_url") or _extract_pdf_url_from_html(article_html)
-            record = {
-                "source": "springer",
-                "source_id": _first_meta(meta, "citation_doi") or article_url.rsplit("/", 1)[-1],
-                "title": _first_meta(meta, "citation_title"),
-                "abstract": _first_meta(meta, "description"),
-                "authors": "; ".join(_all_meta(meta, "citation_author")),
-                "year": str(
-                    _extract_year(
-                        _first_meta(meta, "citation_publication_date")
-                        or _first_meta(meta, "citation_online_date")
-                    )
-                    or ""
-                ),
-                "published_at": _first_meta(meta, "citation_publication_date") or _first_meta(meta, "citation_online_date"),
-                "doi": _first_meta(meta, "citation_doi"),
-                "document_url": article_url,
-                "pdf_url": parse.urljoin(article_url, pdf_url) if pdf_url else "",
-                "query": query_text,
-                "downloaded": False,
-                "local_pdf_path": "",
-            }
-            if not record["title"]:
-                continue
-            if not _within_year_window(record, plan):
-                continue
-            collected.append(record)
-            if len(collected) >= limit:
-                return collected
-
-        if len(collected) >= limit:
-            break
-
-    return collected[:limit]
+    _log(progress, "[retrieve] Springer HTML fallback disabled by default to prioritize correctness over noisy hits.")
+    return []
 
 
 def _search_springer(
@@ -490,11 +746,16 @@ def _search_springer(
 
 
 def _download_pdf(record: dict, pdf_dir: Path) -> dict:
-    pdf_url = _normalize_space(record.get("pdf_url", ""))
-    if not pdf_url:
+    source = _normalize_space(record.get("source", "")).lower() or "paper"
+    doi = _normalize_space(record.get("doi", ""))
+    record = _enrich_springer_record_from_detail(record) if source == "springer" else dict(record)
+    pdf_candidates = [_normalize_space(record.get("pdf_url", ""))]
+    if source == "springer" and doi:
+        pdf_candidates.append(f"https://link.springer.com/content/pdf/{doi}.pdf")
+    pdf_candidates = [item for item in pdf_candidates if item]
+    if not pdf_candidates:
         return record
 
-    source = _normalize_space(record.get("source", "")).lower() or "paper"
     source_id = _safe_filename(record.get("source_id") or record.get("doi") or record.get("title") or "paper", max_len=48)
     title = _safe_filename(record.get("title") or "paper", max_len=72)
     out_path = pdf_dir / f"{source}_{source_id}_{title}.pdf"
@@ -504,14 +765,21 @@ def _download_pdf(record: dict, pdf_dir: Path) -> dict:
         record["local_pdf_path"] = str(out_path.resolve())
         return record
 
-    try:
-        payload, content_type = _http_get_bytes(pdf_url)
-    except Exception:
-        return record
-
+    payload = b""
+    content_type = ""
+    selected_pdf_url = ""
+    for pdf_url in pdf_candidates:
+        try:
+            payload, content_type = _http_get_bytes(pdf_url)
+        except Exception:
+            continue
+        if not payload:
+            continue
+        if not pdf_url.lower().endswith(".pdf") and "pdf" not in content_type.lower():
+            continue
+        selected_pdf_url = pdf_url
+        break
     if not payload:
-        return record
-    if not pdf_url.lower().endswith(".pdf") and "pdf" not in content_type.lower():
         return record
 
     ensure_dir(out_path.parent)
@@ -524,6 +792,7 @@ def _download_pdf(record: dict, pdf_dir: Path) -> dict:
         return record
 
     record["downloaded"] = True
+    record["pdf_url"] = selected_pdf_url
     record["local_pdf_path"] = str(out_path.resolve())
     return record
 
@@ -544,6 +813,11 @@ def _write_metadata_csv(path: Path, rows: list[dict]) -> None:
         "query",
         "downloaded",
         "local_pdf_path",
+        "relevance_label",
+        "relevance_score",
+        "relevance_reason",
+        "noise_removed",
+        "noise_pdf_path",
     ]
     with path.open("w", encoding="utf-8-sig", newline="") as handle:
         writer = csv.DictWriter(handle, fieldnames=fieldnames)
@@ -570,6 +844,11 @@ def _build_download_registry(existing: dict[str, dict], rows: list[dict]) -> dic
                 "pdf_url": row.get("pdf_url", ""),
                 "downloaded": bool(row.get("downloaded")),
                 "local_pdf_path": row.get("local_pdf_path", ""),
+                "relevance_label": row.get("relevance_label", ""),
+                "relevance_score": row.get("relevance_score", ""),
+                "relevance_reason": row.get("relevance_reason", ""),
+                "noise_removed": bool(row.get("noise_removed")),
+                "noise_pdf_path": row.get("noise_pdf_path", ""),
                 "first_seen_at": current.get("first_seen_at") or now,
                 "last_seen_at": now,
             }
@@ -595,6 +874,7 @@ def run_literature_pipeline(
     *,
     progress: Callable[[str], None] | None = None,
 ) -> dict[str, object]:
+    plan = _normalize_plan_year_window(plan, progress=progress)
     papers_root = project_dir / "03_papers"
     pdf_dir = papers_root / settings.paper_dirs.get("pdf_dirname", "pdfs")
     metadata_dir = papers_root / settings.paper_dirs.get("metadata_dirname", "metadata")
@@ -621,15 +901,23 @@ def run_literature_pipeline(
         query_text = _source_query_text(plan, bucket)
 
         if source == "arxiv":
-            records = _search_arxiv(plan, limit=per_source_limit, progress=progress)
+            try:
+                records = _search_arxiv(plan, limit=per_source_limit, progress=progress)
+            except Exception as exc:
+                _log(progress, f"[retrieve] arXiv source failed and was skipped: {type(exc).__name__}: {exc}")
+                records = []
         else:
-            records = _search_springer(
-                plan,
-                query_text=query_text,
-                limit=per_source_limit,
-                project_dir=project_dir,
-                progress=progress,
-            )
+            try:
+                records = _search_springer(
+                    plan,
+                    query_text=query_text,
+                    limit=per_source_limit,
+                    project_dir=project_dir,
+                    progress=progress,
+                )
+            except Exception as exc:
+                _log(progress, f"[retrieve] Springer source failed and was skipped: {type(exc).__name__}: {exc}")
+                records = []
 
         _log(progress, f"[retrieve] {source} metadata hits={len(records)}")
 
@@ -648,20 +936,26 @@ def run_literature_pipeline(
         downloaded_rows.append(_download_pdf(dict(record), pdf_dir))
 
     metadata_csv_path = metadata_dir / "literature_metadata.csv"
+    noise_metadata_csv_path = metadata_dir / "literature_noise_metadata.csv"
     registry_path = metadata_dir / "paper_download_registry.json"
     latest_batch_path = metadata_dir / "latest_literature_batch.json"
     batch_dir = metadata_dir / "batches"
+    noise_dir = papers_root / "noise_pdfs"
     ensure_dir(batch_dir)
 
-    _write_metadata_csv(metadata_csv_path, downloaded_rows)
-    registry = _build_download_registry(_load_registry(registry_path), downloaded_rows)
+    kept_rows, noise_rows = _split_and_cleanup_records(downloaded_rows, plan, noise_dir)
+
+    _write_metadata_csv(metadata_csv_path, kept_rows)
+    _write_metadata_csv(noise_metadata_csv_path, noise_rows)
+    registry = _build_download_registry(_load_registry(registry_path), kept_rows + noise_rows)
     write_json(registry_path, registry)
 
     batch_payload = {
         "created_at": timestamp_now(),
         "sources": active_sources,
-        "item_count": len(downloaded_rows),
-        "downloaded_entries": sum(1 for item in downloaded_rows if item.get("downloaded")),
+        "item_count": len(kept_rows),
+        "noise_count": len(noise_rows),
+        "downloaded_entries": sum(1 for item in kept_rows if item.get("downloaded")),
         "items": [
             {
                 "identity": _paper_identity(item),
@@ -674,8 +968,28 @@ def run_literature_pipeline(
                 "pdf_url": item.get("pdf_url", ""),
                 "downloaded": bool(item.get("downloaded")),
                 "local_pdf_path": item.get("local_pdf_path", ""),
+                "relevance_label": item.get("relevance_label", ""),
+                "relevance_score": item.get("relevance_score", ""),
+                "relevance_reason": item.get("relevance_reason", ""),
             }
-            for item in downloaded_rows
+            for item in kept_rows
+        ],
+        "noise_items": [
+            {
+                "identity": _paper_identity(item),
+                "source": item.get("source", ""),
+                "source_id": item.get("source_id", ""),
+                "title": item.get("title", ""),
+                "doi": item.get("doi", ""),
+                "year": item.get("year", ""),
+                "document_url": item.get("document_url", ""),
+                "pdf_url": item.get("pdf_url", ""),
+                "noise_pdf_path": item.get("noise_pdf_path", ""),
+                "relevance_label": item.get("relevance_label", ""),
+                "relevance_score": item.get("relevance_score", ""),
+                "relevance_reason": item.get("relevance_reason", ""),
+            }
+            for item in noise_rows
         ],
     }
     safe_stamp = re.sub(r"[^0-9T]", "-", batch_payload["created_at"])
@@ -685,11 +999,14 @@ def run_literature_pipeline(
     return {
         "sources": active_sources,
         "metadata_csv": str(metadata_csv_path),
+        "noise_metadata_csv": str(noise_metadata_csv_path),
         "latest_batch_json": str(latest_batch_path),
         "registry_path": str(registry_path),
         "item_count": batch_payload["item_count"],
+        "noise_count": batch_payload["noise_count"],
         "downloaded_entries": batch_payload["downloaded_entries"],
         "pdf_dir": str(pdf_dir),
+        "noise_pdf_dir": str(noise_dir),
     }
 
 
