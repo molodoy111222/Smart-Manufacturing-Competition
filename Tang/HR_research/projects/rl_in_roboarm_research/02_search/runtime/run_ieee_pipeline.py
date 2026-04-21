@@ -27,7 +27,7 @@ def _configure_console() -> None:
         pass
 
 RUNTIME_DIR = Path(__file__).resolve().parent
-EXTERNAL_SCRIPT = Path(r"D:\\Smart Manufacturing Competition\\Yu\\DownloadPDF\\ieee_pipeline.py")
+EXTERNAL_SCRIPT = Path(r"D:\\\\Smart Manufacturing Competition\\\\Yu\\\\DownloadPDF\\\\ieee_pipeline.py")
 
 if not str(EXTERNAL_SCRIPT).strip():
     raise RuntimeError(

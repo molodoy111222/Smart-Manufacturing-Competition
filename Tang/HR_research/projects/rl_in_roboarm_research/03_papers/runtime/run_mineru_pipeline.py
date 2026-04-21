@@ -16,7 +16,7 @@ for candidate in [str(SRC_DIR), str(REPO_ROOT)]:
 from hr_research.integrations.mineru_bridge import run_incremental_mineru
 
 run_incremental_mineru(
-    external_script=Path(r"D:\\Smart Manufacturing Competition\\Yu\\DownloadPDF\\mineru_convert.py"),
+    external_script=Path(r"D:\\\\Smart Manufacturing Competition\\\\Yu\\\\DownloadPDF\\\\mineru_convert.py"),
     project_root=PROJECT_ROOT,
     pdf_dir=Path(r"D:\\Smart Manufacturing Competition\\Tang\\HR_research\\projects\\rl_in_roboarm_research\\03_papers\\pdfs"),
     out_base=Path(r"D:\\Smart Manufacturing Competition\\Tang\\HR_research\\projects\\rl_in_roboarm_research\\03_papers\\parsed_markdown"),

@@ -83,3 +83,6 @@ stage_status:
   01_scoping: in_progress
   02_search: in_progress
   03_papers: completed
+  04_reading: completed
+  05_synthesis: in_progress
+  06_ideation: in_progress
