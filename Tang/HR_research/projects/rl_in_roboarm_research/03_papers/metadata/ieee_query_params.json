@@ -1,0 +1,11 @@
+{
+  "query_text": "(\"robotic arm control\" OR \"low-dimensional manipulators\" OR \"PID control\" OR \"reinforcement learning\" OR \"trajectory tracking\" OR \"adaptive control\") AND ((\"disturbance rejection\" OR \"trajectory tracking\" OR \"2-DOF planar manipulator\" OR \"single-task learning\" OR \"joint-space control\") AND (\"TD3 algorithm\" OR \"gain scheduling\" OR \"hybrid PID-DRL\" OR \"bounded parameter adaptation\" OR \"error history encoding\"))",
+  "max_items": 40,
+  "rows_per_page": 25,
+  "sleep_s": 0.8,
+  "start_year": 2020,
+  "end_year": 2024,
+  "sort_by": "citationCount",
+  "sort_desc": true,
+  "top_n_after_sort": 100
+}

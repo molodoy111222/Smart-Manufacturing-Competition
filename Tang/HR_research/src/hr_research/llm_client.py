@@ -8,6 +8,12 @@ from urllib import error, request
 
 from .models import AgentSettings
 
+TRUNCATION_NOTICE = (
+    "[HR Notice] \u8fd9\u6761\u56de\u7b54\u56e0\u4e3a\u957f\u5ea6\u4e0a\u9650\u88ab\u622a\u65ad\u4e86\u3002"
+    "\u4f60\u53ef\u4ee5\u76f4\u63a5\u56de\u590d\u201c\u7ee7\u7eed\u201d\uff0c"
+    "\u6211\u4f1a\u4ece\u521a\u624d\u7684\u4f4d\u7f6e\u5f80\u4e0b\u63a5\u3002"
+)
+
 
 def _load_env_file(path: Path) -> dict[str, str]:
     values: dict[str, str] = {}
@@ -143,10 +149,7 @@ class OpenAICompatClient:
                 content = choices[0]["message"]["content"]
                 finish_reason = choices[0].get("finish_reason")
                 if finish_reason == "length":
-                    content = (
-                        content.rstrip()
-                        + "\n\n[HR Notice] 这条回答因为长度上限被截断了。你可以直接回复“继续”，我会从刚才的位置往下接。"
-                    )
+                    content = content.rstrip() + "\n\n" + TRUNCATION_NOTICE
                 return content
             except Exception as exc:
                 last_exc = exc
