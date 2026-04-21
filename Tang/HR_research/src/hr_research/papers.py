@@ -529,7 +529,9 @@ def _repair_note_structure(
         f"Quantitative evidence hints:\n{hints_block}\n\n"
         f"Draft note to normalize:\n{stripped}"
     )
-    repaired = _strip_wrapping_fence(client.chat(system, user, temperature=0.1, max_tokens=1400))
+    repaired = _strip_wrapping_fence(
+        client.chat(system, user, temperature=0.1, max_tokens=1400, timeout_s=max(client.timeout_s, 180))
+    )
     return repaired if not _note_needs_refinement(repaired, expected_title, quantitative_hints) else stripped
 
 
@@ -583,15 +585,26 @@ def _summarize_chunks_to_note(
                 chunk_summary = _fallback_chunk_summary(chunk_sections, chunk_text)
         chunk_summaries.append(chunk_summary)
 
+    merge_inputs = chunk_summaries
+    if len(chunk_summaries) > 6:
+        merge_inputs = _compress_chunk_summaries_for_merge(
+            client,
+            source_label,
+            chunk_summaries,
+            progress=progress,
+            progress_prefix=progress_prefix,
+            title=title,
+        )
+
     if progress:
         label = title or source_label
-        progress(f"{progress_prefix}merging {len(chunk_summaries)} chunk summaries: {label}")
+        progress(f"{progress_prefix}merging {len(merge_inputs)} chunk summaries: {label}")
 
     note = _llm_note_from_chunk_summaries(
         client,
         source_label,
         section_names,
-        chunk_summaries,
+        merge_inputs,
         project_context,
         expected_title,
         quantitative_hints,
@@ -698,6 +711,98 @@ def _llm_chunk_summary(
     return _strip_wrapping_fence(client.chat(system, user, temperature=0.2, max_tokens=900))
 
 
+def _fallback_chunk_batch_summary(batch_summaries: list[str]) -> str:
+    parts: list[str] = []
+    for idx, summary in enumerate(batch_summaries, 1):
+        compact = summary.strip()
+        if len(compact) > 1000:
+            compact = compact[:1000].rstrip() + "..."
+        parts.append(f"### Subsummary {idx}\n{compact}")
+    return (
+        "## Chunk Coverage\n"
+        f"- merged_batch_size: {len(batch_summaries)}\n"
+        "- merge_mode: fallback_compaction\n\n"
+        + "\n\n".join(parts)
+    ).strip()
+
+
+def _llm_chunk_batch_summary(
+    client: OpenAICompatClient,
+    source_label: str,
+    batch_summaries: list[str],
+    batch_index: int,
+    total_batches: int,
+    merge_round: int,
+) -> str:
+    system = (
+        "You are compressing a small batch of chunk summaries from one research paper into a tighter evidence digest "
+        "for a later final note-card merge. Return plain markdown only, with no code fences. "
+        "Use sections exactly: Chunk Coverage, Problem Evidence, Method Evidence, Experimental Evidence, "
+        "Quantitative Results, Limitations / Caveats. "
+        "Do not invent details. Preserve concrete datasets, baselines, operating conditions, and reported numbers."
+    )
+    user = (
+        f"Source file: {source_label}\n"
+        f"Merge round: {merge_round}\n"
+        f"Batch: {batch_index}/{total_batches}\n\n"
+        "Chunk summaries to compress:\n\n"
+        + "\n\n---\n\n".join(batch_summaries)
+    )
+    return _strip_wrapping_fence(
+        client.chat(system, user, temperature=0.15, max_tokens=1100, timeout_s=max(client.timeout_s, 180))
+    )
+
+
+def _compress_chunk_summaries_for_merge(
+    client: OpenAICompatClient,
+    source_label: str,
+    chunk_summaries: list[str],
+    progress: Callable[[str], None] | None = None,
+    progress_prefix: str = "",
+    title: str = "",
+) -> list[str]:
+    current = list(chunk_summaries)
+    merge_round = 1
+    label = title or source_label
+    while len(current) > 4:
+        grouped = [current[idx : idx + 4] for idx in range(0, len(current), 4)]
+        if progress:
+            progress(
+                f"{progress_prefix}compressing merge round {merge_round}: "
+                f"{len(current)} summaries -> {len(grouped)} grouped summaries: {label}"
+            )
+        reduced: list[str] = []
+        for group_idx, group in enumerate(grouped, 1):
+            start_item = (group_idx - 1) * 4 + 1
+            end_item = start_item + len(group) - 1
+            try:
+                if progress:
+                    progress(
+                        f"{progress_prefix}merge round {merge_round} group {group_idx}/{len(grouped)} "
+                        f"covering summaries {start_item}-{end_item}"
+                    )
+                reduced.append(
+                    _llm_chunk_batch_summary(
+                        client,
+                        source_label,
+                        group,
+                        batch_index=group_idx,
+                        total_batches=len(grouped),
+                        merge_round=merge_round,
+                    )
+                )
+            except Exception as exc:
+                if progress:
+                    progress(
+                        f"{progress_prefix}merge round {merge_round} group {group_idx}/{len(grouped)} "
+                        f"failed ({type(exc).__name__}), using compact fallback"
+                    )
+                reduced.append(_fallback_chunk_batch_summary(group))
+        current = reduced
+        merge_round += 1
+    return current
+
+
 def _llm_note_from_chunk_summaries(
     client: OpenAICompatClient,
     source_label: str,
@@ -730,7 +835,9 @@ def _llm_note_from_chunk_summaries(
         "Chunk summaries:\n\n"
         + "\n\n---\n\n".join(chunk_summaries)
     )
-    draft = _strip_wrapping_fence(client.chat(system, user, temperature=0.2, max_tokens=1500))
+    draft = _strip_wrapping_fence(
+        client.chat(system, user, temperature=0.2, max_tokens=1500, timeout_s=max(client.timeout_s, 180))
+    )
     return _repair_note_structure(client, draft, source_label, project_context, expected_title, quantitative_hints)
 
 
