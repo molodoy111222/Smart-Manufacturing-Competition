@@ -1,4 +1,0 @@
-## Key Contributions
-- Developed a mechanical model of the CPP hydraulic system and simulated fault condition data.
-- Recorded a real fault dataset on a CPP experimental platform with multiple sensor measurements under normal and four fault conditions.
-- Introduced a mechanism simulation data augmentation phase between meta-learning and adaptation to provide relevant prior knowledge and improve few-shot performance.

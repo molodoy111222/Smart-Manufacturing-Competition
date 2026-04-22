@@ -1,2 +1,0 @@
-## Problem
-Bearing faults account for 30-40% of machine failures. Fault diagnosis faces challenges due to imbalanced fault samples, complex working environments making sample collection difficult, and arduous manual labeling. Existing deep learning methods (e.g., CNN, RNN, auto-encoders) require large amounts of data, which is often unavailable in practical fault diagnosis scenarios.

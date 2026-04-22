@@ -1,9 +1,0 @@
-## Data / Experimental Setup
-- **Datasets**: CWRU (bearing faults, 4 speeds as domains, 10 fault types) and DDS (gearbox faults, 3 speeds as domains, 7 fault types). Raw vibration signals (1024 points per sample) are converted to frequency domain via FFT.
-- **Tasks**: 7 cross-domain tasks per dataset, covering Closed-Set, Partial, Open-Set, and Universal DA scenarios.
-- **Setup**: Model built in PyTorch, optimized with SGD (batch size 100, initial LR 0.001, 500 epochs). Each task repeated 10 times.
-- **Most Important Reported Quantitative Results**:
-    - On CWRU, EDLAN achieved a total average accuracy of **95.97%** across all tasks (e.g., 97.00% in task C3).
-    - On DDS, EDLAN achieved a total average accuracy of **90.22%** across all tasks (e.g., 95.60% in task D2).
-    - Outperformed baselines (Basic, DANN, IWAN, OSBP, HWDAL) in total average accuracy on both datasets.
-    - Demonstrated faster processing: For task D4, training time was **0.38±0.07 seconds** vs. HWDAL's 5.21±0.25 seconds.

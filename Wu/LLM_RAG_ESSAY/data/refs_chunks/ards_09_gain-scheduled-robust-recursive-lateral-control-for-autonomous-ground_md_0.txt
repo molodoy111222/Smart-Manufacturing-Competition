@@ -1,0 +1,6 @@
+## Citation
+
+- title: Gain-Scheduled Robust Recursive Lateral Control for Autonomous Ground Vehicles Subject to Polytopic Uncertainties
+- source_file: 17/17/full.md
+- venue: 2020 Latin American Robotics Symposium (LARS), 2020 Brazilian Symposium on Robotics (SBR) and 2020 Workshop on Robotics in Education (WRE)
+- year: 2020

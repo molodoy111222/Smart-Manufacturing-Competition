@@ -1,4 +1,0 @@
-## Useful Ideas For Our Project
-- **Relevant**: The JMAN framework for domain adaptation using pseudo-label matching and joint distribution alignment is directly applicable to fault diagnosis in power systems (e.g., wind turbines) where labeled target data is scarce.
-- **Partially Relevant**: The focus on SCADA data (medium/low-frequency) aligns with industrial process monitoring, but the specific CNN architecture may need adaptation for different sensor network data types in mechanical systems.
-- **Weakly Relevant**: The method assumes the availability of some source domain data from similar systems (old wind farms); applicability may be limited if such source data is unavailable in other industrial domains.

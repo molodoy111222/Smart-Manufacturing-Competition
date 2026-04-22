@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import csv
+import re
 import shutil
 from pathlib import Path
 from typing import Dict, List
@@ -13,41 +14,184 @@ from .rag.build_index import build_faiss_index
 from .llm.generate_report import generate_full_report
 
 
+def _normalize_reference_title(text: str) -> str:
+    return re.sub(r"[^a-z0-9]+", "", str(text or "").lower())
+
+
+def _parse_reference_card_fields(text: str) -> Dict[str, str]:
+    patterns = {
+        "title": [
+            r"(?m)^-\s*\*\*title\*\*:\s*(.+)$",
+            r"(?m)^-\s*title:\s*(.+)$",
+        ],
+        "venue": [
+            r"(?m)^-\s*\*\*venue\*\*:\s*(.+)$",
+            r"(?m)^-\s*venue:\s*(.+)$",
+        ],
+        "year": [
+            r"(?m)^-\s*\*\*year\*\*:\s*(.+)$",
+            r"(?m)^-\s*year:\s*(.+)$",
+        ],
+        "source_file": [
+            r"(?m)^-\s*\*\*source_file\*\*:\s*(.+)$",
+            r"(?m)^-\s*source_file:\s*(.+)$",
+        ],
+    }
+
+    result: Dict[str, str] = {}
+    for key, regexes in patterns.items():
+        for pattern in regexes:
+            match = re.search(pattern, text or "")
+            if match:
+                result[key] = str(match.group(1) or "").strip()
+                break
+    return result
+
+
 def _load_reference_metadata_lookup(refs_dir: Path) -> Dict[str, Dict]:
     lookup: Dict[str, Dict] = {}
     mapping_csv = refs_dir / "cards" / "cards_to_ieee_metadata_mapping.csv"
     ieee_csv = refs_dir / "ieee_metadata.csv"
 
     metadata_by_arnumber: Dict[str, Dict] = {}
+    metadata_by_title: Dict[str, Dict] = {}
     if ieee_csv.exists():
         with ieee_csv.open("r", encoding="utf-8-sig", newline="") as f:
             for row in csv.DictReader(f):
                 arnumber = str(row.get("arnumber") or "").strip()
                 if arnumber:
                     metadata_by_arnumber[arnumber] = row
+                normalized_title = _normalize_reference_title(row.get("title") or "")
+                if normalized_title and normalized_title not in metadata_by_title:
+                    metadata_by_title[normalized_title] = row
 
-    if not mapping_csv.exists():
-        return lookup
+    def _build_lookup_entry(
+        *,
+        card_file: str,
+        row: Dict[str, str],
+        card_fields: Dict[str, str],
+    ) -> Dict[str, str]:
+        arnumber = str(
+            row.get("arnumber")
+            or row.get("matched_arnumber")
+            or ""
+        ).strip()
+        ieee_row = metadata_by_arnumber.get(arnumber, {})
+        if not ieee_row:
+            normalized_title = _normalize_reference_title(
+                row.get("metadata_title")
+                or row.get("matched_title")
+                or row.get("card_title")
+                or card_fields.get("title")
+                or ""
+            )
+            ieee_row = metadata_by_title.get(normalized_title, {})
 
-    with mapping_csv.open("r", encoding="utf-8-sig", newline="") as f:
-        for row in csv.DictReader(f):
-            card_file = str(row.get("card_file") or "").strip()
-            if not card_file:
-                continue
+        return {
+            "ref_card_file": card_file,
+            "ref_card_title": str(
+                row.get("card_title")
+                or row.get("matched_title")
+                or card_fields.get("title")
+                or ""
+            ).strip(),
+            "ref_match_type": str(
+                row.get("match_type")
+                or row.get("match_method")
+                or ""
+            ).strip(),
+            "ref_arnumber": str(ieee_row.get("arnumber") or arnumber).strip(),
+            "ref_title": str(
+                ieee_row.get("title")
+                or row.get("metadata_title")
+                or row.get("matched_title")
+                or row.get("card_title")
+                or card_fields.get("title")
+                or ""
+            ).strip(),
+            "ref_authors": str(ieee_row.get("authors") or "").strip(),
+            "ref_year": str(
+                ieee_row.get("year")
+                or row.get("year")
+                or card_fields.get("year")
+                or ""
+            ).strip(),
+            "ref_doi": str(ieee_row.get("doi") or row.get("doi") or "").strip(),
+            "ref_document_url": str(
+                ieee_row.get("document_url")
+                or row.get("document_url")
+                or ""
+            ).strip(),
+            "ref_publication_title": str(
+                ieee_row.get("publicationTitle")
+                or ieee_row.get("container_title")
+                or ieee_row.get("journal")
+                or ieee_row.get("booktitle")
+                or card_fields.get("venue")
+                or ""
+            ).strip(),
+            "ref_journal": str(ieee_row.get("journal") or "").strip(),
+            "ref_booktitle": str(
+                ieee_row.get("booktitle")
+                or card_fields.get("venue")
+                or ""
+            ).strip(),
+            "ref_publisher": str(ieee_row.get("publisher") or "").strip(),
+            "ref_volume": str(ieee_row.get("volume") or "").strip(),
+            "ref_issue": str(
+                ieee_row.get("issue")
+                or ieee_row.get("number")
+                or ""
+            ).strip(),
+            "ref_pages": str(
+                ieee_row.get("pages")
+                or ieee_row.get("page_range")
+                or ""
+            ).strip(),
+            "ref_content_type": str(ieee_row.get("contentType") or "").strip(),
+        }
 
-            arnumber = str(row.get("arnumber") or "").strip()
-            ieee_row = metadata_by_arnumber.get(arnumber, {})
-            lookup[card_file] = {
-                "ref_card_file": card_file,
-                "ref_card_title": str(row.get("card_title") or "").strip(),
-                "ref_match_type": str(row.get("match_type") or "").strip(),
-                "ref_arnumber": arnumber,
-                "ref_title": str(ieee_row.get("title") or row.get("metadata_title") or row.get("card_title") or "").strip(),
-                "ref_authors": str(ieee_row.get("authors") or "").strip(),
-                "ref_year": str(ieee_row.get("year") or row.get("year") or "").strip(),
-                "ref_doi": str(ieee_row.get("doi") or row.get("doi") or "").strip(),
-                "ref_document_url": str(ieee_row.get("document_url") or row.get("document_url") or "").strip(),
-            }
+    if mapping_csv.exists():
+        with mapping_csv.open("r", encoding="utf-8-sig", newline="") as f:
+            for row in csv.DictReader(f):
+                card_file = str(
+                    row.get("card_file")
+                    or row.get("card_filename")
+                    or ""
+                ).strip()
+                if not card_file:
+                    continue
+
+                card_fields: Dict[str, str] = {}
+                card_path = refs_dir / "cards" / card_file
+                if card_path.exists():
+                    try:
+                        card_fields = _parse_reference_card_fields(
+                            card_path.read_text(encoding="utf-8")
+                        )
+                    except Exception:
+                        card_fields = {}
+
+                lookup[card_file] = _build_lookup_entry(
+                    card_file=card_file,
+                    row=row,
+                    card_fields=card_fields,
+                )
+
+    for card_path in sorted((refs_dir / "cards").glob("*.md")):
+        if card_path.name in lookup:
+            continue
+        try:
+            card_fields = _parse_reference_card_fields(
+                card_path.read_text(encoding="utf-8")
+            )
+        except Exception:
+            card_fields = {}
+        lookup[card_path.name] = _build_lookup_entry(
+            card_file=card_path.name,
+            row={},
+            card_fields=card_fields,
+        )
     return lookup
 
 

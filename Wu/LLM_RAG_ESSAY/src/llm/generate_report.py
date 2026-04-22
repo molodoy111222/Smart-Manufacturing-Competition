@@ -70,6 +70,107 @@ def _latex_escape_text(text: str) -> str:
     return escaped
 
 
+def _strip_outer_punctuation(text: str) -> str:
+    cleaned = (text or "").strip().strip(" ,.;")
+    lowered = cleaned.lower()
+    placeholders = [
+        "not specified",
+        "not specified in provided text",
+        "not specified in provided summaries",
+        "not specified in chunks",
+        "evidence incomplete",
+        "evidence incomplete (not specified in body text)",
+    ]
+    if any(lowered.startswith(item) for item in placeholders):
+        return ""
+    return cleaned
+
+
+def _format_ieee_authors(authors: str) -> str:
+    raw = [part.strip() for part in (authors or "").split(",") if part.strip()]
+    if not raw:
+        return ""
+
+    formatted: List[str] = []
+    for name in raw:
+        tokens = [tok for tok in re.split(r"\s+", name) if tok]
+        if len(tokens) == 1:
+            formatted.append(tokens[0])
+            continue
+        family = tokens[-1]
+        initials = []
+        for tok in tokens[:-1]:
+            clean = tok.strip(". ")
+            if clean:
+                initials.append(f"{clean[0]}.")
+        if initials:
+            formatted.append(" ".join(initials + [family]))
+        else:
+            formatted.append(family)
+
+    if len(formatted) == 1:
+        return formatted[0]
+    if len(formatted) == 2:
+        return f"{formatted[0]} and {formatted[1]}"
+    return ", ".join(formatted[:-1]) + f", and {formatted[-1]}"
+
+
+def _first_nonempty(*values: str) -> str:
+    for value in values:
+        text = _strip_outer_punctuation(str(value or ""))
+        if text:
+            return text
+    return ""
+
+
+def _build_ieee_reference_entry(meta: Dict, ref_id: int) -> str:
+    authors = _format_ieee_authors(str(meta.get("authors") or "").strip())
+    title = _strip_outer_punctuation(str(meta.get("title") or "").strip())
+    year = _strip_outer_punctuation(str(meta.get("year") or "").strip())
+    doi = _strip_outer_punctuation(str(meta.get("doi") or "").strip())
+    arnumber = _strip_outer_punctuation(str(meta.get("arnumber") or "").strip())
+    document_url = _strip_outer_punctuation(str(meta.get("document_url") or "").strip())
+    venue = _first_nonempty(
+        str(meta.get("publication_title") or ""),
+        str(meta.get("journal") or ""),
+        str(meta.get("booktitle") or ""),
+    )
+    publisher = _strip_outer_punctuation(str(meta.get("publisher") or "").strip())
+    volume = _strip_outer_punctuation(str(meta.get("volume") or "").strip())
+    issue = _strip_outer_punctuation(str(meta.get("issue") or "").strip())
+    pages = _strip_outer_punctuation(str(meta.get("pages") or "").strip())
+    content_type = str(meta.get("content_type") or "").strip().lower()
+
+    item_parts = [rf"\textbf{{[{ref_id}]}}"]
+    if authors:
+        item_parts.append(_latex_escape_text(authors) + ",")
+    if title:
+        item_parts.append('"' + _latex_escape_text(title) + ',"')
+    if venue:
+        if "conference" in content_type or "proceeding" in content_type:
+            item_parts.append(r"\textit{in} " + _latex_escape_text(venue) + ",")
+        else:
+            item_parts.append(r"\textit{" + _latex_escape_text(venue) + "},")
+    if volume:
+        item_parts.append("vol. " + _latex_escape_text(volume) + ",")
+    if issue:
+        item_parts.append("no. " + _latex_escape_text(issue) + ",")
+    if pages:
+        item_parts.append("pp. " + _latex_escape_text(pages) + ",")
+    if year:
+        item_parts.append(_latex_escape_text(year) + ".")
+    elif publisher:
+        item_parts.append(_latex_escape_text(publisher) + ".")
+    if doi:
+        item_parts.append("doi: " + _latex_escape_text(doi) + ".")
+    elif arnumber:
+        item_parts.append("Art. no. " + _latex_escape_text(arnumber) + ".")
+    if document_url:
+        item_parts.append(r"\texttt{" + _latex_escape_text(document_url) + "}")
+
+    return " ".join(item_parts)
+
+
 def _build_reference_query(
     section_title: str,
     skeleton_brief: str,
@@ -193,6 +294,14 @@ def _format_reference_context(
             "doi": str(c.get("ref_doi") or "").strip(),
             "arnumber": str(c.get("ref_arnumber") or "").strip(),
             "document_url": str(c.get("ref_document_url") or "").strip(),
+            "publication_title": str(c.get("ref_publication_title") or "").strip(),
+            "journal": str(c.get("ref_journal") or "").strip(),
+            "booktitle": str(c.get("ref_booktitle") or "").strip(),
+            "publisher": str(c.get("ref_publisher") or "").strip(),
+            "volume": str(c.get("ref_volume") or "").strip(),
+            "issue": str(c.get("ref_issue") or "").strip(),
+            "pages": str(c.get("ref_pages") or "").strip(),
+            "content_type": str(c.get("ref_content_type") or "").strip(),
             "source_filename": str(c.get("source_filename") or "").strip(),
             "source": str(c.get("source") or "").strip(),
             "score": float(c.get("score", 0.0)),
@@ -203,6 +312,7 @@ def _format_reference_context(
             f"title={c.get('ref_title') or c.get('title')}",
             f"authors={c.get('ref_authors') or ''}",
             f"year={c.get('ref_year') or ''}",
+            f"venue={c.get('ref_publication_title') or c.get('ref_journal') or c.get('ref_booktitle') or ''}",
             f"doi={c.get('ref_doi') or ''}",
             f"arnumber={c.get('ref_arnumber') or ''}",
             f"file={c.get('source_filename')}",
@@ -325,27 +435,7 @@ def _build_reference_section_latex(
     for i in sorted(id_to_key.keys()):
         key = id_to_key[i]
         meta = key_to_meta.get(key, {})
-        title = _latex_escape_text(str(meta.get("title") or "").strip())
-        authors = _latex_escape_text(str(meta.get("authors") or "").strip())
-        year = _latex_escape_text(str(meta.get("year") or "").strip())
-        doi = _latex_escape_text(str(meta.get("doi") or "").strip())
-        arnumber = _latex_escape_text(str(meta.get("arnumber") or "").strip())
-        document_url = _latex_escape_text(str(meta.get("document_url") or "").strip())
-
-        item_parts = [rf"\textbf{{[{i}]}}"]
-        if authors:
-            item_parts.append(authors + ".")
-        if title:
-            item_parts.append(title + ".")
-        if year:
-            item_parts.append(f"({year}).")
-        if doi:
-            item_parts.append(f"DOI: {doi}.")
-        elif arnumber:
-            item_parts.append(f"IEEE arnumber: {arnumber}.")
-        if document_url:
-            item_parts.append(rf"\texttt{{{document_url}}}")
-        lines.append(r"\item " + " ".join(item_parts))
+        lines.append(r"\item " + _build_ieee_reference_entry(meta, i))
 
     lines.append(r"\end{enumerate}")
     return "\n".join(lines)

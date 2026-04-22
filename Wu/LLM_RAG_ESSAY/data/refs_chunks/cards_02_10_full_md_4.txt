@@ -1,4 +1,0 @@
-## Useful Ideas For Our Project
-- **Preprocessing Pipeline (Mel spectrogram + image enhancement)**: Relevant. Converting 1D sensor signals (vibration, current) to 2D representations like Mel spectrograms is a transferable technique for power/mechanical systems, and enhancement methods can improve feature clarity for noisy industrial data.
-- **Gamma Correction for Data Augmentation**: Partially relevant. It's a simple, parameterized augmentation technique that could be tested on other types of sensor-derived images or features to address data scarcity in fault diagnosis.
-- **Few-Shot Learning with a Siamese Network**: Relevant. The core challenge of scarce fault data is universal in industrial systems. This approach provides a blueprint for building models that require minimal fault examples, which is critical for real-world deployment.

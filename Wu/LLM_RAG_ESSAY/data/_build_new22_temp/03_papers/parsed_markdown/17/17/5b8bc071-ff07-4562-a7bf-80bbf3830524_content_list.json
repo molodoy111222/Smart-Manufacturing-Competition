@@ -1,0 +1,1245 @@
+[
+    {
+        "type": "text",
+        "text": "Gain-Scheduled Robust Recursive Lateral Control for Autonomous Ground Vehicles Subject to Polytopic Uncertainties ",
+        "text_level": 1,
+        "bbox": [
+            117,
+            147,
+            909,
+            192
+        ],
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "Jose Nuno A. D. Bueno ´ 1, Kaio D. T. Rocha1 and Marco H. Terra1 ",
+        "bbox": [
+            258,
+            212,
+            766,
+            228
+        ],
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "Abstract— This paper addresses the lateral control problem for autonomous ground vehicles. In order to better capture the behavior of lateral dynamics, the model is subject to polytopic uncertainties based on different road and load conditions. These uncertainties can potentially degrade the performance of the system and, as a consequence, endanger passengers, pedestrians and surrounding vehicles. It is crucial, then, that the controller handles these parametric deviations to preserve safety and stability. To this end, a robust recursive control algorithm computes a set of feedback gains that minimizes the trajectory tracking error state. Meanwhile, a gain-scheduling strategy interchanges among these recursive gains at each instant. A numerical simulation is also provided to illustrate the effectiveness of the proposed method. ",
+        "bbox": [
+            89,
+            268,
+            500,
+            432
+        ],
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "I. INTRODUCTION ",
+        "text_level": 1,
+        "bbox": [
+            228,
+            443,
+            361,
+            455
+        ],
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "Autonomous ground vehicles have the potential to significantly improve the safety of passengers, other surrounding vehicles, pedestrians, as well as their own [1]. On top of that, these autonomous systems can optimize traffic and fuel consumption, which are essential factors in logistic operations [2], [3]. ",
+        "bbox": [
+            89,
+            461,
+            500,
+            545
+        ],
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "One aspect of autonomous navigation is lateral control, which has the role of ensuring that the vehicle follows a desired reference trajectory. Robust control systems are thus fundamental to fulfill the safety requirements even when the vehicle is subject to disturbances and parametric uncertainties. In the last few decades, different control techniques have been investigated and employed in autonomous vehicles to perform lateral control, which is still an ongoing challenge among numerous others in the field. These strategies include adaptive control [4], $H _ { \\infty }$ control [5], model predictive control [6], and fuzzy control [7], to cite a few instances. Other valuable discussions can also be found in [8], [9], [10], and [11]. ",
+        "bbox": [
+            89,
+            546,
+            500,
+            730
+        ],
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "The presence of parametric uncertainties in the lateral model is particularly hard to deal with. In fact, even slight deviations from nominal values might considerably degrade performance and, in extreme cases, drive the system poles onto unstable regions. In this scenario, when polytopic uncertainties are taken into account, gain-scheduled control is particularly convenient [12], [13]. This methodology uses a switching law to select, from a set of available feedback gains, the most adequate one at each instant. Certain conditions should be satisfied in order to ensure closed-loop stability when the system changes from one feedback gain to another. Thus, some gain switching strategies make use of actual system states and Lyapunov functions [14], [15]. ",
+        "bbox": [
+            89,
+            731,
+            500,
+            815
+        ],
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "",
+        "bbox": [
+            524,
+            254,
+            937,
+            353
+        ],
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "In this sense, this paper aims to solve the lateral gainscheduled control problem for autonomous vehicles subject to polytopic uncertainties in the dynamics model. The design is based on the robust recursive regulator presented in [16], originally developed to address norm-bounded parametric uncertainties with a certain structure. The method is built upon the regularized least-squares with uncertainties optimization problem and does not require tuning of any auxiliary parameters during operation, which makes it suitable for online applications. The regulator is also able to maintain stability even when the uncertainty region changes over time. The contribution of this work consists of adapting the robust recursive regulator of [16], enabling it to perform lateral control of an autonomous ground vehicle whose model is subject to polytopic uncertainties. A continuous-time statespace model of the vehicle lateral dynamics is presented and discretized so as to fit the framework of [16]. In order to handle the entire region of uncertainties, the aforementioned robust regulator is applied to subsystems defined by each vertex of the polytope, resulting in multiple state feedback gains. A switching law based on [17] then selects the most adequate gain at each iteration while maintaining asymptotic stability of the vehicle lateral dynamics. ",
+        "bbox": [
+            524,
+            354,
+            937,
+            680
+        ],
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "The remainder of the paper is organized as follows. Section II formulates the lateral control problem and discusses the underlying model uncertainties. Section III introduces the robust recursive regulator and the gain-scheduling strategy. In Section IV, numerical results illustrate the application of the proposed method. Finally, Section V concludes the paper. ",
+        "bbox": [
+            524,
+            681,
+            937,
+            765
+        ],
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "Notation: Let $\\mathbb { R }$ be the set of real numbers, $\\mathbb { R } ^ { n }$ the set of $n$ -dimensional vectors with elements in $\\mathbb { R }$ , and $\\mathbb { R } ^ { \\times m }$ the set of $n \\times m$ real matrices. The superscript $T$ denotes transposition. $I _ { n }$ is the $n \\times n$ identity matrix. Let $P$ be a real symmetric matrix, then $P > 0$ $P \\geq 0$ ) means that $P$ is positive (semi)definite. The weighted squared Euclidean norm of $x$ is denoted by $\\| x \\| _ { P } ^ { 2 } = x ^ { T } P x$ . Whenever convenient, we adopt the notation $\\bar { X ^ { T } } P ( \\bullet ) = X ^ { T } P X$ . ",
+        "bbox": [
+            524,
+            766,
+            937,
+            879
+        ],
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "II. PROBLEM FORMULATION ",
+        "text_level": 1,
+        "bbox": [
+            628,
+            890,
+            835,
+            902
+        ],
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "This paper deals with the lateral control problem of an autonomous ground vehicle whose model is subject to polytopic uncertainties. Consider the following linear parameter varying (LPV) model of the vehicle lateral dynamics, defined in terms of errors with respect to a reference trajectory [18], [19]: ",
+        "bbox": [
+            524,
+            909,
+            937,
+            935
+        ],
+        "page_idx": 0
+    },
+    {
+        "type": "discarded",
+        "text": "\\*This work was supported by the Sao Paulo Research Foundation ˜ (FAPESP) under grants 2017/16346-4 and 2014/50851-0, and the by National Council for Scientific and Technological Development (CNPq) under grant 465755/2014-3. 1The authors are with the Department of Electrical and Computer Engineering, Sao Carlos School of Engineering, University of S ˜ ao Paulo, ˜ Sao Carlos-SP, Brazil (e-mails: bueno.nuno@usp.br; kaiodouglas@usp.br; ˜ terra@sc.usp.br ",
+        "bbox": [
+            89,
+            827,
+            502,
+            913
+        ],
+        "page_idx": 0
+    },
+    {
+        "type": "discarded",
+        "text": "978-0-7381-1153-7/20/\\$31.00 \rc 2020 IEEE ",
+        "bbox": [
+            89,
+            925,
+            332,
+            934
+        ],
+        "page_idx": 0
+    },
+    {
+        "type": "discarded",
+        "text": "Authorized licensed use limited to: TONGJI UNIVERSITY. Downloaded on April 21,2026 at 01:04:59 UTC from IEEE Xplore. Restrictions apply. ",
+        "bbox": [
+            122,
+            965,
+            870,
+            977
+        ],
+        "page_idx": 0
+    },
+    {
+        "type": "image",
+        "img_path": "images/abde199eb5a88b4f37c63ddcafaedf6c0120039da2020f9c485d7f7204dc25ff.jpg",
+        "image_caption": [
+            "Fig. 1. Vehicle bicycle model with respect to a reference path. "
+        ],
+        "image_footnote": [],
+        "bbox": [
+            87,
+            128,
+            502,
+            310
+        ],
+        "page_idx": 1
+    },
+    {
+        "type": "text",
+        "text": "",
+        "bbox": [
+            87,
+            363,
+            502,
+            419
+        ],
+        "page_idx": 1
+    },
+    {
+        "type": "equation",
+        "img_path": "images/69f49c9f436f876d164b6ca4648a4f607c29d5c82afcebcd0903aa8b6a2cdbe6.jpg",
+        "text": "$$\n{ \\dot { x } } ( t ) = A ( t ) x ( t ) + B ( t ) u ( t ) ,\n$$",
+        "text_format": "latex",
+        "bbox": [
+            193,
+            431,
+            394,
+            449
+        ],
+        "page_idx": 1
+    },
+    {
+        "type": "text",
+        "text": "where ",
+        "bbox": [
+            87,
+            461,
+            132,
+            473
+        ],
+        "page_idx": 1
+    },
+    {
+        "type": "equation",
+        "img_path": "images/63020ac7ee7302ba23b759101765001f001560a3d148906959122028359e433c.jpg",
+        "text": "$$\nA ( t ) = \\left[ \\begin{array} { c c c c } { a _ { 1 1 } } & { a _ { 1 2 } } & { 0 } & { 0 } \\\\ { a _ { 2 1 } } & { a _ { 2 2 } } & { 0 } & { 0 } \\\\ { 1 } & { 0 } & { 0 } & { a _ { 3 4 } } \\\\ { 0 } & { 1 } & { 0 } & { 0 } \\end{array} \\right] , B ( t ) = \\left[ \\begin{array} { c c c c } { b _ { 1 1 } } \\\\ { b _ { 2 1 } } \\\\ { 0 } \\\\ { 0 } \\end{array} \\right] ,\n$$",
+        "text_format": "latex",
+        "bbox": [
+            127,
+            479,
+            462,
+            542
+        ],
+        "page_idx": 1
+    },
+    {
+        "type": "equation",
+        "img_path": "images/a9f4da8690348f575f353c16ebefdf74b6eea828eb2d566c3d4c77e2517ce2f9.jpg",
+        "text": "$$\n\\begin{array} { l } { \\displaystyle a _ { 1 1 } = - \\frac { 2 } { M v _ { x } } ( C _ { f } ( t ) + C _ { r } ( t ) ) , ~ a _ { 3 4 } = v _ { x } } \\\\ { \\displaystyle a _ { 2 1 } = - \\frac { 2 } { I _ { z } ( t ) v _ { x } } ( a C _ { f } ( t ) - b C _ { r } ( t ) ) , ~ b _ { 1 1 } = \\frac { 2 C _ { f } ( t ) } { m } , } \\\\ { \\displaystyle a _ { 1 2 } = - v _ { x } - \\frac { 2 } { M v _ { x } } ( a C _ { f } ( t ) - b C _ { r } ( t ) ) , ~ b _ { 2 1 } = \\frac { 2 a C _ { f } ( t ) } { I _ { z } ( t ) } , } \\\\ { \\displaystyle a _ { 2 2 } = - \\frac { 2 } { I _ { z } ( t ) v _ { x } } ( a ^ { 2 } C _ { f } ( t ) + b ^ { 2 } C _ { r } ( t ) ) , } \\end{array}\n$$",
+        "text_format": "latex",
+        "bbox": [
+            97,
+            561,
+            490,
+            686
+        ],
+        "page_idx": 1
+    },
+    {
+        "type": "text",
+        "text": "with error state vector $\\boldsymbol { x } ( t ) ~ = ~ \\left[ e _ { v _ { y } } ~ \\boldsymbol { e } _ { r } ~ \\boldsymbol { e } _ { y } ~ \\boldsymbol { e } _ { \\psi } \\right] ^ { T }$ , in which $e _ { v _ { y } }$ is the lateral velocity error, $e _ { r }$ the yaw rate error, $e _ { y }$ the lateral displacement, and $e _ { \\psi }$ the yaw angle error. The control input is $u ( t ) = \\delta ( t ) - \\delta _ { \\mathrm { r e f } } ( t )$ , where $\\delta ( t )$ is the actual vehicle steering angle and $\\delta _ { \\mathrm { r e f } } ( t )$ is the reference steering angle. The longitudinal velocity of the vehicle is denoted as $v _ { x }$ . Figure 1 depicts the bicycle model of a vehicle and a reference path, showing these variables. Table I further lists the nominal values and descriptions of the remaining parameters in model (1). ",
+        "bbox": [
+            87,
+            694,
+            502,
+            838
+        ],
+        "page_idx": 1
+    },
+    {
+        "type": "text",
+        "text": "Notice that the lateral dynamics model (1) is defined in the continuous-time domain. However, the approach adopted in this paper focuses on discrete-time linear systems. Therefore, model (1) is first discretized via the zero-order hold method, assuming the general form ",
+        "bbox": [
+            87,
+            839,
+            502,
+            910
+        ],
+        "page_idx": 1
+    },
+    {
+        "type": "equation",
+        "img_path": "images/67c43291682464b3c172fa8b3001565147a50d3438bf2acf0b280d0c4a1c4e0b.jpg",
+        "text": "$$\nx _ { i + 1 } = F _ { i } x _ { i } + G _ { i } u _ { i } ,\n$$",
+        "text_format": "latex",
+        "bbox": [
+            220,
+            921,
+            368,
+            938
+        ],
+        "page_idx": 1
+    },
+    {
+        "type": "table",
+        "img_path": "images/2646d4c45357203cd70fb9b74be0c256ae5c0de1bc849a104c9b881a64878548.jpg",
+        "table_caption": [
+            "TABLE I VEHICLE NOMINAL DATA. SOURCE: [20]. "
+        ],
+        "table_footnote": [],
+        "table_body": "<table><tr><td>Parameter</td><td>Value</td><td>Description</td></tr><tr><td>M</td><td>1724 kg</td><td>vehicle mass</td></tr><tr><td>a</td><td>1.35 m</td><td>distance between front axis and C.G.</td></tr><tr><td>b</td><td>1.15 m</td><td>distance between rear axis and C.G.</td></tr><tr><td>Ux</td><td>16.67 m/s</td><td>vehicle longitudinal velocity</td></tr><tr><td>Iznom</td><td>3400 Nm</td><td>vehicle yaw moment of inertia</td></tr><tr><td>Cfnom</td><td>120000 N/rad</td><td>front cornering stiffness</td></tr><tr><td>Crnom</td><td>175000 N/rad</td><td>rear cornering stiffness</td></tr></table>",
+        "bbox": [
+            529,
+            164,
+            932,
+            300
+        ],
+        "page_idx": 1
+    },
+    {
+        "type": "text",
+        "text": "for $i = 0 , \\ldots , N$ , where $x _ { i } = x ( i T _ { s } )$ , $u _ { i } ~ = ~ u ( i T _ { s } )$ , and so on, in which $T _ { s }$ is the sampling period. This discretized model is considered from this point onward. ",
+        "bbox": [
+            522,
+            336,
+            937,
+            379
+        ],
+        "page_idx": 1
+    },
+    {
+        "type": "text",
+        "text": "In order to have a more representative model, assume that, at each time instant $i$ , the stiffness coefficients may vary according to the road condition (dry/wet) and belong to the intervals ",
+        "bbox": [
+            522,
+            381,
+            937,
+            436
+        ],
+        "page_idx": 1
+    },
+    {
+        "type": "equation",
+        "img_path": "images/ee17495ad377bf369ce263185a16ae362718b3cf3eb716861afd28679cf53754.jpg",
+        "text": "$$\n\\begin{array} { r } { C _ { f _ { i } } \\in [ C _ { f _ { \\operatorname* { m i n } } } , C _ { f _ { \\operatorname* { m a x } } } ] , } \\\\ { C _ { r _ { i } } \\in [ C _ { r _ { \\operatorname* { m i n } } } , C _ { r _ { \\operatorname* { m a x } } } ] , } \\end{array}\n$$",
+        "text_format": "latex",
+        "bbox": [
+            653,
+            443,
+            806,
+            481
+        ],
+        "page_idx": 1
+    },
+    {
+        "type": "text",
+        "text": "while different loads (number of passengers, luggage, fuel level, etc) impose the yaw moment of inertia to be within ",
+        "bbox": [
+            522,
+            487,
+            939,
+            516
+        ],
+        "page_idx": 1
+    },
+    {
+        "type": "equation",
+        "img_path": "images/08e2045b3c57060826d6242578cdb2c456cb3c48caa7904eebd4f19fb314550d.jpg",
+        "text": "$$\nI _ { z _ { i } } \\in [ I _ { z _ { \\operatorname* { m i n } } } , I _ { z _ { \\operatorname* { m a x } } } ] .\n$$",
+        "text_format": "latex",
+        "bbox": [
+            662,
+            526,
+            800,
+            544
+        ],
+        "page_idx": 1
+    },
+    {
+        "type": "text",
+        "text": "Then, $F _ { i } : = F ( C _ { f _ { i } } , C _ { r _ { i } } , I _ { z _ { i } } )$ and $G _ { i } : = G ( C _ { f _ { i } } , C _ { r _ { i } } , I _ { z _ { i } } )$ . With the intervals given in (3)–(4), it is possible to reformulate the LPV system (2) in a polytopic form. Consider the pair $\\mathcal { D } _ { i } : = ( F _ { i } , G _ { i } ) \\in \\mathfrak { D }$ , such that ",
+        "bbox": [
+            522,
+            555,
+            937,
+            613
+        ],
+        "page_idx": 1
+    },
+    {
+        "type": "equation",
+        "img_path": "images/4909eb3f9e00e59f07cfe1b384c854c86d39524af785d9c135a98369b8e8a32a.jpg",
+        "text": "$$\n\\begin{array} { c l } { { \\displaystyle \\mathfrak { D } = \\left\\{ { \\mathcal D } _ { i } \\ \\Big | F _ { i } = \\sum _ { j = 1 } ^ { V } \\alpha _ { i , j } F ^ { j } , \\ G _ { i } = \\sum _ { j = 1 } ^ { V } \\alpha _ { i , j } G ^ { j } ; \\right. } } \\\\ { { \\displaystyle \\left. \\alpha _ { i , j } \\geq 0 , \\ \\sum _ { j = 1 } ^ { V } \\alpha _ { i , j } = 1 \\right\\} } . } \\end{array}\n$$",
+        "text_format": "latex",
+        "bbox": [
+            564,
+            620,
+            895,
+            707
+        ],
+        "page_idx": 1
+    },
+    {
+        "type": "text",
+        "text": "Furthermore, define $\\mathcal { D } ^ { j } : = ( F ^ { j } , G ^ { j } )$ , $j = 1 , \\dotsc , V$ as the vertices of the polytope $\\mathfrak { D }$ , which are obtained from the eight possible combinations between the limit values of $C _ { f _ { i } } , C _ { r _ { i } }$ , and $I _ { z _ { i } }$ in (3)–(4), as follows: ",
+        "bbox": [
+            522,
+            714,
+            939,
+            772
+        ],
+        "page_idx": 1
+    },
+    {
+        "type": "equation",
+        "img_path": "images/fa0debcf0d557350aa7aa80647f63ef972ed8b2f3e9b3afab21dbeb6bfc521ba.jpg",
+        "text": "$$\n\\begin{array} { r l } & { \\mathcal { D } ^ { 1 } = \\big ( F ( C _ { f _ { \\operatorname* { m i n } } } , C _ { r _ { \\operatorname* { m i n } } } , J _ { z _ { \\operatorname* { m i n } } } ) , G ( C _ { f _ { \\operatorname* { m i n } } } , C _ { r _ { \\operatorname* { m i n } } } , I _ { z _ { \\operatorname* { m i n } } } ) \\big ) , } \\\\ & { \\mathcal { D } ^ { 2 } = \\big ( F ( C _ { f _ { \\operatorname* { m i n } } } , C _ { r _ { \\operatorname* { m a x } } } , I _ { z _ { \\operatorname* { m i n } } } ) , G ( C _ { f _ { \\operatorname* { m i n } } } , C _ { r _ { \\operatorname* { m a x } } } , I _ { z _ { \\operatorname* { m i n } } } ) \\big ) , } \\\\ & { \\mathcal { D } ^ { 3 } = \\big ( F ( C _ { f _ { \\operatorname* { m a x } } } , C _ { r _ { \\operatorname* { m i n } } } , I _ { z _ { \\operatorname* { m i n } } } ) , G ( C _ { f _ { \\operatorname* { m a x } } } , C _ { r _ { \\operatorname* { m i n } } } , I _ { z _ { \\operatorname* { m i n } } } ) \\big ) , } \\\\ & { \\mathcal { D } ^ { 4 } = \\big ( F ( C _ { f _ { \\operatorname* { m a x } } } , C _ { r _ { \\operatorname* { m a x } } } , I _ { z _ { \\operatorname* { m i n } } } ) , G ( C _ { f _ { \\operatorname* { m a x } } } , C _ { r _ { \\operatorname* { m a x } } } , I _ { z _ { \\operatorname* { m i n } } } ) \\big ) , } \\\\ & { \\mathcal { D } ^ { 5 } = \\big ( F ( C _ { f _ { \\operatorname* { m i n } } } , C _ { r _ { \\operatorname* { m i n } } } , I _ { z _ { \\operatorname* { m a x } } } ) , G ( C _ { f _ { \\operatorname* { m i n } } } , C _ { r _ { \\operatorname* { m i n } } } , I _ { z _ { \\operatorname* { m a x } } } ) \\big ) , } \\\\ &  \\mathcal { D } ^ { 6 } = \\big ( F ( C _ { f _ { \\operatorname* { m i n } } } , C _ { r _ { \\operatorname* { m a x } } } , I _  z _  \\operatorname*  \\end{array}\n$$",
+        "text_format": "latex",
+        "bbox": [
+            531,
+            780,
+            924,
+            928
+        ],
+        "page_idx": 1
+    },
+    {
+        "type": "discarded",
+        "text": "Authorized licensed use limited to: TONGJI UNIVERSITY. Downloaded on April 21,2026 at 01:04:59 UTC from IEEE Xplore. Restrictions apply. ",
+        "bbox": [
+            115,
+            965,
+            872,
+            977
+        ],
+        "page_idx": 1
+    },
+    {
+        "type": "equation",
+        "img_path": "images/1679d513662e1c11feadee359e573a36794e1552866b4ac921ffa781f6884915.jpg",
+        "text": "$$\nJ _ { i } ^ { \\mu } \\left( x _ { i + 1 } , u _ { i } , \\delta F _ { i } , \\delta G _ { i } \\right) = \\left[ \\begin{array} { c c } { x _ { i + 1 } } \\\\ { u _ { i } } \\end{array} \\right] ^ { T } \\left[ \\begin{array} { c c } { P _ { i + 1 } } & { 0 } \\\\ { 0 } & { R _ { i } } \\end{array} \\right] \\left[ \\begin{array} { c } { x _ { i + 1 } } \\\\ { u _ { i } } \\end{array} \\right] + \\left\\{ \\left[ \\begin{array} { c c } { 0 } & { 0 } \\\\ { I _ { n } } & { - G _ { i } - \\delta G _ { i } } \\end{array} \\right] \\left[ \\begin{array} { c } { x _ { i + 1 } } \\\\ { u _ { i } } \\end{array} \\right] - \\left[ \\begin{array} { c } { - I _ { n } } \\\\ { F _ { i } + \\delta F _ { i } } \\end{array} \\right] x _ { i } \\right\\} ^ { T } \\left[ \\begin{array} { c } { Q _ { i } } \\\\ { 0 } \\end{array} \\right]\n$$",
+        "text_format": "latex",
+        "bbox": [
+            104,
+            118,
+            823,
+            152
+        ],
+        "page_idx": 2
+    },
+    {
+        "type": "text",
+        "text": "Therefore, the polytope $\\mathfrak { D }$ can be alternatively represented as ",
+        "bbox": [
+            87,
+            190,
+            502,
+            217
+        ],
+        "page_idx": 2
+    },
+    {
+        "type": "equation",
+        "img_path": "images/f1dd83ef9bcc762ece156ea31daaf06f3346dc6d252a0699efe07b09c389ff49.jpg",
+        "text": "$$\n\\mathfrak { D } = \\left\\{ \\mathcal { D } _ { i } = \\sum _ { j = 1 } ^ { 8 } \\alpha _ { i , j } \\mathcal { D } ^ { j } , \\ \\alpha _ { i , j } \\ge 0 , \\ \\sum _ { j = 1 } ^ { 8 } \\alpha _ { i , j } = 1 \\right\\} .\n$$",
+        "text_format": "latex",
+        "bbox": [
+            112,
+            224,
+            478,
+            272
+        ],
+        "page_idx": 2
+    },
+    {
+        "type": "text",
+        "text": "The goal is thus to perform gain-scheduled steering control based on model (2) subject to the polytopic uncertainties defined in (5)–(6). ",
+        "bbox": [
+            87,
+            281,
+            502,
+            323
+        ],
+        "page_idx": 2
+    },
+    {
+        "type": "text",
+        "text": "III. CONTROL SYSTEM DESIGN ",
+        "text_level": 1,
+        "bbox": [
+            179,
+            340,
+            410,
+            354
+        ],
+        "page_idx": 2
+    },
+    {
+        "type": "text",
+        "text": "This section presents the Robust Recursive Linear Quadratic Regulator (RLQR, for short) and the gainscheduling policy applied in this work in order to solve the vehicle lateral control problem. ",
+        "bbox": [
+            87,
+            365,
+            502,
+            420
+        ],
+        "page_idx": 2
+    },
+    {
+        "type": "text",
+        "text": "A. Robust Recursive Linear Quadratic Regulator ",
+        "text_level": 1,
+        "bbox": [
+            89,
+            438,
+            428,
+            451
+        ],
+        "page_idx": 2
+    },
+    {
+        "type": "text",
+        "text": "In [16], the authors proposed the RLQR for the following discrete-time system subject to parametric uncertainties: ",
+        "bbox": [
+            87,
+            460,
+            500,
+            488
+        ],
+        "page_idx": 2
+    },
+    {
+        "type": "equation",
+        "img_path": "images/19f8c619fa334cd789e38210523e8a8e35614a4010120ab29b53987586811fa8.jpg",
+        "text": "$$\n\\begin{array} { c } { { x _ { i + 1 } = ( F _ { i } + \\delta F _ { i } ) x _ { i } + ( G _ { i } + \\delta G _ { i } ) u _ { i } , } } \\\\ { { { } } } \\\\ { { x _ { 0 } = \\mathrm { c o n s t a n t } , } } \\end{array}\n$$",
+        "text_format": "latex",
+        "bbox": [
+            159,
+            495,
+            428,
+            532
+        ],
+        "page_idx": 2
+    },
+    {
+        "type": "text",
+        "text": "for $i ~ = ~ 0 , \\ldots , N$ , where $x _ { i } ~ \\in ~ \\mathbb { R } ^ { n }$ is the state vector, $u _ { i } \\in \\mathbb { R } ^ { m }$ is the control input, $F _ { i } \\in \\mathbb { R } ^ { n \\times n }$ and $G _ { i } \\in \\mathbb { R } ^ { n \\times m }$ are known nominal parameter matrices, and $\\delta F _ { i }$ and $\\delta G _ { i }$ represent norm-bounded uncertainties of the form ",
+        "bbox": [
+            87,
+            541,
+            502,
+            599
+        ],
+        "page_idx": 2
+    },
+    {
+        "type": "equation",
+        "img_path": "images/2e3e536e020373ffbac94e16628a3198f6df4410efaaa3a1fb11af916bf32550.jpg",
+        "text": "$$\n\\left[ \\delta F _ { i } \\quad \\delta G _ { i } \\right] = H _ { i } \\Delta _ { i } \\left[ E _ { F _ { i } } \\quad E _ { G _ { i } } \\right] ,\n$$",
+        "text_format": "latex",
+        "bbox": [
+            173,
+            607,
+            416,
+            627
+        ],
+        "page_idx": 2
+    },
+    {
+        "type": "text",
+        "text": "in which $H _ { i } \\in \\mathbb { R } ^ { n \\times p }$ , $E _ { F _ { i } } \\in \\mathbb { R } ^ { l \\times n }$ and $E _ { G _ { i } } \\in \\mathbb { R } ^ { l \\times m }$ are known matrices and $\\Delta _ { i } \\in \\mathbb { R } ^ { p \\times l }$ is an arbitrary contraction matrix, such that $| | \\Delta _ { i } | | \\leq 1$ . ",
+        "bbox": [
+            87,
+            637,
+            502,
+            680
+        ],
+        "page_idx": 2
+    },
+    {
+        "type": "text",
+        "text": "The RLQR is then obtained by recursively solving the following one-step min-max optimization problem [16]: ",
+        "bbox": [
+            87,
+            681,
+            500,
+            709
+        ],
+        "page_idx": 2
+    },
+    {
+        "type": "equation",
+        "img_path": "images/4a6f201e99bcc3b53a8aac99832d12980af1708000e08ff717c15e6b85db6728.jpg",
+        "text": "$$\n\\operatorname* { m i n } _ { x _ { i + 1 } , u _ { i } } \\operatorname* { m a x } _ { \\delta F _ { i } , \\delta G _ { i } } J _ { i } ^ { \\mu } ( x _ { i + 1 } , u _ { i } , \\delta F _ { i } , \\delta G _ { i } ) ,\n$$",
+        "text_format": "latex",
+        "bbox": [
+            164,
+            720,
+            423,
+            744
+        ],
+        "page_idx": 2
+    },
+    {
+        "type": "text",
+        "text": "where $J _ { i } ^ { \\mu } ( x _ { i + 1 } , u _ { i } , \\delta F _ { i } , \\delta G _ { i } )$ is the cost function shown in (10), for $i = N , \\ldots , 0$ , in which $\\mu > 0$ is a fixed parameter, $P _ { N + 1 } > 0$ is initially given, and $Q _ { i } > 0$ and $R _ { i } > 0$ are given weighting matrices. The next lemma states the solution to problem (9)–(10). ",
+        "bbox": [
+            87,
+            753,
+            502,
+            825
+        ],
+        "page_idx": 2
+    },
+    {
+        "type": "text",
+        "text": "Lemma $3 . 1 ~ ( ~ I I 6 J )$ : For $i \\ = \\ N , \\ldots , 0$ , given a fixed parameter $\\mu ~ > ~ 0$ and $P _ { N + 1 } ~ > ~ 0$ , the solution to the optimization problem (9)–(10), as well as the resulting cost are recursively given by ",
+        "bbox": [
+            87,
+            826,
+            502,
+            884
+        ],
+        "page_idx": 2
+    },
+    {
+        "type": "equation",
+        "img_path": "images/101745c99dd09a4ae06a99f0816bee1fd4d1ad44e2edf7f9d28ed1b6a8aa805d.jpg",
+        "text": "$$\n\\left[ \\begin{array} { c c c } { { x _ { i + 1 } ^ { * } } } & { { } } \\\\ { { u _ { i } ^ { * } } } \\\\ { { J _ { i } ^ { \\mu } ( x _ { i + 1 } ^ { * } , u _ { i } ^ { * } ) } } \\end{array} \\right] = \\left[ \\begin{array} { c c c } { { I _ { n } } } & { { 0 } } & { { 0 } } \\\\ { { 0 } } & { { I _ { m } } } & { { 0 } } \\\\ { { 0 } } & { { 0 } } & { { x _ { i } ^ { * T } } } \\end{array} \\right] \\left[ \\begin{array} { c c c } { { L _ { i } ^ { \\mu } } } \\\\ { { K _ { i } ^ { \\mu } } } \\\\ { { P _ { i } ^ { \\mu } } } \\end{array} \\right] x _ { i } ^ { * } ,\n$$",
+        "text_format": "latex",
+        "bbox": [
+            114,
+            890,
+            447,
+            940
+        ],
+        "page_idx": 2
+    },
+    {
+        "type": "text",
+        "text": "where $L _ { i } ^ { \\mu } , K _ { i } ^ { \\mu }$ , and $P _ { i } ^ { \\mu }$ are obtained from ",
+        "bbox": [
+            526,
+            189,
+            818,
+            204
+        ],
+        "page_idx": 2
+    },
+    {
+        "type": "equation",
+        "img_path": "images/fdaf86e74e856f7a8aed367384e4970ea1a2ed5e15adb4bbf9b976ed90369741.jpg",
+        "text": "$$\n\\begin{array} { r } { \\left[ \\begin{array} { c } { L _ { i } ^ { \\mu } } \\\\ {  { L _ { i } ^ { \\mu } } } \\\\ {  { L _ { i } ^ { \\mu } } } \\\\ {  { P ^ { \\mu } } } \\end{array} \\right] = \\left[ \\begin{array} { c c c c c } { 0 } & { 0 } & { 0 } & { I _ { n } } & { 0 } \\\\ { 0 } & { 0 } & { 0 } & { 0 } & { I _ { m } } \\\\ { 0 } & { - I _ { n } } & {  {  { F _ { i } ^ { T } } } } & { 0 } & { 0 } \\end{array} \\right] \\times \\qquad \\mathrm { ( I ) } } \\\\ { \\left[ \\begin{array} { c } { P _ { i + 1 } ^ { \\mu } \\mathrm { ) ^ { - 1 } } } & { 0 } & { 0 } & { I _ { n } } & { 0 } \\\\ { 0 } & { R _ { i } ^ { - 1 } } & { 0 } & { 0 } & { 0 } & { I _ { m } } \\\\ { 0 } & { 0 } & { Q _ { i } ^ { - 1 } } & { 0 } & { 0 } & { 0 } \\\\ { 0 } & { 0 } & { 0 } & {  {  { \\sum _ { i } } } \\left( \\mu , \\dot { \\lambda } _ { i } \\right) } & {  { \\mathscr { T } } - \\mathscr { G } _ { i } } \\\\ { I _ { n } } & { 0 } & { 0 } & {  { \\mathscr { T } } ^ { T } } & { 0 } & { 0 } \\\\ { 0 } & { I _ { m } } & { 0 } & { -  { \\mathscr { G } _ { i } ^ { T } } } & { 0 } & { 0 } \\end{array} \\right] ^ { - 1 } \\left[ \\begin{array} { c } { 0 } \\\\ { 0 } \\\\ { 0 } \\\\ { - I _ { n } } \\\\ {  { \\mathscr { F } } _ { i } } \\\\ { 0 } \\end{array} \\right] , } \\end{array}\n$$",
+        "text_format": "latex",
+        "bbox": [
+            539,
+            214,
+            926,
+            363
+        ],
+        "page_idx": 2
+    },
+    {
+        "type": "text",
+        "text": "with ",
+        "bbox": [
+            524,
+            374,
+            556,
+            386
+        ],
+        "page_idx": 2
+    },
+    {
+        "type": "equation",
+        "img_path": "images/01f07fe41c048a4c0e374ff5c55ea06e6f3c5b171478079534f52974f5d294e1.jpg",
+        "text": "$$\n\\begin{array} { r l } & { \\Sigma _ { i } ( \\mu , \\hat { \\lambda } _ { i } ) = \\left[ { \\mu ^ { - 1 } } { I _ { n } } - { { \\hat { \\lambda } _ { i } ^ { - 1 } } } { I _ { i } } { H _ { i } ^ { T } } \\qquad 0 \\right. } \\\\ & { \\left. \\qquad \\quad { { \\hat { \\lambda } _ { i } ^ { - 1 } } } { I _ { l } } \\right] , } \\\\ & { \\mathcal { F } _ { i } = \\left[ { \\mathit { F } _ { i } } \\right] , \\mathcal { G } _ { i } = \\left[ { \\mathit { G } _ { i } } \\right] , \\mathcal { T } = \\left[ { \\mathit { I } _ { n } } \\right] , } \\\\ & { \\hat { \\lambda } _ { i } = \\beta \\mu \\left. { H _ { i } ^ { T } } { H _ { i } } \\right. , \\beta > 1 , H _ { i } = { I _ { n } } . } \\end{array}\n$$",
+        "text_format": "latex",
+        "bbox": [
+            574,
+            397,
+            885,
+            483
+        ],
+        "page_idx": 2
+    },
+    {
+        "type": "text",
+        "text": "Proof: See [16]. ",
+        "bbox": [
+            556,
+            493,
+            677,
+            507
+        ],
+        "page_idx": 2
+    },
+    {
+        "type": "text",
+        "text": "Remark 3.1: When $\\mu \\to + \\infty$ , we have that $\\hat { \\lambda } _ { i } \\to + \\infty$ , such that $\\Sigma _ { i } ( \\mu , \\hat { \\lambda } _ { i } ) \\to \\dot { 0 }$ . In this case, if the inverse of the central matrix block in (12) exists, the solution is optimal. A more in-depth discussion about this matter is presented in [21]. ",
+        "bbox": [
+            524,
+            514,
+            939,
+            587
+        ],
+        "page_idx": 2
+    },
+    {
+        "type": "text",
+        "text": "Remark 3.2: Lemma 3.1 gives a control law of the form $u _ { i } = K _ { i } ^ { \\mu } x _ { i }$ , which, when placed into (7), yields the closedloop system equation ",
+        "bbox": [
+            522,
+            588,
+            937,
+            631
+        ],
+        "page_idx": 2
+    },
+    {
+        "type": "equation",
+        "img_path": "images/f8fbac25030d52180f5cf1ce7dab6f70667f670252027e216df72ebf4dd6d3a3.jpg",
+        "text": "$$\nx _ { i + 1 } = { \\mathcal { A } } _ { i } x _ { i } ,\n$$",
+        "text_format": "latex",
+        "bbox": [
+            682,
+            645,
+            778,
+            661
+        ],
+        "page_idx": 2
+    },
+    {
+        "type": "text",
+        "text": "where $\\begin{array} { r } { A _ { i } = ( F _ { i } + \\delta F _ { i } ) + ( G _ { i } + \\delta G _ { i } ) K _ { i } ^ { \\mu } . } \\end{array}$ . ",
+        "bbox": [
+            526,
+            675,
+            816,
+            690
+        ],
+        "page_idx": 2
+    },
+    {
+        "type": "text",
+        "text": "Remark 3.3: Convergence of the solution presented in (11)–(12) implies that $x _ { i } \\to 0$ after $i \\leq N$ steps. Furthermore, it can be shown that the sequence $\\{ P _ { i } ^ { \\mu } \\}$ is monotonic increasing and converges to the solution of an algebraic Riccati equation. Therefore, $V ( x _ { i } ) = x _ { i } ^ { T } P _ { i } ^ { \\mu } x _ { i }$ is a candidate Lyapunov function [16], [22]. ",
+        "bbox": [
+            522,
+            692,
+            937,
+            777
+        ],
+        "page_idx": 2
+    },
+    {
+        "type": "text",
+        "text": "Recall from (6) that the system parametric uncertainties can be modeled as matrices varying within a polytope composed of eight vertices. We can further consider that each of these vertices represents a subsystem to be controlled using the RLQR. Hence, at each time step $i$ , it is necessary to determine a set $\\mathcal { K } _ { i } ^ { \\mu } = \\{ K _ { i } ^ { \\mu , 1 } , . . . , K _ { i } ^ { \\mu , 8 } \\}$ , where $K _ { i } ^ { \\mu , j }$ is the control gain obtained for the subsystem defined by vertex $\\mathcal { D } ^ { j }$ . The appropriate gain is then selected by means of a switching law $\\xi _ { i }$ , to be presented later. ",
+        "bbox": [
+            524,
+            778,
+            939,
+            907
+        ],
+        "page_idx": 2
+    },
+    {
+        "type": "text",
+        "text": "Considering each subsystem defined by vertex $\\begin{array} { r l } { { \\mathcal { D } } ^ { j } } & { { } = } \\end{array}$ $( F ^ { j } , G ^ { j } )$ , as listed in (6), the matrices of model (7)–(8) can ",
+        "bbox": [
+            522,
+            908,
+            939,
+            936
+        ],
+        "page_idx": 2
+    },
+    {
+        "type": "discarded",
+        "text": "Authorized licensed use limited to: TONGJI UNIVERSITY. Downloaded on April 21,2026 at 01:04:59 UTC from IEEE Xplore. Restrictions apply. ",
+        "bbox": [
+            121,
+            965,
+            870,
+            977
+        ],
+        "page_idx": 2
+    },
+    {
+        "type": "discarded",
+        "text": "",
+        "bbox": [
+            924,
+            494,
+            939,
+            506
+        ],
+        "page_idx": 2
+    },
+    {
+        "type": "text",
+        "text": "be mapped to ",
+        "bbox": [
+            87,
+            127,
+            184,
+            140
+        ],
+        "page_idx": 3
+    },
+    {
+        "type": "equation",
+        "img_path": "images/7b2500fb42854055232f2258e6db09b193282c74e01723cfc150f3497d37c5d2.jpg",
+        "text": "$$\n\\begin{array} { r l } & { \\quad F _ { i } \\gets F ( C _ { f _ { \\mathrm { n o m } } } , C _ { r _ { \\mathrm { n o m } } } , I _ { z _ { \\mathrm { n o m } } } ) , } \\\\ & { \\quad G _ { i } \\gets G ( C _ { f _ { \\mathrm { n o m } } } , C _ { r _ { \\mathrm { n o m } } } , I _ { z _ { \\mathrm { n o m } } } ) , } \\\\ & { \\quad \\quad H _ { i } \\gets I _ { n } , ~ \\Delta _ { i } \\gets \\alpha _ { i , j } , } \\\\ & { \\quad E _ { F _ { i } } \\gets F ^ { j } - F ( C _ { f _ { \\mathrm { n o m } } } , C _ { r _ { \\mathrm { n o m } } } , I _ { z _ { \\mathrm { n o m } } } ) , } \\\\ & { \\quad E _ { G _ { i } } \\gets G ^ { j } - G ( C _ { f _ { \\mathrm { n o m } } } , C _ { r _ { \\mathrm { n o m } } } , I _ { z _ { \\mathrm { n o m } } } ) , } \\end{array}\n$$",
+        "text_format": "latex",
+        "bbox": [
+            171,
+            147,
+            416,
+            239
+        ],
+        "page_idx": 3
+    },
+    {
+        "type": "text",
+        "text": "where $\\{ C _ { f _ { \\mathrm { n o m } } } , C _ { r _ { \\mathrm { n o m } } } , I _ { z _ { \\mathrm { n o m } } } \\}$ are the nominal values of $\\{ C _ { f _ { i } } , C _ { r _ { i } } , I _ { z _ { i } } \\}$ , shown in Table I. The application of Lemma 3.1 on each subsystem is then straightforward. Moreover, consider $P _ { i } ^ { \\mu , j }$ as the matrix $P _ { i } ^ { \\mu }$ obtained for the subsystem defined by vertex $\\mathcal { D } ^ { j }$ . As stated in Remark 3.3, the resulting matrices $\\bar { P _ { i } ^ { \\mu , j } } > 0$ compose, for each subsystem, a Lyapunov function of the form ",
+        "bbox": [
+            89,
+            246,
+            502,
+            344
+        ],
+        "page_idx": 3
+    },
+    {
+        "type": "equation",
+        "img_path": "images/eb4adc478f8962ddfb9b41bb8e9b86c542f615fcc54d2667bf4127d5331d5dc0.jpg",
+        "text": "$$\nV ^ { j } ( x _ { i } ) = x _ { i } ^ { T } P _ { i } ^ { \\mu , j } x _ { i } .\n$$",
+        "text_format": "latex",
+        "bbox": [
+            221,
+            351,
+            368,
+            370
+        ],
+        "page_idx": 3
+    },
+    {
+        "type": "text",
+        "text": "The next section describes the adopted gain-scheduling policy and how it relates to the robust recursive regulator. ",
+        "bbox": [
+            87,
+            380,
+            502,
+            407
+        ],
+        "page_idx": 3
+    },
+    {
+        "type": "text",
+        "text": "B. Gain-scheduled control ",
+        "text_level": 1,
+        "bbox": [
+            89,
+            419,
+            273,
+            432
+        ],
+        "page_idx": 3
+    },
+    {
+        "type": "text",
+        "text": "In this paper, the gain-scheduling control problem consists of finding a feedback controller $u _ { i } = K ( \\xi _ { i } ) x _ { i }$ to stabilize a system subject to polytopic uncertainties. One way found in the literature to achieve this goal is defining a set of LMIs, one for each vertex, whose solution yields a set $\\kappa _ { i }$ of feedback gains. Then, a switching strategy selects the most adequate gain $K ( \\xi _ { i } ) \\in \\mathbb { K } _ { i }$ , according to some defined criteria [14]. On the other hand, this work addresses the problem by exploring the recursiveness of the RLQR and the positiveness of $P _ { i } ^ { \\mu }$ from (11). ",
+        "bbox": [
+            89,
+            438,
+            502,
+            580
+        ],
+        "page_idx": 3
+    },
+    {
+        "type": "text",
+        "text": "Consider the set of positive definite matrices $\\{ P _ { i } ^ { \\mu , 1 } , . . . , P _ { i } ^ { \\mu , 8 } \\}$ and control gains $\\{ K _ { i } ^ { \\mu , 1 } , . . . , K _ { i } ^ { \\mu , 8 } \\}$ obtained via the RLQR for each subsystem defined by $\\mathcal { D } ^ { j }$ , for $j = 1 , \\dotsc , 8$ , as explained at the end of Section III-A. The gain $K ( \\xi _ { i } ) = K _ { i } ^ { \\bar { \\mu } , \\xi _ { i } }$ , selected according to the switching law ",
+        "bbox": [
+            89,
+            581,
+            502,
+            665
+        ],
+        "page_idx": 3
+    },
+    {
+        "type": "equation",
+        "img_path": "images/5dd52a68955ba616d5f1d2d1d406ae7ecf6b9373659ac021d356efcd8ec911b9.jpg",
+        "text": "$$\n\\xi _ { i } = \\arg \\operatorname* { m i n } _ { \\substack { j \\in \\{ 1 , \\dots , V \\} } } x _ { i } ^ { T } P _ { i } ^ { \\mu , j } x _ { i } ,\n$$",
+        "text_format": "latex",
+        "bbox": [
+            186,
+            673,
+            403,
+            699
+        ],
+        "page_idx": 3
+    },
+    {
+        "type": "text",
+        "text": "thus stabilizes the closed-loop system [17]. In fact, the choice of (14) is endorsed by the use of similar switching strategies presented in [15], [23], [24] and references therein. ",
+        "bbox": [
+            87,
+            706,
+            502,
+            749
+        ],
+        "page_idx": 3
+    },
+    {
+        "type": "text",
+        "text": "IV. NUMERICAL RESULTS AND DISCUSSION ",
+        "text_level": 1,
+        "bbox": [
+            136,
+            759,
+            455,
+            772
+        ],
+        "page_idx": 3
+    },
+    {
+        "type": "text",
+        "text": "In order to validate the proposed control scheme, the RLQR presented in Lemma 3.1 and the switching law (14) are employed to control a vehicle that should perform a double lane-change maneuver as the one depicted in Fig. 2. Additionally, system performance should be guaranteed despite the changes in uncertain parameters within a polytope. ",
+        "bbox": [
+            89,
+            780,
+            502,
+            865
+        ],
+        "page_idx": 3
+    },
+    {
+        "type": "text",
+        "text": "The definition of the vertices aims to be representative of situations such as different road conditions and loads. The following intervals for (3)–(4) are thus considered to determine the extreme matrices $\\{ \\mathcal { D } ^ { 1 } , . . . , \\mathcal { D } ^ { 8 } \\}$ , according to (5)–(6): ",
+        "bbox": [
+            87,
+            866,
+            502,
+            936
+        ],
+        "page_idx": 3
+    },
+    {
+        "type": "image",
+        "img_path": "images/837f4cd807a7fbc141412ecab6b857aa045a40935414d2704f33ecd2297634c5.jpg",
+        "image_caption": [
+            "Fig. 2. Double lane-change reference trajectory. "
+        ],
+        "image_footnote": [],
+        "bbox": [
+            531,
+            123,
+            934,
+            234
+        ],
+        "page_idx": 3
+    },
+    {
+        "type": "equation",
+        "img_path": "images/ff09035d65f765a742eafe480bff940b391de8d6ecb944760c0bba5ea2713ce2.jpg",
+        "text": "$$\n\\begin{array} { l } { C _ { f _ { i } } \\in [ 6 0 0 0 0 , 1 2 0 0 0 0 ] \\ \\mathrm { N / r a d } , } \\\\ { C _ { r _ { i } } \\in [ 8 7 5 0 0 , 1 7 5 0 0 0 ] \\ \\mathrm { N / r a d } , } \\\\ { I _ { z _ { i } } \\in [ 2 8 9 0 , 3 7 4 0 ] \\ \\mathrm { N m } . } \\end{array}\n$$",
+        "text_format": "latex",
+        "bbox": [
+            626,
+            284,
+            833,
+            338
+        ],
+        "page_idx": 3
+    },
+    {
+        "type": "text",
+        "text": "The parameters employed in Lemma 3.1 to obtain the feedback gains are $\\mu = 1 0 ^ { 8 }$ , $P _ { N + 1 } = 5 \\cdot 1 0 ^ { 7 } I _ { 4 }$ , $Q _ { i } = I _ { 4 }$ , $R _ { i } = 5 \\cdot 1 0 ^ { 7 }$ , and $\\beta = 1 . 0 1$ . The gains $K _ { i } ^ { \\mu , j }$ computed with Lemma 3.1 for each subsystem defined by $\\mathcal { D } ^ { j }$ , $j = 1 , \\dots , 8$ , converge to ",
+        "bbox": [
+            524,
+            346,
+            939,
+            417
+        ],
+        "page_idx": 3
+    },
+    {
+        "type": "equation",
+        "img_path": "images/229d35d9a60e5788750deee9702442c723af0ad856812f6292d21a19798bcba8.jpg",
+        "text": "$$\n\\begin{array} { r l } { K ^ { \\mu , 1 } = [ 0 . 0 4 0 0  } & { - 0 . 0 8 7 5 } \\\\ { K ^ { \\mu , 2 } = [ 0 . 0 2 1 2  } & { - 0 . 0 1 8 3 } \\\\ { K ^ { \\mu , 3 } = [ 0 . 0 4 6 5 } & { - 0 . 1 1 7 9 } \\\\ { K ^ { \\mu , 4 } = [ 0 . 0 0 3 7 } & { - 0 . 0 1 9 7 } & { - 0 . 0 0 0 2 } & { - 0 . 1 1 9 7 ] , } \\\\ { K ^ { \\mu , 5 } = [ 0 . 0 2 4 5 } & { - 0 . 0 5 5 9 } & { - 0 . 0 0 0 1 } & { - 0 . 0 5 7 8 ] , } \\\\ { K ^ { \\mu , 6 } = [ 0 . 0 1 9 4 } & { - 0 . 0 0 6 9 } & { - 0 . 0 0 0 1 } & { - 0 . 0 8 6 6 6 } ] ,  \\\\ { K ^ { \\mu , 7 } = [ 0 . 0 1 5 9 } & { - 0 . 0 8 0 0 } & { - 0 . 0 0 0 1 } & { - 0 . 0 7 6 7 ] , } \\\\ { K ^ { \\mu , 8 } = [ 0 . 0 0 0 7 } & { - 0 . 0 2 2 3 } & { - 0 . 0 0 0 2 } & { - 0 . 1 2 5 5 ] . } \\end{array}\n$$",
+        "text_format": "latex",
+        "bbox": [
+            549,
+            423,
+            909,
+            569
+        ],
+        "page_idx": 3
+    },
+    {
+        "type": "text",
+        "text": "The vehicle lateral model (1) with parameters in Table I is discretized via the zero-order hold method with a sampling period $T _ { s } ~ = ~ 0 . 1$ second. In order to better evaluate the performance of the proposed method, a set of 1000 Monte Carlo experiments were performed, each with a time horizon N = 400 (40 seconds runs). In each run, coefficients αi,j were randomly initialized and changed to new random values at $t = 2 0$ seconds. Therefore, $\\left\\{ \\delta F _ { i } , \\delta G _ { i } \\right\\}$ also change during operation. ",
+        "bbox": [
+            524,
+            576,
+            937,
+            703
+        ],
+        "page_idx": 3
+    },
+    {
+        "type": "text",
+        "text": "The initial condition is $x _ { 0 } ~ = ~ \\left[ 0 ~ 0 ~ 0 . 6 0 ~ - 0 . 0 9 \\right] ^ { T }$ , meaning that the vehicle is initially away from the reference trajectory, which enforces the need for a control action. Figures 3 and 4 show the lateral components of position and velocity tracking errors along with yaw and yaw rate errors, averaged among all experiments. Fig. 5 depicts the reference steering angle required to perform the maneuver, as well as the actual vehicle steering angle. Fig. 6 presents the resulting global trajectory when the vehicle performs the double-lane change with the gain-scheduled RLQR. ",
+        "bbox": [
+            524,
+            706,
+            939,
+            847
+        ],
+        "page_idx": 3
+    },
+    {
+        "type": "text",
+        "text": "In addition, a standard linear quadratic regulator (LQR) was employed for the sake of comparison. The design was carried out based on nominal parameter matrices and the weighting matrices were the same as the ones adopted for the robust case, namely $Q _ { i } = I _ { 4 }$ and $R _ { i } = 5 \\cdot 1 0 ^ { 7 }$ . The resulting standard LQR state feedback gain was then ",
+        "bbox": [
+            524,
+            866,
+            937,
+            936
+        ],
+        "page_idx": 3
+    },
+    {
+        "type": "discarded",
+        "text": "Authorized licensed use limited to: TONGJI UNIVERSITY. Downloaded on April 21,2026 at 01:04:59 UTC from IEEE Xplore. Restrictions apply. ",
+        "bbox": [
+            126,
+            965,
+            868,
+            977
+        ],
+        "page_idx": 3
+    },
+    {
+        "type": "image",
+        "img_path": "images/06baea4d5af7775a5af04017133385bb9aa4f2073707128f5a53883153d43dc1.jpg",
+        "image_caption": [
+            "Fig. 3. Lateral position and velocity errors. "
+        ],
+        "image_footnote": [],
+        "bbox": [
+            94,
+            123,
+            499,
+            346
+        ],
+        "page_idx": 4
+    },
+    {
+        "type": "image",
+        "img_path": "images/20f1b14a10baf8e38cc0a70fa4fd1d0694a50f8148578f0a8be9b812331a62db.jpg",
+        "image_caption": [
+            "Fig. 4. Yaw angle and yaw rate errors. "
+        ],
+        "image_footnote": [],
+        "bbox": [
+            92,
+            385,
+            499,
+            607
+        ],
+        "page_idx": 4
+    },
+    {
+        "type": "image",
+        "img_path": "images/8dda5445f4e3df9a72928e3076777c9500f2d4facaaf9bcd997f52859ca7a716.jpg",
+        "image_caption": [
+            "Fig. 5. Steering angle. "
+        ],
+        "image_footnote": [],
+        "bbox": [
+            531,
+            123,
+            932,
+            275
+        ],
+        "page_idx": 4
+    },
+    {
+        "type": "image",
+        "img_path": "images/404f11fdf09fc9c055ab65f7d6a24b9c8f3c2bd8eba237e34c9eb768a25b8664.jpg",
+        "image_caption": [
+            "Fig. 6. Double-lane change maneuver with the gain-scheduled RLQR. "
+        ],
+        "image_footnote": [],
+        "bbox": [
+            529,
+            317,
+            934,
+            426
+        ],
+        "page_idx": 4
+    },
+    {
+        "type": "text",
+        "text": "",
+        "bbox": [
+            90,
+            657,
+            453,
+            670
+        ],
+        "page_idx": 4
+    },
+    {
+        "type": "equation",
+        "img_path": "images/6964617ac84974c3eeb208177e565e17c163e9f55d9b658741045c309e5ca513.jpg",
+        "text": "$$\nK _ { \\mathrm { s t d } } = \\left[ 0 . 2 4 9 2 \\quad - 0 . 1 2 7 2 \\quad 7 . 0 6 7 2 \\quad 2 . 9 9 0 2 \\right] .\n$$",
+        "text_format": "latex",
+        "bbox": [
+            131,
+            676,
+            455,
+            694
+        ],
+        "page_idx": 4
+    },
+    {
+        "type": "text",
+        "text": "However, the standard LQR was not able to stabilize the system and the vehicle drifted away from the reference after a few seconds. Fig. 7 shows the maximum spectral radius $r _ { \\sigma } ( \\mathcal { A } _ { i } )$ of the closed-loop system at each experiment, where $\\mathcal { A } _ { i } = ( F _ { i } + \\delta F _ { i } ) + ( G _ { i } + \\delta G _ { i } ) K _ { \\mathrm { s t d } }$ (the spectral radius is the greatest absolute value among the eigenvalues of the closedloop system matrix). Note that there is always at least one unstable eigenvalue $( r _ { \\sigma } ( \\mathcal { A } _ { i } ) > 1 )$ in each experiment with the standard LQR, while the maximum absolute value among the eigenvalues achieved with the converged gain-scheduled RLQR gains was 0.9968. ",
+        "bbox": [
+            89,
+            699,
+            502,
+            854
+        ],
+        "page_idx": 4
+    },
+    {
+        "type": "image",
+        "img_path": "images/675257787898f06b45a6a44c2461b329aa775f1a4b03b2cb2784a093c46d0edc.jpg",
+        "image_caption": [
+            "Fig. 7. Spectral radii of the closed-loop system with the standard LQR for 1000 experiments with $\\alpha _ { i , j }$ chosen randomly. "
+        ],
+        "image_footnote": [],
+        "bbox": [
+            531,
+            467,
+            932,
+            630
+        ],
+        "page_idx": 4
+    },
+    {
+        "type": "text",
+        "text": "V. CONCLUSIONS ",
+        "text_level": 1,
+        "bbox": [
+            220,
+            862,
+            371,
+            875
+        ],
+        "page_idx": 4
+    },
+    {
+        "type": "text",
+        "text": "This paper adressed the lateral control problem for an autonomous ground vehicle model subject to polytopic uncertainties. The presented approach benefits from the recursiveness of the RLQR and defines a control gain for each vertex of the polytope. Then, a gain-scheduling control strategy based on Lyapunov functions selects the most adequate gain at each iteration. To validate the effectiveness of the presented procedure, the regulator was applied to a vehicle performing a double lane-change maneuver while undergoing different road and load conditions. Results showed that the gain-scheduled RLQR was able to stabilize the system even in the presence of uncertainties, whereas the standard LQR failed to do so. This highlights the importance of taking such uncertainties into consideration when performing vehicle lateral control. Future works intend to concentrate on the mathematical proofs of convergence and closed-loop stability of the proposed method. ",
+        "bbox": [
+            89,
+            879,
+            502,
+            935
+        ],
+        "page_idx": 4
+    },
+    {
+        "type": "text",
+        "text": "",
+        "bbox": [
+            524,
+            695,
+            937,
+            878
+        ],
+        "page_idx": 4
+    },
+    {
+        "type": "text",
+        "text": "REFERENCES ",
+        "text_level": 1,
+        "bbox": [
+            684,
+            892,
+            778,
+            904
+        ],
+        "page_idx": 4
+    },
+    {
+        "type": "text",
+        "text": "[1] D. J. Fagnant and K. Kockelman, “Preparing a nation for autonomous vehicles: opportunities, barriers and policy recommendations,” Trans-",
+        "bbox": [
+            529,
+            914,
+            937,
+            935
+        ],
+        "page_idx": 4
+    },
+    {
+        "type": "discarded",
+        "text": "Authorized licensed use limited to: TONGJI UNIVERSITY. Downloaded on April 21,2026 at 01:04:59 UTC from IEEE Xplore. Restrictions apply. ",
+        "bbox": [
+            121,
+            965,
+            872,
+            977
+        ],
+        "page_idx": 4
+    },
+    {
+        "type": "text",
+        "text": "portation Research Part A: Policy and Practice, vol. 77, pp. 167 – 181, 2015.   \n[2] C. Massera Filho, M. H. Terra, and D. F. Wolf, “Safe optimization of highway traffic with robust model predictive control-based cooperative adaptive cruise control,” IEEE Transactions on Intelligent Transportation Systems, vol. 18, no. 11, pp. 3193–3203, 2017.   \n[3] K. A. Q. Caldas and V. Grassi, “Eco-cruise NMPC control for autonomous vehicles,” in 2019 19th International Conference on Advanced Robotics (ICAR), 2019, pp. 356–361.   \n[4] X. Ji, X. He, C. Lv, Y. Liu, and J. Wu, “Adaptive-neural-networkbased robust lateral motion control for autonomous vehicle at driving limits,” Control Engineering Practice, vol. 76, pp. 41 – 53, 2018.   \n[5] J. Ni, J. Hu, and C. Xiang, “Robust path following control at driving/handling limits of an autonomous electric racecar,” IEEE Transactions on Vehicular Technology, vol. 68, no. 6, pp. 5518–5526, 2019.   \n[6] J. Yu, X. Guo, X. Pei, Z. Chen, M. Zhu, and B. Gong, “Robust model predictive control for path tracking of autonomous vehicle,” in WCX SAE World Congress Experience. SAE International, apr 2019.   \n[7] H. Xue, Z. Zhang, M. Wu, and P. Chen, “Fuzzy controller for autonomous vehicle based on rough sets,” IEEE Access, vol. 7, pp. 147 350–147 361, 2019.   \n[8] F. M. Barbosa, L. B. Marcos, M. M. da Silva, M. H. Terra, and V. Grassi, “Robust path-following control for articulated heavy-duty vehicles,” Control Engineering Practice, vol. 85, pp. 246 – 256, 2019.   \n[9] M. Mondek and M. Hromcˇ´ık, “Linear analysis of lateral vehicle dynamics,” in 2017 21st International Conference on Process Control (PC), 2017, pp. 240–246.   \n[10] B. Paden, M. Cˇ ap, S. Z. Yong, D. Yershov, and E. Frazzoli, “A ´ survey of motion planning and control techniques for self-driving urban vehicles,” IEEE Transactions on Intelligent Vehicles, vol. 1, no. 1, pp. 33–55, 2016.   \n[11] P. Falcone, F. Borrelli, J. Asgari, H. E. Tseng, and D. Hrovat, “Predictive active steering control for autonomous vehicle systems,” IEEE Transactions on Control Systems Technology, vol. 15, no. 3, pp. 566–580, 2007.   \n[12] J. Zhang, W. Sun, and Z. Feng, “Vehicle yaw stability control via $\\mathcal { H } _ { \\infty }$ gain scheduling,” Mechanical Systems and Signal Processing, vol. 106, pp. 62 – 75, 2018.   \n[13] A.-T. Nguyen, P. Chevrel, and F. Claveau, “Gain-scheduled static output feedback control for saturated LPV systems with bounded parameter variations,” Automatica, vol. 89, pp. 420 – 424, 2018.   \n[14] G. S. Deaecto, J. C. Geromel, and J. Daafouz, “Dynamic output feedback $\\mathcal { H } _ { \\infty }$ control of switched linear systems,” Automatica, vol. 47, no. 8, pp. 1713 – 1720, 2011.   \n[15] G. S. Deaecto and J. C. Geromel, $\\mathrm { \\Omega } ^ { \\ast \\mathrm { \\omega } } \\mathcal { H } _ { \\infty }$ state feedback switched control for discrete time-varying polytopic systems,” International Journal of Control, vol. 86, no. 4, pp. 591–598, 2013.   \n[16] M. H. Terra, J. P. Cerri, and J. Y. Ishihara, “Optimal robust linear quadratic regulator for systems subject to uncertainties,” IEEE Trans. Autom. Control, vol. 59, no. 9, pp. 2586–2591, Sept. 2014.   \n[17] J. C. Geromel and P. Colaneri, “Stability and stabilization of discrete time switched systems,” International Journal of Control, vol. 79, no. 7, pp. 719–728, 2006.   \n[18] J. Bosche and A. El Hajjaji, “An output feedback controller design for lateral vehicle dynamic,” IFAC Proceedings Volumes, vol. 41, no. 2, pp. 5670 – 5675, 2008, 17th IFAC World Congress.   \n[19] R. Rajamani, Vehicle Dynamics and Control, 2nd ed., ser. Mechanical Engineering Series. Springer US, 2012.   \n[20] C. Massera Filho and D. F. Wolf, “Dynamic inversion-based control for front wheel drive autonomous ground vehicles near the limits of handling,” in 17th International IEEE Conference on Intelligent Transportation Systems (ITSC), 2014, pp. 2138–2143.   \n[21] C. M. S. Mokhtar S. Bazaraa, Hanif D. Sherali, Nonlinear Programming: Theory and Algorithms, 3rd ed. Wiley-Interscience, 2006.   \n[22] I. R. Petersen and C. V. Hollot, “A Riccati equation approach to the stabilization of uncertain linear systems,” Automatica, vol. 22, no. 4, pp. 397 – 411, 1986.   \n[23] H. R. Daiha and G. S. Deaecto, $\\mathbf { \\ddot { \\tau } } ^ { 2 } \\mathbf { \\dot { \\tau } } \\mathcal { H } _ { 2 }$ static output feedback switching function design based on a time-varying Lyapunov function approach,” International Journal of Control, vol. 0, no. 0, pp. 1–8, 2019.   \n[24] J. Li and J. Zhao, $\\^ { 6 4 } \\mathcal { H } _ { \\infty }$ output tracking control for discrete-time switched systems based on switching method,” Circuits, Systems, and Signal Processing, vol. 32, pp. 2487 – 2502, 2013. ",
+        "bbox": [
+            94,
+            129,
+            502,
+            525
+        ],
+        "page_idx": 5
+    },
+    {
+        "type": "text",
+        "text": "",
+        "bbox": [
+            524,
+            129,
+            939,
+            524
+        ],
+        "page_idx": 5
+    },
+    {
+        "type": "discarded",
+        "text": "Authorized licensed use limited to: TONGJI UNIVERSITY. Downloaded on April 21,2026 at 01:04:59 UTC from IEEE Xplore. Restrictions apply. ",
+        "bbox": [
+            126,
+            965,
+            870,
+            977
+        ],
+        "page_idx": 5
+    }
+]

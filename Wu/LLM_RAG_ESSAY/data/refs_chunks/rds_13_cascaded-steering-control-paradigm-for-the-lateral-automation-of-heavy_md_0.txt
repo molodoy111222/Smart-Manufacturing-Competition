@@ -1,0 +1,4 @@
+## Read Coverage
+
+- mode: chunked_body
+- sections_seen: NOMENCLATURE, Introduction, Method, III. CASCADE STEERING CONTROL SYSTEM DESIGN, A. Inner Loop Controller, B. Outer Loop Controller, IV. HIL IMPLEMENTATION, A. HIL Test for the Inner Loop Controller, B. HIL Test for the Outer Loop Controller, Conclusion

@@ -1,0 +1,4 @@
+## Read Coverage
+
+- mode: chunked_body
+- sections_seen: Introduction, II.SYSTEM OVERVIEW, Method, B. Trajectory Tracking Controllers, IV.CLUSTERIZATION BASED GAIN-SCHEDULING, A. Gain scheduling using DBSCAN, B. Gain scheduling with Mobile Window Clustering, C. Gain scheduling using GMM, Experiments, Conclusion

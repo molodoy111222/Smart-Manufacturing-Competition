@@ -1,0 +1,3 @@
+## Key Contributions
+
+- ## Title and Abstract Paper title: Virtual Generation Alliance Automatic Generation Control Based on Deep Reinforcement Learning  JIAWEN LI AND TAO YU  College of Electric Power, South China University of Technology, Guangzhou 510640, China  Corresponding author: Tao Yu (taoyul@scut.edu.cn)  This work was supported in part by the National Natural Science Foundation of China under Grant 51777078.  ABSTRACT This article proposes a distributed hierarchical automatic generation control (AGC) framework with multiple regulation units in the performance-based frequency regulation market, named virtual generation alliance automatic generation control (VGA-AGC), aiming to achieve the coordination of

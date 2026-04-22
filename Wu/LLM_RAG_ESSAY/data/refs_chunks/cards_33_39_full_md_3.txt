@@ -1,5 +1,0 @@
-## Data / Experimental Setup
-- Datasets: Vibration signals from 6205 rolling bearings on the ABLT-1A platform, with 5 fault modes (normal, inner ring fault, outer ring fault, ball fault, inner and outer ring compound fault) at 3 speeds (1200, 1500, 2000 rpm). Each sample length is 2400, totaling 24,000 samples.
-- Implementation: MSDAN uses 1-D convolutions, 4 branch extractors, softmax classifier; hyperparameters include β=1.0, λ=0.05, Gaussian noise std σ=0.01; training with batch size n_b.
-- Comparison methods: CNN (baseline without adaptation), DAN (uses MK-MMD), DANN (domain adversarial training), JAN (joint distribution adaptation).
-- Quantitative results: MSDAN achieves the highest cross-domain accuracy compared to other methods across three transfer scenarios (A: 1200→1500 rpm, B: 1500→2000 rpm, C: 1200→2000 rpm), with accuracy slightly lower in scenario C due to greater domain shift.

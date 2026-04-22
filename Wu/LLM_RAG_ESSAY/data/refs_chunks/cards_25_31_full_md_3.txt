@@ -1,5 +1,0 @@
-## Useful Ideas For Our Project
-- **Few-Shot Learning with Prototype Networks**: Highly relevant. Provides a concrete framework for fault diagnosis when labeled fault data is extremely limited, which is common in power and mechanical systems.
-- **SMOTE-TomekLink for Data Augmentation**: Partially relevant. This specific oversampling/undersampling technique could be adapted for generating synthetic fault samples in imbalanced datasets, though its effectiveness for time-series sensor data may need validation.
-- **1D CNN for Signal Feature Extraction**: Highly relevant. A 1D CNN is well-suited for raw sensor or vibration signal data from industrial equipment, avoiding manual feature engineering.
-- **Meta-Learning Task Formulation**: Relevant. Structuring the problem with episodic tasks (support/query sets) is a standard but useful approach for evaluating and developing cross-domain or few-shot diagnostic models.

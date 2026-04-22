@@ -1,3 +1,0 @@
-## Useful Ideas For Our Project
-- **SMOTE_FSL for data generation in small-sample fault diagnosis**: The core idea of generating synthetic samples via statistical inversion for few-shot learning is **partially relevant**. Our project involves fault data generation for industrial/power systems where fault samples can be scarce. This method could be adapted for sensor-based time-series fault data, though our domain differs from healthcare.
-- **Benchmarking against DL-based FSL**: The comparative framework (ML-based FSL vs. autoencoders/GANs) is **relevant**. It provides a template for evaluating our own few-shot or data generation methods against deep learning baselines in a cross-domain fault diagnosis context.

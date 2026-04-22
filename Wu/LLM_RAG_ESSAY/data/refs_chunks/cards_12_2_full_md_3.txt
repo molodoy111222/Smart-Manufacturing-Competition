@@ -1,4 +1,0 @@
-## Key Contributions
-1. Provides a structured survey of few-shot learning techniques specifically for the challenge of compound fault diagnosis in industrial processes.
-2. Highlights the distinct difficulty of industrial process faults (weak correlation between seen/unseen faults) compared to mechanical equipment faults (linear combinations of single faults).
-3. Identifies and discusses three key future research directions: intelligent decoupling models, diagnosis under variable working conditions, and combining ensemble learning with zero-shot learning.

@@ -1,2 +1,0 @@
-## Method
-The study benchmarks current and vibration sensor modalities individually and fused. A 1D CNN is used as a baseline without target training. For few-shot domain adaptation, a contrastive learning-based framework (specifically SCFSL, a technique for high-frequency time series) is adopted and compared against traditional fine-tuning. The method evaluates performance in cross-domain scenarios with variable machine operating conditions.

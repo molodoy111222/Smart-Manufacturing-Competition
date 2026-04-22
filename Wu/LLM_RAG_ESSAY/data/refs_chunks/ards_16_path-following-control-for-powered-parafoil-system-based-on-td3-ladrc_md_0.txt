@@ -1,0 +1,4 @@
+## Read Coverage
+
+- mode: chunked_body
+- sections_seen: Introduction, 2 Expressions for 8-DOF powered parafoil, 3 Controller design for path following, 3.1 Lateral path following controller, 3.1.1 Lateral guidance law, 3.1.2 Lateral controller design, 3.2 Height controller, 4 TD3-based controller parameter optimization, Method, Experiments, Conclusion

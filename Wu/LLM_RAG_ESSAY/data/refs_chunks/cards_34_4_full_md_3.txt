@@ -1,4 +1,0 @@
-## Key Contributions
-- Integrates meta-learning principles with transfer learning for few-shot fault diagnosis.
-- Incorporates a channel attention module to enhance feature representation.
-- Employs MMD-based domain adaptation to align features between source and target domains under variable conditions.

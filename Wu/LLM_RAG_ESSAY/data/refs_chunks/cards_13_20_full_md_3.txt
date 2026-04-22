@@ -1,4 +1,0 @@
-## Useful Ideas For Our Project
-- **Overlapping segmentation for data augmentation**: Highly relevant. A simple, effective technique to artificially increase sample size from limited sensor data, applicable across power and mechanical systems.
-- **Transfer learning from simulation to real data**: Highly relevant. Directly addresses our "cross-domain" and "fault data generation" interests by providing a framework to leverage abundant simulated fault data when real fault data is scarce.
-- **Empirical formula for initial DNN structure**: Partially relevant. Offers a starting point for network design in new applications, but its subjectivity and origin from BP networks may limit optimal performance.

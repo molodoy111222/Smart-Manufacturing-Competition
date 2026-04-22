@@ -1,2 +1,0 @@
-## Limitations
-The paper focuses on unsupervised domain adaptation where the target domain has no labels. It may not address scenarios with very few target labels (few-shot) or extreme domain shifts. The evaluation is on simulated bearing data under controlled speed variations; performance on real-world, noisier industrial data or across different machine types (cross-machine transfer) is not validated.

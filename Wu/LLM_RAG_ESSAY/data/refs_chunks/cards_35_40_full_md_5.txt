@@ -1,2 +1,0 @@
-## Limitations
-Transfer performance is limited when using data from only a single source working condition, providing limited supplementary information. Performance is poorest when the source condition (e.g., C) is very similar to the target (D), as this yields a smaller overall increase in informative data during transfer.

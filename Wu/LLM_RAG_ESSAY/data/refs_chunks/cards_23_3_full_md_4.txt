@@ -1,2 +1,0 @@
-## Data / Experimental Setup
-Dataset: Real-world dataset from an integrated transmission device containing vibration and temperature signals from multiple sensors. Includes bearing and gear faults. Sample Count: 1000 total samples (800 normal, 200 faulty). Split: 70% training, 15% validation, 15% test. Cross-validation used. Baselines/Models Tested: CNN, LSTM, Autoencoder. Most Important Reported Quantitative Results: CNN accuracy: 95.2%. LSTM accuracy: 96.3% – highest single model. Autoencoder accuracy: 93.8%. Model fusion (voting) accuracy: 97.2%.

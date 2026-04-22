@@ -1,4 +1,0 @@
-## Read Coverage
-- mode: chunked_body
-- sections_seen: Abstract, Introduction, A. Problem Definition of UDA, B. Details of the Proposed MACSAN, C. Learning Strategy, Experiments, Conclusion
-- evidence_quality: Moderate. Contains method details, experimental setup, and quantitative results from the Experiments section, but lacks full methodological exposition and some context.

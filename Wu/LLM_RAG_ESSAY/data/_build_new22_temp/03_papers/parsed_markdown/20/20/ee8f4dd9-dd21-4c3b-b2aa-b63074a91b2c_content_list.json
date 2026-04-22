@@ -1,0 +1,3756 @@
+[
+    {
+        "type": "text",
+        "text": "Cascaded Steering Control Paradigm for the Lateral Automation of Heavy Commercial Vehicles ",
+        "text_level": 1,
+        "bbox": [
+            81,
+            71,
+            916,
+            138
+        ],
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "Tao $\\mathrm { { X u } } ^ { \\mathbb { P } }$ , Yulong $\\operatorname { L i u } ^ { \\mathbb { \\oplus } }$ , Xuanhao $\\mathrm { C a o } ^ { \\mathbb { P } }$ , and Xuewu Ji ",
+        "bbox": [
+            289,
+            152,
+            707,
+            170
+        ],
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "Abstract— The nonlinearity and complexity of the lateral dynamics of heavy commercial vehicles (HCVs) and their steering subsystems usually pose considerable challenges in realizing automatic lateral control for HCVs. In this article, a novel cascade control paradigm is presented for the automatic lateral guidance control of HCVs, which is equipped with an electrohydraulic coupling power steering (EHCPS) system. The objective is to propose a control framework for the satisfactory trajectory tracking performance of HCVs. This control framework consists of an outer vehicle chassis dynamics controller and an inner steering controller, which are implemented to mitigate the issues associated with the trajectory tracking process due to the intrinsic parameter-varying nonlinearity of the vehicle lateral dynamics model and the steering tracking process caused by the complex mapping relationship between the steering wheel angle input and front wheel angle output, respectively. Using the linear parameter-varying (LPV) technique as a general framework, an outer loop controller is designed to produce the desired front wheel angle, which features a gain scheduling mechanism to cope with the time-varying longitudinal velocity. Based on the analysis of the simplified physical model of the EHCPS system, a feedforward set-point scheduling inner loop controller with sliding-mode observer (SMO) is proposed to ensure good tracking performance of the front wheel angle for the steering subsystem. Through experimentation, conducted on the hardware-in-theloop (HIL) test platform for HCV automatic lateral control, the feasibility and effectiveness of the proposed cascade steering control paradigm are demonstrated. ",
+        "bbox": [
+            78,
+            212,
+            490,
+            561
+        ],
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "Index Terms— Automated heavy commercial vehicle (HCV), hardware-in-the-loop (HIL) implementation, lateral control, steering actuator control. ",
+        "bbox": [
+            76,
+            569,
+            488,
+            607
+        ],
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "NOMENCLATURE ",
+        "text_level": 1,
+        "bbox": [
+            223,
+            619,
+            343,
+            631
+        ],
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "Notation Definition   \nA p Side area of the piston.   \n$b _ { s }$ Suspension damping.   \n$C _ { f }$ and $C _ { r }$ Cornering stiffness of the front and rear axle. $e _ { y }$ Lateral error with respect to the reference trajectory. ",
+        "bbox": [
+            78,
+            632,
+            467,
+            722
+        ],
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "Manuscript received June 26, 2021; revised September 6, 2021 and November 6, 2021; accepted December 1, 2021. Date of publication December 8, 2021; date of current version April 20, 2022. This work was supported in part by the National Natural Science Foundation of China under Grant 51975311 and in part by the Key Laboratory of Transportation Industry of Automotive Transportation Safety Enhancement Technology, Chang’an University, under Grant 300102220501. (Corresponding authors: Yulong Liu; Xuewu Ji.) ",
+        "bbox": [
+            78,
+            736,
+            488,
+            825
+        ],
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "Tao Xu, Yulong Liu, and Xuewu Ji are with the State Key Laboratory of Automotive Safety and Energy, Tsinghua University, Beijing 100084, China (e-mail: ustb_xt $@$ 163.com; liuyl16 $@$ mails.tsinghua.edu.cn; jixw $@$ mail.tsinghua.edu.cn). Xuanhao Cao is with the Department of Control Science and Engineering, Jilin University, Changchun 130022, China (e-mail: caoxh $1 9 @$ mails.jlu.edu.cn). ",
+        "bbox": [
+            76,
+            827,
+            490,
+            916
+        ],
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "$e _ { y L }$ Lateral offset from the centerline of lookahead point.   \n$e _ { \\psi }$ Yaw angle error with respect to the reference trajectory.   \n$F _ { y f }$ Front lateral tire force.   \n$F _ { y r }$ Rear lateral tire force.   \n$f _ { v r }$ Equivalent damping coefficient between the screw and sector gear.   \n$f _ { f r }$ Nonlinear friction existing in the power steering unit.   \n$f _ { v s }$ and $f _ { s f }$ Damping coefficient and column friction of steering actuator assembly.   \n$I _ { x x }$ Moments of the inertia of roll.   \n$I _ { x z }$ Moments of the inertia of yaw-roll.   \n$I _ { z z }$ Moments of the inertia of yaw.   \n$i _ { g s }$ Drive ratio of the wheel train system.   \n$i _ { s g }$ Reduction ratio between the screw and sector gear.   \n$J _ { r }$ Equivalent inertia between the screw and sector gear.   \n$J _ { s }$ Equivalent inertia of steering actuator assembly.   \n$k _ { s }$ Stiffness of suspension.   \n$k _ { t }$ Stiffness of TB2.   \n$k _ { u s }$ Stiffness of unsprung mass.   \n$L _ { c }$ Length of the cylinder.   \n$L _ { p }$ Lookahead distance of the vision system.   \n$m$ Vehicle mass.   \n$m _ { s }$ Mass of the sprung.   \n$m _ { u }$ Mass of the unsprung mass.   \n$P _ { L }$ and $P _ { R }$ Pressures in the left and right chambers of the hydraulic system.   \n$Q _ { l e }$ Leakage flow through the piston–cylinder interface.   \nRsg Radius of the sector gear.   \n$T _ { p }$ Steering resistance moment.   \nCAN Controller area network.   \nDLC Double lane change.   \nEHCPS Electrohydraulic coupling power steering.   \nHIL Hardware-in-the-loop.   \nHPS Hydraulic power steering.   \nHCVs Heavy commercial vehicles.   \nIAE Integral of the absolute-value of error.   \n$T _ { s a }$ Tire self-aligning moment.   \n$u _ { v }$ Front wheel angle.   \n$\\upsilon _ { y }$ Vehicle lateral velocity.   \n$\\upsilon _ { x }$ Vehicle longitudinal speed. Wε Road disturbance model.   \n$W _ { u }$ Steering control input.   \nWeyL Performance weights on the lateral error.   \nWeyL Performance weights on the lateral error.   \nWeψ Performance weights on the yaw angle error.   \n$a _ { y }$ Vehicle lateral acceleration.   \n$\\beta _ { B }$ Bulk modulus.   \n$\\delta _ { f } ^ { d }$ Desired front wheel angle.   \n$\\delta _ { f } ^ { r }$ Real front wheel angle.   \n$\\delta _ { f }$ Front wheel angle.   \n$\\theta _ { s } ^ { d }$ Desired steering wheel angle.   \n$\\theta _ { g }$ Sector gear angle.   \n$\\theta _ { s }$ Real steering wheel angle.   \n$\\varepsilon _ { d }$ Angular velocity of road coordinate system.   \n$\\rho _ { r }$ Road curvature.   \n$\\rho _ { 1 } , . . . , . \\nonumber$ Gains of SMO.   \n$\\tau _ { s }$ Motor torque input.   \n$\\tau _ { t }$ Coupled torsion torque generated by TB2.   \n$\\tau _ { p }$ Reaction torque applied to the sector gear.   \n$\\phi$ Vehicle roll angle.   \n$\\phi _ { . } u$ Unsprung mass roll angle.   \n$\\psi$ Vehicle yaw rate.Vehicle roll rate.   \n$\\dot { \\phi }$ ωχ External disturbance.   \n$\\Delta P$ Different pressure of the cylinder chamber.   \n˜. State estimation error.   \nState estimation value.   \nITAE Integral of the time-multiplied absolute-valu of error.   \nLPV Linear parameter-varying.   \nLTI Linear time-invariant.   \nLMI Linear matrix inequality.   \nMPC Model predictive control.   \nSMO Sliding-mode observer.   \nTB2 Torsion bar 2. ",
+        "bbox": [
+            508,
+            199,
+            905,
+            924
+        ],
+        "page_idx": 0
+    },
+    {
+        "type": "discarded",
+        "text": "IEEE TRANSACTIONS ON TRANSPORTATION ELECTRIFICATION, VOL. 8, NO. 2, JUNE 2022 ",
+        "bbox": [
+            436,
+            36,
+            919,
+            46
+        ],
+        "page_idx": 0
+    },
+    {
+        "type": "discarded",
+        "text": "2346 ",
+        "bbox": [
+            78,
+            36,
+            102,
+            46
+        ],
+        "page_idx": 0
+    },
+    {
+        "type": "discarded",
+        "text": "Authorized licensed use limited to: TONGJI UNIVERSITY. Downloaded on April 21,2026 at 01:01:20 UTC from IEEE Xplore. Restrictions apply. ",
+        "bbox": [
+            130,
+            962,
+            862,
+            973
+        ],
+        "page_idx": 0
+    },
+    {
+        "type": "discarded",
+        "text": "2332-7782 $\\circledcirc$ 2021 IEEE. Personal use is permitted, but republication/redistribution requires IEEE permission. See https://www.ieee.org/publications/rights/index.html for more information. ",
+        "bbox": [
+            196,
+            924,
+            795,
+            946
+        ],
+        "page_idx": 0
+    },
+    {
+        "type": "discarded",
+        "text": "Digital Object Identifier 10.1109/TTE.2021.3134023 ",
+        "bbox": [
+            88,
+            905,
+            369,
+            916
+        ],
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "",
+        "bbox": [
+            78,
+            65,
+            472,
+            603
+        ],
+        "page_idx": 1
+    },
+    {
+        "type": "text",
+        "text": "I. INTRODUCTION ",
+        "text_level": 1,
+        "bbox": [
+            217,
+            613,
+            348,
+            627
+        ],
+        "page_idx": 1
+    },
+    {
+        "type": "text",
+        "text": "F OR the past three decades, significant research aboutautomated driving technology has been conducted by both academia and industry [1], [2]. In comparison to passenger cars, the advantages of automated driving, such as enhanced safety and reduced operational costs, are apparent for HCVs [3], [4]. Furthermore, HCVs generally run in nonpublic areas, which makes automated driving easier to operate and test [5]. Therefore, although research on the automated driving of HCVs commenced after that on passenger cars [6], it is believed that HCVs may become fully automated prior to passenger cars. A key aspect of a successfully automated HCV system is its advanced vehicle control technology, which includes longitudinal and lateral automatic controls. This article proposes an automatic lateral control design for HCV automated driving. ",
+        "bbox": [
+            78,
+            631,
+            490,
+            853
+        ],
+        "page_idx": 1
+    },
+    {
+        "type": "text",
+        "text": "The active application of the desired steering action is the premise for HCV lateral automation. Furthermore, for modern intelligent HCVs, a common solution for autonomous steering is to integrate an electromechanical actuator into their conventional HPS system to construct an EHCPS system [7], which is shown in Fig. 1. The dynamics of such a steering subsystem are nonlinear and complex; in addition, the lateral dynamics of the vehicle chassis are also nonlinear and complex [8]. Therefore, the design of a lateral controller for automated HCVs, equipped with an EHCPS subsystem, is important research in this field. ",
+        "bbox": [
+            78,
+            856,
+            490,
+            945
+        ],
+        "page_idx": 1
+    },
+    {
+        "type": "image",
+        "img_path": "images/8a5c9a41dc264fe37c845e8a377533f85f59ee4b2e80cca62ae2a3fe55bf42b2.jpg",
+        "image_caption": [
+            "Fig. 1. EHCPS system [9]. "
+        ],
+        "image_footnote": [],
+        "bbox": [
+            578,
+            70,
+            849,
+            241
+        ],
+        "page_idx": 1
+    },
+    {
+        "type": "text",
+        "text": "",
+        "bbox": [
+            508,
+            297,
+            919,
+            372
+        ],
+        "page_idx": 1
+    },
+    {
+        "type": "text",
+        "text": "Generally, the development of a vehicle automatic lateral control strategy aims to reach the best tradeoff between the following control objectives: trajectory tracking performance (how centered the vehicle is in the lane), robustness against vehicle parameters and the environment, steering actuator action (bandwidth issue), and ride comfort (smooth lateral motion) [10]–[15]. The challenges affecting HCV lateral automation mainly lie in these aspects: 1) inherent nonlinearities in the vehicle lateral dynamic model, such as vehicle longitudinal velocity (when it is considered as an independent state of the model); 2) uncertainties in vehicle model parameters and external disturbances, such as tires’ timevarying cornering stiffness and crosswind [16]; and 3) the nonlinearity and complexity of the dynamics of the active steering subsystem. ",
+        "bbox": [
+            508,
+            375,
+            919,
+            598
+        ],
+        "page_idx": 1
+    },
+    {
+        "type": "text",
+        "text": "Several studies have documented the different control techniques for addressing the abovementioned issues in the design of HCV lateral controllers. In recent years, some nonlinear control strategies capable of handling the nonlinearities of the vehicle lateral dynamic model have been proposed, such as adaptive robust control [17], sliding mode control [18], and nonlinear MPC [19], [20]. The multivariable backstepping technique [21], model reference adaptive control [22], adaptive control of thought-rational [23], and the fuzzy-PID control methods [24] are also developed for the lateral stability control of HCVs. By describing system uncertain dynamics (such as the nonlinear cornering stiffness characteristics of the tire model) as bounded by a known function, an HCV automatic steering controller based on the Lyapunov stability theory is proposed to regulate the path tracking error to zero [17]. In a previous study [20], a decentralized MPC control scheme was used to drive the tractor–trailer system along the desired trajectory, ensuring high control accuracy and robustness against neglected subsystem interactions and environmental disturbances. However, it is difficult to explicitly incorporate the steering smoothness and ride comfort criteria in the design of these nonlinear control strategies. Furthermore, typical nonlinear strategies usually take the form of state feedback, which hinders implementation if the required accuracy of all states cannot be guaranteed [25]. ",
+        "bbox": [
+            508,
+            602,
+            919,
+            945
+        ],
+        "page_idx": 1
+    },
+    {
+        "type": "discarded",
+        "text": "Authorized licensed use limited to: TONGJI UNIVERSITY. Downloaded on April 21,2026 at 01:01:20 UTC from IEEE Xplore. Restrictions apply. ",
+        "bbox": [
+            130,
+            962,
+            861,
+            974
+        ],
+        "page_idx": 1
+    },
+    {
+        "type": "discarded",
+        "text": "XU et al.: CASCADED STEERING CONTROL PARADIGM FOR THE LATERAL AUTOMATION OF HCVs ",
+        "bbox": [
+            76,
+            36,
+            611,
+            46
+        ],
+        "page_idx": 1
+    },
+    {
+        "type": "discarded",
+        "text": "2347 ",
+        "bbox": [
+            895,
+            36,
+            919,
+            45
+        ],
+        "page_idx": 1
+    },
+    {
+        "type": "text",
+        "text": "",
+        "bbox": [
+            78,
+            70,
+            488,
+            101
+        ],
+        "page_idx": 2
+    },
+    {
+        "type": "text",
+        "text": "To reach a tradeoff between the tracking performance, ride comfort, and the smoothness of the steering input in the frequency domain, various linear controllers have been proposed to realize the automatic steering control of HCVs [25]–[28]. Furthermore, to reach a tradeoff between the path tracking accuracy and steering control smoothness, both $H _ { \\infty }$ optimization-based linear controllers and linear gain scheduling controllers have been proposed in a previous study [26]. In a recent paper [27], based on the $\\mu$ -synthesis control theory, a linear robust $H _ { \\infty }$ output feedback control scheme is designed for a tractor–trailer vehicle’s lateral automation. The main advantage of using linear control strategies is that the lateral dynamics of HCVs are close to linear during normal highway operation [14]. However, these controllers are synthesized on the assumption that the vehicle velocity is fixed, irrespective of the fact that the vehicle lateral dynamics are strongly dependent on vehicle velocity [29], [30]. It is known that the position response of the vehicle to the steering input varies significantly with the longitudinal driving velocity of HCVs, which changes within a wide range [14]. The vehicle lateral dynamics are strongly dependent on the time-varying velocity no matter for the passenger cars or HCVs [30]–[32]. The studies for the vehicle with constant longitudinal driving velocity have a limited application perspective. ",
+        "bbox": [
+            78,
+            103,
+            490,
+            462
+        ],
+        "page_idx": 2
+    },
+    {
+        "type": "text",
+        "text": "The aforementioned literature review reveals that most research on HCV lateral automation has focused solely on the lateral dynamics’ control of the vehicle chassis. In other words, the behavior of steering subsystem dynamics has largely been neglected when designing vehicle lateral controllers. However, the steering subsystem is a critical component when implementing HCV lateral automation [33], [34]. Generally, the front wheel angle is regarded to be a direct factor affecting vehicle lateral dynamics. The actual control input, however, is the command signal to the steering actuator/motor of the steering subsystem, which is generated by the vehicle lateral controller. Therefore, the dynamic behavior of the steering subsystem must be accounted for, along with the lateral dynamics of the vehicle chassis, when designing an HCV lateral control system. ",
+        "bbox": [
+            78,
+            464,
+            490,
+            689
+        ],
+        "page_idx": 2
+    },
+    {
+        "type": "text",
+        "text": "To further understand the issues affecting HCV automatic lateral control illustrated above, a cascade steering control framework is discussed in this article. Three contributions are made as follows. ",
+        "bbox": [
+            78,
+            690,
+            490,
+            750
+        ],
+        "page_idx": 2
+    },
+    {
+        "type": "text",
+        "text": "1) The cascade steering control framework comprising an inner steering controller and an outer vehicle chassis dynamics controller is proposed to deal with the difficulty of the unified steering controller design for HCVs with EHCPS system due to its significant nonlinearity and complexity. ",
+        "bbox": [
+            78,
+            751,
+            490,
+            825
+        ],
+        "page_idx": 2
+    },
+    {
+        "type": "text",
+        "text": "2) In the outer vehicle chassis dynamics controller, the LPV control technique is developed to cope with the timevarying longitudinal velocity and minimizes the influences of the external disturbance on the vehicle lateral control and trajectory tracking the performance of HCVs. ",
+        "bbox": [
+            78,
+            827,
+            490,
+            901
+        ],
+        "page_idx": 2
+    },
+    {
+        "type": "text",
+        "text": "3) In the inner steering controller, the feedforward set-point scheduling control scheme with SMO is proposed to realize the good tracking performance of front wheel angle in the ",
+        "bbox": [
+            78,
+            902,
+            488,
+            945
+        ],
+        "page_idx": 2
+    },
+    {
+        "type": "image",
+        "img_path": "images/95519ad44a1674312fcd0410abb98025b7a207454f9c53ef1c4adefd40e9dd80.jpg",
+        "image_caption": [
+            "Fig. 2. 5-DoF HCV chassis dynamics model. "
+        ],
+        "image_footnote": [],
+        "bbox": [
+            535,
+            74,
+            892,
+            219
+        ],
+        "page_idx": 2
+    },
+    {
+        "type": "text",
+        "text": "EHCPS system for the further trajectory tracking performance improvements of HCVs. ",
+        "bbox": [
+            508,
+            258,
+            919,
+            287
+        ],
+        "page_idx": 2
+    },
+    {
+        "type": "text",
+        "text": "Finally, HIL implementation is carried out to validate the effectiveness of the cascade steering control paradigm for HCV lateral automation. ",
+        "bbox": [
+            508,
+            289,
+            919,
+            332
+        ],
+        "page_idx": 2
+    },
+    {
+        "type": "text",
+        "text": "The rest of this article is organized as follows. The HCV lateral dynamics model and the simplified physical model of the EHCPS system are established in Section II. In Section III, a cascade steering control framework consisting of an outer LPV control scheme and an inner feedforward set-point scheduling control scheme is presented. The HIL implementation results for the proposed control paradigm are given in Section IV. Finally, conclusions are drawn in Section V. ",
+        "bbox": [
+            508,
+            333,
+            919,
+            453
+        ],
+        "page_idx": 2
+    },
+    {
+        "type": "text",
+        "text": "II. VEHICLE LATERAL DYNAMICS AND STEERING SUBSYSTEM MODEL ",
+        "text_level": 1,
+        "bbox": [
+            537,
+            474,
+            888,
+            502
+        ],
+        "page_idx": 2
+    },
+    {
+        "type": "text",
+        "text": "In Section II-A1, a trajectory tracking control model for HCVs is presented as a preparation for the following outer loop LPV controller synthesis. Next, a simplified physical model of the steering subsystem is derived to analyze the control characteristics of the EHCPS system. ",
+        "bbox": [
+            508,
+            511,
+            919,
+            584
+        ],
+        "page_idx": 2
+    },
+    {
+        "type": "text",
+        "text": "A. HCV Trajectory Tracking Control Model ",
+        "text_level": 1,
+        "bbox": [
+            508,
+            608,
+            802,
+            623
+        ],
+        "page_idx": 2
+    },
+    {
+        "type": "text",
+        "text": "To facilitate the design of the outer loop controller, a fivedegree-of-freedom (5-DoF) HCV dynamics is modeled first. As shown in Fig. 2, by considering the longitudinal velocity as a nonnegative system parameter instead of a system state, and by assuming a small front wheel angle in this model, the LPV model of vehicle chassis dynamics considered in this article can be given as ",
+        "bbox": [
+            508,
+            628,
+            919,
+            733
+        ],
+        "page_idx": 2
+    },
+    {
+        "type": "equation",
+        "img_path": "images/be18ed72b6a5be58b54027391bb89922d03a1fcc7de8146f2f90137538fd2728.jpg",
+        "text": "$$\n\\begin{array} { c } { { \\displaystyle \\frac { d } { d t } x _ { \\upsilon } = \\big [ H ^ { - 1 } J \\big ] x _ { \\upsilon } + \\big [ H ^ { - 1 } F \\big ] u _ { \\upsilon } } } \\\\ { { y _ { \\upsilon } = \\left[ \\begin{array} { l l l l l } { { 0 } } & { { 1 } } & { { 0 } } & { { 0 } } & { { 0 } } \\\\ { { 0 } } & { { 0 } } & { { 0 } } & { { 1 } } & { { 0 } } \\end{array} \\right] x _ { \\upsilon } } } \\end{array}\n$$",
+        "text_format": "latex",
+        "bbox": [
+            602,
+            739,
+            825,
+            806
+        ],
+        "page_idx": 2
+    },
+    {
+        "type": "text",
+        "text": "where $x _ { v }$ and $y _ { v }$ are the system states and measurement outputs, respectively. As depicted in Fig. 2, the states of the vehicle chassis model are vehicle lateral velocity $( v _ { y } )$ , vehicle yaw rate $( \\dot { \\psi } )$ , body roll angle $( \\phi )$ , body roll rate $( \\dot { \\phi } )$ , unsprung mass roll angle $( \\phi _ { u } )$ , and the input to the system is front wheel angle $\\left( \\boldsymbol { u } _ { \\boldsymbol { v } } \\right)$ . The measurement outputs of this system are the vehicle yaw rate and body roll rate, as given in a previous study [35]. These measurement outputs can be obtained as part of the standard sensors, which are already used in vehicle dynamic control systems. Matrices $H \\in \\mathbb { R } ^ { 5 \\times 5 }$ and $J \\in \\mathbb { R } ^ { 5 \\times 5 }$ and vector $F \\in \\mathbb { R } ^ { 5 }$ are given as follows: ",
+        "bbox": [
+            508,
+            811,
+            919,
+            945
+        ],
+        "page_idx": 2
+    },
+    {
+        "type": "discarded",
+        "text": "IEEE TRANSACTIONS ON TRANSPORTATION ELECTRIFICATION, VOL. 8, NO. 2, JUNE 2022 ",
+        "bbox": [
+            436,
+            36,
+            919,
+            46
+        ],
+        "page_idx": 2
+    },
+    {
+        "type": "discarded",
+        "text": "Authorized licensed use limited to: TONGJI UNIVERSITY. Downloaded on April 21,2026 at 01:01:20 UTC from IEEE Xplore. Restrictions apply. ",
+        "bbox": [
+            130,
+            962,
+            861,
+            974
+        ],
+        "page_idx": 2
+    },
+    {
+        "type": "discarded",
+        "text": "2348 ",
+        "bbox": [
+            78,
+            36,
+            102,
+            45
+        ],
+        "page_idx": 2
+    },
+    {
+        "type": "image",
+        "img_path": "images/5707599b8615235453778a137f747924c39d119c9e915bf4ee72037749cf884d.jpg",
+        "image_caption": [
+            "Fig. 3. Lateral position and yaw angle error between the vehicle and the road. "
+        ],
+        "image_footnote": [],
+        "bbox": [
+            168,
+            69,
+            401,
+            228
+        ],
+        "page_idx": 3
+    },
+    {
+        "type": "text",
+        "text": "",
+        "bbox": [
+            76,
+            271,
+            490,
+            303
+        ],
+        "page_idx": 3
+    },
+    {
+        "type": "equation",
+        "img_path": "images/8c82ae28a06e7fba3e3ceed367c8422f20109b1bf14326ec4db52b782773c17c.jpg",
+        "text": "$$\n\\begin{array} { r l } &  H = [ \\begin{array} { c c c c c } { \\boldsymbol { \\mathfrak { a } } } & { \\boldsymbol { \\mathfrak { q } } } & { \\boldsymbol { \\mathfrak { q } } } & { \\boldsymbol { \\mathfrak { a } } , \\boldsymbol { \\hat { \\textbf { \\delta } } } } & { \\boldsymbol { \\mathfrak { q } } } \\\\ { \\boldsymbol { \\mathfrak { q } } } & { \\boldsymbol { \\mathfrak { q } } } & { \\boldsymbol { \\bar { q } } } & { - \\boldsymbol { \\mathfrak { p } } _ { L } } & { \\boldsymbol { \\mathfrak { q } } } \\\\ { \\boldsymbol { \\mathfrak { q } } } & { \\boldsymbol { \\hat { q } } } & { \\boldsymbol { \\mathfrak { q } } } & { \\boldsymbol { \\hat { q } } } & { \\boldsymbol { \\mathfrak { q } } } \\\\ { - \\boldsymbol { \\mathfrak { a } } \\boldsymbol { \\hat { \\textbf { \\delta } } } } & { - \\boldsymbol { \\mathfrak { a } } _ { L } \\cdot \\boldsymbol { \\mathfrak { a } } } & { \\boldsymbol { \\hat { q } } } & { \\boldsymbol { \\mathcal { I } } _ { L } \\cdot ( \\mathbf { 1 } - \\mathbf { a } _ { L } \\boldsymbol { \\hat { \\textbf { \\delta } } } \\boldsymbol { \\mathfrak { q } } , \\mathbf { \\hat { \\xi } } - \\boldsymbol { \\hat { b } } _ { L } ) } \\\\ { - \\boldsymbol { \\mathfrak { a } } _ { R } \\boldsymbol { \\hat { \\textbf { \\delta } } } } & { \\boldsymbol { \\hat { \\textbf { \\delta } } } } & { \\boldsymbol { \\mathfrak { q } } } & { \\boldsymbol { \\bar { \\textbf { \\delta } } } } & { - \\boldsymbol { \\hat { b } } _ { L } } \\\\ { \\boldsymbol { \\mathcal { I } } _ { R } } & { \\boldsymbol { \\hat { \\textbf { \\delta } } } } & { \\boldsymbol { \\hat { \\textbf { \\delta } } } } & { \\boldsymbol { \\mathfrak { \\textbf { \\delta } } } } & { \\boldsymbol { \\mathfrak { \\textbf { \\delta } } } } \\\\ { \\boldsymbol { \\mathcal { I } } _ { 0 } } & { \\boldsymbol { \\hat { \\textbf { \\delta } } } } & { \\boldsymbol { \\hat { \\textbf { \\delta } } } } & { \\boldsymbol { \\mathfrak { \\textbf { \\otimes } } } } & { \\boldsymbol { \\mathfrak { \\hat { q } } } } \\\\  [ \\begin{array} { c c c c c }  \\mathbf { \\hat { F } } _  \\end{array} \\end{array} \\end{array}\n$$",
+        "text_format": "latex",
+        "bbox": [
+            83,
+            309,
+            495,
+            588
+        ],
+        "page_idx": 3
+    },
+    {
+        "type": "text",
+        "text": "where the geometric parameters, such as $l _ { f } , l _ { r } , r , h$ , and $h _ { u }$ , associated with the HCV model are illustrated in Fig. 2. ",
+        "bbox": [
+            78,
+            599,
+            490,
+            627
+        ],
+        "page_idx": 3
+    },
+    {
+        "type": "text",
+        "text": "For trajectory tracking control, equations that can capture the evolution of trajectory tracking error due to the vehicle motion and changes in road trajectory should be derived. As shown in Fig. 3, the lateral offset from the centerline of lookahead point $e _ { \\mathrm { y L } }$ and the yaw angle error with respect to the road $e _ { \\psi }$ are considered in this article. The derivation of these two trajectory tracking control errors can be represented as ",
+        "bbox": [
+            78,
+            628,
+            490,
+            748
+        ],
+        "page_idx": 3
+    },
+    {
+        "type": "equation",
+        "img_path": "images/402f739f64d6dd91fd70842a38eeeae6eac997f737d4bb0179f73aaa2492e1d1.jpg",
+        "text": "$$\n\\begin{array} { r l } & { { \\dot { e } } _ { \\mathrm { y L } } = { \\dot { e } } _ { y } + L _ { p } \\big ( { \\dot { \\psi } } - { \\dot { \\varepsilon } } _ { d } \\big ) = \\upsilon _ { y } + \\upsilon _ { x } e _ { \\psi } + L _ { p } { \\dot { \\psi } } - L _ { p } { \\dot { \\varepsilon } } _ { d } } \\\\ & { { \\dot { e } } _ { \\psi } = { \\dot { \\psi } } - { \\dot { \\varepsilon } } _ { d } } \\end{array}\n$$",
+        "text_format": "latex",
+        "bbox": [
+            102,
+            757,
+            464,
+            799
+        ],
+        "page_idx": 3
+    },
+    {
+        "type": "text",
+        "text": "where $\\dot { \\varepsilon } _ { d } = \\upsilon _ { x } \\rho _ { r }$ is the angular velocity of the road coordinate system. In this study, the desired angular velocity of the road is treated as an external disturbance [25]. ",
+        "bbox": [
+            78,
+            810,
+            490,
+            853
+        ],
+        "page_idx": 3
+    },
+    {
+        "type": "text",
+        "text": "Combining trajectory tracking error dynamics [see (3)] with vehicle chassis dynamics [see (1)], the trajectory tracking control model of HCV can be obtained as ",
+        "bbox": [
+            78,
+            856,
+            490,
+            898
+        ],
+        "page_idx": 3
+    },
+    {
+        "type": "equation",
+        "img_path": "images/532596173652a397220ddc75b3acc0b1498ce97d366fca9d95ff9223f8ad9f51.jpg",
+        "text": "$$\n\\begin{array} { r } { \\dot { \\chi } = A _ { \\chi } \\chi + B _ { 1 \\chi } u _ { \\chi } + B _ { 2 \\chi } w _ { \\chi } } \\\\ { y _ { \\chi } = C _ { \\chi } \\chi } \\end{array}\n$$",
+        "text_format": "latex",
+        "bbox": [
+            179,
+            911,
+            387,
+            950
+        ],
+        "page_idx": 3
+    },
+    {
+        "type": "image",
+        "img_path": "images/402066e041bbb3f7c5ab11fc34105bb2948c913d46db6f9e04c4dd15311ffc27.jpg",
+        "image_caption": [
+            "Fig. 4. Schematic of the EHCPS system. "
+        ],
+        "image_footnote": [],
+        "bbox": [
+            583,
+            70,
+            843,
+            337
+        ],
+        "page_idx": 3
+    },
+    {
+        "type": "text",
+        "text": "where ",
+        "bbox": [
+            508,
+            393,
+            549,
+            406
+        ],
+        "page_idx": 3
+    },
+    {
+        "type": "equation",
+        "img_path": "images/a8132d6f3d80c303d0a54cbb8ea6361e4bd33e1e4b8020f2e1621c11e58bc50c.jpg",
+        "text": "$$\n\\begin{array} { r l } & { \\boldsymbol A _ { \\chi } = [ \\begin{array} { c c c } { \\boldsymbol H ^ { - 1 } { \\boldsymbol J } } & { 0 } & { 0 } \\\\ { \\sigma _ { 1 } } & { 0 } & { \\upsilon _ { x } } \\\\ { \\sigma _ { 2 } } & { 0 } & { 0 } \\end{array} ] , \\quad \\boldsymbol B _ { 1 \\chi } = [ \\begin{array} { c } { \\boldsymbol H ^ { - 1 } { \\boldsymbol F } } \\\\ { 0 } \\\\ { 0 } \\end{array} ] } \\\\ & { \\boldsymbol B _ { 2 \\chi } = [ \\begin{array} { c } { 0 _ { 5 \\times 1 } } \\\\ { - { \\boldsymbol L } _ { p } } \\\\ { - 1 } \\end{array} ] , \\quad \\boldsymbol C _ { \\chi } = [ \\begin{array} { c c c c c c c } { 0 } & { 1 } & { 0 } & { 0 } & { 0 } & { 0 } \\\\ { 0 } & { 0 } & { 0 } & { 1 } & { 0 } & { 0 } \\\\ { 0 } & { 0 } & { 0 } & { 0 } & { 0 } & { 1 } & { 0 } \\\\ { 0 } & { 0 } & { 0 } & { 0 } & { 0 } & { 0 } & { 1 } \\end{array} ] } \\\\ & { \\boldsymbol \\chi = [ \\begin{array} { c c c c c c } { \\boldsymbol x _ { \\upsilon } ^ { T } } & { e _ { \\mathrm { y L } } } & { e _ { \\boldsymbol \\psi } \\} ^ { T } , } & { \\boldsymbol y _ { \\chi } = [ \\begin{array} { c c c c c c } { \\boldsymbol y _ { \\upsilon } ^ { T } } & { e _ { \\mathrm { y L } } } & { e _ { \\boldsymbol y } } & { e _ { \\boldsymbol y } } & { \\boldsymbol J } \\\\ { 1 } & { \\boldsymbol L _ { p } } & { 0 } & { 0 } & { 0 } \\end{array} ] , \\quad \\sigma _ { 2 } = [ 0 } & { 1 } & { 0 } & { 0 } \\end{array} ] } \\end{array}\n$$",
+        "text_format": "latex",
+        "bbox": [
+            517,
+            410,
+            911,
+            568
+        ],
+        "page_idx": 3
+    },
+    {
+        "type": "text",
+        "text": "with control input $u _ { \\chi } = \\delta _ { f }$ and external disturbance $w _ { \\chi } = \\dot { \\varepsilon } _ { d }$ . Note that the matrix $A _ { \\chi }$ depends on velocity ${ \\boldsymbol { v } } _ { x }$ , making this control model an LPV. ",
+        "bbox": [
+            506,
+            573,
+            919,
+            617
+        ],
+        "page_idx": 3
+    },
+    {
+        "type": "text",
+        "text": "Remark 1: Considering the fact that longitudinal velocity significantly affects HCV lateral dynamics, the variations in longitudinal velocity should be considered when modeling vehicle chassis dynamics. One method to do this involves establishing a coupled longitudinal and lateral model by regarding the longitudinal velocity as a state. Another approach is to decouple the lateral and longitudinal dynamics by assuming longitudinal velocity as a parameter affecting the lateral dynamics. The latter approach is adopted in this study. ",
+        "bbox": [
+            508,
+            618,
+            919,
+            753
+        ],
+        "page_idx": 3
+    },
+    {
+        "type": "text",
+        "text": "B. Steering Subsystem Model ",
+        "text_level": 1,
+        "bbox": [
+            508,
+            776,
+            705,
+            790
+        ],
+        "page_idx": 3
+    },
+    {
+        "type": "text",
+        "text": "In this section, to analyze the structure and control characteristics of the steering subsystem, a physical model of the EHCPS system is established. Fig. 4 shows a schematic of the EHCPS system, which shows that the steering subsystem has two main components: the steering actuator assembly and the HPS unit. ",
+        "bbox": [
+            508,
+            796,
+            919,
+            886
+        ],
+        "page_idx": 3
+    },
+    {
+        "type": "text",
+        "text": "Remark 2: The EHCPS steering subsystem should support two driving modes, namely, human driving and automated driving. In the human driving mode, to detect the hand torque on the steering wheel applied by a human driver, a torsion bar (denoted as torsion bar 1 in Fig. 4) is required to connect the steering column and reduction gear, which makes the steering column and reduction gear become two independent rigid bodies, as shown in Fig. 4. However, in the automated driving mode considered in this article, the steering column and reduction gear can be combined into one rigid body. ",
+        "bbox": [
+            508,
+            887,
+            919,
+            946
+        ],
+        "page_idx": 3
+    },
+    {
+        "type": "discarded",
+        "text": "XU et al.: CASCADED STEERING CONTROL PARADIGM FOR THE LATERAL AUTOMATION OF HCVs ",
+        "bbox": [
+            76,
+            36,
+            611,
+            46
+        ],
+        "page_idx": 3
+    },
+    {
+        "type": "discarded",
+        "text": "Authorized licensed use limited to: TONGJI UNIVERSITY. Downloaded on April 21,2026 at 01:01:20 UTC from IEEE Xplore. Restrictions apply. ",
+        "bbox": [
+            129,
+            962,
+            861,
+            974
+        ],
+        "page_idx": 3
+    },
+    {
+        "type": "discarded",
+        "text": "2349 ",
+        "bbox": [
+            895,
+            36,
+            919,
+            45
+        ],
+        "page_idx": 3
+    },
+    {
+        "type": "text",
+        "text": "",
+        "bbox": [
+            78,
+            70,
+            490,
+            161
+        ],
+        "page_idx": 4
+    },
+    {
+        "type": "text",
+        "text": "As shown in Fig. 4, the steering actuator assembly comprises the steering wheel, steering column, reduction gear, and a power motor driving the steering wheel. TB2 in Fig. 4 is a component of the HPS unit: it connects the steering actuator assembly to the screw of the HPS unit and operates the servovalve (rotary distributor) of the hydraulic circuit. In this way, the oil flow to one chamber is restricted, and the flow path to the other chamber is opened. This results in a pressure difference across the piston. Furthermore, the rotation motion of the screw is converted into the translation motion of the piston in the cylinder. The piston has teeth at the bottom to actuate the sector gear, which is the output of the power steering unit. The total torque transmitted to the sector gear, thus, comprises the HPS torque in addition to the torque produced by TB2. The resulting sector gear torque is used to resist the reaction force generated by the steering resistance moment. As shown in Fig. 4, the interface between the power steering unit and the front wheel is the wheel train subsystem, which usually consists of a pitman arm, drag link, wheel level, and so on. In our study, we ignore the dynamics of the wheel train subsystem and regard the kinematics of the wheel train as a linear proportional system. Therefore, the relationship between sector gear angle $\\theta _ { g }$ and front wheel angle $\\delta _ { f }$ can be described as ",
+        "bbox": [
+            78,
+            164,
+            490,
+            523
+        ],
+        "page_idx": 4
+    },
+    {
+        "type": "equation",
+        "img_path": "images/75256cfc554e377748712fa6153681a668fa7397a9528eab920b268caf627284.jpg",
+        "text": "$$\n\\theta _ { g } = i _ { \\mathrm { g s } } \\delta _ { f } .\n$$",
+        "text_format": "latex",
+        "bbox": [
+            240,
+            532,
+            316,
+            549
+        ],
+        "page_idx": 4
+    },
+    {
+        "type": "text",
+        "text": "The physical models associated with each of these parts are given as follows. ",
+        "bbox": [
+            76,
+            556,
+            490,
+            585
+        ],
+        "page_idx": 4
+    },
+    {
+        "type": "text",
+        "text": "1) The equation of motion for the steering actuator assembly is given by ",
+        "bbox": [
+            76,
+            587,
+            488,
+            617
+        ],
+        "page_idx": 4
+    },
+    {
+        "type": "equation",
+        "img_path": "images/0937aacf059cabf8147aa4d34cbc011770e3e38e8841dca94388447e54b639f8.jpg",
+        "text": "$$\nJ _ { s } \\ddot { \\theta } _ { s } + f _ { \\mathrm { v s } } \\dot { \\theta } _ { s } + f _ { \\mathrm { s f } } + \\tau _ { t } = \\tau _ { s } .\n$$",
+        "text_format": "latex",
+        "bbox": [
+            183,
+            622,
+            375,
+            642
+        ],
+        "page_idx": 4
+    },
+    {
+        "type": "text",
+        "text": "The TB2 torque is given by ",
+        "bbox": [
+            94,
+            650,
+            284,
+            665
+        ],
+        "page_idx": 4
+    },
+    {
+        "type": "equation",
+        "img_path": "images/81f0061cf80de12460de4559377dfd7b16785b85620fced1e27d4a78835c5dd6.jpg",
+        "text": "$$\n\\tau _ { t } = k _ { t } a _ { t } .\n$$",
+        "text_format": "latex",
+        "bbox": [
+            245,
+            672,
+            313,
+            689
+        ],
+        "page_idx": 4
+    },
+    {
+        "type": "text",
+        "text": "The TB2 angle $\\alpha _ { t }$ is defined as ",
+        "bbox": [
+            94,
+            698,
+            308,
+            712
+        ],
+        "page_idx": 4
+    },
+    {
+        "type": "equation",
+        "img_path": "images/75bf2e6d56ea9343ceb5f0709daf8cc68db8b984e4e7bd033259aa955d0739d3.jpg",
+        "text": "$$\n\\begin{array} { r } { \\alpha _ { t } = \\theta _ { s } - i _ { \\mathrm { s g } } \\theta _ { g } = \\theta _ { s } - i _ { \\mathrm { s g } } i _ { \\mathrm { g s } } \\delta _ { f } . } \\end{array}\n$$",
+        "text_format": "latex",
+        "bbox": [
+            173,
+            720,
+            383,
+            738
+        ],
+        "page_idx": 4
+    },
+    {
+        "type": "text",
+        "text": "It should be noted that the deformation angle of TB2 is generally limited to a specific value determined by the mechanical position limiter. ",
+        "bbox": [
+            76,
+            746,
+            488,
+            790
+        ],
+        "page_idx": 4
+    },
+    {
+        "type": "text",
+        "text": "2) The dynamics of the HPS unit can be described as ",
+        "bbox": [
+            96,
+            791,
+            457,
+            805
+        ],
+        "page_idx": 4
+    },
+    {
+        "type": "equation",
+        "img_path": "images/de32463aacb992ef2285d88d2084805a9fbc8ea1feeaf87307b4a7d61d565dac.jpg",
+        "text": "$$\nJ _ { r } { \\ddot { \\theta } } _ { g } + f _ { \\mathrm { v r } } { \\dot { \\theta } } _ { g } + f _ { \\mathrm { f r } } = i _ { \\mathrm { s g } } \\tau _ { t } + F _ { \\mathrm { h p s } } R _ { \\mathrm { s g } } - \\tau _ { p }\n$$",
+        "text_format": "latex",
+        "bbox": [
+            140,
+            810,
+            416,
+            832
+        ],
+        "page_idx": 4
+    },
+    {
+        "type": "text",
+        "text": "where $F _ { \\mathrm { h p s } }$ is the assisting force generated by the pressure difference $\\Delta p$ in the chambers on the two sides of the piston ",
+        "bbox": [
+            76,
+            838,
+            490,
+            868
+        ],
+        "page_idx": 4
+    },
+    {
+        "type": "equation",
+        "img_path": "images/21710494119a3fc2fc8156a34bbdd532398c6657326dada7398771c1990ebcb6.jpg",
+        "text": "$$\nF _ { \\mathrm { h p s } } = A _ { p } \\Delta p = A _ { p } ( P _ { L } - P _ { R } ) .\n$$",
+        "text_format": "latex",
+        "bbox": [
+            173,
+            877,
+            383,
+            893
+        ],
+        "page_idx": 4
+    },
+    {
+        "type": "text",
+        "text": "As shown in Fig. 4, the hydraulic circuit of the power steering unit consists of a symmetric Wheatstone bridge that is fed by a fixed displacement pump. Based on the mass ",
+        "bbox": [
+            78,
+            901,
+            490,
+            946
+        ],
+        "page_idx": 4
+    },
+    {
+        "type": "text",
+        "text": "conservation principle, and supposing that the servovalve is symmetrical, the pressure derivatives for each chamber can be given as ",
+        "bbox": [
+            506,
+            71,
+            919,
+            116
+        ],
+        "page_idx": 4
+    },
+    {
+        "type": "equation",
+        "img_path": "images/165e27f3ecc23a582d4b68ce3bcda60b8985605952c6a9a0fa484474f0d4a544.jpg",
+        "text": "$$\n\\begin{array} { r l } & { \\frac { d p _ { L } } { d t } = \\frac { \\beta _ { B } } { A _ { p } \\left( \\frac { L _ { c } } { 2 } + R _ { \\mathrm { s g } } \\theta _ { g } \\right) } \\big ( Q _ { \\mathrm { i n } } - Q _ { \\mathrm { l e } } - A _ { p } R _ { \\mathrm { s g } } \\dot { \\theta } _ { g } \\big ) } \\\\ & { \\frac { d p _ { R } } { d t } = \\frac { \\beta _ { B } } { A _ { p } \\left( \\frac { L _ { c } } { 2 } - R _ { \\mathrm { s g } } \\theta _ { g } \\right) } \\big ( - Q _ { \\mathrm { i n } } + Q _ { \\mathrm { l e } } + A _ { p } R _ { \\mathrm { s g } } \\dot { \\theta } _ { g } \\big ) . } \\end{array}\n$$",
+        "text_format": "latex",
+        "bbox": [
+            540,
+            121,
+            885,
+            195
+        ],
+        "page_idx": 4
+    },
+    {
+        "type": "text",
+        "text": "With the assumption of laminar flow, $Q _ { \\mathrm { l e } }$ can be written as a linear function of the differential pressure $\\Delta p$ of the cylinder chamber, i.e., $Q _ { \\mathrm { l e } } ~ = ~ K _ { \\mathrm { l e } } \\Delta p$ . Upon deflection of the TB2, the servovalve is actuated, and additional flow $Q _ { \\mathrm { i n } }$ will be injected into one chamber of the cylinder. In general, $Q _ { \\mathrm { i n } }$ is a function of $\\Delta p$ and the TB2 angle $\\alpha _ { t }$ , i.e., $Q _ { \\mathrm { i n } } =$ $f ( \\Delta p , \\alpha _ { t } ) \\alpha _ { t }$ . Similar to the idea in [36], the simplified form of $f ( \\Delta p , \\ a _ { t } )$ is described as ",
+        "bbox": [
+            508,
+            198,
+            919,
+            318
+        ],
+        "page_idx": 4
+    },
+    {
+        "type": "equation",
+        "img_path": "images/19570a930cb2724b115da880dadebd6521376a958f602ddbe049cc916845336e.jpg",
+        "text": "$$\nf ( \\Delta p ) = C _ { n } \\sqrt { \\Delta p } .\n$$",
+        "text_format": "latex",
+        "bbox": [
+            643,
+            323,
+            772,
+            343
+        ],
+        "page_idx": 4
+    },
+    {
+        "type": "text",
+        "text": "Therefore, we assume that $Q _ { \\mathrm { i n } }$ is affine with respect to TB2 angle $\\alpha _ { t }$ . ",
+        "bbox": [
+            508,
+            351,
+            919,
+            381
+        ],
+        "page_idx": 4
+    },
+    {
+        "type": "text",
+        "text": "Finally, based on (11), the derivative of the pressure difference across the piston can be given as ",
+        "bbox": [
+            508,
+            381,
+            918,
+            411
+        ],
+        "page_idx": 4
+    },
+    {
+        "type": "equation",
+        "img_path": "images/08255d5862beb786896608ebfd726a36ab2a7fb5a32a26b420d2fc6dc217d2f0.jpg",
+        "text": "$$\n\\begin{array} { l } { \\displaystyle \\frac { d } { d t } \\Delta p = \\frac { d } { d t } ( p _ { L } - p _ { R } ) } \\\\ { = \\beta _ { B } \\lambda \\big ( \\theta _ { g } \\big ) \\Big ( C _ { n } \\sqrt { \\Delta p } \\alpha _ { t } - K _ { \\mathrm { l e } } \\Delta p - A _ { p } R _ { \\mathrm { s g } } \\dot { \\theta } _ { g } \\Big ) } \\\\ { \\lambda \\big ( \\theta _ { g } \\big ) = \\frac { L _ { c } } { A _ { p } \\left[ \\left( \\frac { L _ { c } } { 2 } \\right) ^ { 2 } - \\left( R _ { \\mathrm { s g } } \\theta _ { g } \\right) ^ { 2 } \\right] } . } \\end{array}\n$$",
+        "text_format": "latex",
+        "bbox": [
+            537,
+            415,
+            890,
+            517
+        ],
+        "page_idx": 4
+    },
+    {
+        "type": "text",
+        "text": "Therefore, the dynamic model of the steering subsystem is given by (6)–(13). ",
+        "bbox": [
+            506,
+            520,
+            919,
+            550
+        ],
+        "page_idx": 4
+    },
+    {
+        "type": "text",
+        "text": "III. CASCADE STEERING CONTROL SYSTEM DESIGN ",
+        "text_level": 1,
+        "bbox": [
+            527,
+            560,
+            900,
+            575
+        ],
+        "page_idx": 4
+    },
+    {
+        "type": "text",
+        "text": "The objective of lateral control for automated HCVs is to maintain the desired trajectory by applying appropriate steering action. As discussed in Section II, the HCV lateral control system has two subsystems, namely, the vehicle chassis that is the primary subsystem, and EHCPS that is the secondary subsystem. For such coupled control systems, which have significant nonlinearity and complexity, it is difficult to design a lateral controller using a model with the combined dynamics of the vehicle chassis and the EHCPS system. The solution proposed in this article is a cascade steering control framework, which is shown in Fig. 5. An outer loop vehicle chassis dynamic control law is proposed to produce the desired front wheel angle; an inner loop steering subsystem controller is designed to dynamically track the front wheel angle sent from the outer loop controller. ",
+        "bbox": [
+            508,
+            580,
+            919,
+            805
+        ],
+        "page_idx": 4
+    },
+    {
+        "type": "text",
+        "text": "A. Inner Loop Controller ",
+        "text_level": 1,
+        "bbox": [
+            508,
+            820,
+            678,
+            835
+        ],
+        "page_idx": 4
+    },
+    {
+        "type": "text",
+        "text": "The control objective of the inner loop controller can be described as follows: for a desired front wheel angle $\\delta _ { f } ^ { d }$ , find a control law for $\\tau _ { s }$ such that $| \\delta _ { f } ^ { d } - \\delta _ { f } ^ { r } |$ is as small as possible, while the transient behavior of the real front wheel angle $\\delta _ { f } ^ { r }$ is sufficiently fast with little overshoot. The linear feedback control strategy provides a feasible solution for achieving this control objective; however, the noise and the drift in the measurement of the front wheel angle led to difficulties in designing this linear feedback controller. Furthermore, from the perspective of implementation, the virtually noise-free measurement of steering wheel angle $\\theta _ { s }$ makes its feedback control a more practical approach. Thus, the regulation of $\\delta _ { f } ^ { r }$ to $\\delta _ { f } ^ { d }$ can be accomplished if the relationship between the desired front wheel angle $\\delta _ { f } ^ { d }$ and the desired steering wheel angle $\\theta _ { s } ^ { d }$ is understood. ",
+        "bbox": [
+            508,
+            840,
+            919,
+            946
+        ],
+        "page_idx": 4
+    },
+    {
+        "type": "discarded",
+        "text": "Authorized licensed use limited to: TONGJI UNIVERSITY. Downloaded on April 21,2026 at 01:01:20 UTC from IEEE Xplore. Restrictions apply. ",
+        "bbox": [
+            129,
+            962,
+            861,
+            974
+        ],
+        "page_idx": 4
+    },
+    {
+        "type": "discarded",
+        "text": "IEEE TRANSACTIONS ON TRANSPORTATION ELECTRIFICATION, VOL. 8, NO. 2, JUNE 2022 ",
+        "bbox": [
+            437,
+            36,
+            919,
+            46
+        ],
+        "page_idx": 4
+    },
+    {
+        "type": "discarded",
+        "text": "2350 ",
+        "bbox": [
+            78,
+            36,
+            102,
+            46
+        ],
+        "page_idx": 4
+    },
+    {
+        "type": "image",
+        "img_path": "images/971c5524e47e4dad1a29882a134ed2dd48a8c29a27b411a15a9da7777d20fad9.jpg",
+        "image_caption": [
+            "Fig. 5. Cascade steering control structure for HCV lateral automation. "
+        ],
+        "image_footnote": [],
+        "bbox": [
+            212,
+            71,
+            784,
+            162
+        ],
+        "page_idx": 5
+    },
+    {
+        "type": "text",
+        "text": "",
+        "bbox": [
+            78,
+            207,
+            490,
+            328
+        ],
+        "page_idx": 5
+    },
+    {
+        "type": "text",
+        "text": "As shown in (8), the difference between the front wheel angle $\\delta _ { f }$ and the steering wheel angle $\\theta _ { s }$ mainly arises from TB2 angle $\\alpha _ { t }$ . However, as the signal-to-noise ratio (SNR) of the measured front wheel angle is too low, this signal cannot be obtained directly by standard sensors. The deflection of TB2 should be compensated when the steering wheel angle $\\theta _ { s }$ is designed as the feedback parameter to control the front wheel angle in the inner loop controller. From (13), by approximating $\\lambda ( \\theta _ { g } )$ as a constant value $\\lambda _ { 0 }$ (since $( R _ { \\mathrm { s g } } \\theta _ { g } ) ^ { 2 }$ is small in comparison to the other terms), the stationary relationship between $\\alpha _ { t }$ and $\\Delta p$ can be obtained as ",
+        "bbox": [
+            78,
+            329,
+            490,
+            494
+        ],
+        "page_idx": 5
+    },
+    {
+        "type": "text",
+        "text": "objective of the inner loop controller mentioned above, the knowledge of $F _ { \\mathrm { y f } }$ is required. However, for both technical and economic reasons, tire forces cannot be measured directly in a standard vehicle. Therefore, $F _ { \\mathrm { y f } }$ must be observed or estimated. ",
+        "bbox": [
+            508,
+            207,
+            919,
+            281
+        ],
+        "page_idx": 5
+    },
+    {
+        "type": "text",
+        "text": "The main considerations when designing the estimator for $F _ { \\mathrm { y f } }$ include the following: 1) time execution should be sufficiently short for real-time applications and 2) robustness against the uncertainty of tire structure parameters as well as road friction variation. In this article, similar to the estimation method introduced in the past [37], based on the simplified single-track vehicle dynamic model, the SMO is proposed to address these issues. By ignoring vehicle roll dynamics, the well-known single-track dynamic model is given as ",
+        "bbox": [
+            508,
+            282,
+            919,
+            417
+        ],
+        "page_idx": 5
+    },
+    {
+        "type": "equation",
+        "img_path": "images/2ea248bcaaf7cb3590bceb7dae4f5e129e1c38dfd0b3e3e7c73191789eab6c51.jpg",
+        "text": "$$\n\\begin{array} { l } { m a _ { y } = F _ { \\mathrm { { y f } } } + F _ { \\mathrm { { y r } } } } \\\\ { \\qquad \\cdots \\ddot { \\psi } = F _ { \\mathrm { { y f } } } l _ { f } - F _ { \\mathrm { { y r } } } l _ { r } . } \\end{array}\n$$",
+        "text_format": "latex",
+        "bbox": [
+            640,
+            424,
+            787,
+            463
+        ],
+        "page_idx": 5
+    },
+    {
+        "type": "text",
+        "text": "To construct the SMO, the evolution of $F _ { \\mathrm { y f } }$ and $F _ { \\mathrm { y r } }$ should be modeled first ",
+        "bbox": [
+            504,
+            467,
+            919,
+            496
+        ],
+        "page_idx": 5
+    },
+    {
+        "type": "equation",
+        "img_path": "images/5a0702018f3ef4826ae46d6a7aeb9b7496b75bfd343ca4f5b38b66d33fbfe76e.jpg",
+        "text": "$$\nC _ { n } \\sqrt { \\Delta p } \\alpha _ { t } - K _ { \\mathrm { l e } } \\Delta p = 0 .\n$$",
+        "text_format": "latex",
+        "bbox": [
+            192,
+            501,
+            364,
+            521
+        ],
+        "page_idx": 5
+    },
+    {
+        "type": "text",
+        "text": "Although differential pressure $\\Delta p$ cannot be measured directly using standard sensors commonly installed on steering subsystems, according to the analysis of the working principle of the EHCPS system mentioned above, it can be naturally deduced that $\\Delta p$ is strongly dependent on the reaction torque $\\tau _ { p }$ applied to the sector gear. More specifically, based on (9), by ignoring nonlinear friction $f _ { \\mathrm { f r } }$ in the power steering unit, the steady-state behavior of the HPS unit can be described as ",
+        "bbox": [
+            78,
+            530,
+            490,
+            651
+        ],
+        "page_idx": 5
+    },
+    {
+        "type": "equation",
+        "img_path": "images/81cc33982c66053f67c4d3354b1e1c0647511dd48199b07d2beb8c7c0601e934.jpg",
+        "text": "$$\ni _ { \\mathrm { s g } } k _ { t } \\alpha _ { t } + A _ { p } R _ { \\mathrm { s g } } \\Delta p = \\tau _ { p } .\n$$",
+        "text_format": "latex",
+        "bbox": [
+            191,
+            661,
+            364,
+            678
+        ],
+        "page_idx": 5
+    },
+    {
+        "type": "text",
+        "text": "By substituting the functional relationship between $\\alpha _ { t }$ and $\\Delta p$ given in (14) into (15), we obtain ",
+        "bbox": [
+            78,
+            686,
+            490,
+            715
+        ],
+        "page_idx": 5
+    },
+    {
+        "type": "equation",
+        "img_path": "images/f5179887181456a39b990631557255d5a98c34156a07d69872d6457f3ffbbb5c.jpg",
+        "text": "$$\nA _ { p } R _ { \\mathrm { s g } } \\bigg ( \\frac { C _ { n } } { K _ { \\mathrm { l e } } } \\bigg ) ^ { 2 } \\mathrm { s g n } ( \\Delta p ) \\alpha _ { t } ^ { 2 } + i _ { \\mathrm { s g } } k _ { t } \\alpha _ { t } = \\tau _ { p }\n$$",
+        "text_format": "latex",
+        "bbox": [
+            140,
+            722,
+            415,
+            761
+        ],
+        "page_idx": 5
+    },
+    {
+        "type": "text",
+        "text": "where $\\operatorname { s g n } ( )$ is the sign function. Equation (16) describes the functional relationship between $\\alpha _ { t }$ and $\\tau _ { p }$ . Therefore, if $\\tau _ { p }$ can be measured or estimated in real time, the corresponding $\\alpha _ { t }$ can be computed from (16); subsequently, based on the concept of the compensation of $\\alpha _ { t }$ , we can regulate $\\delta _ { f } ^ { r }$ to $\\delta _ { f } ^ { d }$ using the measured steering wheel angle $\\theta _ { s }$ . ",
+        "bbox": [
+            78,
+            765,
+            490,
+            856
+        ],
+        "page_idx": 5
+    },
+    {
+        "type": "text",
+        "text": "In this article, the wheel train subsystem is represented as a linear proportional system. Therefore, the proportional relationship between $\\tau _ { p }$ and steering resistance moment $T _ { p }$ holds. In highway automation, $T _ { p }$ primarily arises due to tire self-aligning moment $T _ { \\mathrm { s a } }$ , which is strongly dependent on the front lateral tire force $F _ { \\mathrm { y f } }$ . Therefore, to realize the control ",
+        "bbox": [
+            78,
+            857,
+            490,
+            946
+        ],
+        "page_idx": 5
+    },
+    {
+        "type": "equation",
+        "img_path": "images/7276f0412040ef67eed3eff4bbf4202a32624123d91b99bc7a7c7d5b37e38195.jpg",
+        "text": "$$\n\\dot { F } _ { \\mathrm { y f } } = \\dot { F } _ { \\mathrm { y r } } = 0 .\n$$",
+        "text_format": "latex",
+        "bbox": [
+            656,
+            501,
+            759,
+            522
+        ],
+        "page_idx": 5
+    },
+    {
+        "type": "text",
+        "text": "This question does not mean that the variables $F _ { \\mathrm { y f } }$ and $F _ { \\mathrm { y r } }$ would not vary during the estimation process. They only provide the additional degrees of freedom to minimize the difference between measurements and the outputs of the observer. ",
+        "bbox": [
+            508,
+            529,
+            919,
+            602
+        ],
+        "page_idx": 5
+    },
+    {
+        "type": "text",
+        "text": "Vector $\\hat { x } _ { o } = \\hat { [ \\dot { \\psi } } , \\hat { F } _ { \\mathrm { y f } } , \\hat { F } _ { \\mathrm { y r } } ] ^ { T } \\in \\mathbb { R } _ { . } ^ { 3 }$ represents the estimation states; considering the fact that $\\psi$ and ${ \\bf a } _ { y }$ can be obtained directly from standard sensors commonly installed in vehicles, the measurement output vector of the estimation algorithm is denoted as $\\hat { y } _ { o } = \\hat { \\dot { \\psi } } , \\hat { a } _ { y } ] ^ { T } \\in \\mathbb { R } ^ { 2 }$ . Therefore, the SMO-based lateral tire force estimation is proposed as ",
+        "bbox": [
+            508,
+            602,
+            919,
+            699
+        ],
+        "page_idx": 5
+    },
+    {
+        "type": "equation",
+        "img_path": "images/bfc0fa534ce38a58979560f2cb94a5c4715353afa563671c1503bc3c67452a15.jpg",
+        "text": "$$\n\\begin{array} { r l r } { \\dot { \\hat { \\psi } } = \\displaystyle \\frac { 1 } { I _ { z z } } \\big ( \\hat { F } _ { \\mathrm { y f } } l _ { f } - \\hat { F } _ { \\mathrm { y r } } l _ { r } \\big ) + \\rho _ { 1 } \\mathrm { s g n } \\Big ( \\dot { \\psi } - \\hat { \\hat { \\psi } } \\Big ) + \\rho _ { 2 } \\mathrm { s g n } \\big ( a _ { \\mathrm { y } } - \\hat { a } _ { \\mathrm { y } } \\big ) } & \\\\ { \\dot { \\hat { F } } _ { \\mathrm { y f } } = \\rho _ { 3 } \\mathrm { s g n } \\Big ( \\dot { \\psi } - \\hat { \\hat { \\psi } } \\Big ) + \\rho _ { 4 } \\mathrm { s g n } \\big ( a _ { \\mathrm { y } } - \\hat { a } _ { \\mathrm { y } } \\big ) } & \\\\ { \\dot { \\hat { F } } _ { \\mathrm { y r } } = \\rho _ { 5 } \\mathrm { s g n } \\Big ( \\dot { \\psi } - \\hat { \\hat { \\psi } } \\Big ) + \\rho _ { 6 } \\mathrm { s g n } \\big ( a _ { \\mathrm { y } } - \\hat { a } _ { \\mathrm { y } } \\big ) } & { ( 1 9 ) } \\end{array}\n$$",
+        "text_format": "latex",
+        "bbox": [
+            506,
+            702,
+            919,
+            789
+        ],
+        "page_idx": 5
+    },
+    {
+        "type": "text",
+        "text": "where $\\rho _ { 1 }$ , $\\rho _ { 2 } , \\ldots , \\rho _ { 6 }$ are the observer gains. By defining the observer error vector as $\\begin{array} { r c l } { \\tilde { x } _ { o } } & { = } & { \\overline { { [ \\dot { \\psi } , \\tilde { F } _ { \\mathrm { y f } } , \\dot { \\tilde { F } } _ { \\mathrm { y r } } ] } } ^ { T } = } \\end{array}$ $[ \\overset { \\cdot } { \\psi } - \\overset { \\widehat { \\ast } } { \\psi } , F _ { \\mathrm { y f } } - \\hat { F } _ { \\mathrm { y f } } , F _ { \\mathrm { y r } } - \\hat { F } _ { \\mathrm { y r } } ] ^ { T } \\in \\mathbb { R } ^ { 3 }$ , based on (17)–(19), the evolution of $\\tilde { x } _ { o }$ can be obtained as ",
+        "bbox": [
+            508,
+            791,
+            919,
+            859
+        ],
+        "page_idx": 5
+    },
+    {
+        "type": "equation",
+        "img_path": "images/f53298943f383db4a342b9b89c8704b8814ebd9396613a1c051f0d166818644f.jpg",
+        "text": "$$\n\\begin{array} { r l r } { \\dot { \\tilde { \\psi } } = \\displaystyle \\frac { 1 } { I _ { z z } } \\big ( \\tilde { F } _ { \\mathrm { y f } } l _ { f } - \\tilde { F } _ { \\mathrm { y r } } l _ { r } \\big ) - \\rho _ { 1 } \\mathrm { s g n } \\Big ( \\tilde { \\psi } \\Big ) - \\rho _ { 2 } \\mathrm { s g n } \\big ( \\tilde { a } _ { y } \\big ) } & { } & \\\\ { \\dot { \\tilde { F } } _ { \\mathrm { y f } } = - \\rho _ { 3 } \\mathrm { s g n } \\Big ( \\tilde { \\tilde { \\psi } } \\Big ) - \\rho _ { 4 } \\mathrm { s g n } \\big ( \\tilde { a } _ { y } \\big ) } & { } & \\\\ { \\dot { \\tilde { F } } _ { \\mathrm { y r } } = - \\rho _ { 5 } \\mathrm { s g n } \\Big ( \\tilde { \\tilde { \\psi } } \\Big ) - \\rho _ { 6 } \\mathrm { s g n } \\big ( \\tilde { a } _ { y } \\big ) . } & { } & \\end{array}\n$$",
+        "text_format": "latex",
+        "bbox": [
+            539,
+            863,
+            887,
+            952
+        ],
+        "page_idx": 5
+    },
+    {
+        "type": "discarded",
+        "text": "XU et al.: CASCADED STEERING CONTROL PARADIGM FOR THE LATERAL AUTOMATION OF HCVs ",
+        "bbox": [
+            76,
+            36,
+            611,
+            46
+        ],
+        "page_idx": 5
+    },
+    {
+        "type": "discarded",
+        "text": "2351 ",
+        "bbox": [
+            895,
+            36,
+            918,
+            46
+        ],
+        "page_idx": 5
+    },
+    {
+        "type": "discarded",
+        "text": "Authorized licensed use limited to: TONGJI UNIVERSITY. Downloaded on April 21,2026 at 01:01:20 UTC from IEEE Xplore. Restrictions apply. ",
+        "bbox": [
+            130,
+            962,
+            864,
+            974
+        ],
+        "page_idx": 5
+    },
+    {
+        "type": "image",
+        "img_path": "images/758cb72029523c985aa925c20b41a17e49197b94fba4ab5a96424459f0674ac8.jpg",
+        "image_caption": [
+            "Fig. 6. Block diagram for the inner loop controller. "
+        ],
+        "image_footnote": [],
+        "bbox": [
+            80,
+            70,
+            488,
+            170
+        ],
+        "page_idx": 6
+    },
+    {
+        "type": "text",
+        "text": "Therefore, the aim of designing the SMO for $F _ { \\mathrm { y f } }$ is to set gains $\\rho _ { 1 }$ , $\\rho _ { 2 }$ , …, $\\rho _ { 6 }$ , which can make the state estimation error $\\tilde { x } _ { o }$ converge toward zero. Proposition 1 gives the constraints of these gains that should be satisfied to guarantee the convergence of the SMO. ",
+        "bbox": [
+            78,
+            207,
+            490,
+            281
+        ],
+        "page_idx": 6
+    },
+    {
+        "type": "text",
+        "text": "Proposition 1: If the observer gains $\\rho _ { 1 }$ , $\\rho _ { 2 } , \\ldots , \\rho _ { 6 }$ are selected such that ",
+        "bbox": [
+            76,
+            282,
+            488,
+            310
+        ],
+        "page_idx": 6
+    },
+    {
+        "type": "equation",
+        "img_path": "images/98d146bd9dc17521d0c0db6c773b1998a8256ec9f33fbcf39758ad6c4400b079.jpg",
+        "text": "$$\n\\begin{array} { l } { \\displaystyle \\rho _ { 1 } > \\left. \\frac { 1 } { I _ { z z } } \\big ( \\tilde { F } _ { \\mathrm { y f } } l _ { f } - \\tilde { F } _ { \\mathrm { y r } } l _ { r } \\big ) \\right. + \\vert \\rho _ { 2 } \\vert } \\\\ { \\displaystyle \\rho _ { 3 } = - \\rho _ { 5 } > 0 } \\\\ { \\displaystyle \\rho _ { 4 } = \\frac { l _ { r } } { l _ { f } } \\rho _ { 6 } > 0 } \\end{array}\n$$",
+        "text_format": "latex",
+        "bbox": [
+            173,
+            313,
+            393,
+            397
+        ],
+        "page_idx": 6
+    },
+    {
+        "type": "text",
+        "text": "the error of state estimation $\\tilde { x } _ { o }$ will asymptotically converge to zero. ",
+        "bbox": [
+            76,
+            398,
+            490,
+            426
+        ],
+        "page_idx": 6
+    },
+    {
+        "type": "text",
+        "text": "Proof: See the Appendix. ",
+        "bbox": [
+            102,
+            429,
+            279,
+            443
+        ],
+        "page_idx": 6
+    },
+    {
+        "type": "text",
+        "text": "The principle of choosing observer gains given in Proposition 1 is a sufficient condition to ensure the convergence of the SMO. In this article, based on the TruckSim simulation platform, the values of these gains are iteratively tuned to ensure that the estimation states $\\hat { x } _ { o }$ quickly converge to real states $x _ { o }$ . The final observed gains are selected as $\\rho _ { 1 } = 2 . 7$ $\\rho _ { 2 } = 0$ , $\\rho _ { 3 } = 8 0 0 \\ 0 0 0$ , $\\rho _ { 4 } = 8 7 ~ 0 0 0$ , and $\\rho _ { 6 } = 1 6 4 ~ 2 0 8$ . Furthermore, to avoid the chattering caused by the sgn() function in the SMO, the “sigmoid function” is used in this study [38]. Based on the estimated value of $F _ { \\mathrm { y f } }$ , given the desired front wheel angle $\\delta _ { f } ^ { d }$ , the corresponding desired steering wheel angle $\\theta _ { s } ^ { d }$ can be calculated. Then, the classical PID control method can be adopted to regulate the real steering wheel angle $\\theta _ { s }$ to the desired value. A block diagram to show the procedure of the complete inner loop controller is shown in Fig. 6. ",
+        "bbox": [
+            78,
+            444,
+            490,
+            670
+        ],
+        "page_idx": 6
+    },
+    {
+        "type": "text",
+        "text": "B. Outer Loop Controller ",
+        "text_level": 1,
+        "bbox": [
+            78,
+            686,
+            251,
+            700
+        ],
+        "page_idx": 6
+    },
+    {
+        "type": "text",
+        "text": "The design objective for the outer loop controller is to implement a control law for the front wheel angle that: 1) keeps the vehicle centered with respect to the lane boundaries using some measurement outputs that can be obtained directly from available sensors installed on the vehicle; 2) restricts the high-frequency movement of the automatic steering actuator; and 3) handles variations in the velocity of vehicle lateral dynamics and achieves adequate tracking performance over a velocity range. In this article, the LPV design technique is adopted to realize the control objective of the outer loop controller. ",
+        "bbox": [
+            78,
+            705,
+            490,
+            869
+        ],
+        "page_idx": 6
+    },
+    {
+        "type": "text",
+        "text": "To synthesize the LPV controller, the ${ \\mathcal { H } } _ { \\infty }$ control performance tuning approach is used. To this end, the generalized control plant formed using the HCV automatic path tracking system and various performance weighting functions, as indicated in Fig. 7 by $\\textstyle \\sum _ { g }$ , is presented and illustrated first. ",
+        "bbox": [
+            78,
+            871,
+            490,
+            946
+        ],
+        "page_idx": 6
+    },
+    {
+        "type": "image",
+        "img_path": "images/3735e4dd88de40d2be79fcb0329b6d6cfb1822a984f8919a1e3b078fd20af097.jpg",
+        "image_caption": [
+            "Fig. 7. Generalized control plant model. "
+        ],
+        "image_footnote": [],
+        "bbox": [
+            566,
+            71,
+            857,
+            248
+        ],
+        "page_idx": 6
+    },
+    {
+        "type": "text",
+        "text": "To include some control requirements and practical constraints in the LPV controller synthesis, disturbance models, performance specifications, and steering actuator frequency limitations are added to the HCV automated path tracking system, as shown in Fig. 7. The frequency shaping technique is used to design these weighting functions. ",
+        "bbox": [
+            508,
+            306,
+            919,
+            396
+        ],
+        "page_idx": 6
+    },
+    {
+        "type": "text",
+        "text": "1) Disturbance Modeling: As shown in (3) and (4), the desired angular velocity due to road curvature $\\dot { \\varepsilon } _ { d }$ is considered to be the dominant external disturbance. This disturbance model is assumed to have the characteristics of a low-pass filter because the road curvature does not change frequently, and the HCV lateral bandwidth is generally low. Therefore, the following disturbance model can be used to approximate the permissible disturbances: ",
+        "bbox": [
+            508,
+            397,
+            919,
+            517
+        ],
+        "page_idx": 6
+    },
+    {
+        "type": "equation",
+        "img_path": "images/e67a35c05397c1209f3a57b2a426bfefac6baa54394c0f197f2f58d964fabb39.jpg",
+        "text": "$$\nW _ { { \\dot { \\varepsilon } } _ { d } } = G _ { d } \\frac { 1 } { s + \\omega ^ { 2 } }\n$$",
+        "text_format": "latex",
+        "bbox": [
+            648,
+            523,
+            767,
+            556
+        ],
+        "page_idx": 6
+    },
+    {
+        "type": "text",
+        "text": "where $G _ { d } = 0 . 1$ and $\\omega = \\pi$ . Thus, all allowable $\\mathcal { L } _ { 2 }$ signals $( \\dot { \\varepsilon } _ { d } ^ { N } )$ are filtered by $W _ { \\dot { \\varepsilon } _ { d } }$ and result in signal $\\dot { \\varepsilon } _ { d }$ , which models low-frequency disturbances. ",
+        "bbox": [
+            506,
+            561,
+            919,
+            606
+        ],
+        "page_idx": 6
+    },
+    {
+        "type": "text",
+        "text": "2) Weighting Function of Lateral Error at the Preview Point: HCV lateral dynamics are slow, that is, the lateral bandwidth of HCVs is generally less than $1 \\ \\mathrm { H z }$ due to its large vehicle weight to lateral force ratio. Therefore, the high-frequency component of lateral error measurement can be regarded as noise. Therefore, the penalty on the lateral error at the preview point is set to be high only at the low-frequency portions of lateral error measurement ",
+        "bbox": [
+            508,
+            607,
+            919,
+            728
+        ],
+        "page_idx": 6
+    },
+    {
+        "type": "equation",
+        "img_path": "images/682a39cc52f57609f0978f2991771ec4f2af485f39680378a3f0966eff7239cb.jpg",
+        "text": "$$\nW _ { e _ { \\mathrm { y L } } } = \\frac { 1 } { G _ { e 1 } } \\frac { s G _ { e 1 } + 2 \\pi f _ { 1 } } { s + 2 \\pi f _ { 1 } }\n$$",
+        "text_format": "latex",
+        "bbox": [
+            620,
+            733,
+            795,
+            767
+        ],
+        "page_idx": 6
+    },
+    {
+        "type": "text",
+        "text": "where $G _ { e 1 } = 0 . 5$ is the attenuation level for low frequencies and $f _ { 1 } = 0 . 5 \\ : \\mathrm { H z }$ is the cutoff frequency of the low-pass filter. This penalty can limit the lateral error at the preview point to within $0 . 5 \\mathrm { ~ m ~ }$ at frequencies lower than $0 . 5 \\ \\mathrm { H z }$ . ",
+        "bbox": [
+            508,
+            773,
+            919,
+            833
+        ],
+        "page_idx": 6
+    },
+    {
+        "type": "text",
+        "text": "3) Penalty on Yaw Angle Error: Similar to the design requirements regarding weight functions for lateral error at the preview point, the weighting function of the yaw angle error still only needs to penalize the low-frequency portion of the yaw angle error measurement, as follows: ",
+        "bbox": [
+            508,
+            834,
+            919,
+            910
+        ],
+        "page_idx": 6
+    },
+    {
+        "type": "equation",
+        "img_path": "images/efb52cdd69f50ff16b91629fe11363cb7e27d3e7c61522e0f45fd381fd14472e.jpg",
+        "text": "$$\nW _ { e _ { \\psi } } = \\frac { 1 } { G _ { e 2 } } \\frac { s G _ { e 2 } + 2 \\pi f _ { 2 } } { s + 2 \\pi f _ { 2 } }\n$$",
+        "text_format": "latex",
+        "bbox": [
+            622,
+            915,
+            794,
+            949
+        ],
+        "page_idx": 6
+    },
+    {
+        "type": "discarded",
+        "text": "IEEE TRANSACTIONS ON TRANSPORTATION ELECTRIFICATION, VOL. 8, NO. 2, JUNE 2022 ",
+        "bbox": [
+            436,
+            36,
+            919,
+            46
+        ],
+        "page_idx": 6
+    },
+    {
+        "type": "discarded",
+        "text": "2352 ",
+        "bbox": [
+            78,
+            36,
+            102,
+            46
+        ],
+        "page_idx": 6
+    },
+    {
+        "type": "discarded",
+        "text": "Authorized licensed use limited to: TONGJI UNIVERSITY. Downloaded on April 21,2026 at 01:01:20 UTC from IEEE Xplore. Restrictions apply. ",
+        "bbox": [
+            133,
+            962,
+            864,
+            974
+        ],
+        "page_idx": 6
+    },
+    {
+        "type": "text",
+        "text": "where $G _ { e 2 } = 0 . 1 7 5$ and $f _ { 2 } = 0 . 7 ~ \\mathrm { H z }$ ; in this case, the yaw angle tracking error can be maintained to within $1 0 ^ { \\circ }$ when frequencies lower than $0 . 7 \\ \\mathrm { H z }$ . ",
+        "bbox": [
+            76,
+            70,
+            490,
+            116
+        ],
+        "page_idx": 7
+    },
+    {
+        "type": "text",
+        "text": "4) Penalty on the Steering Control Input: The basic design principle of the steering control weight function is to restrict the high-frequency portion of the steering control command because: 1) the steering system may not effectively respond to the high-frequency chatter and 2) high-frequency chatter may damage the steering system. The following transfer function is designed to reflect the above considerations: ",
+        "bbox": [
+            76,
+            116,
+            490,
+            222
+        ],
+        "page_idx": 7
+    },
+    {
+        "type": "equation",
+        "img_path": "images/e411722cf74dfb94111206003132b0b57528d8ccb85c74cb6b67f516c657e3b0.jpg",
+        "text": "$$\nW _ { u } = \\lambda G _ { u } { \\frac { s + 2 \\pi f _ { 3 } } { s + 2 \\lambda \\pi f _ { 3 } } }\n$$",
+        "text_format": "latex",
+        "bbox": [
+            205,
+            228,
+            354,
+            262
+        ],
+        "page_idx": 7
+    },
+    {
+        "type": "text",
+        "text": "where $G _ { u } = 1 0$ , $f _ { 3 } = 1 . 5 ~ \\mathrm { H z }$ is the steering actuator cutoff frequency, and $\\lambda = 7$ . This penalty allows for a maximum front wheel angle of $4 . 0 ^ { \\circ }$ at frequencies lower than $1 . 5 \\ \\mathrm { H z }$ . ",
+        "bbox": [
+            76,
+            267,
+            491,
+            313
+        ],
+        "page_idx": 7
+    },
+    {
+        "type": "text",
+        "text": "Based on the vehicle trajectory tracking control model given in (4) and the various weighting functions given above, the generalized control plant depicted in Fig. 7 is an LPV system, and the time-varying parameter vector is $\\eta ~ = ~ [ \\eta _ { 1 } \\dot { \\eta _ { 2 } } ] ^ { T } ~ =$ $[ \\upsilon _ { x } 1 / \\upsilon _ { x } ] ^ { T }$ . The generalized LPV control plant can be formulated as ",
+        "bbox": [
+            76,
+            314,
+            491,
+            402
+        ],
+        "page_idx": 7
+    },
+    {
+        "type": "equation",
+        "img_path": "images/aec79f2c5865c701d0730a7055bc7fcbb8ee98e3a67b7b5b25cdb91394d152bb.jpg",
+        "text": "$$\n\\sum _ { g } : \\left\\{ \\begin{array} { l } { \\dot { x } _ { g } = A ( \\eta ) x _ { g } + B _ { 1 } w + B _ { 2 } u } \\\\ { z _ { g } = C _ { 1 } x _ { g } + D _ { 1 1 } w + D _ { 1 2 } u } \\\\ { y _ { g } = C _ { 2 } x _ { g } + D _ { 2 1 } w } \\end{array} \\right.\n$$",
+        "text_format": "latex",
+        "bbox": [
+            151,
+            406,
+            388,
+            467
+        ],
+        "page_idx": 7
+    },
+    {
+        "type": "text",
+        "text": "where $x _ { g } \\in \\mathbb { R } ^ { n }$ includes the state variables of the trajectory tracking system and the weighting functions; $w \\in \\mathbb { R } ^ { n _ { w } }$ is the normalized exogenous disturbance; $u ~ \\in ~ \\mathbb { R } ^ { n _ { u } }$ represents the control input; $z _ { g } \\in \\mathbb { R } ^ { n _ { z } }$ is the weighted controlled output; and $y _ { g } \\in \\mathbb { R } ^ { n _ { y } }$ is the measurement output. Correspondingly, $A \\ \\in$ $\\mathbb { R } ^ { n \\times n }$ , $B _ { 1 } \\in \\mathbb { R } ^ { n \\times n _ { w } }$ , $B _ { 2 } \\ \\in \\mathbb { R } ^ { n \\times n _ { u } }$ , $C _ { 1 } \\in \\mathbb { R } ^ { n _ { z } \\times n }$ , $D _ { 1 1 } \\in \\mathbb { R } ^ { n _ { z } \\times n _ { w } }$ , $D _ { 1 2 } \\in \\mathbb { R } ^ { n _ { z } \\times n _ { u } }$ , $C _ { 2 } \\in \\mathbb R ^ { n _ { y } \\times n }$ , and $D _ { 2 1 } \\in \\mathbb { R } ^ { n _ { y } \\times n _ { w } }$ . In this article, $n = 1 1$ , $n _ { w } = 1$ , $n _ { u } = 1$ , $n _ { z } = 3$ , and $n _ { y } = 4$ . ",
+        "bbox": [
+            78,
+            472,
+            490,
+            593
+        ],
+        "page_idx": 7
+    },
+    {
+        "type": "text",
+        "text": "Based on the generalized control plant $\\textstyle \\sum _ { g }$ illustrated above, the specific LMI-based $\\mathrm { L P V } / \\mathcal { H } _ { \\infty }$ controller (see Fig. 7), scheduled using time-varying parameter vector $\\eta$ , can be designed to ensure: 1) the closed-loop system is quadratically stable over $\\textstyle \\sum _ { g }$ and 2) the $\\mathcal { L } _ { 2 }$ -induced norm of the operator mapping $\\boldsymbol { w }$ into $z _ { g }$ is bounded by $\\gamma$ for all possible trajectories $\\eta$ . To this end, the following output-feedback controller structure is proposed in this article: ",
+        "bbox": [
+            78,
+            593,
+            490,
+            713
+        ],
+        "page_idx": 7
+    },
+    {
+        "type": "text",
+        "text": "and ",
+        "bbox": [
+            508,
+            71,
+            534,
+            84
+        ],
+        "page_idx": 7
+    },
+    {
+        "type": "equation",
+        "img_path": "images/7e6fc7c05a0fb49e5823b97e65d30736692b0a286ca18dd68e5ac56c774b7224.jpg",
+        "text": "$$\n\\begin{array} { r l } {  { ( \\frac { A _ { c l } \\big | \\big | \\big | \\begin{array} { l } { B _ { c l } } \\\\ { C _ { c l } \\big | \\big | \\big | \\begin{array} { l } { D _ { c l } } \\end{array} ) } } \\quad } & { } \\\\ & { = ( \\frac { A + B _ { 2 } D _ { c } C _ { 2 } } { C _ { 1 } + D _ { 1 2 } D _ { c } C _ { 2 } } \\quad \\quad B _ { 2 } C _ { c } \\ \\middle | \\quad B _ { 1 } + B _ { 2 } D _ { c } D _ { 2 1 } } \\\\ { \\quad \\quad \\quad \\quad \\quad \\quad \\quad \\quad \\quad \\quad \\quad \\quad \\quad \\quad \\quad \\quad \\quad \\quad \\quad \\quad \\quad \\quad \\quad \\quad \\quad \\quad \\quad \\quad } \\\\ { \\quad \\quad \\quad \\quad \\quad \\quad \\quad \\quad \\quad \\quad \\quad \\quad \\quad \\quad \\quad \\quad \\quad \\quad \\quad \\quad \\quad \\quad \\quad \\quad \\quad \\quad \\quad \\quad \\quad \\quad \\quad \\quad \\quad } \\end{array} ) . } \\end{array}\n$$",
+        "text_format": "latex",
+        "bbox": [
+            503,
+            87,
+            897,
+            172
+        ],
+        "page_idx": 7
+    },
+    {
+        "type": "text",
+        "text": "To facilitate the following $\\mathrm { L P V } / \\mathcal { H } _ { \\infty }$ controller synthesis, Theorem 1 is introduced. Before this, some notations and definitions should be given first for simplification. ",
+        "bbox": [
+            506,
+            194,
+            919,
+            238
+        ],
+        "page_idx": 7
+    },
+    {
+        "type": "text",
+        "text": "Notation $I$ : ",
+        "bbox": [
+            522,
+            239,
+            602,
+            252
+        ],
+        "page_idx": 7
+    },
+    {
+        "type": "equation",
+        "img_path": "images/99af34b645145dbb570f94e4b74a17cb77afe23dec6da3e0c75233003e30e072.jpg",
+        "text": "$$\n\\begin{array} { r } { \\mathfrak { M } ( \\eta ) : = \\left( \\begin{array} { l l } { A _ { c l } ( \\eta ) } & { B _ { c l } ( \\eta ) } \\\\ { C _ { c l } ( \\eta ) } & { D _ { c l } ( \\eta ) } \\end{array} \\right) } \\end{array}\n$$",
+        "text_format": "latex",
+        "bbox": [
+            607,
+            253,
+            810,
+            290
+        ],
+        "page_idx": 7
+    },
+    {
+        "type": "text",
+        "text": "denotes a closed-loop LPV control system. ",
+        "bbox": [
+            509,
+            292,
+            795,
+            308
+        ],
+        "page_idx": 7
+    },
+    {
+        "type": "text",
+        "text": "Definition $I$ (Polytopic LPV System): An LPV system can be represented by state-space matrices $A _ { c l } ( \\eta ) , B _ { c l } ( \\eta ) , C _ { c l } ( \\eta )$ , and $D _ { c l } ( \\eta )$ , which depends affinely on $\\eta$ , and the parameter vector $\\eta$ varies within a fixed polytope $\\Theta$ composed of vertices $\\eta _ { 1 }$ $1 , \\ \\eta _ { 2 } , \\ldots , \\eta _ { p }$ . ",
+        "bbox": [
+            508,
+            308,
+            919,
+            383
+        ],
+        "page_idx": 7
+    },
+    {
+        "type": "text",
+        "text": "Definition 2 (Quadratic ${ \\mathcal { H } } _ { \\infty }$ Performance): The LPV system $\\operatorname { \\mathcal { M } } ( \\eta )$ has quadratic ${ \\mathcal { H } } _ { \\infty }$ performance $\\gamma$ if and only if there exists a single matrix $X _ { c l } \\succ 0$ such that ",
+        "bbox": [
+            506,
+            383,
+            919,
+            428
+        ],
+        "page_idx": 7
+    },
+    {
+        "type": "equation",
+        "img_path": "images/3968c87e6f645c4b6a0f2ae8bf4fd03c4196a08b3c00fddd6a9d4d1acc0ee6df.jpg",
+        "text": "$$\n\\begin{array} { r l } & { \\check { \\zeta } _ { [ A _ { c l } , B _ { c l } , C _ { c l } , D _ { c l } ] } ( X _ { c l } , \\gamma ) } \\\\ & { \\mathrel { \\phantom { = } } \\left( \\begin{array} { c c c } { A _ { c l } ^ { T } X _ { c l } + X _ { c l } A _ { c l } } & { X _ { c l } B _ { c l } } & { C _ { c l } ^ { T } } \\\\ { B _ { c l } ^ { T } X _ { c l } ^ { T } } & { - \\gamma I } & { D _ { c l } ^ { T } } \\\\ { C _ { c l } } & { D _ { c l } } & { - \\gamma I } \\end{array} \\right) \\prec 0 } \\end{array}\n$$",
+        "text_format": "latex",
+        "bbox": [
+            513,
+            434,
+            888,
+            502
+        ],
+        "page_idx": 7
+    },
+    {
+        "type": "text",
+        "text": "where $I$ is an identity matrix. ",
+        "bbox": [
+            509,
+            503,
+            709,
+            518
+        ],
+        "page_idx": 7
+    },
+    {
+        "type": "text",
+        "text": "Using the abovementioned notations and definitions, Theorem 1 can be formalized as follows: ",
+        "bbox": [
+            508,
+            520,
+            919,
+            547
+        ],
+        "page_idx": 7
+    },
+    {
+        "type": "text",
+        "text": "Theorem 1: Consider a polytopic closed-loop LPV control system $\\operatorname { \\mathcal { M } } ( \\eta )$ . The following statements are equivalent. ",
+        "bbox": [
+            508,
+            549,
+            919,
+            579
+        ],
+        "page_idx": 7
+    },
+    {
+        "type": "text",
+        "text": "1) There exists an LPV controller guaranteeing the LPV closed-loop system’s stability with quadratic ${ \\mathcal { H } } _ { \\infty }$ performance γ; ",
+        "bbox": [
+            506,
+            579,
+            919,
+            625
+        ],
+        "page_idx": 7
+    },
+    {
+        "type": "text",
+        "text": "2) There exists a single matrix $X _ { c l } \\succ 0$ and $k$ th-order LTI controller at each vertex of the polytope ",
+        "bbox": [
+            508,
+            626,
+            919,
+            654
+        ],
+        "page_idx": 7
+    },
+    {
+        "type": "equation",
+        "img_path": "images/c148039df1f0548d9eacb79c013397cee208752a9b6ead9dc4474ad97665554e.jpg",
+        "text": "$$\nK _ { i } : = { \\left( \\begin{array} { l l } { A _ { c i } } & { B _ { c i } } \\\\ { C _ { c i } } & { D _ { c i } } \\end{array} \\right) }\n$$",
+        "text_format": "latex",
+        "bbox": [
+            638,
+            657,
+            779,
+            693
+        ],
+        "page_idx": 7
+    },
+    {
+        "type": "text",
+        "text": "satisfying the system of matrix inequalities ",
+        "bbox": [
+            508,
+            695,
+            799,
+            710
+        ],
+        "page_idx": 7
+    },
+    {
+        "type": "equation",
+        "img_path": "images/f23c3bfc90efce65c4210f956dc81d31eafa9455244dd3a6d842e22465593c49.jpg",
+        "text": "$$\nK ( \\eta ) : \\left\\{ \\dot { x } _ { c } = A _ { c } ( \\eta ) x _ { c } + B _ { c } ( \\eta ) y _ { g } \\right.\n$$",
+        "text_format": "latex",
+        "bbox": [
+            158,
+            717,
+            383,
+            760
+        ],
+        "page_idx": 7
+    },
+    {
+        "type": "text",
+        "text": "where $x _ { c } \\in \\mathbb { R } ^ { k }$ is the controller state and $k$ is the controller order. Using the notation ",
+        "bbox": [
+            76,
+            767,
+            490,
+            796
+        ],
+        "page_idx": 7
+    },
+    {
+        "type": "equation",
+        "img_path": "images/ca74f33281e9de2ee53162ce0178d5ae24f5bb88f20f9df889714b337866cf24.jpg",
+        "text": "$$\nK ( \\eta ) : = \\left( \\begin{array} { l l } { A _ { c } ( \\eta ) } & { B _ { c } ( \\eta ) } \\\\ { C _ { c } ( \\eta ) } & { D _ { c } ( \\eta ) } \\end{array} \\right)\n$$",
+        "text_format": "latex",
+        "bbox": [
+            184,
+            801,
+            375,
+            837
+        ],
+        "page_idx": 7
+    },
+    {
+        "type": "text",
+        "text": "the closed-loop LPV control system can be given as ",
+        "bbox": [
+            78,
+            842,
+            429,
+            857
+        ],
+        "page_idx": 7
+    },
+    {
+        "type": "equation",
+        "img_path": "images/b891a7e8c2daf0110824bd729d9d20f6b62780201fe3626a88eccd395cd6cffc.jpg",
+        "text": "$$\n\\left\\{ { \\dot { x } } _ { c l } = A _ { c l } ( \\eta ) x _ { c l } + B _ { c l } ( \\eta ) w \\right.\n$$",
+        "text_format": "latex",
+        "bbox": [
+            174,
+            859,
+            367,
+            904
+        ],
+        "page_idx": 7
+    },
+    {
+        "type": "text",
+        "text": "where ",
+        "bbox": [
+            78,
+            910,
+            120,
+            922
+        ],
+        "page_idx": 7
+    },
+    {
+        "type": "equation",
+        "img_path": "images/adf78d3a56f017324dce9f59404a64f4dd6219fedbf725673505addad45cd445.jpg",
+        "text": "$$\n\\begin{array} { r } { \\check { \\xi } _ { [ A _ { c l } ( \\rho _ { i } ) , B _ { c l } ( \\rho _ { i } ) , C _ { c l } ( \\rho _ { i } ) , D _ { c l } ( \\rho _ { i } ) ] } ( X _ { c l } , \\gamma ) \\prec 0 , i = 1 , 2 , \\ldots , p } \\end{array}\n$$",
+        "text_format": "latex",
+        "bbox": [
+            509,
+            718,
+            882,
+            734
+        ],
+        "page_idx": 7
+    },
+    {
+        "type": "text",
+        "text": "where $p$ is the number of vertices of the polytope. ",
+        "bbox": [
+            513,
+            741,
+            849,
+            756
+        ],
+        "page_idx": 7
+    },
+    {
+        "type": "text",
+        "text": "Then, the LPV controller is the convex combination of these LTI controllers and can be given as ",
+        "bbox": [
+            506,
+            757,
+            919,
+            785
+        ],
+        "page_idx": 7
+    },
+    {
+        "type": "equation",
+        "img_path": "images/923b8c9ff5b8a446c9421e98e08325beabaf51f73441439dd6665671e0365dbf.jpg",
+        "text": "$$\nK \\left( \\eta \\right) : = \\sum _ { i = 1 } ^ { p } \\varepsilon _ { i } K _ { i } = \\sum _ { i = 1 } ^ { p } \\varepsilon _ { i } \\left( \\begin{array} { c c } { { A _ { c i } } } & { { B _ { c i } } } \\\\ { { C _ { c i } } } & { { D _ { c i } } } \\end{array} \\right)\n$$",
+        "text_format": "latex",
+        "bbox": [
+            571,
+            790,
+            846,
+            833
+        ],
+        "page_idx": 7
+    },
+    {
+        "type": "text",
+        "text": "where $( \\varepsilon _ { 1 } , \\dots , \\varepsilon _ { p } )$ is any solution to the convex decomposition problem ",
+        "bbox": [
+            508,
+            835,
+            919,
+            866
+        ],
+        "page_idx": 7
+    },
+    {
+        "type": "equation",
+        "img_path": "images/977b411ccbbcfeed635a680fa6eace677545db11a1e0cf3c498df5bcd31c8c9a.jpg",
+        "text": "$$\nx _ { c l } = \\left[ x _ { g } x _ { c } \\right] ^ { T }\n$$",
+        "text_format": "latex",
+        "bbox": [
+            218,
+            926,
+            338,
+            949
+        ],
+        "page_idx": 7
+    },
+    {
+        "type": "equation",
+        "img_path": "images/441ff43b354a5c5024e6f957d241aa7ba57ec0bc423c3c708d6ebf47c1879058.jpg",
+        "text": "$$\n\\begin{array} { c } { \\displaystyle \\eta = \\sum _ { i = 1 } ^ { p } \\varepsilon _ { i } \\eta _ { i } } \\\\ { \\mathrm { ~ w i t h ~ } \\varepsilon _ { i } \\geq 0 \\mathrm { ~ a n d ~ } \\sum _ { i = 1 } ^ { p } \\varepsilon _ { i } = 1 . } \\end{array}\n$$",
+        "text_format": "latex",
+        "bbox": [
+            619,
+            869,
+            810,
+            954
+        ],
+        "page_idx": 7
+    },
+    {
+        "type": "text",
+        "text": "Authorized licensed use limited to: TONGJI UNIVERSITY. Downloaded on April 21,2026 at 01:01:20 UTC from IEEE Xplore. Restrictions apply. ",
+        "bbox": [
+            127,
+            962,
+            866,
+            974
+        ],
+        "page_idx": 7
+    },
+    {
+        "type": "discarded",
+        "text": "XU et al.: CASCADED STEERING CONTROL PARADIGM FOR THE LATERAL AUTOMATION OF HCVs ",
+        "bbox": [
+            76,
+            35,
+            611,
+            46
+        ],
+        "page_idx": 7
+    },
+    {
+        "type": "discarded",
+        "text": "2353 ",
+        "bbox": [
+            895,
+            36,
+            919,
+            46
+        ],
+        "page_idx": 7
+    },
+    {
+        "type": "text",
+        "text": "From the vehicle system’s perspective, it is reasonable to assume that the time-varying parameters $\\eta _ { 1 }$ and $\\eta _ { 2 }$ are bounded as ",
+        "bbox": [
+            76,
+            70,
+            490,
+            116
+        ],
+        "page_idx": 8
+    },
+    {
+        "type": "equation",
+        "img_path": "images/cc8bc06acc24cc41d281ae288f0e582a5504417dce7283fc79ea06855d32f610.jpg",
+        "text": "$$\n\\eta _ { 1 } ( t ) \\in \\big [ \\underline { { \\eta } } _ { 1 } \\quad \\bar { \\eta } _ { 1 } \\big ] , \\quad \\eta _ { 2 } ( t ) \\in \\big [ \\underline { { \\eta } } _ { 2 } \\quad \\bar { \\eta } _ { 2 } \\big ]\n$$",
+        "text_format": "latex",
+        "bbox": [
+            147,
+            122,
+            413,
+            143
+        ],
+        "page_idx": 8
+    },
+    {
+        "type": "text",
+        "text": "where the symbols $\\because$ and $\\mathbf { \\partial ^ { 6 6 } } \\mathbf { \\partial } \\times \\mathbf { \\partial }$ denote the minimum and maximum values, respectively. ",
+        "bbox": [
+            76,
+            148,
+            490,
+            178
+        ],
+        "page_idx": 8
+    },
+    {
+        "type": "text",
+        "text": "According to (34), the LPV closed-loop control system considered in this article is a polytopic LPV system, as illustrated in Definition 1. Therefore, based on item 2) in Theorem 1, the critical component of LPV controller synthesis is to calculate a single Lyapunov matrix $X _ { c l } \\succ 0$ and LTI controllers $K _ { i }$ , which satisfy the system of matrix inequalities in (31). Proposition 2 gives the exact solution of the Lyapunov matrix $X _ { c l } \\succ 0$ and LTI controllers $K _ { i }$ in (32). ",
+        "bbox": [
+            78,
+            179,
+            490,
+            299
+        ],
+        "page_idx": 8
+    },
+    {
+        "type": "text",
+        "text": "Proposition 2: Considering the polytopic LPV closed-loop control system, a stabilizing LPV controller can be designed to minimize the induced $\\mathcal { L } _ { 2 }$ norm from normalized exogenous disturbance $\\boldsymbol { w }$ to the weighted controlled output $z _ { g }$ . To this end, the following ${ \\mathcal { H } } _ { \\infty }$ optimal problem should be solved first: ",
+        "bbox": [
+            76,
+            300,
+            490,
+            375
+        ],
+        "page_idx": 8
+    },
+    {
+        "type": "equation",
+        "img_path": "images/9529dac906b1cd1139c3ed4f974902b0f8af80d9e51bb7f8c2bf59be530505f2.jpg",
+        "text": "$$\n\\begin{array} { r } { \\gamma ^ { * } = \\operatorname* { m i n } _ { \\eta \\in P _ { p } , X ( \\eta ) \\succ 0 , Y ( \\eta ) \\succ 0 , \\gamma \\succ 0 } \\gamma } \\\\ { \\mathrm { s . t . ~ L M I s } _ { \\eta _ { i } } , i = 1 , 2 , . . . , p } \\end{array}\n$$",
+        "text_format": "latex",
+        "bbox": [
+            163,
+            381,
+            401,
+            421
+        ],
+        "page_idx": 8
+    },
+    {
+        "type": "text",
+        "text": "where $P _ { p } \\in \\mathbb { R } ^ { p _ { s } }$ is the parameter space in which $\\eta$ lies, and $X$ and $Y$ are certain symmetric matrices. The set of $\\mathrm { L M I s } _ { \\eta _ { i } }$ in (35) can be given as, (36a) and (36b), as shown at the bottom of the next page, where $( ^ { * } )$ is the symmetric term in the matrix. ",
+        "bbox": [
+            76,
+            425,
+            490,
+            486
+        ],
+        "page_idx": 8
+    },
+    {
+        "type": "text",
+        "text": "Based on the solutions of (36a) and (36b), the LTI controller at each vertex of the polytope can be obtained as ",
+        "bbox": [
+            76,
+            487,
+            490,
+            516
+        ],
+        "page_idx": 8
+    },
+    {
+        "type": "equation",
+        "img_path": "images/f695380e6f72537450f72af7bde694ea7547dfce34e0c9ebcbdafda99288103a.jpg",
+        "text": "$$\n\\begin{array} { r l } & { D _ { c i } = \\tilde { D } ( \\eta _ { i } ) } \\\\ & { C _ { c i } = \\left[ \\tilde { C } ( \\eta _ { i } ) - D _ { c i } C _ { 2 } X \\right] \\left( M ^ { - 1 } \\right) ^ { T } } \\\\ & { B _ { c i } = \\left( N ^ { - 1 } \\right) ^ { T } \\left[ \\tilde { B } ( \\eta _ { i } ) - Y B _ { 2 } D _ { c i } \\right] } \\\\ & { A _ { c i } = N ^ { - 1 } \\bigg \\{ \\begin{array} { l r } { \\tilde { A } ( \\eta _ { i } ) - N B _ { c i } C _ { 2 } X - Y B _ { 2 } C _ { c i } M ^ { T } } \\\\ { - Y [ A ( \\eta _ { i } ) + B _ { 2 } D _ { c i } C _ { 2 } ] X } \\end{array} \\bigg \\} \\left( M ^ { - 1 } \\right) ^ { T } } \\\\ & { I N ^ { T } = I - X Y , i = 1 , 2 . . . , p . } \\end{array}\n$$",
+        "text_format": "latex",
+        "bbox": [
+            76,
+            521,
+            493,
+            637
+        ],
+        "page_idx": 8
+    },
+    {
+        "type": "text",
+        "text": "Proof: First, decompose matrix $X _ { c l }$ as ",
+        "bbox": [
+            106,
+            643,
+            366,
+            659
+        ],
+        "page_idx": 8
+    },
+    {
+        "type": "equation",
+        "img_path": "images/3c84a566ae22ce5ed84b85effad4a7136b112290767ea1f809b1d0d71e3c6f2b.jpg",
+        "text": "$$\n\\begin{array}{c} X _ { c l } = \\binom { Y } { N ^ { T } } \\quad \\stackrel { N } { * } \\end{array}\n$$",
+        "text_format": "latex",
+        "bbox": [
+            212,
+            662,
+            346,
+            698
+        ],
+        "page_idx": 8
+    },
+    {
+        "type": "text",
+        "text": "and ",
+        "bbox": [
+            76,
+            703,
+            104,
+            715
+        ],
+        "page_idx": 8
+    },
+    {
+        "type": "equation",
+        "img_path": "images/e66cacf1c8d302c557e6960e2bfe9083aea7e70814368799fa4ca68ee894e70e.jpg",
+        "text": "$$\nX _ { c l } ^ { - 1 } = \\binom { X } { M ^ { T } * } M\n$$",
+        "text_format": "latex",
+        "bbox": [
+            200,
+            718,
+            357,
+            753
+        ],
+        "page_idx": 8
+    },
+    {
+        "type": "text",
+        "text": "then, by defining ",
+        "bbox": [
+            76,
+            757,
+            194,
+            772
+        ],
+        "page_idx": 8
+    },
+    {
+        "type": "equation",
+        "img_path": "images/ad95041ba225120eb40b05a82453ecce2e29b36129963007931b7d235f65ba8b.jpg",
+        "text": "$$\n\\Omega _ { 1 } = \\left( \\begin{array} { c c } { { X } } & { { I } } \\\\ { { M ^ { T } } } & { { 0 } } \\end{array} \\right)\n$$",
+        "text_format": "latex",
+        "bbox": [
+            215,
+            776,
+            343,
+            811
+        ],
+        "page_idx": 8
+    },
+    {
+        "type": "text",
+        "text": "and ",
+        "bbox": [
+            76,
+            816,
+            104,
+            829
+        ],
+        "page_idx": 8
+    },
+    {
+        "type": "equation",
+        "img_path": "images/ac0031dafde6d02485210ade180fc1a4a5e7460ac0ee371d352c191727f52d56.jpg",
+        "text": "$$\n\\Omega _ { 2 } = \\left( \\begin{array} { c c } { { I } } & { { Y } } \\\\ { { 0 } } & { { N ^ { T } } } \\end{array} \\right) , X _ { c l } \\Omega _ { 1 } = \\Omega _ { 2 }\n$$",
+        "text_format": "latex",
+        "bbox": [
+            171,
+            832,
+            385,
+            867
+        ],
+        "page_idx": 8
+    },
+    {
+        "type": "text",
+        "text": "holds; next, premultiply and postmultiply the specific matrices to (31) in Theorem 1. The new matrix inequality system can be given as, (38), as shown at the bottom of the next page. ",
+        "bbox": [
+            76,
+            871,
+            490,
+            916
+        ],
+        "page_idx": 8
+    },
+    {
+        "type": "text",
+        "text": "By substituting $A _ { c l } ( \\eta _ { i } ) , B _ { c l } ( \\eta _ { i } ) , C _ { c l } ( \\eta _ { i } )$ , and $D _ { c l } ( \\eta _ { i } )$ , defined in (29), into (38), defining $\\tilde { D } ( \\eta _ { i } ) ~ = ~ D _ { \\mathrm { c i } } , \\tilde { C } ( \\eta _ { i } ) ~ =$ ",
+        "bbox": [
+            76,
+            916,
+            490,
+            946
+        ],
+        "page_idx": 8
+    },
+    {
+        "type": "image",
+        "img_path": "images/0b2e09eb6f5844c3b9ae5371d25df3cb23c0a0fcdc61d25c4df7d80e981f514a.jpg",
+        "image_caption": [
+            "Fig. 8. Illustration of the vertex number reduction. "
+        ],
+        "image_footnote": [],
+        "bbox": [
+            544,
+            73,
+            882,
+            220
+        ],
+        "page_idx": 8
+    },
+    {
+        "type": "text",
+        "text": "$D _ { \\mathrm { c i } } C _ { 2 } X + C _ { \\mathrm { c i } } M ^ { T }$ and $\\begin{array} { r l } { \\tilde { B } ( \\eta _ { i } ) = N B _ { \\mathrm { c i } } + Y B _ { 2 } D _ { \\mathrm { c i } } , \\tilde { A } ( \\eta _ { i } ) } & { { } = } \\end{array}$ $N A _ { \\mathrm { c i } } M ^ { T } + N B _ { \\mathrm { c i } } C _ { 2 } X + Y B _ { 2 } C _ { \\mathrm { c i } } M ^ { T } + Y ( A + B _ { 2 } D _ { \\mathrm { c i } } C _ { 2 } ) X$ ; and after several algebraic operations, (36)–(38) in Proposition 2 can be obtained. This completes the proof. ",
+        "bbox": [
+            508,
+            270,
+            919,
+            332
+        ],
+        "page_idx": 8
+    },
+    {
+        "type": "text",
+        "text": "Remark 3: As can be seen in Fig. 8, if $\\eta _ { 1 }$ and $\\eta _ { 2 }$ are two independent variables, the polytope $\\Theta$ mentioned in Definition 1 should be the entire domain of rectangular $P _ { 1 } P _ { 2 } P _ { 3 } P _ { 4 }$ , which may be too conservative due to the fact that these two time-varying parameters only evolve on the curve of $P _ { 1 } R _ { p } P _ { 4 }$ . Therefore, to reduce the conservativeness of the controller design, following a similar concept in a previous study [33], the triangle $P _ { 1 } P _ { 4 } P _ { 5 }$ composed of the vertices $P _ { 1 }$ , $P _ { 4 }$ , and $P _ { 5 }$ is selected as the polytope in this article. ",
+        "bbox": [
+            508,
+            333,
+            919,
+            468
+        ],
+        "page_idx": 8
+    },
+    {
+        "type": "text",
+        "text": "The coordinates of point $P _ { 5 }$ in Fig. 8 can be given as ",
+        "bbox": [
+            522,
+            469,
+            887,
+            483
+        ],
+        "page_idx": 8
+    },
+    {
+        "type": "equation",
+        "img_path": "images/b59cfa73a823dc6d0d6527315519d17ef65e0da914801387d4f231c64f035fb4.jpg",
+        "text": "$$\nx _ { P _ { 5 } } = \\frac { 2 \\eta _ { \\mathrm { m i n } } \\eta _ { \\mathrm { m a x } } } { \\left( \\eta _ { \\mathrm { m i n } } + \\eta _ { \\mathrm { m a x } } \\right) } , \\quad y _ { P _ { 5 } } = \\frac { 2 } { \\left( \\eta _ { \\mathrm { m i n } } + \\eta _ { \\mathrm { m a x } } \\right) } .\n$$",
+        "text_format": "latex",
+        "bbox": [
+            557,
+            487,
+            857,
+            521
+        ],
+        "page_idx": 8
+    },
+    {
+        "type": "text",
+        "text": "Let $R _ { p }$ be an arbitrary point on the curve $P _ { 1 } R _ { p } P _ { 4 }$ and $R _ { s }$ be the intersection point of line $P _ { 1 } P _ { 4 }$ and line $P _ { 5 } R _ { p }$ . By defining $C O _ { j }$ as the coordinates of point $j$ and $S _ { j k }$ as the length of the line $j k$ , we have ",
+        "bbox": [
+            506,
+            523,
+            919,
+            583
+        ],
+        "page_idx": 8
+    },
+    {
+        "type": "equation",
+        "img_path": "images/a6a4b75b260cb88df8ab51691e954edf54d75510d7d7679f7bc2cbfef2cddc32.jpg",
+        "text": "$$\n\\begin{array} { r l r } { C O _ { R _ { p } } } & { = \\frac { S _ { R _ { p } R _ { s } } } { S _ { P _ { 5 } R _ { s } } } C O _ { P _ { 5 } } + \\frac { S _ { P _ { 5 } R _ { s } } } { S _ { P _ { 5 } R _ { s } } } C O _ { R _ { s } } } & \\\\ & { = \\frac { S _ { R _ { p } R _ { s } } } { S _ { P _ { 5 } R _ { s } } } C O _ { P _ { 5 } } + \\frac { S _ { P _ { 5 } R _ { s } } } { S _ { P _ { 5 } R _ { s } } } \\bigg ( \\frac { S _ { P _ { 1 } R _ { s } } } { S _ { P _ { 1 } P _ { 4 } } } C O _ { P _ { 6 } } + \\frac { S _ { P _ { 4 } R _ { s } } } { S _ { P _ { 1 } P _ { 4 } } } C O _ { P _ { 1 } } \\bigg ) } & \\\\ & { = \\mu _ { 1 } C O _ { P _ { 1 } } + \\mu _ { 2 } C O _ { P _ { 4 } } + \\mu _ { 3 } C O _ { P _ { 5 } } } & { ( 4 0 } \\end{array}\n$$",
+        "text_format": "latex",
+        "bbox": [
+            516,
+            587,
+            913,
+            674
+        ],
+        "page_idx": 8
+    },
+    {
+        "type": "text",
+        "text": "where ",
+        "bbox": [
+            508,
+            679,
+            549,
+            691
+        ],
+        "page_idx": 8
+    },
+    {
+        "type": "equation",
+        "img_path": "images/f8971b72c64e694373287539452f4e3488fdca7c572777e4a9743d80abc0dbb1.jpg",
+        "text": "$$\n\\mu _ { 1 } = \\frac { S _ { P _ { 5 } R _ { s } } } { S _ { P _ { 5 } R _ { s } } } \\frac { S _ { P _ { 4 } R _ { s } } } { S _ { P _ { 1 } P _ { 4 } } } , \\mu _ { 2 } = \\frac { S _ { P _ { 5 } R _ { s } } } { S _ { P _ { 5 } R _ { s } } } \\frac { S _ { P _ { 1 } R _ { s } } } { S _ { P _ { 1 } P _ { 4 } } } , \\mu _ { 3 } = \\frac { S _ { R _ { p } R _ { s } } } { S _ { P _ { 5 } R _ { s } } } .\n$$",
+        "text_format": "latex",
+        "bbox": [
+            531,
+            694,
+            885,
+            729
+        ],
+        "page_idx": 8
+    },
+    {
+        "type": "text",
+        "text": "It is important to note that $\\textstyle \\sum _ { i = 1 } ^ { 3 } \\mu _ { i } = 1$ ; therefore, $( \\mu _ { 1 } , \\mu _ { 2 } , \\mu _ { 3 } )$ is one of the solutions to the convex decomposition problem illustrated in (33). ",
+        "bbox": [
+            506,
+            734,
+            919,
+            780
+        ],
+        "page_idx": 8
+    },
+    {
+        "type": "text",
+        "text": "As illustrated in Theorem 1, once the LTI controllers at each vertex of the polytope are obtained, the LPV controller can be represented as the convex combination of these LTI controllers. Therefore, based on Proposition 2 and (32) and (33) in Theorem 1, the final LPV controller can be represented as ",
+        "bbox": [
+            508,
+            781,
+            919,
+            856
+        ],
+        "page_idx": 8
+    },
+    {
+        "type": "equation",
+        "img_path": "images/355ade5323e9d9e83d1ca4f5234f01c16f0a5c8d5982f61404c0610e2285e746.jpg",
+        "text": "$$\nK ( \\eta ) = \\mu _ { 1 } K ( P _ { 1 } ) + \\mu _ { 2 } K ( P _ { 4 } ) + \\mu _ { 3 } K ( P _ { 5 } )\n$$",
+        "text_format": "latex",
+        "bbox": [
+            565,
+            863,
+            849,
+            880
+        ],
+        "page_idx": 8
+    },
+    {
+        "type": "text",
+        "text": "where $K ( P _ { 1 } ) , \\ K ( P _ { 4 } )$ , and $K ( P _ { 5 } )$ are the LTI controllers obtained at three vertices of the triangle $P _ { 1 } P _ { 4 } P _ { 5 }$ . ",
+        "bbox": [
+            506,
+            886,
+            919,
+            916
+        ],
+        "page_idx": 8
+    },
+    {
+        "type": "text",
+        "text": "In this article, the vehicle minimum and maximum longitudinal velocity are set as 30 and $8 0 ~ \\mathrm { k m / h }$ , respectively. ",
+        "bbox": [
+            508,
+            916,
+            919,
+            946
+        ],
+        "page_idx": 8
+    },
+    {
+        "type": "discarded",
+        "text": "Authorized licensed use limited to: TONGJI UNIVERSITY. Downloaded on April 21,2026 at 01:01:20 UTC from IEEE Xplore. Restrictions apply. ",
+        "bbox": [
+            127,
+            962,
+            861,
+            974
+        ],
+        "page_idx": 8
+    },
+    {
+        "type": "discarded",
+        "text": "IEEE TRANSACTIONS ON TRANSPORTATION ELECTRIFICATION, VOL. 8, NO. 2, JUNE 2022 ",
+        "bbox": [
+            437,
+            36,
+            919,
+            46
+        ],
+        "page_idx": 8
+    },
+    {
+        "type": "discarded",
+        "text": "2354 ",
+        "bbox": [
+            78,
+            36,
+            102,
+            46
+        ],
+        "page_idx": 8
+    },
+    {
+        "type": "image",
+        "img_path": "images/2a97b3cc54e0a274f8c6f036adf69a8b85b30e3022a30c7d9e1bb02ec8c69baa.jpg",
+        "image_caption": [
+            "Fig. 9. LPV synthesis results: transfer functions between control input $u$ and $e _ { \\mathrm { y L } }$ at the minimum and maximum longitudinal velocities. "
+        ],
+        "image_footnote": [],
+        "bbox": [
+            109,
+            74,
+            455,
+            227
+        ],
+        "page_idx": 9
+    },
+    {
+        "type": "text",
+        "text": "Using the YALMIP parser and SeDuMi solver [39], the solution to the $\\gamma$ -optimization problem [see (35)] and LMIs [see (36) and (37)] can be obtained $( \\gamma ^ { * } = 0 . 5 7 7 6 )$ ). $\\gamma ^ { * } \\leq 1$ indicates that all the performance specifications can be satisfied. Fig. 9 shows some synthesis results of the LPV controller, namely, the transfer functions between control input $u$ and $e _ { \\mathrm { y L } }$ at the minimum and maximum longitudinal velocities. ",
+        "bbox": [
+            78,
+            297,
+            488,
+            402
+        ],
+        "page_idx": 9
+    },
+    {
+        "type": "text",
+        "text": "Remark 4: As shown in Fig. 9, at high velocities, the proposed LPV control strategy can introduce phase lead action at mid-frequencies. This is advantageous for designing a trajectory tracking controller for HCVs. In addition, at low frequencies and mid-frequencies, the LPV controller has a higher gain at low velocities in comparison to higher velocities, which can effectively compensate for the lower gain of the lateral position response of HCVs to the steering input at low velocities. ",
+        "bbox": [
+            78,
+            404,
+            490,
+            537
+        ],
+        "page_idx": 9
+    },
+    {
+        "type": "text",
+        "text": "IV. HIL IMPLEMENTATION ",
+        "text_level": 1,
+        "bbox": [
+            189,
+            561,
+            379,
+            575
+        ],
+        "page_idx": 9
+    },
+    {
+        "type": "text",
+        "text": "In this section, in order to validate the effectiveness of the proposed cascade steering control scheme for automated HCVs in real time, an HIL test for the proposed control scheme is implemented. The configuration of the HIL test platform is shown in Fig. 10. ",
+        "bbox": [
+            78,
+            585,
+            490,
+            660
+        ],
+        "page_idx": 9
+    },
+    {
+        "type": "text",
+        "text": "This HIL test platform mainly consists of four parts: 1) the EHCPS system for automated HCVs; 2) the steering resistance torque simulator driven by the Panasonic motor; 3) the Micro-AutoBox embedded computer (dSPACE); and 4) the NI/PXI real-time hardware test system. In the real application, the driving controller of the Panasonic motor receives the signal of desired steering resistance from the vehicle-road system and controls the motor to generate the actual steering resistance, which is measured by the torque sensor. The actual steering resistance is regulated by the driving controller with the reference of desired values and realizes the force feedback to guarantee the correctness of the HIL test platform. Moreover, the Panasonic motor is connected to the EHCPS system by a gear reducer. The active steering forces generated by the EHCPS are used to overcome the steering resistance and produce the actual front wheel angle under the guidance of desired values passed from the controller system. Finally, the actual steering wheel angle is also passed from the controller system to the vehicle-road system to achieve the vehicle lateral control and produce the signal of desired steering resistance. So far, the HIL test platform completes the closed-loop control. The proposed cascade steering control strategy is built in a MATLAB/Simulink environment and encoded into the Micro-AutoBox. The NI/PXI real-time test hardware runs the HCV dynamic model and the road environment. The steering wheel angle tracking control algorithm of the EHCPS system is run on an NXP/Freescale SPC5604P 32-bit microcontroller unit (MCU). Information interchange, such as vehicle states and ",
+        "bbox": [
+            78,
+            660,
+            490,
+            689
+        ],
+        "page_idx": 9
+    },
+    {
+        "type": "image",
+        "img_path": "images/63f0c5a0130a102269a444dbee842629e6bbd89754d92f07c335eaaed1a25791.jpg",
+        "image_caption": [
+            "Fig. 10. HCV automated lateral control HIL test platform. "
+        ],
+        "image_footnote": [],
+        "bbox": [
+            545,
+            73,
+            879,
+            256
+        ],
+        "page_idx": 9
+    },
+    {
+        "type": "text",
+        "text": "",
+        "bbox": [
+            508,
+            299,
+            919,
+            688
+        ],
+        "page_idx": 9
+    },
+    {
+        "type": "table",
+        "img_path": "images/b45d68728e731709d9ae61c2d46988611cfc4cdf3ec76834c68676d73331a5e7.jpg",
+        "table_caption": [],
+        "table_footnote": [],
+        "table_body": "<table><tr><td>[A(ni)X+ XAT (yi) + B2C(ni)+CT (ni)BT （*）T AT(ni)+ A(ni)+CDT(ni)B AT(ni)Y + YA(ni)+ B(ni)C2+C BT (ni)</td></tr><tr><td>BT+DDT（ni）B DBT(ni）+BTYT C1XT +D12C(ni) C1 +DTD(ni)C</td></tr><tr><td>（*）T （*）T</td></tr><tr><td>（*）T （）T &lt;0，i=1,2,...,p (3</td></tr><tr><td>-21 （*）T</td></tr><tr><td>D11 + D12D(ni)D21 -21</td></tr><tr><td>X I Y0 1 Y</td></tr></table>",
+        "bbox": [
+            98,
+            713,
+            895,
+            886
+        ],
+        "page_idx": 9
+    },
+    {
+        "type": "equation",
+        "img_path": "images/fa36e1afdaee0cf0a65ed54504191b5232da1068ff660ba635011a94d9275c55.jpg",
+        "text": "$$\n\\mathrm { d i a g } \\bigl ( \\Omega _ { 1 } ^ { T } \\quad I \\qquad I \\bigr ) \\Bigl [ \\xi _ { [ A _ { d } ( \\eta _ { i } ) , B _ { d } ( \\eta _ { i } ) , C _ { d } ( \\eta _ { i } ) , D _ { d } ( \\eta _ { i } ) ] } ( X _ { c l } , \\gamma ) \\Bigr ] \\mathrm { d i a g } \\bigl ( \\Omega _ { 2 } ^ { T } \\quad I \\quad I \\bigr ) \\prec 0 , \\ i = 1 , 2 , \\ldots , p .\n$$",
+        "text_format": "latex",
+        "bbox": [
+            166,
+            915,
+            815,
+            936
+        ],
+        "page_idx": 9
+    },
+    {
+        "type": "discarded",
+        "text": "XU et al.: CASCADED STEERING CONTROL PARADIGM FOR THE LATERAL AUTOMATION OF HCVs ",
+        "bbox": [
+            76,
+            36,
+            611,
+            46
+        ],
+        "page_idx": 9
+    },
+    {
+        "type": "discarded",
+        "text": "2355 ",
+        "bbox": [
+            895,
+            36,
+            919,
+            46
+        ],
+        "page_idx": 9
+    },
+    {
+        "type": "discarded",
+        "text": "Authorized licensed use limited to: TONGJI UNIVERSITY. Downloaded on April 21,2026 at 01:01:20 UTC from IEEE Xplore. Restrictions apply. ",
+        "bbox": [
+            133,
+            962,
+            866,
+            974
+        ],
+        "page_idx": 9
+    },
+    {
+        "type": "image",
+        "img_path": "images/44e86037b7845a34a711e97bdd0d050225308f4848f5deccd3f6731706cfe13d.jpg",
+        "image_caption": [
+            "Fig. 11. HIL test implementation results for the inner loop controller during the fishhook maneuver. (a) Front wheel angle tracking performance. (b) Motor current. (c) Estimation performance of front lateral tire force with SMO. (d) Estimation performance of the deflection of TB2. "
+        ],
+        "image_footnote": [],
+        "bbox": [
+            199,
+            75,
+            797,
+            337
+        ],
+        "page_idx": 10
+    },
+    {
+        "type": "text",
+        "text": "steering control input, between these hardware platforms can be realized using a CAN and the CAN baud rate of 500 kbit/s in the HIL test platform. ",
+        "bbox": [
+            78,
+            400,
+            490,
+            444
+        ],
+        "page_idx": 10
+    },
+    {
+        "type": "text",
+        "text": "A. HIL Test for the Inner Loop Controller ",
+        "text_level": 1,
+        "bbox": [
+            78,
+            462,
+            362,
+            477
+        ],
+        "page_idx": 10
+    },
+    {
+        "type": "text",
+        "text": "To verify the effectiveness of the proposed cascade steering control scheme, the control performance of the inner loop control strategy should be evaluated first. As shown in Fig. 11(a), the steering command during a fishhook maneuver is adopted to validate the control performance of the inner loop control strategy in this article. Fig. 11(a) shows a comparison of the front wheel angle tracking performance between the proposed feedforward set-point scheduling inner loop control strategy illustrated in Section III-A (denoted as controller $\\mathrm { I L \\_ A } )$ ) and the conventional control method (denoted as controller IL_B). In controller IL_B, the deflection of TB2 is neglected. In other words, we explicitly assume that controlling $\\theta _ { s }$ is equivalent to controlling $i _ { \\mathrm { s g } } i _ { \\mathrm { g s } } \\delta _ { f }$ . To facilitate a fair comparison with controller IL_A, the control parameters of the steering wheel angle tracking in controller IL_B are identical to those used in controller $\\mathrm { I L \\_ A }$ . ",
+        "bbox": [
+            78,
+            479,
+            490,
+            718
+        ],
+        "page_idx": 10
+    },
+    {
+        "type": "text",
+        "text": "As shown in Fig. 11(a), a significant steady-state error occurs in front wheel angle tracking when using controller IL_B. It should be noted that this static angle tracking error cannot be corrected by integral action of the control strategy since the suitable reference steering wheel angle $\\theta _ { s } ^ { d }$ cannot be exactly found for the control framework of controller $\\mathrm { I L } _ { - } \\mathrm { B }$ . On the other hand, based on the idea of compensating TB2 angle $\\alpha _ { t }$ , this static error can be corrected effectively using controller IL_A. Furthermore, in comparison to controller IL_B, controller IL_A can make the front wheel angle response faster and smoother. Overall, in comparison to controller IL_B, both steady and transient performance of front wheel angle tracking responses are improved significantly when using controller IL_A. Fig. 11(b) shows the comparison of motor current with different controllers. From this figure, one can observe that controller $\\mathrm { I L \\_ A }$ can make the motor produce torque in advance, and the amplitude of torque output of controller IL_A is larger than that produced by controller IL_B, which can ensure the rapidity and accuracy of the tracking performance of front wheel angle. Based on the SMO observer designed in this article, the comparisons of estimation results and measured data of front lateral tire force in front wheel angle and the deflection of TB2 are shown in Fig. 11(c) and (d), respectively. As shown in Fig. 11(c), the designed SMO method has a high accuracy and convergence speed when estimating the front lateral tire force. Accordingly, the estimation of the deflection of TB2 can track the real values well, which is imperative for the implementation of the proposed inner loop controller. ",
+        "bbox": [
+            78,
+            722,
+            490,
+            945
+        ],
+        "page_idx": 10
+    },
+    {
+        "type": "table",
+        "img_path": "images/76bd06a4da9978b55b96b2360360b5a39c0c5cc777782900d64a1f0d49e6024b.jpg",
+        "table_caption": [
+            "TABLE I TRANSIENT PERFORMANCE COMPARISON FOR DIFFERENT CONTROL METHODS "
+        ],
+        "table_footnote": [],
+        "table_body": "<table><tr><td rowspan=1 colspan=1>Maneuver</td><td rowspan=1 colspan=1>Controller</td><td rowspan=1 colspan=1>IAE</td><td rowspan=1 colspan=1>ITAE</td></tr><tr><td rowspan=2 colspan=1>Fishhook Maneuver</td><td rowspan=1 colspan=1>IL_A</td><td rowspan=1 colspan=1>0.9305</td><td rowspan=1 colspan=1>3.752</td></tr><tr><td rowspan=1 colspan=1>IL_B</td><td rowspan=1 colspan=1>4.004</td><td rowspan=1 colspan=1>21.56</td></tr><tr><td rowspan=2 colspan=1>Sine Maneuver</td><td rowspan=1 colspan=1>IL_A</td><td rowspan=1 colspan=1>2.256</td><td rowspan=1 colspan=1>19.39</td></tr><tr><td rowspan=1 colspan=1>IL_B</td><td rowspan=1 colspan=1>6.48</td><td rowspan=1 colspan=1>57.68</td></tr></table>",
+        "bbox": [
+            547,
+            450,
+            880,
+            547
+        ],
+        "page_idx": 10
+    },
+    {
+        "type": "text",
+        "text": "",
+        "bbox": [
+            508,
+            570,
+            919,
+            779
+        ],
+        "page_idx": 10
+    },
+    {
+        "type": "text",
+        "text": "In order to further verify the effectiveness of the proposed inner loop control strategy, the steering command during the sine maneuver with increased longitudinal velocity is adopted to make the HIL test, which is shown in Fig. 12. ",
+        "bbox": [
+            508,
+            781,
+            919,
+            840
+        ],
+        "page_idx": 10
+    },
+    {
+        "type": "text",
+        "text": "Fig. 12 can further verify the effectiveness of the proposed control method and its robustness to external uncertain inputs. Fig. 12(a) shows the time-varying velocity input and the tracking process of front wheel angle. From this figure, one can observe that controller IL_A can guarantee the accuracy and rapidity performance during the front wheel angle tracking process, even when the vehicle velocity increases gradually. ",
+        "bbox": [
+            508,
+            842,
+            919,
+            945
+        ],
+        "page_idx": 10
+    },
+    {
+        "type": "discarded",
+        "text": "IEEE TRANSACTIONS ON TRANSPORTATION ELECTRIFICATION, VOL. 8, NO. 2, JUNE 2022 ",
+        "bbox": [
+            436,
+            36,
+            919,
+            46
+        ],
+        "page_idx": 10
+    },
+    {
+        "type": "discarded",
+        "text": "Authorized licensed use limited to: TONGJI UNIVERSITY. Downloaded on April 21,2026 at 01:01:20 UTC from IEEE Xplore. Restrictions apply. ",
+        "bbox": [
+            130,
+            962,
+            861,
+            974
+        ],
+        "page_idx": 10
+    },
+    {
+        "type": "discarded",
+        "text": "2356 ",
+        "bbox": [
+            78,
+            36,
+            102,
+            46
+        ],
+        "page_idx": 10
+    },
+    {
+        "type": "image",
+        "img_path": "images/9b610950750dfadb42e9fb5dbbcfffeca86624f130367a1dc0fb52d1456685e6.jpg",
+        "image_caption": [
+            "Fig. 12. HIL test implementation results for the inner loop controller during sine maneuver with increased longitudinal velocity. (a) Front wheel angle tracking performance. (b) Motor current. (c) Estimation performance of front lateral tire force with SMO. (d) Estimation performance of the deflection of TB2. "
+        ],
+        "image_footnote": [],
+        "bbox": [
+            217,
+            75,
+            782,
+            323
+        ],
+        "page_idx": 11
+    },
+    {
+        "type": "image",
+        "img_path": "images/5abf02c2d36cbe2078302bd9919af0378eab3710948713c2aea6152a103e2c67.jpg",
+        "image_caption": [
+            "Fig. 13. Input of HIL test implementation. (a) Road profile of the target trajectory. (b) Velocity profile of the vehicle. "
+        ],
+        "image_footnote": [],
+        "bbox": [
+            194,
+            377,
+            805,
+            512
+        ],
+        "page_idx": 11
+    },
+    {
+        "type": "text",
+        "text": "The reason for achieving the good tracking performance of controller IL_A is that the SMO has good robustness to the uncertain parameters of the system model, which can ensure the accuracy estimation performance for the front lateral tire force, as shown in Fig. 12(c). Fig. 12(d) shows the comparison of the estimated and actual deflection of TB2, which can further verify the effectiveness of the SMO method. ",
+        "bbox": [
+            78,
+            564,
+            490,
+            669
+        ],
+        "page_idx": 11
+    },
+    {
+        "type": "text",
+        "text": "Moreover, in order to quantitatively justify the advantage of controller $\\mathrm { I L \\_ A }$ in terms of the transient performance improvement of the front wheel angle tracking process, two performance indexes are used to make the comparisons. ",
+        "bbox": [
+            76,
+            670,
+            490,
+            729
+        ],
+        "page_idx": 11
+    },
+    {
+        "type": "text",
+        "text": "1) The IAE [40], a direct and simple performance index, can be used to evaluate the response performance of the control method ",
+        "bbox": [
+            76,
+            731,
+            490,
+            773
+        ],
+        "page_idx": 11
+    },
+    {
+        "type": "equation",
+        "img_path": "images/4f94b8558fa8539d23f63363fa2d46473291d1be8bf964fb4d070e28de48bb47.jpg",
+        "text": "$$\n\\mathrm { I A E } = \\int _ { 0 } ^ { t _ { \\mathrm { l i m } } } { \\lvert \\mathrm { e r r o r } \\lvert d t }\n$$",
+        "text_format": "latex",
+        "bbox": [
+            204,
+            780,
+            351,
+            814
+        ],
+        "page_idx": 11
+    },
+    {
+        "type": "text",
+        "text": "where error means the error between the actual front wheel angle and its reference, error $= \\delta _ { f } ^ { d } - \\delta _ { f } ^ { r }$ , and $t _ { \\mathrm { l i m } }$ represents the total running time. ",
+        "bbox": [
+            78,
+            820,
+            490,
+            866
+        ],
+        "page_idx": 11
+    },
+    {
+        "type": "text",
+        "text": "2) The ITAE [40] can be used to address the settling time and overshoot of the transient response simultaneously, which is shown as ",
+        "bbox": [
+            76,
+            866,
+            490,
+            910
+        ],
+        "page_idx": 11
+    },
+    {
+        "type": "equation",
+        "img_path": "images/b6b92d0a10d0b8ae61c2713160425d37ce3bb1e9486c1fad1ccf0d4490022a0a.jpg",
+        "text": "$$\n\\mathrm { I T A E } = \\int _ { 0 } ^ { t _ { \\mathrm { l i m } } } t { \\lvert { \\bf e } \\mathrm { r r o r } \\rvert } d t .\n$$",
+        "text_format": "latex",
+        "bbox": [
+            196,
+            915,
+            361,
+            950
+        ],
+        "page_idx": 11
+    },
+    {
+        "type": "text",
+        "text": "The comparisons of the performance indexes for the different control methods under fishhook and sine maneuvers are shown in Table I. From this table, we can see that the system response has smaller IAE and ITAE by using controller IL_A than that using controller IL_B, which means the system has smaller overshoots and faster response. This quantitatively demonstrates the superior transient performance improvement of the proposed method over the conventional control method. ",
+        "bbox": [
+            508,
+            565,
+            919,
+            684
+        ],
+        "page_idx": 11
+    },
+    {
+        "type": "text",
+        "text": "In conclusion, the proposed inner loop control strategy (denoted as Controller IL_A) can not only ensure the stable, accurate, and rapid tracking performance for the front wheel angle but also has good robustness to the uncertain parameters of the system model. That is the key factor of lateral control with high performance for HCVs. ",
+        "bbox": [
+            508,
+            685,
+            919,
+            775
+        ],
+        "page_idx": 11
+    },
+    {
+        "type": "text",
+        "text": "B. HIL Test for the Outer Loop Controller ",
+        "text_level": 1,
+        "bbox": [
+            511,
+            792,
+            794,
+            806
+        ],
+        "page_idx": 11
+    },
+    {
+        "type": "text",
+        "text": "The final control objective is to make the HCV track the reference trajectory. Based on the outer loop LPV control strategy and the inner loop feedforward set-point scheduling control strategy, the control performance of the proposed cascade steering control paradigm for HCV lateral automation will be evaluated. In this article, the DLC driving scenario with time-varying longitudinal velocity is considered to verify the effectiveness of the proposed control scheme; the reference trajectory and the longitudinal velocity during DLC are shown in Fig. 13(a) and (b), respectively. The velocity during DLC is set to between 50 and $7 5 ~ \\mathrm { k m / h }$ . ",
+        "bbox": [
+            508,
+            810,
+            919,
+            946
+        ],
+        "page_idx": 11
+    },
+    {
+        "type": "discarded",
+        "text": "XU et al.: CASCADED STEERING CONTROL PARADIGM FOR THE LATERAL AUTOMATION OF HCVs ",
+        "bbox": [
+            76,
+            36,
+            611,
+            46
+        ],
+        "page_idx": 11
+    },
+    {
+        "type": "discarded",
+        "text": "Authorized licensed use limited to: TONGJI UNIVERSITY. Downloaded on April 21,2026 at 01:01:20 UTC from IEEE Xplore. Restrictions apply. ",
+        "bbox": [
+            125,
+            962,
+            859,
+            974
+        ],
+        "page_idx": 11
+    },
+    {
+        "type": "discarded",
+        "text": "2357 ",
+        "bbox": [
+            895,
+            36,
+            919,
+            46
+        ],
+        "page_idx": 11
+    },
+    {
+        "type": "image",
+        "img_path": "images/33e2c841076f132cdccff412151fc00c6fedfc6e72a5e23ac05f418a4457d598.jpg",
+        "image_caption": [
+            "Fig. 14. HIL test implementation results for the outer loop controller. (a) Lateral tracking error comparison. (b) Yaw angle error comparison. (c) Steering wheel angle control measurement comparison. (d) Front lateral tire force comparison. "
+        ],
+        "image_footnote": [],
+        "bbox": [
+            174,
+            75,
+            823,
+            335
+        ],
+        "page_idx": 12
+    },
+    {
+        "type": "text",
+        "text": "",
+        "bbox": [
+            76,
+            388,
+            488,
+            417
+        ],
+        "page_idx": 12
+    },
+    {
+        "type": "text",
+        "text": "Based on the HIL test platform, multiple performance indexes for the vehicle trajectory tracking of the proposed cascade steering control strategy (denoted as controller A) in a DLC driving scenario are shown in Fig. 14 (for brevity, only some representative performance indexes are presented here). In addition, the conventional control scheme (denoted as controller B) for HCV lateral automation is used to facilitate comparison. In controller B, the LPV control strategy is adopted as the outer loop controller, and the controller IL_B mentioned previously is adopted as the inner loop controller. In comparison to controller A, the dynamic behavior of the steering subsystem is neglected in controller B. Moreover, in order to verify the effectiveness of the proposed LPV control strategy, the standard $H \\infty$ approach based on the $\\mu$ synthesis is carried out to design the outer loop controller when the controller $\\mathrm { I L \\_ A }$ mentioned previously is adopted as the inner loop controller (the control scheme is denoted as controller C). As for this controller C, the modeling and weight functions proposed in this article are used to design the outer loop controller, and the vehicle velocity is taken as the uncertainty disturbance to realize the adaptive of the outer loop controller to this time-varying parameter, which can improve the fairness of the comparison with the controller A based on the LPV control strategy. ",
+        "bbox": [
+            78,
+            420,
+            490,
+            780
+        ],
+        "page_idx": 12
+    },
+    {
+        "type": "text",
+        "text": "Fig. 14(a) and (b) shows the comparison of the lateral position error and the yaw angle error of different controllers. As can be seen in these figures, controllers A, B, and C can all obtain satisfactory trajectory tracking performance with acceptable lateral error and yaw angle error (the maximum lateral and yaw angle errors are less than $0 . 4 \\mathrm { ~ m ~ }$ and $3 . 5 ^ { \\circ }$ , respectively). The proposed outer loop controllers with the LPV control strategy and the $H \\infty$ approach allow the vehicle to complete the DLC driving task with satisfactory performance when the longitudinal velocity is time-varying. Controller B can also complete the DLC task because the static error of the front wheel angle tracking in the inner loop controller can be eventually corrected in the outer loop controller. ",
+        "bbox": [
+            78,
+            781,
+            490,
+            944
+        ],
+        "page_idx": 12
+    },
+    {
+        "type": "text",
+        "text": "",
+        "bbox": [
+            508,
+            388,
+            918,
+            433
+        ],
+        "page_idx": 12
+    },
+    {
+        "type": "text",
+        "text": "In Fig. 14(a) and (b), it can be seen that the peak values of lateral error and yaw angle error for controller A are reduced by $43 \\%$ and $3 5 \\%$ compared to those of controller B and by $47 \\%$ and $33 \\%$ compared to those of controller C, respectively. The steering wheel angles (in degrees) measured during HIL implementation for controllers A, B, and C are shown in Fig. 14(c). It can be seen that, compared with controllers B and C, controller A has a larger steering wheel angle. This could be because, in contrast to controller B, the deflection of TB2 in the steering subsystem is considered explicitly in controller A; in contrast to controller B, the influence of the time-varying longitudinal velocity on the vehicle tracking process is also considered explicitly in controller A. Moreover, the lateral position, yaw angle, and steering wheel angle responses for controller A are smoother than those for controller B and controller C. Fig. 14(d) shows the estimation results of the front lateral tire force in controller A. Overall, HIL implementation results show that controllers A, B, and C can all accomplish the DLC task. It should be noted that controller A with the proposed LPV strategy provides better trajectory tracking performance, with a lower level of lateral error and yaw angle error, and smoother lateral position, yaw angle, and steering wheel angle responses. ",
+        "bbox": [
+            508,
+            436,
+            919,
+            779
+        ],
+        "page_idx": 12
+    },
+    {
+        "type": "text",
+        "text": "V. CONCLUSION ",
+        "text_level": 1,
+        "bbox": [
+            655,
+            796,
+            772,
+            809
+        ],
+        "page_idx": 12
+    },
+    {
+        "type": "text",
+        "text": "In this article, a novel cascade steering control framework consisting of an outer vehicle lateral dynamics controller and an inner steering subsystem controller is developed for HCV lateral automation. The outer loop controller based on the LPV control technique is proposed to mitigate the issues arising from the intrinsic parameter-varying nonlinearity of the vehicle lateral dynamics model with respect to the longitudinal velocity and minimize the influence of the external disturbance on the trajectory tracking the performance of HCVs. ",
+        "bbox": [
+            508,
+            811,
+            918,
+            945
+        ],
+        "page_idx": 12
+    },
+    {
+        "type": "discarded",
+        "text": "Authorized licensed use limited to: TONGJI UNIVERSITY. Downloaded on April 21,2026 at 01:01:20 UTC from IEEE Xplore. Restrictions apply. ",
+        "bbox": [
+            130,
+            962,
+            861,
+            974
+        ],
+        "page_idx": 12
+    },
+    {
+        "type": "discarded",
+        "text": "IEEE TRANSACTIONS ON TRANSPORTATION ELECTRIFICATION, VOL. 8, NO. 2, JUNE 2022 ",
+        "bbox": [
+            436,
+            36,
+            919,
+            46
+        ],
+        "page_idx": 12
+    },
+    {
+        "type": "discarded",
+        "text": "2358 ",
+        "bbox": [
+            78,
+            36,
+            102,
+            46
+        ],
+        "page_idx": 12
+    },
+    {
+        "type": "text",
+        "text": "The feedforward set-point scheduling control scheme with SMO is also designed to realize the good tracking performance of the front wheel angle in the EHCPS system for the further trajectory tracking performance improvements of the HCV. Finally, the HIL test platform is used to verify the effectiveness of the proposed control scheme for HCV. The following conclusions can be drawn. ",
+        "bbox": [
+            78,
+            70,
+            490,
+            176
+        ],
+        "page_idx": 13
+    },
+    {
+        "type": "text",
+        "text": "1) In comparison to controller IL_B, controller IL_A (proposed in this article) can significantly improve the steady and transient-state performance of front wheel angle tracking responses; ",
+        "bbox": [
+            76,
+            178,
+            490,
+            236
+        ],
+        "page_idx": 13
+    },
+    {
+        "type": "text",
+        "text": "2) The outer loop LPV controller designed in this article can obtain satisfactory trajectory tracking performance when the longitudinal velocity is time-varying; ",
+        "bbox": [
+            76,
+            238,
+            490,
+            282
+        ],
+        "page_idx": 13
+    },
+    {
+        "type": "text",
+        "text": "3) Controller A (proposed in this article) can provide a better trajectory tracking performance, with a lower level of lateral error and yaw angle error, and smoother lateral position, yaw angle, and steering wheel angle responses in comparison to controllers B and C. ",
+        "bbox": [
+            78,
+            284,
+            490,
+            357
+        ],
+        "page_idx": 13
+    },
+    {
+        "type": "text",
+        "text": "In future works, the more complete control-oriented LPV control model depending especially on vehicle cornering stiffness will be considered in the outer loop controller to further improve vehicle lateral control performance. What is more, the field test with the real vehicle will be used to verify the effectiveness of the proposed control paradigm. ",
+        "bbox": [
+            78,
+            358,
+            490,
+            448
+        ],
+        "page_idx": 13
+    },
+    {
+        "type": "text",
+        "text": "APPENDIX ",
+        "text_level": 1,
+        "bbox": [
+            246,
+            467,
+            320,
+            479
+        ],
+        "page_idx": 13
+    },
+    {
+        "type": "text",
+        "text": "This appendix provides proof of Proposition 1. Considering the following differentiable positive-definite Lyapunov function: ",
+        "bbox": [
+            76,
+            484,
+            490,
+            529
+        ],
+        "page_idx": 13
+    },
+    {
+        "type": "equation",
+        "img_path": "images/b0fb77e1ceaf6717a72706eb1da0bc02e34c3c3d1b3ab8e0783146d7259596fd.jpg",
+        "text": "$$\n\\begin{array} { r l r } {  { V ( \\tilde { x } _ { o } ) = \\frac { 1 } { 2 } \\tilde { \\psi } ^ { 2 } + \\frac { 1 } { 2 } \\big ( \\tilde { F } _ { \\mathrm { y f } } + \\tilde { F } _ { \\mathrm { y r } } \\big ) ^ { 2 } + \\frac { 1 } { 2 } \\big ( \\tilde { F } _ { \\mathrm { y f } } l _ { f } - \\tilde { F } _ { \\mathrm { y r } } l _ { r } \\big ) ^ { 2 } } } \\\\ & { } & { = \\Phi _ { 1 } + \\Phi _ { 2 } + \\Phi _ { 3 } . \\qquad ( } \\end{array}\n$$",
+        "text_format": "latex",
+        "bbox": [
+            107,
+            531,
+            459,
+            579
+        ],
+        "page_idx": 13
+    },
+    {
+        "type": "text",
+        "text": "It is well known that, if the derivative of $V ( \\tilde { x } _ { 0 } )$ is negative, then the $V ( \\tilde { x } _ { 0 } )$ will converge to zero. This means that $\\tilde { \\dot { \\psi } } {  } ~ 0 , ( \\tilde { F } _ { \\mathrm { y f } } { + } \\tilde { F } _ { \\mathrm { y r } } )  0 , ( \\tilde { F } _ { \\mathrm { y f } } l _ { f } { - } \\tilde { F } _ { \\mathrm { y r } } l _ { r } )  0$ , and consequence: $\\psi  \\psi$ and convergence $( \\tilde { F } _ { \\mathrm { v f } } + \\tilde { F } _ { \\mathrm { y r } } )  0$ imply two possibilities at the switch surface: 1) $\\tilde { F } _ { \\mathrm { y f } } \\to 0$ and $\\tilde { F } _ { \\mathrm { v r } }  0$ , and then, $\\hat { F } _ { \\mathrm { y f } } \\to F _ { \\mathrm { y f } }$ and $\\hat { F } _ { \\mathrm { y r } }  F _ { \\mathrm { y r } } ; \\hat { 2 }$ ) $\\tilde { F } _ { \\mathrm { y f } }  - \\tilde { F } _ { \\mathrm { y f } }$ , and then, the convergence $( \\tilde { F } _ { \\mathrm { y f } } l _ { f } { - } \\tilde { F } _ { \\mathrm { y r } } l _ { r } ) \\dot { {  } } 0$ implies $\\tilde { F } _ { \\mathrm { y r } } ( \\boldsymbol { l } _ { f } + \\boldsymbol { l } _ { r } )  0$ ; this entails the convergence $\\hat { F } _ { \\mathrm { y f } } \\to F _ { \\mathrm { y f } }$ and $\\hat { F } _ { \\mathrm { y r } } \\to F _ { \\mathrm { y r } }$ . Based on the analysis above, if the derivative of $V ( \\tilde { x } _ { 0 } )$ is negative, then the estimation states $\\hat { x } _ { o }$ will converge to real states $x _ { o }$ , and the derivative of $V ( \\tilde { x } _ { 0 } )$ is given as ",
+        "bbox": [
+            78,
+            584,
+            490,
+            756
+        ],
+        "page_idx": 13
+    },
+    {
+        "type": "equation",
+        "img_path": "images/6955e2bd0ce2cd18861bf726004d23aa63a5193ed1460ed0c243a983194aadfc.jpg",
+        "text": "$$\n\\dot { V } ( \\tilde { x } _ { o } ) = \\dot { \\Phi } _ { 1 } + \\dot { \\Phi } _ { 2 } + \\dot { \\Phi } _ { 3 } .\n$$",
+        "text_format": "latex",
+        "bbox": [
+            194,
+            761,
+            362,
+            780
+        ],
+        "page_idx": 13
+    },
+    {
+        "type": "text",
+        "text": "The derivative of $\\Phi _ { 1 }$ can be given as ",
+        "bbox": [
+            94,
+            787,
+            344,
+            803
+        ],
+        "page_idx": 13
+    },
+    {
+        "type": "equation",
+        "img_path": "images/e56aa8abc1a38092e63edfde49f0484dc0b531a5986c63110424a494c3d44d85.jpg",
+        "text": "$$\n\\begin{array} { r l } & { \\dot { \\Phi } _ { 1 } = \\dot { \\tilde { \\psi } } \\dot { \\tilde { \\psi } } } \\\\ & { \\quad = \\tilde { \\dot { \\psi } } \\Bigg [ \\cfrac { 1 } { I _ { z z } } \\big ( \\tilde { F } _ { \\mathrm { y f } } l _ { f } - \\tilde { F } _ { \\mathrm { y r } } l _ { r } \\big ) - \\rho _ { 1 } \\mathrm { s g n } \\Big ( \\tilde { \\dot { \\psi } } \\Big ) } \\\\ & { \\qquad - \\rho _ { 2 } \\mathrm { s g n } \\big ( \\tilde { F } _ { \\mathrm { y f } } + \\tilde { F } _ { \\mathrm { y r } } \\big ) \\Bigg ] . } \\end{array}\n$$",
+        "text_format": "latex",
+        "bbox": [
+            142,
+            808,
+            423,
+            900
+        ],
+        "page_idx": 13
+    },
+    {
+        "type": "text",
+        "text": "Based on (21a) in Proposition 1 and triangle inequality ",
+        "bbox": [
+            93,
+            902,
+            467,
+            917
+        ],
+        "page_idx": 13
+    },
+    {
+        "type": "equation",
+        "img_path": "images/05e864269ac18a895cb300928a605aee66a1fe91471efa9dac27274c4ee5633e.jpg",
+        "text": "$$\n\\dot { \\Phi } _ { 1 } < - \\tilde { \\dot { \\psi } } \\mathrm { s g n } \\Big ( \\tilde { \\dot { \\psi } } \\Big ) < 0 .\n$$",
+        "text_format": "latex",
+        "bbox": [
+            199,
+            922,
+            357,
+            949
+        ],
+        "page_idx": 13
+    },
+    {
+        "type": "text",
+        "text": "In (21a), $\\rho _ { 2 }$ is set as 0; then, at the switching surface $\\tilde { \\dot { \\psi } } = 0$ , this result implies ",
+        "bbox": [
+            506,
+            69,
+            919,
+            101
+        ],
+        "page_idx": 13
+    },
+    {
+        "type": "equation",
+        "img_path": "images/00ccb0a9613a8daeb81016d91402efdcecfbb1a2ee098a95bb7074939432b891.jpg",
+        "text": "$$\n\\mathrm { s g n } \\Big ( \\tilde { \\dot { \\psi } } \\Big ) = \\frac { 1 } { \\rho _ { 1 } I _ { z z } } \\big ( \\tilde { F } _ { \\mathrm { y f } } l _ { f } - \\tilde { F } _ { \\mathrm { y r } } l _ { r } \\big ) .\n$$",
+        "text_format": "latex",
+        "bbox": [
+            598,
+            102,
+            818,
+            135
+        ],
+        "page_idx": 13
+    },
+    {
+        "type": "text",
+        "text": "The derivative of $\\Phi _ { 2 }$ can be given as ",
+        "bbox": [
+            524,
+            138,
+            776,
+            154
+        ],
+        "page_idx": 13
+    },
+    {
+        "type": "equation",
+        "img_path": "images/af289281398820f699b1e50b8aca018af897fc93188076fb1bd9ed4977a1b1bf.jpg",
+        "text": "$$\n\\begin{array} { r l } & { \\dot { \\Phi } _ { 2 } = \\bigl ( \\tilde { F } _ { \\mathrm { y f } } + \\tilde { F } _ { \\mathrm { y r } } \\bigr ) \\Bigl ( \\dot { \\tilde { F } } _ { \\mathrm { y f } } + \\dot { \\tilde { F } } _ { \\mathrm { y r } } \\Bigr ) } \\\\ & { \\qquad = - \\mathrm { s g n } \\Bigl ( \\dot { \\tilde { \\psi } } \\Bigr ) \\bigl [ \\bigl ( \\tilde { F } _ { \\mathrm { y f } } + \\tilde { F } _ { \\mathrm { y r } } \\bigr ) ( \\rho _ { 3 } + \\rho _ { 5 } ) \\bigr ] } \\\\ & { \\qquad - \\mathrm { s g n } \\bigl ( \\tilde { F } _ { \\mathrm { y f } } + \\tilde { F } _ { \\mathrm { y r } } \\bigr ) \\bigl [ \\bigl ( \\tilde { F } _ { \\mathrm { y f } } + \\tilde { F } _ { \\mathrm { y r } } \\bigr ) ( \\rho _ { 4 } + \\rho _ { 6 } ) \\bigr ] . } \\end{array}\n$$",
+        "text_format": "latex",
+        "bbox": [
+            557,
+            155,
+            870,
+            229
+        ],
+        "page_idx": 13
+    },
+    {
+        "type": "text",
+        "text": "Substituting (21b) and (21c) in Proposition 1 into (A-6) yields ",
+        "bbox": [
+            506,
+            233,
+            919,
+            263
+        ],
+        "page_idx": 13
+    },
+    {
+        "type": "equation",
+        "img_path": "images/fbc2cec50b011b56d2f207594a34ef863f82b171ff6208d49b389b77355d27aa.jpg",
+        "text": "$$\n\\dot { \\Phi } _ { 2 } = - \\mathrm { s g n } \\bigl ( \\tilde { F } _ { \\mathrm { y f } } + \\tilde { F } _ { \\mathrm { y r } } \\bigr ) \\biggl ( 1 + \\frac { l _ { r } } { l _ { f } } \\biggr ) \\rho _ { 6 } \\bigl ( \\tilde { F } _ { \\mathrm { y f } } + \\tilde { F } _ { \\mathrm { y r } } \\bigr ) < 0 .\n$$",
+        "text_format": "latex",
+        "bbox": [
+            522,
+            263,
+            867,
+            300
+        ],
+        "page_idx": 13
+    },
+    {
+        "type": "text",
+        "text": "Besides, the derivative of $\\Phi _ { 3 }$ can be given as ",
+        "bbox": [
+            522,
+            303,
+            831,
+            318
+        ],
+        "page_idx": 13
+    },
+    {
+        "type": "equation",
+        "img_path": "images/d8ffa374da2e4aabfa9ae54e5f2911d1b02e30b56c32c564fbb3a8f8353e5a00.jpg",
+        "text": "$$\n\\begin{array} { r l } & { \\dot { \\Phi } _ { 3 } = \\left( \\tilde { F } _ { \\mathrm { y f } } l _ { f } - \\tilde { F } _ { \\mathrm { y r } } l _ { r } \\right) \\left( \\dot { \\tilde { F } } _ { \\mathrm { y f } } l _ { f } - \\dot { \\tilde { F } } _ { \\mathrm { y r } } l _ { r } \\right) } \\\\ & { \\quad = \\left( \\tilde { F } _ { \\mathrm { y f } } l _ { f } - \\tilde { F } _ { \\mathrm { y r } } l _ { r } \\right) \\left[ \\left( - l _ { f } \\rho _ { 3 } + l _ { r } \\rho _ { 5 } \\right) \\mathrm { s g n } { \\left( \\tilde { \\dot { \\psi } } \\right) } \\right. } \\\\ & { \\quad \\quad \\left. + \\left( - l _ { f } \\rho _ { 4 } + l _ { r } \\rho _ { 6 } \\right) \\mathrm { s g n } { \\left( \\tilde { F } _ { \\mathrm { y f } } + \\tilde { F } _ { \\mathrm { y r } } \\right) } \\right] . } \\end{array}\n$$",
+        "text_format": "latex",
+        "bbox": [
+            558,
+            319,
+            867,
+            393
+        ],
+        "page_idx": 13
+    },
+    {
+        "type": "text",
+        "text": "Applying results in (A-5) and choosing $\\rho _ { 3 } = - \\rho _ { 5 }$ , as given in (21c) in Proposition 1, (A-8) becomes ",
+        "bbox": [
+            508,
+            398,
+            919,
+            428
+        ],
+        "page_idx": 13
+    },
+    {
+        "type": "equation",
+        "img_path": "images/69d24e554b20140e77da909b6cf09ad0cf295ba79ee2aef77eaf6e6aac058c0b.jpg",
+        "text": "$$\n\\begin{array} { r l } & { \\dot { \\Phi } _ { 3 } = \\left( \\tilde { F } _ { \\mathrm { y f } } l _ { f } - \\tilde { F } _ { \\mathrm { y r } } l _ { r } \\right) \\bigg [ \\frac { \\rho _ { 5 } } { \\rho _ { 1 } I _ { z z } } \\big ( l _ { f } + l _ { r } \\big ) \\left( \\tilde { F } _ { \\mathrm { y f } } l _ { f } - \\tilde { F } _ { \\mathrm { y r } } l _ { r } \\right) } \\\\ & { ~ + \\left( - l _ { f } \\rho _ { 4 } + l _ { r } \\rho _ { 6 } \\right) \\mathrm { s g n } \\big ( \\tilde { F } _ { \\mathrm { y f } } + \\tilde { F } _ { \\mathrm { y r } } \\big ) \\bigg ] . } \\end{array}\n$$",
+        "text_format": "latex",
+        "bbox": [
+            508,
+            429,
+            913,
+            497
+        ],
+        "page_idx": 13
+    },
+    {
+        "type": "text",
+        "text": "Then, substituting (21c) in Proposition 1 into (A-9) yields ",
+        "bbox": [
+            522,
+            520,
+            916,
+            535
+        ],
+        "page_idx": 13
+    },
+    {
+        "type": "equation",
+        "img_path": "images/261abcfaeb04dc5922a6e67471329fbbb03ef500acbc6f4e5c9201e6904a7d89.jpg",
+        "text": "$$\n\\dot { \\Phi } _ { 3 } = \\frac { \\rho _ { 5 } } { \\rho _ { 1 } I _ { z z } } \\big ( l _ { f } + l _ { r } \\big ) \\big ( \\tilde { F } _ { \\mathrm { y f } } l _ { f } - \\tilde { F } _ { \\mathrm { y r } } l _ { r } \\big ) ^ { 2 } < 0 .\n$$",
+        "text_format": "latex",
+        "bbox": [
+            568,
+            536,
+            848,
+            566
+        ],
+        "page_idx": 13
+    },
+    {
+        "type": "text",
+        "text": "Based on the illustration mentioned above, the derivative of the Lyapunov function $\\dot { V } ( \\tilde { x } _ { 0 } )$ is negative definite based on the selected gain values of SMO. Therefore, the error of state estimation $\\tilde { x } _ { o }$ will asymptotically converge zero. This completes the proof. ",
+        "bbox": [
+            508,
+            570,
+            919,
+            645
+        ],
+        "page_idx": 13
+    },
+    {
+        "type": "text",
+        "text": "VI. CONFLICT OF INTEREST ",
+        "text_level": 1,
+        "bbox": [
+            614,
+            659,
+            813,
+            672
+        ],
+        "page_idx": 13
+    },
+    {
+        "type": "text",
+        "text": "The authors declare that they have no conflict of interest. ",
+        "bbox": [
+            521,
+            674,
+            910,
+            688
+        ],
+        "page_idx": 13
+    },
+    {
+        "type": "text",
+        "text": "REFERENCES ",
+        "text_level": 1,
+        "bbox": [
+            666,
+            703,
+            759,
+            715
+        ],
+        "page_idx": 13
+    },
+    {
+        "type": "text",
+        "text": "[1] U. Montanaro, S. Dixit, S. Fallah, M. A. Dianati Stevens, D. Oxtoby, and A. Mouzakitis, “Towards connected autonomous driving: Review of use-cases,” Vehicle Syst. Dyn., vol. 57, no. 6, pp. 779–814, 2019.   \n[2] K. P. Divakarla, A. Emadi, and S. Razavi, “A cognitive advanced driver assistance systems architecture for autonomous-capable electrified vehicles,” IEEE Trans. Transp. Electrific., vol. 5, no. 1, pp. 48–58, Mar. 2019.   \n[3] V. Turri, B. Besselink, and K. H. Johansson, “Cooperative look-ahead control for fuel-efficient and safe heavy-duty vehicle platooning,” IEEE Trans. Control Syst. Technol., vol. 25, no. 1, pp. 12–28, Jan. 2017.   \n[4] B. Besselink and K. H. Johansson, “String stability and a delay-based spacing policy for vehicle platoons subject to disturbances,” IEEE Trans. Autom. Control, vol. 62, no. 9, pp. 4376–4391, Sep. 2017.   \n[5] A. Alam, B. Besselink, V. Turri, J. Martensson, and K. H. Johansson, “Heavy-duty vehicle platooning for sustainable freight transportation: A cooperative method to enhance safety and efficiency,” IEEE Control Syst. Mag., vol. 35, no. 6, pp. 34–56, Dec. 2015.   \n[6] S. Tsugawa, S. Jeschke, and S. E. Shladover, “A review of truck platooning projects for energy savings,” IEEE Trans. Intell. Veh., vol. 1, no. 1, pp. 68–77, Mar. 2016. effect of a hybrid electric-power steering system for commercial vehicles,” Proc. Inst. Mech. Eng., D, J. Automobile Eng., vol. 233, no. 6, pp. 1632–1648, 2019. [8] A. S. Trigell, M. Rothhämel, J. Pauwelussen, and K. Kural, “Advanced vehicle dynamics of heavy trucks with the perspective of road safety,” Vehicle Syst. Dyn., vol. 55, no. 10, pp. 1572–1617, Oct. 2017. [9] The Steering Products of ZF for Trucks. Accessed: Jan. 21, 2021. [Online]. Available: https://www.zf.com/corporate/en_de/products/ product_range/commercial_vehicles/trucks_css_reax_gege_ mounted.shtml [10] X. Cao, Y. Tian, X. Ji, and B. Qiu, “Fault-tolerant controller design for path following of the autonomous vehicle under the faults in braking actuators,” IEEE Trans. Transp. Electrific., vol. 7, no. 4, pp. 2530–2540, Dec. 2021. [11] N. R. Kapania and J. C. Gerdes, “Design of a feedback-feedforward steering controller for accurate path tracking and stability at the limits of handling,” Veh. Syst. Dyn., vol. 53, no. 12, pp. 1687–1704, Dec. 2015. [12] M. Kati, H. Koroglu, and J. Fredriksson, “Robust lateral control of longcombination vehicles under moments of inertia and tyre cornering stiffness uncertainties,” Vehicle Syst. Dyn., vol. 57, no. 12, pp. 1847–1873, 2019. [13] S. Li, H. Chen, R. Li, Z. Liu, Z. Wang, and Z. Xin, “Predictive lateral control to stabilise highly automated vehicles at tire-road friction limits,” Vehicle Syst. Dyn., vol. 58, no. 5, pp. 768–786, 2020. [14] P. Hingwe, H.-S. Tan, A. K. Packard, and M. Tomizuka, “Linear parameter varying controller for automated lane guidance: Experimental study on tractor-trailers,” IEEE Trans. Control Syst. Technol., vol. 10, no. 6, pp. 793–806, Nov. 2002. [15] X. Ji, Y. Liu, X. He, K. Yang, X. Na, C. Lv, and Y. Liu, “Interactive control paradigm-based robust lateral stability controller design for autonomous automobile path tracking with uncertain disturbance: A dynamic game approach,” IEEE Trans. Veh. Technol., vol. 67, no. 8, pp. 6906–6920, Aug. 2018. [16] A. Latif, N. Chalhoub, and V. Pilipchuk, “Control of the nonlinear dynamics of a truck and trailer combination,” Nonlinear Dyn., vol. 99, pp. 2505–2526, Jan. 2020. [17] M. Tai and M. Tomizuka, “Robust lateral control of heavy-duty vehicles for automated highway systems,” in Proc. 14th Triennial World Congr., Beijing, China, 1999, pp. 3671–3675. [18] C. Hwang, C. Yang, and J. Hung, “Path tracking of an autonomous ground vehicle with different payloads by hierarchical improved fuzzy dynamic sliding-mode control,” IEEE Trans. Fuzzy Syst., vol. 26, no. 2, pp. 899–914, Apr. 2018. [19] Y. Zhang, A. Khajepour, E. Hashemi, Y. Qin, and Y. Huang, “Reconfigurable model predictive control for articulated vehicle stability with   \npp. 308–317, Mar. 2020.[20] E. Kayacan, W. Saeys, H. Ramon, C. Belta, and J. M. Peschel, unmanned ground vehicle,” IEEE/ASME Trans. Mechatronics, vol. 23, no. 5, pp. 2023–2030, Oct. 2018. [21] C. Chen and M. Tomizuka, “Lateral control of commercial heavy vehicles,” Vehicle Syst. Dyn., vol. 33, no. 6, pp. 391–420, Jun. 2000. [22] L.-K. Chen and Y.-A. Shieh, “Jackknife prevention for articulated vehicles using model reference adaptive control,” Proc. Inst. Mech. Eng., D, J. Automobile Eng., vol. 225, no. 1, pp. 28–42, Jan. 2011. [23] S. Cao, Y. Qin, L. Zhao, and M. Shen, “Modeling the development of vehicle lateral control skills in a cognitive architecture,” Transp. Res. F: Traffic Psychol. Behav., vol. 32, pp. 1–10, Jul. 2015. [24] M. Abroshan, M. Taiebat, A. Goodarzi, and A. Khajepour, “Automatic steering control in tractor semi-trailer vehicles for low-speed maneuverability enhancement,” Proc. Inst. Mech. Eng., K, J. Multi-Body Dyn., vol. 231, no. 1, pp. 83–102, 2017. [25] Y. Liu, X. Ji, K. Yang, X. He, X. Na, and Y. Liu, “Finite-time optimized robust control with adaptive state estimation algorithm for autonomous heavy vehicle,” Mech. Syst. Signal Process., vol. 139, May 2020, Art. no. 106616. [26] P. Hingwe, J. Wang, M. Tai, and M. Tomizuka, “Lateral control of heavy vehicles for automated systems: Final report for MOU 313,” Univ. California, Berkeley, CA, USA, PATH Res. Rep. UCB-ITS-PRR-2003- 10. [27] A. Mary, A. Mathew, and J. Jacob, “A robust H-infinity control approach of uncertain tractor trailer system,” IETE J. Res., vol. 59, no. 1, pp. 38–47, 2014.   \n[28] M. Tai and M. Tomizuka, “Nonlinear robust loop shaping controller design for automated lane guidance of heavy vehicles,” in Proc. Amer. Control Conf. (ACC), Chicago, IL, USA, Jun. 2000, pp. 2028–2032. [29] A.-T. Nguyen, P. Chevrel, and F. Claveau, “LPV static output feedback for constrained direct tilt control of narrow tilting vehicles,” IEEE Trans.   \n[30] H. Zhang, X. Zhang, and J. Wang, “Robust gain-scheduling energyto-peak control of vehicle lateral dynamics stabilisation,” Vehicle Syst. Dyn., vol. 52, no. 3, pp. 309–340, 2014.   \n[31] R. E. Benton and D. Smith, “A static-output-feedback design procedure for robust emergency lateral control of a highway vehicle,” IEEE Trans. Control Syst. Technol., vol. 13, no. 4, pp. 618–623, Jul. 2005.   \n[32] X. Huang, H. Zhang, G. Zhang, and J. Wang, “Robust weighted gainscheduling $H _ { \\infty }$ vehicle lateral motion control with considerations of steering system backlash-type hysteresis,” IEEE Trans. Control Syst. Technol., vol. 22, no. 5, pp. 1740–1753, Sep. 2014.   \n[33] J. Loof, I. Besselink, and H. Nijmeijer, “Implementation and validation of a three degrees of freedom steering-system model in a full vehicle model,” Vehicle Syst. Dyn., vol. 57, no. 1, pp. 86–107, Jan. 2019.   \n[34] M. Tai, P. Hingwe, and M. Tomizuka, “Modeling and control of steering system of heavy vehicles for automated highway systems,” IEEE/ASME Trans. Mechatronics, vol. 9, no. 4, pp. 609–618, Dec. 2004.   \n[35] H. Imine and M. Djemai, “Switched control for reducing impact of vertical forces on road and heavy-vehicle rollover avoidance,” IEEE Trans. Veh. Technol., vol. 65, no. 6, pp. 4044–4052, Jun. 2016.   \n[36] X. Clarys, C. Canudas-de-Wit, and H. Béchart, “Modeling and control of steering actuator for heavy duty vehicles,” in Proc. Eur. Control Conf. (ECC), Karlsruhe, Germany, Aug./Sep. 1999, pp. 1399–1404.   \n[37] G. Baffet, A. Charara, and D. Lechner, “Estimation of vehicle sideslip, tire force and wheel cornering stiffness,” Control Eng. Pract., vol. 17, no. 11, pp. 1255–1264, 2009.   \n[38] Z. Ma, X. Ji, and Y. J. Zhang Yang, “State estimation in roll dynamics for commercial vehicles,” Vehicle Syst. Dyn., vol. 55, pp. 313–337, 2017.   \n[39] M. Doumiati et al., “Integrated vehicle dynamics control via coordination of active front steering and rear braking,” Eur. J. Control, vol. 19, no. 2, pp. 121–143, 2013.   \n[40] S. Mobayen and V. J. Majd, “Robust tracking control method based on composite nonlinear feedback technique for linear systems with timevarying uncertain parameters and disturbances,” Nonlinear Dyn., vol. 70, no. 1, pp. 171–180, Oct. 2012. ",
+        "bbox": [
+            514,
+            718,
+            919,
+            945
+        ],
+        "page_idx": 13
+    },
+    {
+        "type": "discarded",
+        "text": "Authorized licensed use limited to: TONGJI UNIVERSITY. Downloaded on April 21,2026 at 01:01:20 UTC from IEEE Xplore. Restrictions apply. ",
+        "bbox": [
+            125,
+            962,
+            861,
+            974
+        ],
+        "page_idx": 13
+    },
+    {
+        "type": "discarded",
+        "text": "XU et al.: CASCADED STEERING CONTROL PARADIGM FOR THE LATERAL AUTOMATION OF HCVs ",
+        "bbox": [
+            76,
+            36,
+            611,
+            46
+        ],
+        "page_idx": 13
+    },
+    {
+        "type": "discarded",
+        "text": "2359 ",
+        "bbox": [
+            895,
+            36,
+            919,
+            46
+        ],
+        "page_idx": 13
+    },
+    {
+        "type": "text",
+        "text": "",
+        "bbox": [
+            76,
+            83,
+            490,
+            967
+        ],
+        "page_idx": 14
+    },
+    {
+        "type": "text",
+        "text": "",
+        "bbox": [
+            508,
+            75,
+            919,
+            446
+        ],
+        "page_idx": 14
+    },
+    {
+        "type": "image",
+        "img_path": "images/948b770ffe4e82d9f889b17657a861328762150056e2504b9c9207bb1ae5e9a3.jpg",
+        "image_caption": [],
+        "image_footnote": [],
+        "bbox": [
+            508,
+            458,
+            627,
+            573
+        ],
+        "page_idx": 14
+    },
+    {
+        "type": "text",
+        "text": "Tao Xu received the B.S. degree in vehicle engineering from the Shandong University of Science and Technology, Qingdao, Shandong, China, in 2013, and the Ph.D. degree in mechanical engineering from the University of Science and Technology Beijing, Beijing, China, in 2019. ",
+        "bbox": [
+            640,
+            454,
+            919,
+            522
+        ],
+        "page_idx": 14
+    },
+    {
+        "type": "text",
+        "text": "He is currently a Post-Doctoral Researcher in vehicle engineering with Tsinghua University, Beijing. His research interests include heavy vehicle design and control, and vehicle dynamics and control. ",
+        "bbox": [
+            642,
+            522,
+            918,
+            568
+        ],
+        "page_idx": 14
+    },
+    {
+        "type": "text",
+        "text": "Yulong Liu received the B.S. degree from the Hefei University of Technology, Hefei, China, in 2016, and the Ph.D. degree in mechanical engineering from the State Key Laboratory of Automotive Safety and Energy, Tsinghua University, Beijing, China, in 2021. ",
+        "bbox": [
+            642,
+            580,
+            919,
+            647
+        ],
+        "page_idx": 14
+    },
+    {
+        "type": "image",
+        "img_path": "images/286e3a1341a2b3bb7133b16a94be871597351748294c946049a48fdea6916730.jpg",
+        "image_caption": [],
+        "image_footnote": [],
+        "bbox": [
+            508,
+            584,
+            627,
+            698
+        ],
+        "page_idx": 14
+    },
+    {
+        "type": "text",
+        "text": "His research interests include vehicle electronics, automated heavy vehicle dynamics and control, and driver-vehicle shared control. ",
+        "bbox": [
+            642,
+            648,
+            919,
+            681
+        ],
+        "page_idx": 14
+    },
+    {
+        "type": "text",
+        "text": "Xuanhao Cao received the B.S. degree from Jilin University, Changchun, China, in 2017, where he is currently pursuing the Ph.D. degree in control science and engineering. ",
+        "bbox": [
+            642,
+            705,
+            918,
+            751
+        ],
+        "page_idx": 14
+    },
+    {
+        "type": "text",
+        "text": "His main research interests are intelligent vehicle modeling and control. ",
+        "bbox": [
+            642,
+            751,
+            919,
+            773
+        ],
+        "page_idx": 14
+    },
+    {
+        "type": "image",
+        "img_path": "images/0041c21cf36963ac45734f377e521b4cbfb30f71a22cb56998ae592acc21d597.jpg",
+        "image_caption": [],
+        "image_footnote": [],
+        "bbox": [
+            508,
+            709,
+            627,
+            824
+        ],
+        "page_idx": 14
+    },
+    {
+        "type": "text",
+        "text": "Xuewu Ji received the B.S., M.S., and Ph.D. degrees in automotive engineering from the College of Automotive Engineering, Jilin University, Changchun, China, in 1987, 1990, and 1994, respectively. ",
+        "bbox": [
+            642,
+            828,
+            919,
+            873
+        ],
+        "page_idx": 14
+    },
+    {
+        "type": "image",
+        "img_path": "images/b07bb3724bc66f9289b69d47673528b07e321120ec9a052f87e51a326137e672.jpg",
+        "image_caption": [],
+        "image_footnote": [],
+        "bbox": [
+            508,
+            833,
+            627,
+            948
+        ],
+        "page_idx": 14
+    },
+    {
+        "type": "text",
+        "text": "He is currently an Associate Professor with the State Key Laboratory of Automotive Safety and Energy, Tsinghua University, Beijing, China. His research interests include vehicle dynamics and control, and advanced steering system technology. ",
+        "bbox": [
+            642,
+            875,
+            919,
+            930
+        ],
+        "page_idx": 14
+    },
+    {
+        "type": "text",
+        "text": "Dr. Ji received the National Science and Technology Progress Award for his achievements in the ",
+        "bbox": [
+            643,
+            930,
+            916,
+            953
+        ],
+        "page_idx": 14
+    },
+    {
+        "type": "discarded",
+        "text": "IEEE TRANSACTIONS ON TRANSPORTATION ELECTRIFICATION, VOL. 8, NO. 2, JUNE 2022 ",
+        "bbox": [
+            436,
+            36,
+            919,
+            46
+        ],
+        "page_idx": 14
+    },
+    {
+        "type": "discarded",
+        "text": "2360 ",
+        "bbox": [
+            78,
+            36,
+            102,
+            46
+        ],
+        "page_idx": 14
+    },
+    {
+        "type": "discarded",
+        "text": "Control Syst. Technol., vol. 28, no. 2, pp. 661–670, Mar. 2020. industrialization of electric power steering technology in 2014. Authorized licensed use limited to: TONGJI UNIVERSITY. Downloaded on April 21,2026 at 01:01:20 UTC from IEEE Xplore. Restrictions apply ",
+        "bbox": [
+            83,
+            952,
+            854,
+            974
+        ],
+        "page_idx": 14
+    }
+]

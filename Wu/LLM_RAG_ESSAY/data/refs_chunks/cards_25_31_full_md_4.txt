@@ -1,2 +1,0 @@
-## Limitations
-The evaluation is confined to a single chemical process dataset (TE). Generalizability to other industrial domains (e.g., power systems, rotating machinery) is not demonstrated. The data augmentation method may not fully capture the temporal dynamics or physical characteristics of fault signals in different systems.

@@ -1,2 +1,0 @@
-## Method
-The proposed Subspace-based Domain Adaptation (SUDA) method aligns both global domain distribution and fine-grained category information. It uses a Gaussian Mixture Model (GMM) with Bayesian Information Criterion to excavate latent subspace distributions from the data. It generates pseudo-labels for the target domain via model prediction probabilities. Adaptation is performed using a new SMMD (subspace maximum mean discrepancy) loss function within a frozen-finetune-adaptation layers structure to learn a mapping that reduces distribution differences.

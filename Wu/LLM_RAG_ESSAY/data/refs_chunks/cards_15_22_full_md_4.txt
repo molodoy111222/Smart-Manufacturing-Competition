@@ -1,6 +1,0 @@
-## Data / Experimental Setup
-- **Bearing Dataset**: Vibration signals from a test rig. 5 health conditions (Health, Inner race faults at 2mm/0.5mm, Outer race faults at 2mm/0.5mm) at speeds of 800, 1100, and 1400 rpm. 300 samples per condition per speed. 12 cross-domain transfer tasks defined between speed domains.
-- **Gearbox Dataset**: Vibration signals from a five-shift automobile transmission. 6 health conditions (normal, minor chipped tooth, missing tooth, bearing inner race fault, two compound faults) at speeds of 750, 1000, and 1250 rpm. 300 samples per condition per speed.
-- **Key Quantitative Results**:
-    - On the bearing dataset, DATN achieved an average accuracy of **96.45%** (e.g., 96.54% for task A→B). Under noise (SNR=8 dB), average accuracy was **94.28%**.
-    - On the gearbox dataset, DATN achieved an average accuracy of **98.92%** (e.g., 98.67% for task D→E). Under noise (SNR=8 dB), it maintained a significant accuracy advantage (at least 7% improvement over other methods).

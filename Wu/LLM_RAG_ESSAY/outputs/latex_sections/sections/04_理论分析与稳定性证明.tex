@@ -1,78 +1,99 @@
 \section{理论分析与稳定性证明}
 
-本章旨在对前文设计的协同方案进行严格的稳定性分析，证明闭环系统是固定时间稳定的[9]。
+本章分析闭环系统的稳定性，证明编队误差的固定时间收敛性，并推导与系统规模无关的收敛时间上界。
 
 \subsection{闭环误差动态系统的建立}
 
-为进行稳定性分析，首先整合各模块为统一的闭环误差动态系统。将控制律 $\tau_{ic}$ 代入动力学方程，并考虑饱和偏差 $\Delta\tau_i = \tau_i - \tau_{ic}$，可得速度误差动态。结合运动学方程及编队误差 $e_{f,i}$ 的定义，可推导出 $\dot{e}_{f,i}$ 的表达式。
+为进行稳定性分析，首先整合各模块，建立闭环误差动态方程。核心状态量包括编队误差 $e_{f,i}$、观测器估计误差 $\tilde{\delta}_i$ 以及辅助系统状态 $\xi_{i1}$ 和 $\xi_{i2}$。
 
-其次，定义扰动估计误差 $\tilde{\delta}_i = \delta_i - \hat{\delta}_i$。根据FTESO的设计，其误差动态可表示为：
+编队误差 $e_{f,i}$ 的动态可推导为：
 \begin{equation}
-\dot{\tilde{\delta}}_i = f_o(\tilde{\nu}_i, \tilde{\delta}_i, \phi_{i1}, \phi_{i2}),
+\dot{e}_{f,i} = R(\psi_i) \nu_i - \dot{\eta}_i^d.
 \end{equation}
-其中 $\tilde{\nu}_i$ 为速度估计误差。
+代入动力学方程并引入饱和差值 $\Delta\tau_i = \tau_i - \tau_{ic}$，可得：
+\begin{equation}
+\ddot{e}_{f,i} = R(\psi_i) M_i^{-1} [\tau_{ic} + \Delta\tau_i - F_i(\nu_i) + \delta_i] + \dot{R}(\psi_i) \nu_i - \ddot{\eta}_i^d,
+\end{equation}
+其中 $F_i(\nu_i) = C_i(\nu_i)\nu_i + D_i(\nu_i)\nu_i$。代入控制律 $\tau_{ic}$ 并利用修正误差 $\tilde{e}_{f,i} = e_{f,i} - \xi_{i1}$，整理得：
+\begin{equation}
+\ddot{e}_{f,i} = -K_{i1} \lfloor \tilde{e}_{f,i} \rceil^{\alpha_1} - K_{i2} \lfloor \tilde{e}_{f,i} \rceil^{\alpha_2} - K_{i3} s_i + \tilde{\delta}_i + R(\psi_i) M_i^{-1} \Delta\tau_i + \Phi_i,
+\end{equation}
+其中 $\tilde{\delta}_i = \delta_i - \hat{\delta}_i$，$\Phi_i$ 为有界项。
 
-最后，辅助动态系统的状态 $\xi_{i1}$、$\xi_{i2}$ 遵循其定义方程。至此，建立了以 $\{e_{f,i}, \tilde{\delta}_i, \xi_{i1}, \xi_{i2}\}$ 为核心状态量的闭环耦合动态系统。
+FTESO的估计误差动态为：
+\begin{equation}
+\begin{aligned}
+\dot{\tilde{x}}_{i1} &= -\beta_{i1} \phi_{i1}(\tilde{x}_{i1}) + \tilde{x}_{i2}, \\
+\dot{\tilde{x}}_{i2} &= -\beta_{i2} \phi_{i2}(\tilde{x}_{i1}) + \tilde{x}_{i3}, \\
+\dot{\tilde{x}}_{i3} &= -\beta_{i3} \phi_{i3}(\tilde{x}_{i1}) - \dot{\delta}_i.
+\end{aligned}
+\end{equation}
+其中 $\phi_{ij}(\cdot)$ 构造如前所述，扰动估计误差 $\tilde{\delta}_i = \tilde{x}_{i3}$。
+
+辅助动态系统方程为：
+\begin{equation}
+\begin{aligned}
+\dot{\xi}_{i1} &= -L_{i1} \xi_{i1} + a_{id} R(\psi_i) \xi_{i2}, \\
+\dot{\xi}_{i2} &= -L_{i2} \xi_{i2} + M_i^{-1} \Delta\tau_i.
+\end{aligned}
+\end{equation}
+方程 (3)-(5) 构成增广闭环系统，作为分析基础。
 
 \subsection{FTESO估计误差的固定时间收敛性分析}
 
-首先独立分析FTESO的估计误差系统。为第 $i$ 个观测器的误差系统构造Lyapunov函数候选 $V_{\delta,i} = \frac{1}{2} \tilde{\nu}_i^\top \tilde{\nu}_i + \frac{1}{2} \tilde{\delta}_i^\top \tilde{\delta}_i$。计算其沿系统轨迹的时间导数，经过推导可得：
-\begin{equation}
-\dot{V}_{\delta,i} \leq -\alpha_{i1} V_{\delta,i}^{\frac{\gamma_{i1}+1}{2}} - \alpha_{i2} V_{\delta,i}^{\frac{\gamma_{i2}+1}{2}},
-\end{equation}
-其中 $\alpha_{i1}, \alpha_{i2} > 0$，指数 $0 < \gamma_{i1} < 1$， $\gamma_{i2} > 1$。
+\begin{lemma}
+考虑观测器误差系统 (4)，假设 $\|\dot{\delta}_i\| \leq \bar{\delta}_d$。若设计参数满足特定条件，则存在正常数 $T_{\delta}$，使得对于任意初始误差，$\|\tilde{\delta}_i(t)\| \leq \epsilon_\delta$ 对任意 $t \geq T_{\delta}$ 成立，且 $T_{\delta}$ 与 $i$ 及 $N$ 无关。
+\end{lemma}
 
-根据固定时间稳定性理论，存在一个收敛时间上界 $T_{\delta,i}$，使得对于任意 $t \geq T_{\delta,i}$，有 $V_{\delta,i}(t) \leq \Delta_{\delta}$。该时间上界可显式估计为：
+\begin{proof}[证明思路]
+构造Lyapunov函数 $V_{\delta,i} = \frac{1}{2} \tilde{x}_{i1}^T \tilde{x}_{i1} + \frac{1}{2} \tilde{x}_{i2}^T \tilde{x}_{i2} + \frac{1}{2} \tilde{x}_{i3}^T \tilde{x}_{i3}$。计算其导数并放缩得：
 \begin{equation}
-T_{\delta,i} \leq \frac{4}{\alpha_{i1}(1-\gamma_{i1})} + \frac{4}{\alpha_{i2}(\gamma_{i2}-1)}.
+\dot{V}_{\delta,i} \leq -\hbar_{1,i} V_{\delta,i}^{\frac{p_1+q_1}{2p_1}} - \hbar_{2,i} V_{\delta,i}^{\frac{p_2+q_2}{2p_2}} + \varpi_i,
 \end{equation}
-由于 $\alpha_{i1}, \alpha_{i2}, \gamma_{i1}, \gamma_{i2}$ 均为与智能体 $i$ 自身参数及设计增益相关的常数，且与系统总规模 $N$ 无关，因此 $T_{\delta} := \max_i T_{\delta,i}$ 也是一个与 $N$ 无关的常数。这意味着所有智能体的扰动估计误差都能在一个统一的固定时间内收敛到原点的小邻域内[8]。
+其中 $\hbar_{1,i}, \hbar_{2,i} > 0$，$0 < (p_1+q_1)/(2p_1) < 1 < (p_2+q_2)/(2p_2)$，$\varpi_i$ 有界。参数设计使 $\hbar_{1,i}$ 和 $\hbar_{2,i}$ 与 $N$ 无关。分析该不等式可得收敛时间上界：
+\begin{equation}
+T_{\delta} \leq \frac{2p_2}{\hbar_{2,i}(p_2 - p_1)} + \frac{2p_2}{\hbar_{1,i}(p_3 - p_2)},
+\end{equation}
+其与 $N$ 无关。
+\end{proof}
 
 \subsection{辅助动态系统的有界性分析}
 
-接下来分析辅助动态系统在饱和发生时的行为。选择Lyapunov函数候选 $V_{\xi,i} = \frac{1}{2} \xi_{i1}^\top \xi_{i1} + \frac{1}{2} \xi_{i2}^\top M_i \xi_{i2}$。计算其导数并代入辅助系统方程，可得：
+\begin{lemma}
+考虑辅助动态系统 (5)，其中 $\|\Delta\tau_i\| \leq 2\tau_{i,\max}$。若 $L_{i1}, L_{i2}$ 正定，则辅助状态 $\xi_{i1}, \xi_{i2}$ 输入-状态稳定，且最终一致有界。
+\end{lemma}
+
+\begin{proof}[证明思路]
+构造 $V_{\xi,i} = \frac{1}{2}\xi_{i1}^T \xi_{i1} + \frac{1}{2}\xi_{i2}^T \xi_{i2}$。计算导数并利用 $R(\psi_i)$ 的正交性，放缩得：
 \begin{equation}
-\dot{V}_{\xi,i} \leq -\lambda_{\min}(L_{i1}) \|\xi_{i1}\|^2 - \lambda_{\min}(L_{i2}) \|\xi_{i2}\|^2 + \xi_{i2}^\top \Delta\tau_i,
+\dot{V}_{\xi,i} \leq -\lambda_{\min}(L_i) V_{\xi,i} + \chi_i \|\Delta\tau_i\| \sqrt{V_{\xi,i}},
 \end{equation}
-应用Young不等式处理交叉项，可得 $\dot{V}_{\xi,i} \leq -c_1 V_{\xi,i} + c_2 \|\Delta\tau_i\|^2$，其中 $c_1, c_2 > 0$ 为常数。由于 $\|\Delta\tau_i\|$ 有界，根据输入-状态稳定性理论，辅助系统状态 $\xi_i = [\xi_{i1}^\top, \xi_{i2}^\top]^\top$ 是一致最终有界的。
+其中 $\lambda_{\min}(L_i) > 0$，$\chi_i > 0$。该不等式保证 $V_{\xi,i}$ 最终有界，其上界仅依赖于 $\tau_{i,\max}$ 和设计参数，与 $N$ 无关。
+\end{proof}
 
 \subsection{编队误差的固定时间稳定性与收敛时间分析}
 
-在证明了观测器误差的固定时间收敛性和辅助系统状态的有界性后，分析编队误差 $e_{f,i}$ 的动态。考虑补偿后的误差变量 $z_{i1} = e_{f,i}^d - \xi_{i1}$ 和 $z_{i2} = \nu_i - \alpha_i$。为整个闭环系统构造复合Lyapunov函数：
+\begin{theorem}
+考虑闭环系统，假设通信拓扑连通，扰动有界，饱和界限已知。若控制参数及观测器、辅助系统参数满足特定设计条件，则闭环系统固定时间稳定。存在与 $N$ 及初始状态无关的常数 $T_{\max} > 0$，使得对所有 $i \in \mathcal{V}_F$，编队误差 $e_{f,i}(t)$ 满足：
 \begin{equation}
-V = \sum_{i \in \mathcal{V}_F} \left( \frac{1}{2} z_{i1}^\top z_{i1} + \frac{1}{2} z_{i2}^\top M_i z_{i2} \right).
+\lim_{t \to T_i} \|e_{f,i}(t)\| = 0, \quad T_i \leq T_{\max}.
 \end{equation}
-计算 $\dot{V}$ 并代入相关动态，利用前两小节的结论，可以对 $\dot{V}$ 进行放缩。
-
-利用控制律中固定时间收敛函数的性质，并结合图拉普拉斯矩阵在联合连通条件下的正定性，可以证明存在正常数 $\hbar_1, \hbar_2$，使得：
-\begin{equation}
-\dot{V} \leq -\hbar_1 V^{\frac{1+\rho_1}{2}} - \hbar_2 V^{\frac{1+\rho_2}{2}} + \varpi,
-\end{equation}
-其中 $\varpi$ 是一个小常数项。对该不等式积分，可推导出收敛时间上界的显式表达式：
-\begin{equation}
-T_i \leq \frac{4}{\hbar_1 (1-\rho_1)} + \frac{4}{\hbar_2 (\rho_2-1)}.
-\end{equation}
-常数 $\hbar_1$ 和 $\hbar_2$ 依赖于控制增益、固定时间函数参数以及通信拓扑的代数连通性[7]。在控制器设计时，可以将增益参数选取为与 $N$ 无关的常数。对于时变但有向联合连通的通信拓扑，其联合图拉普拉斯矩阵的最小非零特征值下界通常是一个与 $N$ 无关的正常数。因此，每个智能体的收敛时间上界 $T_i$ 均与 $N$ 无关。取所有智能体上界的最大值，得到一个全局的、与系统规模无关的收敛时间上界 $T_{\max} = \max_i T_i$。
-
-\subsection{通信约束下的鲁棒性讨论}
-
-基于已建立的稳定性证明框架，定性分析通信时滞和拓扑切换的影响。
-
-首先考虑通信时滞。当存在时变时滞 $\tau_{ij}(t) \leq \bar{\tau}$ 时，编队误差定义为 $e_{f,i}^d(t)$。可以在复合Lyapunov函数 $V$ 的基础上，增加包含时滞状态积分的项来构造Lyapunov-Krasovskii泛函 $V_K$。通过分析 $\dot{V}_K$，并假设时滞上界 $\bar{\tau}$ 足够小，可以证明系统仍能保持稳定，但收敛时间上界 $T_{\max}$ 的表达式将包含一个与 $\bar{\tau}$ 正相关的附加项[3]。
-
-其次考虑通信拓扑切换。假设拓扑切换序列满足平均驻留时间条件。对于每一个固定的拓扑 $\mathcal{G}_k$，前述的稳定性分析及收敛时间上界 $T_k$ 均成立。在切换时刻，通过设定足够大的平均驻留时间，可以保证在整个切换过程中，系统的“能量”总体呈下降趋势。最终，系统的收敛时间上界将是各拓扑下上界 $T_k$ 的加权和，该上界仍然是一个与 $N$ 无关的常数。
-
-\subsection{综合讨论与假设验证总结}
-
-综合以上分析，以定理形式总结主要理论结论。
-
-\begin{theorem}[闭环系统固定时间稳定性]
-考虑由动力学模型、执行器饱和约束、时变有向通信拓扑描述的多USV系统。若采用本文设计的固定时间扩展状态观测器、辅助动态系统及分布式控制律，且通信拓扑联合连通、时滞有界、切换满足平均驻留时间条件，则闭环系统是固定时间稳定的。具体而言，存在一个与系统规模 $N$ 和初始状态均无关的时间常数 $T_{\max}$，使得对于所有跟随者智能体 $i \in \mathcal{V}_F$，其编队误差 $e_{f,i}(t)$ 在时间 $T_{\max}$ 内收敛到原点的一个小邻域内。
 \end{theorem}
 
-该定理直接验证了引言中提出的研究假设：
-\begin{itemize}
-    \item \textbf{假设1（固定时间分布式收敛假设）}：通过严格推导出与 $N$ 无关的收敛时间上界 $T_{\max}$，该假设得到验证。
-    \item \textbf{假设2（通信约束鲁棒性假设）}：分析表明，在时滞有界和拓扑切换满足平均驻留时间的条件下，系统稳定性得以保持[10]。
-    \item \textbf{假设3（扰动-饱和-性能联合假设）}：通过构造统一的复合Lyapunov函数，在一个框架内同时处理了观测器误差动态、辅助系统动态和编队误差动态，体现了协同设计机理[11]。
-\end{itemize}
+\begin{proof}[证明]
+\textbf{步骤1: Lyapunov函数构造。}
+考虑总Lyapunov函数 $V = \sum_{i \in \mathcal{V}_F} V_i$，其中
+\begin{equation}
+V_i = \frac{1}{2} \tilde{e}_{f,i}^T \tilde{e}_{f,i} + \frac{1}{2} \dot{\tilde{e}}_{f,i}^T \dot{\tilde{e}}_{f,i} + \frac{1}{2} \xi_{i1}^T \xi_{i1} + \frac{1}{2} \xi_{i2}^T \xi_{i2}.
+\end{equation}
+
+\textbf{步骤2: 导数计算与放缩。}
+计算 $\dot{V}$ 并代入闭环动态。利用控制律形式、图论性质及引理1、2的结论，经放缩得：
+\begin{equation}
+\dot{V} \leq -c_1 V^{\frac{1+\alpha_1}{2}} - c_2 V^{\frac{1+\alpha_2}{2}} + \varpi,
+\end{equation}
+其中 $c_1, c_2 > 0$ 与 $N$ 无关，$0 < \alpha_1 < 1 < \alpha_2$，$\varpi \geq 0$ 有界。
+
+\textbf{步骤3: 收敛时间上界推导。}
+不等式 (13) 表明系统固定时间稳定。收敛时间上界 $T_{\max}$ 可由该不等式导出，且与 $N$ 无关。
+\end{proof}

@@ -1,0 +1,3 @@
+## Key Contributions
+
+- ## Title and Abstract Paper title: Cascaded Steering Control Paradigm for the Lateral Automation of Heavy Commercial Vehicles  Tao $\mathrm { { X u } } ^ { \mathbb { P } }$ , Yulong $\operatorname { L i u } ^ { \mathbb { \oplus } }$ , Xuanhao $\mathrm { C a o } ^ { \mathbb { P } }$ , and Xuewu Ji  Abstract— The nonlinearity and complexity of the lateral dynamics of heavy commercial vehicles (HCVs) and their steering subsystems usually pose considerable challenges in realizing automatic lateral control for HCVs. In this article, a novel cascade control paradigm is presented for the automatic lateral guidance control of HCVs, which is equipped with an electrohydraulic coupling power steering (

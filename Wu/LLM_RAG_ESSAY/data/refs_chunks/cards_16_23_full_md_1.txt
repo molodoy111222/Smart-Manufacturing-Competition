@@ -1,2 +1,0 @@
-## Problem
-The problem is unsupervised domain adaptation for fault diagnosis in industrial IoT, where labeled source domain data and unlabeled target domain data are available but have different joint distributions due to changes in working conditions (e.g., motor load, speed) or equipment. This domain mismatch causes models trained on source data to perform poorly on target data in practical applications.

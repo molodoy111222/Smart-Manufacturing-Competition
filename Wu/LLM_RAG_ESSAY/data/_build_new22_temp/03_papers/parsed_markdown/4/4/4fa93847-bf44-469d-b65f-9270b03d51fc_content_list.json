@@ -1,0 +1,1614 @@
+[
+    {
+        "type": "text",
+        "text": "A Longitudinal Fuzzy Variable Parameter Model Based on Sector Nonlinearity ",
+        "text_level": 1,
+        "bbox": [
+            121,
+            96,
+            878,
+            146
+        ],
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "Caiying Yang1, Yuesheng $\\mathrm { Y e ^ { 1 } }$ , Qingnan Huang1, Ziying Zeng1, Hongyang Zhang1 1. School of Mathematics and Systems Science, Guangdong Polytechnic Normal University, Guangzhou 510665, P. R. China E-mail: zhanghongyang $@$ gpnu.edu.cn ",
+        "bbox": [
+            119,
+            157,
+            877,
+            199
+        ],
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "Abstract: We study a longitudinal fuzzy variable parameter model of Mars probe using sector nonlinearity. Compared with the traditional longitudinal dynamic model, we overcome the shortcoming of the sharp increase in the number of fuzzy rules when the traditional T-S fuzzy model describes time-varying system and reduce the complexity of the model by means of linearization. Then we design a full state feedback and a dynamical output feedback gain-scheduling controllers based on the quadratic Lyapunov stability theorem for the Mars probe’s entry phase. Finally, the simulation results from Matlab are used to demonstrate the superiority of the model. ",
+        "bbox": [
+            112,
+            209,
+            885,
+            280
+        ],
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "Key Words: Fuzzy variable parameter model, Sector nonlinearity, Gain-scheduling controller ",
+        "bbox": [
+            114,
+            289,
+            680,
+            300
+        ],
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "1 Introduction ",
+        "text_level": 1,
+        "bbox": [
+            78,
+            325,
+            206,
+            339
+        ],
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "Mars entry, descent, and landing are fraught with systems engineering challenges[1, 2]. One of the challenges is a Mars entry accurate dynamics modeling which has larger uncertainties in physical and aerodynamic parameters of entry vehicles after a long-time flight. The dynamics model of Mars’ entry into the atmosphere is the prerequisite and foundation for subsequent work, and the accuracy of modeling will not only affect the correctness of the simulation results, but also the accuracy and safety of landing. The main difficulty of Mars entry accurate dynamics modeling comes from the fact that there is very little observable information about the upper atmosphere of Mars and the large uncertainties in the relevant aerodynamic parameters after a long flight. The proposed of fuzzy control theory provides an effective theoretical support for establishing an accurate dynamics model, but most of the current research focuses on fuzzy systems with linear time-invariant subsystems, which are relatively limited when considering the time-varying characteristics of the system. The limitations[3] emanate from (a) “rule explosion” issue and (b) “approximate” description of time-varying properties. As Mars environment has significant time-varying characteristics, it is necessary to introduce time-varying parameters as condition variables into fuzzy rules, which is bound to increase the number of fuzzy rules. Besides, the introduction of time-varying parameters will bring more conservatism because the T-S fuzzy model is an approximate description of the original nonlinear dynamics. ",
+        "bbox": [
+            78,
+            350,
+            482,
+            744
+        ],
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "Mars atmospheric entry trajectory planning is one of the key technologies for future Mars landing missions, which is essentially solving an optimal control problem with complex states and boundary constraints. Previous generations have done a lot of work in this area, such as pseudo-spectral methods[4], trajectory optimization method[5], novel Terminal Sliding Mode Control[6], and achieved good results. In general, Mars atmospheric entry guidance methods can be divided into two categories, reference-trajectory tracking guidance[7] and prediction-correction guidance[8]. In the former approach, the optimal reference trajectory is planned in advance based on specific performance metrics and constraints, and then a controller is designed to track the trajectory. In the latter approach, the error between the predicted state variables and the desired terminal state is used as feedback to continuously adjust the tracking error. ",
+        "bbox": [
+            78,
+            747,
+            482,
+            888
+        ],
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "",
+        "bbox": [
+            515,
+            326,
+            919,
+            410
+        ],
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "To solve the above proposed modeling problem, we have the idea of using sector nonlinearity[9] in longitudinal fuzzy variable parameter model construction which is reasonable as variables of physical systems are always bounded. This method is important for practical applications because it always leads to the reduction of the number of model rules, which reduces the effort for analysis and design of control systems. The main work of this paper is to solve the problem of sharp increase in the number of fuzzy rules and large conservativeness of the system when the traditional T-S fuzzy model is introduced with time-varying parameters. This work will be present by a Mars entry accurate dynamics modeling. Based on the Mars atmospheric entry guidance methods, reference-trajectory tracking guidance and prediction-correction guidance, a full state feedback gainscheduling controller and a dynamical output feedback gainscheduling controller based on the Mars entry dynamics model will be designed. The numerical simulation work by Matlab provides the scientific guarantee for our work. ",
+        "bbox": [
+            515,
+            410,
+            919,
+            679
+        ],
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "The paper is organized as follows: Section2 establishes the longitudinal fuzzy variable parameter model by sector nonlinearity. Section3 analyzes the stability of the system based on the quadratic Lyapunov stability theorem. Section4 designs parameter-dependent full-state feedback and dynamic output feedback gain-scheduling controllers. Section5 presents the simulation results of the system. Section6 summarizes the conclusions of this paper. ",
+        "bbox": [
+            515,
+            681,
+            919,
+            794
+        ],
+        "page_idx": 0
+    },
+    {
+        "type": "discarded",
+        "text": "This work is supported by Funds of National Science of China under Grant 11901116. ",
+        "bbox": [
+            78,
+            904,
+            484,
+            927
+        ],
+        "page_idx": 0
+    },
+    {
+        "type": "discarded",
+        "text": "1079 Authorized licensed use limited to: TONGJI UNIVERSITY. Downloaded on April 21,2026 at 01:04:31 UTC from IEEE Xplore. Restrictions apply. ",
+        "bbox": [
+            121,
+            957,
+            872,
+            976
+        ],
+        "page_idx": 0
+    },
+    {
+        "type": "discarded",
+        "text": "Proceedings of the 2nd Conference on Fully Actuated System Theory and Applications July 14-16, 2023, Qingdao, China ",
+        "bbox": [
+            78,
+            39,
+            668,
+            67
+        ],
+        "page_idx": 0
+    },
+    {
+        "type": "discarded",
+        "text": "2023 2nd Conference on Fully Actuated System Theory and Applications (CFASTA) | 979-8-3503-3216-2/23/\\$31.00 ©2023 IEEE | DOI: 10.1109/CFASTA57821.2023.10243302 ",
+        "bbox": [
+            15,
+            249,
+            36,
+            846
+        ],
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "2 Modeling ",
+        "text_level": 1,
+        "bbox": [
+            77,
+            66,
+            184,
+            81
+        ],
+        "page_idx": 1
+    },
+    {
+        "type": "text",
+        "text": "2.1 Longitudinal dynamic model of Mars probe ",
+        "text_level": 1,
+        "bbox": [
+            80,
+            89,
+            431,
+            104
+        ],
+        "page_idx": 1
+    },
+    {
+        "type": "text",
+        "text": "The longitudinal dynamic model of Mars probe[10] is: ",
+        "bbox": [
+            94,
+            108,
+            463,
+            121
+        ],
+        "page_idx": 1
+    },
+    {
+        "type": "equation",
+        "img_path": "images/0503d75302f2f1818ccc16fa727fe159af5ae6b20e49b2144b8ed5c6ceeee80a.jpg",
+        "text": "$$\n\\left\\{ \\begin{array} { l } { { \\dot { r } = v \\sin \\gamma , } } \\\\ { { \\dot { v } = - \\displaystyle \\frac { D ^ { * } } { \\mathrm { m } } - \\mathrm { g } \\sin \\gamma , } } \\\\ { { \\dot { \\gamma } = \\displaystyle \\frac { L ^ { * } } { \\mathrm { m } v } \\cos \\phi - \\left( \\displaystyle \\frac { \\mathrm { g } } { v } - \\displaystyle \\frac { v } { r } \\right) \\cos \\gamma . } } \\end{array} \\right.\n$$",
+        "text_format": "latex",
+        "bbox": [
+            147,
+            133,
+            403,
+            211
+        ],
+        "page_idx": 1
+    },
+    {
+        "type": "text",
+        "text": "where $r$ denotes the distance between Mars probe and Mars rcentroid; $v$ denotes the speed of the probe and $\\gamma$ is the flight path angle (in radians); m is the mass of the probe; $\\mathrm { g }$ is the gravity constant of Mars; $\\phi$ is bank angle of the probe (in radians); $D ^ { * }$ is aerodynamic drag and $L ^ { * }$ is aerodynamic lift. $D ^ { * }$ Dand $L ^ { * }$ Lcan be measured online according to the D Lfollowing formulas: ",
+        "bbox": [
+            77,
+            222,
+            485,
+            321
+        ],
+        "page_idx": 1
+    },
+    {
+        "type": "equation",
+        "img_path": "images/829279b6e3e096b1437e15e06b5fd0e1a14296720c97cd3ccd3b0004b4cbf00e.jpg",
+        "text": "$$\nD ^ { * } = \\frac { \\mathrm { C _ { D } s } \\rho v ^ { 2 } } { 2 } , L ^ { * } = \\frac { \\mathrm { C _ { L } s } \\rho v ^ { 2 } } { 2 } ,\n$$",
+        "text_format": "latex",
+        "bbox": [
+            171,
+            331,
+            388,
+            363
+        ],
+        "page_idx": 1
+    },
+    {
+        "type": "text",
+        "text": "where $\\mathrm { C _ { D } = 1 . 3 4 }$ is drag coefficient; $\\mathrm { C _ { L } = 0 . 3 2 }$ is lift co-.efficient; s is reference area of Mars probe; $\\rho$ .is atmospheric ρdensity of Mars. Because the Mars atmospheric density is unstable and the velocity of the probe changes at any time, $D ^ { * }$ and $L ^ { * }$ is time-varying. ",
+        "bbox": [
+            77,
+            372,
+            484,
+            444
+        ],
+        "page_idx": 1
+    },
+    {
+        "type": "text",
+        "text": "2.2 Longitudinal fuzzy variable parameter model Define: ",
+        "text_level": 1,
+        "bbox": [
+            78,
+            451,
+            445,
+            482
+        ],
+        "page_idx": 1
+    },
+    {
+        "type": "equation",
+        "img_path": "images/57c9a9ef9836a450edd7920d1e929cbd8ae9d3c2668f22083b21c218c35d3af3.jpg",
+        "text": "$$\n\\begin{array} { r } { x _ { 1 } = \\displaystyle \\frac { r } { \\mathrm { r _ { 0 } } } , \\quad x _ { 2 } = \\displaystyle \\frac { v } { \\sqrt { \\mathrm { g r _ { 0 } } } } , \\quad x _ { 3 } = \\gamma , } \\\\ { D = \\displaystyle \\frac { D ^ { * } ( v , \\rho ) } { x _ { 2 } \\mathrm { m g } } , \\quad L = \\frac { L ^ { * } ( v , \\rho ) } { x _ { 2 } \\mathrm { m g } } , \\quad u = \\cos \\phi . } \\end{array}\n$$",
+        "text_format": "latex",
+        "bbox": [
+            121,
+            490,
+            442,
+            555
+        ],
+        "page_idx": 1
+    },
+    {
+        "type": "text",
+        "text": "where $\\mathrm { r _ { 0 } }$ is Mars radius. We get the following dimensionless model: ",
+        "bbox": [
+            77,
+            562,
+            484,
+            590
+        ],
+        "page_idx": 1
+    },
+    {
+        "type": "equation",
+        "img_path": "images/2048a8dc894d9b6970a582201d045f957e759ab23789980551b16792b2b5838d.jpg",
+        "text": "$$\n\\left\\{ \\begin{array} { l l } { \\dot { x } _ { 1 } = x _ { 2 } \\sin x _ { 3 } , } \\\\ { \\dot { x } _ { 2 } = - D x _ { 2 } - \\sin x _ { 3 } , } \\\\ { \\dot { x } _ { 3 } = L u - \\frac { x _ { 1 } - x _ { 2 } ^ { 2 } } { x _ { 1 } ^ { 2 } x _ { 2 } } \\cos x _ { 3 } x _ { 1 } . } \\end{array} \\right.\n$$",
+        "text_format": "latex",
+        "bbox": [
+            166,
+            603,
+            384,
+            672
+        ],
+        "page_idx": 1
+    },
+    {
+        "type": "text",
+        "text": "define: ",
+        "bbox": [
+            78,
+            680,
+            126,
+            692
+        ],
+        "page_idx": 1
+    },
+    {
+        "type": "equation",
+        "img_path": "images/f69d4cbdc6afa895947ace56c774fdf24001d4dfe7908b60c866bd17642930f7.jpg",
+        "text": "$$\nz _ { 1 } = \\sin x _ { 3 } , z _ { 2 } = \\sin x _ { 3 } , z _ { 3 } = { \\frac { x _ { 1 } - x _ { 2 } ^ { 2 } } { x _ { 1 } ^ { 2 } x _ { 2 } } } \\cos x _ { 3 } ,\n$$",
+        "text_format": "latex",
+        "bbox": [
+            119,
+            701,
+            440,
+            735
+        ],
+        "page_idx": 1
+    },
+    {
+        "type": "text",
+        "text": "where $x _ { 1 } \\in ( r _ { 1 } , r _ { 2 } ) , x _ { 2 } \\in ( v _ { 1 } , v _ { 2 } ) , x _ { 3 } \\in ( - \\alpha , \\alpha ) , ( 0 \\leq \\alpha <$ $\\frac { \\pi } { 2 }$ x r , r , x v , v , x). The model(2) can be written as: ",
+        "bbox": [
+            77,
+            747,
+            484,
+            775
+        ],
+        "page_idx": 1
+    },
+    {
+        "type": "equation",
+        "img_path": "images/99fad69f15857c7a15b52d9ca50769480902cad0ebb169640f7be3e8ad3eae4d.jpg",
+        "text": "$$\n\\left\\{ \\begin{array} { l l } { \\dot { x } _ { 1 } = z _ { 1 } x _ { 2 } , } \\\\ { \\dot { x } _ { 2 } = - D x _ { 2 } - z _ { 2 } , } \\\\ { \\dot { x } _ { 3 } = L u - z _ { 3 } x _ { 1 } , } \\end{array} \\right.\n$$",
+        "text_format": "latex",
+        "bbox": [
+            198,
+            786,
+            351,
+            842
+        ],
+        "page_idx": 1
+    },
+    {
+        "type": "text",
+        "text": "replace $z _ { 1 } \\sim z _ { 3 }$ with T-S fuzzy model[11–14] representaz ztion. Since max $z _ { 1 } = a _ { 1 }$ and min $z _ { 1 } = a _ { 2 }$ , $z _ { 1 }$ can be written as ",
+        "bbox": [
+            77,
+            851,
+            482,
+            893
+        ],
+        "page_idx": 1
+    },
+    {
+        "type": "equation",
+        "img_path": "images/764de611a330b798a584356e7017bccd44255f2c0ffe61bae6d9171f6fd6a4d5.jpg",
+        "text": "$$\nz _ { 1 } = \\sum _ { l = 1 } ^ { 2 } M _ { l } ( z _ { 1 } ) a _ { l } .\n$$",
+        "text_format": "latex",
+        "bbox": [
+            213,
+            890,
+            352,
+            932
+        ],
+        "page_idx": 1
+    },
+    {
+        "type": "text",
+        "text": "The membership functions, $M _ { 1 } ( z _ { 1 } )$ and $M _ { 2 } ( z _ { 1 } )$ , are obtained from the property of $M _ { 1 } ( z _ { 1 } ) + M _ { 2 } ( z _ { 1 } ) = 1$ . Fig.1 M z Mshows the membership functions, that is, ",
+        "bbox": [
+            514,
+            67,
+            919,
+            110
+        ],
+        "page_idx": 1
+    },
+    {
+        "type": "equation",
+        "img_path": "images/59a88806e2f947c70512f334a8a9580de46fd93f8ec678b195f4744f708affbe.jpg",
+        "text": "$$\nM _ { 1 } ( z _ { 1 } ) = \\frac { z _ { 1 } - a _ { 2 } } { a _ { 1 } - a _ { 2 } } , M _ { 2 } ( z _ { 1 } ) = \\frac { a _ { 1 } - z _ { 1 } } { a _ { 1 } - a _ { 2 } } .\n$$",
+        "text_format": "latex",
+        "bbox": [
+            576,
+            119,
+            857,
+            149
+        ],
+        "page_idx": 1
+    },
+    {
+        "type": "image",
+        "img_path": "images/0e40db414ba6f6892005008ad2d7b15faf1d15b16ed3e9fb755fdf7c639ec334.jpg",
+        "image_caption": [
+            "Fig. 1: Membership functions of $z _ { 1 }$ . "
+        ],
+        "image_footnote": [],
+        "bbox": [
+            524,
+            176,
+            699,
+            269
+        ],
+        "page_idx": 1
+    },
+    {
+        "type": "image",
+        "img_path": "images/57d43f8f02e89ecf4a57f782f0d735cb413232fc766a88467b37c1d59bb16bc2.jpg",
+        "image_caption": [
+            "Fig. 2: sin $x _ { 3 }$ and its sector. "
+        ],
+        "image_footnote": [],
+        "bbox": [
+            754,
+            180,
+            921,
+            268
+        ],
+        "page_idx": 1
+    },
+    {
+        "type": "text",
+        "text": "Fig.2 shows $z _ { 2 } ~ = ~ \\sin x _ { 3 }$ and its local sector, we can find the sector $\\left[ b _ { 2 } , b _ { 1 } \\right]$ xthat consists of two lines $b _ { 1 } x _ { 3 }$ and $b _ { 2 } x _ { 3 }$ , b , bwhere the slopes are $b _ { 1 } = 1$ and $b _ { 2 } = { \\frac { \\sin \\alpha } { \\alpha } }$ b x b xsin α . Therefore, we represent $z _ { 2 }$ as follows: ",
+        "bbox": [
+            512,
+            320,
+            921,
+            376
+        ],
+        "page_idx": 1
+    },
+    {
+        "type": "equation",
+        "img_path": "images/e059a3b2ac4746871bb21f520e306660e9c5919a50373137f3aa03a83049c5cb.jpg",
+        "text": "$$\nz _ { 2 } = \\sum _ { m = 1 } ^ { 2 } N _ { m } ( z _ { 2 } ) b _ { m } x _ { 3 } .\n$$",
+        "text_format": "latex",
+        "bbox": [
+            633,
+            385,
+            805,
+            427
+        ],
+        "page_idx": 1
+    },
+    {
+        "type": "text",
+        "text": "The membership functions, $N _ { 1 } ( z _ { 2 } )$ and $N _ { 2 } ( z _ { 2 } )$ , are obtained from the property of $N _ { 1 } ( z _ { 2 } ) + N _ { 2 } ( z _ { 2 } ) = 1$ . Fig.3 N z Nshows the membership functions, that is, ",
+        "bbox": [
+            514,
+            435,
+            921,
+            478
+        ],
+        "page_idx": 1
+    },
+    {
+        "type": "equation",
+        "img_path": "images/e381461f43dc866e40d5fdfcbcb4cb7e27da02da74abf955c2194157d37b229c.jpg",
+        "text": "$$\n\\begin{array} { r l } & { N _ { 1 } ( z _ { 2 } ) = \\left\\{ \\begin{array} { l l } { 1 , } & { z _ { 2 } = 0 , } \\\\ { \\frac { z _ { 2 } - b _ { 2 } \\arcsin ( z _ { 2 } ) } { ( b _ { 1 } - b _ { 2 } ) \\arcsin ( z _ { 2 } ) } , } & { \\mathrm { o t h e r w i s e } , } \\end{array} \\right. } \\\\ & { N _ { 2 } ( z _ { 2 } ) = \\left\\{ \\begin{array} { l l } { 0 , } & { z _ { 2 } = 0 , } \\\\ { \\frac { b _ { 1 } a r c s i n ( z _ { 2 } ) - z _ { 2 } } { ( b _ { 1 } - b _ { 2 } ) a r c s i n ( z _ { 2 } ) } , } & { \\mathrm { o t h e r w i s e } . } \\end{array} \\right. } \\end{array}\n$$",
+        "text_format": "latex",
+        "bbox": [
+            541,
+            488,
+            882,
+            593
+        ],
+        "page_idx": 1
+    },
+    {
+        "type": "image",
+        "img_path": "images/ab046d8e207ebedcca026543ddeea68bb77371a2d881cf1649bb9bb20468ce4b.jpg",
+        "image_caption": [
+            "Fig. 3: Membership functions of $z _ { 2 }$ . "
+        ],
+        "image_footnote": [],
+        "bbox": [
+            522,
+            614,
+            699,
+            705
+        ],
+        "page_idx": 1
+    },
+    {
+        "type": "image",
+        "img_path": "images/782b0c642f30c53504cbdded7282abad039a1d5d819da9a6101eefc0f684fae6.jpg",
+        "image_caption": [
+            "Fig. 4: Membership functions of $z _ { 3 }$ . "
+        ],
+        "image_footnote": [],
+        "bbox": [
+            744,
+            614,
+            921,
+            707
+        ],
+        "page_idx": 1
+    },
+    {
+        "type": "text",
+        "text": "Consider $z _ { 3 }$ , since max $z _ { 3 } ~ = ~ c _ { 1 }$ and $\\operatorname* { m i n } z _ { 3 } = c _ { 2 }$ , we replace $z _ { 3 }$ z zin the same way as the $z _ { 1 }$ case: ",
+        "bbox": [
+            514,
+            757,
+            919,
+            785
+        ],
+        "page_idx": 1
+    },
+    {
+        "type": "equation",
+        "img_path": "images/c190e52308c18a1c46708dcc94348ddc65b8c40b2a5b94bda06e7e529e6b6985.jpg",
+        "text": "$$\nz _ { 3 } = \\sum _ { n = 1 } ^ { 2 } Q _ { n } ( z _ { 3 } ) c _ { n } .\n$$",
+        "text_format": "latex",
+        "bbox": [
+            645,
+            794,
+            788,
+            836
+        ],
+        "page_idx": 1
+    },
+    {
+        "type": "text",
+        "text": "The membership functions, $Q _ { 1 } ( z _ { 3 } )$ and $Q _ { 2 } ( z _ { 3 } )$ , are obtained from the property of $Q _ { 1 } ( z _ { 3 } ) + Q _ { 2 } ( z _ { 3 } ) = 1$ . Fig.4 Q z Qshows the membership functions, that is, ",
+        "bbox": [
+            514,
+            845,
+            921,
+            888
+        ],
+        "page_idx": 1
+    },
+    {
+        "type": "equation",
+        "img_path": "images/15bf3f242ab238af270ca24ceab62eb77760ec49b969a3a1e91997c4768a159f.jpg",
+        "text": "$$\nQ _ { 1 } ( z _ { 3 } ) = \\frac { z _ { 3 } - c _ { 2 } } { c _ { 1 } - c _ { 2 } } , Q _ { 2 } ( z _ { 3 } ) = \\frac { c _ { 1 } - z _ { 3 } } { c _ { 1 } - c _ { 2 } } .\n$$",
+        "text_format": "latex",
+        "bbox": [
+            583,
+            897,
+            850,
+            926
+        ],
+        "page_idx": 1
+    },
+    {
+        "type": "discarded",
+        "text": "1080 Authorized licensed use limited to: TONGJI UNIVERSITY. Downloaded on April 21,2026 at 01:04:31 UTC from IEEE Xplore. Restrictions apply. ",
+        "bbox": [
+            119,
+            957,
+            873,
+            976
+        ],
+        "page_idx": 1
+    },
+    {
+        "type": "text",
+        "text": "From (4) to (6), we construct the following longitudinal T-S fuzzy model for Mars probe. ",
+        "bbox": [
+            77,
+            67,
+            484,
+            96
+        ],
+        "page_idx": 2
+    },
+    {
+        "type": "equation",
+        "img_path": "images/19daa7057188bed902c2c0e57944672ad7880c8640efa00dce8274fb12907d2a.jpg",
+        "text": "$$\n\\begin{array} { l } { \\displaystyle \\left[ \\begin{array} { l } { \\overline { { x } } _ { 1 } } \\\\ { \\overline { { x } } _ { 2 } } \\\\ { \\overline { { x } } _ { 3 } } \\end{array} \\right] = \\sum _ { l = 1 } ^ { 2 } \\sum _ { m = 1 } ^ { 2 } \\sum _ { n = 1 } ^ { 2 } M _ { l } ( z _ { 1 } ) N _ { m } ( z _ { 2 } ) Q _ { n } ( z _ { 3 } ) } \\\\ { \\displaystyle \\times \\left\\{ \\left[ \\begin{array} { l l l } { 0 } & { a _ { l } } & { 0 } \\\\ { 0 } & { - D } & { - b _ { m } } \\\\ { - c _ { n } } & { 0 } & { 0 } \\end{array} \\right] \\left[ \\begin{array} { l } { x _ { 1 } } \\\\ { x _ { 2 } } \\\\ { x _ { 3 } } \\end{array} \\right] + \\left[ \\begin{array} { l } { 0 } \\\\ { D } \\\\ { L } \\end{array} \\right] u \\right\\} } \\\\ { \\displaystyle = \\sum _ { l = 1 } ^ { 2 } \\sum _ { m = 1 } ^ { 2 } \\sum _ { n = 1 } ^ { 2 } M _ { l } ( z _ { 1 } ) N _ { m } ( z _ { 2 } ) Q _ { n } ( z _ { 3 } ) } \\\\ { \\displaystyle \\times \\left\\{ A _ { l m n } x + B _ { l m n } u \\right\\} } \\end{array}\n$$",
+        "text_format": "latex",
+        "bbox": [
+            99,
+            112,
+            448,
+            268
+        ],
+        "page_idx": 2
+    },
+    {
+        "type": "text",
+        "text": "Select Mars atmosphere density as a time-varying parameter. The summations in (7) can be aggregated as one summation: ",
+        "bbox": [
+            78,
+            271,
+            482,
+            300
+        ],
+        "page_idx": 2
+    },
+    {
+        "type": "equation",
+        "img_path": "images/420aa466d6e13d274d07f458071b76f91d195edc40b3b630987ce99dc72d8ce1.jpg",
+        "text": "$$\n\\stackrel { \\cdot } { x } = \\sum _ { i = 1 } ^ { 8 } h _ { i } ( z ) \\left\\{ A _ { i } ( \\rho ) x + B _ { i } ( \\rho ) u \\right\\} ,\n$$",
+        "text_format": "latex",
+        "bbox": [
+            157,
+            305,
+            403,
+            345
+        ],
+        "page_idx": 2
+    },
+    {
+        "type": "text",
+        "text": "where ",
+        "bbox": [
+            78,
+            351,
+            122,
+            363
+        ],
+        "page_idx": 2
+    },
+    {
+        "type": "equation",
+        "img_path": "images/6c03a2e360b74a75837c4d33c1b89601ae1887627c4faac0f128a1d5d430d082.jpg",
+        "text": "$$\n\\left\\{ \\begin{array} { l l } { \\ h _ { i } ( z ) = \\sum _ { l = 1 } ^ { 2 } \\sum _ { m = 1 } ^ { 2 } \\sum _ { n = 1 } ^ { 2 } M _ { l } ( z _ { 1 } ) N _ { m } ( z _ { 2 } ) Q _ { n } ( z _ { 3 } ) , } \\\\ { A _ { i } ( \\rho ) = A _ { l m n } ( \\rho ) , } \\\\ { B _ { i } ( \\rho ) = B _ { l m n } ( \\rho ) , } \\\\ { i = n + 2 ( m - 1 ) + 4 ( l - 1 ) . } \\end{array} \\right.\n$$",
+        "text_format": "latex",
+        "bbox": [
+            80,
+            365,
+            470,
+            441
+        ],
+        "page_idx": 2
+    },
+    {
+        "type": "text",
+        "text": "The longitudinal dynamic model of Mars probe is transformed into the following fuzzy variable parameter model ",
+        "bbox": [
+            78,
+            446,
+            480,
+            475
+        ],
+        "page_idx": 2
+    },
+    {
+        "type": "equation",
+        "img_path": "images/385dc5b85edc8610be8cfdd811cfdb95a34601457285f16b12bc011356064b14.jpg",
+        "text": "$$\n\\left\\{ \\begin{array} { l } { \\dot { x } = \\sum _ { i = 1 } ^ { 8 } h _ { i } ( z ) \\left\\{ A _ { i } ( \\rho ) x + B _ { i } ( \\rho ) u \\right\\} , } \\\\ { y = \\sum _ { i = 1 } ^ { 8 } h _ { i } ( z ) \\left\\{ C _ { i } ( \\rho ) x + D _ { i } ( \\rho ) u \\right\\} , } \\end{array} \\right.\n$$",
+        "text_format": "latex",
+        "bbox": [
+            134,
+            479,
+            418,
+            522
+        ],
+        "page_idx": 2
+    },
+    {
+        "type": "text",
+        "text": "where, $z = \\left[ z _ { 1 } , z _ { 2 } , z _ { 3 } \\right] ^ { T }$ is premise variable; $x$ is the state vector; $u \\in R$ , z , zis the input vector; $y$ xis the output vector; $A _ { i } ( \\rho ) , B _ { i } ( \\rho ) , C _ { i } ( \\rho )$ and $D _ { i } ( \\rho )$ yare function matrices with A ρ , B ρ , C ρproper dimension; $\\rho ( t )$ D ρis a bounded time-varying parameρ tter that can be measured online. Fuzzy variable parameter model(9) has 8 rules: ",
+        "bbox": [
+            78,
+            527,
+            484,
+            615
+        ],
+        "page_idx": 2
+    },
+    {
+        "type": "text",
+        "text": "Rule i: ",
+        "text_level": 1,
+        "bbox": [
+            78,
+            616,
+            127,
+            628
+        ],
+        "page_idx": 2
+    },
+    {
+        "type": "text",
+        "text": "If $z _ { 1 } \\in F _ { i 1 }$ , $z _ { 2 } \\in F _ { i 2 }$ , $z _ { 3 } \\in F _ { i 3 }$ , then ",
+        "bbox": [
+            94,
+            630,
+            344,
+            644
+        ],
+        "page_idx": 2
+    },
+    {
+        "type": "equation",
+        "img_path": "images/bc1a6dcff0a1cada46985c1bd541600b68ebd3f1839ebe034b3b2043d9a2006d.jpg",
+        "text": "$$\n\\left\\{ \\begin{array} { l } { \\dot { x } = A _ { i } ( \\rho ) x + B _ { i } ( \\rho ) u , } \\\\ { y = C _ { i } ( \\rho ) x + D _ { i } ( \\rho ) u . } \\end{array} \\right.\n$$",
+        "text_format": "latex",
+        "bbox": [
+            184,
+            648,
+            368,
+            687
+        ],
+        "page_idx": 2
+    },
+    {
+        "type": "text",
+        "text": "Where, $z _ { 1 } , z _ { 2 } , z _ { 3 }$ are premise variables, ",
+        "bbox": [
+            78,
+            692,
+            344,
+            706
+        ],
+        "page_idx": 2
+    },
+    {
+        "type": "equation",
+        "img_path": "images/a124e21fc5cb6a92be26630de11eb9e0e331537aa9cc98b48f0562f05ddd673f.jpg",
+        "text": "$$\nA _ { i } ( \\rho ) = A _ { l m n } ( \\rho ) = \\left[ \\begin{array} { c c c } { { 0 } } & { { a _ { l } } } & { { 0 } } \\\\ { { 0 } } & { { - D ( \\rho ) } } & { { - b _ { m } } } \\\\ { { - c _ { n } } } & { { 0 } } & { { 0 } } \\end{array} \\right] ,\n$$",
+        "text_format": "latex",
+        "bbox": [
+            119,
+            710,
+            442,
+            773
+        ],
+        "page_idx": 2
+    },
+    {
+        "type": "equation",
+        "img_path": "images/7d4ba7aec957573bbfcfeca3e3e2e27305d842ebaf3f11f9d0f17800770e201b.jpg",
+        "text": "$$\nB _ { 1 } ( \\rho ) = B _ { 2 } ( \\rho ) = \\ldots = B _ { 8 } ( \\rho ) = { \\left[ \\begin{array} { l } { 0 } \\\\ { 0 } \\\\ { L ( \\rho ) } \\end{array} \\right] } .\n$$",
+        "text_format": "latex",
+        "bbox": [
+            131,
+            776,
+            430,
+            824
+        ],
+        "page_idx": 2
+    },
+    {
+        "type": "text",
+        "text": "L ρThe corresponding generalized form of the fuzzy variable parameter system (9) is as follow : ",
+        "bbox": [
+            77,
+            821,
+            482,
+            847
+        ],
+        "page_idx": 2
+    },
+    {
+        "type": "equation",
+        "img_path": "images/b5152938c978d1d7feef224ee4f294bd691c112fbe2b0b7889e798ec9f6002c0.jpg",
+        "text": "$$\n\\left\\{ \\begin{array} { l l } { \\dot { x } = \\sum _ { i = 1 } ^ { 8 } h _ { i } ( z ) \\left( A _ { i } ( \\rho ) x + B _ { i } ^ { d } ( \\rho ) d + B _ { i } ^ { u } ( \\rho ) u \\right) , } \\\\ { e = \\sum _ { i = 1 } ^ { 8 } h _ { i } ( z ) \\left( C _ { i } ^ { e } ( \\rho ) x + D _ { i } ^ { e d } ( \\rho ) d + D _ { i } ^ { e u } ( \\rho ) u \\right) , } \\\\ { y = \\sum _ { i = 1 } ^ { 8 } h _ { i } ( z ) \\left( C _ { i } ^ { y } ( \\rho ) x + D _ { i } ^ { y d } ( \\rho ) d \\right) , } \\end{array} \\right.\n$$",
+        "text_format": "latex",
+        "bbox": [
+            87,
+            852,
+            463,
+            919
+        ],
+        "page_idx": 2
+    },
+    {
+        "type": "text",
+        "text": "where, $d$ represents external interference; $e$ represents evalduation output; $y$ erepresents measurement output. Other parameters are the same as system (9). ",
+        "bbox": [
+            514,
+            67,
+            919,
+            110
+        ],
+        "page_idx": 2
+    },
+    {
+        "type": "text",
+        "text": "3 Stability Analysis ",
+        "text_level": 1,
+        "bbox": [
+            514,
+            118,
+            682,
+            134
+        ],
+        "page_idx": 2
+    },
+    {
+        "type": "text",
+        "text": "The quadratic Lyapunov function is widely used in theoretical analysis and present system controller design because of its simple form[15–18]. In this section, the stability analysis of fuzzy variable parameter systems are obtained by using the quadratic Lyapunov stability theorem. ",
+        "bbox": [
+            514,
+            141,
+            919,
+            212
+        ],
+        "page_idx": 2
+    },
+    {
+        "type": "text",
+        "text": "Without considering the input, output and interference of the system, we analyze the stability of the open-loop system: ",
+        "bbox": [
+            514,
+            213,
+            919,
+            241
+        ],
+        "page_idx": 2
+    },
+    {
+        "type": "equation",
+        "img_path": "images/32ebb58f2c1435ee3579ff1a33f8cc88da2e97f67a6e02db964fa50a0bba6f33.jpg",
+        "text": "$$\n\\dot { x } = \\sum _ { i = 1 } ^ { 8 } h _ { i } ( z ) A _ { i } ( \\rho ) x\n$$",
+        "text_format": "latex",
+        "bbox": [
+            642,
+            251,
+            791,
+            292
+        ],
+        "page_idx": 2
+    },
+    {
+        "type": "text",
+        "text": "Theorem (3.1) can be readily obtained via the Lyapunov stability theory. According to convex optimization theory, Stephen Boyd[19] gave a solution with linear matrix inequality solvers in the case of polytopic parameter dependence. Based on this idea, the stability analysis results of a fuzzy variable parameter system with 16 linear matrix inequalities can be obtained. ",
+        "bbox": [
+            514,
+            301,
+            919,
+            401
+        ],
+        "page_idx": 2
+    },
+    {
+        "type": "text",
+        "text": "Theorem 3.1 The continuous system (11) is globally asymptotically stable if there exists a common positive definite matrix $P ,$ for each $\\rho \\in \\Omega ^ { v }$ , satisfying ",
+        "bbox": [
+            512,
+            408,
+            919,
+            451
+        ],
+        "page_idx": 2
+    },
+    {
+        "type": "equation",
+        "img_path": "images/a2a15865e555b9ae537fa05cb3905d8c714144ebc37bb18fd6eda8214d2caf0e.jpg",
+        "text": "$$\nA _ { i } ^ { T } ( \\rho ) P + P A _ { i } ( \\rho ) < 0 , i = 1 , 2 , . . . , 8 ,\n$$",
+        "text_format": "latex",
+        "bbox": [
+            583,
+            460,
+            850,
+            478
+        ],
+        "page_idx": 2
+    },
+    {
+        "type": "text",
+        "text": "where $\\Omega ^ { v }$ represents a vertex set of convex set $\\Omega$ . ",
+        "bbox": [
+            519,
+            491,
+            847,
+            504
+        ],
+        "page_idx": 2
+    },
+    {
+        "type": "text",
+        "text": "Lyapunov stability theory has made a great contribution to the stability analysis of the system, but considering the complex environment of the Mars atmosphere, it is difficult to obtain a numerical solution for the system with the atmospheric density as a time-varying parameter, which poses a great challenge for the practical application of the theory. The emergence of convex optimization theory brings a powerful theoretical weapon to solve this difficult problem and brings great convenience to the simulation process of probe entry into the atmosphere, which makes the simulation process possible. ",
+        "bbox": [
+            514,
+            511,
+            919,
+            667
+        ],
+        "page_idx": 2
+    },
+    {
+        "type": "text",
+        "text": "4 Controller Design ",
+        "text_level": 1,
+        "bbox": [
+            514,
+            676,
+            684,
+            692
+        ],
+        "page_idx": 2
+    },
+    {
+        "type": "text",
+        "text": "4.1 Full state feedback gain-scheduling controller ",
+        "text_level": 1,
+        "bbox": [
+            514,
+            699,
+            880,
+            713
+        ],
+        "page_idx": 2
+    },
+    {
+        "type": "text",
+        "text": "Consider the longitudinal fuzzy variable parameter model with the following form: ",
+        "bbox": [
+            514,
+            717,
+            919,
+            745
+        ],
+        "page_idx": 2
+    },
+    {
+        "type": "equation",
+        "img_path": "images/ff97806fb4fd3166667d0ca5630bb5fbf36a8d170246710803da59b629ef168c.jpg",
+        "text": "$$\n\\left\\{ \\begin{array} { l l } { \\dot { x } = \\displaystyle \\sum _ { i = 1 } ^ { 8 } h _ { i } ( z ) [ A _ { i } ( \\rho ) x + B _ { i } ^ { d } ( \\rho ) d + B _ { i } ^ { u } ( \\rho ) u ] , } \\\\ { e = \\displaystyle \\sum _ { i = 1 } ^ { 8 } h _ { i } ( z ) [ C _ { i } ^ { e } ( \\rho ) x + D _ { i } ^ { e d } ( \\rho ) d + D _ { i } ^ { e u } ( \\rho ) u ] , } \\end{array} \\right.\n$$",
+        "text_format": "latex",
+        "bbox": [
+            524,
+            756,
+            868,
+            819
+        ],
+        "page_idx": 2
+    },
+    {
+        "type": "text",
+        "text": "where, $u \\in \\textbf { R }$ is control input; $d \\in \\textbf { R }$ is interference input; $e \\in \\textbf { R }$ dis evaluation output. The function matrices $A _ { i } ( \\rho ) , B _ { i } ^ { d } ( \\rho ) , B _ { i } ^ { u } ( \\rho ) , C _ { i } ^ { e } ( \\rho ) , D _ { i } ^ { e d } ( \\rho ) , D _ { i } ^ { e u } ( \\rho )$ are affine A ρ , Bwith respect to $\\rho$ , B ρ , C ρ , D ρ , D ρ, which satisfy the following requirements: $\\begin{array} { r l } & { A _ { i } ( \\rho ) \\overset { \\cdot } { = } A _ { i 0 } \\overset { \\cdot } { + } A _ { i 1 } \\rho ; \\quad B _ { i } ^ { d } ( \\overset { \\cdot } { \\rho } ) = B _ { i 0 } ^ { d } + \\bar { B _ { i 1 } ^ { d } } \\rho ; \\quad B _ { i } ^ { u } ( \\rho ) = } \\\\ & { B _ { i 0 } ^ { u } + B _ { i 1 } ^ { u } \\rho ; \\quad C _ { i } ^ { e } ( \\rho ) = C _ { i 0 } ^ { e } + C _ { i 1 } ^ { e } \\rho ; } \\\\ & { D _ { i } ^ { e d } ( \\rho ) = D _ { i 0 } ^ { e d } + D _ { i 1 } ^ { e d } \\rho ; \\quad D _ { i } ^ { e u } ( \\rho ) = D _ { i 0 } ^ { e u } + D _ { i 1 } ^ { e u } \\rho . } \\end{array}$ ",
+        "bbox": [
+            510,
+            828,
+            924,
+            931
+        ],
+        "page_idx": 2
+    },
+    {
+        "type": "discarded",
+        "text": "1081 Authorized licensed use limited to: TONGJI UNIVERSITY. Downloaded on April 21,2026 at 01:04:31 UTC from IEEE Xplore. Restrictions apply. ",
+        "bbox": [
+            121,
+            957,
+            870,
+            976
+        ],
+        "page_idx": 2
+    },
+    {
+        "type": "text",
+        "text": "We consider the following form of fuzzy controller: ",
+        "bbox": [
+            78,
+            67,
+            426,
+            81
+        ],
+        "page_idx": 3
+    },
+    {
+        "type": "equation",
+        "img_path": "images/f2c79cf5bf118fef85f6b28eabf46b7f421d52ce99f26c5fd7a223c3713496fc.jpg",
+        "text": "$$\nu = \\sum _ { i = 1 } ^ { 8 } h _ { i } K _ { i } ( \\rho ) x ,\n$$",
+        "text_format": "latex",
+        "bbox": [
+            213,
+            93,
+            347,
+            134
+        ],
+        "page_idx": 3
+    },
+    {
+        "type": "text",
+        "text": "here, $K _ { i } ( \\rho ) = \\sum _ { j = 0 } ^ { 1 } K _ { i j } \\rho _ { j }$ and $K _ { i } ^ { T } ( \\rho ) \\in \\bf R ^ { 3 }$ . Substituting (14) into (13),we obtain: ",
+        "bbox": [
+            77,
+            146,
+            484,
+            190
+        ],
+        "page_idx": 3
+    },
+    {
+        "type": "equation",
+        "img_path": "images/d2f5c8f4268cfe54988f3270e9d95ce7c05eb8f2600caf2541b62f3f2e701827.jpg",
+        "text": "$$\n\\begin{array} { r } { \\left\\{ \\begin{array} { l } { \\dot { x } = ( A _ { h \\rho } + B _ { h \\rho } ^ { d } K _ { h \\rho } ) x + B _ { h \\rho } ^ { d } d , } \\\\ { e = ( C _ { h \\rho } ^ { e } + D _ { h \\rho } ^ { e u } K _ { h \\rho } ) x + D _ { h \\rho } ^ { e d } d , } \\end{array} \\right. } \\end{array}\n$$",
+        "text_format": "latex",
+        "bbox": [
+            151,
+            199,
+            401,
+            248
+        ],
+        "page_idx": 3
+    },
+    {
+        "type": "equation",
+        "img_path": "images/e98388ed2c6556d35927f24fa8bf2c1768b8ba339f72f88d0ab7c885a0b28f9a.jpg",
+        "text": "$$\nA _ { h \\rho } = A _ { 1 \\rho } + \\sum _ { i = 2 } ^ { 8 } h _ { i } \\tilde { A } _ { i \\rho } , \\quad \\tilde { A } _ { i \\rho } = A _ { i \\rho } - A _ { 1 \\rho } .\n$$",
+        "text_format": "latex",
+        "bbox": [
+            126,
+            258,
+            442,
+            290
+        ],
+        "page_idx": 3
+    },
+    {
+        "type": "text",
+        "text": "In reference[3], the author provides an idea for the design of states feedback controller. For (15), to ensure a relatively low conservativeness of the system, the quadratic terms $B _ { h \\rho } ^ { d } K _ { h \\rho }$ of $h$ and $\\rho$ cannot be handled directly using tradi-B K h ρtional methods, we use Full block S-procedure theorem[20] twice to separate $h$ and $\\rho$ respectively. There is such a theorem: ",
+        "bbox": [
+            78,
+            289,
+            484,
+            387
+        ],
+        "page_idx": 3
+    },
+    {
+        "type": "text",
+        "text": "Theorem 4.1 For a positive confirmed scalar $\\gamma ,$ if there exist a positive definite matrix ${ \\cal P } \\in \\mathrm { { \\bf ~ S } _ { + } ^ { 3 } }$ γ, a constant matrix $U _ { i j } ~ \\in ~ { \\bf R } ^ { 1 \\times 3 }$ P, and two symmetric matrices $\\begin{array} { r l } { \\Pi _ { 1 } } & { { } = } \\end{array}$ ΠT1,12 U\\$Π1,11 Π1,12 Π1,22 , $\\Pi _ { 2 } = { \\left[ \\begin{array} { l l } { \\Pi _ { 2 , 1 1 } } & { \\Pi _ { 2 , 1 2 } } \\\\ { } & { } \\\\ { \\Pi _ { 2 , 1 2 } ^ { T } } & { \\Pi _ { 2 , 2 2 } } \\end{array} \\right] }$ , for each $\\rho \\in \\Omega ^ { v }$ satisfying ",
+        "bbox": [
+            78,
+            394,
+            484,
+            488
+        ],
+        "page_idx": 3
+    },
+    {
+        "type": "equation",
+        "img_path": "images/80b9b57d8b815b451639af8c05802d411c2cf285d3c429494a566810efd9b07e.jpg",
+        "text": "$$\n\\begin{array} { r } { \\left[ \\begin{array} { c c } { \\Pi _ { 2 , 1 1 } + \\Pi _ { 1 } } & { \\Pi _ { 2 , 1 2 } } \\\\ { \\Pi _ { 2 , 1 2 } ^ { T } } & { \\Pi _ { 2 , 2 2 } } \\end{array} \\right] + \\tilde { M } < 0 } \\\\ { \\left[ \\begin{array} { c c } { I _ { 5 } } \\\\ { H _ { i } \\bigotimes I _ { 5 } } \\end{array} \\right] ^ { T } \\left[ \\begin{array} { c c } { \\Pi _ { 1 , 1 1 } } & { \\Pi _ { 1 , 1 2 } } \\\\ { \\Pi _ { 1 , 1 2 } ^ { T } } & { \\Pi _ { 1 , 2 2 } } \\end{array} \\right] \\left[ \\begin{array} { c c } { I _ { 5 } } \\\\ { H _ { i } \\bigotimes I _ { 5 } } \\end{array} \\right] \\geq 0 } \\\\ { \\Pi _ { 1 , 2 2 } < 0 } \\\\ { \\left[ \\begin{array} { c c } { I _ { 4 0 } } \\\\ { \\rho \\bigotimes I _ { 4 0 } } \\end{array} \\right] ^ { T } \\left[ \\Pi _ { 2 , 1 1 } } & { \\Pi _ { 2 , 1 2 } \\right] \\left[ \\begin{array} { c c } { I _ { 4 0 } } \\\\ { \\rho \\bigotimes I _ { 4 0 } } \\end{array} \\right] \\geq 0 } \\end{array}\n$$",
+        "text_format": "latex",
+        "bbox": [
+            110,
+            508,
+            426,
+            653
+        ],
+        "page_idx": 3
+    },
+    {
+        "type": "text",
+        "text": "where ",
+        "bbox": [
+            94,
+            663,
+            137,
+            676
+        ],
+        "page_idx": 3
+    },
+    {
+        "type": "equation",
+        "img_path": "images/082d605a887b8792b457c30e9a5cfe9a2fa36f82492a4afbfedba3b1d33ab95e.jpg",
+        "text": "$$\ni = 1 , 2 , . . . 8 , j = 0 , 1 , X = P ^ { - 1 } ,\n$$",
+        "text_format": "latex",
+        "bbox": [
+            166,
+            684,
+            393,
+            698
+        ],
+        "page_idx": 3
+    },
+    {
+        "type": "equation",
+        "img_path": "images/9dd1ee7bf86baab90e01142dad1677b088a1554df693fb1b2c2ddcaa1619cea8.jpg",
+        "text": "$$\nH = { \\left[ \\begin{array} { l } { h _ { 2 } } \\\\ { h _ { 3 } } \\\\ { \\vdots } \\\\ { h _ { 8 } } \\end{array} \\right] } , H _ { 1 } = { \\left[ \\begin{array} { l } { 0 } \\\\ { 0 } \\\\ { \\vdots } \\\\ { 0 } \\end{array} \\right] } , H _ { 2 } = { \\left[ \\begin{array} { l } { 1 } \\\\ { 0 } \\\\ { \\vdots } \\\\ { 0 } \\end{array} \\right] } , \\cdots , H _ { 8 } = { \\left[ \\begin{array} { l } { 0 } \\\\ { 0 } \\\\ { \\vdots } \\\\ { 1 } \\end{array} \\right] } ,\n$$",
+        "text_format": "latex",
+        "bbox": [
+            92,
+            717,
+            468,
+            786
+        ],
+        "page_idx": 3
+    },
+    {
+        "type": "equation",
+        "img_path": "images/1038eb0c584327fb1947c3ab404dbd43b4b280a05ab30595994bb056de739e49.jpg",
+        "text": "$$\n\\tilde { M } = \\mathrm { H e } \\left[ \\begin{array} { c c c c c c c } { A _ { 1 0 } X } & { B _ { 1 0 } ^ { d } } & { 0 } & { \\cdots } & { \\tilde { A } _ { 8 1 } X } & { \\tilde { B } _ { 8 1 } ^ { d } } & { 0 } \\\\ { 0 } & { \\frac { - \\gamma } { 2 } } & { 0 } & { \\cdots } & { 0 } & { 0 } & { 0 } \\\\ { C _ { 1 0 } ^ { e } X } & { D _ { 1 0 } ^ { d } } & { \\frac { - \\gamma } { 2 } } & { \\cdots } & { \\tilde { C } _ { 8 1 } ^ { e } X } & { \\tilde { D } _ { 8 1 } ^ { d } } & { 0 } \\\\ { - \\frac { \\gamma } { 0 } - - \\frac { \\gamma } { 0 } - \\frac { - \\gamma } { 0 } - \\cdots - \\frac { \\gamma } { 0 } - - \\frac { - \\gamma } { 0 } - \\frac { - \\gamma } { 0 } - \\frac { - \\gamma } { 0 } } & { 0 } & { 0 } \\\\ { \\vdots } & { \\vdots } & { \\vdots } & { \\vdots } & { \\vdots } & { \\vdots } \\\\ { 0 } & { 0 } & { 0 } & { \\cdots } & { 0 } & { 0 } & { 0 } \\end{array} \\right]\n$$",
+        "text_format": "latex",
+        "bbox": [
+            82,
+            806,
+            478,
+            932
+        ],
+        "page_idx": 3
+    },
+    {
+        "type": "equation",
+        "img_path": "images/23689924e4c01011027f6cf08ed52e3ee90605764d6fe8953d2ab418f24444db.jpg",
+        "text": "$$\n+ \\mathrm { H e } \\left[ \\begin{array} { c c c c c c c } { B _ { 1 0 } ^ { u } U _ { 1 0 } } & { 0 } & { 0 } & { \\cdots } & { B _ { 1 0 } ^ { u } \\tilde { U } _ { 8 1 } } & { 0 } & { 0 } \\\\ { 0 } & { 0 } & { 0 } & { \\cdots } & { 0 } & { 0 } & { 0 } \\\\ { D _ { 1 0 } ^ { u } U _ { 1 0 } } & { 0 } & { 0 } & { \\cdots } & { D _ { 1 0 } ^ { u } \\tilde { U } _ { 8 1 } } & { 0 } & { 0 } \\\\ { \\vdots } & { \\vdots } & { \\vdots } & { \\vdots } & { \\vdots } & { \\vdots } & { \\vdots } \\\\ { \\tilde { B } _ { 8 1 } ^ { u } U _ { 1 0 } } & { 0 } & { 0 } & { \\cdots } & { \\tilde { B } _ { 8 1 } ^ { u } \\tilde { U } _ { 8 1 } } & { 0 } & { 0 } \\\\ { 0 } & { 0 } & { 0 } & { \\cdots } & { 0 } & { 0 } & { 0 } \\\\ { \\tilde { D } _ { 8 1 } ^ { u } U _ { 1 0 } } & { 0 } & { 0 } & { \\cdots } & { \\tilde { D } _ { 8 1 } ^ { u } \\tilde { U } _ { 8 1 } } & { 0 } & { 0 } \\end{array} \\right]\n$$",
+        "text_format": "latex",
+        "bbox": [
+            544,
+            78,
+            885,
+            193
+        ],
+        "page_idx": 3
+    },
+    {
+        "type": "text",
+        "text": "Then system (15) can be controlled by the following state feedback gain-scheduling controller: ",
+        "bbox": [
+            510,
+            198,
+            919,
+            226
+        ],
+        "page_idx": 3
+    },
+    {
+        "type": "equation",
+        "img_path": "images/eb1c672f6073f7cf2daaf4e7615718802da0344118b831c22b683d489d8201e2.jpg",
+        "text": "$$\nu = \\sum _ { i = 1 } ^ { 8 } h _ { i } \\left( \\sum _ { j = 0 } ^ { 1 } U _ { i j } P \\rho _ { j } \\right) x .\n$$",
+        "text_format": "latex",
+        "bbox": [
+            613,
+            236,
+            821,
+            283
+        ],
+        "page_idx": 3
+    },
+    {
+        "type": "text",
+        "text": "The proof of this theory is the same as it in reference[3] , therefore it is omitted here. $U _ { i j }$ and $P$ can be obtained by solving the inequalities (16) $\\sim$ P(20). Theorem (4.1) gives a design method for a full-state feedback controller that depends on the affiliation function $h$ and the time-varying parameter $\\rho$ h. The online measurable parameter $\\rho$ updates the gain of the controller in real time, so that the current parameters of the controller match the system. ",
+        "bbox": [
+            514,
+            292,
+            919,
+            406
+        ],
+        "page_idx": 3
+    },
+    {
+        "type": "text",
+        "text": "4.2 Dynamical output feedback gain-scheduling controller ",
+        "text_level": 1,
+        "bbox": [
+            514,
+            413,
+            917,
+            440
+        ],
+        "page_idx": 3
+    },
+    {
+        "type": "text",
+        "text": "Considering the practical application of Mars probe, we design a dynamical output feedback gain-scheduling controller which only needs part of information about the system state in this section. Consider the longitudinal fuzzy variable parameter model with the following form: ",
+        "bbox": [
+            514,
+            445,
+            919,
+            515
+        ],
+        "page_idx": 3
+    },
+    {
+        "type": "equation",
+        "img_path": "images/fac6a57c1d3f3c1a005606d31580aef7c0037a82236d16ebf4c2e5683d2ce453.jpg",
+        "text": "$$\n\\left\\{ \\begin{array} { l l } { \\dot { x } = A _ { h \\rho } x + B _ { h \\rho } ^ { d } d + B _ { h \\rho } ^ { u } u , } \\\\ { e = C _ { h \\rho } ^ { e } x + D _ { h \\rho } ^ { e d } d + D _ { h \\rho } ^ { e u } u , } \\\\ { y = C _ { h \\rho } ^ { y } x + D _ { h \\rho } ^ { y d } d , } \\end{array} \\right.\n$$",
+        "text_format": "latex",
+        "bbox": [
+            603,
+            524,
+            820,
+            591
+        ],
+        "page_idx": 3
+    },
+    {
+        "type": "text",
+        "text": "where, $\\boldsymbol { y } \\in \\mathbf { R } ^ { 3 }$ is the measurement output of the system, The y ∈function matrices $A _ { h \\rho } , B _ { h \\rho } ^ { d } , B _ { h \\rho } ^ { u } , C _ { h \\rho } ^ { e } , D _ { h \\rho } ^ { e u } , D _ { h \\rho } ^ { e d } , C _ { h \\rho } ^ { y } , D _ { h \\rho } ^ { y d }$ are affine with respect to $\\rho$ . Other parameters are the same ρas (13). Based on the bounded real lemma[21] and the full block multipliers[20], the following form of dynamic output feedback controller can be designed: ",
+        "bbox": [
+            514,
+            599,
+            919,
+            685
+        ],
+        "page_idx": 3
+    },
+    {
+        "type": "equation",
+        "img_path": "images/49f62ff2709bc4ae202d049c7b7688f7170e2f3481283339c3c1fd09d1eb1cff.jpg",
+        "text": "$$\n\\left\\{ \\begin{array} { l l } { \\Dot { x _ { c } } = A _ { c } x _ { c } + B _ { c } y , } \\\\ { { u } = C _ { c } x _ { c } + D _ { c } y , } \\end{array} \\right.\n$$",
+        "text_format": "latex",
+        "bbox": [
+            635,
+            694,
+            788,
+            735
+        ],
+        "page_idx": 3
+    },
+    {
+        "type": "text",
+        "text": "where, $x _ { c } \\in \\mathbf { R } ^ { 3 }$ is the statement of controller. $A _ { c } , B _ { c } , C _ { c }$ and $D _ { c }$ x A , B , Care unknowed functions about membership function $H$ Dand time-varying parameter $\\rho$ . In reference[3], the author provides an idea for the design of dynamical output feedback controller. We will design a dynamical output feedback gainscheduling controller with this idea. For (22), there is such a theorem: ",
+        "bbox": [
+            514,
+            744,
+            919,
+            845
+        ],
+        "page_idx": 3
+    },
+    {
+        "type": "text",
+        "text": "Theorem 4.2 For a confirmed scalar $\\gamma _ { i }$ , if there exist matrixing functions $\\hat { A } ^ { c } \\in \\mathbf { R } ^ { \\tilde { 3 } \\times 3 } , \\hat { B } ^ { c } \\in \\mathbf { R } ^ { 3 \\times 3 } , \\hat { C } ^ { c } \\in \\mathbf { R } ^ { 1 \\times 3 }$ , constant matrix $\\hat { D } ^ { c } \\in { \\bf R } ^ { 1 \\times 3 }$ , B , C, positive definite matrices $X , Y \\in$ $\\mathbf { S } _ { + } ^ { 3 }$ and two symmetric matrices $\\begin{array} { r l r } { \\Pi _ { 1 } } & { { } = } & { \\bigg [ \\Pi _ { 1 , 1 1 } \\quad \\Pi _ { 1 , 1 2 } \\bigg ] , } \\\\ { \\Pi _ { 1 , 1 2 } } & { { } } & { \\Pi _ { 1 , 2 2 } \\bigg ] , } \\end{array}$ ",
+        "bbox": [
+            514,
+            851,
+            919,
+            933
+        ],
+        "page_idx": 3
+    },
+    {
+        "type": "discarded",
+        "text": "1082 Authorized licensed use limited to: TONGJI UNIVERSITY. Downloaded on April 21,2026 at 01:04:31 UTC from IEEE Xplore. Restrictions apply. ",
+        "bbox": [
+            124,
+            957,
+            872,
+            976
+        ],
+        "page_idx": 3
+    },
+    {
+        "type": "equation",
+        "img_path": "images/2116032e7eae80313194c514901d9a1b0e882cec8f2497321358b18c1376d87a.jpg",
+        "text": "$$\n\\begin{array} { r } { [ \\begin{array} { c c } { [ \\mathrm { I I } _ { 2 , 1 1 } + \\mathrm { I I } _ { 1 } + \\mathrm { I I } _ { 1 } , \\mathrm { I I } _ { 2 , 1 2 } ] } \\\\ { \\Pi _ { 2 , 1 2 } ^ { T } } & { \\Pi _ { 2 , 2 2 } } \\end{array} ] + \\hat { M } < 0 } \\\\ { [ \\begin{array} { c c } { [ \\begin{array} { c c } { I _ { 8 } } \\\\ { I _ { 1 } } \\end{array} ] ^ { T } [ \\Pi _ { 1 , 1 1 } } & { \\Pi _ { 1 , 1 2 } ] } \\\\ { [ \\begin{array} { c c } { I _ { 1 } \\otimes I _ { 8 } } \\end{array} ] ^ { T } [ \\Pi _ { 1 , 1 2 } } & { \\Pi _ { 1 , 1 2 } ] } \\end{array} ] ^ { T } [ \\begin{array} { c } { I _ { 8 } } \\\\ { i \\otimes \\bar { M } _ { \\beta } \\bar { I } _ { 8 } } \\end{array} ] \\gtrsim 0 } \\\\ { [ \\begin{array} { c c } { \\Pi _ { 2 , 2 4 } } \\\\ { \\rho \\otimes \\bar { I } _ { 6 4 } } \\end{array} ] ^ { T } [ \\Pi _ { 2 , 1 1 } } & { \\Pi _ { 2 , 1 2 } ] ^ { T } [ \\begin{array} { c } { [ \\begin{array} { c } { I _ { 1 4 } } \\\\ { \\bar { I } _ { 6 } \\bar { 4 } } \\end{array} ] } \\\\ { [ \\begin{array} { c } { [ \\begin{array} { c } { I _ { 2 } } \\\\ { 2 , 1 2 } \\end{array} ] } \\end{array} ] } \\end{array} ] [ \\begin{array} { c } { \\hat { F } _ { 1 , 4 } } \\\\ { [ \\begin{array} { c } { \\hat { F } _ { 2 , 4 } } \\\\ { \\hat { F } _ { 2 , 5 } } \\end{array} ] } \\end{array} ] \\geq 0 } \\\\  [ \\begin{array} { c c } { \\Pi _ { 2 , 1 3 } } &  [ \\begin{array} { c } { [ \\begin{array} { c } { \\mathrm { I I } _ { 2 , 1 3 } } \\end{array} ] } \\\\  [ \\beginarray \\end{array} \\end{array} \\end{array}\n$$",
+        "text_format": "latex",
+        "bbox": [
+            109,
+            112,
+            425,
+            298
+        ],
+        "page_idx": 4
+    },
+    {
+        "type": "text",
+        "text": "where $i = 1 , 2 , . . . 8$ ",
+        "bbox": [
+            77,
+            305,
+            211,
+            318
+        ],
+        "page_idx": 4
+    },
+    {
+        "type": "text",
+        "text": "5 Simulation ",
+        "text_level": 1,
+        "bbox": [
+            514,
+            67,
+            630,
+            81
+        ],
+        "page_idx": 4
+    },
+    {
+        "type": "text",
+        "text": "Select parameters $\\begin{array} { l c l c c l } { { C ^ { * } } } & { { = } } & { { 1 . 3 4 ; D ^ { * } } } & { { = } } & { { 0 . 3 2 ; s } } & { { = } } & { { } } \\end{array}$ $1 8 . 9 \\mathrm { { m ^ { 2 } } ; \\mathrm { { m } = 2 9 2 0 \\mathrm { { k g } ; \\mathrm { { g } = 3 . 7 1 \\mathrm { { m } / \\mathrm { { s } ^ { 2 } } } } } } }$ D . s. Combined with the . . /reference data, using convex optimization theory, there are 16 linear matrix inequalities in Formula (12). ",
+        "bbox": [
+            514,
+            89,
+            919,
+            146
+        ],
+        "page_idx": 4
+    },
+    {
+        "type": "text",
+        "text": "The gain matrices required to design the controller (21) can be obtained by solving the linear matrix inequalities (16) ${ \\sim } ( 2 0 )$ . As we know, the actual atmospheric density changes at all times, so it is more realistic to take the time-varying characteristics of atmospheric density into account. Substitute the controller (21) which has been solved into system (15), and get the result shown in Fig.5 and Fig.6. From the simulation results, it can be seen that the probe can reach the supersonic parachute opening altitude (about $1 1 \\mathrm { k m }$ altitude) within 3 minutes and the speed can be reduced to 400 $\\mathrm { m / s }$ , which provides enough advantage for the second stage of precision landing. ",
+        "bbox": [
+            514,
+            171,
+            919,
+            340
+        ],
+        "page_idx": 4
+    },
+    {
+        "type": "text",
+        "text": "5.1 Simulation about full state feedback controller ",
+        "text_level": 1,
+        "bbox": [
+            514,
+            153,
+            887,
+            167
+        ],
+        "page_idx": 4
+    },
+    {
+        "type": "equation",
+        "img_path": "images/8bca3eaeee6cd80f4d7568f20e6b18b63be2d80ecdcd0a4f9f0e4294525d1886.jpg",
+        "text": "$$\n\\begin{array} { r } { \\hat { M } = \\mathrm { H e } \\left[ \\begin{array} { c c c c c c c c c } { A _ { 1 0 } X } & { A _ { 1 0 } } & { B _ { 1 0 } ^ { d } } & { 0 } & { \\cdots \\tilde { A } _ { 8 1 } X } & { \\tilde { A } _ { 8 1 } } & { \\tilde { B } _ { 8 1 } ^ { d } } & { 0 } \\\\ { 0 } & { Y A _ { 1 0 } } & { Y B _ { 1 0 } ^ { d } } & { 0 } & { \\cdots } & { 0 } & { Y \\tilde { A } _ { 8 1 } Y \\tilde { B } _ { 8 1 } ^ { d } } & { 0 } \\\\ { 0 } & { 0 } & { \\frac { - 2 } { 2 } } & { 0 } & { \\cdots } & { 0 } & { 0 } & { 0 } & { 0 } \\\\ { C _ { 1 0 } ^ { e } X } & { C _ { 1 0 } ^ { e } } & { D _ { 1 0 } ^ { e d } } & { \\frac { - 2 } { 2 } } & { \\cdots } & { \\tilde { C } _ { 8 1 } ^ { e } X } & { \\tilde { C } _ { 8 1 } ^ { e } } & { \\tilde { D } _ { 8 1 } ^ { e d } } & { 0 } \\\\ { 0 } & { 0 } & { 0 } & { 0 } & { \\cdots } & { 0 } & { 0 } & { 0 } & { 0 } \\\\ { \\vdots } & { \\vdots } & { \\vdots } & { \\vdots } & { \\vdots } & { \\vdots } & { \\vdots } & { \\vdots } & { \\vdots } \\\\ { 0 } & { 0 } & { 0 } & { 0 } & { \\cdots } & { 0 } & { 0 } & { 0 } & { 0 } \\end{array} \\right] } \\end{array}\n$$",
+        "text_format": "latex",
+        "bbox": [
+            77,
+            338,
+            487,
+            478
+        ],
+        "page_idx": 4
+    },
+    {
+        "type": "equation",
+        "img_path": "images/01ff497c86fe168f1da3f63367767cd0c742eaa96049d3eb69d5e63738053ed1.jpg",
+        "text": "$$\n\\begin{array} { r }  \\{ \\begin{array} { l l } { \\frac { B _ { 1 } ^ { 0 } \\tilde { C } _ { 2 2 } ^ { \\prime } } { A _ { 1 } ^ { 0 } \\omega _ { 2 } ^ { \\prime } } \\frac { B _ { 1 } ^ { \\prime } \\tilde { C } _ { 2 2 } ^ { \\prime } } { B _ { 2 } ^ { \\prime } \\omega _ { 2 } ^ { \\prime } } \\frac { B _ { 2 } ^ { \\prime } \\tilde { C } _ { 2 2 } ^ { \\prime } } { B _ { 2 } ^ { \\prime } \\omega _ { 2 } ^ { \\prime } } \\frac { B _ { 2 } ^ { \\prime } \\tilde { C } _ { 2 2 } ^ { \\prime } } { B _ { 2 } ^ { \\prime } \\omega _ { 2 } ^ { \\prime } } \\frac { B _ { 2 } ^ { \\prime } \\tilde { C } _ { 2 2 } ^ { \\prime } } { B _ { 2 } ^ { \\prime } \\omega _ { 2 } ^ { \\prime } } } & { 0 , } \\\\ { \\frac { A _ { 1 } ^ { 0 } \\tilde { C } _ { 2 1 } ^ { \\prime } } { A _ { 1 } ^ { 0 } \\omega _ { 2 } ^ { \\prime } } \\frac { B _ { 1 } ^ { \\prime } \\tilde { C } _ { 2 2 } ^ { \\prime } } { B _ { 2 } ^ { \\prime } \\omega _ { 2 } ^ { \\prime } } \\frac { B _ { 2 } ^ { \\prime } \\tilde { C } _ { 2 2 } ^ { \\prime } } { B _ { 2 } ^ { \\prime } \\omega _ { 2 } ^ { \\prime } } \\frac { B _ { 2 } ^ { \\prime } \\tilde { C } _ { 2 2 } ^ { \\prime } } { B _ { 2 } ^ { \\prime } \\omega _ { 2 } ^ { \\prime } } \\frac { B _ { 2 } ^ { \\prime } \\tilde { C } _ { 2 2 } ^ { \\prime } } { B _ { 2 } ^ { \\prime } \\omega _ { 2 } ^ { \\prime } } } & { 0 , } \\\\  + \\ln ( \\frac { \\partial _ { 1 } ^ { 2 } \\tilde { C } _ { 2 2 } ^ { \\prime } \\tilde { C } _ { 2 2 } ^ { \\prime } } { A _ { 1 } ^ { 0 } \\omega _ { 2 } ^ { \\prime } } \\frac  B _ { 2 } ^  \\prime  \\end{array} \\end{array}\n$$",
+        "text_format": "latex",
+        "bbox": [
+            92,
+            501,
+            460,
+            801
+        ],
+        "page_idx": 4
+    },
+    {
+        "type": "text",
+        "text": "Then system (22) can be controlled by the dynamical output feedback gain-scheduling controller (23). ",
+        "bbox": [
+            77,
+            807,
+            484,
+            836
+        ],
+        "page_idx": 4
+    },
+    {
+        "type": "text",
+        "text": "It gives a design method for a dynamic output feedback gainscheduling controller for a fuzzy variable parameter system. Compared with the full state feedback gain-scheduling controller, the dynamic output feedback controller does not require the full information of the system state, which is more feasible in practical applications. ",
+        "bbox": [
+            78,
+            843,
+            484,
+            927
+        ],
+        "page_idx": 4
+    },
+    {
+        "type": "image",
+        "img_path": "images/58a96a3e77023c79e542b01e3cfcb3d5e560833342bb8ecd0a10bc519862f02b.jpg",
+        "image_caption": [
+            "Fig. 5: State- $\\cdot r$ of system r(15) under state feedback controller. "
+        ],
+        "image_footnote": [],
+        "bbox": [
+            514,
+            355,
+            699,
+            445
+        ],
+        "page_idx": 4
+    },
+    {
+        "type": "image",
+        "img_path": "images/b9424b3017a8fedeb76b1f6ac7a4b1a7024b3276431066e8cb7ed3e4d6b87f2f.jpg",
+        "image_caption": [
+            "Fig. 6: State- $v$ of system v(15) under state feedback controller. "
+        ],
+        "image_footnote": [],
+        "bbox": [
+            736,
+            353,
+            915,
+            451
+        ],
+        "page_idx": 4
+    },
+    {
+        "type": "text",
+        "text": "Through the comparative analysis, we can draw the following conclusions: the state feedback controller can make the closed-loop system asymptotically stable in a shorter time, which is convenient for the realization of the system. ",
+        "bbox": [
+            514,
+            514,
+            919,
+            570
+        ],
+        "page_idx": 4
+    },
+    {
+        "type": "text",
+        "text": "5.2 Simulation about dynamical output feedback controller ",
+        "text_level": 1,
+        "bbox": [
+            514,
+            578,
+            919,
+            604
+        ],
+        "page_idx": 4
+    },
+    {
+        "type": "text",
+        "text": "For the system (22), the dynamical output feedback controller (23) is designed according to the theorem (4.2). The gain matrix of controller (23) can be obtained by solving linear matrix inequalities (24) $\\sim$ (29). Fig.7 and Fig.8 show the altitude error and velocity error in trajectory tracking respectively. Through the figures, we can draw the following conclusion: the controller (23) can make the maximum altitude error less than $5 . 3 \\mathrm { k m }$ and the maximum velocity error less than $5 3 \\mathrm { m / s }$ in the whole tracking process. After 140 seconds, the tracking trajectory basically coincides with the reference trajectory, that is, the error approaches to zero, which reflects that the controller has good tracking performance. ",
+        "bbox": [
+            514,
+            609,
+            919,
+            779
+        ],
+        "page_idx": 4
+    },
+    {
+        "type": "image",
+        "img_path": "images/4fe28f3193fb412b0295ced6aec53ce5247fcadfa21f3009d8ca00f4e69f4cba.jpg",
+        "image_caption": [
+            "Fig. 7: Error of altitude. "
+        ],
+        "image_footnote": [],
+        "bbox": [
+            514,
+            794,
+            699,
+            884
+        ],
+        "page_idx": 4
+    },
+    {
+        "type": "image",
+        "img_path": "images/bc2e36bd4ce96582ac427bbbe4b38eaf07c2f3baa9f1b6c8bb2b8a0cdebf5c21.jpg",
+        "image_caption": [
+            "Fig. 8: Error of speed. "
+        ],
+        "image_footnote": [],
+        "bbox": [
+            737,
+            792,
+            917,
+            889
+        ],
+        "page_idx": 4
+    },
+    {
+        "type": "discarded",
+        "text": "1083 Authorized licensed use limited to: TONGJI UNIVERSITY. Downloaded on April 21,2026 at 01:04:31 UTC from IEEE Xplore. Restrictions apply. ",
+        "bbox": [
+            121,
+            957,
+            872,
+            976
+        ],
+        "page_idx": 4
+    },
+    {
+        "type": "text",
+        "text": "5.3 Comparative analysis of simulation results ",
+        "text_level": 1,
+        "bbox": [
+            78,
+            67,
+            423,
+            81
+        ],
+        "page_idx": 5
+    },
+    {
+        "type": "text",
+        "text": "Another approach to obtain T-S fuzzy models is the socalled local approximation in fuzzy partition spaces[22]. The spirit of the approach is to approximate nonlinear terms by judiciously chosen linear terms. We will compare the simulation results of the two methods. ",
+        "bbox": [
+            78,
+            86,
+            484,
+            155
+        ],
+        "page_idx": 5
+    },
+    {
+        "type": "image",
+        "img_path": "images/971b3e36da4dc05641bd62ab716d1635020f2da0d039cfffd0ab671b5d7324c7.jpg",
+        "image_caption": [
+            "Fig. 9: Compare of state- $\\cdot r$ . "
+        ],
+        "image_footnote": [],
+        "bbox": [
+            78,
+            179,
+            252,
+            274
+        ],
+        "page_idx": 5
+    },
+    {
+        "type": "image",
+        "img_path": "images/fa7a50cd18902e8b15c50c020aee4d31ea0f64d2cf3c427dc5f220798c5e2eab.jpg",
+        "image_caption": [
+            "Fig. 10: Compare of state-$v$ . "
+        ],
+        "image_footnote": [],
+        "bbox": [
+            299,
+            173,
+            472,
+            268
+        ],
+        "page_idx": 5
+    },
+    {
+        "type": "image",
+        "img_path": "images/4ef987dd5e15d3c6e6225bac98ac204709ad4e99c2c21b95c6cfd37a5850d90e.jpg",
+        "image_caption": [
+            "Fig. 11: Compare of error-$r$ . "
+        ],
+        "image_footnote": [],
+        "bbox": [
+            82,
+            339,
+            252,
+            435
+        ],
+        "page_idx": 5
+    },
+    {
+        "type": "image",
+        "img_path": "images/f51f076530ef6fbafe41af827e23d771f601a13ec9ce51bbd67825eaa31919a8.jpg",
+        "image_caption": [
+            "Fig. 12: Compare of error-. "
+        ],
+        "image_footnote": [],
+        "bbox": [
+            302,
+            340,
+            468,
+            435
+        ],
+        "page_idx": 5
+    },
+    {
+        "type": "text",
+        "text": "From Fig.9 and Fig.10, we can see that, compared with local approximation in fuzzy partition spaces, the full-state feedback controller designed by sector nonlinearity can land smoothly in a shorter time, and the speed fluctuation is obviously less in the process. As for the dynamical output feedback controller, we can see that the error of the controller designed by sector nonlinearity is smaller than that of local approximation in fuzzy partition spaces in Fig.11 and Fig.12. ",
+        "bbox": [
+            78,
+            490,
+            484,
+            603
+        ],
+        "page_idx": 5
+    },
+    {
+        "type": "text",
+        "text": "6 Conclusion ",
+        "text_level": 1,
+        "bbox": [
+            78,
+            612,
+            196,
+            627
+        ],
+        "page_idx": 5
+    },
+    {
+        "type": "text",
+        "text": "In this paper, the sector nonlinearity is used to transform the nonlinear model of the trajectory control of the Mars probe into a linear fuzzy variable parameter model which is easier to solve. Based on this model, the full state feedback gain-scheduling controller and the dynamic output feedback gain-scheduling controller are designed. The simulation verifies that the state feedback controller has the advantage of fast stabilizing the closed-loop system, and the dynamic output feedback controller has good trajectory tracking ability. The innovation of this paper is to further study the application of fuzzy variable parameter theory, and provide new ideas for the further development of nonlinear time-varying systems. ",
+        "bbox": [
+            78,
+            636,
+            484,
+            819
+        ],
+        "page_idx": 5
+    },
+    {
+        "type": "text",
+        "text": "References ",
+        "text_level": 1,
+        "bbox": [
+            78,
+            828,
+            166,
+            842
+        ],
+        "page_idx": 5
+    },
+    {
+        "type": "text",
+        "text": "[1] S. Li and X. Jiang. Review and prospect of guidance and control for mars atmospheric entry. Progress in Aerospace Sciences, 69:40–57, 2014.   \n[2] F. Gao. A study on the precise design of direct transfer trajectory of mars probe. Chinese Astronomy and Astrophysics, 35:168–176, 2011.   \n[3] X. Ban, H. Zhang, and F. Wu. Stability analysis and controller design for a novel nonlinear system: Fuzzy parameter varying system. Journal of Intelligent and Fuzzy Systems, 34:1–9, 2018.   \n[4] Y. Liu, Y. ang Qian and C. Li, J. ang Gao. Mars exploring trajectory optimization using gauss pseudo-spectral method. 2012 IEEE International Conference on Mechatronics and Automation (ICMA), 2012.   \n[5] S. Li and Y.M. Peng. Mars entry trajectory optimization using doc and dcnlp. Advances in Space Research, 47(3):440–452, 2011.   \n[6] D. Juan and X. Yuanqing. Mars atmospheric entry guidance for reference trajectory tracking. Aerospace Science and Technology, 45:335–345, 2015.   \n[7] S. Bharadwaj, A. Rao, and K.D. Mease. Tracking law for a new entry guidance concept. AIAA Atmospheric Flight Mechanics Conference, pages 97–3581, 1997.   \n[8] P. Lu. Predictor-corrector entry guidance for low-lifting vehicles. Journal of Guidance, Control, and Dynamics, 31(4):1067–1075, 2008.   \n[9] E. G. Collins. Fuzzy control systems design and analysis: a linear matrix inequality approach. Automatica, 39:2011– 2013, 2003.   \n[10] H. Xu, H. Cui, and Y. Tian. Comparison of two robust optimal trajectory design methods for mars entry. ICIC Express Letters, 9:2437–2443, 2015.   \n[11] T. Takagi and M. Sugeno. Fuzzy identification of systems and its applications to modeling and control. Readings in Fuzzy Sets for Intelligent Systems, 15(1):387–403, 1993.   \n[12] X. P. Guan and C. L. Chen. Delay-dependent guaranteed cost control for T-S fuzzy systems with time delays. Fuzzy Systems, IEEE Transactions on, 12:236–249, 2004.   \n[13] H. O. Wang, K. Tanaka, and M. F. Griffin. Parallel distributed compensation of nonlinear systems by T-S fuzzy model. Proceedings of 1995 IEEE International Conference on Fuzzy Systems, 2:531–538, 1995.   \n[14] X. Su, S. Peng, L. Wu, and Y. D. Song. A novel approach to filter design for T-S fuzzy discrete-time systems with time-varying delay. IEEE Transactions on Fuzzy Systems, 20(6):1114–1129, 2012.   \n[15] V. Tahani and F. Sheikholeslam. Stability analysis and design of fuzzy control systems. IEEE World Congress on IEEE International Conference on Fuzzy Systems, 1:456–461, 1998.   \n[16] K. Tanaka, T. Ikeda, and H. O. Wang. Robust stabilization of a class of uncertain nonlinear systems via fuzzy control: quadratic stabilizability and linear matrix inequalities. Fuzzy Systems, IEEE Transactions on, 4(1):1–13, 1996.   \n[17] A. C. Norelys, D. M. Manuel, G. Javier, and C.L. Rafael. Using general quadratic Lyapunov functions to prove Lyapunov uniform stability for fractional order systems. Communications in Nonlinear Science and Numerical Simulation, 22(1- 3):650–659, 2014.   \n[18] J. Willems. The circle criterion and quadratic Lyapunov functions for stability analysis. IEEE Transactions on Automatic Control, 18(2):184–184, 1973.   \n[19] B. Stephen and V. Lieven. Convex Optimization. Cambridge University Press, 2004.   \n[20] C. Scherer. LPV control and full block multipliers. Automatica, 37:361–375, 2001.   \n[21] L. Yang, F. Wu, and X. Ban. Dynamic output feedback control for continuous-time T-S fuzzy systems using fuzzy lyapunov functions. IEEE Transactions on Fuzzy Systems, 25(5):1155– 1167, 2016.   \n[22] Kazuo Tanaka and Owen Wang. Takagi-Sugeno Fuzzy Model and Parallel Distributed Compensation, chapter 2, pages 5– 48. John Wiley & Sons, Ltd, 2001. ",
+        "bbox": [
+            85,
+            850,
+            484,
+            927
+        ],
+        "page_idx": 5
+    },
+    {
+        "type": "text",
+        "text": "",
+        "bbox": [
+            514,
+            73,
+            919,
+            929
+        ],
+        "page_idx": 5
+    },
+    {
+        "type": "discarded",
+        "text": "1084 Authorized licensed use limited to: TONGJI UNIVERSITY. Downloaded on April 21,2026 at 01:04:31 UTC from IEEE Xplore. Restrictions apply. ",
+        "bbox": [
+            124,
+            957,
+            870,
+            976
+        ],
+        "page_idx": 5
+    }
+]

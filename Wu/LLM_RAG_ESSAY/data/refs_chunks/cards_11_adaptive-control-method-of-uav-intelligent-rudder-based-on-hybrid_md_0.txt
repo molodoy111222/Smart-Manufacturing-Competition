@@ -1,0 +1,3 @@
+## Key Contributions
+
+- ## Title and Abstract Paper title: Adaptive Control Method of UAV Intelligent Rudder Based on Hybrid Genetic Algorithm  Qi Sunl,Haitao Xu2\*  1.Antai CollegeofEconomics&Management,ShanghaiJiao Tong University,Shanghai2Ooo3o,China E-mail: sunqi19860726@foxmail.com  2.DepartmentofElectrical Engineeringand Computer Science,Cleveland State University,Cleveland,USA E-mail:xhtmay@163.com  Abstract:This paper proposesacontrol strategy basedon fuzzy GAalgorithm forUnmannedAerial Vehicle (UAV)course control.The control process is very complicated becauseof the strong nonlinearity and randomness ofsystem dynamics.Therefore,thispaper applies different control strategies to solve these problems.Differen

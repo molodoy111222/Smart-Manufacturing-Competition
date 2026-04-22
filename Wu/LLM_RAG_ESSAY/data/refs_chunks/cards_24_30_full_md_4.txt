@@ -1,9 +1,0 @@
-## Data / Experimental Setup
-- **Datasets**: Case Western Reserve University (CWRU) bearing dataset (10 fault categories), a lab-built bearing dataset (3 categories), and a gearing dataset (5 categories). Sampling frequency is 128 kHz.
-- **Tasks**: Three cross-category tasks: A (train on CWRU bearing, test on gear), B (train on lab-built bearing, test on gear), C (train on gear, test on CWRU bearing).
-- **Setup**: For each task, experiments vary training set size (90 to 6600 sample pairs from source) and shot strategy (one-shot or five-shot support set on target). Each experiment repeated ten times.
-- **Key Quantitative Results**:
-    - All tasks achieved accuracy >53%. Highest accuracy was 89.64% (Task A, five-shot, 6600 training pairs).
-    - Five-shot results were consistently ~5% higher than one-shot.
-    - The proposed CFDM outperformed baselines (SAE, CNN-SVM, WDCNN, SSGAN, AlexNet transfer) significantly, e.g., improving over the second-best by 62.4% in one-shot and 34.1% in five-shot on Task A.
-    - The Pearson correlation coefficient used as a discrepancy metric yielded the most stable and highest accuracy (e.g., 84.3% one-shot, 89.6% five-shot).

@@ -1,0 +1,4 @@
+## Read Coverage
+
+- mode: chunked_body
+- sections_seen: Introduction, Method, C. Formulation of Recovery Problem, III. RECOVERY CONTROL FOR USV, A. Improved LOS Guidance Law, B. Design of Linear Active Disturbance Rejection Controller, 1) Heading angle controller, C. DRL-based Control Parameters Adjustment, IV. SIMULATION AND ANALYSIS, A. Simulation Case 1, B. Simulation Case 2, Conclusion

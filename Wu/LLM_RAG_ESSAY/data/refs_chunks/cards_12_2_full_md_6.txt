@@ -1,2 +1,0 @@
-## Limitations
-As a survey, it synthesizes existing work but does not provide novel methodological details, algorithmic implementations, or empirical comparisons. It lacks concrete evidence on dataset scales, operating conditions, or the quantitative superiority of any specific FSL approach for fault diagnosis. The future directions are conceptual and not validated.

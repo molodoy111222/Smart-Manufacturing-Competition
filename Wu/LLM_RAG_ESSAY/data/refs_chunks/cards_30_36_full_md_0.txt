@@ -1,4 +1,0 @@
-## Read Coverage
-- mode: chunked_body
-- sections_seen: Title, Abstract, Introduction, A. CNN for fault diagnosis, B. Partial Transfer Learning, A. Scheme of PATLN, B. Optimization function, Dataset, B. Implementation details, Discussion, Conclusion
-- evidence_quality: Good. Contains detailed method description, dataset specifics, and full quantitative results for four tasks.

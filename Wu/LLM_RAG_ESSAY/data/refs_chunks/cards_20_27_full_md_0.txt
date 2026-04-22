@@ -1,4 +1,0 @@
-## Read Coverage
-- mode: chunked_body
-- sections_seen: Abstract, Introduction, A. L1 Regulation Transfer Learning, B. LSTM Deep Learning, Method, Conclusion, model validation (Section IV), Comparative Experiments of Different Models (Section B), Comparison Experiments under Different Models and Target Samples (Section C)
-- evidence_quality: Moderate. Method details and some quantitative results are present, but key figures (e.g., Fig. 4, Fig. 5) with specific accuracy curves are only referenced, not numerically described.

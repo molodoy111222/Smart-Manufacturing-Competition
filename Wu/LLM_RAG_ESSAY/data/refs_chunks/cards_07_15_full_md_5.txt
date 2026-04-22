@@ -1,4 +1,0 @@
-## Useful Ideas For Our Project
-- **Multi-scale Feature Extraction for Vibration Signals**: Highly relevant. Industrial systems like rotating machinery often produce multi-resolution fault signatures in sensor data (vibration, current). This idea directly addresses feature learning from such signals in our domain.
-- **Subdomain (Class-Conditional) Adaptation via LMMD**: Highly relevant. Aligning distributions per fault class, rather than globally, is crucial for fault diagnosis where different faults have distinct patterns. This refines standard domain adversarial training for our task.
-- **Experimental Framework for Variable Speed Conditions**: Partially relevant. The setup of creating transfer tasks between different operational speeds (loads, conditions) is a common and credible testbed for our project's cross-domain fault diagnosis focus, though our specific systems may differ.

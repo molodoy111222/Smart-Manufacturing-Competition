@@ -1,4 +1,0 @@
-## Useful Ideas For Our Project
-- **Dynamic Domain Adaptation Loss (DDA)**: Relevant. The method of dynamically balancing marginal and conditional alignment using a parameter based on Wasserstein distance could be adapted for other mechanical/power systems where the shift between fault conditions is complex.
-- **Feature Fusion Module (FFM)**: Partially relevant. The idea of fusing low-level (detailed) and high-level (abstract) CNN features via a gated mechanism is a useful architectural pattern for fault diagnosis tasks that require both local sensor patterns and global context.
-- **Multi-metric Loss Weighting (α, β via A-distance)**: Weakly relevant. While automatically weighting different alignment losses (MMD, CORAL) is clever, implementing it requires careful calibration and may add complexity. Simpler fixed-weight or grid-search schemes might be more practical for an initial MVP.

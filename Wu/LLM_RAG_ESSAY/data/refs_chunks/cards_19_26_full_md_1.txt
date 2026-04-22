@@ -1,2 +1,0 @@
-## Method
-Proposes TAISL (Tensor Invariant Subspace Learning): converts vibration signals into third-order tensors, uses tensor alignment to learn an invariant subspace narrowing the distance between source and target domains, and applies 2DCNN for fault classification. Includes intra-domain learning and transfer classifier modules for non-parametric adaptation.

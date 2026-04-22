@@ -1,4 +1,0 @@
-## Key Contributions
-- Provides a structured review of deep DA methods specifically for rotating machinery fault diagnosis, categorizing them into three main strands.
-- Synthesizes recent advancements, citing specific proposed models and their adaptation strategies.
-- Identifies future research directions, including multi-source domain adaptation and robustness to noise in industrial settings.

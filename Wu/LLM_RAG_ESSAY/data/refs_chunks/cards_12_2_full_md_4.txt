@@ -1,3 +1,0 @@
-## Data / Experimental Setup
-- The paper is a survey; it does not present original experiments, datasets, or quantitative results.
-- It cites multiple studies (e.g., [15]-[26]) that propose specific methods (e.g., SVDD, DATLN, TDAE) but does not report their specific datasets, sample counts, baselines, or performance metrics.

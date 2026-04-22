@@ -1,2 +1,0 @@
-## Limitations
-Network structure selection is subjective and based on a non-DNN-specific empirical formula. The transfer learning method is presented conceptually without experimental validation in the paper. The approach relies on the availability of representative simulation data for pre-training.

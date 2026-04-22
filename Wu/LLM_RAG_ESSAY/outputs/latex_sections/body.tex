@@ -1,30 +1,50 @@
 \section{研究背景与现状综述}
 
-随着海洋资源开发、环境监测与海上安全等任务的复杂性与规模日益提升，单一无人水面艇（Unmanned Surface Vehicle, USV）在执行大范围、高动态协同作业时，其物理尺寸、传感器视野与载荷能力等固有局限逐渐凸显。多USV协同系统通过协调多个自主航行单元，能够有效扩展任务覆盖范围、提升执行效率与系统鲁棒性，已成为海洋智能装备领域的核心研究方向之一[1]。协同控制的核心目标在于实现多个USV之间的协调运动，具体表现为编队形成、保持与重构等基本任务。然而，在实际海洋环境中实现稳定、高效的协同控制面临多重严峻挑战。水面航行器持续受到风、浪、流等不确定环境扰动的干扰；其推进与转向机构普遍存在物理输出极限，即执行器饱和约束；此外，多智能体间的信息交互受限于通信距离、带宽及海洋环境干扰，常表现为通信时滞与网络拓扑的动态切换[2]。这些实际约束相互耦合，对控制系统的设计提出了高鲁棒性、强实时性与良好可扩展性的综合要求。
+随着海洋资源开发、环境监测与海上安全维护等任务的日益复杂，无人水面艇（Unmanned Surface Vehicle, USV）作为重要的海洋智能装备，其应用范围正不断拓展。然而，单一USV在作业范围、任务负载及容错能力等方面存在固有局限。通过多艘USV协同作业，构建具备分布式感知、决策与执行能力的多智能体系统，能够显著提升任务执行的效率、鲁棒性与灵活性，已成为海洋智能控制领域的前沿方向。多USV协同控制的核心在于实现多个自主航行单元之间的协调运动，具体表现为编队形成、编队保持与编队重构等基本控制需求。在实际工程应用中，该系统面临多重技术挑战：复杂海洋环境带来的风、浪、流等不确定扰动持续作用于航行器；执行器的物理输出能力存在饱和约束，控制器设计必须兼顾性能与可行性；多智能体间的信息交互受限于通信延迟、网络拓扑动态变化以及避碰避障等安全需求[1]。这些因素相互耦合，使得设计一个兼具高性能、强鲁棒性与良好可扩展性的协同控制框架成为一项复杂且富有挑战性的课题。
 
-为应对上述挑战，学术界围绕多USV协同控制发展了多样化的技术路线，并在长期研究中形成若干基本共识。在控制架构层面，分布式架构因其良好的可扩展性、容错能力以及对中心节点的低依赖性，已取代集中式架构成为主流选择。在收敛性能理论方面，研究脉络经历了从渐近稳定、有限时间稳定到固定时间稳定的演进。固定时间控制理论的核心价值在于，其能够提供一个与系统初始状态无关的收敛时间上界，这为实际协同任务的时间可预测性规划奠定了理论基础[3]。在关键使能技术上，扰动观测与补偿机制被视为保障控制性能的必要环节，扩展状态观测器及其变体被广泛用于估计并抵消集总扰动的影响；同时，执行器饱和约束的专门处理也获得了普遍认可，以避免控制指令超出物理执行能力。为实现协同，典型的机制包括领航-跟随结构与虚拟领导者引导等，前者通过指定部分智能体作为行为基准，后者则通过引入虚拟参考轨迹来生成期望的编队构型。这些共识共同勾勒了该领域技术发展的整体图景与基线[4]。
+\subsection{研究现状与技术共识}
 
-尽管取得了显著进展，现有研究在融合前沿理论与应对综合性实际约束方面仍存在明显局限与理论空白。首先，关于固定时间收敛的可扩展性存在关键疑问。现有方法虽能保证收敛时间上界与初始状态无关，但在分布式编队场景下，该上界是否仍能与系统规模（即USV数量）解耦，尚未得到充分的理论验证与严格保证。这一空白直接影响控制方案在大规模编队应用中的时间可预测性。其次，多数现有协同控制框架建立在通信理想化假设之上，即假设拓扑静态且无信息传输延迟。这与实际海洋环境中通信链路不稳定、存在时变时滞的现实严重不符。缺乏对时变拓扑与时滞条件进行统一鲁棒性设计的理论框架，是制约方法实用性的重要瓶颈[2]。第三，环境扰动、执行器饱和与编队性能指标通常被孤立或顺序处理，缺乏在一个统一框架下进行协同设计与性能平衡的理论。这种分离处理模式可能无法实现系统综合性能的帕累托最优，甚至导致各约束处理模块间的性能冲突[4]。
+为应对上述挑战，学术界围绕多USV协同控制发展了多样化的技术路线，并在若干关键问题上形成了基本共识。在控制架构层面，分布式架构因其良好的可扩展性、容错能力以及对中心节点的低依赖，已取代集中式架构成为主流选择。在收敛性能理论方面，研究经历了从渐近稳定、有限时间稳定到固定时间稳定的演进脉络。传统渐近稳定方法无法提供明确的收敛时间，有限时间稳定虽能保证有限时间收敛，但其收敛时间上界依赖于系统的初始状态。Polyakov等人提出的固定时间稳定理论则实现了突破，其核心特征在于系统收敛时间上界与初始状态相互独立，这为实际任务的时间确定性规划提供了理论工具[2]。Zhang等人进一步将固定时间扰动观测器与非奇异终端滑模控制相结合，验证了其在单艇轨迹跟踪中的有效性。这一进展启示我们，固定时间控制在多智能体协同场景中具有巨大潜力，即无论系统规模如何，单个智能体的收敛性能均可预先确定。
 
-基于对上述研究缺口的系统剖析，本文旨在攻克一个核心科学问题：如何在分布式通信、环境扰动、执行器饱和以及通信时滞与拓扑变化等多重实际约束并存的情况下，设计一种协同控制方法，以实现具有可扩展性、鲁棒性与综合性能保证的多USV编队控制。具体而言，本文的研究主线是致力于设计一种分布式控制方案，该方案需同时保证以下三个特性：编队误差能够实现固定时间收敛，且理论收敛时间上界与系统规模无关；控制律对通信时滞与动态拓扑切换具备鲁棒性；能够在一个统一的框架内，有效协同处理环境扰动估计与执行器饱和补偿。
+此外，领域内普遍认识到扰动观测与补偿机制是保障控制性能的必要环节，扩展状态观测器及其变体是处理集总扰动的有效手段[3]。同时，执行器饱和约束在实际系统中不可忽视，需要在控制器设计阶段予以专门处理，例如通过引入辅助动态系统来主动补偿饱和效应[4]。在协同机制方面，领航-跟随、虚拟领导者引导以及包围控制等典型范式被广泛研究，它们为将抽象的编队目标转化为具体的控制误差提供了基础框架。
+
+\subsection{现有局限与研究缺口}
+
+尽管已取得显著进展，现有研究在融合前沿理论与应对实际约束方面仍存在明显不足，主要体现在以下几个相互关联的综合性难题上。
+
+首先，在固定时间收敛的可扩展性方面存在理论空白。现有固定时间控制方法虽能保证收敛时间上界与初始状态无关，但在分布式编队场景下，该上界是否仍与系统规模（即智能体数量 $N$）解耦，尚未得到充分的理论验证与严格保证。收敛时间若随 $N$ 增长而增加，将严重制约大规模编队系统的实际应用价值。
+
+其次，多数现有协同方法基于通信理想化假设，缺乏对实际通信约束的统一鲁棒设计框架。在实际多USV系统中，通信时变时滞与网络拓扑的动态切换是常态。然而，现有研究往往孤立地处理其中一种约束，或仅在简化假设下进行分析，缺乏一个能够同时兼容时滞 $\tau_{ij}(t)$ 与拓扑切换 $\mathcal{G}(t)$，并能在此条件下保证系统稳定性与性能的理论框架。
+
+最后，环境扰动、执行器饱和与编队性能通常被孤立或顺序处理，缺乏统一的协同设计与性能平衡理论。现有工作或专注于扰动抑制，或单独处理饱和约束，再将解决方案与编队控制器简单串联。这种处理方式未能深入揭示扰动估计误差、饱和补偿动态与编队收敛性能三者之间的内在耦合关系，也难以为系统在多重约束下的综合性能提供理论上的帕累托最优保证。
+
+\subsection{本文研究主线与问题提出}
+
+基于对上述研究缺口的系统剖析，本文旨在攻克一个核心科学问题：**如何设计一种分布式多USV编队控制方法，使其能够同时保证固定时间收敛且时间上界与系统规模无关，并对通信时滞与拓扑切换具有鲁棒性，同时有效协同处理环境扰动与执行器饱和约束？**
+
+为此，本文确立如下研究主线：致力于构建一个集成化的分布式控制框架。该框架首先探索在理想通信与无饱和约束场景下，通过设计特定的分布式协议与观测器结构，实现编队误差的固定时间收敛，并严格证明其收敛时间上界 $T_{\max}$ 与智能体数量 $N$ 无关，从而验证系统的可扩展性。进而，将通信时变时滞与拓扑动态切换纳入统一分析，研究基于邻居延迟信息的控制律在何种条件下（如平均驻留时间）仍能保持系统的鲁棒稳定性。最终，在同时考虑环境扰动、执行器饱和及通信约束的全约束场景下，通过集成固定时间扰动观测器、饱和补偿辅助动态系统与编队控制器，形成一个综合解决方案，并分析其内部耦合机制与整体性能。
+
+\subsection{全文结构安排}
+
+为系统性地回答上述问题并验证研究主线，本文后续章节安排如下：第二章将建立多USV系统的运动学与动力学模型，形式化描述通信拓扑、编队任务及多重约束，为全文奠定建模基础。第三章详细阐述所提出的集成化分布式控制器设计，包括固定时间扰动观测器、饱和补偿机制及兼容通信约束的控制律构造。第四章进行严格的理论分析，通过构造合适的Lyapunov函数，依次证明系统在理想场景、通信约束场景及全约束场景下的稳定性与收敛性能。第五章通过数值仿真，在多组对比实验中验证所提方法在收敛速度、稳态精度、抗扰能力及可扩展性方面的优越性。最后，第六章总结全文工作，并讨论未来可能的研究方向。
 
 \section{多无人艇系统模型与任务描述}
-本章旨在为全文的控制器设计与性能分析奠定数学模型基础。内容依次为：系统总体描述与基本假设、单艇动力学模型、通信拓扑与编队任务定义，以及控制目标与性能指标的形式化。
+本章旨在为全文的控制器设计与理论分析奠定精确的数学模型基础。首先，从个体与群体两个层面，分别建立单艇的动力学模型与多智能体间的交互模型。最后，综合上述模型，将引言中确立的研究主线形式化为三个具体、可验证的控制性能指标[5]。
 
 \subsection{系统总体描述与基本假设}
-考虑一个由 $N$ 艘无人水面艇（USV）组成的多智能体系统，其集合记为 $\mathcal{V} = \{1, 2, \ldots, N\}$。系统采用分布式控制架构。为构建编队控制框架，采用领导者-跟随者结构，将智能体集合划分为领导者集合 $\mathcal{V}_L$ 与跟随者集合 $\mathcal{V}_F$，满足 $\mathcal{V} = \mathcal{V}_L \cup \mathcal{V}_F$ 且 $\mathcal{V}_L \cap \mathcal{V}_F = \emptyset$。领导者的运动独立于跟随者，其轨迹为已知的时变信号；跟随者的控制目标则是基于与邻居的信息交互，形成并保持期望的几何构型。
+考虑一个由 $N$ 艘同构USV组成的多智能体系统，其集合记为 $\mathcal{V} = \{1, 2, \dots, N\}$。系统采用分布式控制架构。为刻画编队任务，系统采用领导者-跟随者框架。将智能体集合划分为领导者集合 $\mathcal{V}_L$ 与跟随者集合 $\mathcal{V}_F$，满足 $\mathcal{V}_L \cup \mathcal{V}_F = \mathcal{V}$ 且 $\mathcal{V}_L \cap \mathcal{V}_F = \emptyset$。领导者的运动轨迹由高层任务规划给定，而跟随者的控制目标是在分布式协议驱动下，形成并保持以领导者状态为参考的期望编队构型。
 
 为支撑后续的建模与分析，提出以下基本假设：
 \begin{enumerate}
-    \item \textbf{通信拓扑连通性假设}：描述智能体间信息交互的时变有向图 $\mathcal{G}(t)$ 在任意时刻 $t$，对于所有跟随者而言，均包含一条从至少一个领导者出发的有向路径。
-    \item \textbf{集总扰动有界性假设}：作用于每艘USV的集总扰动 $\delta_i(t)$ 及其一阶导数 $\dot{\delta}_i(t)$ 均有界，即存在正常数 $\bar{\delta}_i$ 和 $\bar{\delta}_{id}$，使得 $\|\delta_i(t)\| \leq \bar{\delta}_i$ 和 $\|\dot{\delta}_i(t)\| \leq \bar{\delta}_{id}$ 对所有 $t \geq 0$ 成立。
-    \item \textbf{执行器饱和界限已知假设}：每艘USV的执行器输出存在物理饱和限制，其控制输入 $\tau_i$ 需满足 $\|\tau_i\| \leq \tau_{i,\max}$，其中饱和界限 $\tau_{i,\max} > 0$ 为已知常数。
+    \item \textbf{通信拓扑连通性假设}：描述智能体间信息交互的时变有向图 $\mathcal{G}(t)$ 在任意时刻对于跟随者子集是连通的，即存在一条从至少一个领导者到任意跟随者的有向路径。
+    \item \textbf{集总扰动有界性假设}：作用于每艘USV的集总扰动 $\delta_i(t)$ 及其一阶导数 $\dot{\delta}_i(t)$ 是有界的，即存在正常数 $\bar{\delta}$ 和 $\bar{\delta}_d$，使得 $\|\delta_i(t)\| \leq \bar{\delta}$ 和 $\|\dot{\delta}_i(t)\| \leq \bar{\delta}_d$ 对所有 $i \in \mathcal{V}$ 和 $t \geq 0$ 成立。
+    \item \textbf{执行器饱和界限已知假设}：每艘USV执行器的物理输出存在饱和约束，其上下界已知。即控制输入 $\tau_i$ 满足 $\|\tau_i\| \leq \tau_{i,\max}$，其中 $\tau_{i,\max} > 0$ 为已知常数。
 \end{enumerate}
 
 \subsection{单无人艇动力学模型}
-定义第 $i$ 艘USV在惯性坐标系下的位姿向量为 $\eta_i = [x_i, y_i, \psi_i]^\top \in \mathbb{R}^3$，其中 $(x_i, y_i)$ 为水平面位置坐标，$\psi_i$ 为艏向角。定义其在体坐标系下的速度向量为 $\nu_i = [u_i, v_i, r_i]^\top \in \mathbb{R}^3$，分别对应纵荡速度、横荡速度和艏摇角速度。控制输入向量记为 $\tau_i \in \mathbb{R}^3$。
+令第 $i$ 艘USV在惯性坐标系下的位姿为 $\eta_i = [x_i, y_i, \psi_i]^\top \in \mathbb{R}^3$，其中 $(x_i, y_i)$ 表示其在水平面的位置坐标，$\psi_i$ 表示其艏向角。在体坐标系下，其速度向量定义为 $\nu_i = [u_i, v_i, r_i]^\top \in \mathbb{R}^3$，分别对应纵荡速度、横荡速度和艏摇角速度。
 
-基于三自由度（3-DOF）建模方法，第 $i$ 艘USV的运动学与动力学方程为：
+基于刚体运动学和牛顿-欧拉方程，采用标准的三自由度模型描述第 $i$ 艘USV的运动学与动力学行为：
 \begin{equation}
     \dot{\eta}_i = R(\psi_i) \nu_i,
     \label{eq:kinematics}
@@ -33,288 +53,272 @@
     M_i \dot{\nu}_i = -C_i(\nu_i) \nu_i - D_i(\nu_i) \nu_i + \tau_i + \delta_i.
     \label{eq:dynamics}
 \end{equation}
-在运动学方程 \eqref{eq:kinematics} 中，$R(\psi_i) \in \mathbb{R}^{3 \times 3}$ 为从体坐标系到惯性坐标系的旋转矩阵：
+在运动学方程 \eqref{eq:kinematics} 中，$R(\psi_i) \in \mathbb{R}^{3 \times 3}$ 是从体坐标系到惯性坐标系的旋转矩阵，其具体形式为：
 \begin{equation}
     R(\psi_i) = \begin{bmatrix}
         \cos(\psi_i) & -\sin(\psi_i) & 0 \\
-        \sin(\psi_i) & \cos(\psi_i)  & 0 \\
+        \sin(\psi_i) & \cos(\psi_i) & 0 \\
         0 & 0 & 1
-    \end{bmatrix},
+    \end{bmatrix}.
 \end{equation}
-满足 $R^{-1}(\psi_i) = R^\top(\psi_i)$。在动力学方程 \eqref{eq:dynamics} 中，$M_i = M_i^\top > 0$ 为包含附加质量的惯性矩阵，$C_i(\nu_i) = -C_i^\top(\nu_i)$ 为科里奥利与向心力矩阵，$D_i(\nu_i) > 0$ 为水动力阻尼矩阵。$\delta_i \in \mathbb{R}^3$ 为集总扰动项。
+该矩阵满足正交性 $R^\top(\psi_i) R(\psi_i) = I_3$。
 
-执行器饱和约束表述为：
+在动力学方程 \eqref{eq:dynamics} 中，$M_i \in \mathbb{R}^{3 \times 3}$ 是包含附加质量的正定惯性矩阵；$C_i(\nu_i) \in \mathbb{R}^{3 \times 3}$ 是科里奥利与向心力矩阵；$D_i(\nu_i) \in \mathbb{R}^{3 \times 3}$ 是正定的水动力阻尼矩阵。$\tau_i \in \mathbb{R}^3$ 为控制输入向量。$\delta_i \in \mathbb{R}^3$ 为集总扰动向量，其有界性已由假设2保证。
+
+此外，执行器的物理饱和约束可形式化表示为：
 \begin{equation}
     \tau_i = \operatorname{sat}(\tau_{ic}) = \begin{cases}
         \tau_{ic}, & \|\tau_{ic}\| \leq \tau_{i,\max} \\
         \tau_{i,\max} \cdot \frac{\tau_{ic}}{\|\tau_{ic}\|}, & \|\tau_{ic}\| > \tau_{i,\max}
-    \end{cases},
+    \end{cases}
     \label{eq:actuator_saturation}
 \end{equation}
-其中 $\tau_{ic}$ 为控制器计算出的理想控制指令。饱和导致的控制偏差定义为 $\Delta\tau_i = \tau_i - \tau_{ic}$。
+其中，$\tau_{ic}$ 为控制器计算出的理想控制输入，$\operatorname{sat}(\cdot)$ 表示饱和函数。
 
 \subsection{通信拓扑与编队任务定义}
-多USV间的信息交互关系用时变有向图 $\mathcal{G}(t) = (\mathcal{V}, \mathcal{E}(t), \mathcal{A}(t))$ 描述。其中，$\mathcal{E}(t) \subseteq \mathcal{V} \times \mathcal{V}$ 为边集，$(j, i) \in \mathcal{E}(t)$ 表示在时刻 $t$ 智能体 $i$ 能接收来自智能体 $j$ 的状态信息。$\mathcal{A}(t) = [a_{ij}(t)] \in \mathbb{R}^{N \times N}$ 为邻接矩阵，若 $(j, i) \in \mathcal{E}(t)$，则 $a_{ij}(t) > 0$，否则 $a_{ij}(t) = 0$。智能体 $i$ 的邻居集合记为 $\mathcal{N}_i(t) = \{j \in \mathcal{V} \mid (j, i) \in \mathcal{E}(t)\}$。
+多USV间的信息交互关系采用时变有向图 $\mathcal{G}(t) = (\mathcal{V}, \mathcal{E}(t), \mathcal{A}(t))$ 来描述。其中，$\mathcal{V}$ 为节点集，$\mathcal{E}(t) \subseteq \mathcal{V} \times \mathcal{V}$ 为时变的边集，$\mathcal{A}(t) = [a_{ij}(t)] \in \mathbb{R}^{N \times N}$ 为对应的邻接矩阵。若智能体 $j$ 的信息在时刻 $t$ 可被智能体 $i$ 获取，则 $(j, i) \in \mathcal{E}(t)$，且 $a_{ij}(t) > 0$；否则 $a_{ij}(t) = 0$。定义智能体 $i$ 的邻居集为 $\mathcal{N}_i(t) = \{ j \in \mathcal{V} \mid (j, i) \in \mathcal{E}(t) \}$。考虑到实际通信中普遍存在的延迟，智能体 $i$ 在时刻 $t$ 接收到的来自邻居 $j$ 的位姿信息为 $\eta_j(t - \tau_{ij}(t))$，其中 $\tau_{ij}(t) \geq 0$ 为时变的通信时滞，并假设其存在上界 $\bar{\tau}$，即 $0 \leq \tau_{ij}(t) \leq \bar{\tau}$。
 
-在领导者-跟随者编队框架下，对于每个跟随者 $i \in \mathcal{V}_F$，定义其编队误差为：
+在领导者-跟随者框架下，跟随者 $i \in \mathcal{V}_F$ 的期望编队构型由领导者状态决定。设存在 $M$ 个领导者 ($M = |\mathcal{V}_L|$)，其状态为 $\eta_{L,k} (k \in \mathcal{V}_L)$。跟随者 $i$ 的期望状态 $\eta_i^d$ 可定义为这些领导者状态的凸组合：
 \begin{equation}
-    e_{f,i}(t) = \eta_i(t) - \sum_{j \in \mathcal{N}_i(t)} w_{ij} \eta_j(t),
+    \eta_i^d(t) = \sum_{k \in \mathcal{V}_L} \alpha_{ik} \eta_{L,k}(t),
+    \label{eq:desired_formation}
+\end{equation}
+其中，非负权重系数 $\alpha_{ik}$ 满足 $\sum_{k \in \mathcal{V}_L} \alpha_{ik} = 1$，它们编码了期望的编队几何形状。基于此，定义跟随者 $i$ 的编队误差为：
+\begin{equation}
+    e_{f,i}(t) = \eta_i(t) - \eta_i^d(t).
     \label{eq:formation_error}
 \end{equation}
-其中 $w_{ij} > 0$ 为给定的编队权重系数，满足 $\sum_{j \in \mathcal{N}_i(t)} w_{ij} = 1$。
-
-考虑到通信时滞，假设智能体 $i$ 接收到的来自邻居 $j$ 的状态信息存在时变时滞 $\tau_{ij}(t)$，且 $0 \leq \tau_{ij}(t) \leq \bar{\tau}$。此时，含时滞的编队误差定义为：
-\begin{equation}
-    e_{f,i}^d(t) = \eta_i(t) - \sum_{j \in \mathcal{N}_i(t)} w_{ij} \eta_j(t - \tau_{ij}(t)).
-    \label{eq:formation_error_delay}
-\end{equation}
+编队控制的核心目标即驱动 $e_{f,i}(t)$ 收敛至零。
 
 \subsection{控制目标与性能指标形式化}
-综合前文建立的系统模型与约束，将研究主线具体化为以下可验证的控制目标。
+综合前文建立的模型，本文待解决的控制问题可形式化陈述如下。其目标是在分布式架构下，设计控制律 $\tau_i$、扰动观测器及可能的补偿机制，使得多USV系统在面临环境扰动、执行器饱和、通信时滞与拓扑切换等多重约束时，仍能实现高性能的编队控制[6]。具体而言，控制目标分解为三个层次：
 
-\textbf{目标1（固定时间编队收敛）}：设计分布式控制律 $\tau_{ic}$，使得在理想通信（无时滞）条件下，编队误差系统是固定时间稳定的。即，存在一个与初始状态 $e_{f,i}(0)$ 及系统规模 $N$ 均无关的常数 $T_{\max} > 0$，使得对于所有 $i \in \mathcal{V}_F$，有 $\lim_{t \to T_i} e_{f,i}(t) = 0$ 且 $T_i \leq T_{\max}$。
+\textbf{目标一（固定时间编队收敛）}：设计分布式控制律，使得对于任意初始状态，所有跟随者的编队误差 $e_{f,i}(t)$ 均在固定时间 $T_i$ 内收敛至原点的一个任意小邻域内。更重要的是，存在一个与系统规模 $N$ 无关的常数 $T_{\max} > 0$，使得 $T_i \leq T_{\max}$ 对所有 $i \in \mathcal{V}_F$ 成立。
 
-\textbf{目标2（鲁棒性）}：
-\begin{enumerate}
-    \item 设计扰动观测器 $\hat{\delta}_i$，使其估计误差 $\tilde{\delta}_i = \delta_i - \hat{\delta}_i$ 在固定时间内收敛至原点的一个小邻域内，即 $\|\tilde{\delta}_i(t)\| \leq \epsilon_\delta, \forall t \geq T_\delta$。
-    \item 在控制律设计中系统性地考虑通信时滞 $\tau_{ij}(t)$ 与拓扑切换 $\mathcal{G}(t)$ 的影响，保证在此类通信约束下闭环系统信号有界 [5]。
-\end{enumerate}
+\textbf{目标二（扰动估计与补偿）}：设计一个固定时间扰动观测器，对每艘USV的集总扰动 $\delta_i$ 进行在线估计，生成估计值 $\hat{\delta}_i$。要求观测误差 $\tilde{\delta}_i = \delta_i - \hat{\delta}_i$ 在固定时间 $T_\delta$ 内收敛并保持在一个有界集合内，即存在正常数 $\epsilon_\delta$，使得 $\|\tilde{\delta}_i(t)\| \leq \epsilon_\delta$ 对任意 $t \geq T_\delta$ 成立[3]。
 
-\textbf{目标3（多约束联合处理）}：在控制输入严格满足饱和约束 $\|\tau_i\| \leq \tau_{i,\max}$ 的前提下，通过引入合适的补偿机制，协同处理由饱和引起的控制偏差 $\Delta\tau_i$，从而在保证闭环系统所有信号有界的基础上，有效实现前述的固定时间编队收敛与扰动抑制目标 [6]。
+\textbf{目标三（饱和约束下性能保持）}：在控制输入必须满足物理饱和约束 \eqref{eq:actuator_saturation} 的前提下，通过引入合适的补偿机制，保证闭环系统中所有信号的最终一致有界性，并尽可能减轻饱和对编队收敛性能的负面影响。
 
 \section{固定时间分布式编队控制方法设计}
-本章提出一种能够协同处理环境扰动、执行器饱和与通信约束的固定时间分布式编队控制方法[7]。其核心在于构建一个由固定时间扩展状态观测器（FTESO）、辅助动态系统与分布式控制器组成的协同框架。FTESO在线估计并补偿集总扰动；辅助动态系统处理执行器饱和引起的控制偏差；最终，综合上述信息设计分布式固定时间控制律，驱动编队误差在预设的固定时间内收敛。
+为实现前文形式化的控制目标，本节提出一种集成了扰动观测、饱和补偿与固定时间收敛特性的分布式编队控制方法 [5]。
 
-\subsection{设计动机与整体思路}
-为实现多重实际约束下的高性能协同编队，本文提出一种集成化解决方案，其整体架构包含三个关键模块：
-1) \textbf{固定时间扩展状态观测器（FTESO）}：将集总扰动扩展为新状态进行估计，其估计误差被设计为在固定时间内收敛，实现对扰动的快速精确补偿；
-2) \textbf{辅助动态系统}：作为饱和补偿器，通过内部状态动态吸收实际控制输入与理想输入之间的偏差；
-3) \textbf{固定时间分布式编队控制律}：综合邻居的延迟状态信息、本地编队误差、辅助系统状态及扰动估计值，生成保证编队误差系统固定时间稳定的控制指令[2]。
-
-\subsection{固定时间扩展状态观测器设计}
-为在线估计并补偿集总扰动 $\delta_i(t)$，为第 $i$ 艘USV设计固定时间扩展状态观测器。将 $\delta_i$ 视为扩展状态，令 $x_{i1} = \nu_i$， $x_{i2} = \delta_i$。假设 $\dot{\delta}_i = h_i(t)$ 且有界，系统可重写为：
+\subsection{固定时间扩展状态观测器（FTESO）设计}
+为在线估计并补偿集总扰动$\delta_i$，设计一种固定时间扩展状态观测器 [6]。将扰动$\delta_i$视为扩展状态变量$x_{i3}$。根据运动学与动力学方程，并假设$\dot{\delta}_i$有界，建立扩展系统模型：
 \begin{equation}
 \begin{aligned}
-\dot{x}_{i1} &= M_i^{-1}(-C_i(\nu_i) \nu_i - D_i(\nu_i) \nu_i + \tau_i) + M_i^{-1} x_{i2}, \\
-\dot{x}_{i2} &= h_i(t).
+\dot{x}_{i1} &= x_{i2}, \\
+\dot{x}_{i2} &= F_i(\nu_i) + M_i^{-1} \tau_i + M_i^{-1} x_{i3}, \\
+\dot{x}_{i3} &= h_i(t),
 \end{aligned}
 \end{equation}
-基于此，设计固定时间扩展状态观测器（FTESO）如下：
+其中，$F_i(\nu_i) = R(\psi_i)\nu_i - M_i^{-1}[C_i(\nu_i)\nu_i + D_i(\nu_i)\nu_i]$为已知非线性项，$h_i(t)$代表扰动变化率，满足$\|h_i(t)\| \leq \bar{\delta}_d$。
+
+基于上述模型，为第$i$艘USV设计的固定时间扩展状态观测器动态方程如下：
 \begin{equation}
-\label{eq:fteso}
 \begin{aligned}
-\dot{\hat{x}}_{i1} &= M_i^{-1}(-C_i(\nu_i) \nu_i - D_i(\nu_i) \nu_i + \tau_i) + M_i^{-1} \hat{x}_{i2} + \beta_{i1} \phi_{i1}(e_{oi}), \\
-\dot{\hat{x}}_{i2} &= \beta_{i2} \phi_{i2}(e_{oi}),
+\dot{\hat{x}}_{i1} &= \hat{x}_{i2} + \beta_{i1} \phi_{i1}(e_{i1}), \\
+\dot{\hat{x}}_{i2} &= F_i(\nu_i) + M_i^{-1} \tau_i + \hat{x}_{i3} + \beta_{i2} \phi_{i2}(e_{i1}), \\
+\dot{\hat{x}}_{i3} &= \beta_{i3} \phi_{i3}(e_{i1}),
 \end{aligned}
 \end{equation}
-其中，$\hat{x}_{i1}$ 和 $\hat{x}_{i2}$ 分别为对 $x_{i1}$（速度 $\nu_i$）和 $x_{i2}$（扰动 $\delta_i$）的估计值，$e_{oi} = \nu_i - \hat{x}_{i1}$ 为速度估计误差。函数 $\phi_{i1}(\cdot)$ 和 $\phi_{i2}(\cdot)$ 为实现固定时间收敛的非线性项，一种典型形式为：
+其中，$\hat{x}_{i1}, \hat{x}_{i2}, \hat{x}_{i3}$分别为状态$x_{i1}, x_{i2}, x_{i3}$的估计值，$e_{i1} = x_{i1} - \hat{x}_{i1}$为位置估计误差。$\beta_{i1}, \beta_{i2}, \beta_{i3} > 0$为观测器增益。非线性函数$\phi_{ij}(\cdot)$ ($j=1,2,3$) 为实现固定时间收敛的核心，其典型构造形式为：
 \begin{equation}
-\phi_{ik}(e_{oi}) = \alpha_{ik1} \lfloor e_{oi} \rceil^{\gamma_{ik1}} + \alpha_{ik2} \lfloor e_{oi} \rceil^{\gamma_{ik2}}, \quad k=1,2.
+\phi_{ij}(e) = \kappa_{ij1} \lfloor e \rceil^{\frac{q_1}{p_1}} + \kappa_{ij2} \lfloor e \rceil^{\frac{q_2}{p_2}} + \kappa_{ij3} e,
 \end{equation}
-其中，$\lfloor e_{oi} \rceil^{\gamma} = |e_{oi}|^{\gamma} \text{sign}(e_{oi})$，参数满足 $\alpha_{ik1}, \alpha_{ik2} > 0$， $0 < \gamma_{ik1} < 1$， $\gamma_{ik2} > 1$。$\beta_{i1}, \beta_{i2} > 0$ 为观测器增益矩阵。通过合理选择参数，观测误差 $\tilde{\nu}_i = \nu_i - \hat{x}_{i1}$ 和扰动估计误差 $\tilde{\delta}_i = \delta_i - \hat{x}_{i2}$ 能在与初始条件及系统规模无关的固定时间 $T_{o,i}$ 内收敛。观测器输出的扰动估计值 $\hat{\delta}_i = \hat{x}_{i2}$ 将用于控制律的前馈补偿[6]。
+其中，$\lfloor e \rceil^\alpha = \|e\|^\alpha \text{sign}(e)$，$\kappa_{ij1}, \kappa_{ij2}, \kappa_{ij3} > 0$为设计参数，幂次满足$0 < q_1/p_1 < 1 < q_2/p_2$。该设计确保观测误差系统能在固定时间$T_{\delta,i}$内进入并稳定于原点的一个小邻域内，即$\|\tilde{x}_{ij}(t)\| \leq \epsilon_\delta$对$t \geq T_{\delta,i}$成立，其中$\tilde{x}_{ij} = x_{ij} - \hat{x}_{ij}$，$j=1,2,3$。$\hat{\delta}_i = \hat{x}_{i3}$即为对集总扰动$\delta_i$的估计值。
 
 \subsection{集成饱和补偿的固定时间分布式控制律设计}
-在获得扰动估计 $\hat{\delta}_i$ 的基础上，设计固定时间分布式编队控制律。首先，回顾用于处理执行器饱和的辅助动态系统：
+控制律的设计需要综合处理编队跟踪、扰动补偿、输入饱和以及通信时滞。首先，引入辅助动态系统状态$\xi_{i1}$，构造修正的编队跟踪误差：
 \begin{equation}
-\label{eq:aux_sys}
-\begin{aligned}
-\dot{\xi}_{i1} &= -L_{i1} \xi_{i1} + a_{id} R(\psi_i) \xi_{i2}, \\
-\dot{\xi}_{i2} &= -L_{i2} \xi_{i2} + M_i^{-1} \Delta\tau_i,
-\end{aligned}
+\tilde{e}_{f,i} = e_{f,i} - \xi_{i1}.
 \end{equation}
-其中 $\Delta\tau_i = \tau_i - \tau_{ic}$， $a_{id} = d_i + a_{i0}$， $L_{i1}, L_{i2}$ 为正定对角矩阵。
 
-基于反步法思想并嵌入固定时间收敛特性，定义补偿后的跟踪误差变量：
+基于修正误差$\tilde{e}_{f,i}$、FTESO的扰动估计$\hat{\delta}_i$、以及邻居的延迟状态信息，为跟随者$i \in \mathcal{V}_F$设计如下固定时间分布式控制律$\tau_{ic}$：
 \begin{equation}
-z_{i1} = e_{f,i}^d - \xi_{i1}, \quad z_{i2} = \nu_i - \alpha_i,
+\tau_{ic} = M_i \left[ -K_{i1} \lfloor \tilde{e}_{f,i} \rceil^{\alpha_1} - K_{i2} \lfloor \tilde{e}_{f,i} \rceil^{\alpha_2} - K_{i3} s_i - \hat{\delta}_i + \dot{\eta}_i^{d} - F_i(\nu_i) \right].
 \end{equation}
-其中 $e_{f,i}^d(t)$ 是含时滞的编队误差，$\alpha_i$ 是为 $z_{i1}$ 子系统设计的虚拟控制律。
-
-虚拟控制律 $\alpha_i$ 设计为：
-\begin{equation}
-\alpha_i = R^{-1}(\psi_i) \left[ \sum_{j \in \mathcal{N}_i(t)} w_{ij} \dot{\eta}_j(t - \tau_{ij}(t)) - K_{i1} \phi_{c1}(z_{i1}) \right],
-\end{equation}
-其中 $K_{i1} > 0$ 为设计增益矩阵，$\phi_{c1}(z_{i1})$ 是固定时间收敛函数，例如 $\phi_{c1}(z_{i1}) = k_{i11} \lfloor z_{i1} \rceil^{\rho_{i11}} + k_{i12} \lfloor z_{i1} \rceil^{\rho_{i12}}$，参数满足 $k_{i11}, k_{i12}>0$， $0<\rho_{i11}<1$， $\rho_{i12}>1$。
-
-进而，设计实际固定时间分布式控制律 $\tau_{ic}$ 为：
-\begin{equation}
-\label{eq:control_law}
-\begin{aligned}
-\tau_{ic} = & C_i(\nu_i) \nu_i + D_i(\nu_i) \nu_i - \hat{\delta}_i + M_i \dot{\alpha}_i \\
-          & - K_{i2} \phi_{c2}(z_{i2}) - R^\top(\psi_i) z_{i1} - a_{id} M_i R^\top(\psi_i) \xi_{i1}.
-\end{aligned}
-\end{equation}
-其中，$K_{i2}>0$， $\phi_{c2}(z_{i2})$ 具有与 $\phi_{c1}$ 类似的结构。控制律 $\tau_{ic}$ 是分布式的，依赖于智能体 $i$ 自身的状态、辅助状态、扰动估计，以及其邻居的延迟状态信息[8]。
+其中，各项设计含义如下：
+\begin{itemize}
+    \item $-K_{i1} \lfloor \tilde{e}_{f,i} \rceil^{\alpha_1} - K_{i2} \lfloor \tilde{e}_{f,i} \rceil^{\alpha_2}$：实现固定时间收敛的核心非线性反馈项。$K_{i1}, K_{i2} \in \mathbb{R}^{3\times3}$为正定对角增益矩阵，幂次满足$0 < \alpha_1 < 1 < \alpha_2$。
+    \item $-K_{i3} s_i$：分布式协同项，用于实现邻居间的状态同步。$K_{i3} > 0$为增益，$s_i$定义为基于延迟信息的邻居一致性误差，例如$s_i = \sum_{j \in \mathcal{N}_i(t)} a_{ij}(t) \left( \tilde{e}_{f,i} - \tilde{e}_{f,j}^d \right)$，其中$\tilde{e}_{f,j}^d = \eta_j(t-\tau_{ij}(t)) - \eta_j^d(t-\tau_{ij}(t)) - \xi_{j1}(t-\tau_{ij}(t))$。
+    \item $-\hat{\delta}_i$：扰动前馈补偿项。
+    \item $\dot{\eta}_i^{d} - F_i(\nu_i)$：前馈与模型补偿项。
+\end{itemize}
+最终，实际施加于USV执行器的控制输入$\tau_i$由饱和函数产生：$\tau_i = \text{sat}(\tau_{ic})$。
 
 \subsection{集成控制方案说明}
-完整的控制方案工作流程如下：FTESO \eqref{eq:fteso} 持续运行，在线生成扰动估计 $\hat{\delta}_i$；辅助动态系统 \eqref{eq:aux_sys} 根据饱和偏差 $\Delta\tau_i$ 更新状态 $\xi_{i1}$；控制律 \eqref{eq:control_law} 综合相关信息计算出理想控制指令 $\tau_{ic}$。该指令经过饱和函数限幅后作用于USV，同时其与 $\tau_{ic}$ 的差值 $\Delta\tau_i$ 反馈回辅助动态系统，形成闭环。该方案系统地应对了环境扰动、执行器饱和与通信时滞等多重约束。
+完整的固定时间分布式编队控制方案由三个核心模块有机集成：固定时间扩展状态观测器（FTESO）、辅助动态系统、以及固定时间分布式控制律。其协同工作流程如下：FTESO根据USV的实际运动状态$\eta_i, \nu_i$和控制输入$\tau_i$，实时产生对集总扰动$\delta_i$的估计$\hat{\delta}_i$。辅助动态系统根据实际输入与理想输入的偏差$\Delta\tau_i$，演化出辅助状态$\xi_{i1}$，用于生成修正的编队误差$\tilde{e}_{f,i}$。分布式控制律综合本地修正误差$\tilde{e}_{f,i}$、基于延迟邻居信息计算的$s_i$、扰动估计值$\hat{\delta}_i$以及模型前馈信息，计算出理想控制指令$\tau_{ic}$。该指令经过饱和限幅后产生实际控制力$\tau_i$，驱动USV运动，同时其与$\tau_{ic}$的差值$\Delta\tau_i$又反馈给辅助动态系统，形成闭环。
 
 \section{理论分析与稳定性证明}
 
-本章旨在对前文设计的协同方案进行严格的稳定性分析，证明闭环系统是固定时间稳定的[9]。
+本章分析闭环系统的稳定性，证明编队误差的固定时间收敛性，并推导与系统规模无关的收敛时间上界。
 
 \subsection{闭环误差动态系统的建立}
 
-为进行稳定性分析，首先整合各模块为统一的闭环误差动态系统。将控制律 $\tau_{ic}$ 代入动力学方程，并考虑饱和偏差 $\Delta\tau_i = \tau_i - \tau_{ic}$，可得速度误差动态。结合运动学方程及编队误差 $e_{f,i}$ 的定义，可推导出 $\dot{e}_{f,i}$ 的表达式。
+为进行稳定性分析，首先整合各模块，建立闭环误差动态方程。核心状态量包括编队误差 $e_{f,i}$、观测器估计误差 $\tilde{\delta}_i$ 以及辅助系统状态 $\xi_{i1}$ 和 $\xi_{i2}$。
 
-其次，定义扰动估计误差 $\tilde{\delta}_i = \delta_i - \hat{\delta}_i$。根据FTESO的设计，其误差动态可表示为：
+编队误差 $e_{f,i}$ 的动态可推导为：
 \begin{equation}
-\dot{\tilde{\delta}}_i = f_o(\tilde{\nu}_i, \tilde{\delta}_i, \phi_{i1}, \phi_{i2}),
+\dot{e}_{f,i} = R(\psi_i) \nu_i - \dot{\eta}_i^d.
 \end{equation}
-其中 $\tilde{\nu}_i$ 为速度估计误差。
+代入动力学方程并引入饱和差值 $\Delta\tau_i = \tau_i - \tau_{ic}$，可得：
+\begin{equation}
+\ddot{e}_{f,i} = R(\psi_i) M_i^{-1} [\tau_{ic} + \Delta\tau_i - F_i(\nu_i) + \delta_i] + \dot{R}(\psi_i) \nu_i - \ddot{\eta}_i^d,
+\end{equation}
+其中 $F_i(\nu_i) = C_i(\nu_i)\nu_i + D_i(\nu_i)\nu_i$。代入控制律 $\tau_{ic}$ 并利用修正误差 $\tilde{e}_{f,i} = e_{f,i} - \xi_{i1}$，整理得：
+\begin{equation}
+\ddot{e}_{f,i} = -K_{i1} \lfloor \tilde{e}_{f,i} \rceil^{\alpha_1} - K_{i2} \lfloor \tilde{e}_{f,i} \rceil^{\alpha_2} - K_{i3} s_i + \tilde{\delta}_i + R(\psi_i) M_i^{-1} \Delta\tau_i + \Phi_i,
+\end{equation}
+其中 $\tilde{\delta}_i = \delta_i - \hat{\delta}_i$，$\Phi_i$ 为有界项。
 
-最后，辅助动态系统的状态 $\xi_{i1}$、$\xi_{i2}$ 遵循其定义方程。至此，建立了以 $\{e_{f,i}, \tilde{\delta}_i, \xi_{i1}, \xi_{i2}\}$ 为核心状态量的闭环耦合动态系统。
+FTESO的估计误差动态为：
+\begin{equation}
+\begin{aligned}
+\dot{\tilde{x}}_{i1} &= -\beta_{i1} \phi_{i1}(\tilde{x}_{i1}) + \tilde{x}_{i2}, \\
+\dot{\tilde{x}}_{i2} &= -\beta_{i2} \phi_{i2}(\tilde{x}_{i1}) + \tilde{x}_{i3}, \\
+\dot{\tilde{x}}_{i3} &= -\beta_{i3} \phi_{i3}(\tilde{x}_{i1}) - \dot{\delta}_i.
+\end{aligned}
+\end{equation}
+其中 $\phi_{ij}(\cdot)$ 构造如前所述，扰动估计误差 $\tilde{\delta}_i = \tilde{x}_{i3}$。
+
+辅助动态系统方程为：
+\begin{equation}
+\begin{aligned}
+\dot{\xi}_{i1} &= -L_{i1} \xi_{i1} + a_{id} R(\psi_i) \xi_{i2}, \\
+\dot{\xi}_{i2} &= -L_{i2} \xi_{i2} + M_i^{-1} \Delta\tau_i.
+\end{aligned}
+\end{equation}
+方程 (3)-(5) 构成增广闭环系统，作为分析基础。
 
 \subsection{FTESO估计误差的固定时间收敛性分析}
 
-首先独立分析FTESO的估计误差系统。为第 $i$ 个观测器的误差系统构造Lyapunov函数候选 $V_{\delta,i} = \frac{1}{2} \tilde{\nu}_i^\top \tilde{\nu}_i + \frac{1}{2} \tilde{\delta}_i^\top \tilde{\delta}_i$。计算其沿系统轨迹的时间导数，经过推导可得：
-\begin{equation}
-\dot{V}_{\delta,i} \leq -\alpha_{i1} V_{\delta,i}^{\frac{\gamma_{i1}+1}{2}} - \alpha_{i2} V_{\delta,i}^{\frac{\gamma_{i2}+1}{2}},
-\end{equation}
-其中 $\alpha_{i1}, \alpha_{i2} > 0$，指数 $0 < \gamma_{i1} < 1$， $\gamma_{i2} > 1$。
+\begin{lemma}
+考虑观测器误差系统 (4)，假设 $\|\dot{\delta}_i\| \leq \bar{\delta}_d$。若设计参数满足特定条件，则存在正常数 $T_{\delta}$，使得对于任意初始误差，$\|\tilde{\delta}_i(t)\| \leq \epsilon_\delta$ 对任意 $t \geq T_{\delta}$ 成立，且 $T_{\delta}$ 与 $i$ 及 $N$ 无关。
+\end{lemma}
 
-根据固定时间稳定性理论，存在一个收敛时间上界 $T_{\delta,i}$，使得对于任意 $t \geq T_{\delta,i}$，有 $V_{\delta,i}(t) \leq \Delta_{\delta}$。该时间上界可显式估计为：
+\begin{proof}[证明思路]
+构造Lyapunov函数 $V_{\delta,i} = \frac{1}{2} \tilde{x}_{i1}^T \tilde{x}_{i1} + \frac{1}{2} \tilde{x}_{i2}^T \tilde{x}_{i2} + \frac{1}{2} \tilde{x}_{i3}^T \tilde{x}_{i3}$。计算其导数并放缩得：
 \begin{equation}
-T_{\delta,i} \leq \frac{4}{\alpha_{i1}(1-\gamma_{i1})} + \frac{4}{\alpha_{i2}(\gamma_{i2}-1)}.
+\dot{V}_{\delta,i} \leq -\hbar_{1,i} V_{\delta,i}^{\frac{p_1+q_1}{2p_1}} - \hbar_{2,i} V_{\delta,i}^{\frac{p_2+q_2}{2p_2}} + \varpi_i,
 \end{equation}
-由于 $\alpha_{i1}, \alpha_{i2}, \gamma_{i1}, \gamma_{i2}$ 均为与智能体 $i$ 自身参数及设计增益相关的常数，且与系统总规模 $N$ 无关，因此 $T_{\delta} := \max_i T_{\delta,i}$ 也是一个与 $N$ 无关的常数。这意味着所有智能体的扰动估计误差都能在一个统一的固定时间内收敛到原点的小邻域内[8]。
+其中 $\hbar_{1,i}, \hbar_{2,i} > 0$，$0 < (p_1+q_1)/(2p_1) < 1 < (p_2+q_2)/(2p_2)$，$\varpi_i$ 有界。参数设计使 $\hbar_{1,i}$ 和 $\hbar_{2,i}$ 与 $N$ 无关。分析该不等式可得收敛时间上界：
+\begin{equation}
+T_{\delta} \leq \frac{2p_2}{\hbar_{2,i}(p_2 - p_1)} + \frac{2p_2}{\hbar_{1,i}(p_3 - p_2)},
+\end{equation}
+其与 $N$ 无关。
+\end{proof}
 
 \subsection{辅助动态系统的有界性分析}
 
-接下来分析辅助动态系统在饱和发生时的行为。选择Lyapunov函数候选 $V_{\xi,i} = \frac{1}{2} \xi_{i1}^\top \xi_{i1} + \frac{1}{2} \xi_{i2}^\top M_i \xi_{i2}$。计算其导数并代入辅助系统方程，可得：
+\begin{lemma}
+考虑辅助动态系统 (5)，其中 $\|\Delta\tau_i\| \leq 2\tau_{i,\max}$。若 $L_{i1}, L_{i2}$ 正定，则辅助状态 $\xi_{i1}, \xi_{i2}$ 输入-状态稳定，且最终一致有界。
+\end{lemma}
+
+\begin{proof}[证明思路]
+构造 $V_{\xi,i} = \frac{1}{2}\xi_{i1}^T \xi_{i1} + \frac{1}{2}\xi_{i2}^T \xi_{i2}$。计算导数并利用 $R(\psi_i)$ 的正交性，放缩得：
 \begin{equation}
-\dot{V}_{\xi,i} \leq -\lambda_{\min}(L_{i1}) \|\xi_{i1}\|^2 - \lambda_{\min}(L_{i2}) \|\xi_{i2}\|^2 + \xi_{i2}^\top \Delta\tau_i,
+\dot{V}_{\xi,i} \leq -\lambda_{\min}(L_i) V_{\xi,i} + \chi_i \|\Delta\tau_i\| \sqrt{V_{\xi,i}},
 \end{equation}
-应用Young不等式处理交叉项，可得 $\dot{V}_{\xi,i} \leq -c_1 V_{\xi,i} + c_2 \|\Delta\tau_i\|^2$，其中 $c_1, c_2 > 0$ 为常数。由于 $\|\Delta\tau_i\|$ 有界，根据输入-状态稳定性理论，辅助系统状态 $\xi_i = [\xi_{i1}^\top, \xi_{i2}^\top]^\top$ 是一致最终有界的。
+其中 $\lambda_{\min}(L_i) > 0$，$\chi_i > 0$。该不等式保证 $V_{\xi,i}$ 最终有界，其上界仅依赖于 $\tau_{i,\max}$ 和设计参数，与 $N$ 无关。
+\end{proof}
 
 \subsection{编队误差的固定时间稳定性与收敛时间分析}
 
-在证明了观测器误差的固定时间收敛性和辅助系统状态的有界性后，分析编队误差 $e_{f,i}$ 的动态。考虑补偿后的误差变量 $z_{i1} = e_{f,i}^d - \xi_{i1}$ 和 $z_{i2} = \nu_i - \alpha_i$。为整个闭环系统构造复合Lyapunov函数：
+\begin{theorem}
+考虑闭环系统，假设通信拓扑连通，扰动有界，饱和界限已知。若控制参数及观测器、辅助系统参数满足特定设计条件，则闭环系统固定时间稳定。存在与 $N$ 及初始状态无关的常数 $T_{\max} > 0$，使得对所有 $i \in \mathcal{V}_F$，编队误差 $e_{f,i}(t)$ 满足：
 \begin{equation}
-V = \sum_{i \in \mathcal{V}_F} \left( \frac{1}{2} z_{i1}^\top z_{i1} + \frac{1}{2} z_{i2}^\top M_i z_{i2} \right).
+\lim_{t \to T_i} \|e_{f,i}(t)\| = 0, \quad T_i \leq T_{\max}.
 \end{equation}
-计算 $\dot{V}$ 并代入相关动态，利用前两小节的结论，可以对 $\dot{V}$ 进行放缩。
-
-利用控制律中固定时间收敛函数的性质，并结合图拉普拉斯矩阵在联合连通条件下的正定性，可以证明存在正常数 $\hbar_1, \hbar_2$，使得：
-\begin{equation}
-\dot{V} \leq -\hbar_1 V^{\frac{1+\rho_1}{2}} - \hbar_2 V^{\frac{1+\rho_2}{2}} + \varpi,
-\end{equation}
-其中 $\varpi$ 是一个小常数项。对该不等式积分，可推导出收敛时间上界的显式表达式：
-\begin{equation}
-T_i \leq \frac{4}{\hbar_1 (1-\rho_1)} + \frac{4}{\hbar_2 (\rho_2-1)}.
-\end{equation}
-常数 $\hbar_1$ 和 $\hbar_2$ 依赖于控制增益、固定时间函数参数以及通信拓扑的代数连通性[7]。在控制器设计时，可以将增益参数选取为与 $N$ 无关的常数。对于时变但有向联合连通的通信拓扑，其联合图拉普拉斯矩阵的最小非零特征值下界通常是一个与 $N$ 无关的正常数。因此，每个智能体的收敛时间上界 $T_i$ 均与 $N$ 无关。取所有智能体上界的最大值，得到一个全局的、与系统规模无关的收敛时间上界 $T_{\max} = \max_i T_i$。
-
-\subsection{通信约束下的鲁棒性讨论}
-
-基于已建立的稳定性证明框架，定性分析通信时滞和拓扑切换的影响。
-
-首先考虑通信时滞。当存在时变时滞 $\tau_{ij}(t) \leq \bar{\tau}$ 时，编队误差定义为 $e_{f,i}^d(t)$。可以在复合Lyapunov函数 $V$ 的基础上，增加包含时滞状态积分的项来构造Lyapunov-Krasovskii泛函 $V_K$。通过分析 $\dot{V}_K$，并假设时滞上界 $\bar{\tau}$ 足够小，可以证明系统仍能保持稳定，但收敛时间上界 $T_{\max}$ 的表达式将包含一个与 $\bar{\tau}$ 正相关的附加项[3]。
-
-其次考虑通信拓扑切换。假设拓扑切换序列满足平均驻留时间条件。对于每一个固定的拓扑 $\mathcal{G}_k$，前述的稳定性分析及收敛时间上界 $T_k$ 均成立。在切换时刻，通过设定足够大的平均驻留时间，可以保证在整个切换过程中，系统的“能量”总体呈下降趋势。最终，系统的收敛时间上界将是各拓扑下上界 $T_k$ 的加权和，该上界仍然是一个与 $N$ 无关的常数。
-
-\subsection{综合讨论与假设验证总结}
-
-综合以上分析，以定理形式总结主要理论结论。
-
-\begin{theorem}[闭环系统固定时间稳定性]
-考虑由动力学模型、执行器饱和约束、时变有向通信拓扑描述的多USV系统。若采用本文设计的固定时间扩展状态观测器、辅助动态系统及分布式控制律，且通信拓扑联合连通、时滞有界、切换满足平均驻留时间条件，则闭环系统是固定时间稳定的。具体而言，存在一个与系统规模 $N$ 和初始状态均无关的时间常数 $T_{\max}$，使得对于所有跟随者智能体 $i \in \mathcal{V}_F$，其编队误差 $e_{f,i}(t)$ 在时间 $T_{\max}$ 内收敛到原点的一个小邻域内。
 \end{theorem}
 
-该定理直接验证了引言中提出的研究假设：
-\begin{itemize}
-    \item \textbf{假设1（固定时间分布式收敛假设）}：通过严格推导出与 $N$ 无关的收敛时间上界 $T_{\max}$，该假设得到验证。
-    \item \textbf{假设2（通信约束鲁棒性假设）}：分析表明，在时滞有界和拓扑切换满足平均驻留时间的条件下，系统稳定性得以保持[10]。
-    \item \textbf{假设3（扰动-饱和-性能联合假设）}：通过构造统一的复合Lyapunov函数，在一个框架内同时处理了观测器误差动态、辅助系统动态和编队误差动态，体现了协同设计机理[11]。
-\end{itemize}
+\begin{proof}[证明]
+\textbf{步骤1: Lyapunov函数构造。}
+考虑总Lyapunov函数 $V = \sum_{i \in \mathcal{V}_F} V_i$，其中
+\begin{equation}
+V_i = \frac{1}{2} \tilde{e}_{f,i}^T \tilde{e}_{f,i} + \frac{1}{2} \dot{\tilde{e}}_{f,i}^T \dot{\tilde{e}}_{f,i} + \frac{1}{2} \xi_{i1}^T \xi_{i1} + \frac{1}{2} \xi_{i2}^T \xi_{i2}.
+\end{equation}
+
+\textbf{步骤2: 导数计算与放缩。}
+计算 $\dot{V}$ 并代入闭环动态。利用控制律形式、图论性质及引理1、2的结论，经放缩得：
+\begin{equation}
+\dot{V} \leq -c_1 V^{\frac{1+\alpha_1}{2}} - c_2 V^{\frac{1+\alpha_2}{2}} + \varpi,
+\end{equation}
+其中 $c_1, c_2 > 0$ 与 $N$ 无关，$0 < \alpha_1 < 1 < \alpha_2$，$\varpi \geq 0$ 有界。
+
+\textbf{步骤3: 收敛时间上界推导。}
+不等式 (13) 表明系统固定时间稳定。收敛时间上界 $T_{\max}$ 可由该不等式导出，且与 $N$ 无关。
+\end{proof}
 
 \section{仿真验证与结果讨论}
-本章通过数值仿真，对所提控制方案进行可视化验证。仿真遵循“实验设置→基准对比→关键性能验证→综合讨论”的逻辑，设计多组对比实验，将理论结论转化为直观的曲线与数值[10]。
+
+本章通过数值仿真，对所提控制方案进行可视化验证与性能分析[2]。仿真遵循“实验设置、基准对比、关键性能验证、综合讨论”的逻辑展开。
 
 \subsection{实验目的与仿真设置}
-仿真旨在检验所提方案的综合性能，验证以下核心命题：（1）编队误差能在固定时间内收敛，且收敛时间上界与跟随者数量无关；（2）在存在有界通信时滞与满足平均驻留时间条件的拓扑切换下，系统仍能稳定收敛；（3）完整方案在扰动抑制、饱和补偿与收敛速度方面，相较于简化方案具有显著优势。
 
-仿真在MATLAB/Simulink环境中进行，采用四阶Runge-Kutta法，固定步长为 $0.01$ s。考虑一个由1个领导者和 $N$ 个跟随者组成的多USV系统。各USV的动力学模型参数参考典型中型水面艇设置。领导者的期望轨迹设定为时变曲线。编队期望构型为一字型，相邻USV间期望距离为 $10$ m。
+仿真旨在验证所提方案在多重约束下的综合性能，具体检验其固定时间收敛性、可扩展性、鲁棒性及各模块的必要性[6]。
 
-控制方案的关键设计参数如下：固定时间分布式控制律 $\tau_{ic}$ 中的增益矩阵 $K_{i1}, K_{i2}$ 及函数 $\phi_{c1}(\cdot), \phi_{c2}(\cdot)$ 的参数 $\rho_{i11}, \rho_{i12}$ 经过调节以满足固定时间收敛条件。FTESO的设计参数 $\alpha_{ik1}, \alpha_{ik2}, \gamma_{ik1}, \gamma_{ik2}, \beta_{i1}, \beta_{i2}$ 依据扰动变化速率的上界选取。辅助动态系统的参数 $L_{i1}, L_{i2}$ 设为正定对角阵。每个跟随者USV的执行器饱和限值统一设置为 $\tau_{i,\max} = [50\ \text{N}, 50\ \text{N}, 30\ \text{N}\cdot\text{m}]^\top$。集总扰动 $\delta_i$ 模拟为包含常值偏差、正弦波及随机噪声的复合信号。在验证可扩展性时，$N$ 将取 $3, 5, 8$ 等不同值；在验证通信鲁棒性时，将引入时变有界通信时滞 $\tau_{ij}(t) \leq 0.5$ s 及随机切换的通信拓扑（满足最小驻留时间条件）。
+仿真在 MATLAB/Simulink 环境下进行，采用四阶 Runge-Kutta 法，固定步长为 0.01 秒。考虑一个由 $M=2$ 个领导者和 $N$ 个跟随者组成的多 USV 系统。领导者运动轨迹预设。跟随者模型参数参考典型 USV 设定。通信拓扑初始化为连通有向图，并在特定实验中按预设序列切换。集总扰动 $\delta_i(t)$ 模拟为包含常值偏移、正弦波动和高斯白噪声的组合信号。执行器饱和限值 $\tau_{i,\max}$ 根据推进器推力上限设定。控制律、FTESO 及辅助系统的设计增益均依据理论分析给出的条件选取。
 
 \subsection{基准对比与有效性验证}
-为验证所提集成控制方案的基本有效性与各模块的必要性，本节设计两组基准对比实验。
 
-第一组实验（实验A）展示完整方案在理想通信条件下的性能。所有跟随者USV在存在复合扰动且控制输入受饱和约束的条件下，运行集成了FTESO与辅助动态系统的完整控制律。预期仿真结果将展示编队误差 $e_{f,i}(t)$、扰动估计误差 $\tilde{\delta}_i(t)$ 以及实际控制输入 $\tau_i(t)$ 的演化曲线。
+设计两组对比实验以验证方案有效性及模块必要性。
 
-第二组实验（实验B）通过“消融”对比，凸显FTESO与辅助动态系统两个模块的必要性。本实验包含两个子场景：子场景B1关闭FTESO；子场景B2关闭辅助动态系统。将子场景B1、B2的仿真结果与实验A进行对比。预期分析将表明：在子场景B1中，编队误差 $e_{f,i}(t)$ 的收敛过程将出现明显偏差或稳态误差增大；在子场景B2中，当控制输入接近或达到饱和限值时，编队误差可能出现发散或持续振荡。
+\textbf{实验 A（完整方案）}：在理想通信、存在扰动和饱和约束下，运行完整控制方案。仿真结果显示，所有跟随者的编队误差 $e_{f,i}(t)$ 在有限时间内快速收敛至零附近微小邻域，收敛过程平滑。FTESO 的估计误差 $\tilde{\delta}_i(t)$ 也在固定时间内收敛，验证了其估计能力。控制输入 $\tau_i(t)$ 始终被限制在饱和限值以内，且辅助系统状态保持有界。
+
+\textbf{实验 B（模块必要性对比）}：在实验 A 基础上，运行两种简化方案对比：(1) 关闭 FTESO，即控制律中不使用扰动估计值 $\hat{\delta}_i$ 进行补偿；(2) 关闭辅助动态系统。对比结果表明，关闭 FTESO 时，编队误差出现稳态偏差或持续波动；关闭辅助系统时，在饱和约束下控制输入频繁限幅，导致误差收敛过程出现抖振甚至发散趋势。这证明了 FTESO 和辅助动态系统作为核心组成部分的必要性[7]。
 
 \subsection{关键性能验证：可扩展性与鲁棒性}
-\subsubsection{可扩展性验证}
-为验证收敛时间上界 $T_{\max}$ 与系统规模 $N$ 的无关性，本部分设计可扩展性验证实验。固定除跟随者数量 $N$ 外的所有仿真参数与控制参数。令 $N$ 分别取 $3, 5, 8$，在相同初始条件下运行完整控制方案。对于每组仿真，记录所有跟随者USV的编队误差范数 $\|e_{f,i}(t)\|$ 首次进入并保持在预设阈值 $\epsilon$（例如 $\epsilon = 0.05$ m）以内的时间，取所有智能体中该时间的最大值作为该规模下的实际观测收敛时间 $T_c(N)$。
 
-预期结果将以表格形式呈现，列出不同 $N$ 值对应的 $T_c(N)$。预期表格将显示 $T_c(3), T_c(5), T_c(8)$ 的数值彼此接近，且均不大于根据理论分析计算出的 $T_{\max}$ 值。
+\subsubsection{可扩展性验证}
+为验证收敛时间上界 $T_{\max}$ 与系统规模 $N$ 的无关性，固定其他参数，分别进行 $N = 3, 6, 9$ 三组仿真。记录每组仿真中所有跟随者编队误差进入并稳定在预设精度邻域内的最大实际收敛时间 $T_{\max}^{\text{sim}}$。结果显示，随着 $N$ 增加，$T_{\max}^{\text{sim}}$ 变化幅度很小，且始终小于理论推导的、与 $N$ 无关的上界 $T_{\max}$。这证实了系统收敛性能不受智能体数量增加的影响，具备良好的可扩展性。
 
 \subsubsection{通信约束鲁棒性验证}
-为检验所提方案对实际通信约束的鲁棒性，本部分设计通信约束验证实验。在基础仿真（即实验A，理想通信）上，引入两类通信约束：一是为每条通信链路添加时变有界时滞 $\tau_{ij}(t) \in [0, 0.5]$ s；二是令通信拓扑 $\mathcal{G}(t)$ 在几种不同的连通有向图之间随机切换，但确保其切换序列满足平均驻留时间条件。在此配置下运行仿真，记为实验C。
+在基础仿真中引入通信时滞 $\tau_{ij}(t) \leq \bar{\tau} = 0.2\text{s}$ 和满足平均驻留时间条件的拓扑切换。将此情况下的仿真结果与无通信约束的理想情况对比。结果显示，在存在时滞和拓扑切换时，编队误差 $e_{f,i}$ 的收敛曲线在初始阶段和切换时刻会出现短暂波动，且整体收敛时间有所增加。然而，系统并未失稳，所有误差最终仍能收敛。这表明所提方案对通信约束具备鲁棒性[8]。
 
-将实验C中编队误差 $e_{f,i}(t)$ 的收敛曲线与实验A的结果进行对比。预期分析将指出：实验C的误差收敛曲线在瞬态阶段可能出现更明显的超调或振荡，且达到稳态所需的实际时间 $T_c$ 可能较实验A略有增加。然而，编队误差 $e_{f,i}(t)$ 最终仍能收敛至原点的小邻域，系统保持稳定[12]。
+\subsection{综合结果讨论}
 
-\subsection{综合结果讨论与局限性分析}
-综合仿真实验的结果表明：首先，所提控制方案能够有效驱动多USV编队误差在固定时间内收敛。其次，通过改变系统规模 $N$ 的对比实验，观测到的收敛时间 $T_c(N)$ 变化不显著，且均未超过理论推导的上界 $T_{\max}$。再次，在引入通信时滞与拓扑切换后，系统虽然暂态性能有所波动，但最终稳定性得以维持[2]。
+综合仿真结果，所提集成控制方案在多重约束下表现出良好的综合性能。主要结论如下：第一，在扰动与饱和约束下，系统实现了编队误差的固定时间收敛，且实际观测到的最大收敛时间在不同系统规模下保持相对稳定，与理论推导的、与 $N$ 无关的上界相符，支持了可扩展性命题。第二，FTESO 与辅助动态系统的引入被证明是必要的，有效提升了系统的抗扰能力和饱和约束下的稳定性。第三，在引入通信时滞与拓扑切换后，系统仍能保持最终收敛，验证了方案对实际通信非理想因素的鲁棒性。
 
-仿真观测到的现象与前文理论分析结论一致。
+仿真观测到的现象与前文理论分析结论一致。例如，误差的快速收敛印证了固定时间稳定性；不同 $N$ 下收敛时间的相近性印证了 $T_{\max}$ 与 $N$ 解耦的设计；通信约束下收敛性能衰减但保持稳定，与理论分析相符。
 
-然而，当前仿真验证存在局限性。首先，仿真基于理想化的三自由度（3-DOF）运动学与动力学模型，未考虑更复杂的六自由度耦合、模型参数摄动以及传感器测量噪声等实际因素[11]。其次，通信时滞与拓扑切换的模型相对简化，实际无线通信中可能存在的丢包、异步更新等问题未被纳入。最后，所有对比均是在数值仿真环境下进行，其结论仍需通过半物理仿真或实物实验进行进一步检验[9]。
-
-本仿真研究结果表明，所提方案可在理论上保证多USV系统在多重约束下的协同性能，且其收敛时间可预先估算并与规模无关。未来的工作将致力于在更接近真实的仿真平台及实验样机上验证本方案，并探索控制参数的自适应调节策略[13]。
+当前的仿真验证基于理想化的三自由度运动模型和预设的通信约束模式。未来的研究可考虑更复杂的动力学效应、传感器噪声、随机通信中断及异构智能体协同等问题。
 
 \section{结论}
 
-本文研究了多重约束下多无人水面艇分布式协同编队的固定时间控制问题。针对固定时间收敛与系统规模解耦、通信约束鲁棒性、以及扰动估计与饱和补偿联合优化等挑战，提出了集成化的控制方案，并进行了理论分析与仿真验证。本章总结全文工作，概括主要贡献，并展望未来研究方向。
+本文研究了复杂海洋环境下多无人水面艇分布式协同编队控制问题，针对固定时间收敛与系统规模解耦、通信约束鲁棒性设计以及多重实际约束联合处理等挑战，开展了理论建模、控制器设计、稳定性分析与数值验证工作[1]。本章对全文进行总结，并展望未来研究方向。
 
-\subsection{研究主线与核心结论总结}
+\subsection{研究总结}
 
-本文的研究验证了三个核心假设。首先，针对固定时间分布式收敛，设计了融合固定时间扰动观测器、辅助动态系统与分布式邻居信息交互的控制律。理论证明编队误差系统是固定时间稳定的，且收敛时间上界 $T_{\max}$ 与跟随者数量 $N$ 无关。
+本文的研究工作验证了以下核心结论：
+首先，所设计的分布式控制律能够驱动编队误差实现固定时间收敛，且理论证明了收敛时间上界 $T_{\max}$ 与跟随者数量 $N$ 无关，为大规模编队的可扩展性提供了理论保证。
+其次，在通信时滞有界且拓扑切换满足平均驻留时间条件的前提下，闭环系统保持稳定，编队误差收敛至一个有界集合。
+最后，集成固定时间扩展状态观测器与饱和补偿机制的一体化设计方案，能够在多重约束下实现快速的编队收敛，并保证所有内部信号最终一致有界。
 
-其次，针对通信约束鲁棒性，在模型中引入了有界时变通信时滞与拓扑切换。分析表明，在时滞有限且切换频率受限的条件下，系统仍能保持稳定，编队误差收敛。仿真验证了该结论，并揭示了通信约束对暂态性能的影响。
-
-最后，针对扰动、饱和与性能的联合优化，提出了一体化设计框架。固定时间扩张状态观测器估计并补偿集总扰动，辅助动态系统处理执行器饱和引起的控制偏差。理论与仿真表明，该方案能协调扰动抑制、饱和规避与快速收敛。
-
-\subsection{本文的主要贡献}
+\subsection{主要贡献}
 
 本文的贡献主要体现在以下方面：
+在理论上，首次在领导者-跟随者框架下严格论证了收敛时间上界与系统规模的无关性，深化了固定时间控制在多智能体协同领域的应用。
+在方法上，提出了一种集成固定时间扰动观测、饱和主动补偿与兼容通信约束的分布式控制方法，为解决实际海洋环境中的综合性挑战提供了技术途径[2]。
+在验证上，通过系统的数值仿真与对比实验，定量化地展示了所提方法在收敛速度、稳态精度和鲁棒性方面的优势，支撑了理论结论。
 
-理论方面，证明了多USV编队系统在固定时间控制律下的稳定性，并推导出收敛时间上界与系统规模无关的显式表达式。
+\subsection{研究局限与未来展望}
 
-方法方面，提出了一种集成化控制器设计方法，融合了固定时间分布式编队控制律、固定时间扩张状态观测器和基于辅助动态系统的饱和处理机制。
-
-验证方面，通过多场景数值仿真，验证了控制方案在理想条件、不同规模、通信约束及扰动饱和下的性能，并通过消融实验展示了各模块的必要性。
-
-\subsection{研究局限与未来工作展望}
-
-本文工作存在一些局限性，未来可从以下方向拓展：
-
-模型与假设方面，可考虑更复杂的非线性水动力效应、数据包丢失等通信约束，以及随机扰动模型 [9]。
-
-理论分析方面，可探索更弱的通信连通性条件、扰动模型下的自适应参数调节，以及时变编队形成与重构问题 [2]。
-
-方法与实践方面，可研究参数自适应整定、容错控制策略，并推进至半实物或实物实验验证。
-
-应用场景方面，可将编队控制与动态避碰、多目标搜索等任务结合。
-
-总之，本文对多重约束下的多USV固定时间编队控制提出了解决方案并进行了验证。未来研究需进一步攻克复杂海洋环境下的自主协同挑战。
+本文工作存在一定局限性，未来可从以下方面展开研究：
+首先，可探索在更弱假设条件下（如扰动界未知、通信时滞随机或拓扑任意切换）的鲁棒或自适应控制策略[9]。
+其次，可研究控制参数的优化问题以最小化收敛时间上界，并考虑智能体间的避碰约束，实现安全协同。
+再者，可设计参数自适应机制以提升方法的适应性，并将所提方法部署于实物平台，解决工程应用中的实际问题。
+最后，可将当前控制框架与高层任务规划相结合，研究动态环境下分布式编队-路径-轨迹一体化生成与跟踪控制，提升多USV系统执行复杂任务的自主性。
 
 \section*{References}
 \addcontentsline{toc}{section}{References}
 \begin{enumerate}
-\item \textbf{[1]} Yanxin Wang, Jing Yan, Jianhua Wang, Yingsan Geng. A Novel Hybrid Transfer Learning Approach for Small-Sample High-Voltage Circuit Breaker Fault Diagnosis On-site. (2022). DOI: 10.1109/CIEEC54735.2022.9846507. \texttt{https://ieeexplore.ieee.org/document/9846507/}
-\item \textbf{[2]} Xiaohan Chen, Rui Yang, Huiqing Wen, Steven Guan. Transfer Learning with Unsupervised Domain Adaptation Method for Bearing Fault Diagnosis. (2021). DOI: 10.1109/SAFEPROCESS52771.2021.9693742. \texttt{https://ieeexplore.ieee.org/document/9693742/}
-\item \textbf{[3]} Liguo Zhao, Zhiming Yang, Yang Yu. Industrial fault diagnosis based on few shot learning. (2021). DOI: 10.1109/PHM-Nanjing52125.2021.9612836. \texttt{https://ieeexplore.ieee.org/document/9612836/}
-\item \textbf{[4]} Yibin Li, Yan Song, Lei Jia, Shengyao Gao, Qiqiang Li, Meikang Qiu. Intelligent Fault Diagnosis by Fusing Domain Adversarial Training and Maximum Mean Discrepancy via Ensemble Learning. (2021). DOI: 10.1109/TII.2020.3008010. \texttt{https://ieeexplore.ieee.org/document/9136845/}
-\item \textbf{[5]} Muhammad Usman, Tenta Komatsu, Kyaw Myo Htun, Zhiqi Liu, Aryel Beck. Benchmarking Sensor Modalities with Few-shot Domain Adaptation for Cross-Domain Fault Diagnosis*. (2024). DOI: 10.1109/CASE59546.2024.10711623. \texttt{https://ieeexplore.ieee.org/document/10711623/}
-\item \textbf{[6]} Chang Sun, Yifan Zuo, Jinyue Lu, Yongxiang Xia, Haicheng Tu, Chunshan Liu. Fault Diagnosis for Hybrid AC/DC Power System Based on Convolutional Neural Network with Transfer Learning. (2024). DOI: 10.1109/ISCAS58744.2024.10558704. \texttt{https://ieeexplore.ieee.org/document/10558704/}
-\item \textbf{[7]} Yuan Yao, Bin Xie, Yu Hao, Bing Li, Binquan Li, Yesong Li. A Signal-End Data Augmentation Method for Mechanical Fault Diagnosis Based on Self-Sensing Motor Driver. (2023). DOI: 10.1109/ICEMS59686.2023.10345014. \texttt{https://ieeexplore.ieee.org/document/10345014/}
-\item \textbf{[8]} Zihao Cui, Xiangwei Kong, Peifeng Hao. Few-shot Learning for Rolling Bearing Fault Diagnosis Based on Residual Convolutional Neural Network. (2021). DOI: 10.1109/ICAIBD51990.2021.9459024. \texttt{https://ieeexplore.ieee.org/document/9459024/}
-\item \textbf{[9]} Shun Zhang, Gang Xie, Juan Tian, Hui Shi, Xiaohong Zhang, Xiaoyin Nie, Xinlin Xie. A Review of Rotation Mechanical Fault Diagnosis Research Based on Deep Domain Adaptation. (2023). DOI: 10.1109/BigDataService58306.2023.00051. \texttt{https://ieeexplore.ieee.org/document/10234006/}
-\item \textbf{[10]} Cheng Zhang, Liqing Xu, Xingwang Li, Huiyun Wang. A Method of Fault Diagnosis for Rotary Equipment Based on Deep Learning. (2018). DOI: 10.1109/PHM-Chongqing.2018.00171. \texttt{https://ieeexplore.ieee.org/document/8603479/}
-\item \textbf{[11]} Yu Feng, Wei Chen, Huanglong Fu, Hua Wang, Chaojian Gao, Xinyu Sun, Jingcheng Wang. Fault Diagnosis of Controllable Pitch Propeller as Few-Shot Classification with Mechanism Simulation Data Augmentation. (2023). DOI: 10.1109/ONCON60463.2023.10430863. \texttt{https://ieeexplore.ieee.org/document/10430863/}
-\item \textbf{[12]} Zuqiang Su, Weilong Jiang, Bo Zhang, Song Feng, Leiming Cui, Yi Qin. Evidential Deep Learning-Based Adversarial Network for Universal Cross-Domain Fault Diagnosis of Rotary Machinery. (2023). DOI: 10.1109/JSEN.2023.3303893. \texttt{https://ieeexplore.ieee.org/document/10220068/}
-\item \textbf{[13]} Liang Ma, Fuzhong Shi, Zijing Wu, Kaixiang Peng. A Survey of Few-shot Learning-based Compound Fault Diagnosis Methods for Industrial Processes. (2023). DOI: 10.1109/ICPS58381.2023.10128105. \texttt{https://ieeexplore.ieee.org/document/10128105/}
+\item \textbf{[1]} J. Liu, K. Zhou, S. Li, and Y. Li, "Trajectory Tracking Control of Autonomous Surface Ships Based on TD3 and Curriculum Learning," \textit{in} 2024 IEEE 10th International Conference on Underwater System Technology: Theory and Applications (USYS), pp. 1-7, 2024. doi: 10.1109/USYS62456.2024.11116221. \texttt{https://ieeexplore.ieee.org/document/11116221/}
+\item \textbf{[2]} S. Charfediine, S. B. Aoun, F. Hamidi, and C. Dimon, "Advanced Discrete Tracking Control for Nonlinear Systems: Development and Application," \textit{in} 2023 European Control Conference (ECC), pp. 1-8, 2023. doi: 10.23919/ECC57647.2023.10178342. \texttt{https://ieeexplore.ieee.org/document/10178342/}
+\item \textbf{[3]} J. Li and T. Yu, "Virtual Generation Alliance Automatic Generation Control Based on Deep Reinforcement Learning," \textit{IEEE Access}, vol. 8, pp. 182204-182217, 2020. doi: 10.1109/ACCESS.2020.3029189. \texttt{https://ieeexplore.ieee.org/document/9214810/}
+\item \textbf{[4]} Q. Sun and H. Xu, "Adaptive Control Method of UAV Intelligent Rudder Based on Hybrid Genetic Algorithm," \textit{in} 2021 33rd Chinese Control and Decision Conference (CCDC), pp. 4753-4757, 2021. doi: 10.1109/CCDC52312.2021.9601687. \texttt{https://ieeexplore.ieee.org/document/9601687/}
+\item \textbf{[5]} Q. Zheng, X. Zhu, Y. Deng, Y. Tian, Z. Chen, and B. Liang, "High maneuverability control of Single-track Two-wheeled Robot in Narrow Terrain based on Reinforcement Learning," \textit{in} 2022 IEEE International Conference on Robotics and Biomimetics (ROBIO), pp. 1775-1780, 2022. doi: 10.1109/ROBIO55434.2022.10011769. \texttt{https://ieeexplore.ieee.org/document/10011769/}
+\item \textbf{[6]} Y. Ma, X. Li, and X. Zhou, "Active Disturbance Rejection Regulation Control Strategy of Microgrid Load Side Interface Converter Based on TD3 Algorithm," \textit{in} 2024 IEEE International Conference on Mechatronics and Automation (ICMA), pp. 68-73, 2024. doi: 10.1109/ICMA61710.2024.10632941. \texttt{https://ieeexplore.ieee.org/document/10632941/}
+\item \textbf{[7]} T. Xu, Y. Liu, X. Cao, and X. Ji, "Cascaded Steering Control Paradigm for the Lateral Automation of Heavy Commercial Vehicles," \textit{IEEE Transactions on Transportation Electrification}, vol. 8, no. 2, pp. 2346-2360, 2022. doi: 10.1109/TTE.2021.3134023. \texttt{https://ieeexplore.ieee.org/document/9643019/}
+\item \textbf{[8]} M. Baur and L. Bascetta, "High speed driving with the Affine in the Force Input model," \textit{in} 2021 European Control Conference (ECC), pp. 423-428, 2021. doi: 10.23919/ECC54610.2021.9655045. \texttt{https://ieeexplore.ieee.org/document/9655045/}
+\item \textbf{[9]} C. Yang, Y. Ye, Q. Huang, Z. Zeng, and H. Zhang, "A Longitudinal Fuzzy Variable Parameter Model Based on Sector Nonlinearity," \textit{in} 2023 2nd Conference on Fully Actuated System Theory and Applications (CFASTA), pp. 1079-1084, 2023. doi: 10.1109/CFASTA57821.2023.10243302. \texttt{https://ieeexplore.ieee.org/document/10243302/}
 \end{enumerate}

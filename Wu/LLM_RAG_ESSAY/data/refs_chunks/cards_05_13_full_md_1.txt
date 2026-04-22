@@ -1,4 +1,0 @@
-## Data / Experimental Setup
-- Uses gearbox datasets from a fan gearbox test bench, with speed and load as variables, collecting data of length 51200 per condition.
-- Working conditions define domains, with transfer tasks denoted as T_{1,2} for source and target domains.
-- Most important quantitative results: Diagnostic accuracy of 84% for same speed condition and 81% for same load condition, outperforming DAGCN by about 29-40% and CORAL by 42-48%.

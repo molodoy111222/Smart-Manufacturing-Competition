@@ -1,7 +1,0 @@
-## Data / Experimental Setup
-- **Dataset**: Custom gearbox test-bed data. Five health states: health, compound fault, teeth broken, teeth pitting, teeth crack.
-- **Conditions**: Three working conditions (speeds): 1200 rpm, 1500 rpm, 1800 rpm.
-- **Sensors**: Two acceleration sensors, sampling frequency 20 kHz.
-- **Sample**: Signal length 1024×2 per sample. Six transfer direction tasks between conditions (e.g., C1→C2).
-- **Baselines**: Domain Adaptation Network (DAN), Domain Adversarial Neural Network (DANN), and an ablated LDANet without LMMD.
-- **Key Quantitative Results**: LDANet achieved the best fault diagnosis accuracy across all six transfer tasks compared to DAN and DANN. The paper states "LDANet gets the best fault diagnosis results among other methods" with supporting bar charts (Fig. 7). Specific accuracy percentages are not provided numerically in the text.

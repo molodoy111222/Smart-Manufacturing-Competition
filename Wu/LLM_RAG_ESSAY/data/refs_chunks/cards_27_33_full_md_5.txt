@@ -1,3 +1,0 @@
-## Limitations
-1. Experiments only tested transfer for the same equipment under different working conditions, not for transfer between different types of equipment (e.g., from CWRU to PU dataset).
-2. All experiments assume the conditional probability (label distribution) is the same between source and target tasks, which may not hold in more complex real industrial scenarios.

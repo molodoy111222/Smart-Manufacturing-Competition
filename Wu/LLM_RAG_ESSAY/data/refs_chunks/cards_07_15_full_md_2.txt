@@ -1,2 +1,0 @@
-## Method
-The proposed Multi-scale Attention Convolution Subdomain Adaption Network (MACSAN) addresses cross-domain fault diagnosis. It uses a multi-scale attention convolution block to extract and adaptively fuse multi-scale features from vibration signals. For domain adaptation, it employs Local Maximum Mean Discrepancy (LMMD) to align the subdomain distributions (distributions conditioned on class) of source and target domains in a Reproducing Kernel Hilbert Space (RKHS), rather than just aligning global distributions.

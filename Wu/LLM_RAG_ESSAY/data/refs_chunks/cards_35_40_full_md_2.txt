@@ -1,3 +1,0 @@
-## Key Contributions
-- Proposes a CNN-based deep transfer learning framework specifically for small-sample, cross-working-condition fault diagnosis.
-- Demonstrates the method's effectiveness on a standard bearing dataset, showing that transfer from multiple source conditions significantly boosts performance over a no-transfer baseline.

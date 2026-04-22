@@ -1,4 +1,0 @@
-## Useful Ideas For Our Project
-- **EMSE Feature Extraction**: Relevant. Provides a concrete, explainable statistical feature engineering approach for vibration signals that enhances cross-domain similarity, which is directly applicable to fault diagnosis in mechanical systems.
-- **Balanced Label Propagation in BARTL**: Partially relevant. The idea of adaptively minimizing empirical risk on both source and target domains (not just source) to prevent overfitting is a useful principle for any domain adaptation task in our context, though the specific squared-loss implementation may need adaptation.
-- **Iterative Pseudo-Labeling Framework**: Relevant. The iterative process of refining an adaptive classifier using progressively improved target pseudo-labels is a practical strategy for unsupervised domain adaptation scenarios common in industrial fault diagnosis with limited labeled target data.

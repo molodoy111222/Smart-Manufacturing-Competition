@@ -1,4 +1,0 @@
-## Key Contributions
-- Proposes PATLN for partial cross-domain fault diagnosis, where the target label space is a subset of the source.
-- Introduces a reweighting strategy within an adversarial training framework to reduce negative transfer from outlier source categories.
-- Demonstrates superior performance on bearing fault diagnosis tasks compared to DDC, DCORAL, and DANN.

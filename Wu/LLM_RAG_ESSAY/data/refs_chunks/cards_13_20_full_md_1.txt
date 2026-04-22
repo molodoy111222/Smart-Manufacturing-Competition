@@ -1,2 +1,0 @@
-## Method
-The method uses a deep neural network (DNN) for end-to-end fault classification from segmented raw vibration signals, eliminating manual feature extraction. Network structure (e.g., 4 layers: [500, 50, 20, 4]) is designed using an empirical formula. Data augmentation via overlapping segmentation increases sample size. For scenarios with scarce real fault data, a transfer learning approach is proposed: pre-train on simulation/ground test data, then fine-tune with a small amount of real fault samples.

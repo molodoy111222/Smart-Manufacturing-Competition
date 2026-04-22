@@ -1,0 +1,4 @@
+## Read Coverage
+
+- mode: chunked_body
+- sections_seen: Introduction, Method, Rule i:, 3 Stability Analysis, 4.1 Full state feedback gain-scheduling controller, 4.2 Dynamical output feedback gain-scheduling controller, 5 Simulation, 5.1 Simulation about full state feedback controller, 5.2 Simulation about dynamical output feedback controller, Experiments, Conclusion

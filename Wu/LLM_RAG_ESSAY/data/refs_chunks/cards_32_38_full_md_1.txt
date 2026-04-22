@@ -1,4 +1,0 @@
-## Key Contributions
-- Introduces an energy-based discrimination strategy into adversarial transfer learning for fault diagnosis.
-- Proposes a CNN-GRU fused feature extractor to capture spatio-temporal patterns from 1-D sensor data.
-- Replaces a standard domain discriminator with an autoencoder-based energy model to improve adversarial training stability and convergence speed.

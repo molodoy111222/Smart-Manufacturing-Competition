@@ -1,2 +1,0 @@
-## Method
-The proposed Partial Adversarial Transfer Learning Network (PATLN) is an end-to-end deep learning model. It consists of a 1D CNN feature extractor, a classifier for fault identification, and a domain discriminator connected via a Gradient Reversal Layer (GRL) for adversarial training. A key component is a reweighting module that computes a weight vector from target pseudo-labels to reweight the source classification and discriminative losses, mitigating the influence of outlier source categories.

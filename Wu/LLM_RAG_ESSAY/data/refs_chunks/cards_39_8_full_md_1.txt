@@ -1,2 +1,0 @@
-## Problem
-Mechanical fault diagnosis suffers from insufficient fault data under different operating conditions (a few-shot problem). Data acquisition is limited because traditional external sensors collect only one signal type, and multi-sensor setups are costly and introduce heterogeneous data issues. This leads to training data that is limited in quantity, imbalanced, and lacks coverage of unpredictable operating conditions due to short fault durations.
