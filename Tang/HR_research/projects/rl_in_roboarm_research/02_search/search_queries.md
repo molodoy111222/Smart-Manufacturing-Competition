@@ -2,10 +2,10 @@
 
 ## IEEE Buckets
 
-- topic_terms: robotic arm control, reinforcement learning, manipulation tasks, industrial robotics, motion planning, control systems
-- task_terms: pick-and-place, trajectory tracking, sim-to-real transfer, contact-rich manipulation, multi-task learning
-- method_terms: deep reinforcement learning, policy gradient methods, model-based RL, imitation learning, hierarchical control
-- exclusion_terms: humanoid robots, mobile robots, swarm robotics, biological systems
+- topic_terms: robotic arm control, low-dimensional manipulators, PID control, reinforcement learning, trajectory tracking, adaptive control
+- task_terms: disturbance rejection, trajectory tracking, 2-DOF planar manipulator, single-task learning, joint-space control
+- method_terms: TD3 algorithm, gain scheduling, hybrid PID-DRL, bounded parameter adaptation, error history encoding
+- exclusion_terms: humanoid robots, mobile robots, swarm robotics, sim-to-real transfer
 
 ## IEEE Query Shape
 
@@ -16,7 +16,7 @@
 ### ieee
 
 - rationale: Primary engineering source; query follows IEEE bucket style: TOPIC AND (CONTROL AND METHOD).
-- query: `("robotic arm control" OR "reinforcement learning" OR "manipulation tasks" OR "industrial robotics" OR "motion planning" OR "control systems") AND ((pick-and-place OR "trajectory tracking" OR "sim-to-real transfer" OR "contact-rich manipulation" OR "multi-task learning") AND ("deep reinforcement learning" OR "policy gradient methods" OR "model-based RL" OR "imitation learning" OR "hierarchical control")) NOT ("humanoid robots" OR "mobile robots" OR "swarm robotics" OR "biological systems")`
+- query: `("robotic arm control" OR "low-dimensional manipulators" OR "PID control" OR "reinforcement learning" OR "trajectory tracking" OR "adaptive control") AND (("disturbance rejection" OR "trajectory tracking" OR "2-DOF planar manipulator" OR "single-task learning" OR "joint-space control") AND ("TD3 algorithm" OR "gain scheduling" OR "hybrid PID-DRL" OR "bounded parameter adaptation" OR "error history encoding")) NOT ("humanoid robots" OR "mobile robots" OR "swarm robotics" OR "sim-to-real transfer")`
 
 ## Reading Questions
 

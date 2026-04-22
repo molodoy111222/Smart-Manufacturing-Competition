@@ -120,8 +120,8 @@ conda activate llm_rag
 set PYTHONPATH=src
 set PYTHONUTF8=1
 set PYTHONIOENCODING=utf-8
-set HR_INTERACTIVE_MAX_TOKENS=2400
-set HR_INTERACTIVE_CONTINUE_MAX_TOKENS=2000
+set HR_INTERACTIVE_MAX_TOKENS=8000
+set HR_INTERACTIVE_CONTINUE_MAX_TOKENS=12000
 python -m hr_research.cli interactive --brief .\examples\fault_style_transfer_brief_zh.md --root . --fresh
 ```
 
@@ -153,8 +153,8 @@ conda activate llm_rag
 set PYTHONPATH=src
 set PYTHONUTF8=1
 set PYTHONIOENCODING=utf-8
-set HR_INTERACTIVE_MAX_TOKENS=2400
-set HR_INTERACTIVE_CONTINUE_MAX_TOKENS=2000
+set HR_INTERACTIVE_MAX_TOKENS=8000
+set HR_INTERACTIVE_CONTINUE_MAX_TOKENS=12000
 python -m hr_research.cli interactive --project .\projects\fault-style-transfer-research --root .
 ```
 python -m hr_research.cli interactive --project .\projects\rl_in_roboarm_research --root .

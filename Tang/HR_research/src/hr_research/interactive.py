@@ -505,6 +505,7 @@ def _default_session_state() -> dict:
         "stage_rounds": {stage: 0 for stage in STAGE_ORDER},
         "continuation_pending": False,
         "continuation_mode": "",
+        "suppress_next_agent_turn": False,
         "last_agent_response": "",
         "last_agent_stage": "scope",
         "actions": {
@@ -1994,22 +1995,49 @@ def _is_yes(text: str) -> bool:
 
 
 def _is_search_intent(text: str) -> bool:
-    lowered = text.strip().lower()
-    search_markers = [
-        "搜",
-        "检索",
-        "查找",
-        "查论文",
-        "文献",
-        "再搜",
+    stripped = text.strip()
+    if not stripped:
+        return False
+
+    lowered = stripped.lower()
+    explicit_phrases = [
         "补充搜索",
-        "lookup",
-        "search",
-        "look up",
+        "补充检索",
+        "继续检索",
+        "继续搜索",
+        "重新检索",
+        "重新搜索",
+        "再搜",
+        "再检索",
+        "查论文",
+        "找论文",
+        "查找论文",
+        "补充文献",
+        "追加文献",
+        "搜论文",
+        "搜几篇",
+        "再找几篇",
+        "再查几篇",
         "find papers",
-        "retrieve",
+        "search again",
+        "search more",
+        "look up papers",
+        "retrieve papers",
+        "retrieve more",
     ]
-    return any(marker in text or marker in lowered for marker in search_markers)
+    if any(phrase in stripped or phrase in lowered for phrase in explicit_phrases):
+        return True
+
+    patterns = [
+        r"(补充|继续|重新|再次|再)\s*(搜索|检索|搜)",
+        r"(查|找)\s*(论文|文献)",
+        r"(补充|追加)\s*(论文|文献)",
+        r"(搜索|检索|搜).{0,8}(论文|文献)",
+        r"(论文|文献).{0,8}(搜索|检索|补充|追加|查找|再搜|再查)",
+        r"\b(search|lookup|retrieve)\b.{0,20}\b(paper|papers|literature)\b",
+        r"\bfind\b.{0,20}\bpapers\b",
+    ]
+    return any(re.search(pattern, stripped, flags=re.IGNORECASE) for pattern in patterns)
 
 
 def _handle_followup_search_request(
@@ -2178,16 +2206,19 @@ def run_interactive_session(
         _auto_refresh_writing_packet(project_dir, state, client)
         _save_session_state(project_dir, state)
 
-        agent_text = _agent_message(client, project_dir, state)
-        state["last_agent_response"] = agent_text
-        state["last_agent_stage"] = state["current_stage"]
-        state["continuation_pending"] = TRUNCATION_NOTICE in agent_text
-        state["continuation_mode"] = "agent_message" if state["continuation_pending"] else ""
-        _save_session_state(project_dir, state)
+        if not state.pop("suppress_next_agent_turn", False):
+            agent_text = _agent_message(client, project_dir, state)
+            state["last_agent_response"] = agent_text
+            state["last_agent_stage"] = state["current_stage"]
+            state["continuation_pending"] = TRUNCATION_NOTICE in agent_text
+            state["continuation_mode"] = "agent_message" if state["continuation_pending"] else ""
+            _save_session_state(project_dir, state)
 
-        print("\n[Agent]\n" + agent_text + "\n")
-        _append_session(project_dir, "Agent", agent_text)
-        _append_stage_note(project_dir, state["current_stage"], "Agent", agent_text)
+            print("\n[Agent]\n" + agent_text + "\n")
+            _append_session(project_dir, "Agent", agent_text)
+            _append_stage_note(project_dir, state["current_stage"], "Agent", agent_text)
+        else:
+            _save_session_state(project_dir, state)
 
         user_text = input("[You]\n> ").strip()
         if not user_text:
@@ -2203,6 +2234,8 @@ def run_interactive_session(
 
         if user_text.startswith("/"):
             handled = _handle_command(project_dir, state, client, user_text)
+            if handled:
+                state["suppress_next_agent_turn"] = True
             _save_session_state(project_dir, state)
             if handled:
                 continue
@@ -2215,6 +2248,7 @@ def run_interactive_session(
             _append_stage_note(project_dir, stage_for_continue, "User", user_text)
             if state.get("continuation_mode") == "code_blueprint":
                 _continue_codegen(project_dir, state, client)
+                state["suppress_next_agent_turn"] = True
                 _save_session_state(project_dir, state)
                 continue
             continuation_text = _continue_agent_message(client, project_dir, state)
@@ -2222,6 +2256,7 @@ def run_interactive_session(
             state["last_agent_stage"] = stage_for_continue
             state["continuation_pending"] = TRUNCATION_NOTICE in continuation_text
             state["continuation_mode"] = "agent_message" if state["continuation_pending"] else ""
+            state["suppress_next_agent_turn"] = True
             _save_session_state(project_dir, state)
             print("\n[Agent]\n" + continuation_text + "\n")
             _append_session(project_dir, "Agent", continuation_text)
@@ -2235,6 +2270,7 @@ def run_interactive_session(
         if _handle_stage_shortcut(project_dir, state, client, user_text):
             _append_session(project_dir, "User", user_text)
             _append_stage_note(project_dir, shortcut_stage, "User", user_text)
+            state["suppress_next_agent_turn"] = True
             _save_session_state(project_dir, state)
             continue
 
@@ -2242,6 +2278,7 @@ def run_interactive_session(
         _append_stage_note(project_dir, state["current_stage"], "User", user_text)
 
         if _handle_followup_search_request(project_dir, state, client, user_text):
+            state["suppress_next_agent_turn"] = True
             _save_session_state(project_dir, state)
             continue
 

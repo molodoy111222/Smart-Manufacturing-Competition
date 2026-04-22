@@ -5,21 +5,21 @@ from pathlib import Path
 @dataclass
 class Config:
     TOPIC_TERMS: list = field(default_factory=lambda: ['robotic arm control',
+ 'low-dimensional manipulators',
+ 'PID control',
  'reinforcement learning',
- 'manipulation tasks',
- 'industrial robotics',
- 'motion planning',
- 'control systems'])
-    CONTROL_TERMS: list = field(default_factory=lambda: ['pick-and-place',
  'trajectory tracking',
- 'sim-to-real transfer',
- 'contact-rich manipulation',
- 'multi-task learning'])
-    METHOD_TERMS: list = field(default_factory=lambda: ['deep reinforcement learning',
- 'policy gradient methods',
- 'model-based RL',
- 'imitation learning',
- 'hierarchical control'])
+ 'adaptive control'])
+    CONTROL_TERMS: list = field(default_factory=lambda: ['disturbance rejection',
+ 'trajectory tracking',
+ '2-DOF planar manipulator',
+ 'single-task learning',
+ 'joint-space control'])
+    METHOD_TERMS: list = field(default_factory=lambda: ['TD3 algorithm',
+ 'gain scheduling',
+ 'hybrid PID-DRL',
+ 'bounded parameter adaptation',
+ 'error history encoding'])
 
     START_YEAR: int = 2020
     END_YEAR: int = 2024
