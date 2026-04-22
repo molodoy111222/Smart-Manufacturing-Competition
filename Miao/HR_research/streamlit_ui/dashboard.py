@@ -189,6 +189,11 @@ def run_dashboard(root: Path | None = None) -> None:
 def _init_state() -> None:
     st.session_state.setdefault("hr_page", PAGE_OPTIONS[0])
     st.session_state.setdefault("hr_selected_project", "")
+    st.session_state.setdefault("hr_pending_selected_project", "")
+    st.session_state.setdefault("hr_pending_clear_brief", False)
+    st.session_state.setdefault("hr_pending_success_message", "")
+    st.session_state.setdefault("hr_pending_error_message", "")
+    st.session_state.setdefault("hr_brief_upload_version", 0)
     st.session_state.setdefault("hr_chat_messages", {})
     st.session_state.setdefault("hr_new_brief_name", "research_brief.md")
     st.session_state.setdefault("hr_new_brief_text", "")
@@ -211,6 +216,22 @@ def _discover_projects(projects_root: Path) -> list[str]:
 
 def _render_sidebar(app_root: Path, project_paths: list[str]) -> str:
     with st.sidebar:
+        pending_success = st.session_state.get("hr_pending_success_message", "")
+        if pending_success:
+            st.success(pending_success)
+            st.session_state["hr_pending_success_message"] = ""
+
+        pending_error = st.session_state.get("hr_pending_error_message", "")
+        if pending_error:
+            st.error(pending_error)
+            st.session_state["hr_pending_error_message"] = ""
+
+        if st.session_state.get("hr_pending_clear_brief", False):
+            st.session_state["hr_new_brief_name"] = "research_brief.md"
+            st.session_state["hr_new_brief_text"] = ""
+            st.session_state["hr_brief_upload_version"] += 1
+            st.session_state["hr_pending_clear_brief"] = False
+
         st.markdown("### 工作区")
         st.radio(
             "页面",
@@ -221,6 +242,10 @@ def _render_sidebar(app_root: Path, project_paths: list[str]) -> str:
 
         st.markdown("### 项目")
         if project_paths:
+            pending_project = st.session_state.get("hr_pending_selected_project", "")
+            if pending_project in project_paths:
+                st.session_state["hr_selected_project"] = pending_project
+                st.session_state["hr_pending_selected_project"] = ""
             if st.session_state["hr_selected_project"] not in project_paths:
                 st.session_state["hr_selected_project"] = project_paths[0]
             st.selectbox(
@@ -249,7 +274,8 @@ def _render_sidebar(app_root: Path, project_paths: list[str]) -> str:
             st.metric("蓝图", "已就绪" if metrics["blueprint_ready"] else "未完成")
 
         with st.expander("新建项目", expanded=not project_paths):
-            uploaded = st.file_uploader("上传研究简报", type=["md"], key="hr_brief_upload")
+            upload_key = f"hr_brief_upload_{st.session_state['hr_brief_upload_version']}"
+            uploaded = st.file_uploader("上传研究简报", type=["md"], key=upload_key)
             st.text_input("研究简报文件名", key="hr_new_brief_name")
             st.text_area(
                 "或直接粘贴研究简报内容",
@@ -281,20 +307,26 @@ def _create_project_from_sidebar(app_root: Path, uploaded_file: object | None) -
     tmp_path = tmp_dir / f"{int(time.time())}_{safe_name}"
     write_text(tmp_path, brief_text)
 
-    settings = load_settings(root=app_root)
-    client = OpenAICompatClient.from_runtime(app_root, settings)
-    brief = parse_research_brief(tmp_path)
-    search_plan = build_search_plan(brief, settings, client=client)
-    project_dir = bootstrap_project(
-        root=app_root,
-        brief=brief,
-        search_plan=search_plan,
-        settings=settings,
-        source_brief_path=tmp_path,
-    )
-    st.session_state["hr_selected_project"] = project_dir.name
-    st.session_state["hr_new_brief_text"] = ""
-    st.success(f"项目已创建：{project_dir.name}")
+    try:
+        settings = load_settings(root=app_root)
+        client = OpenAICompatClient.from_runtime(app_root, settings)
+        brief = parse_research_brief(tmp_path)
+        search_plan = build_search_plan(brief, settings, client=client)
+        project_dir = bootstrap_project(
+            root=app_root,
+            brief=brief,
+            search_plan=search_plan,
+            settings=settings,
+            source_brief_path=tmp_path,
+        )
+    except Exception as exc:
+        st.session_state["hr_pending_error_message"] = f"创建项目失败：{type(exc).__name__}: {exc}"
+        st.rerun()
+        return
+
+    st.session_state["hr_pending_selected_project"] = project_dir.name
+    st.session_state["hr_pending_clear_brief"] = True
+    st.session_state["hr_pending_success_message"] = f"项目已创建：{project_dir.name}"
     st.rerun()
 
 

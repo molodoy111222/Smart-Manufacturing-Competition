@@ -1,0 +1,6 @@
+pdf_dir: "C:\Code\Smart-Manufacturing-Competition\Miao\HR_research\projects\research-project-2\03_papers\pdfs"
+out_base: "C:\Code\Smart-Manufacturing-Competition\Miao\HR_research\projects\research-project-2\03_papers\parsed_markdown"
+output_format: md
+model_version: pipeline
+rename_pdfs_before_run: true
+notes: Adapt this manifest to mineru_convert.py before execution.

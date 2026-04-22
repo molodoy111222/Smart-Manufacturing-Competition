@@ -111,6 +111,19 @@ def _copy_template(root: Path, template_rel_path: str, out_path: Path) -> None:
         shutil.copy2(src, out_path)
 
 
+def _next_available_project_dir(projects_root: Path, base_slug: str) -> Path:
+    candidate = projects_root / base_slug
+    if not candidate.exists():
+        return candidate
+
+    suffix = 2
+    while True:
+        candidate = projects_root / f"{base_slug}-{suffix}"
+        if not candidate.exists():
+            return candidate
+        suffix += 1
+
+
 def bootstrap_project(
     root: Path,
     brief: ResearchBrief,
@@ -120,7 +133,8 @@ def bootstrap_project(
 ) -> Path:
     projects_root = root / settings.projects_dirname
     slug = slugify(brief.project_name)
-    project_dir = projects_root / slug
+    project_dir = _next_available_project_dir(projects_root, slug)
+    slug = project_dir.name
 
     for rel_path in PROJECT_STAGE_DIRS:
         ensure_dir(project_dir / rel_path)
