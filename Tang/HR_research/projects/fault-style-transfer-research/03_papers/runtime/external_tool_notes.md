@@ -6,9 +6,9 @@ The referenced downloader and MinerU scripts are useful, but they are currently 
 
 ## Referenced Tools
 
-- ieee_pipeline: `D:\Smart Manufacturing Competition\Yu\DownloadPDF\ieee_pipeline.py`
-- config_ieee: `D:\Smart Manufacturing Competition\Yu\DownloadPDF\config_ieee.py`
-- mineru_convert: `D:\Smart Manufacturing Competition\Yu\DownloadPDF\mineru_convert.py`
+- ieee_pipeline: `D:\\Smart Manufacturing Competition\\Yu\\DownloadPDF\\ieee_pipeline.py`
+- config_ieee: `D:\\Smart Manufacturing Competition\\Yu\\DownloadPDF\\config_ieee.py`
+- mineru_convert: `D:\\Smart Manufacturing Competition\\Yu\\DownloadPDF\\mineru_convert.py`
 
 ## Generated Bridge Files
 
@@ -20,9 +20,9 @@ The referenced downloader and MinerU scripts are useful, but they are currently 
 
 ## Suggested Landing Zones
 
-- PDFs: `D:\Smart Manufacturing Competition\Tang\HR_research\projects\fault-style-transfer-research\03_papers\pdfs`
-- metadata: `D:\Smart Manufacturing Competition\Tang\HR_research\projects\fault-style-transfer-research\03_papers\metadata`
-- parsed markdown: `D:\Smart Manufacturing Competition\Tang\HR_research\projects\fault-style-transfer-research\03_papers\parsed_markdown`
+- PDFs: `C:\Code\Smart-Manufacturing-Competition\Tang\HR_research\projects\fault-style-transfer-research\03_papers\pdfs`
+- metadata: `C:\Code\Smart-Manufacturing-Competition\Tang\HR_research\projects\fault-style-transfer-research\03_papers\metadata`
+- parsed markdown: `C:\Code\Smart-Manufacturing-Competition\Tang\HR_research\projects\fault-style-transfer-research\03_papers\parsed_markdown`
 
 ## Recommended Adaptation
 

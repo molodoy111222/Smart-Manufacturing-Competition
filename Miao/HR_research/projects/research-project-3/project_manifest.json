@@ -1,0 +1,108 @@
+{
+  "project_slug": "research-project-3",
+  "project_dir": "C:\\Code\\Smart-Manufacturing-Competition\\Miao\\HR_research\\projects\\research-project-3",
+  "created_at": "2026-04-22T15:14:05",
+  "brief": {
+    "project_name": "research-project",
+    "domain": "",
+    "problem_statement": "",
+    "initial_idea": "把强化学习运用到机械臂抓取中",
+    "desired_outcomes": [],
+    "keywords_positive": [],
+    "keywords_negative": [],
+    "candidate_methods": [],
+    "available_assets": [],
+    "seed_papers": [],
+    "preferred_venues": [],
+    "evaluation_targets": [],
+    "questions_for_agent": [],
+    "writing_goal": "",
+    "notes": ""
+  },
+  "search_plan": {
+    "topic_terms": [
+      "robotic grasping",
+      "robotic manipulation",
+      "robot arm control",
+      "object manipulation",
+      "dexterous manipulation",
+      "grasp planning"
+    ],
+    "task_terms": [
+      "reinforcement learning",
+      "deep reinforcement learning",
+      "continuous control",
+      "sim-to-real transfer",
+      "policy learning"
+    ],
+    "method_terms": [
+      "model-free RL",
+      "actor-critic methods",
+      "off-policy learning",
+      "hierarchical RL",
+      "imitation learning"
+    ],
+    "exclusion_terms": [
+      "computer vision",
+      "human-robot interaction",
+      "mobile robots",
+      "swarm robotics"
+    ],
+    "reading_questions": [
+      "Has a closely related problem formulation already been published?",
+      "Which papers are the strongest evidence that this idea is or is not novel enough?",
+      "What operating-condition transfer setup is used in the most relevant papers?",
+      "What representations and constraints appear repeatedly in successful methods?",
+      "What is the smallest code prototype that can validate the claim?"
+    ],
+    "source_queries": [
+      {
+        "source": "arxiv",
+        "query": "(\"robotic grasping\" OR \"robotic manipulation\" OR \"robot arm control\" OR \"object manipulation\" OR \"dexterous manipulation\" OR \"grasp planning\") AND ((\"reinforcement learning\" OR \"deep reinforcement learning\" OR \"continuous control\" OR \"sim-to-real transfer\" OR \"policy learning\") AND (\"model-free RL\" OR \"actor-critic methods\" OR \"off-policy learning\" OR \"hierarchical RL\" OR \"imitation learning\")) NOT (\"computer vision\" OR \"human-robot interaction\" OR \"mobile robots\" OR \"swarm robotics\")",
+        "rationale": "Runnable source. Use the LLM-shaped term buckets to query arXiv and download openly accessible PDFs directly."
+      },
+      {
+        "source": "springer",
+        "query": "(\"robotic grasping\" OR \"robotic manipulation\" OR \"robot arm control\" OR \"object manipulation\" OR \"dexterous manipulation\" OR \"grasp planning\") AND ((\"reinforcement learning\" OR \"deep reinforcement learning\" OR \"continuous control\" OR \"sim-to-real transfer\" OR \"policy learning\") AND (\"model-free RL\" OR \"actor-critic methods\" OR \"off-policy learning\" OR \"hierarchical RL\" OR \"imitation learning\")) NOT (\"computer vision\" OR \"human-robot interaction\" OR \"mobile robots\" OR \"swarm robotics\")",
+        "rationale": "Runnable source. Prefer Springer pages with accessible PDF links, using the Springer API when an API key is configured."
+      }
+    ],
+    "year_from": 2018,
+    "year_to": 2024,
+    "max_items": 40
+  },
+  "stage_status": {
+    "00_intake": "ready",
+    "01_scoping": "in_progress",
+    "02_search": "pending",
+    "03_papers": "pending",
+    "04_reading": "pending",
+    "05_synthesis": "pending",
+    "06_ideation": "pending",
+    "07_code": "pending",
+    "08_writing": "pending"
+  },
+  "settings": {
+    "projects_dirname": "projects",
+    "default_year_from": 2023,
+    "default_year_to": 2026,
+    "default_max_items": 40,
+    "default_sources": [
+      "arxiv",
+      "springer"
+    ],
+    "external_tools": {
+      "ieee_pipeline": "",
+      "ieee_config": "",
+      "mineru_convert": "D:\\\\Smart Manufacturing Competition\\\\Yu\\\\DownloadPDF\\\\mineru_convert.py"
+    },
+    "llm_base_url": "https://api.siliconflow.cn/v1",
+    "llm_model": "Pro/deepseek-ai/DeepSeek-V3.2",
+    "llm_timeout_s": 180,
+    "paper_dirs": {
+      "pdf_dirname": "pdfs",
+      "metadata_dirname": "metadata",
+      "parsed_dirname": "parsed_markdown"
+    }
+  }
+}

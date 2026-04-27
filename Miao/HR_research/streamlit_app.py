@@ -14,8 +14,9 @@ if str(APP_DIR) not in sys.path:
 if str(SRC) not in sys.path:
     sys.path.insert(0, str(SRC))
 
+from backend_bridge import resolve_backend_root
 from dashboard import run_dashboard
 
 
 if __name__ == "__main__":
-    run_dashboard(ROOT)
+    run_dashboard(ROOT, resolve_backend_root(ROOT))

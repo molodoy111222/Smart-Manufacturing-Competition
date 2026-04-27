@@ -40,4 +40,4 @@ This project now writes a local literature retrieval runner for arXiv and Spring
 ## Current Project
 
 - project: fault-style-transfer-research
-- domain: power systems, industrial processes, mechanical systems
+- domain: industrial systems, mechanical systems, cross-domain fault diagnosis

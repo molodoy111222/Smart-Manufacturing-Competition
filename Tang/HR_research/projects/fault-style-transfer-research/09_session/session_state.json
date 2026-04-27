@@ -1,6 +1,6 @@
 {
   "current_stage": "code",
-  "total_rounds": 13,
+  "total_rounds": 14,
   "stage_rounds": {
     "scope": 0,
     "search": 0,
@@ -8,21 +8,22 @@
     "reading": 0,
     "assessment": 1,
     "ideation": 2,
-    "code": 10,
+    "code": 11,
     "writing": 0
   },
-  "continuation_pending": true,
-  "continuation_mode": "code_blueprint",
+  "continuation_pending": false,
+  "continuation_mode": "",
   "last_agent_response": "",
   "last_agent_stage": "code",
   "actions": {
     "ieee_run": true,
     "mineru_run": true,
     "papers_summarized": true,
-    "assessment_generated": true,
+    "assessment_generated": false,
     "route_adopted": true,
-    "code_blueprint_generated": false,
+    "code_blueprint_generated": true,
     "writing_packet_generated": false
   },
-  "last_user_text": "/codegen"
+  "last_user_text": "/codegen",
+  "suppress_next_agent_turn": false
 }

@@ -1,6 +1,6 @@
 {
-  "current_stage": "writing",
-  "total_rounds": 38,
+  "current_stage": "code",
+  "total_rounds": 39,
   "stage_rounds": {
     "scope": 1,
     "search": 1,
@@ -9,18 +9,21 @@
     "assessment": 1,
     "ideation": 2,
     "code": 2,
-    "writing": 25
+    "writing": 26
   },
   "actions": {
     "ieee_run": true,
     "mineru_run": true,
     "papers_summarized": true,
-    "assessment_generated": true,
+    "assessment_generated": false,
+    "route_adopted": false,
     "code_blueprint_generated": true,
-    "writing_packet_generated": true
+    "writing_packet_generated": false
   },
   "continuation_pending": false,
-  "last_agent_response": "This stage is for freezing support materials for downstream paper writing, not for drafting the paper itself.\nI will consolidate the core conversations, literature evidence, route decisions, and code blueprint into `08_writing/writing_packet.md`.\nThe packet is not yet synced to the latest state. Latest upstream source: project_manifest.json.\nI will refresh it automatically before the next answer, or you can trigger it immediately with `/write`.",
-  "last_agent_stage": "writing",
-  "last_user_text": "/write"
+  "last_agent_response": "",
+  "last_agent_stage": "code",
+  "last_user_text": "/codegen",
+  "continuation_mode": "",
+  "suppress_next_agent_turn": false
 }

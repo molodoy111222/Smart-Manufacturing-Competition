@@ -1,0 +1,27 @@
+{
+  "current_stage": "scope",
+  "total_rounds": 0,
+  "stage_rounds": {
+    "scope": 0,
+    "search": 0,
+    "acquisition": 0,
+    "reading": 0,
+    "assessment": 0,
+    "ideation": 0,
+    "code": 0,
+    "writing": 0
+  },
+  "continuation_pending": false,
+  "continuation_mode": "",
+  "last_agent_response": "We should tighten the research boundary first, then move directly into retrieval.\nPlease tell me the target object, the operating-condition scope, and what you most want to avoid drifting into.\nI will update the search terms from your answer.",
+  "last_agent_stage": "scope",
+  "actions": {
+    "ieee_run": false,
+    "mineru_run": false,
+    "papers_summarized": false,
+    "assessment_generated": false,
+    "route_adopted": false,
+    "code_blueprint_generated": false,
+    "writing_packet_generated": false
+  }
+}

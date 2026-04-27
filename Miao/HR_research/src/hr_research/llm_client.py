@@ -8,6 +8,12 @@ from urllib import error, request
 
 from .models import AgentSettings
 
+TRUNCATION_NOTICE = (
+    "[HR Notice] 这条回答因为长度上限被截断了。"
+    "你可以直接回复“继续”，"
+    "我会从刚才的位置往下接。"
+)
+
 
 def _load_env_file(path: Path) -> dict[str, str]:
     values: dict[str, str] = {}
@@ -102,7 +108,14 @@ class OpenAICompatClient:
                     pass
         return min(8.0, self.retry_backoff_s * (2**attempt_index))
 
-    def chat(self, system_prompt: str, user_prompt: str, temperature: float = 0.2, max_tokens: int = 1200) -> str:
+    def chat(
+        self,
+        system_prompt: str,
+        user_prompt: str,
+        temperature: float = 0.2,
+        max_tokens: int = 1200,
+        timeout_s: int | None = None,
+    ) -> str:
         if not self.available:
             raise RuntimeError("LLM client is not configured.")
 
@@ -125,9 +138,10 @@ class OpenAICompatClient:
             method="POST",
         )
         last_exc: Exception | None = None
+        request_timeout = max(8, int(timeout_s if timeout_s is not None else self.timeout_s))
         for attempt in range(self.max_retries + 1):
             try:
-                with request.urlopen(req, timeout=self.timeout_s) as resp:
+                with request.urlopen(req, timeout=request_timeout) as resp:
                     data = json.loads(resp.read().decode("utf-8"))
                 choices = data.get("choices") or []
                 if not choices:
@@ -135,10 +149,7 @@ class OpenAICompatClient:
                 content = choices[0]["message"]["content"]
                 finish_reason = choices[0].get("finish_reason")
                 if finish_reason == "length":
-                    content = (
-                        content.rstrip()
-                        + "\n\n[HR Notice] 这条回答因为长度上限被截断了。你可以直接回复“继续”，我会从刚才的位置往下接。"
-                    )
+                    content = content.rstrip() + "\n\n" + TRUNCATION_NOTICE
                 return content
             except Exception as exc:
                 last_exc = exc

@@ -4,12 +4,12 @@ settings:
   default_year_to: 2026
   default_max_items: 40
   default_sources:
-    - ieee
+  - ieee
   external_tools:
-    ieee_pipeline: "D:\\Smart Manufacturing Competition\\Yu\\DownloadPDF\\ieee_pipeline.py"
-    ieee_config: "D:\\Smart Manufacturing Competition\\Yu\\DownloadPDF\\config_ieee.py"
-    mineru_convert: "D:\\Smart Manufacturing Competition\\Yu\\DownloadPDF\\mineru_convert.py"
-  llm_base_url: "https://api.siliconflow.cn/v1"
+    ieee_pipeline: D:\\Smart Manufacturing Competition\\Yu\\DownloadPDF\\ieee_pipeline.py
+    ieee_config: D:\\Smart Manufacturing Competition\\Yu\\DownloadPDF\\config_ieee.py
+    mineru_convert: D:\\Smart Manufacturing Competition\\Yu\\DownloadPDF\\mineru_convert.py
+  llm_base_url: https://api.siliconflow.cn/v1
   llm_model: Pro/deepseek-ai/DeepSeek-V3.2
   llm_timeout_s: 180
   paper_dirs:
@@ -19,69 +19,77 @@ settings:
 brief:
   project_name: rl_in_roboarm_research
   domain: Recovered research domain
-  problem_statement: Recovered from an existing project manifest. Please refine the idea in the next dialogue round.
-  initial_idea: "Recovered from existing search buckets:"
-  desired_outcomes:
-  keywords_positive:
-  keywords_negative:
-  candidate_methods:
-  available_assets:
-  seed_papers:
-  preferred_venues:
-  evaluation_targets:
+  problem_statement: Recovered from an existing project manifest. Please refine the
+    idea in the next dialogue round.
+  initial_idea: 'Recovered from existing search buckets:'
+  desired_outcomes: []
+  keywords_positive: []
+  keywords_negative: []
+  candidate_methods: []
+  available_assets: []
+  seed_papers: []
+  preferred_venues: []
+  evaluation_targets: []
   questions_for_agent:
-    - Which search terms should be refined first?
-    - Which papers are truly relevant to this direction?
-    - What is the most credible code MVP after reading the literature?
-  writing_goal: Form a paper-ready research package after literature review and code planning.
-  notes: 
-project_dir: "D:\Smart Manufacturing Competition\Tang\HR_research\projects\rl_in_roboarm_research"
+  - Which search terms should be refined first?
+  - Which papers are truly relevant to this direction?
+  - What is the most credible code MVP after reading the literature?
+  writing_goal: Form a paper-ready research package after literature review and code
+    planning.
+  notes: ''
+project_dir: C:\Code\Smart-Manufacturing-Competition\Tang\HR_research\projects\rl_in_roboarm_research
 project_slug: rl_in_roboarm_research
 search_plan:
   topic_terms:
-    - robotic arm control
-    - low-dimensional manipulators
-    - PID control
-    - reinforcement learning
-    - trajectory tracking
-    - adaptive control
+  - robotic arm control
+  - low-dimensional manipulators
+  - PID control
+  - reinforcement learning
+  - trajectory tracking
+  - adaptive control
   task_terms:
-    - disturbance rejection
-    - trajectory tracking
-    - 2-DOF planar manipulator
-    - single-task learning
-    - joint-space control
+  - disturbance rejection
+  - trajectory tracking
+  - 2-DOF planar manipulator
+  - single-task learning
+  - joint-space control
   method_terms:
-    - TD3 algorithm
-    - gain scheduling
-    - hybrid PID-DRL
-    - bounded parameter adaptation
-    - error history encoding
+  - TD3 algorithm
+  - gain scheduling
+  - hybrid PID-DRL
+  - bounded parameter adaptation
+  - error history encoding
   exclusion_terms:
-    - humanoid robots
-    - mobile robots
-    - swarm robotics
-    - sim-to-real transfer
+  - humanoid robots
+  - mobile robots
+  - swarm robotics
+  - sim-to-real transfer
   reading_questions:
-    - Which search terms should be refined first?
-    - Which papers are truly relevant to this direction?
-    - What is the most credible code MVP after reading the literature?
-    - Has a closely related problem formulation already been published?
-    - Which papers are the strongest evidence that this idea is or is not novel enough?
-    - What operating-condition transfer setup is used in the most relevant papers?
-    - What representations and constraints appear repeatedly in successful methods?
-    - What is the smallest code prototype that can validate the claim?
+  - Which search terms should be refined first?
+  - Which papers are truly relevant to this direction?
+  - What is the most credible code MVP after reading the literature?
+  - Has a closely related problem formulation already been published?
+  - Which papers are the strongest evidence that this idea is or is not novel enough?
+  - What operating-condition transfer setup is used in the most relevant papers?
+  - What representations and constraints appear repeatedly in successful methods?
+  - What is the smallest code prototype that can validate the claim?
   source_queries:
-    -
-      source: ieee
-      query: ("robotic arm control" OR "low-dimensional manipulators" OR "PID control" OR "reinforcement learning" OR "trajectory tracking" OR "adaptive control") AND (("disturbance rejection" OR "trajectory tracking" OR "2-DOF planar manipulator" OR "single-task learning" OR "joint-space control") AND ("TD3 algorithm" OR "gain scheduling" OR "hybrid PID-DRL" OR "bounded parameter adaptation" OR "error history encoding")) NOT ("humanoid robots" OR "mobile robots" OR "swarm robotics" OR "sim-to-real transfer")
-      rationale: "Primary engineering source; query follows IEEE bucket style: TOPIC AND (CONTROL AND METHOD)."
+  - source: ieee
+    query: ("robotic arm control" OR "low-dimensional manipulators" OR "PID control"
+      OR "reinforcement learning" OR "trajectory tracking" OR "adaptive control")
+      AND (("disturbance rejection" OR "trajectory tracking" OR "2-DOF planar manipulator"
+      OR "single-task learning" OR "joint-space control") AND ("TD3 algorithm" OR
+      "gain scheduling" OR "hybrid PID-DRL" OR "bounded parameter adaptation" OR "error
+      history encoding")) NOT ("humanoid robots" OR "mobile robots" OR "swarm robotics"
+      OR "sim-to-real transfer")
+    rationale: 'Primary engineering source; query follows IEEE bucket style: TOPIC
+      AND (CONTROL AND METHOD).'
   year_from: 2020
   year_to: 2024
   max_items: 40
 stage_status:
   01_scoping: in_progress
-  02_search: completed
+  02_search: failed
   03_papers: completed
   04_reading: completed
   05_synthesis: completed

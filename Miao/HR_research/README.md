@@ -1,357 +1,407 @@
 # HR_research
 
-`HR_research` 是一个独立于 `LLM_RAG_ESSAY` 的研究助手框架，用来把“一个很粗的研究想法”逐步推进到：
+`HR_research` 是一个面向研究选题推进的本地研究工作台。它把一个比较模糊的研究想法，逐步推进成：
 
-- 检索关键词
-- IEEE 论文下载
-- MinerU 解析
-- 论文卡片与阅读总结
-- 基于本地论文的方案判断
+- 检索计划
+- arXiv / Springer 文献获取结果
+- PDF 解析文本
+- 论文卡片与阅读摘要
+- 基于本地文献的证据判断
 - 代码蓝图
 - 写作交接包
 
-它不会直接改你的论文写作流水线，而是为后续写作准备更扎实的上游研究材料。
+当前目录中的网页界面使用 Streamlit，研究主逻辑保存在 `src/hr_research/`，项目数据落在 `projects/`。
 
-## 1. 目录作用
+## 1. 当前版本能做什么
 
-当前框架的核心目录如下：
+- 通过 Streamlit 页面管理项目、阅读论文、查看蓝图和写作材料
+- 通过 CLI 初始化项目和运行交互式研究流程
+- 从 arXiv 检索并下载开放 PDF
+- 从 Springer 检索元数据，并在可用时获取 PDF 链接
+- 调用 MinerU 把 PDF 解析为 markdown
+- 基于解析文本生成论文卡片、阅读摘要、文献判断、代码蓝图和写作包
 
-- `configs/`: 默认配置和外部脚本路径
-- `examples/`: 可直接测试的 `brief`
-- `templates/`: 研究输入模板
-- `src/hr_research/`: CLI、交互逻辑、论文阅读与桥接代码
-- `projects/<project_slug>/`: 每个研究项目的实际工作目录
+## 2. 目录说明
 
-项目目录下常见子目录：
+- `configs/`
+  默认配置
+- `streamlit_ui/`
+  Streamlit 页面入口和页面逻辑
+- `src/hr_research/`
+  CLI、交互式流程、检索、阅读、蓝图、写作逻辑
+- `projects/<project_slug>/`
+  每个研究项目的实际工作目录
 
-- `01_scoping/`: 研究边界和范围收敛
-- `02_search/`: 搜索计划、查询语句、IEEE 运行配置
-- `03_papers/pdfs/`: 下载下来的 PDF
-- `03_papers/parsed_markdown/`: MinerU 解析出的正文文本
-- `04_reading/cards/`: 逐篇论文卡片
-- `04_reading/reading_digest.md`: 阅读摘要
-- `05_synthesis/paper_grounded_assessment.md`: 基于本地论文的判断
-- `07_code/code_blueprint.md`: 初步代码蓝图
-- `08_writing/writing_packet.md`: 写作交接包
-- `09_session/session_log.md`: 终端多轮交互日志
+单个项目目录的核心结构如下：
 
-## 2. 前置准备
+- `00_intake/`
+  规范化后的研究简报
+- `01_scoping/`
+  范围收敛和交互约束
+- `02_search/`
+  检索计划和运行脚本
+- `03_papers/pdfs/`
+  下载得到的 PDF
+- `03_papers/metadata/`
+  文献元数据、批次记录、下载注册表
+- `03_papers/parsed_markdown/`
+  MinerU 解析文本
+- `04_reading/cards/`
+  论文卡片
+- `04_reading/reading_digest.md`
+  阅读摘要
+- `05_synthesis/paper_grounded_assessment.md`
+  基于本地文献的证据判断
+- `07_code/code_blueprint.md`
+  代码蓝图
+- `08_writing/writing_packet.md`
+  写作交接包
+- `09_session/`
+  会话状态和日志
 
-### 2.1 Python 环境
+## 3. 环境准备
 
-先进入 `HR_research` 目录，并激活你现有的环境：
+在项目根目录运行：
 
 ```powershell
-cd "d:\Smart Manufacturing Competition\Tang\HR_research"
-conda activate llm_rag
+cd "C:\Code\Smart-Manufacturing-Competition\Miao\HR_research"
 ```
 
-如果你用的是 `cmd`：
+如果你已经有自己的环境，安装依赖即可：
 
-```cmd
-cd /d "d:\Smart Manufacturing Competition\Tang\HR_research"
-conda activate llm_rag
+```powershell
+pip install -r requirements.txt
+pip install -e .
 ```
 
-### 2.2 LLM 配置
+当前最小依赖是：
 
-框架会按下面顺序找模型配置：
+- `PyYAML`
+- `streamlit`
 
-1. `HR_research\.env`
-2. `Tang\LLM_RAG_ESSAY\.env`
-3. 当前终端环境变量
+## 4. 在线模式配置
 
-兼容的关键字段：
+网页和 CLI 都会优先读取项目根目录下的 `.env`。
+
+如果你使用 DeepSeek 官方兼容接口，推荐这样配置：
+
+```env
+HR_LLM_API_KEY=你的真实密钥
+HR_LLM_BASE_URL=https://api.deepseek.com
+HR_LLM_MODEL=deepseek-chat
+HR_LLM_TIMEOUT_S=60
+HR_LLM_MAX_RETRIES=3
+HR_LLM_RETRY_BACKOFF_S=1.5
+```
+
+如果你想使用更强推理模型，可以把模型名改成：
+
+```env
+HR_LLM_MODEL=deepseek-reasoner
+```
+
+页面顶部会显示当前模式：
+
+- `回答模式：在线`
+- `回答模式：离线`
+
+如果你希望 Springer 检索命中更稳定，建议额外设置：
+
+```env
+SPRINGER_API_KEY=你的Springer密钥
+```
+
+## 5. 网页启动方式
+
+推荐直接启动新的 Streamlit 入口：
+
+```powershell
+cd "C:\Code\Smart-Manufacturing-Competition\Miao\HR_research"
+streamlit run .\streamlit_ui\app.py
+```
+
+兼容入口也可以继续使用：
+
+```powershell
+cd "C:\Code\Smart-Manufacturing-Competition\Miao\HR_research"
+streamlit run .\streamlit_app.py
+```
+
+如果系统找不到 `streamlit`，可以改成：
+
+```powershell
+cd "C:\Code\Smart-Manufacturing-Competition\Miao\HR_research"
+python -m streamlit run .\streamlit_ui\app.py
+```
+
+默认访问地址：
+
+```text
+http://localhost:8501
+```
+
+## 6. CLI 启动方式
+
+### 6.1 初始化项目
+
+```powershell
+cd "C:\Code\Smart-Manufacturing-Competition\Miao\HR_research"
+$env:PYTHONPATH="src"
+python -m hr_research.cli init-project --brief .\your_brief.md --root .
+```
+
+### 6.2 启动交互式研究流程
+
+从新的 brief 启动：
+
+```powershell
+cd "C:\Code\Smart-Manufacturing-Competition\Miao\HR_research"
+$env:PYTHONPATH="src"
+$env:PYTHONUTF8="1"
+$env:PYTHONIOENCODING="utf-8"
+python -m hr_research.cli interactive --brief .\your_brief.md --root . --fresh
+```
+
+继续已有项目：
+
+```powershell
+cd "C:\Code\Smart-Manufacturing-Competition\Miao\HR_research"
+$env:PYTHONPATH="src"
+$env:PYTHONUTF8="1"
+$env:PYTHONIOENCODING="utf-8"
+python -m hr_research.cli interactive --project .\projects\your-project --root .
+```
+
+### 6.3 单独生成写作包
+
+```powershell
+cd "C:\Code\Smart-Manufacturing-Competition\Miao\HR_research"
+$env:PYTHONPATH="src"
+python -m hr_research.cli prepare-writing --project .\projects\your-project --root .
+```
+
+## 7. 整条运行链路
+
+这是当前版本最推荐的完整使用顺序。
+
+### 第一步：准备 brief
+
+最少建议写清这些内容：
+
+- `Project Name`
+- `Domain`
+- `Problem Statement`
+- `Initial Idea`
+- `Writing Goal`
+- 正向关键词
+- 候选方法
+
+### 第二步：创建项目
+
+网页方式：
+
+- 打开 `研究工作台`
+- 在左侧新建项目区域上传或粘贴研究简报
+- 点击“根据研究简报创建项目”
+
+CLI 方式：
+
+```powershell
+python -m hr_research.cli init-project --brief .\your_brief.md --root .
+```
+
+创建后会生成：
+
+- `project_manifest.json`
+- `02_search/search_queries.md`
+- `02_search/runtime/run_literature_pipeline.py`
+- `03_papers/runtime/run_mineru_pipeline.py`
+
+### 第三步：运行文献获取
+
+网页中点击检索按钮，或在交互式 CLI 里运行：
+
+```text
+/run_retrieve
+```
+
+兼容旧命令：
+
+```text
+/run_ieee
+```
+
+当前版本真实执行的是：
+
+- arXiv 检索与 PDF 下载
+- Springer 检索与元数据汇总
+
+检索完成后会产出：
+
+- `03_papers/metadata/literature_metadata.csv`
+- `03_papers/metadata/latest_literature_batch.json`
+- `03_papers/metadata/paper_download_registry.json`
+- `03_papers/pdfs/`
+
+### 第四步：运行 PDF 解析
+
+如果已经有 PDF，下一步是运行 MinerU：
+
+```text
+/run_mineru
+```
+
+解析后文本会落到：
+
+- `03_papers/parsed_markdown/`
+
+### 第五步：生成论文卡片与阅读摘要
+
+```text
+/summarize
+```
+
+这一步会：
+
+- 扫描 `parsed_markdown/`
+- 生成或补齐 `04_reading/cards/*.md`
+- 生成 `04_reading/reading_digest.md`
+
+### 第六步：生成基于本地文献的判断
+
+```text
+/assess
+```
+
+会生成：
+
+- `05_synthesis/paper_grounded_assessment.md`
+
+### 第七步：冻结代码蓝图
+
+```text
+/codegen
+```
+
+会生成：
+
+- `07_code/code_blueprint.md`
+
+只有蓝图足够完整时，写作包才允许继续生成。
+
+### 第八步：生成写作交接包
+
+```text
+/write
+```
+
+会生成：
+
+- `08_writing/writing_packet.md`
+
+## 8. 交互式命令清单
+
+进入交互式会话后，常用命令如下：
+
+- `/help`
+  查看帮助
+- `/status`
+  查看当前阶段与本地产物状态
+- `/run_retrieve`
+  运行 arXiv / Springer 检索桥接
+- `/run_ieee`
+  与 `/run_retrieve` 等价的兼容别名
+- `/run_mineru`
+  运行 PDF 解析桥接
+- `/summarize`
+  生成论文卡片和阅读摘要
+- `/assess`
+  重建文献证据判断
+- `/codegen`
+  重建结构化代码蓝图
+- `/write`
+  在蓝图就绪后刷新写作交接包
+- `/next`
+  手动推进下一阶段
+- `/exit`
+  退出交互会话
+
+## 9. 页面使用建议
+
+Streamlit 页面建议按下面顺序使用：
+
+1. `对话工作台`
+   新建项目、推进阶段、触发关键动作
+2. `论文阅读台`
+   左侧选择论文卡片，右侧查看摘要、卡片全文和解析文本
+3. `蓝图总览`
+   查看评估、路线、代码蓝图与写作包
+4. `项目管理`
+   查看配置、目录状态和项目元数据
+
+## 10. 我这边实际跑通过的链路
+
+这套 README 对应的链路已经做过一次完整 smoke test，结果如下：
+
+- 新项目创建成功
+- 默认检索源确认是 `arxiv + springer`
+- `run_literature_pipeline.py` 成功运行
+- 实际生成了 `literature_metadata.csv` 与 `latest_literature_batch.json`
+- 实际下载到了 arXiv PDF
+- 在样例项目副本上成功跑通：
+  - `summarize_parsed_papers`
+  - `build_paper_grounded_assessment`
+  - `build_code_blueprint`
+  - `build_writing_packet`
+- Streamlit 页面启动成功
+
+## 11. 常见问题
+
+### 11.1 为什么是离线模式
+
+通常是 `.env` 没有生效，或者缺少下面 3 个字段：
 
 - `HR_LLM_API_KEY`
 - `HR_LLM_BASE_URL`
 - `HR_LLM_MODEL`
 
-也兼容你现有的 SiliconFlow 变量：
+### 11.2 为什么 Springer 没有抓到结果
 
-- `SILICONFLOW_API_KEY`
-- `BASE_URL`
-- `MODEL`
+当前实现优先保证结果质量，HTML fallback 默认关闭。如果想提升 Springer 命中率，建议配置：
 
-`.env.example` 在：
-
-- [`.env.example`](d:\Smart Manufacturing Competition\Tang\HR_research\.env.example)
-
-### 2.3 外部脚本
-
-当前可实际运行的桥接只有两段：
-
-- `IEEE` 下载桥接
-- `MinerU` 解析桥接
-
-默认指向这些外部脚本：
-
-- `D:\Smart Manufacturing Competition\Yu\DownloadPDF\ieee_pipeline.py`
-- `D:\Smart Manufacturing Competition\Yu\DownloadPDF\config_ieee.py`
-- `D:\Smart Manufacturing Competition\Yu\DownloadPDF\mineru_convert.py`
-
-配置文件在：
-
-- [`configs/default_agent.yaml`](d:\Smart Manufacturing Competition\Tang\HR_research\configs\default_agent.yaml)
-
-## 3. 最常用启动方式
-
-### 3.1 从已有 `brief` 新开一个项目
-
-这是最推荐的启动方式。
-
-PowerShell：
-
-```powershell
-cd "d:\Smart Manufacturing Competition\Tang\HR_research"
-conda activate llm_rag
-$env:PYTHONPATH="src"
-$env:PYTHONUTF8="1"
-$env:PYTHONIOENCODING="utf-8"
-python -m hr_research.cli interactive --brief .\examples\fault_style_transfer_brief_zh.md --root . --fresh
+```env
+SPRINGER_API_KEY=你的Springer密钥
 ```
 
-`cmd`：
+### 11.3 为什么 `/write` 报错
 
-```cmd
-chcp 65001
-cd /d "d:\Smart Manufacturing Competition\Tang\HR_research"
-conda activate llm_rag
-set PYTHONPATH=src
-set PYTHONUTF8=1
-set PYTHONIOENCODING=utf-8
-set HR_INTERACTIVE_MAX_TOKENS=2400
-set HR_INTERACTIVE_CONTINUE_MAX_TOKENS=2000
-python -m hr_research.cli interactive --brief .\examples\fault_style_transfer_brief_zh.md --root . --fresh
-```
+因为写作包受代码蓝图门控。先确认：
 
-说明：
+- `07_code/code_blueprint.md` 已生成
+- 关键章节完整
 
-- `--brief`：从一个研究输入文件创建或初始化项目
-- `--fresh`：从头重新开始会话阶段
-- 如果 `project_name` 与旧项目相同，会继续写到同一个项目目录里，但会重置会话阶段和搜索计划
-
-### 3.2 继续已有项目
-
-PowerShell：
-
-```powershell
-cd "d:\Smart Manufacturing Competition\Tang\HR_research"
-conda activate llm_rag
-$env:PYTHONPATH="src"
-$env:PYTHONUTF8="1"
-$env:PYTHONIOENCODING="utf-8"
-python -m hr_research.cli interactive --project .\projects\fault-style-transfer-research --root .
-```
-
-`cmd`：
-
-```cmd
-chcp 65001
-cd /d "d:\Smart Manufacturing Competition\Tang\HR_research"
-conda activate llm_rag
-set PYTHONPATH=src
-set PYTHONUTF8=1
-set PYTHONIOENCODING=utf-8
-set HR_INTERACTIVE_MAX_TOKENS=2400
-set HR_INTERACTIVE_CONTINUE_MAX_TOKENS=2000
-python -m hr_research.cli interactive --project .\projects\fault-style-transfer-research --root .
-```
-
-如果你想在同一个项目目录里从头重走流程，就加上 `--fresh`。
-
-## 4. 启动后会发生什么
-
-推荐的完整流程是：
-
-1. 你提供初始研究方向或 `brief`
-2. 模型先生成更适合 IEEE 的检索词
-3. 终端里继续问你几轮问题，用来收紧搜索边界
-4. 进入 IEEE 下载子流程
-5. 下载的 PDF 落到 `03_papers/pdfs/`
-6. 进入 MinerU 解析
-7. 解析文本落到 `03_papers/parsed_markdown/`
-8. 进入论文阅读总结
-9. 生成 `04_reading/cards/`、`reading_digest.md`
-10. 生成 `paper_grounded_assessment.md`
-11. 再继续推进到 `code_blueprint.md` 和 `writing_packet.md`
-
-现在的阅读阶段已经不是只读摘要了，而是：
-
-- 优先读取 `Abstract -> Conclusion` 的正文主体
-- 自动剔除 `Acknowledgments / References / Appendix`
-- 短论文直接全文主体送给模型
-- 长论文自动分块，再汇总成最终卡片
-
-## 5. 终端里常用命令
-
-进入交互后，你可以直接回答问题，也可以用这些命令：
-
-- `/help`: 查看命令
-- `/status`: 查看当前阶段、PDF 数、解析文件数、卡片数
-- `/run_ieee`: 手动启动 IEEE 下载桥接
-- `/run_mineru`: 手动启动 MinerU 解析桥接
-- `/summarize`: 对 MinerU 解析结果生成论文卡片与阅读摘要
-- `/write`: 生成写作交接包
-- `/next`: 强制进入下一阶段
-- `/exit`: 退出交互
-
-## 6. 推荐使用节奏
-
-### 6.1 第一次启动
-
-1. 用 `--brief ... --fresh` 启动
-2. 先回答 2 到 3 轮问题，把研究范围和检索方向收紧
-3. 当终端提示是否开始 IEEE 下载时，输入 `yes`
-4. 浏览器弹出后，先完成 IEEE 登录
-5. 回到终端，按一次 `Enter`
-6. IEEE 下载结束后，如果进入阅读阶段并提示存在 PDF 但还没有解析文本，输入 `yes`
-7. 这会触发 MinerU；MinerU 成功后，如果检测到解析文本，系统会自动继续阅读总结
-
-### 6.2 如果已经有 PDF 但还没解析
-
-进入项目后：
+如果蓝图不完整，先运行：
 
 ```text
-/status
-/run_mineru
+/codegen
 ```
 
-### 6.3 如果已经有解析文本，想重新生成卡片
+### 11.4 为什么有 PDF 但没有解析文本
 
-进入项目后：
-
-```text
-/summarize
-```
-
-`/summarize` 现在会先清掉旧卡片，再用最新阅读逻辑重建。
-
-## 7. 重要文件怎么看
-
-### 7.1 PDF 下载位置
-
-- [`03_papers/pdfs`](d:\Smart Manufacturing Competition\Tang\HR_research\projects\fault-style-transfer-research\03_papers\pdfs)
-
-### 7.2 MinerU 解析文本位置
-
-- [`03_papers/parsed_markdown`](d:\Smart Manufacturing Competition\Tang\HR_research\projects\fault-style-transfer-research\03_papers\parsed_markdown)
-
-### 7.3 阅读卡片位置
-
-- [`04_reading/cards`](d:\Smart Manufacturing Competition\Tang\HR_research\projects\fault-style-transfer-research\04_reading\cards)
-
-### 7.4 阅读摘要
-
-- [`04_reading/reading_digest.md`](d:\Smart Manufacturing Competition\Tang\HR_research\projects\fault-style-transfer-research\04_reading\reading_digest.md)
-
-### 7.5 基于论文的整体判断
-
-- [`05_synthesis/paper_grounded_assessment.md`](d:\Smart Manufacturing Competition\Tang\HR_research\projects\fault-style-transfer-research\05_synthesis\paper_grounded_assessment.md)
-
-### 7.6 代码蓝图
-
-- [`07_code/code_blueprint.md`](d:\Smart Manufacturing Competition\Tang\HR_research\projects\fault-style-transfer-research\07_code\code_blueprint.md)
-
-### 7.7 写作交接包
-
-- [`08_writing/writing_packet.md`](d:\Smart Manufacturing Competition\Tang\HR_research\projects\fault-style-transfer-research\08_writing\writing_packet.md)
-
-## 8. 你现在最常用的两条命令
-
-### 8.1 继续当前项目
-
-PowerShell：
-
-```powershell
-cd "d:\Smart Manufacturing Competition\Tang\HR_research"
-conda activate llm_rag
-$env:PYTHONPATH="src"
-$env:PYTHONUTF8="1"
-$env:PYTHONIOENCODING="utf-8"
-python -m hr_research.cli interactive --project .\projects\fault-style-transfer-research --root .
-```
-
-### 8.2 重新生成论文卡片
-
-启动进入后输入：
-
-```text
-/summarize
-```
-
-## 9. 常见问题
-
-### 9.1 为什么终端乱码或报编码错误
-
-如果你在 `cmd` 中运行，先执行：
-
-```cmd
-chcp 65001
-```
-
-并设置：
-
-```cmd
-set PYTHONUTF8=1
-set PYTHONIOENCODING=utf-8
-```
-
-### 9.2 为什么登录 IEEE 后没反应
-
-现在 IEEE 子流程会在浏览器打开后等你手动完成登录。登录成功后，要回到终端按一次 `Enter`，它才继续检索。
-
-### 9.3 为什么说已经有 PDF，但没有解析文本
-
-说明 `03_papers/pdfs/` 里已有文件，但 `03_papers/parsed_markdown/` 里还没有 MinerU 输出。这时进入交互后输入：
+说明你已经完成检索下载，但还没跑 MinerU。执行：
 
 ```text
 /run_mineru
 ```
 
-或者在阅读阶段直接回复：
+### 11.5 为什么有解析文本但没有卡片
+
+执行：
 
 ```text
-yes
+/summarize
 ```
 
-### 9.4 为什么卡片内容还是不够强
+## 12. 一句话理解
 
-卡片质量依赖两件事：
-
-1. PDF 本身是否真的和你的研究方向相关
-2. 当前项目的 `brief` 和搜索计划是否足够准确
-
-如果项目是从早期旧状态恢复出来的，`project_manifest.json` 里的 `brief` 可能仍然偏泛，建议重新用更准确的 `brief` 启动一轮。
-
-## 10. 其他 CLI 命令
-
-### 10.1 只初始化项目，不进入交互
-
-```powershell
-cd "d:\Smart Manufacturing Competition\Tang\HR_research"
-conda activate llm_rag
-$env:PYTHONPATH="src"
-python -m hr_research.cli init-project --brief .\examples\fault_style_transfer_brief_zh.md --root .
-```
-
-### 10.2 只生成写作交接包
-
-```powershell
-cd "d:\Smart Manufacturing Competition\Tang\HR_research"
-conda activate llm_rag
-$env:PYTHONPATH="src"
-python -m hr_research.cli prepare-writing --project .\projects\fault-style-transfer-research
-```
-
-## 11. 边界说明
-
-`HR_research` 负责的是：
-
-- 研究想法探索
-- 文献检索与阅读
-- 方案收敛
-- 代码蓝图
-- 写作前置材料
-
-`LLM_RAG_ESSAY` 仍然是你后续论文写作的下游流程。
+可以把 `HR_research` 理解成一个“把研究想法沉淀为检索、证据、蓝图和写作输入材料”的本地研究工作台，而不是单纯的聊天机器人。

@@ -58,7 +58,7 @@ stage_status:
   04_reading: completed
   05_synthesis: completed
   06_ideation: completed
-  07_code: in_progress
+  07_code: ready
   08_writing: pending
 settings:
   projects_dirname: projects
@@ -119,5 +119,5 @@ brief:
     - What is the most credible code MVP after reading the literature?
   writing_goal: Form a paper-ready research package after literature review and code planning.
   notes: 
-project_dir: "D:\Smart Manufacturing Competition\Tang\HR_research\projects\fault-style-transfer-research"
+project_dir: "C:\Code\Smart-Manufacturing-Competition\Tang\HR_research\projects\fault-style-transfer-research"
 project_slug: fault-style-transfer-research

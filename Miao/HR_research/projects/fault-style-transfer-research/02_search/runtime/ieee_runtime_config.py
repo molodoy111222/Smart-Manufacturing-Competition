@@ -6,23 +6,24 @@ from pathlib import Path
 class Config:
     TOPIC_TERMS: list = field(default_factory=lambda: ['fault diagnosis',
  'condition monitoring',
- 'industrial systems',
+ 'rotating machinery',
  'mechanical systems',
- 'power systems',
- 'sensor networks'])
+ 'industrial systems',
+ 'bearing fault diagnosis'])
     CONTROL_TERMS: list = field(default_factory=lambda: ['cross-domain',
  'domain adaptation',
- 'few-shot learning',
  'transfer learning',
- 'fault data generation'])
-    METHOD_TERMS: list = field(default_factory=lambda: ['style transfer',
- 'domain adversarial training',
+ 'few-shot learning',
+ 'operating condition variation'])
+    METHOD_TERMS: list = field(default_factory=lambda: ['deep learning',
+ 'style transfer',
  'feature alignment',
- 'deep learning',
- 'data augmentation'])
+ 'domain adversarial training',
+ 'data augmentation',
+ 'representation learning'])
 
     START_YEAR: int = 2018
-    END_YEAR: int = 2024
+    END_YEAR: int = 2026
     MAX_ITEMS: int = 40
     ROWS_PER_PAGE: int = 25
     SLEEP_S: float = 0.8

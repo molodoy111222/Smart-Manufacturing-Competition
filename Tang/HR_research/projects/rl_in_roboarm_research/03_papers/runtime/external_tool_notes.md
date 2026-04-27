@@ -20,9 +20,9 @@ The referenced downloader and MinerU scripts are useful, but they are currently 
 
 ## Suggested Landing Zones
 
-- PDFs: `D:\Smart Manufacturing Competition\Tang\HR_research\projects\rl_in_roboarm_research\03_papers\pdfs`
-- metadata: `D:\Smart Manufacturing Competition\Tang\HR_research\projects\rl_in_roboarm_research\03_papers\metadata`
-- parsed markdown: `D:\Smart Manufacturing Competition\Tang\HR_research\projects\rl_in_roboarm_research\03_papers\parsed_markdown`
+- PDFs: `C:\Code\Smart-Manufacturing-Competition\Tang\HR_research\projects\rl_in_roboarm_research\03_papers\pdfs`
+- metadata: `C:\Code\Smart-Manufacturing-Competition\Tang\HR_research\projects\rl_in_roboarm_research\03_papers\metadata`
+- parsed markdown: `C:\Code\Smart-Manufacturing-Competition\Tang\HR_research\projects\rl_in_roboarm_research\03_papers\parsed_markdown`
 
 ## Recommended Adaptation
 

@@ -34,12 +34,18 @@ def _build_parser() -> argparse.ArgumentParser:
 
     writing_parser = subparsers.add_parser("prepare-writing", help="Build a writing packet from a project")
     writing_parser.add_argument("--project", required=True, type=Path, help="Path to a project directory")
+    writing_parser.add_argument("--root", type=Path, default=Path.cwd(), help="HR_research root directory")
+    writing_parser.add_argument("--config", type=Path, default=None, help="Optional settings YAML path")
 
     interactive_parser = subparsers.add_parser("interactive", help="Run interactive terminal research session")
     interactive_parser.add_argument("--root", type=Path, default=Path.cwd(), help="HR_research root directory")
     interactive_parser.add_argument("--brief", type=Path, default=None, help="Optional brief markdown path")
     interactive_parser.add_argument("--project", type=Path, default=None, help="Optional existing project path")
-    interactive_parser.add_argument("--fresh", action="store_true", help="Reset session stage to scope and start from the beginning")
+    interactive_parser.add_argument(
+        "--fresh",
+        action="store_true",
+        help="Reset the chat trail, clear post-reading records, keep downloaded/read papers, and restart from the right downstream stage",
+    )
 
     return parser
 
@@ -68,8 +74,11 @@ def cmd_init_project(args: argparse.Namespace) -> int:
 
 
 def cmd_prepare_writing(args: argparse.Namespace) -> int:
+    root = args.root.resolve()
+    settings = load_settings(config_path=args.config, root=root)
+    client = OpenAICompatClient.from_runtime(root, settings)
     try:
-        out_path = build_writing_packet(args.project.resolve())
+        out_path = build_writing_packet(args.project.resolve(), client=client)
     except RuntimeError as exc:
         print(str(exc), file=sys.stderr)
         return 1

@@ -8,15 +8,21 @@ from typing import Callable
 
 import streamlit as st
 
-from hr_research.codegen import build_code_blueprint, code_blueprint_status
-from hr_research.config import load_settings
-from hr_research.intake import parse_research_brief
 from hr_research.io_utils import ensure_dir, write_text
-from hr_research.llm_client import OpenAICompatClient
-from hr_research.papers import build_paper_grounded_assessment, summarize_parsed_papers
-from hr_research.project import bootstrap_project, load_project_manifest
-from hr_research.query_builder import build_search_plan
-from hr_research.writing import build_writing_packet, writing_packet_status
+
+from backend_bridge import (
+    backend_label,
+    bootstrap_project as backend_bootstrap_project,
+    build_search_plan as backend_build_search_plan,
+    code_blueprint_status as backend_code_blueprint_status,
+    create_llm_client,
+    ensure_streamlit_session,
+    load_project_manifest as backend_load_project_manifest,
+    load_settings as backend_load_settings,
+    parse_research_brief as backend_parse_research_brief,
+    process_streamlit_turn,
+    writing_packet_status as backend_writing_packet_status,
+)
 
 
 STAGE_META = [
@@ -140,16 +146,18 @@ STOPWORDS = {
 }
 
 
-def run_dashboard(root: Path | None = None) -> None:
-    app_root = (root or Path.cwd()).resolve()
+def run_dashboard(root: Path | None = None, backend_root: Path | None = None) -> None:
+    ui_root = (root or Path(__file__).resolve().parents[1]).resolve()
+    backend_root = (backend_root or ui_root).resolve()
     st.set_page_config(
         page_title="研究工作台",
         page_icon="",
         layout="wide",
         initial_sidebar_state="expanded",
     )
-    _load_styles(app_root)
+    _load_styles(ui_root)
     _init_state()
+    st.session_state["hr_backend_root"] = str(backend_root)
 
     st.markdown('<div class="hr-shell-title">研究工作台</div>', unsafe_allow_html=True)
     st.markdown(
@@ -157,25 +165,25 @@ def run_dashboard(root: Path | None = None) -> None:
         unsafe_allow_html=True,
     )
 
-    _render_runtime_status(app_root)
-    projects_root = app_root / "projects"
+    _render_runtime_status(backend_root)
+    projects_root = backend_root / "projects"
     ensure_dir(projects_root)
     project_paths = _discover_projects(projects_root)
-    selected_project = _render_sidebar(app_root, project_paths)
+    selected_project = _render_sidebar(backend_root, project_paths)
 
     if not selected_project:
-        _render_empty_state(app_root)
+        _render_empty_state(ui_root, backend_root)
         return
 
     project_dir = projects_root / selected_project
-    manifest = load_project_manifest(project_dir) or {}
+    manifest = backend_load_project_manifest(backend_root, project_dir) or {}
     metrics = _project_metrics(project_dir)
     current_stage = _resolve_current_stage(manifest.get("stage_status", {}) or {})
-    _ensure_project_chat_seed(project_dir, manifest, metrics, current_stage)
+    _ensure_project_chat_seed(backend_root, project_dir, manifest, metrics, current_stage)
 
     page = st.session_state.get("hr_page", PAGE_OPTIONS[0])
     if page == "对话工作台":
-        _render_chat_workspace(app_root, project_dir, manifest, metrics, current_stage)
+        _render_chat_workspace(backend_root, project_dir, manifest, metrics, current_stage)
         return
     if page == "论文阅读台":
         _render_papers_page(project_dir, manifest, metrics, current_stage)
@@ -183,7 +191,7 @@ def run_dashboard(root: Path | None = None) -> None:
     if page == "蓝图总览":
         _render_blueprint_page(project_dir, manifest, metrics, current_stage)
         return
-    _render_project_admin_page(app_root, project_dir, manifest, metrics, current_stage)
+    _render_project_admin_page(backend_root, project_dir, manifest, metrics, current_stage)
 
 
 def _init_state() -> None:
@@ -214,7 +222,7 @@ def _discover_projects(projects_root: Path) -> list[str]:
     return names
 
 
-def _render_sidebar(app_root: Path, project_paths: list[str]) -> str:
+def _render_sidebar(backend_root: Path, project_paths: list[str]) -> str:
     with st.sidebar:
         pending_success = st.session_state.get("hr_pending_success_message", "")
         if pending_success:
@@ -262,8 +270,8 @@ def _render_sidebar(app_root: Path, project_paths: list[str]) -> str:
 
         selected_project = st.session_state.get("hr_selected_project", "")
         if selected_project:
-            project_dir = app_root / "projects" / selected_project
-            manifest = load_project_manifest(project_dir) or {}
+            project_dir = backend_root / "projects" / selected_project
+            manifest = backend_load_project_manifest(backend_root, project_dir) or {}
             metrics = _project_metrics(project_dir)
             stage_status = manifest.get("stage_status", {}) or {}
             st.markdown("### 状态")
@@ -284,11 +292,11 @@ def _render_sidebar(app_root: Path, project_paths: list[str]) -> str:
                 placeholder="如果你不想上传文件，可以直接把研究简报内容粘贴到这里。",
             )
             if st.button("根据研究简报创建项目", use_container_width=True):
-                _create_project_from_sidebar(app_root, uploaded)
+                _create_project_from_sidebar(backend_root, uploaded)
         return selected_project
 
 
-def _create_project_from_sidebar(app_root: Path, uploaded_file: object | None) -> None:
+def _create_project_from_sidebar(backend_root: Path, uploaded_file: object | None) -> None:
     brief_text = ""
     original_name = st.session_state.get("hr_new_brief_name", "research_brief.md").strip() or "research_brief.md"
     if uploaded_file is not None:
@@ -301,19 +309,19 @@ def _create_project_from_sidebar(app_root: Path, uploaded_file: object | None) -
         st.warning("请先上传研究简报文件，或者粘贴研究简报内容。")
         return
 
-    tmp_dir = app_root / ".streamlit_tmp"
+    tmp_dir = backend_root / ".streamlit_tmp"
     ensure_dir(tmp_dir)
     safe_name = re.sub(r"[^\w.\-]+", "_", original_name).strip("._") or "research_brief.md"
     tmp_path = tmp_dir / f"{int(time.time())}_{safe_name}"
     write_text(tmp_path, brief_text)
 
     try:
-        settings = load_settings(root=app_root)
-        client = OpenAICompatClient.from_runtime(app_root, settings)
-        brief = parse_research_brief(tmp_path)
-        search_plan = build_search_plan(brief, settings, client=client)
-        project_dir = bootstrap_project(
-            root=app_root,
+        settings = backend_load_settings(backend_root)
+        client = create_llm_client(backend_root, settings)
+        brief = backend_parse_research_brief(backend_root, tmp_path)
+        search_plan = backend_build_search_plan(backend_root, brief, settings, client=client)
+        project_dir = backend_bootstrap_project(
+            root=backend_root,
             brief=brief,
             search_plan=search_plan,
             settings=settings,
@@ -330,7 +338,7 @@ def _create_project_from_sidebar(app_root: Path, uploaded_file: object | None) -
     st.rerun()
 
 
-def _render_empty_state(app_root: Path) -> None:
+def _render_empty_state(ui_root: Path, backend_root: Path) -> None:
     st.markdown(
         """
 <div class="hr-hero">
@@ -341,7 +349,10 @@ def _render_empty_state(app_root: Path) -> None:
         """,
         unsafe_allow_html=True,
     )
-    st.code(f"streamlit run {app_root / 'streamlit_app.py'}", language="powershell")
+    start_hint = ui_root / "streamlit_app.py"
+    if backend_root != ui_root:
+        st.caption(f"当前后端目录：{backend_root}")
+    st.code(f"streamlit run {start_hint}", language="powershell")
 
 
 def _render_runtime_status(app_root: Path) -> None:
@@ -376,7 +387,7 @@ def _render_chat_workspace(app_root: Path, project_dir: Path, manifest: dict, me
     messages = st.session_state["hr_chat_messages"][project_dir.name]
     for message in messages:
         with st.chat_message(message["role"]):
-            st.markdown(message["content"])
+            _render_chat_message(message)
 
     tab_context, tab_artifacts, tab_actions, tab_logs = st.tabs(
         ["当前上下文", "阶段产物", "可执行动作", "日志"]
@@ -394,15 +405,15 @@ def _render_chat_workspace(app_root: Path, project_dir: Path, manifest: dict, me
     if not prompt:
         return
 
+    before_snapshot = _artifact_snapshot(project_dir)
     messages.append({"role": "user", "content": prompt})
-    with st.chat_message("user"):
-        st.markdown(prompt)
-
-    with st.chat_message("assistant"):
-        with st.spinner("正在整理本地材料..."):
-            reply = _answer_user_question(app_root, project_dir, manifest, metrics, current_stage, prompt)
-        st.markdown(reply)
-    messages.append({"role": "assistant", "content": reply})
+    with st.spinner("正在推进研究会话..."):
+        replies = process_streamlit_turn(app_root, project_dir, prompt)
+    for reply in replies:
+        if reply.strip():
+            messages.append({"role": "assistant", "content": reply})
+    _append_artifact_updates_to_chat(messages, project_dir, before_snapshot, prompt)
+    st.rerun()
 
 
 def _render_papers_page(project_dir: Path, manifest: dict, metrics: dict, current_stage: str) -> None:
@@ -491,8 +502,9 @@ def _render_papers_page(project_dir: Path, manifest: dict, metrics: dict, curren
 def _render_blueprint_page(project_dir: Path, manifest: dict, metrics: dict, current_stage: str) -> None:
     _render_project_shell(project_dir, manifest, metrics, current_stage, compact=True)
     _render_page_help("蓝图总览")
-    blueprint = code_blueprint_status(project_dir)
-    writing = writing_packet_status(project_dir)
+    backend_root = Path(st.session_state.get("hr_backend_root", project_dir.parents[1]))
+    blueprint = backend_code_blueprint_status(backend_root, project_dir)
+    writing = backend_writing_packet_status(backend_root, project_dir)
     columns = st.columns(3)
     columns[0].metric("蓝图就绪", "是" if blueprint.get("ready") else "否")
     columns[1].metric("写作包", "已生成" if writing.get("exists") else "缺失")
@@ -517,9 +529,10 @@ def _render_blueprint_page(project_dir: Path, manifest: dict, metrics: dict, cur
 def _render_project_admin_page(app_root: Path, project_dir: Path, manifest: dict, metrics: dict, current_stage: str) -> None:
     _render_project_shell(project_dir, manifest, metrics, current_stage, compact=True)
     _render_page_help("项目管理")
-    settings = load_settings(root=app_root)
+    settings = backend_load_settings(app_root)
     st.markdown("#### 基础设置")
     base_left, base_right = st.columns(2)
+    base_left.text_input("后端来源", value=backend_label(app_root), disabled=True)
     base_left.text_input("项目目录", value=str(project_dir), disabled=True)
     base_left.text_input("当前阶段", value=_stage_label(current_stage), disabled=True)
     base_right.text_input("项目名", value=str((manifest.get("brief", {}) or {}).get("project_name", project_dir.name)), disabled=True)
@@ -710,40 +723,25 @@ def _render_actions(app_root: Path, project_dir: Path) -> None:
             if action["recommended"]:
                 label = f"推荐：{label}"
             if cols[idx].button(label, use_container_width=True, key=f"action_{action['key']}"):
-                _run_progress_action(action["progress_label"], action["runner"], app_root)
-                st.rerun()
+                _run_chat_command_action(app_root, project_dir, action["command"])
             cols[idx].caption(action["hint"])
 
     st.caption(
-        "arXiv / Springer 检索下载和 MinerU 解析都通过项目内生成的 runtime 脚本衔接。需要手动触发时，请使用 `02_search/runtime/` 和 `03_papers/runtime/` 下的桥接脚本。"
+        "文献检索下载和 MinerU 解析都通过项目内生成的 runtime 脚本衔接。需要手动触发时，请使用 `02_search/runtime/` 和 `03_papers/runtime/` 下的桥接脚本。"
     )
 
 
-def _run_progress_action(
-    label: str,
-    runner: Callable[[Callable[[str], None], OpenAICompatClient], object],
-    app_root: Path,
-) -> None:
-    settings = load_settings(root=app_root)
-    client = OpenAICompatClient.from_runtime(app_root, settings)
-    with st.status(label, expanded=True) as status:
-        output = st.empty()
-        logs: list[str] = []
-
-        def progress(message: str) -> None:
-            logs.append(message)
-            output.code("\n".join(logs[-12:]), language="text")
-
-        try:
-            result = runner(progress, client)
-            if result is not None:
-                logs.append(f"结果={result}")
-                output.code("\n".join(logs[-12:]), language="text")
-            status.update(label=f"{label}：完成", state="complete")
-        except Exception as exc:
-            logs.append(f"错误={type(exc).__name__}: {exc}")
-            output.code("\n".join(logs[-12:]), language="text")
-            status.update(label=f"{label}：失败", state="error")
+def _run_chat_command_action(app_root: Path, project_dir: Path, command: str) -> None:
+    messages = st.session_state["hr_chat_messages"].setdefault(project_dir.name, [])
+    before_snapshot = _artifact_snapshot(project_dir)
+    messages.append({"role": "user", "content": command})
+    with st.spinner("正在执行研究命令..."):
+        replies = process_streamlit_turn(app_root, project_dir, command)
+    for reply in replies:
+        if reply.strip():
+            messages.append({"role": "assistant", "content": reply})
+    _append_artifact_updates_to_chat(messages, project_dir, before_snapshot, command)
+    st.rerun()
 
 
 def _render_logs(project_dir: Path) -> None:
@@ -768,18 +766,184 @@ def _render_markdown_file(path: Path, empty: str) -> None:
     st.markdown(path.read_text(encoding="utf-8", errors="ignore"))
 
 
+def _render_chat_message(message: dict[str, object]) -> None:
+    if message.get("kind") == "artifact_full":
+        _render_artifact_full_message(message)
+        return
+    st.markdown(str(message.get("content", "")))
+
+
+def _render_artifact_bundle_message(message: dict[str, object]) -> None:
+    st.markdown(str(message.get("content", "本轮有文档更新。")))
+    artifacts = list(message.get("artifacts", []) or [])
+    for index, artifact in enumerate(artifacts, start=1):
+        title = str(artifact.get("title", "") or artifact.get("path", f"artifact-{index}"))
+        relative = str(artifact.get("path", ""))
+        body = str(artifact.get("body", "") or "")
+        with st.expander(f"{index}. {title}", expanded=index == 1):
+            if relative:
+                st.caption(relative)
+            if body.strip():
+                st.markdown(body)
+            else:
+                st.caption("这个文件目前还是空的。")
+
+def _render_artifact_full_message(message: dict[str, object]) -> None:
+    st.markdown(str(message.get("content", "本轮已生成文档产物。")))
+    title = str(message.get("title", "文档产物"))
+    st.markdown(f"### {title}")
+    relative = str(message.get("path", ""))
+    if relative:
+        st.caption(relative)
+    body = str(message.get("body", "") or "")
+    if body.strip():
+        with st.container(height=560, border=True):
+            st.markdown(body)
+    else:
+        st.caption("这个文件目前还是空的。")
+
+
+def _artifact_snapshot(project_dir: Path) -> dict[str, int]:
+    snapshot: dict[str, int] = {}
+    for path in _iter_project_markdown_paths(project_dir):
+        snapshot[path.relative_to(project_dir).as_posix()] = path.stat().st_mtime_ns
+    return snapshot
+
+
+def _iter_project_markdown_paths(project_dir: Path):
+    for path in sorted(project_dir.rglob("*.md")):
+        relative = path.relative_to(project_dir).as_posix()
+        if path.name.startswith("_template"):
+            continue
+        if relative.startswith("03_papers/parsed_markdown/"):
+            continue
+        yield path
+
+
+def _append_artifact_updates_to_chat(
+    messages: list[dict[str, str]],
+    project_dir: Path,
+    before_snapshot: dict[str, int],
+    trigger_text: str,
+) -> None:
+    artifact_message = _artifact_message_from_snapshot(project_dir, before_snapshot, trigger_text)
+    if artifact_message:
+        messages.append(artifact_message)
+
+
+def _artifact_message_from_snapshot(
+    project_dir: Path,
+    before_snapshot: dict[str, int],
+    trigger_text: str,
+) -> dict[str, object] | None:
+    after_snapshot = _artifact_snapshot(project_dir)
+    changed = [
+        relative
+        for relative, mtime_ns in after_snapshot.items()
+        if before_snapshot.get(relative) != mtime_ns
+    ]
+    if not changed:
+        return None
+
+    primary_relative = _select_primary_artifact(changed, trigger_text)
+    if not primary_relative:
+        return None
+
+    path = project_dir / primary_relative
+    if not path.exists():
+        return None
+
+    body = path.read_text(encoding="utf-8", errors="ignore")
+
+    return {
+        "role": "assistant",
+        "kind": "artifact_full",
+        "content": "本轮生成了这个 Markdown 文件：",
+        "path": primary_relative,
+        "title": _artifact_title(path),
+        "body": body,
+    }
+
+    return {
+        "role": "assistant",
+        "kind": "artifact_full",
+        "content": f"本轮共更新 {len(artifacts)} 个 Markdown 文件。",
+        "artifacts": artifacts,
+    }
+
+def _select_primary_artifact(changed: list[str], trigger_text: str) -> str | None:
+    lowered = trigger_text.strip().lower()
+    command_map = [
+        (("/codegen",), "07_code/code_blueprint.md"),
+        (("/write",), "08_writing/writing_packet.md"),
+        (("/assess",), "05_synthesis/paper_grounded_assessment.md"),
+        (("/adopt",), "06_ideation/route_refinement.md"),
+        (("/summarize",), "04_reading/reading_digest.md"),
+    ]
+    for triggers, target in command_map:
+        if any(token in lowered for token in triggers) and target in changed:
+            return target
+
+    priority = [
+        "07_code/code_blueprint.md",
+        "08_writing/writing_packet.md",
+        "05_synthesis/paper_grounded_assessment.md",
+        "06_ideation/route_refinement.md",
+        "04_reading/reading_digest.md",
+    ]
+    for target in priority:
+        if target in changed:
+            return target
+
+    filtered = [
+        relative
+        for relative in changed
+        if not relative.startswith("09_session/")
+        and "/live_" not in relative
+        and "search_plan_seed.md" not in relative
+        and "search_queries.md" not in relative
+        and "external_tool_notes.md" not in relative
+    ]
+    if filtered:
+        return filtered[0]
+    return changed[0] if changed else None
+
+
+def _artifact_title(path: Path) -> str:
+    if path.parent.name == "cards":
+        text = path.read_text(encoding="utf-8", errors="ignore")
+        return _extract_note_card_title(text, path.stem)
+    text = path.read_text(encoding="utf-8", errors="ignore")
+    label_map = {
+        "reading_digest.md": "阅读摘要",
+        "paper_grounded_assessment.md": "证据判断",
+        "route_refinement.md": "路线细化",
+        "code_blueprint.md": "代码蓝图",
+        "writing_packet.md": "写作交接包",
+    }
+    return label_map.get(path.name, _first_heading(text, path.stem))
+
+
 def _project_metrics(project_dir: Path) -> dict[str, object]:
     return {
         "pdf_count": _count_files(project_dir / "03_papers" / "pdfs", {".pdf"}),
         "parsed_count": _count_files(project_dir / "03_papers" / "parsed_markdown", {".md", ".txt"}),
         "card_count": _count_files(project_dir / "04_reading" / "cards", {".md"}, skip_prefix="_template"),
-        "blueprint_ready": bool(code_blueprint_status(project_dir).get("ready")),
+        "blueprint_ready": bool(
+            backend_code_blueprint_status(
+                Path(st.session_state.get("hr_backend_root", project_dir.parents[1])),
+                project_dir,
+            ).get("ready")
+        ),
     }
 
 
 def _next_recommended_step(project_dir: Path, metrics: dict[str, object]) -> str:
     assessment_exists = (project_dir / "05_synthesis" / "paper_grounded_assessment.md").exists()
-    writing_status = writing_packet_status(project_dir)
+    writing_status = backend_writing_packet_status(
+        Path(st.session_state.get("hr_backend_root", project_dir.parents[1])),
+        project_dir,
+    )
 
     if int(metrics["parsed_count"]) > 0 and int(metrics["card_count"]) == 0:
         return "先重建阅读摘要，生成论文卡片和阅读摘要。"
@@ -793,64 +957,79 @@ def _next_recommended_step(project_dir: Path, metrics: dict[str, object]) -> str
 
 
 def _llm_runtime_status(app_root: Path) -> dict[str, str | bool]:
-    settings = load_settings(root=app_root)
-    client = OpenAICompatClient.from_runtime(app_root, settings)
+    settings = backend_load_settings(app_root)
+    client = create_llm_client(app_root, settings)
     if client.available:
         provider = re.sub(r"^https?://", "", client.base_url or settings.llm_base_url).rstrip("/")
         return {
             "available": True,
             "label": "在线",
             "description": "当前会优先调用在线模型生成回答；如果接口异常，才会回退到本地离线整理。",
-            "meta": f"模型：{client.model} | 接口：{provider}",
+            "meta": f"后端：{backend_label(app_root)} | 模型：{client.model} | 接口：{provider}",
         }
     return {
         "available": False,
         "label": "离线",
         "description": "当前只基于本地项目文件做整理回答。要启用在线回答，请在项目根目录配置 .env 中的 HR_LLM_API_KEY / HR_LLM_BASE_URL / HR_LLM_MODEL。",
-        "meta": "未检测到可用的在线模型配置",
+        "meta": f"后端：{backend_label(app_root)} | 未检测到可用的在线模型配置",
     }
 
 
 def _ordered_actions(project_dir: Path, metrics: dict[str, object]) -> list[dict[str, object]]:
     assessment_exists = (project_dir / "05_synthesis" / "paper_grounded_assessment.md").exists()
-    writing_status = writing_packet_status(project_dir)
+    writing_status = backend_writing_packet_status(
+        Path(st.session_state.get("hr_backend_root", project_dir.parents[1])),
+        project_dir,
+    )
 
     actions = [
         {
+            "key": "retrieve",
+            "label": "运行文献获取",
+            "command": "/run_retrieve",
+            "recommended": int(metrics["pdf_count"]) == 0 and int(metrics["parsed_count"]) == 0,
+            "hint": "按终端研究流程，触发当前后端配置的文献检索与下载桥接。",
+            "rank": 0 if int(metrics["pdf_count"]) == 0 and int(metrics["parsed_count"]) == 0 else 8,
+        },
+        {
+            "key": "mineru",
+            "label": "运行 PDF 解析",
+            "command": "/run_mineru",
+            "recommended": int(metrics["pdf_count"]) > 0 and int(metrics["parsed_count"]) == 0,
+            "hint": "把已下载的 PDF 解析成 markdown，继续后面的阅读流程。",
+            "rank": 1 if int(metrics["pdf_count"]) > 0 and int(metrics["parsed_count"]) == 0 else 9,
+        },
+        {
             "key": "summarize",
             "label": "重建阅读摘要",
-            "progress_label": "正在重建阅读摘要和论文卡片",
-            "runner": lambda progress, client: summarize_parsed_papers(project_dir, client=client, progress=progress),
+            "command": "/summarize",
             "recommended": int(metrics["parsed_count"]) > 0 and int(metrics["card_count"]) == 0,
             "hint": "从解析文本生成论文卡片和阅读摘要。",
-            "rank": 1 if int(metrics["parsed_count"]) > 0 and int(metrics["card_count"]) == 0 else 4,
+            "rank": 2 if int(metrics["parsed_count"]) > 0 and int(metrics["card_count"]) == 0 else 10,
         },
         {
             "key": "assessment",
             "label": "生成证据判断",
-            "progress_label": "正在生成基于论文的证据判断",
-            "runner": lambda progress, client: build_paper_grounded_assessment(project_dir, client=client, progress=progress),
+            "command": "/assess",
             "recommended": int(metrics["card_count"]) > 0 and not assessment_exists,
             "hint": "把论文卡片压缩成路线判断和证据结论。",
-            "rank": 2 if int(metrics["card_count"]) > 0 and not assessment_exists else 5,
+            "rank": 3 if int(metrics["card_count"]) > 0 and not assessment_exists else 11,
         },
         {
             "key": "blueprint",
             "label": "生成代码蓝图",
-            "progress_label": "正在生成代码蓝图",
-            "runner": lambda progress, client: build_code_blueprint(project_dir, client=client),
+            "command": "/codegen",
             "recommended": assessment_exists and not bool(metrics["blueprint_ready"]),
             "hint": "把研究路线转成可执行的最小实现方案。",
-            "rank": 3 if assessment_exists and not bool(metrics["blueprint_ready"]) else 6,
+            "rank": 4 if assessment_exists and not bool(metrics["blueprint_ready"]) else 12,
         },
         {
             "key": "writing",
             "label": "生成写作交接包",
-            "progress_label": "正在生成写作交接包",
-            "runner": lambda progress, client: build_writing_packet(project_dir),
+            "command": "/write",
             "recommended": bool(metrics["blueprint_ready"]) and (not writing_status.get("exists") or writing_status.get("stale")),
             "hint": "冻结当前材料，交给后续写作流程使用。",
-            "rank": 4 if bool(metrics["blueprint_ready"]) and (not writing_status.get("exists") or writing_status.get("stale")) else 7,
+            "rank": 5 if bool(metrics["blueprint_ready"]) and (not writing_status.get("exists") or writing_status.get("stale")) else 13,
         },
     ]
     return sorted(actions, key=lambda item: (item["rank"], item["label"]))
@@ -917,9 +1096,14 @@ def _project_summary_line(brief: dict) -> str:
     return " | ".join(pieces) if pieces else "这个项目已经有一套落在文件系统里的研究轨迹，可以直接开始查看和推进。"
 
 
-def _ensure_project_chat_seed(project_dir: Path, manifest: dict, metrics: dict, current_stage: str) -> None:
+def _ensure_project_chat_seed(app_root: Path, project_dir: Path, manifest: dict, metrics: dict, current_stage: str) -> None:
     store = st.session_state["hr_chat_messages"]
     if project_dir.name in store:
+        return
+    ensure_streamlit_session(app_root, project_dir)
+    history = _load_session_messages(project_dir)
+    if history:
+        store[project_dir.name] = history
         return
     brief = manifest.get("brief", {}) or {}
     intro = "\n".join(
@@ -935,6 +1119,94 @@ def _ensure_project_chat_seed(project_dir: Path, manifest: dict, metrics: dict, 
     store[project_dir.name] = [{"role": "assistant", "content": intro}]
 
 
+def _load_session_messages(project_dir: Path, limit: int = 40) -> list[dict[str, object]]:
+    path = project_dir / "09_session" / "session_log.md"
+    if not path.exists():
+        return []
+
+    text = path.read_text(encoding="utf-8", errors="ignore")
+    pattern = re.compile(r"(?m)^## (Agent|User|System) \| .+$")
+    matches = list(pattern.finditer(text))
+    if not matches:
+        return []
+
+    messages: list[dict[str, object]] = []
+    for index, match in enumerate(matches):
+        speaker = match.group(0).split(" | ", 1)[0].replace("## ", "").strip()
+        start = match.end()
+        end = matches[index + 1].start() if index + 1 < len(matches) else len(text)
+        body = text[start:end].strip()
+        if not body:
+            continue
+        role = "user" if speaker == "User" else "assistant"
+        if speaker == "System":
+            artifact_message = _artifact_message_from_session_system(project_dir, body)
+            if artifact_message:
+                messages.append(artifact_message)
+                continue
+            body = f"**系统**\n\n{body}"
+        messages.append({"role": role, "content": body})
+    return _dedupe_loaded_artifact_messages(messages)[-limit:]
+
+
+def _artifact_message_from_session_system(project_dir: Path, body: str) -> dict[str, object] | None:
+    relative = _artifact_relative_from_text(project_dir, body)
+    if not relative:
+        return None
+
+    path = project_dir / relative
+    if not path.exists() or not path.is_file():
+        return None
+
+    return {
+        "role": "assistant",
+        "kind": "artifact_full",
+        "content": "已从会话日志恢复这个 Markdown 产物：",
+        "path": relative,
+        "title": _artifact_title(path),
+        "body": path.read_text(encoding="utf-8", errors="ignore"),
+    }
+
+
+def _artifact_relative_from_text(project_dir: Path, text: str) -> str | None:
+    known_paths = [
+        "04_reading/reading_digest.md",
+        "05_synthesis/paper_grounded_assessment.md",
+        "06_ideation/route_refinement.md",
+        "07_code/code_blueprint.md",
+        "08_writing/writing_packet.md",
+    ]
+    normalized = str(text or "").replace("\\", "/")
+    for relative in known_paths:
+        if relative in normalized and (project_dir / relative).exists():
+            return relative
+
+    project_name = project_dir.name.replace("\\", "/")
+    match = re.search(rf"{re.escape(project_name)}/([^|\n\r]+?\.md)\b", normalized)
+    if not match:
+        return None
+
+    candidate = match.group(1).strip().lstrip("/")
+    if candidate.startswith("03_papers/parsed_markdown/"):
+        return None
+    if (project_dir / candidate).exists():
+        return candidate
+    return None
+
+
+def _dedupe_loaded_artifact_messages(messages: list[dict[str, object]]) -> list[dict[str, object]]:
+    seen_paths: set[str] = set()
+    kept_reversed: list[dict[str, object]] = []
+    for message in reversed(messages):
+        if message.get("kind") == "artifact_full":
+            path = str(message.get("path", ""))
+            if path in seen_paths:
+                continue
+            seen_paths.add(path)
+        kept_reversed.append(message)
+    return list(reversed(kept_reversed))
+
+
 def _answer_user_question(
     app_root: Path,
     project_dir: Path,
@@ -943,8 +1215,8 @@ def _answer_user_question(
     current_stage: str,
     question: str,
 ) -> str:
-    settings = load_settings(root=app_root)
-    client = OpenAICompatClient.from_runtime(app_root, settings)
+    settings = backend_load_settings(app_root)
+    client = create_llm_client(app_root, settings)
     evidence = _context_documents(project_dir, current_stage)
     snippets = _rank_evidence(question, evidence)
 

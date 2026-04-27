@@ -33,10 +33,10 @@ class Config:
     HEADLESS: bool = False
 
     TEMP_PROFILE_PARENT: Path = Path("./tmp_profiles").resolve()
-    BASE_DIR: Path = Path(r"D:\Smart Manufacturing Competition\Tang\HR_research\projects\rl_in_roboarm_research\03_papers").resolve()
-    PDF_DIR: Path = Path(r"D:\Smart Manufacturing Competition\Tang\HR_research\projects\rl_in_roboarm_research\03_papers\pdfs").resolve()
-    META_CSV: Path = Path(r"D:\Smart Manufacturing Competition\Tang\HR_research\projects\rl_in_roboarm_research\03_papers\metadata\ieee_metadata.csv").resolve()
-    PARAMS_JSON: Path = Path(r"D:\Smart Manufacturing Competition\Tang\HR_research\projects\rl_in_roboarm_research\03_papers\metadata\ieee_query_params.json").resolve()
+    BASE_DIR: Path = Path(r"C:\Code\Smart-Manufacturing-Competition\Tang\HR_research\projects\rl_in_roboarm_research\03_papers").resolve()
+    PDF_DIR: Path = Path(r"C:\Code\Smart-Manufacturing-Competition\Tang\HR_research\projects\rl_in_roboarm_research\03_papers\pdfs").resolve()
+    META_CSV: Path = Path(r"C:\Code\Smart-Manufacturing-Competition\Tang\HR_research\projects\rl_in_roboarm_research\03_papers\metadata\ieee_metadata.csv").resolve()
+    PARAMS_JSON: Path = Path(r"C:\Code\Smart-Manufacturing-Competition\Tang\HR_research\projects\rl_in_roboarm_research\03_papers\metadata\ieee_query_params.json").resolve()
 
     DOWNLOAD_PDFS: bool = True
     IEEE_HOME_URL: str = "https://ieeexplore.ieee.org/"

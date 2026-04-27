@@ -42,7 +42,7 @@
     "writing_goal": "Form a paper-ready research package after literature review and code planning.",
     "notes": ""
   },
-  "project_dir": "D:\\Smart Manufacturing Competition\\Tang\\HR_research\\projects\\rl_in_roboarm_research",
+  "project_dir": "C:\\Code\\Smart-Manufacturing-Competition\\Tang\\HR_research\\projects\\rl_in_roboarm_research",
   "project_slug": "rl_in_roboarm_research",
   "search_plan": {
     "topic_terms": [
@@ -96,7 +96,7 @@
   },
   "stage_status": {
     "01_scoping": "in_progress",
-    "02_search": "completed",
+    "02_search": "failed",
     "03_papers": "completed",
     "04_reading": "completed",
     "05_synthesis": "completed",

@@ -427,8 +427,13 @@ def _normalize_match_key(text: str) -> str:
     return lowered
 
 
+def _note_source_file_value(text: str) -> str:
+    match = re.search(r"(?im)^-\s*(?:\*\*)?source_file(?:\*\*)?\s*:\s*(.+)$", _strip_wrapping_fence(text))
+    return match.group(1).strip() if match else ""
+
+
 def _note_title_value(text: str) -> str:
-    match = re.search(r"(?im)^- title:\s*(.+)$", _strip_wrapping_fence(text))
+    match = re.search(r"(?im)^-\s*(?:\*\*)?title(?:\*\*)?\s*:\s*(.+)$", _strip_wrapping_fence(text))
     return match.group(1).strip() if match else ""
 
 
@@ -524,7 +529,9 @@ def _repair_note_structure(
         f"Quantitative evidence hints:\n{hints_block}\n\n"
         f"Draft note to normalize:\n{stripped}"
     )
-    repaired = _strip_wrapping_fence(client.chat(system, user, temperature=0.1, max_tokens=1400))
+    repaired = _strip_wrapping_fence(
+        client.chat(system, user, temperature=0.1, max_tokens=1400, timeout_s=max(client.timeout_s, 180))
+    )
     return repaired if not _note_needs_refinement(repaired, expected_title, quantitative_hints) else stripped
 
 
@@ -578,15 +585,26 @@ def _summarize_chunks_to_note(
                 chunk_summary = _fallback_chunk_summary(chunk_sections, chunk_text)
         chunk_summaries.append(chunk_summary)
 
+    merge_inputs = chunk_summaries
+    if len(chunk_summaries) > 6:
+        merge_inputs = _compress_chunk_summaries_for_merge(
+            client,
+            source_label,
+            chunk_summaries,
+            progress=progress,
+            progress_prefix=progress_prefix,
+            title=title,
+        )
+
     if progress:
         label = title or source_label
-        progress(f"{progress_prefix}merging {len(chunk_summaries)} chunk summaries: {label}")
+        progress(f"{progress_prefix}merging {len(merge_inputs)} chunk summaries: {label}")
 
     note = _llm_note_from_chunk_summaries(
         client,
         source_label,
         section_names,
-        chunk_summaries,
+        merge_inputs,
         project_context,
         expected_title,
         quantitative_hints,
@@ -693,6 +711,98 @@ def _llm_chunk_summary(
     return _strip_wrapping_fence(client.chat(system, user, temperature=0.2, max_tokens=900))
 
 
+def _fallback_chunk_batch_summary(batch_summaries: list[str]) -> str:
+    parts: list[str] = []
+    for idx, summary in enumerate(batch_summaries, 1):
+        compact = summary.strip()
+        if len(compact) > 1000:
+            compact = compact[:1000].rstrip() + "..."
+        parts.append(f"### Subsummary {idx}\n{compact}")
+    return (
+        "## Chunk Coverage\n"
+        f"- merged_batch_size: {len(batch_summaries)}\n"
+        "- merge_mode: fallback_compaction\n\n"
+        + "\n\n".join(parts)
+    ).strip()
+
+
+def _llm_chunk_batch_summary(
+    client: OpenAICompatClient,
+    source_label: str,
+    batch_summaries: list[str],
+    batch_index: int,
+    total_batches: int,
+    merge_round: int,
+) -> str:
+    system = (
+        "You are compressing a small batch of chunk summaries from one research paper into a tighter evidence digest "
+        "for a later final note-card merge. Return plain markdown only, with no code fences. "
+        "Use sections exactly: Chunk Coverage, Problem Evidence, Method Evidence, Experimental Evidence, "
+        "Quantitative Results, Limitations / Caveats. "
+        "Do not invent details. Preserve concrete datasets, baselines, operating conditions, and reported numbers."
+    )
+    user = (
+        f"Source file: {source_label}\n"
+        f"Merge round: {merge_round}\n"
+        f"Batch: {batch_index}/{total_batches}\n\n"
+        "Chunk summaries to compress:\n\n"
+        + "\n\n---\n\n".join(batch_summaries)
+    )
+    return _strip_wrapping_fence(
+        client.chat(system, user, temperature=0.15, max_tokens=1100, timeout_s=max(client.timeout_s, 180))
+    )
+
+
+def _compress_chunk_summaries_for_merge(
+    client: OpenAICompatClient,
+    source_label: str,
+    chunk_summaries: list[str],
+    progress: Callable[[str], None] | None = None,
+    progress_prefix: str = "",
+    title: str = "",
+) -> list[str]:
+    current = list(chunk_summaries)
+    merge_round = 1
+    label = title or source_label
+    while len(current) > 4:
+        grouped = [current[idx : idx + 4] for idx in range(0, len(current), 4)]
+        if progress:
+            progress(
+                f"{progress_prefix}compressing merge round {merge_round}: "
+                f"{len(current)} summaries -> {len(grouped)} grouped summaries: {label}"
+            )
+        reduced: list[str] = []
+        for group_idx, group in enumerate(grouped, 1):
+            start_item = (group_idx - 1) * 4 + 1
+            end_item = start_item + len(group) - 1
+            try:
+                if progress:
+                    progress(
+                        f"{progress_prefix}merge round {merge_round} group {group_idx}/{len(grouped)} "
+                        f"covering summaries {start_item}-{end_item}"
+                    )
+                reduced.append(
+                    _llm_chunk_batch_summary(
+                        client,
+                        source_label,
+                        group,
+                        batch_index=group_idx,
+                        total_batches=len(grouped),
+                        merge_round=merge_round,
+                    )
+                )
+            except Exception as exc:
+                if progress:
+                    progress(
+                        f"{progress_prefix}merge round {merge_round} group {group_idx}/{len(grouped)} "
+                        f"failed ({type(exc).__name__}), using compact fallback"
+                    )
+                reduced.append(_fallback_chunk_batch_summary(group))
+        current = reduced
+        merge_round += 1
+    return current
+
+
 def _llm_note_from_chunk_summaries(
     client: OpenAICompatClient,
     source_label: str,
@@ -725,12 +835,14 @@ def _llm_note_from_chunk_summaries(
         "Chunk summaries:\n\n"
         + "\n\n---\n\n".join(chunk_summaries)
     )
-    draft = _strip_wrapping_fence(client.chat(system, user, temperature=0.2, max_tokens=1500))
+    draft = _strip_wrapping_fence(
+        client.chat(system, user, temperature=0.2, max_tokens=1500, timeout_s=max(client.timeout_s, 180))
+    )
     return _repair_note_structure(client, draft, source_label, project_context, expected_title, quantitative_hints)
 
 
 def _note_card_title(text: str, fallback: str) -> str:
-    citation_match = re.search(r"^- title:\s*(.+)$", text, flags=re.MULTILINE)
+    citation_match = re.search(r"^-\s*(?:\*\*)?title(?:\*\*)?\s*:\s*(.+)$", text, flags=re.MULTILINE)
     if citation_match:
         return citation_match.group(1).strip()
     heading_match = re.search(r"^#\s+Note Card:\s*(.+)$", text, flags=re.MULTILINE)
@@ -786,27 +898,23 @@ def summarize_parsed_papers(
     digest_path = project_dir / "04_reading" / "reading_digest.md"
 
     ensure_dir(cards_dir)
-    stale_cards = [
-        path
-        for path in cards_dir.glob("*.md")
-        if path.is_file() and not path.name.startswith("_template")
-    ]
-    for path in stale_cards:
-        path.unlink(missing_ok=True)
-    if progress and stale_cards:
-        progress(f"[Reading] cleared {len(stale_cards)} stale note cards before rebuilding")
-
     files, raw_count = _select_primary_parsed_files(parsed_dir)
     digest_lines = ["# Reading Digest", ""]
     project_context = _project_reading_context(project_dir)
-    used_note_names: set[str] = set()
+    used_note_names = {
+        path.name.lower()
+        for path in cards_dir.glob("*.md")
+        if path.is_file() and not path.name.startswith("_template")
+    }
+    existing_cards_by_source = _existing_note_cards_by_source(project_dir)
 
     if progress:
         progress(
             f"[Reading] detected {raw_count} parsed files under {parsed_dir}, selected {len(files)} primary files for reading"
         )
 
-    count = 0
+    covered_count = 0
+    generated_count = 0
     for idx, path in enumerate(files, 1):
         if progress:
             progress(f"[Reading] {idx}/{len(files)} loading parsed text: {path.name}")
@@ -820,6 +928,25 @@ def summarize_parsed_papers(
         expected_title = _expected_paper_title(text, path.stem)
         source_label = _paper_source_label(parsed_dir, path)
         paper_key = _paper_group_key(parsed_dir, path).as_posix().replace("/", "_")
+        existing_note_path = existing_cards_by_source.get(source_label)
+        if existing_note_path is not None:
+            existing_note = _read_text(existing_note_path)
+            if existing_note.strip() and _note_has_required_sections(existing_note):
+                if progress:
+                    progress(
+                        f"[Reading] {idx}/{len(files)} already covered by existing note card: {existing_note_path.name}"
+                    )
+                digest_lines.append(f"## {title}")
+                digest_lines.append("")
+                digest_lines.append(f"- source: {source_label}")
+                digest_lines.append(f"- note_card: {existing_note_path.name}")
+                digest_lines.append("- summary_excerpt:")
+                for line in existing_note.strip().splitlines()[:14]:
+                    digest_lines.append(f"  {line}")
+                digest_lines.append("")
+                covered_count += 1
+                continue
+
         body_text, section_names, read_mode, read_chunks = _paper_reading_packet(text)
         quantitative_hints = _extract_quantitative_hints(text)
         if progress:
@@ -911,6 +1038,7 @@ def summarize_parsed_papers(
         note_filename = _note_card_filename(idx, expected_title, paper_key, used_note_names)
         note_path = cards_dir / note_filename
         write_text(note_path, note.strip() + "\n")
+        existing_cards_by_source[source_label] = note_path
         if progress:
             progress(f"[Reading] {idx}/{len(files)} saved note card: {note_path.name}")
         digest_lines.append(f"## {title}")
@@ -921,12 +1049,15 @@ def summarize_parsed_papers(
         for line in note.strip().splitlines()[:14]:
             digest_lines.append(f"  {line}")
         digest_lines.append("")
-        count += 1
+        covered_count += 1
+        generated_count += 1
 
     write_text(digest_path, "\n".join(digest_lines).strip() + "\n")
     if progress:
-        progress(f"[Reading] digest written: {digest_path}")
-    return count, digest_path
+        progress(
+            f"[Reading] digest written: {digest_path} | covered={covered_count}/{len(files)} | generated_new={generated_count}"
+        )
+    return covered_count, digest_path
 
 
 def _heading_section(text: str, heading: str) -> str:
@@ -953,8 +1084,48 @@ def _note_card_paths(project_dir: Path) -> list[Path]:
 
 
 def _citation_field(text: str, field: str) -> str:
-    match = re.search(rf"(?im)^-\s*{re.escape(field)}\s*:\s*(.+)$", text)
+    match = re.search(rf"(?im)^-\s*(?:\*\*)?{re.escape(field)}(?:\*\*)?\s*:\s*(.+)$", text)
     return match.group(1).strip() if match else ""
+
+
+def _primary_parsed_source_labels(project_dir: Path) -> list[str]:
+    parsed_dir = project_dir / "03_papers" / "parsed_markdown"
+    files, _ = _select_primary_parsed_files(parsed_dir)
+    return [_paper_source_label(parsed_dir, path) for path in files]
+
+
+def _existing_note_cards_by_source(project_dir: Path) -> dict[str, Path]:
+    valid_sources = set(_primary_parsed_source_labels(project_dir))
+    cards_by_source: dict[str, tuple[tuple[int, int, str], Path]] = {}
+    for path in _note_card_paths(project_dir):
+        text = _read_text(path)
+        source_file = _note_source_file_value(text)
+        if not source_file:
+            continue
+        if valid_sources and source_file not in valid_sources:
+            continue
+        quality = 1 if _note_has_required_sections(text) else 0
+        cleanliness = 0 if _note_has_unwanted_assessment_sections(text) else 1
+        score = (quality, cleanliness, path.name.lower())
+        current = cards_by_source.get(source_file)
+        if current is None or score > current[0]:
+            cards_by_source[source_file] = (score, path)
+    return {source_file: item[1] for source_file, item in cards_by_source.items()}
+
+
+def parsed_paper_reading_progress(project_dir: Path) -> dict[str, int | bool | list[str]]:
+    primary_sources = _primary_parsed_source_labels(project_dir)
+    existing_sources = _existing_note_cards_by_source(project_dir)
+    completed_sources = [source for source in primary_sources if source in existing_sources]
+    pending_sources = [source for source in primary_sources if source not in existing_sources]
+    return {
+        "primary_parsed_count": len(primary_sources),
+        "completed_primary_count": len(completed_sources),
+        "pending_primary_count": len(pending_sources),
+        "completed_source_files": completed_sources,
+        "pending_source_files": pending_sources,
+        "reading_complete": bool(primary_sources) and not pending_sources,
+    }
 
 
 def _note_card_label(index: int) -> str:
@@ -967,7 +1138,7 @@ def _note_card_entries(
     limit_chars_per_card: int = 1800,
     start_index: int = 0,
 ) -> list[dict[str, str]]:
-    cards = _note_card_paths(project_dir)
+    cards = sorted(_existing_note_cards_by_source(project_dir).values())
     sliced = cards[start_index:]
     if limit_cards is not None and limit_cards >= 0:
         sliced = sliced[:limit_cards]
