@@ -1,5 +1,0 @@
-## Data / Experimental Setup
-- Dataset 1: Gear test rig with four fault types (Missing Teeth, Chipped Teeth, Root Crack, Surface Abrasion) under four rotation frequencies (9.87 Hz, 19.84 Hz, 29.8 Hz, 39.8 Hz) corresponding to conditions C0-C3.
-- Dataset 2: Bearing fault data with three defect sizes (0.007, 0.014, 0.021 inches) under four motor loads.
-- Baselines: KNN, TCA (domain adaptive), CNN (deep learning), DAN (deep transfer learning).
-- Most important reported quantitative results: KNN accuracy was 79.44% in one case; TAISL achieved the highest classification accuracy across all experiments, outperforming other methods in both accuracy and computational efficiency.

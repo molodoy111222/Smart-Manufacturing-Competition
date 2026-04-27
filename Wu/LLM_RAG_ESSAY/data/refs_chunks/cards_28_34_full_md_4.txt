@@ -1,7 +1,0 @@
-## Data / Experimental Setup
-- **Datasets**: Two public rolling bearing datasets: Jiangnan University (JNU) and Politecnico di Torino (PoliTO). Conditions vary by rotational speed (RPM).
-- **Setup**: For JNU: 600, 800, 1000 RPM; fault patterns NC, IF, OF, RF. For PoliTO: 6000, 12000, 18000 RPM; fault patterns NC, IF, RF. Six transfer tasks defined per dataset. Vibration signals segmented (200 segments per fault, 2500 points each). Sampling frequency 50 kHz for JNU.
-- **Key Quantitative Results**:
-    - On JNU, EMSE features improved average non-transferred diagnosis accuracy by 18.56% over original MSE features.
-    - On JNU, BARTL achieved an average accuracy of **98.73%**, outperforming TCA (86.58%), JDA (92.21%), TJM (75.85%), GFK (89.25%), CORAL (89.98%), MEDA (94.25%), and ARTL (95.06%).
-    - On PoliTO, BARTL achieved an average accuracy of **98.44%**, outperforming ARTL (96.11%) and others.

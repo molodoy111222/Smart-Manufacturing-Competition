@@ -1,4 +1,0 @@
-## Key Contributions
-1. Proposes a weighted domain adaptation method to handle open set scenarios where the target domain contains fault categories unknown to the source domain.
-2. Introduces a weighting module to promote forward migration of shared-class samples and separation of non-shared samples in the feature space.
-3. Demonstrates improved diagnostic accuracy and anti-noise performance compared to baseline methods like DANN and OSBP on rotating machinery datasets.

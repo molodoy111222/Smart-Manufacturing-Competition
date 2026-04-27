@@ -1,4 +1,0 @@
-## Useful Ideas For Our Project
-- **Mechanism Simulation for Data Augmentation**: Highly relevant. Generating fault data via domain-specific simulation models is a credible strategy for power/industrial systems where real fault data is scarce.
-- **Few-Shot Learning Pipeline with an Intermediate Domain**: Partially relevant. The three-phase approach (general data -> simulated domain data -> target data) is a structured way to inject domain knowledge, adaptable to other mechanical systems.
-- **ResNet with Triplet Loss for Time-Series**: Weakly relevant. While the architecture is effective, its direct applicability depends on the specific sensor data structure (single vs. multi-channel) in our target systems.

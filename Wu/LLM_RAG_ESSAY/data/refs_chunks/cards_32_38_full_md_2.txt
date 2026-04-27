@@ -1,7 +1,0 @@
-## Data / Experimental Setup
-- Datasets: CWRU bearing dataset, PU bearing dataset, and an Amplifier Board Circuit System (ABCS) dataset.
-- Preprocessing: Data transformed via FFT.
-- Tasks: 12 cross-domain tasks per mechanical dataset. 4 tasks for the electronic system.
-- Optimization: Hyperparameters tuned via Optuna.
-- Baselines: Compared against WDCNN, DAN, DCTLN, DATN, PSADAN.
-- EBATN achieved an average accuracy of 100% on the CWRU dataset and 95.93% on the PU dataset. EBATN converged in ~75 epochs with the energy discriminator vs. ~350 epochs with a probability-based discriminator.

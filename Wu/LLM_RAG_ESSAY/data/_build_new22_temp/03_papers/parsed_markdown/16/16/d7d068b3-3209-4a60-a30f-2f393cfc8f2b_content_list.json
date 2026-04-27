@@ -1,0 +1,3463 @@
+[
+    {
+        "type": "text",
+        "text": "Virtual Generation Alliance Automatic Generation Control Based on Deep Reinforcement Learning ",
+        "text_level": 1,
+        "bbox": [
+            62,
+            139,
+            805,
+            202
+        ],
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "JIAWEN LI AND TAO YU ",
+        "bbox": [
+            62,
+            222,
+            263,
+            240
+        ],
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "College of Electric Power, South China University of Technology, Guangzhou 510640, China ",
+        "bbox": [
+            65,
+            241,
+            489,
+            250
+        ],
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "Corresponding author: Tao Yu (taoyul@scut.edu.cn) ",
+        "bbox": [
+            64,
+            254,
+            342,
+            265
+        ],
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "This work was supported in part by the National Natural Science Foundation of China under Grant 51777078. ",
+        "bbox": [
+            64,
+            273,
+            649,
+            285
+        ],
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "ABSTRACT This article proposes a distributed hierarchical automatic generation control (AGC) framework with multiple regulation units in the performance-based frequency regulation market, named virtual generation alliance automatic generation control (VGA-AGC), aiming to achieve the coordination of control algorithm and AGC dispatch algorithm and adapt to the development trend of AGC from centralized framework to centralized-decentralized framework. The framework also involves a multi agent distributed multiple improved deep deterministic policy gradient (MADMI-TD3) algorithm that is characterized by excellent global search capability and optimizing speed. The algorithm can help create an optimal AGC strategy in a randomization environment so as to obtain an optimal cooperative control of AGC. According to a simulation verification on the LFC model for an interconnected power grid of a province, the algorithm is superior to the current algorithms and conventional engineering methods in terms of control performance and economic benefits. In other words, the algorithm can improve control performance and reduce the regulation mileage payment. ",
+        "bbox": [
+            67,
+            306,
+            817,
+            489
+        ],
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "INDEX TERMS Performance-based frequency regulation market, virtual generation alliance automatic generation control (VGA-AGC), multi agent distributed multiple improved deep deterministic policy gradient, regulation mileage payment, centralized-decentralized autonomy. ",
+        "bbox": [
+            67,
+            512,
+            815,
+            557
+        ],
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "I. INTRODUCTION ",
+        "text_level": 1,
+        "bbox": [
+            62,
+            586,
+            196,
+            599
+        ],
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "The ever-increasing innovation of renewable energy makes the power grid more dispersed, diverse, and random [1]–[3]. A traditional AGC strategy has difficulty dealing with the strong random disturbance. In the strategy, the total AGC generation power command of system is generated and dispatched to units through the proportion integration (PI) controller and the proportional dispatch method [4]. ",
+        "bbox": [
+            62,
+            602,
+            480,
+            708
+        ],
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "Especially when there is a sudden power disturbance in a complicated power grid system, in which the large-scale wind turbine has a poor disturbance tolerance, the traditional AGC strategy may result in chain reactions, which can cause a larger power disturbance and affect the safety as well as stability of the system frequency. For example, during the $^ { 6 6 } 8 { \\cdot } 9 ^ { 9 }$ blackout in the UK [5] and $\" 9 . 2 8 \"$ blackout in Australia [6], the major power failure accidents were all caused by the off grid of wind turbine, which resulted in serious reduction of frequency. The AGC could not timely be responded and the frequency regulation capacity was short during the accident. Thus, it is very important to improve the response speed and control performance of AGC in a complicated power grid system with large-scale wind turbine. ",
+        "bbox": [
+            60,
+            709,
+            480,
+            891
+        ],
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "",
+        "bbox": [
+            513,
+            586,
+            934,
+            616
+        ],
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "The algorithms can generally be divided into two categories. The first category is the control algorithm such as the conventional PID algorithm [7], [8], sliding mode control (SMC) [9], active disturbance rejection control (ADRC) [10], fractional Order PID (FOPID) [11], fuzzy control [8], and reinforcement learning series such as $\\mathrm { Q }$ learning algorithm [12], [13], Q learning algorithm [14], $\\mathtt { R } ( \\lambda )$ learning algorithm [15], (Deep Q-Network) DQN [16], and (Double Deep Q-Network)DDQN [17]. Generally speaking, these algorithms take the entire power grid as a single area for calculation of generation command, which is then proportionally distributed to AGC regulation units. The other category of algorithms refers to generation power command dispatch algorithm such as classical genetic algorithm (GA), quadratic programming, gray wolf optimizer (GWO) [18]–[20], proportional algorithm, particle swarm optimization (PSO) [21], moth-flame optimization (MFO) [22], whale optimization algorithm (WOA) [23], ant lion optimizer (ALO) [24], dragonfly algorithm (DA) [25], group search optimizer (GSO) [26], chicken swarm optimization (CSO) [27], sine cosine algorithm, SCA) [28], and etc [28], [29]. The classical ",
+        "bbox": [
+            515,
+            617,
+            934,
+            936
+        ],
+        "page_idx": 0
+    },
+    {
+        "type": "discarded",
+        "text": "",
+        "bbox": [
+            157,
+            953,
+            932,
+            964
+        ],
+        "page_idx": 0
+    },
+    {
+        "type": "discarded",
+        "text": "IEEE Access'Multidisciplinary ： Rapid Review ： Open AccessJournal SPECIAL SECTION ON KEY ENABLING TECHNOLOGIES FOR PROSUMER ENERGY MANAGEMENT",
+        "bbox": [
+            59,
+            19,
+            937,
+            56
+        ],
+        "page_idx": 0
+    },
+    {
+        "type": "discarded",
+        "text": "182204 ",
+        "bbox": [
+            62,
+            959,
+            104,
+            968
+        ],
+        "page_idx": 0
+    },
+    {
+        "type": "discarded",
+        "text": "Digital Object Identifier 10.1109/ACCESS.2020.3029189 ",
+        "bbox": [
+            62,
+            97,
+            305,
+            107
+        ],
+        "page_idx": 0
+    },
+    {
+        "type": "discarded",
+        "text": "Received September 30, 2020, accepted October 4, 2020, date of publication October 6, 2020, date of current version October 15, 2020. ",
+        "bbox": [
+            60,
+            79,
+            807,
+            90
+        ],
+        "page_idx": 0
+    },
+    {
+        "type": "discarded",
+        "text": "The associate editor coordinating the review of this manuscript and approving it for publication was Bin Zhou. ",
+        "bbox": [
+            60,
+            913,
+            480,
+            936
+        ],
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "PID control algorithm is generally adopted as the control algorithm and the dispatch algorithm is generally used to dispatch the total power regulation command of ACG to each AGC unit, aiming to minimize the regulation payment. The separation of the two types of algorithms has certain advantages. For example, the control algorithm and dispatch algorithm can separately be designed. The two types of algorithms also have a problem in terms of cooperation. The control algorithm aims to minimize the control deviation of frequency while dispatch algorithm the regulation payment. The combination of two types can reduce the frequency deviation and the regulation payment, thus improving the control performance as well as lowering the regulation payment of the AGC. The methods, mentioned above, are all based on the centralized control framework. It is necessary to collect real time operation data from all units, which means a large amount of information for transmission. When the sizes of units increase, the convergence time of the above methods can greatly be improved, however, it may become difficult to meet the real-time control requirements of AGC [28]. ",
+        "bbox": [
+            62,
+            81,
+            480,
+            386
+        ],
+        "page_idx": 1
+    },
+    {
+        "type": "text",
+        "text": "The performance-based frequency regulation market (hereinafter referred to as ‘‘frequency regulation market’’) [30] is proposed in Order No. 755, issued by the Federal Energy Regulatory Commission (FERC) in 2011, aiming to encourage more fast- response regulation units, such as wind turbine unit, photovoltaic generation unit, and flexible loads, to participate in the secondary frequency regulation. Due to the new frequency regulation market mechanism, AGC regulation payment is changed from the original simple fixed payment per unit of regulation output to the dynamic compensation payment influenced by the comprehensive frequency regulation performance index, frequency regulation mileage, and frequency regulation mileage quotation. The original combination of control algorithm and dispatch algorithm (hereinafter referred to as the conventional combined algorithm) of AGC scheduling framework cannot be suitable to the new frequency regulation market mechanism, and the problem concerning coordination of control algorithm and dispatch algorithm has become more serious. ",
+        "bbox": [
+            62,
+            387,
+            480,
+            676
+        ],
+        "page_idx": 1
+    },
+    {
+        "type": "text",
+        "text": "This article aims to design a virtual generation alliance automatic generation control (VGA-AGC) framework with various units including distributed energy units and flexible load units in order to solve the problem concerning coordination of control algorithm and dispatch algorithm in performance-based frequency regulation, make AGC to control more frequency regulation units, and adapt to the development trend of AGC from centralized framework to centralized-decentralized framework. The VGA-AGC framework also involves the coordination of AGC control algorithm and generation power command dispatch algorithm. The VGA-AGC framework, which is based on MADMI-TD3 algorithm, has following characteristics. ",
+        "bbox": [
+            62,
+            679,
+            480,
+            874
+        ],
+        "page_idx": 1
+    },
+    {
+        "type": "text",
+        "text": "1) The proposed MADMI-TD3 algorithm employs different parameters of multiple actor networks and critic networks for distributed optimizing. A few techniques such as classified experience replay, variable noise models, and warm boot of experience pool are used to improve the global search ability and optimizing speed of the algorithm. The algorithm can obtain the optimal control strategy under strong random environment with random disturbance caused by large-scale distributed energy in the power grid. ",
+        "bbox": [
+            60,
+            877,
+            479,
+            936
+        ],
+        "page_idx": 1
+    },
+    {
+        "type": "text",
+        "text": "",
+        "bbox": [
+            513,
+            81,
+            934,
+            157
+        ],
+        "page_idx": 1
+    },
+    {
+        "type": "text",
+        "text": "2) The proposed MADMI-TD3 algorithm employs different parameters of multiple actor networks and critic networks for distributed optimizing, in addition, several techniques like classified experience replay, variable noise models, warm boot of experience pool are utilized to obtain an adaptive reinforcement learning control algorithm with superior global search ability and optimizing speed. The algorithm can obtain the optimal control strategy under strong random environment with random disturbance caused by large-scale distributed energy introduction in the power grid. ",
+        "bbox": [
+            515,
+            158,
+            934,
+            309
+        ],
+        "page_idx": 1
+    },
+    {
+        "type": "text",
+        "text": "3) A simulation verification on the LFC model for an interconnected power grid of a province has shown that the algorithm proposed here is superior to the current algorithms and conventional engineering methods in terms of control performance and economic benefits: that is, the improvement of the control performance and reduction of the regulation mileage payment. ",
+        "bbox": [
+            515,
+            310,
+            934,
+            416
+        ],
+        "page_idx": 1
+    },
+    {
+        "type": "text",
+        "text": "II. VIRTUAL GENERATION ALLIANCE AUTOMATICGENERATION CONTROL(VGA-AGC)",
+        "text_level": 1,
+        "bbox": [
+            513,
+            437,
+            876,
+            466
+        ],
+        "page_idx": 1
+    },
+    {
+        "type": "text",
+        "text": "A. CONTROL FRAMEWORK ",
+        "bbox": [
+            515,
+            468,
+            711,
+            480
+        ],
+        "page_idx": 1
+    },
+    {
+        "type": "text",
+        "text": "Different from conventional AGC system, VGA–AGC has a framework with multiple agents for generating and dispatching of the AGC total generation power command. Agents, composing the virtual generation alliance, cooperate with each other in all the layers. The AGC control cycle is 4s. ",
+        "bbox": [
+            515,
+            483,
+            934,
+            558
+        ],
+        "page_idx": 1
+    },
+    {
+        "type": "text",
+        "text": "B. VIRTUAL GENERATION ALLIANCE ",
+        "text_level": 1,
+        "bbox": [
+            515,
+            580,
+            777,
+            593
+        ],
+        "page_idx": 1
+    },
+    {
+        "type": "text",
+        "text": "Virtual generation alliance: Professor Clerc divided the whole particle swarm into several subgroups, namely ‘‘alliances’’ [31], and each ‘‘alliance’’ consists of several particles. Hence, this article divided the units into several territory groups of units according to their type, namely ‘‘alliance’’. It is actually a new dispatch and control layer added between the center scheduling and plant controller (PLC) as a form of centralized-decentralized autonomy, corresponding to territory groups of units. For each territory, there is an administrator: Lord agent. As shown in Figure 1, for the VGA-AGC framework, four roles corresponding to the agents are proposed, including king agent, general agent, lord agent, and knight (units). ",
+        "bbox": [
+            515,
+            595,
+            934,
+            794
+        ],
+        "page_idx": 1
+    },
+    {
+        "type": "text",
+        "text": "1) KING AGENT ",
+        "text_level": 1,
+        "bbox": [
+            515,
+            814,
+            625,
+            828
+        ],
+        "page_idx": 1
+    },
+    {
+        "type": "text",
+        "text": "It refers to the controller for an area of the power grid. In this article, the king agent based on MADMI-TD3 replaced the conventional PI controller. In the process of offline training, the agent can observe the state of each agent in the environment, so as to evaluate the action made by the king agent, thus adjusting its own actions based on global information. As compared to conventional controller which makes decisions only based on area control error (ACE), the king agent has superior robustness and coordination. The king agent is responsible for the real-time output of total power regulation command. ",
+        "bbox": [
+            515,
+            831,
+            934,
+            936
+        ],
+        "page_idx": 1
+    },
+    {
+        "type": "discarded",
+        "text": "IEEE Access' ",
+        "bbox": [
+            796,
+            20,
+            932,
+            39
+        ],
+        "page_idx": 1
+    },
+    {
+        "type": "discarded",
+        "text": "J. Li, T. Yu: VGA-AGC Based on Deep Reinforcement Learning ",
+        "bbox": [
+            60,
+            30,
+            390,
+            42
+        ],
+        "page_idx": 1
+    },
+    {
+        "type": "discarded",
+        "text": "VOLUME 8, 2020 ",
+        "bbox": [
+            60,
+            952,
+            142,
+            961
+        ],
+        "page_idx": 1
+    },
+    {
+        "type": "discarded",
+        "text": "182205 ",
+        "bbox": [
+            892,
+            952,
+            934,
+            961
+        ],
+        "page_idx": 1
+    },
+    {
+        "type": "image",
+        "img_path": "images/dd5c7eefeff9ee8214b181192d9252840d52b289bc8b8629c24b250903d230e9.jpg",
+        "image_caption": [
+            "FIGURE 1. VGA-AGC framework based on MADMI-TD3. "
+        ],
+        "image_footnote": [],
+        "bbox": [
+            64,
+            86,
+            468,
+            313
+        ],
+        "page_idx": 2
+    },
+    {
+        "type": "text",
+        "text": "",
+        "bbox": [
+            60,
+            347,
+            480,
+            409
+        ],
+        "page_idx": 2
+    },
+    {
+        "type": "text",
+        "text": "2) GENERAL AGENT ",
+        "text_level": 1,
+        "bbox": [
+            60,
+            425,
+            203,
+            438
+        ],
+        "page_idx": 2
+    },
+    {
+        "type": "text",
+        "text": "It is the total dispatch agent inferior to the king agent. It dispatches the total power regulation command issued by the king agent to the next level of agent: lord agent. General agent also needs to observe the state of all agents in offline training process, so as to evaluate and adjust its own actions, thus obtaining the optimal dispatch strategy. ",
+        "bbox": [
+            60,
+            441,
+            480,
+            533
+        ],
+        "page_idx": 2
+    },
+    {
+        "type": "text",
+        "text": "3) LORD AGENT ",
+        "text_level": 1,
+        "bbox": [
+            60,
+            549,
+            177,
+            563
+        ],
+        "page_idx": 2
+    },
+    {
+        "type": "text",
+        "text": "Different types of units are classified in many groups which named as the territory groups. The agent responsible for the territory groups of units is lord agent, and it is responsible for dispatching the generation power command issued by the general agent to units which are in their territory groups. Lord agents includes the following types: Coal lord for coal-fired generation unit, gas lord for CHP and Liquefied Natural Gas (LNG) units, hydropower lord for hydroelectric unit, flexible load,virtual power plant (VVP) lord for various distributed energies, such as wind power, photovoltaic power, P2G and etc. ",
+        "bbox": [
+            60,
+            565,
+            482,
+            732
+        ],
+        "page_idx": 2
+    },
+    {
+        "type": "text",
+        "text": "4) KNIGHT (UNITS) ",
+        "text_level": 1,
+        "bbox": [
+            62,
+            749,
+            197,
+            763
+        ],
+        "page_idx": 2
+    },
+    {
+        "type": "text",
+        "text": "It refers to the generation units which is responsible for outputting power under the generation command of the lords. ",
+        "bbox": [
+            60,
+            765,
+            480,
+            795
+        ],
+        "page_idx": 2
+    },
+    {
+        "type": "text",
+        "text": "C. APPLICATION PROCESS ",
+        "text_level": 1,
+        "bbox": [
+            62,
+            813,
+            255,
+            826
+        ],
+        "page_idx": 2
+    },
+    {
+        "type": "text",
+        "text": "Before applying the VGA-AGC to the power grid, which is called online testing, it needs to participate sufficient offline training: ",
+        "bbox": [
+            60,
+            829,
+            480,
+            874
+        ],
+        "page_idx": 2
+    },
+    {
+        "type": "text",
+        "text": "1) OFFLINE TRAINING ",
+        "text_level": 1,
+        "bbox": [
+            62,
+            890,
+            215,
+            904
+        ],
+        "page_idx": 2
+    },
+    {
+        "type": "text",
+        "text": "During offline training, in each of the AGC control cycle, each agent communicates with the EMS system of scheduling center, and at the same time, all actions performed by other agents can be observed by the agent, so that each agent can understand the environment and cooperate with each other. Therefore, they can evaluate and make their decisions based on those of other agents. ",
+        "bbox": [
+            60,
+            906,
+            480,
+            937
+        ],
+        "page_idx": 2
+    },
+    {
+        "type": "text",
+        "text": "",
+        "bbox": [
+            513,
+            81,
+            935,
+            157
+        ],
+        "page_idx": 2
+    },
+    {
+        "type": "text",
+        "text": "2) ONLINE TESTING ",
+        "text_level": 1,
+        "bbox": [
+            513,
+            167,
+            657,
+            181
+        ],
+        "page_idx": 2
+    },
+    {
+        "type": "text",
+        "text": "During online testing, the king agent only needs to obtain the frequency deviation, ACE and the integral value of two while other agents only need to communicate with their superior agents to obtain power regulation command, so as to realize centralized- decentralized autonomous control of AGC. ",
+        "bbox": [
+            513,
+            184,
+            935,
+            259
+        ],
+        "page_idx": 2
+    },
+    {
+        "type": "text",
+        "text": "D. REGULATION MILEAGE PAYMENT ",
+        "text_level": 1,
+        "bbox": [
+            515,
+            271,
+            781,
+            285
+        ],
+        "page_idx": 2
+    },
+    {
+        "type": "text",
+        "text": "According to the rules of china southern power grid (CSG), the regulation mileage of each AGC regulation unit response to the AGC generation power command is shown in formula (1) [32]. ",
+        "bbox": [
+            512,
+            287,
+            934,
+            347
+        ],
+        "page_idx": 2
+    },
+    {
+        "type": "text",
+        "text": "The formula for regulation mileage of frequency regulation unit $i$ is as follows: ",
+        "bbox": [
+            513,
+            349,
+            934,
+            377
+        ],
+        "page_idx": 2
+    },
+    {
+        "type": "equation",
+        "img_path": "images/30b2bf74f0a638f0954c8a8e089d5613441be5144d5b83423ed0bab4174e6b5a.jpg",
+        "text": "$$\nM _ { i } ( k ) = \\left| \\Delta P _ { i } ^ { \\mathrm { o u t } } ( k + 1 ) - \\Delta P _ { i } ^ { \\mathrm { o u t } } ( k ) \\right|\n$$",
+        "text_format": "latex",
+        "bbox": [
+            588,
+            383,
+            845,
+            404
+        ],
+        "page_idx": 2
+    },
+    {
+        "type": "text",
+        "text": "where $M _ { i } ( k )$ refers to the frequency regulation mileage of the ith AGC unit within the $k$ th control interval period. In this formula, $\\Delta P _ { i } ^ { \\mathrm { o u t } } ( k )$ refers to the actual regulation power output of the ith AGC unit within the period of the $k$ th control interval. ",
+        "bbox": [
+            513,
+            409,
+            934,
+            485
+        ],
+        "page_idx": 2
+    },
+    {
+        "type": "text",
+        "text": "The regulation mileage payment can be calculated by the following formula [32]: ",
+        "bbox": [
+            513,
+            487,
+            934,
+            516
+        ],
+        "page_idx": 2
+    },
+    {
+        "type": "equation",
+        "img_path": "images/18856f2be6b5fb4182b9ff31690370a90df3e5ac31eb8fc1b324c3f914631934.jpg",
+        "text": "$$\nD _ { i } = \\sum _ { k = 1 } ^ { N } \\lambda \\cdot S _ { i } ^ { \\mathsf { p } } \\cdot M _ { i } ( k )\n$$",
+        "text_format": "latex",
+        "bbox": [
+            635,
+            520,
+            800,
+            566
+        ],
+        "page_idx": 2
+    },
+    {
+        "type": "text",
+        "text": "where $D _ { i }$ refers to the total regulation mileage payment of the ith AGC unit in $N$ control intervals; $\\lambda$ refers to the price of the frequency regulation mileage, $S _ { i } ^ { \\mathrm { p } }$ means the comprehensive frequency regulation performance indicator score of the ith AGC unit; additionally, $N$ refers to the control interval number within every period of frequency regulation service. For example, when the time cycle of AGC control is set to be 4s, the real-time frequency regulation market settlement cycle will be 900s. In addition, the amount of $N$ is 225. ",
+        "bbox": [
+            513,
+            570,
+            935,
+            707
+        ],
+        "page_idx": 2
+    },
+    {
+        "type": "text",
+        "text": "E. OBJECTIVE FUNCTION ",
+        "text_level": 1,
+        "bbox": [
+            515,
+            718,
+            697,
+            731
+        ],
+        "page_idx": 2
+    },
+    {
+        "type": "text",
+        "text": "1) KING AGENT ",
+        "text_level": 1,
+        "bbox": [
+            515,
+            735,
+            626,
+            749
+        ],
+        "page_idx": 2
+    },
+    {
+        "type": "text",
+        "text": "$f _ { 1 }$ is the absolute value of total frequency deviation, and $f _ { 2 }$ is the absolute value of the total ACE, the objective function can be expressed as formula (3) ",
+        "bbox": [
+            512,
+            751,
+            934,
+            796
+        ],
+        "page_idx": 2
+    },
+    {
+        "type": "equation",
+        "img_path": "images/0b6148b10625fa62cc0ac9162724b67eb4c37e8195a581fd81354495d78ac52b.jpg",
+        "text": "$$\n\\left\\{ \\begin{array} { l l } { \\displaystyle \\operatorname* { m i n } \\ f _ { 1 } = \\sum _ { k = 1 } ^ { N } | \\Delta f ( k ) | } \\\\ { \\displaystyle \\operatorname* { m i n } \\ f _ { 2 } = \\sum _ { k = 1 } ^ { N } | e _ { A C E } ( k ) | } \\end{array} \\right.\n$$",
+        "text_format": "latex",
+        "bbox": [
+            614,
+            801,
+            800,
+            888
+        ],
+        "page_idx": 2
+    },
+    {
+        "type": "text",
+        "text": "where $n$ is the number of AGC units; $\\Delta f ( k )$ is the frequency deviation of control interval $k$ , and $P _ { i } ^ { \\mathrm { o u t } } ( k + 1 )$ is output of AGC unit $i$ at the beginning of control interval $k + 1$ . ",
+        "bbox": [
+            512,
+            891,
+            935,
+            937
+        ],
+        "page_idx": 2
+    },
+    {
+        "type": "discarded",
+        "text": "J. Li, T. Yu: VGA-AGC Based on Deep Reinforcement Learning ",
+        "bbox": [
+            605,
+            30,
+            934,
+            42
+        ],
+        "page_idx": 2
+    },
+    {
+        "type": "discarded",
+        "text": "IEEE Access' ",
+        "bbox": [
+            59,
+            20,
+            194,
+            39
+        ],
+        "page_idx": 2
+    },
+    {
+        "type": "discarded",
+        "text": "VOLUME 8, 2020 ",
+        "bbox": [
+            852,
+            952,
+            934,
+            961
+        ],
+        "page_idx": 2
+    },
+    {
+        "type": "discarded",
+        "text": "182206 ",
+        "bbox": [
+            62,
+            951,
+            104,
+            961
+        ],
+        "page_idx": 2
+    },
+    {
+        "type": "text",
+        "text": "2) GENERAL AGENT ",
+        "text_level": 1,
+        "bbox": [
+            60,
+            81,
+            203,
+            94
+        ],
+        "page_idx": 3
+    },
+    {
+        "type": "text",
+        "text": "In the objective function of general agent, for VGA-AGC, the frequency error and regulation mileage payment are fully considered, thus taking into account both the control performance and the frequency regulation mileage payment for optimization. The objective function is as follows: ",
+        "bbox": [
+            60,
+            98,
+            480,
+            173
+        ],
+        "page_idx": 3
+    },
+    {
+        "type": "equation",
+        "img_path": "images/385d1a39d074f5f79ccebb739cd4491d35c581211851baf7a26f00d202110ffe.jpg",
+        "text": "$$\n\\left\\{ \\begin{array} { l l } { \\displaystyle \\operatorname* { m i n } { f _ { G 1 } } = \\sum _ { k = 1 } ^ { N } \\Delta P _ { \\mathrm { e r r o r - G } } ^ { 2 } ( k ) } \\\\ { \\displaystyle \\operatorname* { m i n } { f _ { G 2 } } = \\sum _ { k = 1 } ^ { N } \\sum _ { i = 1 } ^ { 5 } D _ { i } ( k ) } \\\\ { \\displaystyle \\Delta P _ { e r r o r - G } ( t ) = \\big | \\Delta P _ { o r d e r - \\Sigma } ( k ) - \\Delta P _ { \\mathrm { G - } \\Sigma } ( k + 1 ) \\big | } \\end{array} \\right.\n$$",
+        "text_format": "latex",
+        "bbox": [
+            67,
+            177,
+            440,
+            283
+        ],
+        "page_idx": 3
+    },
+    {
+        "type": "text",
+        "text": "where $\\Delta P _ { \\mathrm { e r r o r - G } } ( k )$ is total power control error at control intervals $k$ , ${ \\Delta P _ { \\mathrm { o r d e r - } } } \\Sigma ^ { ( k ) }$ is the total AGC generation power command of control interval $k$ , and $D _ { i } ( k )$ is the regulation mileage payment of unit group $i$ in the control interval $k$ . ",
+        "bbox": [
+            59,
+            287,
+            480,
+            349
+        ],
+        "page_idx": 3
+    },
+    {
+        "type": "text",
+        "text": "3) LORD AGENT J ",
+        "text_level": 1,
+        "bbox": [
+            60,
+            364,
+            189,
+            378
+        ],
+        "page_idx": 3
+    },
+    {
+        "type": "equation",
+        "img_path": "images/35551b178369612299f9b77d0b81b1f942d2df5e00c1cee9b496a8b261784613.jpg",
+        "text": "$$\n\\left\\{ \\begin{array} { l l } { \\displaystyle \\operatorname* { m i n } \\ f _ { L 1 } = \\sum _ { k = 1 } ^ { N } \\Delta P _ { \\mathrm { e r r o r . L } } ^ { 2 } ( k ) } \\\\ { \\displaystyle \\operatorname* { m i n } _ { f _ { L 2 } = \\sum _ { k = 1 } ^ { N } \\sum _ { i = 1 } ^ { n } d _ { i } ( k ) } } \\\\ { \\displaystyle \\Delta P _ { \\mathrm { e r r o r . L . } j } ( k ) = \\left| \\Delta P _ { \\mathrm { o r d e r . L . } j } ( k ) - \\Delta P _ { \\mathrm { G . L . } j } ( k + 1 ) \\right| } \\\\ { \\displaystyle d _ { j } ^ { n } ( k ) = \\lambda ^ { * } \\mathbb { S } _ { n _ { j } } ^ { \\mathrm { p . } * } \\left| \\Delta P _ { \\mathrm { G } j } ^ { n _ { j } } ( k ) - \\Delta P _ { \\mathrm { G } j } ^ { n _ { j } } ( k + 1 ) \\right| } \\end{array} \\right.\n$$",
+        "text_format": "latex",
+        "bbox": [
+            69,
+            384,
+            440,
+            512
+        ],
+        "page_idx": 3
+    },
+    {
+        "type": "text",
+        "text": "where $\\Delta P _ { e r r o r - L } ( k )$ is the power control error of control interval $k$ , $d _ { i } ( k )$ is regulation mileage payment of unit group i in control interval $k$ , $\\Delta P _ { \\mathrm { e r r o r - L - } j } ( k )$ is the total power control error of territory unit group $\\mathrm { j }$ in control interval $k$ , and $\\Delta P _ { \\mathrm { o r d e r - L } \\cdot j } ( k )$ is the total AGC generation power command of territory unit group $\\mathrm { j }$ in control interval $k$ ; $\\Delta P _ { G _ { j } } ^ { n _ { j } } ( k )$ is the actual total regulation output of territory unit group $j$ at the beginning of control interval $k$ , $S _ { n _ { j } } ^ { p }$ is the comprehensive frequency regulation performance index of unit ${ \\mathfrak { n } } _ { j }$ . ",
+        "bbox": [
+            60,
+            516,
+            482,
+            656
+        ],
+        "page_idx": 3
+    },
+    {
+        "type": "text",
+        "text": "F. FREGULATION UNIT AND RELEVANT CONSTRAINTS ",
+        "text_level": 1,
+        "bbox": [
+            62,
+            671,
+            449,
+            685
+        ],
+        "page_idx": 3
+    },
+    {
+        "type": "text",
+        "text": "1) CONVENTIONAL REGULATION UNIT ",
+        "text_level": 1,
+        "bbox": [
+            62,
+            687,
+            331,
+            702
+        ],
+        "page_idx": 3
+    },
+    {
+        "type": "text",
+        "text": "The conventional regulation unit includes coal-fired unit.   \nLNG unit and hydroelectric unit. ",
+        "bbox": [
+            59,
+            704,
+            480,
+            734
+        ],
+        "page_idx": 3
+    },
+    {
+        "type": "text",
+        "text": "Constraints: Power balance constraints, regulation direction constraints, the upper and lower limits of AGC regulation capacity, and constraints on generation ramp rate, which are as formulas (11) and (12) in sequence: ",
+        "bbox": [
+            59,
+            736,
+            480,
+            795
+        ],
+        "page_idx": 3
+    },
+    {
+        "type": "equation",
+        "img_path": "images/76f7865cf91fcf8090ac8d1840f94e74812f292dafd494b1ff9606dabb10aca2.jpg",
+        "text": "$$\n\\begin{array}{c} \\begin{array} { r l } & { \\{ \\displaystyle \\sum _ { i = 1 } ^ { n } \\Delta P _ { i } ^ { \\mathrm { i n } } ( k ) = \\Delta P _ { \\mathrm { o r d e r - } } \\Sigma ^ { ( k ) }  } \\\\ & {   P _ { \\mathrm { o r d e r - } } \\Sigma ( k ) * \\Delta P _ { i } ^ { \\mathrm { i n } } ( k ) \\geq 0  } \\\\ & {  \\Delta P _ { i } ^ { \\mathrm { m i n } } \\leq \\Delta P _ { i } ^ { \\mathrm { i n } } ( k ) \\leq \\Delta P _ { i } ^ { \\mathrm { m a x } }  } \\\\ & {  | \\Delta P _ { i } ^ { \\mathrm { o u t } } ( k + 1 ) - \\Delta P _ { i } ^ { \\mathrm { o u t } } ( k ) | \\leq \\Delta P _ { i } ^ { \\mathrm { r a t e } } } \\end{array}   \\end{array}\n$$",
+        "text_format": "latex",
+        "bbox": [
+            144,
+            800,
+            407,
+            901
+        ],
+        "page_idx": 3
+    },
+    {
+        "type": "text",
+        "text": "where ${ \\Delta P _ { \\mathrm { o r d e r - } } } \\Sigma ^ { ( k ) }$ refers to the total AGC power regulation command at the beginning of the $k$ th control interval, $\\Delta P _ { i } ^ { \\mathrm { m a x } }$ refers to the AGC regulation power upper limit of the ith AGC unit, and $\\Delta P _ { i } ^ { \\mathrm { m i n } }$ refers to the AGC regulation power upper limit of the ith AGC unit. In addition, $\\Delta P _ { i } ^ { \\mathrm { r a t e } }$ refers to the ramp rate of the ith AGC unit. ",
+        "bbox": [
+            60,
+            906,
+            480,
+            937
+        ],
+        "page_idx": 3
+    },
+    {
+        "type": "text",
+        "text": "",
+        "bbox": [
+            513,
+            80,
+            935,
+            141
+        ],
+        "page_idx": 3
+    },
+    {
+        "type": "text",
+        "text": "2) REGULATION UNIT FOR THE CHP AND P2G ",
+        "text_level": 1,
+        "bbox": [
+            513,
+            157,
+            836,
+            172
+        ],
+        "page_idx": 3
+    },
+    {
+        "type": "text",
+        "text": "The CHP consists of a compressor, a combustion chamber and a steam turbine. The transformation formula is as follows: ",
+        "bbox": [
+            513,
+            175,
+            935,
+            204
+        ],
+        "page_idx": 3
+    },
+    {
+        "type": "equation",
+        "img_path": "images/64dec094c39b60d0f3d19bf8990e32c11ddcfd6beee6e483d57bc7f3e38f09ca.jpg",
+        "text": "$$\nP _ { \\mathrm { C H P } } = \\eta _ { \\mathrm { e } } G _ { \\mathrm { C H P } }\n$$",
+        "text_format": "latex",
+        "bbox": [
+            657,
+            214,
+            777,
+            231
+        ],
+        "page_idx": 3
+    },
+    {
+        "type": "text",
+        "text": "where $P _ { \\mathrm { C H P } }$ is the electrical power of the CHP unit, $\\eta _ { \\mathrm { e } }$ is the generation efficiency, and $G _ { \\mathrm { C H P } }$ is the gas consumption power. ",
+        "bbox": [
+            513,
+            239,
+            934,
+            285
+        ],
+        "page_idx": 3
+    },
+    {
+        "type": "text",
+        "text": "Constraints on the feasible operating range of CHP: Relevant constraints are as shown in formulas (7) and (9): ",
+        "bbox": [
+            512,
+            286,
+            934,
+            315
+        ],
+        "page_idx": 3
+    },
+    {
+        "type": "equation",
+        "img_path": "images/c94a8e63ab30a4a501735b3a6d4c4130d87bcf2fd960ad932a743ab80bf6370d.jpg",
+        "text": "$$\n\\left\\{ \\begin{array} { l l } { P _ { i } ^ { \\operatorname* { m i n } } \\left( H _ { i } \\right) \\leqslant P _ { i } ^ { 0 } + \\Delta P _ { i } \\leqslant P _ { i } ^ { \\operatorname* { m a x } } \\left( H _ { i } \\right) } \\\\ { H _ { i } ^ { \\operatorname* { m i n } } \\left( P _ { i } ^ { 0 } + \\Delta P _ { i } \\right) \\leqslant H _ { i } \\leqslant H _ { i } ^ { \\operatorname* { m a x } } \\left( P _ { i } ^ { 0 } + \\Delta P _ { i } \\right) } \\end{array} \\right.\n$$",
+        "text_format": "latex",
+        "bbox": [
+            529,
+            322,
+            869,
+            368
+        ],
+        "page_idx": 3
+    },
+    {
+        "type": "text",
+        "text": "where $H _ { i }$ is heat output of CHP, $P _ { i } ^ { \\operatorname* { m i n } } ( H _ { i } )$ is the lower limit of CHP electrical power output when the heat output is $H _ { i }$ . $P _ { i } ^ { \\operatorname* { m a x } } ( H _ { i } )$ is the upper limit of CHP electrical power output when the heat output is $H _ { i \\cdot } P _ { i } ^ { 0 }$ is CHP’s basic electrical power output. $\\Delta P _ { i }$ is CHP’s additional electrical power output. $H _ { i } ^ { \\operatorname* { m a x } } ( P _ { i } ^ { 0 } + \\Delta P _ { i } )$ is the lower limit of CHP’s heat output when the electrical power output is $P _ { i } ^ { 0 } \\mathrm { { + } } \\Delta P _ { i } . H _ { i } ^ { \\operatorname* { m i n } } ( P _ { i } ^ { 0 } \\mathrm { { + } } \\bar { \\Delta P _ { i } } )$ is the lower limit of CHP’s heat output when the electrical power output is $P _ { i } ^ { 0 } + \\Delta P _ { i }$ . ",
+        "bbox": [
+            513,
+            373,
+            935,
+            512
+        ],
+        "page_idx": 3
+    },
+    {
+        "type": "text",
+        "text": "P2G is used to convert electrical energy into easy-totransport-and-store hydrogen or natural gas through conversion. Its model can be described by formula (10). It can be regarded as a fast unit. ",
+        "bbox": [
+            513,
+            514,
+            934,
+            574
+        ],
+        "page_idx": 3
+    },
+    {
+        "type": "equation",
+        "img_path": "images/736589d722643b431483865f9014bbbc31e94df00fc6b0f73ff00eddbc0c0b71.jpg",
+        "text": "$$\nG _ { \\mathrm { P 2 G } } = \\frac { 3 6 0 0 \\eta _ { \\mathrm { P 2 G } } } { f _ { \\mathrm { L H V } } } P _ { \\mathrm { P 2 G } }\n$$",
+        "text_format": "latex",
+        "bbox": [
+            631,
+            579,
+            803,
+            613
+        ],
+        "page_idx": 3
+    },
+    {
+        "type": "text",
+        "text": "where $G _ { \\mathrm { P 2 G } }$ is natural gas production of the P2G, $P _ { \\mathrm { P 2 G } }$ is its electrical power consumption, $\\eta _ { \\mathrm { P 2 G } }$ is the conversion efficiency, and $f _ { \\mathrm { L H V } }$ is the low heat value of the natural gas. ",
+        "bbox": [
+            512,
+            618,
+            935,
+            664
+        ],
+        "page_idx": 3
+    },
+    {
+        "type": "text",
+        "text": "3) EGULATION UNIT OF RENEWABLE ENERGY ",
+        "text_level": 1,
+        "bbox": [
+            515,
+            680,
+            833,
+            694
+        ],
+        "page_idx": 3
+    },
+    {
+        "type": "text",
+        "text": "The frequency regulation unit of the renewable energy system includes photovoltaic power and wind turbine, which are controlled by power electronic equipment, and the constraints are as shown in formula (7). ",
+        "bbox": [
+            513,
+            696,
+            934,
+            757
+        ],
+        "page_idx": 3
+    },
+    {
+        "type": "text",
+        "text": "It is assumed that the active wind turbine output is tracked and controlled based on the maximum power point. $P _ { g }$ , is the active power output which can be calculated with the wind speed as follows: ",
+        "bbox": [
+            512,
+            759,
+            934,
+            818
+        ],
+        "page_idx": 3
+    },
+    {
+        "type": "equation",
+        "img_path": "images/bbe3fb94168d09fd2943748979ab10f836968fa343301abd023feaa57a1b935b.jpg",
+        "text": "$$\nP _ { g } = \\left\\{ \\begin{array} { l l } { 0 } & { V _ { w } < V _ { w } ^ { \\mathrm { i n } } , V _ { w } > V _ { w } ^ { \\mathrm { o u t } } } \\\\ { P _ { W } ^ { \\mathrm { b a s e } } \\frac { V _ { w } - V _ { w } ^ { \\mathrm { i n } } } { V _ { w } ^ { \\mathrm { b a s e } } - V _ { w } ^ { \\mathrm { i n } } } } & { V _ { w } ^ { \\mathrm { i n } } \\leq V _ { w } \\leq V _ { w } ^ { \\mathrm { b a s e } } } \\\\ { P _ { w } ^ { \\mathrm { b a s e } } } & { V _ { w } ^ { \\mathrm { b a s e } } \\leq V _ { w } \\leq V _ { \\omega } ^ { \\mathrm { o u t } } } \\end{array} \\right.\n$$",
+        "text_format": "latex",
+        "bbox": [
+            527,
+            824,
+            885,
+            898
+        ],
+        "page_idx": 3
+    },
+    {
+        "type": "text",
+        "text": "where $V _ { w }$ is the wind speed, $V _ { w } ^ { \\mathrm { i n } }$ and $V _ { w } ^ { \\mathrm { o u t } }$ are the cut-in wind speed and cut-out wind speed respectively, $V _ { w } ^ { \\mathrm { b a s e } }$ is the rated ",
+        "bbox": [
+            513,
+            905,
+            934,
+            937
+        ],
+        "page_idx": 3
+    },
+    {
+        "type": "discarded",
+        "text": "IEEE Access' ",
+        "bbox": [
+            796,
+            20,
+            932,
+            39
+        ],
+        "page_idx": 3
+    },
+    {
+        "type": "discarded",
+        "text": "J. Li, T. Yu: VGA-AGC Based on Deep Reinforcement Learning ",
+        "bbox": [
+            60,
+            30,
+            390,
+            42
+        ],
+        "page_idx": 3
+    },
+    {
+        "type": "discarded",
+        "text": "VOLUME 8, 2020 ",
+        "bbox": [
+            59,
+            951,
+            142,
+            962
+        ],
+        "page_idx": 3
+    },
+    {
+        "type": "discarded",
+        "text": "182207 ",
+        "bbox": [
+            892,
+            951,
+            934,
+            961
+        ],
+        "page_idx": 3
+    },
+    {
+        "type": "text",
+        "text": "wind speed of the fan, $P _ { w } ^ { \\mathrm { b a s e } }$ is the rated output power of the fan. $P _ { p \\nu }$ is the active photovoltaic power output. It can be calculated as follows: ",
+        "bbox": [
+            59,
+            80,
+            482,
+            126
+        ],
+        "page_idx": 4
+    },
+    {
+        "type": "equation",
+        "img_path": "images/a02752380c87685d3d3566a24067cea5fdece023428a57691133f586139d6e36.jpg",
+        "text": "$$\nP _ { p \\nu } = P _ { p \\nu } ^ { \\mathrm { b a s e } } \\left[ 1 + \\alpha _ { p \\nu } \\cdot \\left( T - T _ { r e f } \\right) \\right] \\cdot \\frac { s _ { p \\nu } } { 1 0 0 0 }\n$$",
+        "text_format": "latex",
+        "bbox": [
+            116,
+            131,
+            413,
+            161
+        ],
+        "page_idx": 4
+    },
+    {
+        "type": "text",
+        "text": "where $P _ { p \\nu } ^ { \\mathrm { b a s e } }$ is the rated generated power of the photovoltaic power station, $\\alpha _ { p \\nu }$ is the photovoltaic temperature conversion power factor, $T$ is the temperature at the current moment, $T _ { r e f }$ is the reference value of temperature, $\\mathrm { S } _ { p \\nu }$ is the illumination intensity at the current moment. ",
+        "bbox": [
+            60,
+            167,
+            480,
+            244
+        ],
+        "page_idx": 4
+    },
+    {
+        "type": "text",
+        "text": "4) FLEXIBLE LOAD REGULATION UNIT ",
+        "text_level": 1,
+        "bbox": [
+            62,
+            260,
+            324,
+            274
+        ],
+        "page_idx": 4
+    },
+    {
+        "type": "text",
+        "text": "The load aggregators are introduced according to the power grid source-charge collaborative frequency control theory. For relevant equipment, there are three temperature control devices including air conditioner, refrigerator, electric water heater, energy storage and electric vehicles. The general constraints of them are shown in formula (7). ",
+        "bbox": [
+            60,
+            277,
+            480,
+            369
+        ],
+        "page_idx": 4
+    },
+    {
+        "type": "text",
+        "text": "General heating/cooling air conditioner load is an important part of demand response. The mathematical expression for cooling air conditioning is as follows: ",
+        "bbox": [
+            59,
+            369,
+            480,
+            414
+        ],
+        "page_idx": 4
+    },
+    {
+        "type": "equation",
+        "img_path": "images/5ad14751546d160393041e2322d312616eace88cc055f30415adf0b743fece6b.jpg",
+        "text": "$$\nT _ { t + 1 } ^ { i n } = T _ { t } ^ { i n } e ^ { \\Delta t / R C _ { a i r } } + \\left( e ^ { \\Delta t / R C _ { a i r } } - 1 \\right) \\left( T _ { t } ^ { o u t } - R P _ { t } \\Delta t \\right)\n$$",
+        "text_format": "latex",
+        "bbox": [
+            64,
+            421,
+            440,
+            450
+        ],
+        "page_idx": 4
+    },
+    {
+        "type": "text",
+        "text": "• where $\\mathrm { Q } _ { t }$ is the indoor heat absorbed from the outdoor at time $t$ ; $T _ { t } ^ { o u t }$ and $T _ { t } ^ { i n }$ are outdoor and indoor temperatures at time t respectively; $R$ is the thermal resistance of the house, $P _ { t }$ is the heating power at time $t ,$ , $C _ { \\mathrm { a i r } }$ is the specific heat capacity of air, and $\\Delta t$ is time increment. ",
+        "bbox": [
+            78,
+            455,
+            482,
+            531
+        ],
+        "page_idx": 4
+    },
+    {
+        "type": "text",
+        "text": "The electrical characteristics of the refrigerator load are shown in formula (14): ",
+        "bbox": [
+            60,
+            535,
+            480,
+            565
+        ],
+        "page_idx": 4
+    },
+    {
+        "type": "equation",
+        "img_path": "images/78f467fb2ccc3fcf9a60d09ae03734e8eac31b61af22bd929938c0079487c6c1.jpg",
+        "text": "$$\nT _ { t + 1 } ^ { \\mathrm { F R } } = T _ { t } ^ { \\mathrm { F R } } - \\left( \\alpha _ { \\mathrm { F R } } s _ { t } ^ { \\mathrm { F R } } - \\gamma _ { \\mathrm { F R } } \\right) \\Delta t\n$$",
+        "text_format": "latex",
+        "bbox": [
+            140,
+            571,
+            390,
+            599
+        ],
+        "page_idx": 4
+    },
+    {
+        "type": "text",
+        "text": "where $T _ { t } ^ { F R }$ is the internal temperature of the refrigerator at the time $t$ ; $s _ { t } ^ { F R }$ is the on/off state for refrigeration function of the refrigerator; $\\alpha _ { \\mathrm { F R } }$ is the refrigeration coefficient of the refrigerator when the refrigeration function is on; γFR is the warming coefficient of the refrigerator when the refrigeration function is off. ",
+        "bbox": [
+            60,
+            606,
+            480,
+            698
+        ],
+        "page_idx": 4
+    },
+    {
+        "type": "text",
+        "text": "It is assumed that after the hot water is consumed, an equal amount of cold water will be immediately introduced. According to the second law of thermodynamics, the water temperature can be expressed as follows: ",
+        "bbox": [
+            59,
+            699,
+            480,
+            760
+        ],
+        "page_idx": 4
+    },
+    {
+        "type": "equation",
+        "img_path": "images/6ef16af03cf70aca58ab72326f17040dd7d3e5376efce4f5f75124b92444c13b.jpg",
+        "text": "$$\nT _ { t + 1 } ^ { \\mathrm { h w } } = \\frac { \\rho V _ { t } ^ { \\mathrm { c o l d } } ( T ^ { \\mathrm { c o l d } } - T _ { t } ^ { \\mathrm { h w } } ) + \\rho V ^ { \\mathrm { t a n } k } T _ { t } ^ { \\mathrm { h w } } } { \\rho V ^ { \\mathrm { t a n k } } } + \\frac { h _ { t } ^ { \\mathrm { w h } } \\Delta t } { \\rho V ^ { \\mathrm { t a n } k } C _ { \\mathrm { w } } }\n$$",
+        "text_format": "latex",
+        "bbox": [
+            62,
+            767,
+            470,
+            805
+        ],
+        "page_idx": 4
+    },
+    {
+        "type": "text",
+        "text": "where $T _ { \\mathrm { h w } }$ is the hot water temperature at time $t ; \\rho , V ^ { \\mathrm { t a n k } }$ , and $C _ { \\mathrm { w } }$ are water density, water tank volume and specific heat capacity of water respectively; $V _ { \\mathrm { c o l d } } ^ { t }$ is the volume of cold water introduced at time t; $T ^ { \\mathrm { c o l d } }$ is the temperature of introduced cold water; $h _ { \\mathrm { w h } } ^ { t }$ is the heating power at time $t .$ . ",
+        "bbox": [
+            60,
+            829,
+            482,
+            906
+        ],
+        "page_idx": 4
+    },
+    {
+        "type": "text",
+        "text": "The battery energy storage system (BESS) can help conventional regulation units maintain frequency stability due to its fast response speed and flexible control of output. ",
+        "bbox": [
+            60,
+            907,
+            480,
+            937
+        ],
+        "page_idx": 4
+    },
+    {
+        "type": "text",
+        "text": "",
+        "bbox": [
+            512,
+            81,
+            881,
+            95
+        ],
+        "page_idx": 4
+    },
+    {
+        "type": "equation",
+        "img_path": "images/74576a7a9c6e5bca609e63743d577444b3bfb5db0c13dae218f02eef06ae45e9.jpg",
+        "text": "$$\n\\begin{array} { r l } & { S O C _ { i m } ^ { \\mathrm { m i n } } \\leq S O C _ { i m } ( k ) \\leq S O C _ { i m } ^ { \\mathrm { m a x } } \\qquad ( } \\\\ & { S O C _ { i m } ( k - 1 ) - P _ { i m } ^ { \\mathrm { o u t } } ( k ) } \\\\ & { S O C _ { i m } ( k ) = \\left\\{ \\begin{array} { l l } { S O C _ { i m } ( k - 1 ) - P _ { i m } ^ { \\mathrm { o u t } } ( k ) } & \\\\ { \\cdot \\Delta T \\cdot \\eta _ { \\mathrm { c h } } / E _ { i m } } & { i f \\ P _ { i m } ^ { \\mathrm { o u t } } ( k ) \\leq 0 } \\\\ { S O C _ { i m } ( k - 1 ) - P _ { i m } ^ { \\mathrm { o u t } } ( k ) } & \\\\ { \\cdot \\Delta T / \\left( \\eta _ { \\mathrm { d i s } } \\cdot E _ { i m } \\right) } & { i f \\ P _ { i m } ^ { \\mathrm { o u t } } ( k ) > 0 } \\end{array} \\right. } \\end{array}\n$$",
+        "text_format": "latex",
+        "bbox": [
+            513,
+            99,
+            913,
+            198
+        ],
+        "page_idx": 4
+    },
+    {
+        "type": "text",
+        "text": "where, $\\mathrm { S O C } _ { i m } ^ { \\mathrm { m i n } }$ , $\\operatorname { S O C } _ { i m } ^ { \\operatorname* { m a x } }$ are the upper and lower limits of SOC, $\\eta _ { \\mathrm { c h } }$ is the charging efficiency, $\\eta _ { \\mathrm { d i s } }$ is the discharge efficiency, and $E _ { i m }$ is the rated capacity. ",
+        "bbox": [
+            512,
+            219,
+            934,
+            265
+        ],
+        "page_idx": 4
+    },
+    {
+        "type": "text",
+        "text": "Electric vehicles can be regarded as a kind of large-scale energy storage facilities. After a single electric vehicle is connected to the charging pile, the relation between the state of charge (SOC) at time $t , \\ P$ is the charging/discharging power, can be expressed as SOC. $C _ { \\mathrm { m a x } }$ is the ratio of current battery capacity to the battery capacity: ",
+        "bbox": [
+            513,
+            267,
+            935,
+            358
+        ],
+        "page_idx": 4
+    },
+    {
+        "type": "equation",
+        "img_path": "images/f5ccaedfef6a69cc509d506b97019b8df6655aa67ec48d14a8c5b0527c453a35.jpg",
+        "text": "$$\n\\mathrm { \\Gamma } S O C _ { t } = S O C _ { t - 1 } + \\frac { t ^ { } } { C _ { \\mathrm { m a x } } }\n$$",
+        "text_format": "latex",
+        "bbox": [
+            619,
+            363,
+            817,
+            418
+        ],
+        "page_idx": 4
+    },
+    {
+        "type": "text",
+        "text": "$P$ is the charging/discharging power. In order to ensure the safety of the battery in the process of charging/discharging, $P$ shall be within the charging/discharging power limit of the battery: ",
+        "bbox": [
+            512,
+            420,
+            934,
+            480
+        ],
+        "page_idx": 4
+    },
+    {
+        "type": "equation",
+        "img_path": "images/5b1e6d7e12d2261dfa990d886040d32cdc0ff124f4ef0d14706656cc18127f6a.jpg",
+        "text": "$$\nP _ { \\mathrm { d i s . m a x } } \\leq P \\leq P _ { \\mathrm { c h a r . m a x } }\n$$",
+        "text_format": "latex",
+        "bbox": [
+            626,
+            489,
+            807,
+            506
+        ],
+        "page_idx": 4
+    },
+    {
+        "type": "text",
+        "text": "where $P _ { \\mathrm { d i s . m a x } }$ and $P _ { \\mathrm { c h a r . m a x } }$ are the maximum discharging power and the maximum charging power that the battery can withstand under safe operation conditions respectively. ",
+        "bbox": [
+            513,
+            514,
+            934,
+            558
+        ],
+        "page_idx": 4
+    },
+    {
+        "type": "text",
+        "text": "III. MADMI-TD3 ",
+        "text_level": 1,
+        "bbox": [
+            515,
+            574,
+            635,
+            588
+        ],
+        "page_idx": 4
+    },
+    {
+        "type": "text",
+        "text": "A. DEEP DETERMINISTIC POLICY GRADIENT (DDPG) ",
+        "text_level": 1,
+        "bbox": [
+            515,
+            589,
+            895,
+            603
+        ],
+        "page_idx": 4
+    },
+    {
+        "type": "text",
+        "text": "DDPG, an actor-critic framework algorithm of deep reinforcement learning, incorporates deep learning neural networks into the deterministic policy gradient (DPG): ",
+        "bbox": [
+            512,
+            606,
+            934,
+            650
+        ],
+        "page_idx": 4
+    },
+    {
+        "type": "text",
+        "text": "DDPG only employs an actor network to explore the environment, which will lead to a large amount of redundancy in the information used by agent. Thus resulting in slow parameter update. It is difficult to ensure the diversity of samples and easy to fall into the local optimum. ",
+        "bbox": [
+            513,
+            652,
+            935,
+            727
+        ],
+        "page_idx": 4
+    },
+    {
+        "type": "text",
+        "text": "B. MADMI-TD3 FRAMEWORK ",
+        "text_level": 1,
+        "bbox": [
+            515,
+            742,
+            730,
+            757
+        ],
+        "page_idx": 4
+    },
+    {
+        "type": "text",
+        "text": "MADMI-TD3 is a deep reinforcement learning algorithm developed from DDPG [33], [34]. In order to overcome the over-estimation of $\\mathrm { Q }$ value [35], [36] and the low training efficiency problem [37] in DDPG, the algorithm adopted seven techniques for improvement of the stability and training efficiency. ",
+        "bbox": [
+            513,
+            759,
+            935,
+            850
+        ],
+        "page_idx": 4
+    },
+    {
+        "type": "text",
+        "text": "1) CLIPPED MULTIPLE Q-LEARNING STRATEGY ",
+        "text_level": 1,
+        "bbox": [
+            515,
+            865,
+            838,
+            881
+        ],
+        "page_idx": 4
+    },
+    {
+        "type": "text",
+        "text": "MADMI-TD3 employs the clipped multiple Q-learning strategy to calculate the target value, and the formula is as follows: ",
+        "bbox": [
+            512,
+            882,
+            934,
+            913
+        ],
+        "page_idx": 4
+    },
+    {
+        "type": "equation",
+        "img_path": "images/63e60076b40c473f09b34511e3e22d4cbf88171cb2cacf9ed9813fd2709d9ae6.jpg",
+        "text": "$$\n\\begin{array} { r } { \\boldsymbol { y } _ { t } ^ { 1 } = \\boldsymbol { r } ( s _ { t } , a _ { t } ) + \\gamma \\operatorname* { m i n } _ { i = 1 , 2 } \\boldsymbol { Q } _ { \\theta _ { i } ^ { \\prime } } \\left( s _ { t + 1 } , \\pi _ { \\phi _ { 1 } } ( s _ { t + 1 } ) \\right) } \\end{array}\n$$",
+        "text_format": "latex",
+        "bbox": [
+            546,
+            918,
+            887,
+            939
+        ],
+        "page_idx": 4
+    },
+    {
+        "type": "discarded",
+        "text": "J. Li, T. Yu: VGA-AGC Based on Deep Reinforcement Learning ",
+        "bbox": [
+            605,
+            30,
+            934,
+            42
+        ],
+        "page_idx": 4
+    },
+    {
+        "type": "discarded",
+        "text": "IEEE Access' ",
+        "bbox": [
+            59,
+            20,
+            194,
+            40
+        ],
+        "page_idx": 4
+    },
+    {
+        "type": "discarded",
+        "text": "VOLUME 8, 2020 ",
+        "bbox": [
+            852,
+            951,
+            935,
+            961
+        ],
+        "page_idx": 4
+    },
+    {
+        "type": "discarded",
+        "text": "182208 ",
+        "bbox": [
+            62,
+            951,
+            104,
+            961
+        ],
+        "page_idx": 4
+    },
+    {
+        "type": "text",
+        "text": "To reduce the cost of training, each explorer used an independent actor network and two critic networks. $\\pi _ { \\phi 1 }$ is the strategy of actor network which is updated based on $\\mathbf { Q } _ { \\theta 1 }$ of the critic network. $y _ { t } ^ { 2 }$ and $y _ { t } ^ { 1 }$ are equal. $\\mathbf { Q } _ { \\theta ^ { \\prime } 2 }$ is the values of critic network. ",
+        "bbox": [
+            60,
+            81,
+            482,
+            157
+        ],
+        "page_idx": 5
+    },
+    {
+        "type": "text",
+        "text": "2) STRATEGY DELAYED UPDATING ",
+        "text_level": 1,
+        "bbox": [
+            62,
+            172,
+            303,
+            186
+        ],
+        "page_idx": 5
+    },
+    {
+        "type": "text",
+        "text": "MADMI-TD3 updates the actor network one time after the critic network is updated $d$ times, so as to ensure that the actor network can be updated as the Q value error is low, thus improving the updating efficiency of actor network. ",
+        "bbox": [
+            60,
+            189,
+            480,
+            249
+        ],
+        "page_idx": 5
+    },
+    {
+        "type": "text",
+        "text": "3) SMOOTH REGULARIZATION OF TARGET STRATEGY ",
+        "text_level": 1,
+        "bbox": [
+            60,
+            265,
+            434,
+            278
+        ],
+        "page_idx": 5
+    },
+    {
+        "type": "text",
+        "text": "The algorithm introduced a regularization method to reduce the variance of the target values, and smooth the Q-value estimate by bootstrap of similar action: ",
+        "bbox": [
+            60,
+            282,
+            480,
+            326
+        ],
+        "page_idx": 5
+    },
+    {
+        "type": "equation",
+        "img_path": "images/426ee7ee46249768113a036c7c07eeeccc228e50552b2f417160ea87630d35e1.jpg",
+        "text": "$$\ny _ { t } = r ( s _ { t } , a _ { t } ) + \\mathrm { E } _ { \\varepsilon } \\left[ Q _ { \\theta ^ { \\prime } } \\left( s _ { t + 1 } , \\pi _ { \\phi ^ { \\prime } } ( s _ { t + 1 } ) + \\varepsilon \\right) \\right]\n$$",
+        "text_format": "latex",
+        "bbox": [
+            102,
+            332,
+            427,
+            352
+        ],
+        "page_idx": 5
+    },
+    {
+        "type": "text",
+        "text": "Moreover, smooth regularization is achieved by adding a random noise to the target strategy and averaging on mini-batch: ",
+        "bbox": [
+            59,
+            359,
+            480,
+            404
+        ],
+        "page_idx": 5
+    },
+    {
+        "type": "equation",
+        "img_path": "images/eccd48d4d50f147b363aa4b952c5e2193e18c2e52c65c0a8c7d94dc5de0b309b.jpg",
+        "text": "$$\n\\begin{array} { r l } & { y _ { t } = r ( s _ { t } , a _ { t } ) + \\gamma \\operatorname* { m i n } _ { i = 1 , 2 } Q _ { \\theta _ { t } } \\left( s _ { t + 1 } , \\pi _ { \\phi ^ { \\prime } } ( s _ { t + 1 } ) + \\varepsilon \\right) } \\\\ & { \\ \\varepsilon \\sim \\mathrm { c l i p } \\left( N ( 0 , \\sigma ) , - c , c \\right) } \\end{array}\n$$",
+        "text_format": "latex",
+        "bbox": [
+            65,
+            410,
+            435,
+            450
+        ],
+        "page_idx": 5
+    },
+    {
+        "type": "text",
+        "text": "4) DISTRIBUTED REINFORCEMENT LEARNING FRAMEWORK BY DECENTRALIZED IMPLEMENTATION AND CENTRALIZED TRAINING ",
+        "text_level": 1,
+        "bbox": [
+            59,
+            462,
+            473,
+            506
+        ],
+        "page_idx": 5
+    },
+    {
+        "type": "text",
+        "text": "In MADMI-TD3, each agent has multiple explorers, a leader and two shared experience pools, among which the leader includes two critic networks and an actor network. Each explorer has an actor network. Also, it has own network and environment. For an exploration environment with several different explorers, first, the explorers generate the transformation experience based on their own environment and add the transformation experience to the two experience buffer pools according to the criteria. Then the leader samples and transforms the experience from the experience buffer pools according to the criteria. After this, it keeps learning. To speed up the learning process of an agent, the input of the critic network in the leader should include the observed states and actions of other agents, so that each agent can have a comprehensive understanding of the environment, thus properly evaluating the strategy, and cooperating with other agents. Finally, the actor network in the explorer periodically updates its network parameters based on the latest actor network from the learner. Since multi-agent centralized training and decentralized execution are adopted, different explorers of multiple agents are grouped into one group. The distributed training is implement with multiple explorer teams in parallel, as described in Section 1.1.2. In the centralized training, each agent gets the action that needs to be performed in the current state according to its own strategy. After all agents interact with the environment. Each agent randomly selects experience from the experience pool to train their neural network. ",
+        "bbox": [
+            60,
+            510,
+            480,
+            936
+        ],
+        "page_idx": 5
+    },
+    {
+        "type": "text",
+        "text": "5) VARIABLE NOISE MODEL ",
+        "text_level": 1,
+        "bbox": [
+            515,
+            81,
+            710,
+            95
+        ],
+        "page_idx": 5
+    },
+    {
+        "type": "text",
+        "text": "In the algorithm proposed, random noise with different variances is adopted to actor networks of different explorers, so as to produce different samples. The random noise model employs Gaussian noise or ornstein-uhlenbeck (OU) noise model randomly, so as to increase the randomness and diversity of the explored samples. ",
+        "bbox": [
+            513,
+            98,
+            934,
+            189
+        ],
+        "page_idx": 5
+    },
+    {
+        "type": "equation",
+        "img_path": "images/941e56baf97f4d47390bdeade9c53be6618ed7ddccab84d8b6668a1e23f0978f.jpg",
+        "text": "$$\n\\mathrm { n o s i e } = N ( 0 , \\sigma ) \\quad \\mathrm { o r } \\mathrm { O U }\n$$",
+        "text_format": "latex",
+        "bbox": [
+            626,
+            196,
+            809,
+            214
+        ],
+        "page_idx": 5
+    },
+    {
+        "type": "text",
+        "text": "6) CLASSIFIED EXPERIENCE REPLAY ",
+        "text_level": 1,
+        "bbox": [
+            515,
+            230,
+            765,
+            244
+        ],
+        "page_idx": 5
+    },
+    {
+        "type": "text",
+        "text": "The algorithm proposed uses the classification criteria for the mean value of immediate rewards: two completely independent experience buffer pools are used to store experience samples. When the network model is initialized, the average value of immediate reward value of all samples in the two experience buffer pools is set to 0. During training, the immediate reward value is compared with the average value of the sample data. If the immediate reward value in the experience sample is greater than $r _ { a }$ which is the mean of all the immediate reward values in the experience sample, store the sample in experience buffer pool 1, otherwise store it in experience buffer pool 2. ",
+        "bbox": [
+            515,
+            246,
+            934,
+            428
+        ],
+        "page_idx": 5
+    },
+    {
+        "type": "text",
+        "text": "7) ‘‘WARM BOOT’’ OF EXPERIENCE POOL ",
+        "text_level": 1,
+        "bbox": [
+            515,
+            445,
+            800,
+            459
+        ],
+        "page_idx": 5
+    },
+    {
+        "type": "text",
+        "text": "To improve the algorithm in optimizing features, so as not to lose the direction for optimizing due to too many low-value samples learnt by the algorithm at the beginning of the training in the early stages of the training, in this article, the experience pool is designed in a way of ‘‘warm boot’’, that is, before the formal training, let each agent conduct ‘‘warmup’’ training, so as to produce some samples and classify the samples based on the principle of classified replay. Then according to the reward value, the sample in experience pool 1 obtained by ‘‘warm-up’’ training is divided into two parts according to the classification criteria, which are put into experience pool 1 and experience pool 2 respectively. In both experience pools, samples of ‘‘warm-up’’ training with high reward value are left in advance, so that the algorithm will not to drift during formal training, thus obtaining a better solution and accelerating the convergence speed. ",
+        "bbox": [
+            515,
+            461,
+            934,
+            705
+        ],
+        "page_idx": 5
+    },
+    {
+        "type": "text",
+        "text": "During training, as to pool 1, $n _ { \\xi }$ samples can be gotten with the probability of $\\xi$ . In pool 2, $n _ { ( 1 - \\xi ) }$ samples can be gotten with the probability of $1 / - \\xi$ . The detailed framework is displayed in Fig. 2. The explicit process is displayed in Table. 1. ",
+        "bbox": [
+            513,
+            707,
+            934,
+            767
+        ],
+        "page_idx": 5
+    },
+    {
+        "type": "text",
+        "text": "IV. VGA-AGC SYSTEM BASED ON MADMI-TD3 IN PERFORMANCE-BASED FREQUENCY REGULATION MARKET ",
+        "text_level": 1,
+        "bbox": [
+            513,
+            783,
+            878,
+            827
+        ],
+        "page_idx": 5
+    },
+    {
+        "type": "text",
+        "text": "A. KING AGENT-CONTROLLER AGENT 1) ACTION SPACE ",
+        "bbox": [
+            513,
+            829,
+            789,
+            859
+        ],
+        "page_idx": 5
+    },
+    {
+        "type": "text",
+        "text": "For any control interval, the output of king agent is the total generation power command ${ \\Delta P _ { \\mathrm { o r d e r - } } } \\Sigma ^ { ( k ) }$ , and so the action space is as follows: ",
+        "bbox": [
+            513,
+            863,
+            934,
+            906
+        ],
+        "page_idx": 5
+    },
+    {
+        "type": "equation",
+        "img_path": "images/c4e848b5c46aef6aa1baff8ec842cc6287ca41678d5e57c8c3c53e575c601704.jpg",
+        "text": "$$\n\\left[ \\Delta P _ { \\mathrm { o r d e r - } } \\sum ( k ) \\right]\n$$",
+        "text_format": "latex",
+        "bbox": [
+            659,
+            914,
+            774,
+            934
+        ],
+        "page_idx": 5
+    },
+    {
+        "type": "discarded",
+        "text": "IEEE Access' ",
+        "bbox": [
+            796,
+            20,
+            932,
+            39
+        ],
+        "page_idx": 5
+    },
+    {
+        "type": "discarded",
+        "text": "J. Li, T. Yu: VGA-AGC Based on Deep Reinforcement Learning ",
+        "bbox": [
+            60,
+            30,
+            390,
+            42
+        ],
+        "page_idx": 5
+    },
+    {
+        "type": "discarded",
+        "text": "182209 ",
+        "bbox": [
+            892,
+            951,
+            934,
+            961
+        ],
+        "page_idx": 5
+    },
+    {
+        "type": "discarded",
+        "text": "VOLUME 8, 2020 ",
+        "bbox": [
+            60,
+            952,
+            142,
+            961
+        ],
+        "page_idx": 5
+    },
+    {
+        "type": "image",
+        "img_path": "images/9954ba491f7499ffc3d1673d8cdea5f15b881c576e28ae8aaa423d0f17c1b19a.jpg",
+        "image_caption": [
+            "FIGURE 2. VGA-AGC framework based on MADMI-TD3 algorithm. "
+        ],
+        "image_footnote": [],
+        "bbox": [
+            223,
+            85,
+            776,
+            437
+        ],
+        "page_idx": 6
+    },
+    {
+        "type": "text",
+        "text": "1:INITIALIZEparameters $\\theta _ { 1 }$ and $\\theta _ { 2 }$ ofcriticnetworksin learner,aswell as parameter $\\phi$ of the actor network. Initialize the target network parameter, Experience buffer pools: $D _ { 1 }$ and $D _ { 2 }$ ,discount factor $\\gamma$ ,maximum episode number: $E$ ; maximum time step of each episode: $T _ { \\mathrm { m a x } }$ , sampling probability for experience buffer pool $1 ; \\xi$ ,samplingprobabilityforexperiencebufferpool $1 { : } 1 { - } \\xi .$ Complete thewarm boot of the experience pools,group the multi-agent explorers to form explorer groups, 7 actors networks each group, with each agent corresponding to one of the actors networks. ",
+        "bbox": [
+            79,
+            526,
+            461,
+            604
+        ],
+        "page_idx": 6
+    },
+    {
+        "type": "text",
+        "text": "2:FORepisode $^ { = 1 }$ $E$ do(Train $E$ episodes from 1 to $E$ ",
+        "bbox": [
+            81,
+            604,
+            338,
+            613
+        ],
+        "page_idx": 6
+    },
+    {
+        "type": "text",
+        "text": "Explorer team: ",
+        "text_level": 1,
+        "bbox": [
+            81,
+            613,
+            156,
+            622
+        ],
+        "page_idx": 6
+    },
+    {
+        "type": "text",
+        "text": "3: Initializethe noisei of each actor network for explorer group $( i = 1 , 2 , 3 , . . . , n )$   \n4:Get the initial state $s _ { t } ^ { \\mathrm { i } }$ of the actor network for explorer group i.   \n5. Get parameter $\\phi _ { i }$ for each actor network from leader.   \n6:Inexplorer groupi,FOR $t { = } 1$ $T _ { \\mathrm { m a x } }$ do   \n7: Select the action $a _ { r } ^ { i } = \\mu { \\left( s _ { i } ^ { i } | \\mathbf { \\boldsymbol { \\theta } } _ { i } ^ { \\mu } \\right) } + n o i s e _ { i }$   \n8: Execute the action to get the immediate reward value and the next state $r _ { r + 1 } ^ { \\prime }$   \n9.Store the immediate reward values from the experience samplee $= \\left( s _ { r } ^ { i } , a _ { r } ^ { i } , r _ { r } ^ { i } , s _ { r + 1 } ^ { i } \\right)$ in   \nExperience buffer pool $D _ { 1 }$ or $D _ { 2 }$ ",
+        "bbox": [
+            79,
+            624,
+            460,
+            704
+        ],
+        "page_idx": 6
+    },
+    {
+        "type": "text",
+        "text": "Leader: ",
+        "text_level": 1,
+        "bbox": [
+            81,
+            705,
+            121,
+            713
+        ],
+        "page_idx": 6
+    },
+    {
+        "type": "text",
+        "text": "10: Sample a mini-batch from experience buffer pools 1 and 2. With probability of $\\xi , 1 - \\xi$ ,select $n _ { \\zeta }$ experience samples from $D _ { 1 }$ ,and $n ( 1 { - } \\xi )$ experiencesamples from $D _ { 2 }$ ： $\\Big ( s _ { t } ^ { j } , a _ { t } ^ { j } , r \\Big ( s _ { t } ^ { j } , a _ { t } ^ { j } \\Big ) , s _ { t + 1 } ^ { j } \\Big ) , \\quad j = 1 , . . . , N , N = n _ { \\xi } + n _ { 1 - \\xi }$ ",
+        "bbox": [
+            81,
+            714,
+            460,
+            745
+        ],
+        "page_idx": 6
+    },
+    {
+        "type": "text",
+        "text": "11: Use the target network to get the action.   \n12:Calculate the target value for each transfer experience inminibatch.   \n13:Update $\\theta _ { i }$ according to the gradienti.   \n14: IFt mod $d$ then (update the actor network every d critic network updates).   \n15:update $\\phi$ according to the gradient. ",
+        "bbox": [
+            79,
+            746,
+            439,
+            797
+        ],
+        "page_idx": 6
+    },
+    {
+        "type": "text",
+        "text": "END IF END FOR END FOR as follows: ",
+        "bbox": [
+            81,
+            805,
+            133,
+            833
+        ],
+        "page_idx": 6
+    },
+    {
+        "type": "text",
+        "text": "",
+        "bbox": [
+            513,
+            498,
+            590,
+            512
+        ],
+        "page_idx": 6
+    },
+    {
+        "type": "equation",
+        "img_path": "images/c08ec7d8a08512d33b1d27ac914ff4836626023012b4cad33871ca5b3d94cf6d.jpg",
+        "text": "$$\n[ \\Delta f \\quad \\int _ { 0 } ^ { t } \\Delta f d t \\quad \\int _ { 0 } ^ { t } e _ { A C E } d t e _ { A C E } ]\n$$",
+        "text_format": "latex",
+        "bbox": [
+            593,
+            520,
+            842,
+            557
+        ],
+        "page_idx": 6
+    },
+    {
+        "type": "text",
+        "text": "3) REWARD FUNCTION ",
+        "text_level": 1,
+        "bbox": [
+            513,
+            569,
+            678,
+            583
+        ],
+        "page_idx": 6
+    },
+    {
+        "type": "text",
+        "text": "The reward function is as follows: ",
+        "bbox": [
+            515,
+            585,
+            751,
+            599
+        ],
+        "page_idx": 6
+    },
+    {
+        "type": "equation",
+        "img_path": "images/8f0e2ab785b62eb81e051f22b27086baa1d33b0ab623dc5c3898207db50aebda.jpg",
+        "text": "$$\n\\begin{array} { c } { r ( t ) = - \\left[ \\mu _ { 1 } \\Delta f ( k ) ^ { 2 } + \\mu _ { 2 } \\left| e _ { A C E } ( k ) \\right| \\right] + A } \\\\ { A = \\left\\{ \\begin{array} { l l } { 2 } & { | \\Delta f ( t ) | < 0 . 0 5 } \\\\ { 0 } & { | \\Delta f ( t ) | \\geq 0 . 0 5 } \\end{array} \\right. } \\end{array}\n$$",
+        "text_format": "latex",
+        "bbox": [
+            572,
+            606,
+            873,
+            679
+        ],
+        "page_idx": 6
+    },
+    {
+        "type": "text",
+        "text": "where A is the control reward item, and when the absolute value of frequency deviation is less than 0.05, it is equal to 2. ",
+        "bbox": [
+            512,
+            686,
+            934,
+            717
+        ],
+        "page_idx": 6
+    },
+    {
+        "type": "text",
+        "text": "B. GENERAL AGENT – TOTAL DISPATCH AGENT ",
+        "text_level": 1,
+        "bbox": [
+            517,
+            734,
+            857,
+            748
+        ],
+        "page_idx": 6
+    },
+    {
+        "type": "text",
+        "text": "1) ACTION SPACE ",
+        "text_level": 1,
+        "bbox": [
+            515,
+            750,
+            644,
+            764
+        ],
+        "page_idx": 6
+    },
+    {
+        "type": "text",
+        "text": "In order to meet the power balance constraint, as shown in formula (29), the participation factors of each generation unit are to satisfy the following formula: ",
+        "bbox": [
+            512,
+            767,
+            935,
+            813
+        ],
+        "page_idx": 6
+    },
+    {
+        "type": "equation",
+        "img_path": "images/765d65838997d5ac3d2e8fce281974fbe7945c4c240d6d123592d5089bc7955f.jpg",
+        "text": "$$\n0 \\leq a _ { G i } \\leq 1 , \\quad \\sum _ { i = 1 } ^ { n } a _ { G i } = 1\n$$",
+        "text_format": "latex",
+        "bbox": [
+            618,
+            822,
+            817,
+            867
+        ],
+        "page_idx": 6
+    },
+    {
+        "type": "text",
+        "text": "2) STATE SPACE ",
+        "text_level": 1,
+        "bbox": [
+            60,
+            874,
+            177,
+            888
+        ],
+        "page_idx": 6
+    },
+    {
+        "type": "text",
+        "text": "The state space is compose of frequency deviation $\\Delta f$ , the time integral of frequency deviation $\\textstyle ( \\int _ { 0 } ^ { t } \\Delta f d t )$ , the ACE $\\mathrm { e } _ { A C E }$ and the time integral of it $\\textstyle ( \\int _ { 0 } ^ { t } e _ { A C E } d t )$ . It can be shown ",
+        "bbox": [
+            59,
+            891,
+            482,
+            938
+        ],
+        "page_idx": 6
+    },
+    {
+        "type": "text",
+        "text": "To meet the requirement of formula (29), suppose that it has $n$ units, but participation factors only need to be allocated to $n - 1$ of them in each AGC dispatch period. The participation factor for the nth group can be calculated ",
+        "bbox": [
+            513,
+            875,
+            934,
+            937
+        ],
+        "page_idx": 6
+    },
+    {
+        "type": "discarded",
+        "text": "IEEE Access' ",
+        "bbox": [
+            59,
+            20,
+            194,
+            39
+        ],
+        "page_idx": 6
+    },
+    {
+        "type": "discarded",
+        "text": "J. Li, T. Yu: VGA-AGC Based on Deep Reinforcement Learning ",
+        "bbox": [
+            605,
+            30,
+            934,
+            40
+        ],
+        "page_idx": 6
+    },
+    {
+        "type": "discarded",
+        "text": "VOLUME 8, 2020 ",
+        "bbox": [
+            852,
+            952,
+            934,
+            961
+        ],
+        "page_idx": 6
+    },
+    {
+        "type": "discarded",
+        "text": "182210 ",
+        "bbox": [
+            62,
+            951,
+            105,
+            961
+        ],
+        "page_idx": 6
+    },
+    {
+        "type": "text",
+        "text": "as below: ",
+        "bbox": [
+            60,
+            81,
+            128,
+            95
+        ],
+        "page_idx": 7
+    },
+    {
+        "type": "equation",
+        "img_path": "images/cd74257636828822100deb98628d12f6b57aff09e3e4d2447c704c960bd171e4.jpg",
+        "text": "$$\na _ { G n } = 1 - \\sum _ { i = 1 } ^ { n - 1 } a _ { G i }\n$$",
+        "text_format": "latex",
+        "bbox": [
+            197,
+            99,
+            333,
+            147
+        ],
+        "page_idx": 7
+    },
+    {
+        "type": "text",
+        "text": "In this article, generation unit group $n$ is defined as the balanced unit group, and the unit group with large regulation capacity is selected as the balancing unit group, and the action is: ",
+        "bbox": [
+            59,
+            152,
+            480,
+            212
+        ],
+        "page_idx": 7
+    },
+    {
+        "type": "equation",
+        "img_path": "images/a959652cc28941957cc7a2333953fbddd97e800ba5657695361507e76a37b11b.jpg",
+        "text": "$$\n[ a _ { G 1 } \\quad a _ { G 2 } \\quad a _ { G 3 } \\quad a _ { G 4 } ]\n$$",
+        "text_format": "latex",
+        "bbox": [
+            178,
+            223,
+            352,
+            241
+        ],
+        "page_idx": 7
+    },
+    {
+        "type": "text",
+        "text": "Constraints: ",
+        "bbox": [
+            59,
+            250,
+            145,
+            264
+        ],
+        "page_idx": 7
+    },
+    {
+        "type": "equation",
+        "img_path": "images/8009f84a067311b7a86700de298c97171535659de3659d8def9423b4d35f15f6.jpg",
+        "text": "$$\n\\left\\{ \\begin{array} { l l } { { \\displaystyle \\sum _ { i = 1 } ^ { 4 } a _ { G i } < 1 } } \\\\ { { \\displaystyle a _ { G 5 } = 1 - \\sum _ { i = 1 } ^ { 4 } a _ { G i } } } \\end{array} \\right.\n$$",
+        "text_format": "latex",
+        "bbox": [
+            178,
+            269,
+            331,
+            358
+        ],
+        "page_idx": 7
+    },
+    {
+        "type": "text",
+        "text": "2) STATE SPACE ",
+        "text_level": 1,
+        "bbox": [
+            60,
+            368,
+            178,
+            382
+        ],
+        "page_idx": 7
+    },
+    {
+        "type": "text",
+        "text": "State space of the general agent is composed of the total AGC generation power command $\\Delta P _ { \\mathrm { o r d e r - } } \\sum$ , $\\Delta P _ { G G 1 }$ , $\\Delta P _ { G G 2 }$ , $\\Delta P _ { G G 3 }$ , $\\Delta P _ { G G 4 }$ , $\\Delta P _ { G G 5 }$ which are the outputs of different units respectively. It can be shown in formula (33). ",
+        "bbox": [
+            59,
+            384,
+            482,
+            445
+        ],
+        "page_idx": 7
+    },
+    {
+        "type": "equation",
+        "img_path": "images/6435174a9c16836b9b3ca2d95472da35122c0aa858e5551d4dc2898be49b59fb.jpg",
+        "text": "$$\n[ \\Delta P _ { \\mathrm { o r d e r - } \\sum } \\ \\Delta P _ { G G 1 } \\ \\Delta P _ { G G 2 } \\ \\Delta P _ { G G 3 } \\ \\Delta P _ { G G 4 } \\ \\Delta P _ { G G 5 } ]\n$$",
+        "text_format": "latex",
+        "bbox": [
+            67,
+            455,
+            460,
+            474
+        ],
+        "page_idx": 7
+    },
+    {
+        "type": "text",
+        "text": "3) REWARD FUNCTION ",
+        "text_level": 1,
+        "bbox": [
+            60,
+            506,
+            225,
+            520
+        ],
+        "page_idx": 7
+    },
+    {
+        "type": "text",
+        "text": "In order to keep the forms of reward function consistent, the score of regulation mileage comprehensive frequency regulation performance index is the historical average value obtained through a long-term simulation. ",
+        "bbox": [
+            59,
+            523,
+            480,
+            583
+        ],
+        "page_idx": 7
+    },
+    {
+        "type": "equation",
+        "img_path": "images/931a4c95ebbd095eeb5c273b28e89905b01f222d75ae7723448be52cb62ac375.jpg",
+        "text": "$$\n\\begin{array} { c } { { r ( k ) = - \\displaystyle \\left[ \\mu _ { 1 } ^ { G } \\Delta P _ { e r r o r - G } ^ { 2 } ( k ) + \\mu _ { 2 } ^ { G } \\sum _ { i = 1 } ^ { 5 } { \\cal D } _ { i } ( k ) \\right] + \\sigma } } \\\\ { { \\sigma = \\displaystyle \\left\\{ - 0 . 5 \\quad a _ { G n } < 0 \\right. } } \\\\ { { 0 \\qquad a _ { G n } \\geq 0 } } \\end{array}\n$$",
+        "text_format": "latex",
+        "bbox": [
+            81,
+            590,
+            440,
+            680
+        ],
+        "page_idx": 7
+    },
+    {
+        "type": "text",
+        "text": "where $\\sigma$ is the penalty term. If the participation factor of balanced units is less than $0 \\sigma$ is equal to $- 0 . 5$ . ",
+        "bbox": [
+            60,
+            685,
+            482,
+            714
+        ],
+        "page_idx": 7
+    },
+    {
+        "type": "text",
+        "text": "C. LORD AGENT J – SUB DISPATCH AGENT ",
+        "text_level": 1,
+        "bbox": [
+            62,
+            731,
+            369,
+            745
+        ],
+        "page_idx": 7
+    },
+    {
+        "type": "text",
+        "text": "Several lord agents have similar state space, action space and reward functions. ",
+        "bbox": [
+            59,
+            748,
+            480,
+            777
+        ],
+        "page_idx": 7
+    },
+    {
+        "type": "text",
+        "text": "1) ACTION SPACE ",
+        "text_level": 1,
+        "bbox": [
+            62,
+            794,
+            190,
+            808
+        ],
+        "page_idx": 7
+    },
+    {
+        "type": "text",
+        "text": "In this article, unit $n$ is defined as a balanced unit, For the lord agent $j ( j = 1 , 2 , 3 , 4 , 5 )$ , the action space is as follows: ",
+        "bbox": [
+            59,
+            810,
+            482,
+            841
+        ],
+        "page_idx": 7
+    },
+    {
+        "type": "equation",
+        "img_path": "images/d600869a016809b98895ecc05a34354691e643d37b3bfbee19fd68c64b573184.jpg",
+        "text": "$$\n\\left\\{ \\begin{array} { l l } { { \\displaystyle \\left[ a _ { L j 1 } a _ { L j 2 } \\ldots a _ { L j i } \\ldots a _ { L j ( n - 1 ) } \\right] , } } & { { \\displaystyle \\sum _ { i = 1 } ^ { n - 1 } a _ { L j i } < 1 } } \\\\ { { } } & { { } } \\\\ { { a _ { L j n } = 1 - \\sum _ { i = 1 } ^ { n - 1 } a _ { L j i } } } \\end{array} \\right.\n$$",
+        "text_format": "latex",
+        "bbox": [
+            83,
+            847,
+            425,
+            934
+        ],
+        "page_idx": 7
+    },
+    {
+        "type": "text",
+        "text": "2) STATE SPACE ",
+        "text_level": 1,
+        "bbox": [
+            515,
+            81,
+            630,
+            95
+        ],
+        "page_idx": 7
+    },
+    {
+        "type": "text",
+        "text": "State space of the general agent is composed of the AGC generation power command $\\Delta P _ { \\mathrm { o r d e r } - j }$ input by the lord agent $j$ and the actual output of $n$ units $\\Delta P _ { G i } ( i = 1 , 2 , 3 , . . . , n )$ , which are managed by the lord agent $j .$ . It can be shown in formula (37). ",
+        "bbox": [
+            513,
+            98,
+            935,
+            173
+        ],
+        "page_idx": 7
+    },
+    {
+        "type": "equation",
+        "img_path": "images/b0b06dab65b76c23236ac3b58814115a0e46211629c4c33e75202e6e667071a0.jpg",
+        "text": "$$\n[ \\Delta P _ { o r d e r - i } \\quad \\Delta P _ { G 1 - L - j } \\quad \\Delta P _ { G 2 - L - j } \\quad . . . . \\Delta P _ { G n - L - j } ]\n$$",
+        "text_format": "latex",
+        "bbox": [
+            539,
+            185,
+            895,
+            204
+        ],
+        "page_idx": 7
+    },
+    {
+        "type": "text",
+        "text": "3) REWARD FUNCTIONS ",
+        "text_level": 1,
+        "bbox": [
+            515,
+            218,
+            687,
+            232
+        ],
+        "page_idx": 7
+    },
+    {
+        "type": "text",
+        "text": "As shown in formulas (38)-(39). ",
+        "bbox": [
+            513,
+            235,
+            739,
+            249
+        ],
+        "page_idx": 7
+    },
+    {
+        "type": "equation",
+        "img_path": "images/1f21b652b9ee63c82efae5b1cbfa5c88000449d8ac46a8482b4183b59917c5d5.jpg",
+        "text": "$$\n\\begin{array} { c } { { r ( k ) = - \\displaystyle \\left[ \\mu _ { 1 } ^ { L } \\Delta P _ { e r r o r - L - j } ^ { 2 } ( t ) + \\mu _ { 2 } ^ { L } \\sum _ { n _ { j } = 1 } ^ { n _ { j } } d _ { L - j } ^ { n _ { j } } ( t ) \\right] + \\rho } } \\\\ { { \\rho = \\left\\{ \\begin{array} { l l } { { - 0 . 5 } } & { { a _ { L j n } < 0 } } \\\\ { { 0 } } & { { a _ { L j n } \\geq 0 } } \\end{array} \\right. } } \\end{array}\n$$",
+        "text_format": "latex",
+        "bbox": [
+            520,
+            257,
+            892,
+            352
+        ],
+        "page_idx": 7
+    },
+    {
+        "type": "text",
+        "text": "D. PARAMETER SELECTION ",
+        "text_level": 1,
+        "bbox": [
+            515,
+            363,
+            715,
+            377
+        ],
+        "page_idx": 7
+    },
+    {
+        "type": "text",
+        "text": "The weight coefficient in the reward function and the hyperparameter design in the pre-learning are as shown in Table 2. ",
+        "bbox": [
+            513,
+            381,
+            934,
+            410
+        ],
+        "page_idx": 7
+    },
+    {
+        "type": "table",
+        "img_path": "images/05027657c15a5bd7b7561e02a53b2dc689f4ce1477592b157894745a906f7e12.jpg",
+        "table_caption": [
+            "TABLE 2. Parameter settings. "
+        ],
+        "table_footnote": [],
+        "table_body": "<table><tr><td>Parameter</td><td>Value</td></tr><tr><td>Critic learning rate</td><td>0.0009</td></tr><tr><td>Actor learning rate</td><td>0.0009</td></tr><tr><td> Discount factor</td><td>0.9</td></tr><tr><td>Number of explorer groups</td><td>5</td></tr><tr><td> Selection probability for Experience pool 1</td><td>0.89</td></tr><tr><td>Target action noise variance</td><td>0.015</td></tr><tr><td>Updating interval of strategy network</td><td>2</td></tr><tr><td>Size of Experience pools 1,2</td><td>3000000</td></tr><tr><td> Noise model of Explorer groups 1~3</td><td> gaussian noise</td></tr><tr><td>Noise model of Explorer groups 4~5</td><td>OU noise</td></tr></table>",
+        "bbox": [
+            517,
+            457,
+            928,
+            656
+        ],
+        "page_idx": 7
+    },
+    {
+        "type": "text",
+        "text": "$\\pmb { \\nu } .$ SIMULATION VERIFICATION ",
+        "text_level": 1,
+        "bbox": [
+            515,
+            689,
+            743,
+            703
+        ],
+        "page_idx": 7
+    },
+    {
+        "type": "text",
+        "text": "To verify the effectiveness of the proposed VGA-AGC based on MADMI-TD3, the conventional AGC framework $( \\mathrm { P I } + \\mathrm { G A }$ , $\\mathrm { P I } + \\mathsf { P R O P } )$ and VGA-AGC based on deep reinforcement learning algorithm (MADMI-DDPG, TD3 and DDPG) are introduced as the comparisons. ",
+        "bbox": [
+            513,
+            704,
+            935,
+            780
+        ],
+        "page_idx": 7
+    },
+    {
+        "type": "text",
+        "text": "The interconnected power grid system of a province includes 32 regulation units. The specific control model is shown in Figure 3, and the parameters for the units are shown in Table 5. ",
+        "bbox": [
+            513,
+            782,
+            934,
+            841
+        ],
+        "page_idx": 7
+    },
+    {
+        "type": "text",
+        "text": "A. SIMULATION OF A PROVINCIAL INTERCONNECTED POWER GRID UNDER RANDOM STEP DISTURBANCE ",
+        "text_level": 1,
+        "bbox": [
+            512,
+            859,
+            904,
+            887
+        ],
+        "page_idx": 7
+    },
+    {
+        "type": "text",
+        "text": "1) PRE-LEARNING STAGE ",
+        "bbox": [
+            515,
+            890,
+            694,
+            904
+        ],
+        "page_idx": 7
+    },
+    {
+        "type": "text",
+        "text": "In the pre-learning stage, a durative sinusoidal disturbance with cycle of 3600s, amplitude of 1800MW, duration of ",
+        "bbox": [
+            513,
+            906,
+            934,
+            937
+        ],
+        "page_idx": 7
+    },
+    {
+        "type": "discarded",
+        "text": "IEEE Access' ",
+        "bbox": [
+            796,
+            20,
+            932,
+            39
+        ],
+        "page_idx": 7
+    },
+    {
+        "type": "discarded",
+        "text": "J. Li, T. Yu: VGA-AGC Based on Deep Reinforcement Learning ",
+        "bbox": [
+            60,
+            30,
+            392,
+            42
+        ],
+        "page_idx": 7
+    },
+    {
+        "type": "discarded",
+        "text": "VOLUME 8, 2020 ",
+        "bbox": [
+            59,
+            951,
+            142,
+            962
+        ],
+        "page_idx": 7
+    },
+    {
+        "type": "discarded",
+        "text": "182211 ",
+        "bbox": [
+            892,
+            951,
+            932,
+            961
+        ],
+        "page_idx": 7
+    },
+    {
+        "type": "image",
+        "img_path": "images/124578f3743bcfd4d282c3fbc27f2ff34b69260735dabc1dfcef731f8c6edb5f.jpg",
+        "image_caption": [
+            "FIGURE 3. A provincial power grid AGC control chart. "
+        ],
+        "image_footnote": [],
+        "bbox": [
+            88,
+            88,
+            453,
+            487
+        ],
+        "page_idx": 8
+    },
+    {
+        "type": "text",
+        "text": "3600s and phase of $0 . 5 \\pi$ is added to area A. The specific control model diagram is shown in Figure 3, and the parameters for the generation units are shown in Table 2. The training chart is shown in Figure 4. ",
+        "bbox": [
+            59,
+            542,
+            480,
+            603
+        ],
+        "page_idx": 8
+    },
+    {
+        "type": "image",
+        "img_path": "images/0265cfcfe5f4a3862f7586ea6137ef34b1cf777224a2e53dd4ffe822886aba64.jpg",
+        "image_caption": [
+            "FIGURE 4. Training chart. "
+        ],
+        "image_footnote": [],
+        "bbox": [
+            64,
+            625,
+            467,
+            819
+        ],
+        "page_idx": 8
+    },
+    {
+        "type": "text",
+        "text": "In Fig. 4, the curve represents the mean of reward values of corresponding episodes for MADMI-TD3. Obviously, The average reward value of the MADMI-TD3 algorithm can smoothly converge to an optimal solution, and the algorithm is stable. ",
+        "bbox": [
+            60,
+            860,
+            482,
+            936
+        ],
+        "page_idx": 8
+    },
+    {
+        "type": "text",
+        "text": "2) STEP DISTURBANCE ONLINE TEST ",
+        "text_level": 1,
+        "bbox": [
+            515,
+            81,
+            772,
+            95
+        ],
+        "page_idx": 8
+    },
+    {
+        "type": "text",
+        "text": "For a power grid containing various regulation units, step load disturbance is used for testing. The amplitude is not more than 800MW. The results are shown in Figures 5-9 and Table 4. ",
+        "bbox": [
+            512,
+            98,
+            934,
+            141
+        ],
+        "page_idx": 8
+    },
+    {
+        "type": "text",
+        "text": "Figures 5-9 provide the online test results of VGA-AGC based on MADMI-TD3 MADMI-DDPG, MA-TD3 and MA-DDPG as well as the conventional combined algorithm $( \\mathrm { P I } + \\mathrm { G A }$ , $\\mathrm { P I } + \\mathrm { P R O P }$ ). According to Fig. 5, at the same moments, the 10-minute average CPS1 of MADMI-TD3 is significantly higher than that of the other six algorithms. MADMI-TD3 power control deviation is much smaller than that of conventional combination algorithm and the response rate is faster than that of conventional combination algorithm according to Fig. 6. This shows that the actual total output of generation unit by MADMI-TD3 algorithm is closer to the actual load disturbance. The reason for this is that in conventional combination algorithm, too many slow-response units are used for frequency regulation. In addition, the coordination of PI controller and generation command dispatch algorithm is not taken into account, which may cause fluctuation of total AGC generation power command output by PI controller (as shown in Fig. 7). Thus, the output of some generation units are regulated frequently, and ‘‘overregulation’’ is occurred, which can greatly increase the regulation mileage of some units, thus increasing the regulation mileage payment. In contrast, in the results of MADMI-TD3, more fast-response units are used for frequency regulation, such as hydroelectric units, renewable energy units, and flexible load (as shown in Fig. 8). Moreover, in the process of offline training, considering the coordination of agents, for king agent, there is no instability and discordance caused by the problem of cooperation between control algorithm and dispatch algorithm in the VGA-AGC based on MADMI-TD3. The king agent (controller) output can track load disturbance in real time and accurately. By MADMI-TD3, the actual total output of generation units is always close to the actual load disturbance as the control performance of AGC is significantly improved. Thus, the possibility of ‘‘overregulation’’, the regulation mileage as well as the regulation mileage payment is reduced. It also leads to a smaller change in the frequency deviation of MADMI-TD3 frequency compared with the conventional combination algorithm (as shown in Fig. 9) and the frequency recovered faster. As shown in Fig. 9, the regulation mileage payment for MADMI-TD3 algorithm is less than that for conventional combination algorithm. As shown in Table 3 for statistical results, in comparison of several algorithms, the $\\vert \\Delta f \\ \\vert , \\vert e _ { A C E } \\vert$ and regulation mileage payment for MADMI-TD3 are at minimum while $\\complement _ { C P S 1 }$ the mean CPS1 is at maximum. ",
+        "bbox": [
+            512,
+            144,
+            934,
+            204
+        ],
+        "page_idx": 8
+    },
+    {
+        "type": "image",
+        "img_path": "images/d1ef301d88331d060abac93e81ce8899ba558ba671d9c923714935d3135e4d2f.jpg",
+        "image_caption": [
+            "FIGURE 5. CPS1 in 10min of a provincial grid with step disturbance. "
+        ],
+        "image_footnote": [],
+        "bbox": [
+            515,
+            226,
+            920,
+            424
+        ],
+        "page_idx": 8
+    },
+    {
+        "type": "image",
+        "img_path": "images/dc8123858204d94817b5b5a61d00101cfd48c127b523208c1e8d602e88e4a70f.jpg",
+        "image_caption": [
+            "FIGURE 6. Total power regulation of a provincial grid with step disturbance. "
+        ],
+        "image_footnote": [],
+        "bbox": [
+            515,
+            460,
+            916,
+            656
+        ],
+        "page_idx": 8
+    },
+    {
+        "type": "image",
+        "img_path": "images/8dbdf6e5a740b23346a7827f3e59c593754ceefcdd1b08126dcddca99e0b349f.jpg",
+        "image_caption": [
+            "FIGURE 7. Total power generation command of a provincial grid with step disturbance. "
+        ],
+        "image_footnote": [],
+        "bbox": [
+            515,
+            699,
+            921,
+            898
+        ],
+        "page_idx": 8
+    },
+    {
+        "type": "discarded",
+        "text": "J. Li, T. Yu: VGA-AGC Based on Deep Reinforcement Learning ",
+        "bbox": [
+            605,
+            30,
+            934,
+            42
+        ],
+        "page_idx": 8
+    },
+    {
+        "type": "discarded",
+        "text": "IEEE Access' ",
+        "bbox": [
+            59,
+            20,
+            194,
+            39
+        ],
+        "page_idx": 8
+    },
+    {
+        "type": "discarded",
+        "text": "VOLUME 8, 2020 ",
+        "bbox": [
+            852,
+            952,
+            934,
+            961
+        ],
+        "page_idx": 8
+    },
+    {
+        "type": "discarded",
+        "text": "182212 ",
+        "bbox": [
+            62,
+            951,
+            104,
+            961
+        ],
+        "page_idx": 8
+    },
+    {
+        "type": "table",
+        "img_path": "images/e4fdd8ad1d2b4c2bf6afbafde3c1745b53a35290a6a1b411cfafde6cf0b8d34c.jpg",
+        "table_caption": [
+            "TABLE 3. Results of a provincial grid with step disturbance. "
+        ],
+        "table_footnote": [],
+        "table_body": "<table><tr><td> Algorithm</td><td>IAf/Hz</td><td>leACE//MW</td><td>CcPs1/%</td><td>Payment/S</td></tr><tr><td> MADMI-TD3</td><td>0.0490</td><td>9.861</td><td>197.531</td><td>646.785</td></tr><tr><td>MADMI-DDPG</td><td>0.0562</td><td>12.661</td><td>197.068</td><td>747.072</td></tr><tr><td> MA-TD3</td><td>0.0637</td><td>14.772</td><td>196.598</td><td>733.196</td></tr><tr><td>MA-DDPG</td><td>0.0647</td><td>14.772</td><td>196.419</td><td>747.072</td></tr><tr><td>PI+GA</td><td>0.0734</td><td>10.447</td><td>196.316</td><td>795.932</td></tr><tr><td>PI+PROP</td><td>0.0648</td><td>10.084</td><td>196.259</td><td>805.458</td></tr></table>",
+        "bbox": [
+            71,
+            107,
+            921,
+            257
+        ],
+        "page_idx": 9
+    },
+    {
+        "type": "image",
+        "img_path": "images/55321a400e2d2f3dca71054d38e2fe271ad7072483ba397f427ef5044cd2e326.jpg",
+        "image_caption": [
+            "FIGURE 8. Unit regulation power output of a provincial grid with step disturbance. "
+        ],
+        "image_footnote": [],
+        "bbox": [
+            67,
+            291,
+            470,
+            489
+        ],
+        "page_idx": 9
+    },
+    {
+        "type": "image",
+        "img_path": "images/65db5f943e966fc4e80eeee2902e74874cadae9eb79b135dc144716ba2804755.jpg",
+        "image_caption": [
+            "FIGURE 9. Frequency deviation of a provincial grid with step disturbance. "
+        ],
+        "image_footnote": [],
+        "bbox": [
+            62,
+            540,
+            468,
+            739
+        ],
+        "page_idx": 9
+    },
+    {
+        "type": "text",
+        "text": "",
+        "bbox": [
+            62,
+            785,
+            480,
+            936
+        ],
+        "page_idx": 9
+    },
+    {
+        "type": "text",
+        "text": "",
+        "bbox": [
+            515,
+            281,
+            934,
+            759
+        ],
+        "page_idx": 9
+    },
+    {
+        "type": "text",
+        "text": "Compared with other algorithms for the VGA-AGC framework, the MADMI-TD3 algorithm has the optimal control performance and the regulation mileage payment is lower than other algorithms. ",
+        "bbox": [
+            513,
+            760,
+            934,
+            820
+        ],
+        "page_idx": 9
+    },
+    {
+        "type": "text",
+        "text": "B. RANDOM POWER DISTURBANCE ONLINE TEST ",
+        "text_level": 1,
+        "bbox": [
+            517,
+            845,
+            875,
+            858
+        ],
+        "page_idx": 9
+    },
+    {
+        "type": "text",
+        "text": "In the two-area power grid systems, the disturbance of photovoltaic units and wind units are simplified as random output models, which are treated as random load disturbance of AGC system. Meanwhile, part of the capacity of wind turbine and photovoltaic units participated in secondary frequency regulation of the system. The wind model consists of three small capacity wind turbine units and one large offshore wind turbine unit. The latter does not participate in secondary frequency regulation. Fig. 13 shows the 24h curves of load disturbance, wind turbine’s output as well as photovoltaic unit’s output. ",
+        "bbox": [
+            515,
+            861,
+            934,
+            936
+        ],
+        "page_idx": 9
+    },
+    {
+        "type": "discarded",
+        "text": "IEEE Access' ",
+        "bbox": [
+            796,
+            20,
+            932,
+            40
+        ],
+        "page_idx": 9
+    },
+    {
+        "type": "discarded",
+        "text": "J. Li, T. Yu: VGA-AGC Based on Deep Reinforcement Learning ",
+        "bbox": [
+            60,
+            30,
+            390,
+            42
+        ],
+        "page_idx": 9
+    },
+    {
+        "type": "discarded",
+        "text": "VOLUME 8, 2020 ",
+        "bbox": [
+            60,
+            952,
+            142,
+            961
+        ],
+        "page_idx": 9
+    },
+    {
+        "type": "discarded",
+        "text": "182213 ",
+        "bbox": [
+            892,
+            952,
+            934,
+            961
+        ],
+        "page_idx": 9
+    },
+    {
+        "type": "image",
+        "img_path": "images/e9dce403a3a62c31f8ce6c46bd7644c82c5aa6615ad56d25832604160c9da7fd.jpg",
+        "image_caption": [
+            "FIGURE 10. Total power generation command of a provincial grid with random disturbance. "
+        ],
+        "image_footnote": [],
+        "bbox": [
+            157,
+            86,
+            831,
+            290
+        ],
+        "page_idx": 10
+    },
+    {
+        "type": "image",
+        "img_path": "images/c3d47dd9bdefa65e903ecfdde2c845d54c48b4ab6d59f5b9b16436089419514b.jpg",
+        "image_caption": [
+            "FIGURE 11. Total power regulation of a provincial grid with random disturbance. "
+        ],
+        "image_footnote": [],
+        "bbox": [
+            102,
+            355,
+            890,
+            609
+        ],
+        "page_idx": 10
+    },
+    {
+        "type": "table",
+        "img_path": "images/569a11935a90c6e3e7e6ecb1505a0f6b70e998ae7c256ca77d5dd31cc40c6421.jpg",
+        "table_caption": [
+            "TABLE 4. Results of a provincial grid with random disturbance. "
+        ],
+        "table_footnote": [],
+        "table_body": "<table><tr><td> Algorithm</td><td>I△f/Hz</td><td>leACE//MW</td><td>CcPs1/%</td><td> Payment/$</td></tr><tr><td> MADMI-TD3</td><td>0.0804</td><td>15.45</td><td>189.11</td><td>24071</td></tr><tr><td>MADMI-DDPG</td><td>0.0838</td><td>18.36</td><td>188.44</td><td>24515</td></tr><tr><td> MA-TD3</td><td>0.0942</td><td>21.089</td><td>187.09</td><td>24306</td></tr><tr><td>MA-DDPG</td><td>0.0959</td><td>21.32</td><td>186.53</td><td>24071</td></tr><tr><td> PI+GA</td><td>0.1116</td><td>18.00</td><td>184.05</td><td>32425</td></tr><tr><td>PI+PROP</td><td>0.1144</td><td>18.64</td><td>183.42</td><td>32923</td></tr></table>",
+        "bbox": [
+            86,
+            682,
+            906,
+            842
+        ],
+        "page_idx": 10
+    },
+    {
+        "type": "text",
+        "text": "",
+        "bbox": [
+            60,
+            872,
+            480,
+            932
+        ],
+        "page_idx": 10
+    },
+    {
+        "type": "text",
+        "text": "",
+        "bbox": [
+            513,
+            872,
+            934,
+            901
+        ],
+        "page_idx": 10
+    },
+    {
+        "type": "text",
+        "text": "The online test results are shown in Figures 10 to 12. For the reason that there is an offshore wind power plant in the system, the disturbance changes very rapidly with an amplitude larger than that of the normal step disturbance. According to Fig. 10, the total generation commend output of MADMI-TD3 algorithm’s king agent (controller) can still remain smooth and close to the actual power disturbance, but those of $\\mathrm { P I } + \\mathrm { P R O P }$ algorithm’s controller will obviously exceed the actual load disturbance, thus appearing the overregulation of the total actual unit output and resulting in bigger frequency deviation and larger ACE, as shown in Table 4. It indicates that as the coordination of control algorithm and dispatch algorithm is considered. The MADMI-TD3 has better control performance and robustness in the control process. Fig. 11 shows the total actual regulation power output of six algorithms. Obviously, for the conventional combination algorithm, burrs and overregulation phenomenon appear more frequently. The total actual regulation power output of several deep reinforcement learning algorithm is closer to the actual load disturbance, thus obtaining better control performance and economic profits, as shown in Table 4. Because of the conventional combination algorithms have relatively large overregulation of the total actual regulation power output, the regulation mileage as well as the regulation mileage payment is increased. Hence, their regulation mileage payment is higher than that of deep reinforcement learning algorithm in each market settlement cycle (as shown in Fig. 12), indicating that as collaboration of control algorithm and dispatch algorithm is considered. Deep reinforcement learning algorithm is more economic in frequency regulation. ",
+        "bbox": [
+            513,
+            904,
+            934,
+            932
+        ],
+        "page_idx": 10
+    },
+    {
+        "type": "discarded",
+        "text": "IEEE Access' ",
+        "bbox": [
+            59,
+            20,
+            194,
+            40
+        ],
+        "page_idx": 10
+    },
+    {
+        "type": "discarded",
+        "text": "J. Li, T. Yu: VGA-AGC Based on Deep Reinforcement Learning ",
+        "bbox": [
+            605,
+            30,
+            934,
+            42
+        ],
+        "page_idx": 10
+    },
+    {
+        "type": "discarded",
+        "text": "VOLUME 8, 2020 ",
+        "bbox": [
+            854,
+            952,
+            934,
+            961
+        ],
+        "page_idx": 10
+    },
+    {
+        "type": "discarded",
+        "text": "182214 ",
+        "bbox": [
+            62,
+            952,
+            104,
+            961
+        ],
+        "page_idx": 10
+    },
+    {
+        "type": "image",
+        "img_path": "images/7962671b08aeb63902edb49abc1de993ff400d24f92243d92c053e8139d5ffcd.jpg",
+        "image_caption": [
+            "FIGURE 12. Regulation mileage payment of a provincial grid with random disturbance. "
+        ],
+        "image_footnote": [],
+        "bbox": [
+            62,
+            85,
+            473,
+            282
+        ],
+        "page_idx": 11
+    },
+    {
+        "type": "text",
+        "text": "",
+        "bbox": [
+            60,
+            346,
+            480,
+            590
+        ],
+        "page_idx": 11
+    },
+    {
+        "type": "text",
+        "text": "",
+        "bbox": [
+            515,
+            81,
+            934,
+            263
+        ],
+        "page_idx": 11
+    },
+    {
+        "type": "text",
+        "text": "The results of simulation for all of the above algorithms are summarized to form Table 4. According to Table 4, the $| \\Delta f \\ | , \\ | e _ { A C E } |$ and regulation mileage payment for MADMI-TD3 algorithm are at minimum while $\\mathbf { C } _ { C P S 1 }$ , the mean CPS1, is at maximum compare with other algorithms. The data in the Table 4 show that in the LFC which is added by random disturbance, the MADMI-TD3 has a better control effect than that of other conventional combination algorithms, and its frequency deviation is less than that of the conventional combination algorithms. However, the exploration and optimization process of other deep reinforcement learning algorithms is not optimized sufficiently. Hence, others are weaker than MADMI-TD3 algorithm in control performance and economic benefits. ",
+        "bbox": [
+            515,
+            265,
+            934,
+            476
+        ],
+        "page_idx": 11
+    },
+    {
+        "type": "text",
+        "text": "VI. CONCLUSION ",
+        "text_level": 1,
+        "bbox": [
+            515,
+            500,
+            642,
+            512
+        ],
+        "page_idx": 11
+    },
+    {
+        "type": "text",
+        "text": "To conclude: ",
+        "bbox": [
+            515,
+            515,
+            604,
+            529
+        ],
+        "page_idx": 11
+    },
+    {
+        "type": "text",
+        "text": "1) In the performance-based frequency regulation market, the VGA-AGC that is based on the proposed MADMI-TD3 can help build a concentrated-decentralized autonomous framework in order to solve the problem concerning the collaboration of conventional control algorithm and dispatch algorithm. Compared to the conventional combination algorithm, the VGA-AGC framework can realize the comprehensive optimization of control performance and economic benefits in the process of secondary frequency regulation of a power grid with large random disturbance. ",
+        "bbox": [
+            513,
+            530,
+            934,
+            590
+        ],
+        "page_idx": 11
+    },
+    {
+        "type": "image",
+        "img_path": "images/4d0b965ddfab162d78515a105962f825bc7af0ef9c647a7cebbf5e89501d146d.jpg",
+        "image_caption": [
+            "FIGURE 13. Disturbance curve. "
+        ],
+        "image_footnote": [],
+        "bbox": [
+            197,
+            622,
+            776,
+            902
+        ],
+        "page_idx": 11
+    },
+    {
+        "type": "discarded",
+        "text": "IEEE Access' ",
+        "bbox": [
+            796,
+            20,
+            932,
+            39
+        ],
+        "page_idx": 11
+    },
+    {
+        "type": "discarded",
+        "text": "J. Li, T. Yu: VGA-AGC Based on Deep Reinforcement Learning ",
+        "bbox": [
+            60,
+            30,
+            390,
+            40
+        ],
+        "page_idx": 11
+    },
+    {
+        "type": "discarded",
+        "text": "182215 ",
+        "bbox": [
+            892,
+            951,
+            934,
+            961
+        ],
+        "page_idx": 11
+    },
+    {
+        "type": "discarded",
+        "text": "VOLUME 8, 2020 ",
+        "bbox": [
+            59,
+            952,
+            142,
+            961
+        ],
+        "page_idx": 11
+    },
+    {
+        "type": "table",
+        "img_path": "images/c4758a8bee130f01780e076e370507667692b0626a8b56ba8cd138c715113a07.jpg",
+        "table_caption": [
+            "TABLE 5. A certain province power grid AGC unit parameters. "
+        ],
+        "table_footnote": [],
+        "table_body": "<table><tr><td>Unit Category</td><td>No.</td><td>Unit name</td><td>T/s</td><td>Capacity Upper Limit/MW</td><td>Capacity Lower Limit/MW</td><td>Ramp Rate/(MW·min-1)</td></tr><tr><td rowspan=\"7\">Coal-fired unit</td><td>G1</td><td>Coal-fired 1</td><td>45</td><td>330</td><td>-330</td><td>5.52</td></tr><tr><td>G2</td><td>Coal-fired 2</td><td>60</td><td>180</td><td>-180</td><td>16.5</td></tr><tr><td>G3</td><td>Coal-fired 3</td><td>50</td><td>240</td><td>-240</td><td>19.2498</td></tr><tr><td>G4</td><td>Coal-fired 4</td><td>50</td><td>240</td><td>-240</td><td>19.2498</td></tr><tr><td>G5</td><td>Coal-fired 5</td><td>60</td><td>180</td><td>-180</td><td>16.5</td></tr><tr><td>G6</td><td>Coal-fired 6</td><td>42</td><td>90</td><td>-90</td><td>9</td></tr><tr><td>G7</td><td>Coal-fired 7</td><td>42</td><td>90</td><td>-90</td><td>9</td></tr><tr><td rowspan=\"7\">Gas unit</td><td>G8</td><td>CHP1</td><td>12 8</td><td>200 220</td><td>-200 -220</td><td>18</td></tr><tr><td>G9</td><td>CHP 2</td><td></td><td></td><td></td><td>15.6</td></tr><tr><td>G10</td><td>LNG 1</td><td>8</td><td>220 150</td><td>-220</td><td>15.6</td></tr><tr><td>G11</td><td>LNG 2</td><td>10</td><td></td><td>-150</td><td>7.2</td></tr><tr><td>G12</td><td>LNG 3</td><td>10</td><td>150 150</td><td>-150</td><td>7.2</td></tr><tr><td>G13</td><td>LNG 4</td><td>10 8</td><td>220</td><td>-150 -220</td><td>7.2</td></tr><tr><td>G14</td><td>LNG 5 Hydropower 1</td><td>5</td><td>240</td><td>-240</td><td>15.6</td></tr><tr><td rowspan=\"6\">Hydropower unit</td><td>G15</td><td>Hydropower 2</td><td>5</td><td>240</td><td>-240</td><td>1</td></tr><tr><td>G16</td><td>Hydropower 3</td><td>7</td><td>160</td><td>-160</td><td></td></tr><tr><td>G17</td><td>Hydropower 4</td><td>7</td><td>160</td><td>-160</td><td></td></tr><tr><td>G18 G19</td><td>Hydropower 5</td><td>8</td><td>150</td><td>-150</td><td></td></tr><tr><td>G20</td><td>Hydropower 6</td><td>8</td><td>150</td><td>-150</td><td></td></tr><tr><td>G21</td><td>PV1</td><td></td><td>40</td><td>-40</td><td></td></tr><tr><td rowspan=\"8\">VVP</td><td>G22</td><td>PV2</td><td></td><td>40</td><td>-40</td><td></td></tr><tr><td>G23</td><td>PV3</td><td></td><td>40</td><td>-40</td><td></td></tr><tr><td></td><td>WT1</td><td></td><td>30</td><td>-30</td><td></td></tr><tr><td>G24</td><td>WT2</td><td></td><td>30</td><td>-30</td><td></td></tr><tr><td>G25</td><td>WT3</td><td></td><td>30</td><td>-30</td><td></td></tr><tr><td>G26</td><td>BESS1</td><td></td><td>25</td><td>-25</td><td></td></tr><tr><td>G27 G28</td><td>BESS 2</td><td></td><td>30</td><td>-30</td><td></td></tr><tr><td>G29</td><td>EV</td><td></td><td>50</td><td>-50</td><td></td></tr><tr><td rowspan=\"5\">LA</td><td>G30</td><td>LA 1</td><td></td><td>30</td><td>-30</td><td></td></tr><tr><td></td><td></td><td></td><td>40</td><td>-40</td><td></td></tr><tr><td>G31</td><td>LA 2</td><td></td><td></td><td></td><td></td></tr><tr><td>G32</td><td>LA 3</td><td></td><td>50</td><td>-50</td><td></td></tr><tr><td></td><td></td><td></td><td></td><td></td><td></td></tr></table>",
+        "bbox": [
+            62,
+            106,
+            934,
+            547
+        ],
+        "page_idx": 12
+    },
+    {
+        "type": "text",
+        "text": "",
+        "bbox": [
+            60,
+            574,
+            480,
+            664
+        ],
+        "page_idx": 12
+    },
+    {
+        "type": "text",
+        "text": "2) The proposed MADMI-TD3 employs different parameters of multiple actor networks for distributed optimizing. A few techniques such as experience replay, various noise models, and warm boot of experience pool are to improve the global search ability and optimizing speed of the algorithm. The algorithm can be used to obtain the optimal control strategy in strong random environment, which can solve the problems of random disturbance caused by the large-scale distributed energies in the power grid. ",
+        "bbox": [
+            62,
+            666,
+            480,
+            803
+        ],
+        "page_idx": 12
+    },
+    {
+        "type": "text",
+        "text": "3) According to the results of simulation, the proposed method can significantly improve the control performance and reduce the regulation mileage payment. Consequently, the method can obtain the maximum CPS1 index and effectively reduce the regulation mileage payment. ",
+        "bbox": [
+            62,
+            804,
+            480,
+            878
+        ],
+        "page_idx": 12
+    },
+    {
+        "type": "text",
+        "text": "APPENDIX ",
+        "text_level": 1,
+        "bbox": [
+            62,
+            906,
+            140,
+            920
+        ],
+        "page_idx": 12
+    },
+    {
+        "type": "text",
+        "text": "See Table 5 and Fig. 13. ",
+        "bbox": [
+            62,
+            923,
+            229,
+            937
+        ],
+        "page_idx": 12
+    },
+    {
+        "type": "text",
+        "text": "REFERENCES ",
+        "text_level": 1,
+        "bbox": [
+            517,
+            574,
+            609,
+            586
+        ],
+        "page_idx": 12
+    },
+    {
+        "type": "text",
+        "text": "[1] X. S. Zhang, T. Yu, Z. N. Pan, B. Yang, and T. Bao, ‘‘Lifelong learning for complementary generation control of interconnected power grids with high-penetration renewables and EVs,’’ IEEE Trans. Power Syst., vol. 33, no. 4, pp. 4097–4110, Jul. 2018.   \n[2] D. Xu, Q. Wu, B. Zhou, C. Li, L. Bai, and S. Huang, ‘‘Distributed multienergy operation of coupled electricity, heating, and natural gas networks,’’ IEEE Trans. Sustain. Energy, vol. 11, no. 4, pp. 2457–2469, Oct. 2020.   \n[3] L. Zhao, Z. Luo, Z. Fan, and Y. Shi, ‘‘A dual half-bridge converter with hybrid rectifier for DC power supply in railway systems,’’ IEEE Trans. Power Electron., vol. 35, no. 5, pp. 4579–4587, May 2020.   \n[4] H. Wang, Z. Lei, X. Zhang, J. Peng, and H. Jiang, ‘‘Multiobjective reinforcement learning-based intelligent approach for optimization of activation rules in automatic generation control,’’ IEEE Access, vol. 7, pp. 17480–17492, 2019.   \n[5] Technical Report on the Events of 9 Aug. 2019. Accessed: Sep. 7, 2019. [Online]. Available: https://www.nationalgrideso. com/document/152346/download   \n[6] (2016). Preliminary Report-Black System Event in South Australia on 28 Sep. 2016. Accessed: Sep. 7, 2019. [Online]. Available: https://www.parliament.qld.gov.au/Documents/TableOffice/TabledPapers/ 2016/5516T1862.pdf   \n[7] B. K. Sahu, S. Pati, P. K. Mohanty, and S. Panda, ‘‘Teaching–learning based optimization algorithm based fuzzy-PID controller for automatic generation control of multi-area power system,’’ Appl. Soft Comput., vol. 27, pp. 240–249, Feb. 2015.   \n[8] R. K. Sahu, S. Panda, and N. K. Yegireddy, ‘‘A novel hybrid DEPS optimized fuzzy PI/PID controller for load frequency control of multiarea interconnected power systems,’’ J. Process Control, vol. 24, no. 10, pp. 1596–1608, Oct. 2014.   \n[9] P. Dahiya, V. Sharma, and R. Naresh, ‘‘Automatic generation control using disrupted oppositional based gravitational search algorithm optimised sliding mode controller under deregulated environment,’’ IET Gener., Transmiss. Distrib., vol. 10, no. 16, pp. 3995–4005, Dec. 2016.   \n[10] F. Liu, Y. Li, Y. Cao, J. She, and M. Wu, ‘‘A two-layer active disturbance rejection controller design for load frequency control of interconnected power system,’’ IEEE Trans. Power Syst., vol. 31, no. 4, pp. 3320–3321, Jul. 2016.   \n[11] S. Debbarma, L. C. Saikia, and N. Sinha, ‘‘Automatic generation control using two degree of freedom fractional order PID controller,’’ Int. J. Electr. Power Energy Syst., vol. 58, pp. 120–129, Jun. 2014.   \n[12] T. Yu, B. Zhou, K. W. Chan, and E. Lu, ‘‘Stochastic optimal CPS relaxed control methodology for interconnected power systems using Q-Learning method,’’ J. Energy Eng., vol. 137, no. 3, pp. 116–129, Sep. 2011.   \n[13] T. Yu, B. Zhou, K. W. Chan, L. Chen, and B. Yang, ‘‘Stochastic optimal relaxed automatic generation control in Non-Markov environment based on Multi-Step Q(λ) learning,’’ IEEE Trans. Power Syst., vol. 26, no. 3, pp. 1272–1282, Aug. 2011.   \n[14] T. Yu, H. Z. Wang, B. Zhou, K. W. Chan, and J. Tang, ‘‘Multi-agent correlated equilibrium Q(λ) learning for coordinated smart generation control of interconnected power grids,’’ IEEE Trans. Power Syst., vol. 30, no. 4, pp. 1669–1679, Jul. 2015.   \n[15] T. Yu, B. Zhou, K. W. Chan, Y. Yuan, B. Yang, and Q. H. Wu, ‘‘R(λ) imitation learning for automatic generation control of interconnected power grids,’’ Automatica, vol. 48, no. 9, pp. 2130–2136, Sep. 2012.   \n[16] S. Mirjalili, S. M. Mirjalili, and A. Lewis, ‘‘Grey wolf optimizer,’’ Adv. Eng. Softw., vol. 69, pp. 46–61, Mar. 2014.   \n[17] L. Xi, L. Zhou, L. Liu, D. Duan, Y. Xu, L. Yang, and S. Wang, ‘‘A deep reinforcement learning algorithm for the order optimization allocation of total power in the interconnected power grids,’’ CSEE J. Power Energy Syst., vol. 6, no. 3, p. 712, Sep. 2020.   \n[18] L. Xi, Z. Zhang, B. Yang, L. Huang, and T. Yu, ‘‘Wolf pack hunting strategy for automatic generation control of an islanding smart distribution network,’’ Energy Convers. Manage., vol. 122, pp. 10–24, Aug. 2016.   \n[19] S. Mirjalili, ‘‘How effective is the grey wolf optimizer in training multilayer perceptrons,’’ Int. J. Speech Technol., vol. 43, no. 1, pp. 150–161, Jul. 2015.   \n[20] S. Saremi, S. Z. Mirjalili, and S. M. Mirjalili, ‘‘Evolutionary population dynamics and grey wolf optimizer,’’ Neural Comput. Appl., vol. 26, no. 5, pp. 1257–1263, Dec. 2014.   \n[21] S. Bahrami, R.-A. Hooshmand, and M. Parastegari, ‘‘Short term electric load forecasting by wavelet transform and grey model improved by PSO (particle swarm optimization) algorithm,’’ Energy, vol. 72, pp. 434–442, Aug. 2014.   \n[22] S. Mirjalili, ‘‘Moth-flame optimization algorithm: A novel nature-inspired heuristic paradigm,’’ Knowl.-Based Syst., vol. 89, no. 3, pp. 228–249, Nov. 2015.   \n[23] S. Mirjalili and A. Lewis, ‘‘The whale optimization algorithm,’’ Adv. Eng. Softw., vol. 95, pp. 51–67, May 2016.   \n[24] S. Mirjalili, ‘‘The ant lion optimizer,’’ Adv. Eng. Softw., vol. 83, pp. 80–98, May 2015.   \n[25] S. Mirjalili, ‘‘Dragonfly algorithm: A new meta-heuristic optimization technique for solving single-objective, discrete, and multi-objective problems,’’ Neural Comput. Appl., vol. 27, no. 4, pp. 1053–1073, May 2015.   \n[26] S. He, Q. H. Wu, and J. R. Saunders, A Group Search Optimizer for Neural Network Training. Berlin, Germany: Springer, 2006, pp. 934–943.   \n[27] X. Meng, Y. Liu, X. Gao, and H. Zhang. A New Bio-Inspired Algorithm: Chicken Swarm Optimization. Cham, Switzerland: Springer, 2014, Art. no. 103330.   \n[28] S. Mirjalili, ‘‘SCA: A sine cosine algorithm for solving optimization problems,’’ Knowl.-Based Syst., vol. 96, pp. 120–133, Mar. 2016.   \n[29] X. Meng, Y. Liu, and X. Gao, A New Bio-Inspired Algorithm: Chicken Swarm Optimization. Hefei, China: Springer, 2014.   \n[30] X. Zhang, Z. Xu, T. Yu, B. Yang, and H. Wang, ‘‘Optimal mileage based AGC dispatch of a GenCo,’’ IEEE Trans. Power Syst., vol. 35, no. 4, pp. 2516–2526, Jul. 2020.   \n[31] M. Clerc, ‘‘TRIBES a parameter free particle swarm optimizer,’’ presented at the OEP, Paris, France, Apr. 2, 2003.   \n[32] X. Zhang, T. Tan, B. Zhou, T. Yu, B. Yang, and X. Huang, ‘‘Adaptive distributed auction-based algorithm for optimal mileage based AGC dispatch with high participation of renewable energy,’’ Int. J. Electr. Power Energy Syst., vol. 124, Jan. 2021, Art. no. 106371.   \n[33] H. Wang, Z. Lei, X. Zhang, B. Zhou, and J. Peng, ‘‘A review of deep learning for renewable energy forecasting,’’ Energy Convers. Manage., vol. 198, Oct. 2019, Art. no. 111799.   \n[34] H. Wang, Y. Liu, B. Zhou, C. Li, G. Cao, N. Voropai, and E. Barakhtenko, ‘‘Taxonomy research of artificial intelligence for deterministic solar power forecasting,’’ Energy Convers. Manage., vol. 214, Jun. 2020, Art. no. 112909.   \n[35] H. Z. Wang, G. B. Wang, G. Q. Li, J. C. Peng, and Y. T. Liu, ‘‘Deep belief network based deterministic and probabilistic wind speed forecasting approach,’’ Appl. Energy, vol. 182, pp. 80–93, Nov. 2016.   \n[36] C. Vandoros, M. Geitona, V. Kontozamanis, and A. Karokis, ‘‘PHP21 pharmaceutical policy in Greece: Recent developments and the role of pharmacoeconomics,’’ Value Health, vol. 8, no. 6, p. A187, Nov. 2005.   \n[37] T. P. Lillicrap, J. J. Hunt, A. Pritzel, N. Heess, T. Erez, Y. Tassa, D. Silver, and D. Wierstra, ‘‘Continuous control with deep reinforcement learning,’’ 2016, arXiv:1509.02971. [Online]. Available: https://arxiv.org/abs/1509.02971 ",
+        "bbox": [
+            519,
+            594,
+            935,
+            936
+        ],
+        "page_idx": 12
+    },
+    {
+        "type": "discarded",
+        "text": "IEEE Access' ",
+        "bbox": [
+            59,
+            20,
+            194,
+            40
+        ],
+        "page_idx": 12
+    },
+    {
+        "type": "discarded",
+        "text": "J. Li, T. Yu: VGA-AGC Based on Deep Reinforcement Learning ",
+        "bbox": [
+            605,
+            30,
+            934,
+            42
+        ],
+        "page_idx": 12
+    },
+    {
+        "type": "discarded",
+        "text": "VOLUME 8, 2020 ",
+        "bbox": [
+            854,
+            952,
+            934,
+            961
+        ],
+        "page_idx": 12
+    },
+    {
+        "type": "discarded",
+        "text": "182216 ",
+        "bbox": [
+            62,
+            951,
+            104,
+            961
+        ],
+        "page_idx": 12
+    },
+    {
+        "type": "text",
+        "text": "",
+        "bbox": [
+            59,
+            78,
+            482,
+            764
+        ],
+        "page_idx": 13
+    },
+    {
+        "type": "text",
+        "text": "",
+        "bbox": [
+            512,
+            84,
+            935,
+            428
+        ],
+        "page_idx": 13
+    },
+    {
+        "type": "image",
+        "img_path": "images/9e4d6cab2e2c9d2d926dbe6e5fdc7d232c7a55958c91c196922f4af2a4fcc9a1.jpg",
+        "image_caption": [],
+        "image_footnote": [],
+        "bbox": [
+            515,
+            480,
+            640,
+            597
+        ],
+        "page_idx": 13
+    },
+    {
+        "type": "text",
+        "text": "JIAWEN LI received the M.S. degree in electrical engineering from Northeast Electric Power University, Jilin City, China, in 2016. He is currently pursuing the D.Eng. degree in electrical engineering with the School of Electric Power, South China University of Technology. His research interest includes automatic generation control. ",
+        "bbox": [
+            656,
+            479,
+            934,
+            565
+        ],
+        "page_idx": 13
+    },
+    {
+        "type": "text",
+        "text": "TAO YU is currently a Professor of Power System with the School of Electric Power, South China University of Technology (SCUT), Guangzhou, China, where he is also a Professor. His research interest includes nonlinear and coordinated control theory. ",
+        "bbox": [
+            654,
+            640,
+            935,
+            714
+        ],
+        "page_idx": 13
+    },
+    {
+        "type": "image",
+        "img_path": "images/2b03c7f8d8ac41937c9fca7cb68d1dec4dd42ca362e3a5decb03d4c2852e335c.jpg",
+        "image_caption": [],
+        "image_footnote": [],
+        "bbox": [
+            515,
+            641,
+            640,
+            758
+        ],
+        "page_idx": 13
+    },
+    {
+        "type": "discarded",
+        "text": "IEEE Access' ",
+        "bbox": [
+            796,
+            20,
+            932,
+            40
+        ],
+        "page_idx": 13
+    },
+    {
+        "type": "discarded",
+        "text": "J. Li, T. Yu: VGA-AGC Based on Deep Reinforcement Learning ",
+        "bbox": [
+            62,
+            30,
+            390,
+            42
+        ],
+        "page_idx": 13
+    },
+    {
+        "type": "discarded",
+        "text": "182217 ",
+        "bbox": [
+            892,
+            951,
+            934,
+            961
+        ],
+        "page_idx": 13
+    },
+    {
+        "type": "discarded",
+        "text": "VOLUME 8, 2020 ",
+        "bbox": [
+            59,
+            952,
+            142,
+            961
+        ],
+        "page_idx": 13
+    },
+    {
+        "type": "discarded",
+        "text": "",
+        "bbox": [
+            909,
+            717,
+            934,
+            726
+        ],
+        "page_idx": 13
+    }
+]

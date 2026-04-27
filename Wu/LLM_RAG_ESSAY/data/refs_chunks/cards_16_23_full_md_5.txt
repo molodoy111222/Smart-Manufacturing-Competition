@@ -1,5 +1,0 @@
-## Useful Ideas For Our Project
-- **Fusion of DAT and MMD via ensemble**: Relevant. Directly addresses cross-domain fault diagnosis for industrial systems by combining two popular domain adaptation techniques, which could be adapted for power or mechanical systems.
-- **Retraining with confidence-weighted pseudolabels**: Partially relevant. The iterative self-training strategy is a form of data augmentation for the target domain, aligning with our interest in fault data generation and few-shot learning, though it relies on model predictions rather than generative models.
-- **1D CNN architecture for sequence data**: Relevant. The use of 1D convolutions for vibration/current signals is a standard and effective approach for condition monitoring in our domains of interest.
-- **Explicit handling of domain shift under different working conditions**: Highly relevant. The paper's experimental setup (changing load, speed) mirrors realistic scenarios in power systems and mechanical systems where operating conditions vary.

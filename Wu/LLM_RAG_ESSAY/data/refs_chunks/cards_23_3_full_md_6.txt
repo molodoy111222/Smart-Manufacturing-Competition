@@ -1,2 +1,0 @@
-## Limitations
-The transfer learning component is not substantiated in the experiments. The paper discusses it conceptually but the experiments do not clearly demonstrate cross-domain adaptation, few-shot learning, or domain adversarial training. The dataset is small (1000 samples) and the class imbalance (800 normal vs. 200 faulty) is not addressed. No comparison to traditional domain adaptation or advanced transfer learning baselines is provided. The venue and year are missing.

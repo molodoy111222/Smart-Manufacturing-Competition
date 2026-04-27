@@ -1,4 +1,0 @@
-## Useful Ideas For Our Project
-- **Siamese Network for Few-Shot Fault Diagnosis**: Highly relevant. The core method directly addresses the "few-shot learning" and "limited fault data" aspects of our project context in mechanical/power systems.
-- **Testing Framework for New Categories/Conditions**: Partially relevant. The paper's experimental protocols for evaluating performance on new fault types and under domain shift (new loads) provide a concrete blueprint for testing domain adaptation in our systems.
-- **Insight on Training Data Volume vs. Domain Gap**: Weakly relevant. The finding that performance doesn't monotonically improve with more training data when the test domain is significantly different cautions against simply collecting more data without considering domain alignment, which is a consideration for our transfer learning focus.

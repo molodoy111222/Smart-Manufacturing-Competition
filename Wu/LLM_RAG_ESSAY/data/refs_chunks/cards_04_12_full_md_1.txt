@@ -1,2 +1,0 @@
-## Method
-Proposes Local Domain Adaptation Network (LDANet). It uses a two-stage feature generator: a shared CNN extracts common features, and domain-specific fully-connected layers extract specific features. It aligns subdomains (classes) using Local Maximum Mean Discrepancy (LMMD) to reduce distribution shift at the class level between source and target domains. A classifier then uses the domain-invariant features for fault diagnosis.

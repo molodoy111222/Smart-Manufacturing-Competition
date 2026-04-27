@@ -1,2 +1,0 @@
-## Limitations
-The method relies on pseudo-labels for target domain data matching, which may propagate errors if initial predictions are poor. Performance varies significantly across different fault types and transfer directions (e.g., lower accuracy for converter and generator faults in some transfers). The approach is specifically validated on wind turbine SCADA data and may require modification for other industrial systems or signal types.

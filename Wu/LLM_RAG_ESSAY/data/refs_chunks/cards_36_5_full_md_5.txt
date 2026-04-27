@@ -1,4 +1,0 @@
-## Useful Ideas For Our Project
-- **Evidential Learning for Uncertainty Quantification**: Highly relevant. Modeling predictive uncertainty is critical for trustworthy fault diagnosis, especially when dealing with scarce labeled data or novel faults in target domains. This provides a principled alternative to SoftMax confidence.
-- **Adaptive, Data-Driven Threshold for Unknown Detection**: Highly relevant. The exponential score and Gaussian fitting method for setting the unknown threshold is a concrete technique for open-set or universal DA scenarios, directly addressing a key challenge in cross-domain fault diagnosis.
-- **Adversarial Feature Alignment Framework**: Partially relevant. The domain-invariant feature learning setup is a standard but effective backbone for domain adaptation. It is a transferable architectural pattern for our project's cross-domain focus.

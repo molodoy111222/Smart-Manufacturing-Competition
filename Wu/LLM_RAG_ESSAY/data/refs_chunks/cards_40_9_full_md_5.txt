@@ -1,2 +1,0 @@
-## Limitations
-The study is validated only on the CWRU dataset (laboratory bearings) and does not test cross-domain or cross-machine transfer. Computational requirements of fine-tuning AlexNet are noted but not deeply analyzed. The method's performance on more complex, real-world industrial noise or under severe data imbalance is only briefly tested.

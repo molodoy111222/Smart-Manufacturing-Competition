@@ -1,2 +1,0 @@
-## Problem
-The paper addresses the challenge of applying AI, particularly deep learning, to healthcare domains like Autism where clinical datasets are often small (e.g., <50 participants). Modern AI techniques require large datasets, creating a need for methods that can learn efficiently from limited data.

@@ -1,2 +1,0 @@
-## Problem
-Traditional fault diagnosis methods fail in industrial settings due to distribution shifts caused by changing working conditions (e.g., speed, load). Fault data is scarce as equipment is mostly healthy. Existing transfer learning methods often only align marginal distributions, neglecting conditional distribution differences, which can fail to preserve category-specific feature information.

@@ -1,0 +1,895 @@
+[
+    {
+        "type": "text",
+        "text": "High maneuverability control of Single-track Two-wheeled Robot in Narrow Terrain based on Reinforcement Learning ",
+        "text_level": 1,
+        "bbox": [
+            109,
+            88,
+            887,
+            136
+        ],
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "Qingyuan Zheng1, Xianjin $Z \\mathrm { h u } ^ { 2 }$ , Yang Deng1, Yu Tian1, Zhang Chen1 and Bing Liang1 ",
+        "bbox": [
+            176,
+            156,
+            818,
+            175
+        ],
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "Abstract— The single-track two-wheeled (STTW) robot has the advantages of small size and flexibility, and it is designed to travel in narrow terrain such as mountains or jungles. In this article, a reinforcement learning-based control method is proposed to solve the problem that STTW robots drive fast in narrow terrain with limited visibility. This control method integrates STTW robot path planning, trajectory tracking, and balance control in a single framework. Based on this framework, we define state, action, and reward function for narrow terrain passing tasks. At the same time, we design the actor network and the critic network structures and use the Twin Delayed Deep Deterministic Policy Gradient (TD3) to train these neural networks to construct a controller. Next, we verify the proposed control method on a simulation platform. The simulation results show that the obtained controller allows the STTW robot to effectively pass the training terrain. In addition, this article conducts a simulation comparison to prove advantages of training with the TD3 algorithm and the effectiveness of the reward function. ",
+        "bbox": [
+            86,
+            204,
+            486,
+            441
+        ],
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "I. INTRODUCTION ",
+        "text_level": 1,
+        "bbox": [
+            223,
+            453,
+            351,
+            465
+        ],
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "A single-track two-wheeled (STTW) robot is an autonomous mobile robot with the structure of an unmanned bicycle or motorcycle. Since it has the characteristics of a speed block, small size, simple structure, and strong offroad capability, it has been widely applied in the fields of transportation, rescue and disaster relief, and field and military operations. The STTW robot is an underactuated system with static instability and dynamic stability. Therefore, some researchers have studied the balance control of STTW robots at normal driving speeds over the years [1], [2], [3]. As the related research has progressed, scholars have explored the STTW robot in a high-speed state [4], lowspeed state [5] and even a zero-speed state [6], [7], [8]. These studies have only considered driving on structured roads, so some scholars have studied the obstacle avoidance driving problem for STTW robots [9]. To solve the underactuated problem of the STTW robot system, many scholars have proposed adding additional actuators to the robot, such as the control moment gyro (CMG) [8], [10], [11], inverted pendulum [7], [12], [13] and reaction wheel [14], [15]. Their research has made important contributions to the development of STTW robots. However, these works are not thorough regarding the problem of STTW robots driving in unstructured terrain, and the related literature only involves research on obstacle avoidance of STTW robots. Little research has been conducted on narrow terrain which is a common unstructured terrain. However, passing through narrow terrain is an advantage of STTW robots, and studying this task can demonstrate their value. In addition, narrow terrain is more common in mountainous and jungle terrain, which includes many stones and trees, produces fog during the day, and lacks lights at night. These complex situations create low visibility. Therefore, this article studies fast driving of STTW robots in narrow terrain with limited visibility, and a control method that allows STTW robots to pass through narrow terrain is proposed. This control method is a coupled framework of balanced control, local path planning, and path tracking. Compared to traditional path planning and control methods, using reinforcement learning to achieve narrow terrain passing tasks has certain advantages. First, reinforcement learning can integrate path planning and control under a single framework. In this way, planning and control algorithms do not need to be designed separately. Second, this article uses the modelfree reinforcement learning algorithm to solve the problem, which avoids building a dynamic model for the STTW robot. In addition, reinforcement learning is more advantageous in handling control problem with a sophisticated state space. ",
+        "bbox": [
+            86,
+            472,
+            486,
+            786
+        ],
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "",
+        "bbox": [
+            511,
+            203,
+            911,
+            608
+        ],
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "The contributions of this article are as follows: ",
+        "bbox": [
+            526,
+            611,
+            841,
+            625
+        ],
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "1) This article proposes a deep reinforcement learningbased STTW robot control method. This proposed method includes control and local path planning.   \n2) In this article, the proposed control method is applied to realize STTW robot driving in narrow terrain with limited visibility. To the best of our knowledge, this paper is the first to study STTW robots in terms of narrow terrain. ",
+        "bbox": [
+            526,
+            630,
+            911,
+            748
+        ],
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "The rest of this paper is organized as follows. In Section II, some related research activities are presented. Section III designed the control method for STTW robots. Simulation settings and results are provided in Section IV. The final section gives the conclusion of this article. ",
+        "bbox": [
+            511,
+            753,
+            911,
+            828
+        ],
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "II. RELATED WORK ",
+        "text_level": 1,
+        "bbox": [
+            642,
+            843,
+            779,
+            857
+        ],
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "Reinforcement Learning (RL) is a type of machine learning that learns the Markov Decision Process (MDP) of the optimal strategy by allowing the agent to continuously interact with the environment through a ”trial and error” ",
+        "bbox": [
+            509,
+            866,
+            911,
+            925
+        ],
+        "page_idx": 0
+    },
+    {
+        "type": "discarded",
+        "text": "Proceedings of the 2022 IEEE International Conference on Robotics and Biomimetics December 5-9, 2022, Xishuangbanna, China ",
+        "bbox": [
+            91,
+            20,
+            369,
+            56
+        ],
+        "page_idx": 0
+    },
+    {
+        "type": "discarded",
+        "text": "\\*This work was supported in part by National Natural Science Foundation of China (No. 62073183). (Corresponding author: Zhang Chen.) 1Qingyuan Zheng, Yang Deng, Yu Tian, Zhang Chen, Bin Liang are with the Department of Automation, Tsinghua University, Beijing 100084, China ( e-mail: zhengqy15@mails.tsinghua.edu.cn; dengyang@mail.tsinghua.edu.cn; yu-tian18@mails.tsinghua.edu.cn; cz da@tsinghua.edu.cn; bliang@tsinghua.edu.cn) 2Xianjin Zhu is with the School of Mechatronics Engineering, Harbin Institute of Technology, Harbin 150006, China (e-mail: zhuxianjin hit@foxmail.com) ",
+        "bbox": [
+            84,
+            799,
+            488,
+            925
+        ],
+        "page_idx": 0
+    },
+    {
+        "type": "discarded",
+        "text": "978-1-6654-8109-0/22/\\$31.00 $©$ 2022 IEEE 1775 Authorized licensed use limited to: TONGJI UNIVERSITY. Downloaded on April 21,2026 at 01:02:45 UTC from IEEE Xplore. Restrictions apply. ",
+        "bbox": [
+            75,
+            949,
+            864,
+            974
+        ],
+        "page_idx": 0
+    },
+    {
+        "type": "discarded",
+        "text": "2022 IEEE International Conference on Robotics and Biomimetics (ROBIO) | 978-1-6654-8109-0/22/\\$31.00 ©2022 IEEE | DOI: 10.1109/ROBIO55434.2022.10011769 ",
+        "bbox": [
+            8,
+            252,
+            34,
+            931
+        ],
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "approach. Reinforcement learning has two important components: one that is value function-based and another that is policy gradient-based. ",
+        "bbox": [
+            84,
+            65,
+            486,
+            111
+        ],
+        "page_idx": 1
+    },
+    {
+        "type": "text",
+        "text": "On the one hand, temporal difference learning [16] and Qlearning [17] are common reinforcement learning strategies based on value functions. Mnih et al. [18] used deep learning [19] combined with Q-learning and proposed a deep Qnetwork (DQN). To solve the problem of unstable training, the DQN uses the experience replay mechanism and target network technology. However, Q-learning has the problem of overestimating the action-value function. Hasselt et al. [20] proposed a Double DQN (DDQN) algorithm based on the DQN and Double Q-learning algorithm to solve this problem. ",
+        "bbox": [
+            86,
+            112,
+            488,
+            262
+        ],
+        "page_idx": 1
+    },
+    {
+        "type": "text",
+        "text": "On the other hand, reinforcement learning algorithms based on policy gradients are also an important component of reinforcement learning, especially when applied in continuous action spaces. The more basic policy gradient algorithms include the REINFORCE [21] algorithm and the Actor-Critic (AC) [22] algorithm. Combining the ideas of the Deterministic Policy Gradient (DPG) [23], AC algorithm and DQN, Lillicrap et al. proposed the Deep Deterministic Policy Gradient (DDPG) [24]. Many scholars have improved the DDPG [25], [26], of which the most influential is the Twin Delayed Deep Deterministic Policy Gradient (TD3) [27]. The TD3 uses two critic networks for learning and delays updates to both the target network and the policy. These improvements address the DDPG overestimation problem and improve the training stability. To ensure that policy optimization is performed in a non-deteriorating direction, Schulman et al. proposed Trust Region Policy Optimization (TRPO) [28] , which can ensure that the policy optimization iterations are monotonically improved. To address the problem that the optimization problem in TRPO is difficult to solve and has high computational complexity, the Proximity Policy Optimization (PPO) [29] uses pruning technology to approximate TRPO’s objective function. Furthermore, Haarnoja et al. combined the AC and Maximum Entropy Model to propose the Soft Actor-Critic (SAC) [30]. In recent years, many studies have also applied reinforcement learning to STTW robots [31], [32], but these works do not involve the path planning of STTW robots. ",
+        "bbox": [
+            86,
+            266,
+            488,
+            684
+        ],
+        "page_idx": 1
+    },
+    {
+        "type": "text",
+        "text": "III. CONTROL METHOD FOR STTW ROBOTS WITH LOCAL PATH PLANNING ",
+        "text_level": 1,
+        "bbox": [
+            86,
+            695,
+            486,
+            724
+        ],
+        "page_idx": 1
+    },
+    {
+        "type": "text",
+        "text": "The STTW robot control method proposed in this article is developed for narrow terrain with limited visibility. This method uses reinforcement learning to construct the controller. ",
+        "bbox": [
+            84,
+            731,
+            488,
+            790
+        ],
+        "page_idx": 1
+    },
+    {
+        "type": "text",
+        "text": "A. Definition of State, Action, and Reward Function ",
+        "text_level": 1,
+        "bbox": [
+            86,
+            801,
+            439,
+            815
+        ],
+        "page_idx": 1
+    },
+    {
+        "type": "text",
+        "text": "First, we define the state of the robot as $s , s$ is divided into two components. The first component, $s _ { 1 }$ , is the information regarding the terrain ahead within $D _ { 1 }$ meters. Here, the terrain information must be discretized. First, the terrain heights that are $D _ { 1 }$ meters in front of the STTW robot and $D _ { 2 }$ meters on the left and right are sampled. One point is sampled every $D _ { 1 } / 4 0$ meters in the front, and one point is sampled every $D _ { 2 } / 2 0$ meters in the lateral direction. Then, the sampling point records the altitude data at the location. Finally, these data can form a $4 1 \\times 4 1$ matrix. This process is shown in Figure 1. (The primary purpose of Figure. 1 is to illustrate the process, and the number of sampling points is not consistent with the number in the method.) ",
+        "bbox": [
+            86,
+            821,
+            488,
+            926
+        ],
+        "page_idx": 1
+    },
+    {
+        "type": "text",
+        "text": "",
+        "bbox": [
+            509,
+            65,
+            913,
+            155
+        ],
+        "page_idx": 1
+    },
+    {
+        "type": "image",
+        "img_path": "images/9d9b70f0904133fd068a43e44dc3a08516ffe529eba8ecf2193068a745583a83.jpg",
+        "image_caption": [
+            "Fig. 1. State $s _ { 1 }$ settings. "
+        ],
+        "image_footnote": [],
+        "bbox": [
+            509,
+            172,
+            929,
+            265
+        ],
+        "page_idx": 1
+    },
+    {
+        "type": "text",
+        "text": "The second component, $s _ { 2 }$ , is a 10-dimensional vector used to represent the robot’s state information. $s _ { 2 } =$ $\\left[ a _ { k - 1 } , \\nu _ { p } , \\theta , \\dot { \\theta } , \\bar { \\Psi } _ { Y } , \\Psi _ { R } , \\dot { \\Psi } _ { Y } , \\dot { \\Psi } _ { R } , \\ddot { \\Psi } _ { Y } , \\ddot { \\Psi } _ { R } \\right]$ . Among them, $a _ { k - 1 }$ represents the action at the previous moment, $\\nu _ { p }$ indicates the speed of the robot, and $\\theta$ and $\\dot { \\theta }$ represent the angle and angular velocity of the robot front wheel steering. $\\Psi _ { Y }$ , $\\dot { \\Psi } _ { Y }$ and $\\ddot { \\Psi } _ { Y }$ represent the robot’s yaw angle, yaw angular velocity and yaw angular acceleration, and $\\Psi _ { R }$ , $\\dot { \\Psi } _ { R }$ and $\\ddot { \\Psi } _ { R }$ represent the robot’s roll angle, roll angular velocity, and roll angular acceleration. The system coordinates for the STTW robot are shown in Figure 2. ",
+        "bbox": [
+            509,
+            310,
+            911,
+            476
+        ],
+        "page_idx": 1
+    },
+    {
+        "type": "image",
+        "img_path": "images/95f52074cff562e54a80e29f205470bde3d552a9f9ba283f60720d647b26f51e.jpg",
+        "image_caption": [
+            "Fig. 2. System coordinates. "
+        ],
+        "image_footnote": [],
+        "bbox": [
+            509,
+            571,
+            887,
+            801
+        ],
+        "page_idx": 1
+    },
+    {
+        "type": "text",
+        "text": "In this paper, the task of passing through narrow terrain is supposed to be a fixed-speed driving task. The robot needs to maintain balance and steer through the steering, so the action taken by the agent is the steering torque. $a = [ F _ { s t } ]$ , $F _ { s t }$ represent the rotational torque needed by the robot’s ",
+        "bbox": [
+            509,
+            851,
+            911,
+            926
+        ],
+        "page_idx": 1
+    },
+    {
+        "type": "discarded",
+        "text": "1776 Authorized licensed use limited to: TONGJI UNIVERSITY. Downloaded on April 21,2026 at 01:02:45 UTC from IEEE Xplore. Restrictions apply. ",
+        "bbox": [
+            133,
+            949,
+            864,
+            974
+        ],
+        "page_idx": 1
+    },
+    {
+        "type": "text",
+        "text": "steering motor. ",
+        "bbox": [
+            86,
+            66,
+            186,
+            80
+        ],
+        "page_idx": 2
+    },
+    {
+        "type": "text",
+        "text": "To successfully pass through narrow terrain, we construct an efficient reward function. ",
+        "bbox": [
+            84,
+            82,
+            486,
+            109
+        ],
+        "page_idx": 2
+    },
+    {
+        "type": "equation",
+        "img_path": "images/2ce1fcb3ea443440f5b35b7bcabb903e1d7df259f3084e8da842d9bf08549c99.jpg",
+        "text": "$$\nr = C _ { 1 } - C _ { 2 }\n$$",
+        "text_format": "latex",
+        "bbox": [
+            246,
+            121,
+            328,
+            136
+        ],
+        "page_idx": 2
+    },
+    {
+        "type": "text",
+        "text": "where $C _ { 1 }$ represents the bonus points obtained by the STTW robot during the driving process. (the longer the distance traveled, the more bonus points are obtained.) $C _ { 2 }$ represents the penalty assigned when the robot falls into a canyon or hits an obstacle. ",
+        "bbox": [
+            86,
+            145,
+            486,
+            219
+        ],
+        "page_idx": 2
+    },
+    {
+        "type": "image",
+        "img_path": "images/fdbe032e796b27f3d6f3479e2dcd74097f7cce50e685438dcb812f44b759d735.jpg",
+        "image_caption": [
+            "Fig. 3. Network structure: (a) Actor network and (b) Critic network. "
+        ],
+        "image_footnote": [],
+        "bbox": [
+            98,
+            232,
+            470,
+            699
+        ],
+        "page_idx": 2
+    },
+    {
+        "type": "text",
+        "text": "C. Training Algorithms ",
+        "text_level": 1,
+        "bbox": [
+            511,
+            66,
+            668,
+            80
+        ],
+        "page_idx": 2
+    },
+    {
+        "type": "text",
+        "text": "This article uses a reinforcement learning algorithm, TD3 [27], as the training algorithm. During the training process, the actor network generates an action input for the information processing module. Then, the information processing module converts the action into the STTW robot’s steering torque and plugs it into the dynamic model. The dynamic model is solved according to the input, and then the solved robot position and attitude data are transmitted to the information processing module. The information processing module calculates the states $s _ { 1 } , \\ s _ { 2 }$ and the reward value r according to these data and transmits it to the agent. The agent uses the data in the replay buffer to update the network. ",
+        "bbox": [
+            511,
+            87,
+            911,
+            266
+        ],
+        "page_idx": 2
+    },
+    {
+        "type": "text",
+        "text": "IV. SIMULATION SETTINGS AND RESULTS ",
+        "text_level": 1,
+        "bbox": [
+            565,
+            279,
+            854,
+            291
+        ],
+        "page_idx": 2
+    },
+    {
+        "type": "text",
+        "text": "In this study, we used MATLAB/Simulink and BikeSim as the simulation platform. BikeSim is a motorcycle dynamics simulation software that can simulate motorcycle driving and calculate the corresponding physical indicators. ",
+        "bbox": [
+            509,
+            297,
+            911,
+            358
+        ],
+        "page_idx": 2
+    },
+    {
+        "type": "text",
+        "text": "A. Terrain Structure ",
+        "text_level": 1,
+        "bbox": [
+            509,
+            369,
+            647,
+            383
+        ],
+        "page_idx": 2
+    },
+    {
+        "type": "text",
+        "text": "The terrain structure map used for training is shown in Figure 4. The total length of the runway was 100 meters, the width of the narrow section was 1 meter, and the runway was 3 meters above the ground. There were two obstacles on both sides of the runway at 63 meters, and the road width between the obstacles was 0.8 meters. ",
+        "bbox": [
+            509,
+            390,
+            911,
+            478
+        ],
+        "page_idx": 2
+    },
+    {
+        "type": "text",
+        "text": "B. Network Structure ",
+        "text_level": 1,
+        "bbox": [
+            86,
+            756,
+            230,
+            770
+        ],
+        "page_idx": 2
+    },
+    {
+        "type": "image",
+        "img_path": "images/9f2399f4df53d653ad980542d4f3289c96f90d1545a098b72cdc47277d111a2d.jpg",
+        "image_caption": [
+            "Fig. 4. Terrain construction. "
+        ],
+        "image_footnote": [],
+        "bbox": [
+            529,
+            526,
+            910,
+            700
+        ],
+        "page_idx": 2
+    },
+    {
+        "type": "text",
+        "text": "The control method adopted in this article has two critic networks and one actor network with the same structure; these structures are shown in Figure 3. Figure 3(a) depicts the actor network, with two inputs: terrain information $s _ { 1 }$ and robot attitude information $s _ { 2 }$ . These information generate 2-dimensional actions through the network. Compared with the actor network, the critic network must add an action input. The output of critic network is also a one-dimensional action value that is used to evaluate the quality of the actor network’s output action value. ",
+        "bbox": [
+            86,
+            776,
+            486,
+            925
+        ],
+        "page_idx": 2
+    },
+    {
+        "type": "text",
+        "text": "B. Simulation Parameter Settings ",
+        "text_level": 1,
+        "bbox": [
+            511,
+            786,
+            735,
+            800
+        ],
+        "page_idx": 2
+    },
+    {
+        "type": "text",
+        "text": "Regarding the relevant parameters of reinforcement learning, the control frequency was $2 5 \\mathrm { H z }$ . The maximum duration of each episode was 11 seconds, and the discount factor was 0.998. The size of random experience mini-batch was 250, and the target network update coefficient was $1 0 ^ { - 3 }$ . To set the sampling points, $D _ { 1 }$ was set to 10 meters, and $D _ { 2 }$ was set to 2.5 meters. For convenience during training, the sampling points that the robot could pass were marked as 1, and the sampling points that could not be passed were marked as -1. The reward function was set as follows: ",
+        "bbox": [
+            509,
+            806,
+            911,
+            926
+        ],
+        "page_idx": 2
+    },
+    {
+        "type": "discarded",
+        "text": "1777 Authorized licensed use limited to: TONGJI UNIVERSITY. Downloaded on April 21,2026 at 01:02:45 UTC from IEEE Xplore. Restrictions apply. ",
+        "bbox": [
+            133,
+            949,
+            864,
+            974
+        ],
+        "page_idx": 2
+    },
+    {
+        "type": "image",
+        "img_path": "images/b2c50e22c3f78fdb545bc888f47443bb66b6abef3b123a66637fe148b130a765.jpg",
+        "image_caption": [
+            "Fig. 5. Results of STTW robot driving on narrow terrain. (a) front wheel trajectory (b) steering angle (c) roll angle (d) yaw angle. "
+        ],
+        "image_footnote": [],
+        "bbox": [
+            101,
+            75,
+            877,
+            568
+        ],
+        "page_idx": 3
+    },
+    {
+        "type": "text",
+        "text": "",
+        "bbox": [
+            86,
+            622,
+            485,
+            650
+        ],
+        "page_idx": 3
+    },
+    {
+        "type": "equation",
+        "img_path": "images/fb2941a5dc0d879d23982e6484f798e926fa21f737223d2d705e126bc774216f.jpg",
+        "text": "$$\nr = C _ { 1 } - C _ { 2 }\n$$",
+        "text_format": "latex",
+        "bbox": [
+            246,
+            666,
+            328,
+            681
+        ],
+        "page_idx": 3
+    },
+    {
+        "type": "text",
+        "text": "where ",
+        "bbox": [
+            102,
+            690,
+            143,
+            704
+        ],
+        "page_idx": 3
+    },
+    {
+        "type": "equation",
+        "img_path": "images/1e8b8447e3dfa0e6ad9a2d2c06f1092b18de228adeb32238c94ba412d10efaba.jpg",
+        "text": "$$\nC _ { 1 } = \\left\\{ \\begin{array} { l l } { 0 } & { x \\leq 5 } \\\\ { 0 . 2 } & { 5 < x \\leq 1 0 } \\\\ { 0 . 4 } & { 1 0 < x \\leq 1 5 } \\\\ { 0 . 6 } & { 1 5 < x \\leq 2 3 . 5 } \\\\ { 1 . 2 } & { 2 3 . 5 < x \\leq 3 5 } \\\\ { 1 . 4 } & { 3 5 < x \\leq 4 3 . 5 } \\\\ { 2 } & { 4 3 . 5 < x \\leq 6 3 . 5 } \\\\ { 2 . 5 } & { x \\geq 6 3 . 5 } \\end{array} \\right.\n$$",
+        "text_format": "latex",
+        "bbox": [
+            171,
+            705,
+            393,
+            832
+        ],
+        "page_idx": 3
+    },
+    {
+        "type": "text",
+        "text": "and ",
+        "bbox": [
+            101,
+            835,
+            129,
+            848
+        ],
+        "page_idx": 3
+    },
+    {
+        "type": "equation",
+        "img_path": "images/fcdbebb9faee98558642a8edff894c48134669817a7b1d9f2425b8b0b47f61c7.jpg",
+        "text": "$$\nC _ { 2 } = { \\left\\{ \\begin{array} { l l } { 3 \\quad } & { { \\mathrm { i f ~ t h e ~ r o b o t ~ f a l l s ~ o f f } } } \\\\ { 4 \\quad } & { { \\mathrm { i f ~ t h e ~ r o b o t ~ c o l l i d e s } } } \\end{array} \\right. }\n$$",
+        "text_format": "latex",
+        "bbox": [
+            163,
+            857,
+            405,
+            892
+        ],
+        "page_idx": 3
+    },
+    {
+        "type": "text",
+        "text": "The driving speed of STTW robot was set to $2 5 ~ \\mathrm { k m / h }$ . The robot can only perceive the geographic information 10 meters ",
+        "bbox": [
+            84,
+            897,
+            486,
+            926
+        ],
+        "page_idx": 3
+    },
+    {
+        "type": "text",
+        "text": "ahead, meaning there were only 1.44 seconds during which the robot could react and adjust its attitude. This high-speed driving task is therefore relatively difficult. ",
+        "bbox": [
+            509,
+            622,
+            911,
+            666
+        ],
+        "page_idx": 3
+    },
+    {
+        "type": "text",
+        "text": "C. Training Results ",
+        "text_level": 1,
+        "bbox": [
+            511,
+            679,
+            642,
+            694
+        ],
+        "page_idx": 3
+    },
+    {
+        "type": "text",
+        "text": "After training, we constructed an STTW robot controller for narrow terrain. The trajectory of the STTW robot on the training terrain is shown in Figure 5(a). When the STTW robot was 13.5 meters in front of the runway, it drove in the middle of the road as much as possible and maintained its body balance. When the robot reached 13.5 meters (point A), it observed that the terrain 10 meters ahead may require it to turn left; therefore, it took the appropriate action of turning the front wheel to the left. As seen in Figure 5(b), the front wheel began to deflect to the left at the 1.9th second. At the same time, it can be seen from Figure 5(c) that the body began to lean to the left. When the STTW robot had driven to 24 meters (point B), the received information indicated a narrow road section with a width of one meter, so it began to adjust the angle of the front wheel. When it had driven to 31 meters (point C), the robot considered that the front should turn right and adjusted the steering to deflect to the right. It can be seen from Figure 5(c) and Figure 5(d) that at 4.6 seconds, the body leaned to the left, and the yaw angle began to gradually decrease. When the STTW robot drove to 58 meters(point D), it perceived a narrower road of 0.8 meters wide ahead. Therefore, it adjusted the steering angle to pass this road smoothly. Finally, the STTW robot again drove onto a narrow road with a width of 1 meter and then successfully completed the task of passing through all the narrow terrain. ",
+        "bbox": [
+            509,
+            700,
+            911,
+            925
+        ],
+        "page_idx": 3
+    },
+    {
+        "type": "discarded",
+        "text": "1778 Authorized licensed use limited to: TONGJI UNIVERSITY. Downloaded on April 21,2026 at 01:02:45 UTC from IEEE Xplore. Restrictions apply. ",
+        "bbox": [
+            133,
+            949,
+            864,
+            974
+        ],
+        "page_idx": 3
+    },
+    {
+        "type": "text",
+        "text": "",
+        "bbox": [
+            86,
+            65,
+            488,
+            231
+        ],
+        "page_idx": 4
+    },
+    {
+        "type": "image",
+        "img_path": "images/d88bfdf25e16c01b015f346554b16a5c90a4894fbb21a26728c057dd5c4a8431.jpg",
+        "image_caption": [
+            "Fig. 6. Comparison between different reinforcement learning control algorithms. (a) The average reward of the last 30 episodes. (b) The average maximum distance of the last 30 episodes. "
+        ],
+        "image_footnote": [],
+        "bbox": [
+            91,
+            255,
+            472,
+            770
+        ],
+        "page_idx": 4
+    },
+    {
+        "type": "text",
+        "text": "D. Comparison between Different Reinforcement Learning Training Algorithms ",
+        "text_level": 1,
+        "bbox": [
+            86,
+            845,
+            486,
+            876
+        ],
+        "page_idx": 4
+    },
+    {
+        "type": "text",
+        "text": "This paper proposes a framework of STTW robot path planning and control methods based on reinforcement learning. The framework can not only use TD3 as the training algorithm for the agent, but also other reinforcement learning algorithms. For example, DDQN, DDPG and PPO can be used as training algorithms for our framework. The DDQN is a reinforcement learning algorithm based on the value function, which requires the action value output by the agent to be discrete. Therefore, we define the output of the DDQN as 11 actions that range from -10N to 10N, and we set an action every 2N. The comparison results of the simulation are shown in Figure 6. As can be seen from Figure 6(a), TD3 has the fastest training speed and is relatively stable after convergence. From Figure 6(b), it can be seen that after TD3’s 2805th training episode, the robot can pass the entire runway. ",
+        "bbox": [
+            84,
+            882,
+            488,
+            926
+        ],
+        "page_idx": 4
+    },
+    {
+        "type": "text",
+        "text": "",
+        "bbox": [
+            509,
+            65,
+            911,
+            261
+        ],
+        "page_idx": 4
+    },
+    {
+        "type": "image",
+        "img_path": "images/3410c8770f75d7e4a61825972e2a9046c7bf4fb4a002ae99a7a6edb5ab27098e.jpg",
+        "image_caption": [
+            "Fig. 7. Comparison between different reward functions. (a) The average reward of the last 30 episodes. (b) The average maximum distance of the last 30 episodes. "
+        ],
+        "image_footnote": [],
+        "bbox": [
+            511,
+            311,
+            897,
+            851
+        ],
+        "page_idx": 4
+    },
+    {
+        "type": "discarded",
+        "text": "1779 Authorized licensed use limited to: TONGJI UNIVERSITY. Downloaded on April 21,2026 at 01:02:45 UTC from IEEE Xplore. Restrictions apply. ",
+        "bbox": [
+            132,
+            949,
+            864,
+            974
+        ],
+        "page_idx": 4
+    },
+    {
+        "type": "text",
+        "text": "E. Comparison between Different Reward Functions ",
+        "text_level": 1,
+        "bbox": [
+            88,
+            66,
+            437,
+            80
+        ],
+        "page_idx": 5
+    },
+    {
+        "type": "text",
+        "text": "This article proposes a reward function that allows STTW robots to complete narrow terrain passing tasks. To discuss the effect of this reward function, we conducted comparative training on different reward functions. The reward function for the comparison is as follows: ",
+        "bbox": [
+            86,
+            85,
+            486,
+            160
+        ],
+        "page_idx": 5
+    },
+    {
+        "type": "equation",
+        "img_path": "images/4de5b4b451ddff196c0fc77535d5116001f64c2a93d8f9fee213b63eaca0295d.jpg",
+        "text": "$$\nr _ { 0 } = C _ { 1 } - C _ { 2 }\n$$",
+        "text_format": "latex",
+        "bbox": [
+            243,
+            170,
+            331,
+            185
+        ],
+        "page_idx": 5
+    },
+    {
+        "type": "equation",
+        "img_path": "images/1cf22549bc30cd022697d1cb05e565c8df19c7e54aeed88ec794df4ed0c16f0f.jpg",
+        "text": "$$\nr _ { 1 } = C _ { 1 }\n$$",
+        "text_format": "latex",
+        "bbox": [
+            259,
+            210,
+            313,
+            226
+        ],
+        "page_idx": 5
+    },
+    {
+        "type": "equation",
+        "img_path": "images/a4439bdd28cfd46b5fe38b2720a1926d7a6442167fe97b36c0996fd59f2f4e55.jpg",
+        "text": "$$\nr _ { 2 } = 1 - C _ { 2 }\n$$",
+        "text_format": "latex",
+        "bbox": [
+            246,
+            250,
+            326,
+            265
+        ],
+        "page_idx": 5
+    },
+    {
+        "type": "text",
+        "text": "The comparison results are shown in Figure 7, where r0 represents the reward function used in section 4 It can be seen from Figure 7(a) that this reward function converges faster than other reward value functions. It can be seen from Figure 7(b) that $r _ { 1 }$ and $r _ { 2 }$ has completed the task of passing through narrow terrain at the end of training. ",
+        "bbox": [
+            86,
+            275,
+            488,
+            364
+        ],
+        "page_idx": 5
+    },
+    {
+        "type": "text",
+        "text": "V. CONCLUSION ",
+        "text_level": 1,
+        "bbox": [
+            228,
+            376,
+            346,
+            388
+        ],
+        "page_idx": 5
+    },
+    {
+        "type": "text",
+        "text": "In this article, we proposed an STTW robot control method with local path planning to adapt to narrow terrain with limited visibility. First, we defined the state and action according to the framework of reinforcement learning and designed a reward function that is effective for narrow terrain tasks. We also conducted comparative training to verify the effectiveness of the reward function. Second, according to the defined state,we designed the reward function, the actor network structure and the critic networks structure. Then, we used the TD3 algorithm to train these neural networks and constructed a controller for the STTW robot. The comparative training results show that using TD3 results in a faster training speed than other reinforcement learning algorithms. Finally, we tested the trained controller and verify that it can perform well when tasked with passing through narrow terrains. In the future, the STTW robot control method proposed in this article can be applied on a wider scale, especially to more complex narrow terrain. ",
+        "bbox": [
+            86,
+            395,
+            488,
+            665
+        ],
+        "page_idx": 5
+    },
+    {
+        "type": "text",
+        "text": "REFERENCES ",
+        "text_level": 1,
+        "bbox": [
+            240,
+            678,
+            333,
+            690
+        ],
+        "page_idx": 5
+    },
+    {
+        "type": "text",
+        "text": "[1] Y. Tanaka and T. Murakami, ”A study on straight-line tracking and posture control in electric bicycle,” IEEE Transactions on Industrial Electronics, vol. 56, no. 1, pp. 159-168, 2008.   \n[2] K. J. Astrom, R. E. Klein, and A. Lennartsson, ”Bicycle dynamics and control: adapted bicycles for education and research,” IEEE Control Systems Magazine, vol. 25, no. 4, pp. 26-47, 2005.   \n[3] Y. Sun, M. Zhao, B. Wang, X. Zheng, and B. Liang, ”Polynomial controller for bicycle robot based on nonlinear descriptor system,” in IECON 2020 The 46th Annual Conference of the IEEE Industrial Electronics Society, 2020: IEEE, pp. 2792-2797.   \n[4] S. Suryanarayanan, M. Tomizuka, and M. Weaver, ”System dynamics and control of bicycles at high speeds,” in Proceedings of the 2002 American Control Conference (IEEE Cat. No. CH37301), 2002, vol. 2: IEEE, pp. 845-850.   \n[5] Y. Yu and M. Zhao, ”Steering control for autonomously balancing bicycle at low speed,” in 2018 IEEE International Conference on Robotics and Biomimetics (ROBIO), 2018: IEEE, pp. 33-38.   \n[6] Y. Zhang, J. Li, J. Yi, and D. Song, ”Balance control and analysis of stationary riderless motorcycles,” in 2011 IEEE International Conference on Robotics and Automation, 2011: IEEE, pp. 3018-3023.   \n[7] L. Keo and M. Yamakita, ”Control of an autonomous electric bicycle with both steering and balancer controls,” Advanced Robotics, vol. 25, no. 1-2, pp. 1-22, 2011.   \n[8] H. Yetkin, S. Kalouche, M. Vernier, G. Colvin, K. Redmill, and U. Ozguner, ”Gyroscopic stabilization of an unmanned bicycle,” in 2014 American Control Conference, 2014: IEEE, pp. 4549-4554.   \n[9] S. Stasinopoulos, M. Zhao, and Y. Zhong, ”Human behavior inspired obstacle avoidance & road surface quality detection for autonomous bicycles,” in 2015 IEEE International Conference on Robotics and Biomimetics (ROBIO), 2015: IEEE, pp. 2121-2126.   \n[10] A. Beznos et al., ”Control of autonomous motion of two-wheel bicycle with gyroscopic stabilisation,” in Proceedings. 1998 IEEE International Conference on Robotics and Automation (Cat. No. 98CH36146), 1998, vol. 3: IEEE, pp. 2670-2675.   \n[11] P. Wang, J. Yi, and T. Liu, ”Stability and control of a rider?bicycle system: Analysis and experiments,” IEEE Transactions on Automation Science and Engineering, vol. 17, no. 1, pp. 348-360, 2019.   \n[12] P. Seekhao, K. Tungpimolrut, and M. Parnichkun, ”Development and control of a bicycle robot based on steering and pendulum balancing,” Mechatronics, vol. 69, p. 102386, 2020.   \n[13] C.-L. Hwang, H.-M. Wu, and C.-L. Shih, ”Fuzzy sliding-mode underactuated control for autonomous dynamic balance of an electrical bicycle,” IEEE transactions on control systems technology, vol. 17, no. 3, pp. 658-670, 2009.   \n[14] Y. Kim, H. Kim, and J. Lee, ”Stable control of the bicycle robot on a curved path by using a reaction wheel,” Journal of Mechanical Science and Technology, vol. 29, no. 5, pp. 2219-2226, 2015.   \n[15] L. Chen et al., ”Robust control of reaction wheel bicycle robot via adaptive integral terminal sliding mode,” Nonlinear Dynamics, vol. 104, no. 3, pp. 2291-2302, 2021.   \n[16] R. S. Sutton, ”Learning to predict by the methods of temporal differences,” Machine learning, vol. 3, no. 1, pp. 9-44, 1988.   \n[17] C. J. Watkins and P. Dayan, ”Q-learning,” Machine learning, vol. 8, no. 3, pp. 279-292, 1992.   \n[18] V. Mnih et al., ”Playing atari with deep reinforcement learning,” arXiv preprint arXiv:1312.5602, 2013.   \n[19] I. Goodfellow, Y. Bengio, and A. Courville, Deep learning. MIT press, 2016.   \n[20] H. Van Hasselt, A. Guez, and D. Silver, ”Deep reinforcement learning with double q-learning,” in Proceedings of the AAAI conference on artificial intelligence, 2016, vol. 30, no. 1.   \n[21] R. J. Williams, ”Simple statistical gradient-following algorithms for connectionist reinforcement learning,” Machine learning, vol. 8, no. 3, pp. 229-256, 1992.   \n[22] J. Peters and S. Schaal, ”Natural actor-critic,” Neurocomputing, vol. 71, no. 7-9, pp. 1180-1190, 2008.   \n[23] D. Silver, G. Lever, N. Heess, T. Degris, D. Wierstra, and M. Riedmiller, ”Deterministic policy gradient algorithms,” in International conference on machine learning, 2014: PMLR, pp. 387-395.   \n[24] T. P. Lillicrap et al., ”Continuous control with deep reinforcement learning,” arXiv preprint arXiv:1509.02971, 2015.   \n[25] M. Vecerik et al., ”Leveraging demonstrations for deep reinforcement learning on robotics problems with sparse rewards,” arXiv preprint arXiv:1707.08817, 2017.   \n[26] M. Hausknecht and P. Stone, ”Deep reinforcement learning in parameterized action space,” arXiv preprint arXiv:1511.04143, 2015.   \n[27] S. Fujimoto, H. Hoof, and D. Meger, ”Addressing function approximation error in actor-critic methods,” in International conference on machine learning, 2018: PMLR, pp. 1587-1596.   \n[28] J. Schulman, S. Levine, P. Abbeel, M. Jordan, and P. Moritz, ”Trust region policy optimization,” in International conference on machine learning, 2015: PMLR, pp. 1889-1897.   \n[29] J. Schulman, F. Wolski, P. Dhariwal, A. Radford, and O. Klimov, ”Proximal policy optimization algorithms,” arXiv preprint arXiv:1707.06347, 2017.   \n[30] T. Haarnoja et al., ”Soft actor-critic algorithms and applications,” arXiv preprint arXiv:1812.05905, 2018.   \n[31] S. Choi, T. P. Le, Q. D. Nguyen, M. A. Layek, S. Lee, and T. Chung, ”Toward self-driving bicycles using state-of-the-art deep reinforcement learning algorithms,” Symmetry, vol. 11, no. 2, p. 290, 2019.   \n[32] X. Zhu, X. Zheng, Q. Zhang, Z. Chen, Y. Liu, and B. Liang, ”Natural Residual Reinforcement Learning for Bicycle Robot Control,” in 2021 IEEE International Conference on Mechatronics and Automation (ICMA), 2021: IEEE, pp. 1201-1206. ",
+        "bbox": [
+            84,
+            698,
+            488,
+            925
+        ],
+        "page_idx": 5
+    },
+    {
+        "type": "text",
+        "text": "",
+        "bbox": [
+            509,
+            54,
+            911,
+            905
+        ],
+        "page_idx": 5
+    },
+    {
+        "type": "discarded",
+        "text": "1780 Authorized licensed use limited to: TONGJI UNIVERSITY. Downloaded on April 21,2026 at 01:02:45 UTC from IEEE Xplore. Restrictions apply. ",
+        "bbox": [
+            133,
+            949,
+            866,
+            974
+        ],
+        "page_idx": 5
+    }
+]

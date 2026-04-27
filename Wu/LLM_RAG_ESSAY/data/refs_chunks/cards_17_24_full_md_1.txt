@@ -1,2 +1,0 @@
-## Problem
-Deep learning models for fault diagnosis require large annotated datasets, but collecting sufficient fault signals for each bearing fault type is difficult. This is due to mechanical systems usually operating normally (limiting fault data), unbalanced working conditions and fault types, and the high cost of manual labeling which requires expertise.

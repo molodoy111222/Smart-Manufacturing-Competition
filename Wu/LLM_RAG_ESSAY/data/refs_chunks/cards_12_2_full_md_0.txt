@@ -1,4 +1,0 @@
-## Read Coverage
-- **mode**: full_body
-- **sections_seen**: Introduction, Background (Overview of Few-Shot Learning), Research Status, Conclusion and Future Directions. Sections II and III are present but not explicitly numbered as such in the provided text.
-- **evidence_quality**: Complete for a survey paper. The body provides definitions, categorizations, and a literature review of methods, but lacks specific experimental details, dataset names, or quantitative results from the cited works.

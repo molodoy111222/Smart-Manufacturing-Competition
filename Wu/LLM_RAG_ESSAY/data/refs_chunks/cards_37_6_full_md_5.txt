@@ -1,5 +1,0 @@
-## Useful Ideas For Our Project
-- **Categorization of DA Methods**: The three-category framework provides a clear taxonomy for surveying and selecting techniques relevant to power/mechanical systems fault diagnosis.
-- **Adversarial Data Augmentation (GADA)**: The use of GANs to generate fault data for imbalanced datasets or unseen operating conditions addresses the "fault data generation" interest.
-- **Multi-Source Domain Adaptation (MDA)**: The identified future direction of MDA is pertinent for industrial systems where data may come from multiple machines or varying conditions.
-- **Focus on Noise Robustness**: The highlighted need for methods that exclude noise interference during feature extraction is crucial for real-world sensor data.

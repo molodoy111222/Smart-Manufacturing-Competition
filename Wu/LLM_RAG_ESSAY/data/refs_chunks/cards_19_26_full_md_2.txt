@@ -1,4 +1,0 @@
-## Key Contributions
-- TAISL operates without parameter tuning or model selection, simplifying practical deployment.
-- Lower computational cost compared to traditional machine learning and deep learning methods.
-- Effective for small data scenarios as a transfer learning approach, mitigating negative transfer.

@@ -1,2 +1,0 @@
-## Problem
-Most deep learning methods for fault diagnosis assume abundant labeled data and identical training/test distributions, which fails in real-world variable operating conditions (like speed changes) where data distributions shift. Existing domain adaptation methods often extract single-scale features and perform global domain alignment, neglecting multi-scale information and fine-grained subdomain (class-conditional) distribution relationships, leading to suboptimal transfer performance.

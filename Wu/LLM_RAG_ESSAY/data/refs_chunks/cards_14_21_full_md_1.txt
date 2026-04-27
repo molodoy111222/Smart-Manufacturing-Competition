@@ -1,2 +1,0 @@
-## Problem
-Real-world bearing fault diagnosis faces severely limited training data because: (1) systems cannot be run into faulty states, especially critical ones; (2) failures degrade slowly over long periods; (3) working conditions change frequently; and (4) fault categories and working conditions are unbalanced. Most deep learning methods require large amounts of labeled data and fail when one or more fault types have only a few samples.

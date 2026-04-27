@@ -1,2 +1,0 @@
-## Method
-The proposed method fuses Domain Adversarial Training (DAT) and Maximum Mean Discrepancy (MMD) via ensemble learning. It uses two separate feature extractors: one trained adversarially against a domain classifier (DAT) to learn domain-invariant features, and another trained using an MMD loss to minimize distribution discrepancy. Each extractor has its own classifier. Their predictions are averaged (ensemble learning) for the final diagnosis. A retraining phase uses pseudolabels from the target domain, weighted by confidence, to further improve adaptation.

@@ -1,2 +1,0 @@
-## Limitations
-The method is validated only on the same piece of equipment under different working conditions (e.g., different speeds). The authors note that in practice, significant differences in datasets collected from *different* equipment will greatly impact model performance, which remains an unsolved problem for future work.

@@ -1,2 +1,0 @@
-## Method
-The method integrates domain knowledge via the Squared Envelope Spectrum (SES), a cyclostationary analysis tool that extracts fault-related modulation frequencies (e.g., BPFI, BPFO). Raw 1D vibration signals are transformed into normalized 2D SES grayscale images. A pretrained AlexNet is fine-tuned for classification: the final FC8 layer is replaced, and layers FC6, FC7, and Conv5 are retrained while earlier layers are frozen.

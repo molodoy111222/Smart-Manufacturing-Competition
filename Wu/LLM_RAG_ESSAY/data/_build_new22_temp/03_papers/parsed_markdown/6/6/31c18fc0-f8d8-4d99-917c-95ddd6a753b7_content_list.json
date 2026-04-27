@@ -1,0 +1,1359 @@
+[
+    {
+        "type": "text",
+        "text": "Hovering Control of Full-scaled Helicopter Based on Deep Reinforcement Learning ",
+        "text_level": 1,
+        "bbox": [
+            94,
+            34,
+            905,
+            97
+        ],
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "Yushen Chen Department of Aerospace Engineering Harbin Institute of Technology Harbin, China 13668273823@163.com ",
+        "bbox": [
+            77,
+            135,
+            314,
+            198
+        ],
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "Bifeng Zhang\\*   \nStrategic Assessments and Consultation   \nInstitute   \nAcademy of Military   \nBeijing, China   \nzbf601@163.com ",
+        "bbox": [
+            376,
+            135,
+            621,
+            210
+        ],
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "Dengyu Yin Chengdu Aircraft Design and Research Institute Chengdu, China 413304046@qq.com ",
+        "bbox": [
+            680,
+            135,
+            924,
+            198
+        ],
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "Chengchao Bai Department of Aerospace Engineering Harbin Institute of Technology Harbin, China baichengchao@hit.edu.cn ",
+        "bbox": [
+            77,
+            239,
+            314,
+            300
+        ],
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "Hongxing Zheng Department of Aerospace Engineering Harbin Institute of Technology Harbin, China zhenghongxing_hit@aliyun.com ",
+        "bbox": [
+            379,
+            239,
+            618,
+            300
+        ],
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "Jifeng Guo Department of Aerospace Engineering Harbin Institute of Technology Harbin, China guojifeng@hit.edu.cn ",
+        "bbox": [
+            684,
+            239,
+            922,
+            300
+        ],
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "Abstract—The control of helicopters, especially full-scaled helicopters, is widely regarded as a challenging problem because of its highly nonlinear dynamics. This paper describes a trial to hover the full-scaled helicopter via the deep reinforcement learning (DRL) method. Unlike previous related works, we train the controller in a model-free way. First, a nonlinear six degreesof-freedom (DOF) dynamics model of the full-scaled UH-60 Black Hawk helicopter is established with mechanism modeling and flight experimental data. With the dynamics model, we build a numeric simulation environment for training. Then, the interactions between the controller and the environment, including the observation, the reward function, and the action space are designed. The Twin Delayed Deep Deterministic Policy Gradient (TD3) algorithm is applied to train the hovering controller, which takes around 6000 episodes to converge. Finally, the trained controller is tested by hovering experiments and further, a trajectory tracking task is carried out to validate the position control performance. ",
+        "bbox": [
+            73,
+            317,
+            485,
+            538
+        ],
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "Keywords—helicopter control, deep reinforcement learning, model-free ",
+        "text_level": 1,
+        "bbox": [
+            73,
+            550,
+            484,
+            574
+        ],
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "I. INTRODUCTION ",
+        "text_level": 1,
+        "bbox": [
+            213,
+            585,
+            341,
+            598
+        ],
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "As a type of aircraft with the ability of vertical take-off and landing, helicopters are widely used in civil and military scenarios including low-altitude operations, transportation, agriculture, and rescue. Due to the sophisticated structure and rotor system, the dynamics of helicopters are more complex compared to aircraft with conventional configurations such as fixed wings, resulting in difficulty in the control of helicopters, especially those full-scale ones. ",
+        "bbox": [
+            73,
+            602,
+            485,
+            706
+        ],
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "Helicopter control has been widely studied, and various control methods such as PID[1][2], LQR[3][4], ${ \\mathrm { H } } \\infty [ 5 ] [ 6 ]$ , feedback linearization[7][8], sliding mode control[9][10] have been applied to helicopters. One of the most important factors making it difficult to control helicopters is the strong nonlinearity of dynamics. In recent years, with the breakthrough in machine learning, deep neural networks can fit the nonlinear function with arbitrary accuracy. While DRL combines the nonlinear fitting ability of deep learning with the sequential decision-making ability of reinforcement learning. Through interactive training of controllers, DRL has been successfully applied in the control of complex systems such as Go[11] and robot motion[12]. ",
+        "bbox": [
+            75,
+            713,
+            485,
+            884
+        ],
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "In fact, there are successful applications of reinforcement learning to helicopter control already. In [13], $\\mathrm { N g }$ et al got the dynamics model of the Yamaha R-50 through locallyweighted regression and then learned a hovering controller by the PEGASUS algorithm. The result was impressive that the trained controller kept the helicopter flying more stable than a human pilot. Furthermore, the controller was modified to fly competition maneuvers with fair accuracy. Based on the same approach, the research team learned a controller for helicopter inverted hovering[14], aerobatic flight[15], and autorotation[16], pushing the state-of-the-art in autonomous helicopter aerobatics flight control. ",
+        "bbox": [
+            514,
+            316,
+            924,
+            472
+        ],
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "Since the AUTONOMOUS HELICOPTER project of Stanford University in the 2000s, there has been new progress in DRL in recent years, such as model-free learning frameworks which combine deep neural networks. In [17], the authors trained the controller of the Quanser helicopter platform with the model-free Actor-Critic method. It’s noticeable that the Quanser is a table-mount helicopter platform with a 3DOF helicopter and its dynamics are quite different from the conventional helicopters that could fly. And in [18], the researchers designed a robust adaptive helicopter attitude controller based on the RL method. The controller is trained online by interacting with the Trex-450 small unmanned helicopter which is fixed on the testbed with a joint ball. ",
+        "bbox": [
+            514,
+            479,
+            924,
+            659
+        ],
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "Though there are applications of DRL to helicopter control, few are related to full-scale helicopters. The nonlinearity of the dynamics of full-scaled helicopters is more severe due to the flexibility of the rotor blades with large scales, and helicopters are highly unstable at low speeds, making the control of full-scale helicopters at hovering or at low speeds even more difficult. ",
+        "bbox": [
+            514,
+            668,
+            926,
+            759
+        ],
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "So in this paper, we tried to solve the control of a full-scale helicopter with model-free reinforcement learning. In Section II, the dynamics of full-scaled helicopter UH-60 is established and the DRL basis involved in this paper is briefly introduced. Section III is about the DRL implementation design including reward, observation, and action space. Simulation results including training and test are carried out in Section IV. Finally, conclusions are presented in Section V. ",
+        "bbox": [
+            514,
+            766,
+            924,
+            870
+        ],
+        "page_idx": 0
+    },
+    {
+        "type": "discarded",
+        "text": "187 Authorized licensed use limited to: TONGJI UNIVERSITY. Downloaded on April 21,2026 at 01:03:27 UTC from IEEE Xplore. Restrictions apply. ",
+        "bbox": [
+            121,
+            958,
+            870,
+            977
+        ],
+        "page_idx": 0
+    },
+    {
+        "type": "discarded",
+        "text": "\\*Corresponding Author ",
+        "bbox": [
+            75,
+            903,
+            203,
+            914
+        ],
+        "page_idx": 0
+    },
+    {
+        "type": "discarded",
+        "text": "979-8-3503-1630-8/23/\\$31.00 ©2023 IEEE",
+        "bbox": [
+            77,
+            926,
+            373,
+            938
+        ],
+        "page_idx": 0
+    },
+    {
+        "type": "discarded",
+        "text": "",
+        "bbox": [
+            13,
+            354,
+            36,
+            941
+        ],
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "II. PRELIMINARIES AND PROBLEM FORMULATION ",
+        "text_level": 1,
+        "bbox": [
+            109,
+            64,
+            443,
+            77
+        ],
+        "page_idx": 1
+    },
+    {
+        "type": "text",
+        "text": "In this section, we formulate the helicopter control problem in the form of DRL. First, to establish the interaction environment from which the agent collects experience, we model the nonlinear six DOF dynamics of the UH-60 helicopter. Then, the basis of DRL and the algorithm used in this paper are given. ",
+        "bbox": [
+            73,
+            82,
+            485,
+            160
+        ],
+        "page_idx": 1
+    },
+    {
+        "type": "text",
+        "text": "A. Simulation Model of UH60 Full-scaled Helicopter ",
+        "text_level": 1,
+        "bbox": [
+            75,
+            167,
+            440,
+            181
+        ],
+        "page_idx": 1
+    },
+    {
+        "type": "text",
+        "text": "In NASA’s document [20] and [21], a nonlinear, total force and moment mathematical model of the UH60 full scaled helicopter is established, which provide detailed information on force and moment coefficient on large flight envelop. So we adopt it to build our simulation environment for DRL training and validation. ",
+        "bbox": [
+            73,
+            184,
+            485,
+            262
+        ],
+        "page_idx": 1
+    },
+    {
+        "type": "image",
+        "img_path": "images/cec2d73edb715271cf37eece9ac9e71cc59fb49521547d42033f8c2072ade05d.jpg",
+        "image_caption": [
+            "Fig. 1. Coordinates definitions "
+        ],
+        "image_footnote": [],
+        "bbox": [
+            77,
+            274,
+            477,
+            406
+        ],
+        "page_idx": 1
+    },
+    {
+        "type": "text",
+        "text": "The definitions of coordinates is shown in Fig. 1. The simulation model takes 4 channels of control input: lateral cyclic pitch $\\delta _ { a }$ , longitudinal cyclic pitch $\\delta _ { b }$ , collective pitch $\\delta _ { c }$ , and pedal movement $\\delta _ { { } _ { r } }$ , and output velocity $V _ { \\mathrm { E } }$ and position $\\pmb { R } _ { \\mathrm { E } }$ in North-East-Down(NED), attitude rate $\\pmb { \\omega }$ and angle $\\Theta = [ \\psi , \\theta , \\phi ]$ , where $\\psi , \\theta$ and $\\phi$ are Euler angle from NED to helicopter body frame in ZYX rotation sequence[19]. ",
+        "bbox": [
+            73,
+            426,
+            485,
+            539
+        ],
+        "page_idx": 1
+    },
+    {
+        "type": "text",
+        "text": "B. Reinforcement Learning basis ",
+        "text_level": 1,
+        "bbox": [
+            75,
+            546,
+            304,
+            560
+        ],
+        "page_idx": 1
+    },
+    {
+        "type": "text",
+        "text": "As shown in Fig. 2, reinforcement learning (RL) is a datadriven algorithm, which learns to optimize strategy through interaction with the environment. ",
+        "bbox": [
+            73,
+            562,
+            485,
+            601
+        ],
+        "page_idx": 1
+    },
+    {
+        "type": "image",
+        "img_path": "images/e07d99028d0fc883c303005b972291a63c9677df2061a6bb1acc87fa4139ea95.jpg",
+        "image_caption": [
+            "Fig. 2. Interaction diagram of helicopter hovering control based on reinforcement learning "
+        ],
+        "image_footnote": [],
+        "bbox": [
+            126,
+            608,
+            458,
+            783
+        ],
+        "page_idx": 1
+    },
+    {
+        "type": "text",
+        "text": "At time step $t$ , the controller gets an observation of the helicopter state $s _ { t }$ and reward $r _ { t }$ from the environment, then takes an action $a _ { t }$ according to the policy $a _ { t } = \\pi ( s _ { t } )$ . Then environment transfers to the next state $s _ { t + 1 }$ based on the helicopter dynamics and returns the updated state $s _ { t + 1 }$ and reward $r _ { t + 1 }$ . The goal of reinforcement learning is to maximize the accumulated reward of an episode: ",
+        "bbox": [
+            73,
+            820,
+            487,
+            904
+        ],
+        "page_idx": 1
+    },
+    {
+        "type": "text",
+        "text": "",
+        "bbox": [
+            512,
+            64,
+            924,
+            95
+        ],
+        "page_idx": 1
+    },
+    {
+        "type": "equation",
+        "img_path": "images/d4a871a4d5dd29c84332ef72fb899d669033cc5b6f51c8fe0464b7c94fbe41fc.jpg",
+        "text": "$$\nG _ { t } = R _ { t + 1 } + \\gamma R _ { t + 2 } + \\gamma ^ { 2 } R _ { t + 3 } + . . . = \\sum _ { k = 1 } \\gamma ^ { k - 1 } R _ { t + k }\n$$",
+        "text_format": "latex",
+        "bbox": [
+            576,
+            99,
+            860,
+            129
+        ],
+        "page_idx": 1
+    },
+    {
+        "type": "text",
+        "text": "where $\\gamma \\in ( 0 , 1 )$ is the discount factor. ",
+        "bbox": [
+            514,
+            136,
+            768,
+            152
+        ],
+        "page_idx": 1
+    },
+    {
+        "type": "text",
+        "text": "There are many different DRL frameworks, while TD3 exhibits outstanding performance in most scenarios. TD3 takes three critical tricks to make the training process more stable, including Clipped Double-Q Learning, Target Policy Smoothing, and Delayed Policy Updates. So we adopt TD3 in this paper to train our DRL controller. ",
+        "bbox": [
+            514,
+            160,
+            924,
+            240
+        ],
+        "page_idx": 1
+    },
+    {
+        "type": "text",
+        "text": "III. HELICOPTER HOVERING CONTROL WITH DRL ",
+        "text_level": 1,
+        "bbox": [
+            546,
+            249,
+            878,
+            262
+        ],
+        "page_idx": 1
+    },
+    {
+        "type": "text",
+        "text": "In section II, we establish the helicopter dynamics, which corresponds to the transfer model of the environment, in this section the interaction between the agent and environment including reward, observation, and action space are designed to implement the DRL. ",
+        "bbox": [
+            512,
+            267,
+            924,
+            332
+        ],
+        "page_idx": 1
+    },
+    {
+        "type": "text",
+        "text": "A. Observation Space ",
+        "text_level": 1,
+        "bbox": [
+            514,
+            340,
+            668,
+            353
+        ],
+        "page_idx": 1
+    },
+    {
+        "type": "text",
+        "text": "The observation should include the helicopter flight states related to the control objective. In this paper, the goal is to keep the helicopter hovering around a fixed point, so it’s intuitive to include position deviation relative to the desired point, velocity, and attitude in the observation. ",
+        "bbox": [
+            510,
+            356,
+            924,
+            422
+        ],
+        "page_idx": 1
+    },
+    {
+        "type": "text",
+        "text": "Given desired position $\\pmb { R } _ { \\mathrm { E } } ^ { \\mathrm { d } } = [ R _ { \\mathrm { E x } } ^ { \\mathrm { d } } , R _ { \\mathrm { E y } } ^ { \\mathrm { d } } , R _ { \\mathrm { E z } } ^ { \\mathrm { d } } ] ^ { \\mathrm { T } }$ in NED frame, and helicopter position is integrated by velocity in NED ",
+        "bbox": [
+            510,
+            429,
+            924,
+            474
+        ],
+        "page_idx": 1
+    },
+    {
+        "type": "equation",
+        "img_path": "images/704796932e5202df34ef2a1af4d4d04af46dbe4dddfa79d2d510fe9df0cc4fbf.jpg",
+        "text": "$$\n\\pmb { R } _ { \\mathrm { E } } = \\int _ { t _ { \\mathrm { 0 } } } ^ { t } { \\pmb { V } } _ { \\mathrm { E } } \\mathrm { d } t + \\pmb { R } _ { \\mathrm { E 0 } }\n$$",
+        "text_format": "latex",
+        "bbox": [
+            655,
+            487,
+            784,
+            513
+        ],
+        "page_idx": 1
+    },
+    {
+        "type": "text",
+        "text": "then we get position deviation ",
+        "bbox": [
+            537,
+            519,
+            741,
+            533
+        ],
+        "page_idx": 1
+    },
+    {
+        "type": "equation",
+        "img_path": "images/7e85a95594d4c44fdff47430b781763def09190a7f70c08c794a5ee140796291.jpg",
+        "text": "$$\n\\delta { R } _ { \\mathrm { E } } = { R } _ { \\mathrm { E } } ^ { \\mathrm { d } } - { R } _ { \\mathrm { E } }\n$$",
+        "text_format": "latex",
+        "bbox": [
+            667,
+            541,
+            774,
+            560
+        ],
+        "page_idx": 1
+    },
+    {
+        "type": "text",
+        "text": "If the position deviation is represented in the NED frame, the controller needs to learn the transformation between the NED frame and the body frame, increasing the training difficulty. Therefore, the position deviation got in NED is transferred to the body frame ",
+        "bbox": [
+            512,
+            567,
+            924,
+            632
+        ],
+        "page_idx": 1
+    },
+    {
+        "type": "equation",
+        "img_path": "images/b1b8c5630b20bea75a426f8ba60f6c406318ce83e093ec0d2cd8241b6051097d.jpg",
+        "text": "$$\n\\delta { R } _ { \\mathrm { B } } = C _ { \\mathrm { E } } ^ { \\mathrm { B } } \\cdot \\delta { R } _ { \\mathrm { E } }\n$$",
+        "text_format": "latex",
+        "bbox": [
+            665,
+            639,
+            774,
+            658
+        ],
+        "page_idx": 1
+    },
+    {
+        "type": "text",
+        "text": "For the same consideration, the observation adopts the velocity represented in the helicopter body frame $V _ { \\mathrm { B } } = \\left[ u , \\nu , w \\right] ^ { \\mathrm { T } }$ . ",
+        "bbox": [
+            512,
+            665,
+            924,
+            709
+        ],
+        "page_idx": 1
+    },
+    {
+        "type": "text",
+        "text": "To sum up, the observation vector for hover control is ",
+        "bbox": [
+            534,
+            719,
+            897,
+            733
+        ],
+        "page_idx": 1
+    },
+    {
+        "type": "equation",
+        "img_path": "images/71f4f922f3812540d9a4ffb41f44c7b02990f8028a35d0ab45b625a0ab6adb60.jpg",
+        "text": "$$\n\\pmb { o } = [ \\delta R _ { \\mathrm { B } } / k _ { R } , V _ { \\mathrm { B } } / k _ { V } , \\phi , \\theta , p , q , r , \\sin ( \\phi ) , \\cos ( \\phi ) , \\sin ( \\theta ) , \\cos ( \\theta ) ] ^ { \\mathrm { T } }\n$$",
+        "text_format": "latex",
+        "bbox": [
+            514,
+            740,
+            941,
+            758
+        ],
+        "page_idx": 1
+    },
+    {
+        "type": "text",
+        "text": "where $k _ { R }$ and $k _ { \\scriptscriptstyle V }$ are constant, scaling the position deviation and velocity respectively to the same magnitude as the attitude angle and attitude angular rate. In addition to pitch angle, roll angle, and angular velocity, the sine and cosine values of pitch angle and roll angle are included to reduce the complexity of the model to be learned, making it easier to converge. ",
+        "bbox": [
+            514,
+            781,
+            926,
+            863
+        ],
+        "page_idx": 1
+    },
+    {
+        "type": "text",
+        "text": "B. Reward Setting ",
+        "text_level": 1,
+        "bbox": [
+            514,
+            870,
+            643,
+            883
+        ],
+        "page_idx": 1
+    },
+    {
+        "type": "text",
+        "text": "Since the goal of DRL is to maximize the cumulative reward per episode, reward is the only criterion for evaluating the performance of the controller. Therefore, the design of the reward function should be consistent with the control goal-- hovering. The critical feature of hovering is that the position holds near the desired point while the velocity and attitude adjust moderately to eliminate the position error, so the reward function is designed to include the following four parts: ",
+        "bbox": [
+            512,
+            887,
+            924,
+            913
+        ],
+        "page_idx": 1
+    },
+    {
+        "type": "discarded",
+        "text": "188Authorized licensed use limited to: TONGJI UNIVERSITY. Downloaded on April 21,2026 at 01:03:27 UTC from IEEE Xplore. Restrictions apply. ",
+        "bbox": [
+            122,
+            958,
+            872,
+            977
+        ],
+        "page_idx": 1
+    },
+    {
+        "type": "text",
+        "text": "",
+        "bbox": [
+            73,
+            63,
+            485,
+            141
+        ],
+        "page_idx": 2
+    },
+    {
+        "type": "text",
+        "text": "1)Position control reward: The goal of the hovering control is to maintain the three-axis position of the helicopter near the desired point, so there should be reward terms related to position deviation ",
+        "bbox": [
+            73,
+            147,
+            485,
+            200
+        ],
+        "page_idx": 2
+    },
+    {
+        "type": "equation",
+        "img_path": "images/f70dde1ae6ab6cfeb7a4fbd02b763ac336d96a22fd834f2ed8222dcab026943d.jpg",
+        "text": "$$\nr _ { \\mathrm { p o s } } = \\alpha _ { \\mathrm { p o s } } \\left\\| \\delta \\pmb { R } _ { \\mathrm { B } } \\right\\| ^ { 2 }\n$$",
+        "text_format": "latex",
+        "bbox": [
+            220,
+            208,
+            339,
+            229
+        ],
+        "page_idx": 2
+    },
+    {
+        "type": "text",
+        "text": "where $\\alpha _ { \\mathrm { { p o s } } }$ is the position reward coefficient. Due to the characteristic of the quadratic function, the gradient of the reward function drops significantly when the deviation is close to zero, making it hard to optimize the strategy. So an additional reward term is added ",
+        "bbox": [
+            73,
+            239,
+            485,
+            309
+        ],
+        "page_idx": 2
+    },
+    {
+        "type": "equation",
+        "img_path": "images/e2c4ac5db0a733501d7bad7a854f94956c24f7051f29753500557f4b7d984570.jpg",
+        "text": "$$\nr _ { \\mathrm { p o s \\_ e x t r a } } = \\alpha _ { \\mathrm { p o s \\_ e x t r a } } ( \\delta R _ { \\mathrm { s a t } } ^ { \\textit { } 2 } - \\delta R _ { \\mathrm { c } } ^ { \\textit { } 2 } )\n$$",
+        "text_format": "latex",
+        "bbox": [
+            171,
+            316,
+            389,
+            335
+        ],
+        "page_idx": 2
+    },
+    {
+        "type": "text",
+        "text": "where $\\alpha _ { \\mathrm { { p o s \\_ \\mathrm { e x t r a } } } }$ is the additional position reward coefficient, and its absolute value is greater than $\\alpha _ { \\mathrm { { p o s } } }$ to increase the gradient of the reward function near small position deviation; $\\delta R _ { \\mathrm { s a t } }$ is the position deviation after magnitude limitation ",
+        "bbox": [
+            73,
+            343,
+            485,
+            410
+        ],
+        "page_idx": 2
+    },
+    {
+        "type": "equation",
+        "img_path": "images/11935f6238f2d1fda17601e1401632e6393343a0f64973d7fa05dd9061eae3f9.jpg",
+        "text": "$$\n\\delta R _ { \\mathrm { s a t } } = \\left\\{ \\begin{array} { c c } { \\delta R _ { \\mathrm { c } } } & { \\left\\| \\delta R _ { \\mathrm { B } } \\right\\| > \\delta R _ { \\mathrm { c } } } \\\\ { \\left\\| \\delta R _ { \\mathrm { B } } \\right\\| } & { e l s e } \\end{array} \\right.\n$$",
+        "text_format": "latex",
+        "bbox": [
+            178,
+            419,
+            381,
+            460
+        ],
+        "page_idx": 2
+    },
+    {
+        "type": "text",
+        "text": "where $\\delta R _ { \\mathrm { c } }$ is the upper limitation of $\\delta R _ { \\mathrm { s a t } }$ . Thus $r _ { \\mathrm { p o s \\ e x t r a } }$ does not affect reward in large deviation and is only efficient within small deviation range. ",
+        "bbox": [
+            73,
+            468,
+            484,
+            513
+        ],
+        "page_idx": 2
+    },
+    {
+        "type": "text",
+        "text": "2)Dynamic constraint reward: To avoid drastic deviation correcting behavior, rewards related to velocity and attitude angular rate are introduced. ",
+        "bbox": [
+            73,
+            520,
+            485,
+            560
+        ],
+        "page_idx": 2
+    },
+    {
+        "type": "equation",
+        "img_path": "images/6d7f14199132fc742292e39b9e775400e650f92a4a22cf87ccb9cce2b2619013.jpg",
+        "text": "$$\n\\begin{array} { r } { r _ { \\mathrm { v e l } } = \\alpha _ { \\mathrm { v e l } } ( u ^ { 2 } + \\nu ^ { 2 } + w ^ { 2 } ) \\qquad } \\\\ { r _ { \\mathrm { a t t \\ r a t e } } = \\alpha _ { \\mathrm { a t t \\ r a t e } } ( p ^ { 2 } + q ^ { 2 } + r ^ { 2 } ) } \\end{array}\n$$",
+        "text_format": "latex",
+        "bbox": [
+            183,
+            565,
+            378,
+            614
+        ],
+        "page_idx": 2
+    },
+    {
+        "type": "text",
+        "text": "where $\\alpha _ { \\mathrm { v e l } }$ and $\\alpha _ { \\mathrm { a t t \\_ r a t e } }$ are the penalty reward coefficients for velocity and attitude angular rate, both of which are negative. The introduction of dynamic constraint reward function terms can avoid excessive velocity and attitude rate during the transition process. ",
+        "bbox": [
+            73,
+            621,
+            485,
+            692
+        ],
+        "page_idx": 2
+    },
+    {
+        "type": "text",
+        "text": "3)State constraint reward: During the training process, it’s inevitable that the helicopter drifts too far from the desired point. To avoid such ineffective explorations, the episode should be terminated when the position deviation or attitude angle is too large. But the previous position control reward and dynamic constraint reward are both negative, which means that further exploration will bring more negative rewards. If we just terminate the episode when the deviation exceeds the range without punishment, helicopter is prone to exceed the state constraint range. Therefore, it is necessary to introduce negative rewards to induce the agent to exploring. ",
+        "bbox": [
+            73,
+            697,
+            485,
+            843
+        ],
+        "page_idx": 2
+    },
+    {
+        "type": "equation",
+        "img_path": "images/2c3b3bdd0db6bf843fb7117974c35e5d776dd142b8706788b82d25a2b03022d2.jpg",
+        "text": "$$\nr _ { \\mathrm { b o u n d } } = \\beta \\cdot n _ { \\mathrm { t o t a l } } \\cdot ( \\lVert \\delta R _ { \\mathrm { B } } \\rVert > \\delta R _ { \\mathrm { m a x } } \\ o r \\ \\lvert \\theta \\rvert > \\theta _ { \\mathrm { m a x } } \\ o r \\ \\lvert \\phi \\rvert > \\phi _ { \\mathrm { m a x } } )\n$$",
+        "text_format": "latex",
+        "bbox": [
+            90,
+            847,
+            482,
+            866
+        ],
+        "page_idx": 2
+    },
+    {
+        "type": "text",
+        "text": "where $\\delta R _ { \\operatorname* { m a x } }$ , $\\theta _ { \\mathrm { m a x } }$ , and $\\phi _ { \\mathrm { m a x } }$ are the boundary values for position deviation, pitch angle, and roll angle respectively. $\\beta$ is the constraint reward coefficient, which is negative and satisfies $\\left| \\beta \\right| > \\left| \\alpha _ { \\mathrm { p o s } } \\delta R _ { \\mathrm { m a x } } ^ { \\mathrm { ~ \\alpha ~ } ^ { 2 } } + \\alpha _ { \\mathrm { y a w } } \\pi ^ { 2 } \\right|$ . And $n _ { \\mathrm { t o t a l } } = \\left[ t _ { f } / T \\right]$ is the max steps in one episode, $t _ { f }$ is the maximum simulation time of one episode, $T$ is the step time of a single interaction step, and $[ \\cdot ]$ is the rounding operation. ",
+        "bbox": [
+            512,
+            64,
+            926,
+            183
+        ],
+        "page_idx": 2
+    },
+    {
+        "type": "text",
+        "text": "4)Constant reward: Notice that the rewards $r _ { \\mathrm { p o s } } \\ , \\ r _ { \\mathrm { p o s \\ e x t r a } }$ , $r _ { \\mathrm { a t t \\_ r a t e } } , r _ { \\mathrm { v e l } } , r _ { \\mathrm { b o u n d } }$ are all negative, so we introduced a constant positive reward $\\chi$ to encourage the agent to explore more ",
+        "bbox": [
+            512,
+            193,
+            926,
+            246
+        ],
+        "page_idx": 2
+    },
+    {
+        "type": "equation",
+        "img_path": "images/f8d402869a488db63523f4d3f9bd3b3ae77f41efabc046c8610711ed0845c399.jpg",
+        "text": "$$\nr _ { c o n s t a n t } = \\chi\n$$",
+        "text_format": "latex",
+        "bbox": [
+            682,
+            259,
+            757,
+            273
+        ],
+        "page_idx": 2
+    },
+    {
+        "type": "text",
+        "text": "To compensate for penalties, the value of $\\chi$ should be according to the magnitude of the sum of the other reward terms. ",
+        "bbox": [
+            512,
+            280,
+            926,
+            323
+        ],
+        "page_idx": 2
+    },
+    {
+        "type": "text",
+        "text": "Finally the overall reward is as follows ",
+        "bbox": [
+            539,
+            329,
+            800,
+            343
+        ],
+        "page_idx": 2
+    },
+    {
+        "type": "equation",
+        "img_path": "images/7cf5d36d9055780a32f0d855825ad9fb96ef3a6435e272aa966b72374026e79b.jpg",
+        "text": "$$\nr = r _ { \\mathrm { p o s } } + r _ { \\mathrm { p o s \\ e x t r a } } + r _ { \\mathrm { v e l } } + r _ { \\mathrm { a t t \\ r a t e } } + r _ { \\mathrm { b o u n d } } + r _ { \\mathrm { c o n s t a n t } }\n$$",
+        "text_format": "latex",
+        "bbox": [
+            593,
+            353,
+            894,
+            369
+        ],
+        "page_idx": 2
+    },
+    {
+        "type": "text",
+        "text": "It’s noticeable that the reward function of the above form is an intuitive solution, and the parameters should be carefully chosen to achieve the goal of hovering while avoiding violent maneuvers. ",
+        "bbox": [
+            512,
+            376,
+            924,
+            429
+        ],
+        "page_idx": 2
+    },
+    {
+        "type": "text",
+        "text": "C. Action Space ",
+        "text_level": 1,
+        "bbox": [
+            514,
+            436,
+            628,
+            450
+        ],
+        "page_idx": 2
+    },
+    {
+        "type": "text",
+        "text": "Since the output of the policy network is bounded to $a _ { i } \\in ( - 1 , 1 )$ after going through the Tanh activation function, we use a linear mapping to get the helicopter control input including lateral cyclic pitch $\\delta _ { a }$ , longitudinal cyclic pitch $\\delta _ { b }$ , collective pitch $\\delta _ { c }$ , and pedal movement $\\delta _ { { } _ { r } }$ ",
+        "bbox": [
+            514,
+            453,
+            924,
+            531
+        ],
+        "page_idx": 2
+    },
+    {
+        "type": "equation",
+        "img_path": "images/4d22a434e1421515f6c47f94fb18c0a97d6d49b6a486ff5805f99c0ac4986908.jpg",
+        "text": "$$\n\\begin{array} { l } { \\displaystyle \\delta _ { a } = \\frac { ( \\delta _ { _ { a \\mathrm { m a x } } } - \\delta _ { _ { a \\mathrm { m i n } } } ) } { 2 } a _ { 1 } + \\frac { ( \\delta _ { _ { a \\mathrm { m a x } } } + \\delta _ { _ { a \\mathrm { m i n } } } ) } { 2 } } \\\\ { \\displaystyle \\delta _ { b } = \\frac { ( \\delta _ { b _ { \\mathrm { m a x } } } - \\delta _ { b _ { \\mathrm { m i n } } } ) } { 2 } a _ { 2 } + \\frac { ( \\delta _ { b _ { \\mathrm { m a x } } } + \\delta _ { b _ { \\mathrm { m i n } } } ) } { 2 } } \\\\ { \\displaystyle \\delta _ { r } = \\frac { ( \\delta _ { r _ { \\mathrm { m a x } } } - \\delta _ { r _ { \\mathrm { m i n } } } ) } { 2 } a _ { 3 } + \\frac { ( \\delta _ { r _ { \\mathrm { m a x } } } + \\delta _ { r _ { \\mathrm { m i n } } } ) } { 2 } } \\\\ { \\displaystyle \\delta _ { c } = \\frac { ( \\delta _ { c \\mathrm { m a x } } - \\delta _ { c \\mathrm { m i n } } ) } { 2 } a _ { 4 } + \\frac { ( \\delta _ { c \\mathrm { m a x } } + \\delta _ { c \\mathrm { m i n } } ) } { 2 } } \\end{array}\n$$",
+        "text_format": "latex",
+        "bbox": [
+            579,
+            543,
+            860,
+            676
+        ],
+        "page_idx": 2
+    },
+    {
+        "type": "text",
+        "text": "where $\\delta _ { a \\operatorname* { m a x } } , \\delta _ { a \\operatorname* { m i n } } , \\delta _ { b \\operatorname* { m a x } } , \\delta _ { b \\operatorname* { m i n } } , \\delta _ { r \\operatorname* { m a x } } , \\delta _ { r \\operatorname* { m i n } } , \\delta _ { c \\operatorname* { m a x } }$ and $\\delta _ { c \\operatorname* { m i n } }$ are the upperad lower bounds f $\\delta _ { a } , \\delta _ { b } , \\delta _ { c }$ and $\\delta _ { { } _ { r } }$ respectively. ",
+        "bbox": [
+            512,
+            682,
+            924,
+            734
+        ],
+        "page_idx": 2
+    },
+    {
+        "type": "text",
+        "text": "IV. SIMULATION RESULTS ",
+        "text_level": 1,
+        "bbox": [
+            623,
+            744,
+            803,
+            758
+        ],
+        "page_idx": 2
+    },
+    {
+        "type": "text",
+        "text": "In this section, the training environments for helicopter flight control is setup and the simulation experiments are carried out to validate the proposed method. ",
+        "bbox": [
+            512,
+            762,
+            926,
+            802
+        ],
+        "page_idx": 2
+    },
+    {
+        "type": "text",
+        "text": "A. Simulation Settings ",
+        "text_level": 1,
+        "bbox": [
+            514,
+            809,
+            670,
+            822
+        ],
+        "page_idx": 2
+    },
+    {
+        "type": "text",
+        "text": "The policy network and value function network structure are shown in Fig. 3 and Fig. 4 respectively. Both the policy network and value function network include a three-layered hidden network with 200 nodes in each layer, and the activation function is Tanh. ",
+        "bbox": [
+            512,
+            826,
+            924,
+            891
+        ],
+        "page_idx": 2
+    },
+    {
+        "type": "discarded",
+        "text": "189Authorized licensed use limited to: TONGJI UNIVERSITY. Downloaded on April 21,2026 at 01:03:27 UTC from IEEE Xplore. Restrictions apply. ",
+        "bbox": [
+            121,
+            958,
+            872,
+            977
+        ],
+        "page_idx": 2
+    },
+    {
+        "type": "image",
+        "img_path": "images/ba196e6b5f770dffd0ebf48d1b6cab8ae2fe6d9c123db060b045c4896ea2aedb.jpg",
+        "image_caption": [
+            "Fig. 3. Policy network architecture "
+        ],
+        "image_footnote": [],
+        "bbox": [
+            78,
+            68,
+            480,
+            239
+        ],
+        "page_idx": 3
+    },
+    {
+        "type": "image",
+        "img_path": "images/447ebc3a1a171f6d0a8ab777e2c23214231569f1c370e8b00aebe78a1a677924.jpg",
+        "image_caption": [
+            "Fig. 4. Value function network architecture "
+        ],
+        "image_footnote": [],
+        "bbox": [
+            78,
+            266,
+            487,
+            436
+        ],
+        "page_idx": 3
+    },
+    {
+        "type": "text",
+        "text": "Parameters settings including reward coefficients, lower and upper bounds of control output, and DRL training hyperparameters are shown in TABLE I. ",
+        "bbox": [
+            72,
+            462,
+            485,
+            502
+        ],
+        "page_idx": 3
+    },
+    {
+        "type": "table",
+        "img_path": "images/4fa05cc3eaedcabd639887c98c10f12f7f31d7261231da3d41d60e1a293f0150.jpg",
+        "table_caption": [
+            "TABLE I. PARAMETERS SETTING "
+        ],
+        "table_footnote": [],
+        "table_body": "<table><tr><td>Parameters</td><td>value</td><td>Parameters</td><td>value</td></tr><tr><td>a pos</td><td>-0.0013</td><td></td><td>0.508</td></tr><tr><td>αpos_extra</td><td>-0.8</td><td>Smin</td><td>-1.778</td></tr><tr><td>8R</td><td>2m</td><td>Sbmax</td><td>0.762</td></tr><tr><td>SRmax</td><td>15m</td><td>8bmin</td><td>-3.81</td></tr><tr><td>αvel</td><td>-0.0003</td><td>δ_max</td><td>12.7</td></tr><tr><td>αattrate</td><td>-0.2189</td><td>8min</td><td>0</td></tr><tr><td>β</td><td>-5</td><td>Scmax</td><td>5.588</td></tr><tr><td>0max</td><td>π/6 rad</td><td>Smin</td><td>3.556</td></tr><tr><td>max</td><td>π/6 rad</td><td>t</td><td>15s</td></tr><tr><td>SRx0</td><td>10 m</td><td>T</td><td>0.05s</td></tr><tr><td>8Ry</td><td>4m</td><td>X</td><td>1.6</td></tr><tr><td>SR0</td><td>4m</td><td>01</td><td>0.01</td></tr><tr><td>l</td><td>0.001</td><td>Y</td><td>0.995</td></tr><tr><td>lre</td><td>0.001</td><td>p</td><td>0.995</td></tr><tr><td>|D|</td><td>8.105</td><td></td><td></td></tr></table>",
+        "bbox": [
+            77,
+            530,
+            484,
+            818
+        ],
+        "page_idx": 3
+    },
+    {
+        "type": "text",
+        "text": "At the beginning of every episode, the helicopter is reset to the same hovering state where the initial position is $\\pmb { R } _ { \\mathrm { E 0 } }$ , while the desired point is randomly initialized within a certain range ",
+        "bbox": [
+            73,
+            820,
+            487,
+            877
+        ],
+        "page_idx": 3
+    },
+    {
+        "type": "equation",
+        "img_path": "images/3d57b651c90f314eec8df89ad70a37f9e9e15904111830369a3dc67f3e736617.jpg",
+        "text": "$$\n\\pmb { R } _ { \\mathrm { E } } ^ { \\mathrm { d } } = \\pmb { R } _ { \\mathrm { E 0 } } + \\delta \\pmb { R } _ { \\mathrm { E } }\n$$",
+        "text_format": "latex",
+        "bbox": [
+            225,
+            883,
+            337,
+            902
+        ],
+        "page_idx": 3
+    },
+    {
+        "type": "text",
+        "text": "where $\\delta { \\pmb R } _ { \\mathrm { E } } = [ \\delta R _ { \\mathrm { E x } } , \\delta R _ { \\mathrm { E y } } , \\delta R _ { \\mathrm { E z } } ] ^ { \\mathrm { T } }$ is the initial position deviation, and deviation on each axis satisfies ",
+        "bbox": [
+            512,
+            64,
+            924,
+            95
+        ],
+        "page_idx": 3
+    },
+    {
+        "type": "equation",
+        "img_path": "images/36c7ed60a393d21b686bcc950de51b574587131897a51b306fef8d649bfc690d.jpg",
+        "text": "$$\n\\begin{array} { r l } & { \\delta R _ { \\mathrm { { E x } } } ^ { \\mathrm { { d } } } \\in [ - \\delta R _ { x 0 } , \\delta R _ { x 0 } ] } \\\\ & { \\delta R _ { \\mathrm { { E y } } } ^ { \\mathrm { { d } } } \\in [ - \\delta R _ { y 0 } , \\delta R _ { y 0 } ] } \\\\ & { \\delta R _ { \\mathrm { { E z } } } ^ { \\mathrm { { d } } } \\in [ - \\delta R _ { z 0 } , \\delta R _ { z 0 } ] } \\end{array}\n$$",
+        "text_format": "latex",
+        "bbox": [
+            645,
+            103,
+            794,
+            164
+        ],
+        "page_idx": 3
+    },
+    {
+        "type": "text",
+        "text": "where $\\delta R _ { x 0 } , \\delta R _ { y 0 }$ and $\\delta R _ { z 0 }$ are the deviation bounds on the $\\mathbf { X }$ -axis, y-axis, and $\\mathbf { Z }$ -axis of the NED frame. ",
+        "bbox": [
+            512,
+            170,
+            924,
+            202
+        ],
+        "page_idx": 3
+    },
+    {
+        "type": "text",
+        "text": "B. Simulation Results ",
+        "text_level": 1,
+        "bbox": [
+            514,
+            209,
+            667,
+            222
+        ],
+        "page_idx": 3
+    },
+    {
+        "type": "text",
+        "text": "The training environment is deployed in corresponds with the design and parameters setting. ",
+        "bbox": [
+            512,
+            225,
+            924,
+            253
+        ],
+        "page_idx": 3
+    },
+    {
+        "type": "text",
+        "text": "The feature of training convergence is that the average reward increases to a level that exhibits good performance and stabilizes at it. Given the parameters setting in TABLE I, we can get an expectation of the average accumulative reward of one episode, which is estimated to be above 900 if the position error decreases exponentially starting from $\\delta R _ { \\operatorname* { m a x } }$ ",
+        "bbox": [
+            512,
+            258,
+            926,
+            338
+        ],
+        "page_idx": 3
+    },
+    {
+        "type": "text",
+        "text": "So when the average reward gradually stabilizes around 1000, larger than the expected 900, after 6000 episodes of training, we stopped training and saved the weights of the policy network. ",
+        "bbox": [
+            512,
+            348,
+            926,
+            401
+        ],
+        "page_idx": 3
+    },
+    {
+        "type": "text",
+        "text": "The reward curve during the training process is shown in Fig. 5. The light red represents the cumulative reward of each episode, and the dark red solid line represents the average cumulative reward per episode. It’s obvious from the curves that the hovering control performance improved significantly near 1000 and 2000 rounds. ",
+        "bbox": [
+            512,
+            406,
+            924,
+            485
+        ],
+        "page_idx": 3
+    },
+    {
+        "type": "image",
+        "img_path": "images/585a0524573beb53bf3f918600e815a7f7cfc45ab2be4da8b65a5c4328b9f047.jpg",
+        "image_caption": [
+            "Fig. 5. Reward curves "
+        ],
+        "image_footnote": [],
+        "bbox": [
+            544,
+            494,
+            892,
+            664
+        ],
+        "page_idx": 3
+    },
+    {
+        "type": "image",
+        "img_path": "images/80ffe202e37bd663dce0d329f6196fff1efd753d198bfeb8f121e5e05e9bf763.jpg",
+        "image_caption": [
+            "Fig. 6. Trajectories of hovering tests "
+        ],
+        "image_footnote": [],
+        "bbox": [
+            554,
+            688,
+            892,
+            864
+        ],
+        "page_idx": 3
+    },
+    {
+        "type": "discarded",
+        "text": "190Authorized licensed use limited to: TONGJI UNIVERSITY. Downloaded on April 21,2026 at 01:03:27 UTC from IEEE Xplore. Restrictions apply. ",
+        "bbox": [
+            122,
+            958,
+            872,
+            977
+        ],
+        "page_idx": 3
+    },
+    {
+        "type": "image",
+        "img_path": "images/64e94b5f46a382e4d1ff9bacb05e4598622d10c65abaf2ac418d6b0f03d07b38.jpg",
+        "image_caption": [
+            "Fig. 7. Distribution of final position deviation in 1000 Experiments "
+        ],
+        "image_footnote": [],
+        "bbox": [
+            109,
+            64,
+            447,
+            236
+        ],
+        "page_idx": 4
+    },
+    {
+        "type": "text",
+        "text": "Then we validated the trained policy through 1000 hovering tests. It’s obvious from the trajectories in Fig. 6 that the helicopter controlled by the trained policy gradually moves to the desired point. The final position deviation is shown in Fig. 7, which is close to the desired point. ",
+        "bbox": [
+            73,
+            259,
+            485,
+            324
+        ],
+        "page_idx": 4
+    },
+    {
+        "type": "text",
+        "text": "Besides, to provide a more intuitive demonstration of the magnitude deviation, the distribution of the absolute deviation and its component on the x y z axis of the NED frame is given in Fig. 8 (a), (b), (c), and (d) respectively, which illustrates that the deviation is less than $0 . 7 \\mathrm { m }$ . ",
+        "bbox": [
+            73,
+            331,
+            485,
+            397
+        ],
+        "page_idx": 4
+    },
+    {
+        "type": "image",
+        "img_path": "images/5d678889ce9ef5fbb5bd062b21ce62b45b0d556efc999baf82c44aafa8d02290.jpg",
+        "image_caption": [
+            "Fig. 8. Deviation distribution "
+        ],
+        "image_footnote": [],
+        "bbox": [
+            84,
+            409,
+            480,
+            675
+        ],
+        "page_idx": 4
+    },
+    {
+        "type": "text",
+        "text": "As described above, though the desired point is randomly initialized, the desired position does not change in one episode. Therefore, we carried out a circle-tracking task to test the policy’s ability to track low-speed dynamic targets. Since the trained controller tries to eliminate position error, we guide the helicopter by changing the desired point dynamically according to the helicopter’s instantaneous position: ",
+        "bbox": [
+            73,
+            694,
+            485,
+            785
+        ],
+        "page_idx": 4
+    },
+    {
+        "type": "equation",
+        "img_path": "images/f2623df9b9e91f511996a43d724afd7c22265cdac1cfeb490ea41239acfd7ec0.jpg",
+        "text": "$$\n{ \\left[ \\begin{array} { l } { x _ { \\mathrm { d } } } \\\\ { y _ { \\mathrm { d } } } \\end{array} \\right] } = { \\left[ \\begin{array} { l } { x } \\\\ { y } \\end{array} \\right] } + { \\left[ \\begin{array} { l } { \\Delta x } \\\\ { \\Delta y } \\end{array} \\right] }\n$$",
+        "text_format": "latex",
+        "bbox": [
+            211,
+            791,
+            347,
+            828
+        ],
+        "page_idx": 4
+    },
+    {
+        "type": "text",
+        "text": "where $\\Delta x$ and $\\Delta y$ is got through a trajectory tracking guidance law. ",
+        "bbox": [
+            73,
+            835,
+            485,
+            865
+        ],
+        "page_idx": 4
+    },
+    {
+        "type": "image",
+        "img_path": "images/71aaa808942d1539bdca5acec276b5357e8162ce43ec9f6c426d5bcf0b8f3f46.jpg",
+        "image_caption": [
+            "(a) Circle tracking trajectory projection in xy plane "
+        ],
+        "image_footnote": [],
+        "bbox": [
+            600,
+            70,
+            823,
+            196
+        ],
+        "page_idx": 4
+    },
+    {
+        "type": "image",
+        "img_path": "images/b2ff4e84ca15383d2936a42c0e66501e80fea081ffcf70c5059409035631a213.jpg",
+        "image_caption": [
+            "Fig. 9. Circle tracking test results "
+        ],
+        "image_footnote": [],
+        "bbox": [
+            568,
+            240,
+            862,
+            375
+        ],
+        "page_idx": 4
+    },
+    {
+        "type": "text",
+        "text": "And the test results are as shown in Fig. 9, the helicopter tracked the circle with an average tracking error of $0 . 8 2 \\mathrm { m }$ in the horizontal plane. ",
+        "bbox": [
+            512,
+            398,
+            924,
+            437
+        ],
+        "page_idx": 4
+    },
+    {
+        "type": "text",
+        "text": "V. CONCLUSION ",
+        "text_level": 1,
+        "bbox": [
+            655,
+            447,
+            773,
+            461
+        ],
+        "page_idx": 4
+    },
+    {
+        "type": "text",
+        "text": "This paper aims to hover the full-scaled helicopter via model-free deep reinforcement learning (DRL). Through dynamics modeling and interaction design, the numeric training environment is established. Then the training is carried out and then stops after 6000 episodes of training where the average reward of one episode converges. The resulting controller is tested by 1000 hovering experiments, in which the position is randomly initialized in a cuboid of $2 0 ^ { * } 8 ^ { * } 8 \\mathrm { m }$ near the desired hovering position. The helicopter can hover steadily near the desired position with an error of less than $0 . 7 \\mathrm { m }$ . Besides, a circle-tracking task is carried out and the controller’s ability to track low-speed dynamic targets is validated successfully. ",
+        "bbox": [
+            514,
+            466,
+            924,
+            634
+        ],
+        "page_idx": 4
+    },
+    {
+        "type": "text",
+        "text": "REFERENCES ",
+        "text_level": 1,
+        "bbox": [
+            675,
+            645,
+            763,
+            657
+        ],
+        "page_idx": 4
+    },
+    {
+        "type": "text",
+        "text": "[1] B. Godbolt, N. I. Vitzilaios, and A. F. Lynch, “Experimental validation of a helicopter autopilot design using model-based PID control,” Journal of Intelligent & Robotic Systems, vol. 70, no. 1, pp. 385-399, April 2013.   \n[2] L. A. Sandino, M. Bejar, K. Kondak, and A. Ollero, “Advances in modeling and control of tethered unmanned helicopters to enhance hovering performance,” Journal of Intelligent & Robotic Systems, vol. 73, pp. 3-18, January 2014.   \n[3] H. Liu, G. Lu, and Y. Zhong, “Robust LQR attitude control of a 3-DOF laboratory helicopter for aggressive maneuvers,” IEEE Transactions on Industrial Electronics, vol. 60, no. 10, pp. 4627-4636, October 2013.   \n[4] P. Masajedi and A. Ghanbarzadeh, “Optimal controller designing based on linear quadratic regulator technique for an unmanned helicopter at hover with the presence of wind disturbance,” International Journal of Dynamics and Control, vol. 1, no. 3, pp. 214- 222, September 2013.   \n[5] I. B. Tijani, R. Akmeliawati, A. Legowo, A. Budiyono, and A. G. Abdul Muthalif, $^ { 6 6 } \\mathrm { H } \\infty$ robust controller for autonomous helicopter hovering control,” Aircraft Engineering & Aerospace Technology, vol. 87, no. 4, pp. 330-344, October 2011.   \n[6] D. Y. Jeong, T. Kang, H. R. Dharmayanda, and A. Budiyono, “Hinfinity attitude control system design for a small-scale autonomous helicopter with nonlinear dynamics and uncertainties,” Journal of Aerospace Engineering, vol. 25, no. 4, pp. 501-518, October 2012.   \n[7] M. Pavel, P. Shanthakumaran, O. Stroosma, Q.Chu, M.Wolfe, and H. Cazemier, “Development of advanced flight control laws for the AH-64 apache helicopter-sketches from the work of TU Delft-Boeing project in SIMONA simulator,” The American Heli-copter Society 72th Annual Forum, West Palm Beach, USA, May 2016, pp. 1-15.   \n[8] H. B. Chen and S. G. Zhang, “Robust dynamic inversion flight control law design,” The 2nd International Symposium on Systems and Control in Aerospace and Astronautics, Shenzhen, China, December 2008, pp. 1-6.   \n[9] D. Z. Xu, B. Jiang, and P. Shi, “Global robust tracking control of nonaffine nonlinear systems with application to yaw control of UAV helicopter,” International Journal of Control Automation & Systems, vol. 11, no. 5, pp. 957-965, October 2013.   \n[10] B. Xian, J. Guo, Z. Yao, and Z. Bo, “Sliding mode tracking control for miniature unmanned helicopters,” Chinese Journal of Aeronautics, vol. 28, no. 1, pp. 277-284, January 2015.   \n[11] D. Silver, A. Huang, C. J. Maddison, et al., “Mastering the game of Go with deep neural networks and tree search,” nature, vol. 529, no. 7587, pp. 484-489, January 2016.   \n[12] F. Dimeas, and N. Aspragathos, “Reinforcement learning of variable admittance control for human-robot co-manipulation,” 2015 IEEE/RSJ International Conference on Intelligent Robots and Systems (IROS), Hamburg, Germany, December 2015, pp. 1011-1016.   \n[13] H. Kim, M. Jordan, S. Sastry, and A. Y. Ng, “Autonomous helicopter flight via reinforcement learning,” Advances in neural information processing systems, vol. 16, pp. 1-8, 2003.   \n[14] A. Y. Ng, A. Coates, M. Diel, et al., “Autonomous inverted helicopter flight via reinforcement learning,” Experimental robotics IX: The 9th international symposium on experimental robotics, Berlin, Germany, January 2006, pp. 363-372.   \n[15] P. Abbeel, A. Coates, M. Quigley, and A. Y. Ng, “An application of reinforcement learning to aerobatic helicopter flight,” Advances in neural information processing systems, pp. 1-8, 2006.   \n[16] P. Abbeel, A. Coates, T. Hunter, and A. Y. Ng, “Autonomous autorotation of an RC helicopter,” Experimental Robotics: The Eleventh International Symposium. March 2009, vol. 54, pp. 385-394.   \n[17] S. Xue, Z. Li, and L. Yang, “Training a model-free reinforcement learning controller for a 3-degree-of-freedom helicopter under multiple constraints,” Measurement and Control, vol. 52, no. 7-8, pp. 844-854, 2019.   \n[18] B. Xian, X. Zhang, H. Zhang, and X. Gu, “Robust adaptive control for a small unmanned helicopter using reinforcement learning,” IEEE Transactions on Neural Networks and Learning Systems, vol. 33, no. 12, pp. 7589-7597, June 2021.   \n[19] Y. Chen, L. Xia, J. Guo J, and C Bai, \"Large Envelope Flight Control of Helicopter via Model Following Control Integrated with Gain Scheduling.\" International Conference on Autonomous Unmanned Systems, China ,Xi’an, September 2022, pp. 3738-3750.   \n[20] P. D. Talbot, B. E. Tinling, W. A. Decker, and R. T. Chen, “A mathematical model of a single main rotor helicopter for piloted simulation,” NASA technical memorandum, no. 84281, September 1982.   \n[21] K. B. Hilbert, “A mathematical model of the UH-60 helicopter,” NASA technical memorandum, no. 85890, April 1984. ",
+        "bbox": [
+            512,
+            661,
+            924,
+            913
+        ],
+        "page_idx": 4
+    },
+    {
+        "type": "discarded",
+        "text": "191 Authorized licensed use limited to: TONGJI UNIVERSITY. Downloaded on April 21,2026 at 01:03:27 UTC from IEEE Xplore. Restrictions apply. ",
+        "bbox": [
+            121,
+            958,
+            872,
+            977
+        ],
+        "page_idx": 4
+    },
+    {
+        "type": "text",
+        "text": "",
+        "bbox": [
+            72,
+            61,
+            487,
+            385
+        ],
+        "page_idx": 5
+    },
+    {
+        "type": "text",
+        "text": "",
+        "bbox": [
+            512,
+            63,
+            926,
+            385
+        ],
+        "page_idx": 5
+    },
+    {
+        "type": "discarded",
+        "text": "192Authorized licensed use limited to: TONGJI UNIVERSITY. Downloaded on April 21,2026 at 01:03:27 UTC from IEEE Xplore. Restrictions apply. ",
+        "bbox": [
+            126,
+            958,
+            870,
+            977
+        ],
+        "page_idx": 5
+    }
+]

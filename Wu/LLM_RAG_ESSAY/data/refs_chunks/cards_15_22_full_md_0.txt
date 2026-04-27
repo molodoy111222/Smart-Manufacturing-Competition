@@ -1,4 +1,0 @@
-## Read Coverage
-- mode: chunked_body
-- sections_seen: Introduction, II. BASIC THEORY OF GANS, III. PROPOSED FAULT DIAGNOSIS SCHEME (including A. Feature Encoder, B. Weight Transfer, C. Domain Adversarial Training), Method, Experiments, Conclusion.
-- evidence_quality: High. Summaries include specific quantitative results, detailed method architecture, and experimental setup.

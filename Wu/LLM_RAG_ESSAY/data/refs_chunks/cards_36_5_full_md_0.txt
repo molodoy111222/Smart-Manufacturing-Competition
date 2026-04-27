@@ -1,4 +1,0 @@
-## Read Coverage
-- mode: chunked_body
-- sections_seen: Introduction, Related Work, A. Problem Definition, B. Adversarial Learning Between Domains, C. Evidential DL in Fault Prediction, D. Exponential Evidence Score-Based Unknown Estimation, Method, Dataset, End for End, C. Implementation Details, Experiments, Conclusion
-- evidence_quality: Comprehensive coverage of the method, datasets, and experimental results; full technical details and quantitative results are present.

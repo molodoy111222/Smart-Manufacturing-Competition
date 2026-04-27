@@ -1,4 +1,0 @@
-## Read Coverage
-- mode: chunked_body
-- sections_seen: Abstract, Introduction, A. Continuous Wavelet Transform, B. Domain Adaptation, C. Maximum Mean Discrepancy, Method, B. Multiple-representation adaptation neural network, C. Network Construction, Dataset, Experiments, Preprocessing, Conclusion
-- evidence_quality: Good coverage of method, data, and quantitative results. Introduction and problem context are clear. No explicit limitations section was seen.

@@ -1,2 +1,0 @@
-## Problem
-Fault diagnosis for wind turbines in new wind farms suffers from insufficient labeled data due to short operation times and rare failures, leading to incomplete fault types. Existing deep learning methods require large datasets, and current domain adaptation methods are often designed for high-frequency vibration signals, performing poorly on medium/low-frequency SCADA data and with extremely small sample sizes.

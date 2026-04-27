@@ -1,2 +1,0 @@
-## Problem
-The paper addresses fault diagnosis for rolling bearings under variable working conditions, a common challenge in mechanical systems. The core problem is the difficulty in obtaining sufficient fault data, which leads to models with low accuracy, overfitting, and poor generalization when applied to new conditions (e.g., different motor loads).

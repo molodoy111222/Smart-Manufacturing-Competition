@@ -1,0 +1,73 @@
+\section{多无人艇系统模型与任务描述}
+本章旨在为全文的理论分析与控制器设计奠定精确的数学模型基础。本节将首先明确研究对象的系统架构与基本假设，随后分别从个体与群体层面形式化描述无人水面艇（USV）的动态特性与交互关系，并最终将研究主线转化为具体、可数学验证的控制目标与性能指标[4]。
+
+\subsection{系统总体描述与基本假设}
+本文研究对象为由 $N$ 艘同构无人水面艇（USV）组成的多智能体系统。系统采用分布式控制架构，即每艘USV仅依赖自身传感器信息及与有限邻居的通信信息进行自主决策与控制。为有效实现编队控制，系统采用领导者-跟随者框架。假设系统中存在 $M$ 个虚拟领导者（$M < N$），其集合记为 $\mathcal{V}_L = \{1, 2, \ldots, M\}$；其余 $N-M$ 艘USV为跟随者，其集合记为 $\mathcal{V}_F = \{M+1, \ldots, N\}$。虚拟领导者的运动轨迹独立于跟随者，并为整个编队提供期望的运动参考。
+
+为支撑后续的建模与分析，本文提出以下基本假设：
+\begin{enumerate}
+    \item \textbf{通信拓扑连通性假设}：描述跟随者之间及其与领导者之间信息交互的通信拓扑图在任意时刻是连通的，即存在一条从至少一个领导者到任意跟随者的有向路径。该假设保证了期望的编队信息能够在整个系统中有效传播。
+    \item \textbf{扰动有界性假设}：作用于每艘USV的集总外部扰动（包含环境扰动与模型不确定性）及其一阶导数是有界的，即存在正常数 $\bar{\delta}_i$ 和 $\bar{\delta}_{i,d}$，使得 $\|\delta_i(t)\| \leq \bar{\delta}_i$ 和 $\|\dot{\delta}_i(t)\| \leq \bar{\delta}_{i,d}$ 对所有 $t \geq 0$ 成立。
+    \item \textbf{执行器饱和界限已知假设}：每艘USV执行器的最大输出幅值 $\tau_{i,\max}$ 是已知的，即控制输入 $\tau_i$ 满足物理约束 $\|\tau_i\| \leq \tau_{i,\max}$。
+\end{enumerate}
+
+\subsection{单无人艇动力学模型}
+考虑第 $i$ 艘USV，定义其在惯性坐标系下的位姿向量为 $\eta_i = [x_i, y_i, \psi_i]^\top \in \mathbb{R}^3$，其中 $(x_i, y_i)$ 表示水平面位置坐标，$\psi_i$ 表示艏向角。定义其在体坐标系下的速度向量为 $\nu_i = [u_i, v_i, r_i]^\top \in \mathbb{R}^3$，分别对应纵荡速度、横荡速度和艏摇角速度。控制输入向量记为 $\tau_i \in \mathbb{R}^3$，表示由推进器产生的推力和力矩。
+
+USV的运动学与动力学行为可由标准的三自由度模型描述[1]。运动学方程为：
+\begin{equation}
+    \dot{\eta}_i = R(\psi_i) \nu_i,
+\end{equation}
+其中 $R(\psi_i) \in \mathbb{R}^{3\times3}$ 为从体坐标系到惯性坐标系的旋转矩阵：
+\begin{equation}
+    R(\psi_i) = \begin{bmatrix}
+        \cos(\psi_i) & -\sin(\psi_i) & 0 \\
+        \sin(\psi_i) &  \cos(\psi_i) & 0 \\
+        0 & 0 & 1
+    \end{bmatrix}.
+\end{equation}
+该矩阵满足 $R^\top(\psi_i) R(\psi_i) = I_3$。
+
+动力学方程为：
+\begin{equation}
+    M_i \dot{\nu}_i = -C_i(\nu_i) \nu_i - D_i(\nu_i) \nu_i + \tau_i + \delta_i.
+\end{equation}
+式中，$M_i \in \mathbb{R}^{3\times3}$ 为正定对称的惯性矩阵；$C_i(\nu_i) \in \mathbb{R}^{3\times3}$ 为科里奥利与向心力矩阵，满足斜对称性质；$D_i(\nu_i) \in \mathbb{R}^{3\times3}$ 为水动力阻尼矩阵。$\delta_i \in \mathbb{R}^3$ 为作用于USV的集总扰动向量。
+
+执行器饱和约束以不等式形式给出：
+\begin{equation}
+    \|\tau_i\| \leq \tau_{i,\max},
+\end{equation}
+其中 $\tau_{i,\max}$ 为已知的正常数。
+
+\subsection{通信拓扑与编队任务定义}
+多USV间的信息交互关系采用时变有向图 $\mathcal{G}(t) = (\mathcal{V}, \mathcal{E}(t), \mathcal{A}(t))$ 来描述，其中 $\mathcal{V} = \mathcal{V}_L \cup \mathcal{V}_F$ 为所有智能体的节点集合，$\mathcal{E}(t) \subseteq \mathcal{V} \times \mathcal{V}$ 为时变的边集合。若 $(j, i) \in \mathcal{E}(t)$，则表示在时刻 $t$，智能体 $i$ 能接收来自智能体 $j$ 的状态信息。邻接矩阵 $\mathcal{A}(t) = [a_{ij}(t)]$ 的元素 $a_{ij}(t) > 0$ 当且仅当 $(j, i) \in \mathcal{E}(t)$，否则 $a_{ij}(t) = 0$。智能体 $i$ 的邻居集合定义为 $\mathcal{N}_i(t) = \{ j \in \mathcal{V} \mid a_{ij}(t) > 0 \}$。
+
+在领导者-跟随者框架下，本文考虑一种包围控制任务，即要求所有跟随者最终进入由多个领导者运动轨迹所形成的凸包区域内，并保持期望的相对几何构型。对于跟随者 $i \in \mathcal{V}_F$，其编队误差定义为：
+\begin{equation}
+    e_{\eta, i} = \eta_i - \left( \sum_{j \in \mathcal{N}_i} a_{ij} (\eta_j + d_{ij}) \right),
+\end{equation}
+其中 $d_{ij}$ 为常数相对位置偏移。对上述误差求导，可得其动态方程：
+\begin{equation}
+    \dot{e}_{\eta, i} = R(\psi_i) \nu_i - \sum_{j \in \mathcal{N}_i} a_{ij} R(\psi_j) \nu_j,
+\end{equation}
+此处假设通信拓扑变化率的影响可忽略。
+
+在实际通信中，信息传输存在延迟。设从智能体 $j$ 到 $i$ 的时变通信时滞为 $\tau_{ij}(t) \geq 0$，则智能体 $i$ 在时刻 $t$ 接收到的邻居 $j$ 的状态为 $\eta_j^d(t) = \eta_j(t - \tau_{ij}(t))$。
+
+\subsection{控制目标与性能指标形式化}
+综合前文建立的模型，本节将研究主线具体化为三个可数学验证的控制目标。
+
+\begin{description}
+    \item[目标一（固定时间编队收敛）] 设计分布式控制律 $\tau_i$，使得对于所有跟随者 $i \in \mathcal{V}_F$，其编队误差 $e_{\eta, i}(t)$ 在固定时间 $T$ 内收敛至原点的一个任意小邻域内，即存在正常数 $T_{\max}$ 和 $\epsilon$，使得 $\|e_{\eta, i}(t)\| \leq \epsilon$ 对任意 $t \geq T$ 成立，且 $T \leq T_{\max}$。关键要求在于 $T_{\max}$ 是一个与系统规模 $N$ 无关的常数。
+\end{description}
+
+\begin{description}
+    \item[目标二（扰动估计与补偿）] 为每艘USV设计一个扰动观测器 $\hat{\delta}_i$，使其估计误差 $\tilde{\delta}_i = \delta_i - \hat{\delta}_i$ 在固定时间内收敛至原点的小邻域内，即存在正常数 $T_\delta$ 和 $\epsilon_\delta$，使得 $\|\tilde{\delta}_i(t)\| \leq \epsilon_\delta$ 对任意 $t \geq T_\delta$ 成立[2]。
+\end{description}
+
+\begin{description}
+    \item[目标三（饱和约束下性能保持）] 在控制输入严格满足饱和约束 $\|\tau_i\| \leq \tau_{i,\max}$ 的前提下，通过引入合适的补偿机制，保证闭环系统中所有信号一致最终有界，并尽可能减少饱和对目标一所追求的固定时间收敛性能的负面影响。
+\end{description}
+
+上述三个目标共同构成了一个统一的控制问题：在存在环境扰动、执行器饱和及通信时滞的复杂场景下，设计分布式控制与观测策略，以实现多USV编队与系统规模无关的固定时间收敛。

@@ -1,2 +1,0 @@
-## Problem
-Deep learning for fault diagnosis assumes training and test data share the same distribution and requires large labeled fault datasets. In real industrial settings, rotating machinery operates under varying loads and speeds (creating different data distributions), and it is difficult to collect sufficient labeled fault data because machines cannot be kept in a fault state for long.

@@ -1,4 +1,0 @@
-## Read Coverage
-- mode: chunked_body
-- sections_seen: Abstract, Introduction, Problem Setup, Method (including Multi-Scale Domain Adaptation Network, Learning Strategy, MSDAN for Fault Diagnosis), Experiments, Conclusion
-- evidence_quality: Comprehensive coverage of key sections with detailed method description, experimental setup, and quantitative results from repeated trials.

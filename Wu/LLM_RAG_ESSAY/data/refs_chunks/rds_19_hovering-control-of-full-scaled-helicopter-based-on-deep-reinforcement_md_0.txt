@@ -1,0 +1,3 @@
+## Key Contributions
+
+- ## Title and Abstract Paper title: Hovering Control of Full-scaled Helicopter Based on Deep Reinforcement Learning  Yushen Chen Department of Aerospace Engineering Harbin Institute of Technology Harbin, China 13668273823@163.com  Bifeng Zhang\*  Strategic Assessments and Consultation  Institute  Academy of Military  Beijing, China  zbf601@163.com  Dengyu Yin Chengdu Aircraft Design and Research Institute Chengdu, China 413304046@qq.com  Chengchao Bai Department of Aerospace Engineering Harbin Institute of Technology Harbin, China baichengchao@hit.edu.cn  Hongxing Zheng Department of Aerospace Engineering Harbin Institute of Technology Harbin, China zhenghongxing_hit@aliyun.com  Jifeng Guo De

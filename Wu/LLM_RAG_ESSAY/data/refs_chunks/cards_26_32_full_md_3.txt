@@ -1,4 +1,0 @@
-## Key Contributions
-*   Introduces a subspace representation using GMM to capture fine-grained, latent structures within categories, going beyond global and conditional domain alignment.
-*   Proposes the SMMD loss function to align these discovered subspaces between source and target domains.
-*   Develops an adaptation process with pseudo-label generation and a structured training approach (frozen, finetune, adaptation layers) for unsupervised few-shot fault diagnosis.

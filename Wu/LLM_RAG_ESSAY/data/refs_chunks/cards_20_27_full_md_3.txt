@@ -1,4 +1,0 @@
-## Key Contributions
-- Proposes integrating L1 regularization into an LSTM-based transfer learning framework for bearing fault diagnosis.
-- Demonstrates that L1 regularization helps narrow the gap between training and test accuracy, suppressing overfitting.
-- Shows the method can achieve higher accuracy with limited target domain data compared to models like GRU and Bi-LSTM.

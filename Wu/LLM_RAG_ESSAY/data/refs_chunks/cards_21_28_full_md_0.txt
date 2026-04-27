@@ -1,4 +1,0 @@
-## Read Coverage
-- mode: chunked_body
-- sections_seen: Introduction, Framework, Input, Distance Metric, Contrastive Loss, Training, Dataset, Performance Under Different Training Samples, Performance under Noise Environment, Conclusion
-- evidence_quality: Good, with specific quantitative results and method details from experiments on CWRU and MFPT datasets.

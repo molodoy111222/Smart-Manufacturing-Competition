@@ -1,5 +1,0 @@
-## Method
-A three-phase few-shot learning approach:
-1. **Meta-learning phase**: Pre-train on large public time-series classification datasets (UCR Archive, ZeMA hydraulic fault dataset, a centrifugal pump fault dataset).
-2. **Mechanism simulation data augmentation phase**: Generate abundant labeled fault data by simulating a mechanical model of the CPP hydraulic system (e.g., faults in pump, valves, cylinder leakage) with introduced noise.
-3. **Fast adaptation phase**: Fine-tune the model on a small, real recorded dataset from a CPP experimental platform. The model uses a ResNet backbone with triplet loss for metric-based few-shot classification.

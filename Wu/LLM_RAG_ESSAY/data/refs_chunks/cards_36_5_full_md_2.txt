@@ -1,5 +1,0 @@
-## Method
-Proposed Evidential Deep Learning-based Adversarial Network (EDLAN). Key components:
-1.  **Adversarial Network**: A domain feature extractor and a domain affiliation discriminator are trained adversarially with a gradient reversal layer to learn domain-invariant features.
-2.  **Evidence-based Fault Identifier**: Replaces SoftMax with a Bayesian hierarchical model using the Dirichlet distribution. It outputs evidence parameters, predicted probabilities, and an uncertainty measure. Trained with an evidential loss (L_edl) and a calibration loss (L_cu).
-3.  **Exponential Evidence Score for Unknown Estimation**: For adaptive thresholding, exponential evidence scores e^(S) from source samples are stored in a memory bank. A Gaussian distribution is fit to these scores, and the decision threshold is set as T_unk = μ_s - 2·σ_s using the three-sigma principle. Target samples with scores below this threshold are classified as "unknown".

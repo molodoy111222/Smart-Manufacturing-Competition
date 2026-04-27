@@ -1,2 +1,0 @@
-## Method
-Proposes a Multi-discriminator Weighted Adversarial Network (MWAN). It uses a feature extractor (SAE), a classifier, and two discriminators (auxiliary and domain). A hybrid weighting balanced strategy assigns weights to source samples (via auxiliary discriminator to exclude outliers) and target samples (via two weights from auxiliary discriminator and classifier probabilities). Adversarial training aligns shared class-level features between domains.

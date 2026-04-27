@@ -1,4 +1,0 @@
-## Key Contributions
-- Introduces MWAN for cross-domain unknown fault diagnosis in wind turbines.
-- Develops a weighting strategy to automatically identify and handle outliers and unknown fault classes in source and target domains.
-- Uses adversarial training with multiple discriminators to improve domain adaptation performance.

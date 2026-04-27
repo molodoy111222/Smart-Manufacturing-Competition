@@ -1,2 +1,0 @@
-## Limitations
-The paper discusses limitations of existing methods but does not explicitly state limitations of the proposed method. Potential limitations inferred from the problem context include reliance on quality time-frequency transformations and the need for some related source domain data for meta-training.

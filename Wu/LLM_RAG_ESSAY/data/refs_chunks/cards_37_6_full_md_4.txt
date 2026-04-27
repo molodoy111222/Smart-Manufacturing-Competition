@@ -1,4 +1,0 @@
-## Data / Experimental Setup
-- The paper is a review; it does not conduct original experiments or specify a primary dataset.
-- It references applications on rotating machinery fault diagnosis, implying common datasets like bearing vibration data.
-- The body states that methods help alleviate the issues of insufficient sample quantity or incomplete sample distribution. It notes that DWQDAN effectively learns domain-invariant features and that CKADA uses a strategy for fault knowledge transfer based on fault diagnosis accuracy.

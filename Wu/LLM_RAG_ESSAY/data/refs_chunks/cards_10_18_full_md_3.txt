@@ -1,6 +1,0 @@
-## Data / Experimental Setup
-- Two healthcare sensor datasets gathered using robots and wearables, focused on Autism and a neurotypical population.
-- For ML: 5-fold cross-validation using metrics like accuracy and AUC.
-- For DL: Standard 80/20 train/test split with a 20% hold-out validation set.
-- For neurotypical data: 50% used for training/testing, 50% held out as an unseen final validation set.
-- Results are shown in Tables 1 and 2, indicating SMOTE_FSL performs comparably to DL-based FSL methods.

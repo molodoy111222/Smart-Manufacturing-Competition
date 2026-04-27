@@ -1,0 +1,3 @@
+## Key Contributions
+
+- ## Title and Abstract Paper title: Adaptive PID gain-scheduling for 3D smart quadrotor flight controller  Wassim Arfa  Departement of Electrical Engineering  Ecole Nationale d’Ingénieurs de  Carthage  University of Carthage  Tunis, Tunisia  wassimarfa3@gmail.com  Chiraz Ben Jabeur  Departement of Electrical Engineering  Institue Supérieur d’Informatique  University of Tunis-Manar  Ariana, Tunisia  chiraz.benjabeur@uvt.tn  Yassine Faleh  Departement of Electrical Engineering  Ecole Nationale Supérieur d’Ingénieurs  de Tunis  University of Tunis  Tunis, Tunisia  yassine_faleh@yahoo.com  Hassene Seddik  Departement of Electrical Engineering  Ecole Nationale Supérieur d’Ingénieurs  de Tunis  Uni

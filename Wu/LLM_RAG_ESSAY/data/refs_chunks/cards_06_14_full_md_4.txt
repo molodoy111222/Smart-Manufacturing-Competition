@@ -1,2 +1,0 @@
-## Limitations
-The method relies on simulated fault data for training, which may not capture all real-world noise and variations. A significant accuracy drop was observed at the start of fine-tuning (epoch 31), indicating potential instability during domain adaptation. The approach assumes the source and target domains are structurally similar enough for feature reuse.

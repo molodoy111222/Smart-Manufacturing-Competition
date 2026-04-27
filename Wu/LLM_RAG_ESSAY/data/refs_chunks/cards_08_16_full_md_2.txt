@@ -1,2 +1,0 @@
-## Method
-The method preprocesses time-domain vibration signals using a sliding window (sample length 1024). A 1D Deep Residual Shrinkage Network (DRSN), based on ResNet18, extracts features and filters noise via soft thresholding. For domain adaptation, it jointly aligns marginal and conditional distributions between source and target domains using Maximum Mean Discrepancy (MMD) and Local Maximum Mean Discrepancy (LMMD). The total loss minimizes source classification loss, MMD loss, and LMMD loss with adaptive weights.

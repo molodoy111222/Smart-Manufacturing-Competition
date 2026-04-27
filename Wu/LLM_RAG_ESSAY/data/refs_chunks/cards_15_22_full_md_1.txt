@@ -1,2 +1,0 @@
-## Problem
-Deep learning models for fault diagnosis assume identical feature distributions for training and test data. Their generalization performance significantly decreases under domain shift caused by variations in operating conditions (e.g., speed) and environmental noise interference. Existing domain adaptation methods that learn a common feature space work well only for small shifts and deteriorate under large domain discrepancies.

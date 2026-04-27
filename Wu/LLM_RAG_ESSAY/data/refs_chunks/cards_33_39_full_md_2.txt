@@ -1,2 +1,0 @@
-## Method
-Proposed Multi-Scale Domain Adaptation Network (MSDAN) includes a shared extractor s(·) with 1-D convolutional and pooling layers, N branch extractors {b_j(·)} with different kernel sizes for multi-scale features, and a classifier c(·). Domain adaptation uses a combined mean maximum discrepancy (CoMMD) metric on each branch, summing MMD and conditional MMD (CMMD) with balance parameter β. The objective function combines cross-entropy loss on labeled source samples and CoMMD losses on each branch, weighted by λ, trained via mini-batch SGD.

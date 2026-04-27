@@ -1,4 +1,0 @@
-## Key Contributions
-- A Siamese network architecture incorporating residual blocks (WRCNN) for few-shot bearing fault diagnosis.
-- Demonstration that the model achieves high accuracy with very limited training samples (e.g., 90 samples).
-- Robustness evaluation under simulated noisy environments by adding Gaussian white noise at various SNR levels.

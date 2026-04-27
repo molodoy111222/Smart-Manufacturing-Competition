@@ -1,4 +1,0 @@
-## Read Coverage
-- mode: chunked_body
-- sections_seen: Introduction, II. DOMAIN ADAPTIVE NETWORK, Problem Setup, B. Source Class Weighting, C. Target Class Weighting, D. Training Strategy, Dataset, Experiments, Conclusion
-- evidence_quality: Good coverage with detailed method description and experimental results; quantitative evidence is present and specific.

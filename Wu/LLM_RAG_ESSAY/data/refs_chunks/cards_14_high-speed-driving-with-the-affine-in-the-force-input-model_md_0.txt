@@ -1,0 +1,3 @@
+## Key Contributions
+
+- ## Title and Abstract Paper title: High speed driving with the Affine in the Force Input model  Marco Baur and Luca Bascetta  Abstract-The AFI model is an effective representation of vehicle lateral dynamics,particularly suitable to design linear model-based trajectory tracking controllers.As already observed in the literature,however, controllers designed on the AFI model are affected at high speed by poorly damped yaw rate oscillations, that severely hamper passenger riding comfort and safety. This paper proposes a system-theoretical analysis that explains the cause of these oscillations,and opens the way to the design of an advanced gain-scheduling controller that keeps a constant desired

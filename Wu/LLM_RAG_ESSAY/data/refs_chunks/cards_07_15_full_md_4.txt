@@ -1,6 +1,0 @@
-## Data / Experimental Setup
-- **Dataset/Conditions**: Simulated bearing fault data under three different rotating frequencies (19 Hz, 29 Hz, 39 Hz). Each health state yields 300 samples per operating condition, with each sample having 2048 sampling points (sampling frequency is 25 kHz as implied by "$2 5 .").
-- **Data Split**: Samples for each state are randomly split into training and test sets at a 1:1 ratio.
-- **Transfer Tasks**: Six cross-domain diagnostic tasks constructed between the different speed conditions (e.g., 19 Hz -> 39 Hz).
-- **Training**: Max training epochs is 100. Methods are repeated five times per task for average results.
-- **Key Quantitative Result**: The domain shifts between tasks with larger speed differences (e.g., 19 Hz <-> 39 Hz) are greater, posing a bigger challenge.

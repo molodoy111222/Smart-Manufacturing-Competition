@@ -1,2 +1,0 @@
-## Problem
-Universal Domain Adaptation (UniDA) for fault diagnosis where the relationship between source and target domain label spaces (e.g., subset, superset, partial overlap) is unknown a priori. Existing closed-set, partial, and open-set DA methods fail because they assume a specific label-space relationship. SoftMax-based classifiers are overconfident and rely on manually set, suboptimal thresholds for unknown fault detection.

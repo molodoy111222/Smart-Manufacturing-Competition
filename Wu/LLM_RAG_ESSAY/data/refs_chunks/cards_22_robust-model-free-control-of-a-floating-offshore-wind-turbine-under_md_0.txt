@@ -1,0 +1,3 @@
+## Key Contributions
+
+- ## Title and Abstract Paper title: Robust Model-Free Control of a Floating Offshore Wind Turbine under High Wind & Wave Conditions  Michel Owayjan1, 2, Azeddine Houari1, Roger Achkar2, Mourad Ait-Ahmed1, Mahfoud Tahliati3, Seydali Ferahtia1 1Institut de Recherche en Energie Electric de Nantes Atlantique (IREENA), Nantes University, Saint-Nazaire, France 2Faculty of Engineering and Computer Science, American University of Science & Technology, Beirut, Lebanon 3ICAM, Nantes, France  michel.owayjan@univ-nantes.fr, azeddine.houari@univ-nantes.fr, rachkar@aust.edu.lb, mourad.ait-ahmed@univ-nantes.fr, mahfoud.tahlaiti@icam.fr, seydali.ferahtia@univ-nantes.fr  Abstract—Offshore wind energy can prov

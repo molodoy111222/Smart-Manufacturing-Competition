@@ -1,2 +1,0 @@
-## Method
-The method first converts 1D vibration signals into 2D time-frequency images using Continuous Wavelet Transform (CWT). These images are fed into a Multi-Representation Adaptation Neural Network (MRAN). MRAN uses a shared CNN layer (`g(·)`) to reduce pixels, then multiple parallel substructures (`h_i(·)`) to extract diverse feature representations. Maximum Mean Discrepancy (MMD) is applied to align the distribution of each representation between source and target domains. The final classifier (`s(·)`) uses the concatenated multi-representation vector.

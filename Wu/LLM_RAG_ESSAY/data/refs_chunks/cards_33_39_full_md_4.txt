@@ -1,4 +1,0 @@
-## Useful Ideas For Our Project
-- Multi-scale domain adaptation: Relevant for handling sensor data in power or mechanical systems where faults manifest at different scales or frequencies, improving generalization across operating conditions.
-- CoMMD for joint alignment: Partially relevant; it addresses both marginal and conditional shifts, common in cross-domain fault diagnosis, but reliance on pseudo-labels may limit robustness.
-- Experimental setup with vibration data: Weakly relevant; provides a template for dataset construction and evaluation in similar industrial contexts, but may need adaptation to other sensor types.

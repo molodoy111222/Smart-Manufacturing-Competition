@@ -1,6 +1,0 @@
-## Limitations
-1. EMSE feature extraction is hand-crafted and influenced by human subjectivity, unlike automatic feature learning in deep learning.
-2. Determining the optimal number of features is difficult.
-3. The balance factor δ for empirical risk losses requires a search grid; an analytical determination method is needed.
-4. BARTL has a longer execution time (22.08s vs. 11.32s for ARTL on PoliTO), though deemed acceptable for the accuracy gain.
-5. The method was validated only on bearing datasets; generalizability to other industrial system faults (e.g., in power systems) is not proven.

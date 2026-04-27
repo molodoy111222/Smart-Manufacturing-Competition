@@ -1,4 +1,0 @@
-## Read Coverage
-- mode: chunked_body
-- sections_seen: Abstract, Introduction, Background, Input stage, Feature extraction, Distance measurement, Model testing, Experiments, Dataset, Performance under different training samples, Performance under different noise, Conclusion
-- evidence_quality: Good, with specific quantitative results for accuracy under varying sample sizes and noise levels reported.

@@ -1,3 +1,0 @@
-## Key Contributions
-- Introduces SMOTE_FSL, a few-shot learning method designed for traditional ML classifiers, expanding FSL applicability beyond image/text data to various healthcare sensor data.
-- Demonstrates that SMOTE_FSL performs comparably to state-of-the-art DL-based FSL methods (autoencoders, GANs) on real healthcare datasets.

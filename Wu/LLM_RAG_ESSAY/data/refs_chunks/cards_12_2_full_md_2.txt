@@ -1,2 +1,0 @@
-## Method
-This is a survey paper. It categorizes and reviews few-shot learning (FSL) methods applied to compound fault diagnosis. The reviewed FSL categories are: 1) **Model fine-tuning** (pre-train then fine-tune), 2) **Data augmentation** (expand data or features), 3) **Metric learning** (use distance functions), and 4) **Meta-learning** (learn from prior tasks). It also discusses the extension to **zero-shot learning** (ZSL) and **generalized zero-shot learning** (GZSL) for diagnosing unseen faults.

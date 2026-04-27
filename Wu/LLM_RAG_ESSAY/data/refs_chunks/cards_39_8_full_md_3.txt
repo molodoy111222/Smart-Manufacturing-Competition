@@ -1,6 +1,0 @@
-## Data / Experimental Setup
-- Setup: Two PMSMs connected by a shaft, with the second motor simulating periodic faults (one healthy, three faulty states).
-- Data: Q-axis current sampled at 1.6 kHz at three rotational speeds (300, 400, 540 rpm). 15 samples per condition, totaling 180 samples.
-- Augmentation: Generated 225 samples at 400 rpm per state using data from 300 rpm and 540 rpm. Real measured data at 400 rpm used for testing.
-- Model: A BiLSTM network with 128 hidden units for four-state classification.
-- Key Quantitative Result: Using the augmented dataset (400 rpm) for training/validation, testing accuracy on real 400 rpm data was 94.67%. Training on real data from 300 & 540 rpm yielded a lower testing accuracy of 89.67%. Similarity (corrcoef) between measured and augmented signals at 400 rpm was 0.65.

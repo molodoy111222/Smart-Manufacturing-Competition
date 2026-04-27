@@ -1,4 +1,0 @@
-## Read Coverage
-- mode: chunked_body
-- sections_seen: Introduction, Background, A. Bearing signal and SES, B. Pretrained CNN, Method, A. Signal transformation, Dataset, Experiments, E. Diagnosis accuracy under imbalanced data, Conclusion
-- evidence_quality: High, includes specific method details, dataset parameters, and quantitative results.

@@ -1,4 +1,0 @@
-## Data / Experimental Setup
-- **Gearbox Dataset**: Six compound fault states. Data collected at 1200rpm, 1500rpm, 1800rpm. Normalized and converted to grayscale images (length 1024). Source domain: 1500 samples per fault type. Target domain: 1000 samples per shared fault type, 500 per unshared fault type. Six transfer tasks (a1-a6) defined with different source/target speeds and shared classes.
-- **Industrial Pump Dataset**: Four states (normal, inner race, outer race, roller fault). Two transfer tasks between 743rpm and 1485rpm.
-- **Most Important Reported Quantitative Results**: On gearbox tasks, the proposed method achieved an average accuracy of 91.94%, outperforming Deep CORAL (64.63%), DANN (64.16%), and OSBP (81.39%). On the pump dataset, accuracy exceeded 97% for one task and was close to 94% for the other.

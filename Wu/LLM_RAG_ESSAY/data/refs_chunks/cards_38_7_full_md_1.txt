@@ -1,2 +1,0 @@
-## Problem
-Existing transfer learning methods assume identical label spaces between training and test data, but in wind turbine fault diagnosis, target domain data often contains new fault categories during testing. This leads to an open-set identification problem where source and target domains have different data distributions and label spaces, with shared and outlier classes, causing negative transfer and reduced accuracy.

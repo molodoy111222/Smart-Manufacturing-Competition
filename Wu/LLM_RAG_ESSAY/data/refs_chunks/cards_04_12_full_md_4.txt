@@ -1,4 +1,0 @@
-## Useful Ideas For Our Project
-- **Subdomain/Class-level Alignment (LMMD)**: Highly relevant. Aligning distributions per fault class (subdomain) is a precise form of domain adaptation suitable for fault diagnosis where each fault type constitutes a distinct distribution.
-- **Two-Stage Feature Extraction (Common + Specific)**: Partially relevant. The idea of separating domain-invariant and domain-specific features can be adapted, but the specific CNN+FC architecture may need tuning for different industrial systems (e.g., power systems).
-- **Validation on Multi-Speed Gearbox Data**: Relevant. The experimental framework (testing across different operational conditions like speed) directly mirrors the cross-domain problem in power/mechanical systems under varying loads or operating points.

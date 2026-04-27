@@ -1,0 +1,4 @@
+## Read Coverage
+
+- mode: chunked_body
+- sections_seen: Abstract, Introduction, Method, III. POLYTOPE-BASED LPV GS $\mathrm { H } _ { \infty }$ CONTROL, A. Control structure of polytope-based $G S H _ { \infty }$, 3) External disturbance suppression with robust stability, B. Polytope-based GS $H _ { \infty }$ weighting function design, C. Polytope-based $G S H _ { \infty }$ synthesis, IV. SIMULATION VERIFICATION, A. Polytope-based $G S H _ { \infty }$ controller design, Experiments, Conclusion

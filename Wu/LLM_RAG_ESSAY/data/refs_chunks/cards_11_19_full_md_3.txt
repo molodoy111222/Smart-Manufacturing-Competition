@@ -1,4 +1,0 @@
-## Key Contributions
-- Proposes a Feature Fusion Module (FFM) to integrate multi-level features for richer representations.
-- Introduces a dynamic regulation strategy for domain adaptation, using a three-layer network to align both marginal and conditional distributions adaptively.
-- Employs a loss weighting mechanism (based on A-distances) to balance the contributions of different alignment losses (MMD, CORAL, DDA).

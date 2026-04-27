@@ -1,4 +1,0 @@
-## Useful Ideas For Our Project
-- **L1 Regularization for Transfer Learning**: Relevant. Using L1 regularization to sparsify network weights is a concrete technique for mitigating overfitting in data-scarce, cross-domain fault diagnosis, directly applicable to our focus on domain adaptation.
-- **Staged Training with Mixed Data**: Partially relevant. The pre-training stage mixing a small amount of target data with source data is a pragmatic few-shot learning strategy for mechanical systems. However, its simplicity may limit performance compared to more advanced feature alignment methods.
-- **Benchmarking on CWRU under Variable Load**: Highly relevant. Using load conditions (e.g., 1HP vs. 2HP) as source/target domains is a standard, credible validation setup for cross-domain fault diagnosis in bearings, providing a solid baseline for our own experiments.

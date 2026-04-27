@@ -1,4 +1,0 @@
-## Read Coverage
-- mode: full_body
-- sections_seen: Abstract, Introduction, II. APPLICATION OF STEPS (including subsections A-E), III. VARIOUS DEEP-LEARNING MODELS (including subsections A-D), IV. EXPERIMENTS (including subsections A-C), V. CONCLUSION, VI. FUTURE PROSPECTS
-- evidence_quality: Moderate. The paper describes a general methodology and experimental results, but specific details on the transfer learning implementation (e.g., source/target domains, adaptation technique) are vague or missing. Quantitative results for the main experiment are provided.

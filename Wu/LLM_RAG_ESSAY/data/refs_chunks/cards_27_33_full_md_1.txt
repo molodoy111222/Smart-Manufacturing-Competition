@@ -1,2 +1,0 @@
-## Method
-Proposes an unsupervised domain adaptation method based on a deep adversarial network. It is an end-to-end model using raw 1D vibration/current signals as input without pre-processing. The architecture has three parts: a 1D CNN feature extractor, a classifier (fully connected layer with softmax), and a domain discriminator (fully connected network). A gradient reversal layer is used during backpropagation to maximize domain loss. The total loss combines classification loss (cross-entropy on labeled source data) and domain loss (binary cross-entropy).

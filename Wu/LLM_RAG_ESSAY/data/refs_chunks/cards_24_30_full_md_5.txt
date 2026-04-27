@@ -1,4 +1,0 @@
-## Useful Ideas For Our Project
-- **Siamese Network for Few-Shot Cross-Domain Fault Diagnosis**: Highly relevant. Our context involves fault diagnosis across different systems (power, industrial, mechanical) where labeled fault data is scarce for new components. This architecture learns a similarity metric, which is directly applicable for few-shot adaptation.
-- **Adjustable Margin (m_r) in Loss Function**: Partially relevant. The idea of dynamically setting the inter-class margin based on the shot count (larger m_r for one-shot, smaller for five-shot) could inform our own loss design for varying data scarcity levels across domains.
-- **Pairwise Training from a Rich Source Domain**: Relevant. The method leverages abundant data from one component (source) to learn a general feature similarity space, which is then applied to a different target component. This aligns with our need to transfer knowledge from data-rich to data-poor systems.
