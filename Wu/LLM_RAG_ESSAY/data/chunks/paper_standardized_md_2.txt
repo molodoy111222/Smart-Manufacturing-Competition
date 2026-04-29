@@ -1,9 +1,32 @@
-#### 1.2.2 收敛时间理论的进展脉络
-
-传统多智能体协同控制系统的设计多以渐近稳定性为准则，这意味着系统收敛时间趋于无穷。Zuo等学者将有限时间理论应用于二阶智能体，研究了无向拓扑网络下多智能体系统的鲁棒一致性问题[Ref3]。然而，有限时间控制方法中系统收敛时间仍依赖于初始条件，当初始估计误差较大时，收敛速度会显著下降。
-
-针对扰动估计问题，Zuo等学者提出了基于有限时间扰动观测器的跟踪控制方案，能够在有限时间内实现对期望轨迹的精确跟踪[Ref3]。然而，该方案中扰动观测器的收敛时间随初始估计误差的增大而增加，限制了其在大初始误差场景下的适用性。
-
-为突破上述局限，Polyakov率先提出固定时间控制方法，其核心特征在于系统收敛时间与初始状态相互独立[Ref3]。Zhang等学者进一步将固定时间扰动观测器与非奇异固定时间终端滑模控制策略相结合，实现了水面航行器在固定时间内对参考轨迹的全局稳定跟踪[Ref3]。这一理论进展对多USV协同控制具有重要意义：无论系统规模如何扩展，单个智能体的收敛时间上界均可预先确定，从而为实际任务的时间规划提供了理论依据。
-
-然而，现有研究在固定时间收敛与编队协同的深度融合方面仍有探索空间。在分布式架构下，固定时间收敛时间上界是否仍与系统规模解耦，尚未得到充分的理论分析与实验验证。
+obotic arm grasping has shown
+promising results, enabling precise movements for grasping
+and lifting objects [5]. Its ability to handle high -dimensional
+action spaces and maintain sample efficiency makes it suitable
+for complex manipulation tasks. However, TD3 faces
+challenges in exploration, often resulting in suboptimal
+policies due to insufficient exploration.
+Enhancements to TD3, such as integrating intrinsic
+motivation mechanisms and combining it with other RL
+algorithms, have been explored to encourage more diverse
+state exploration. These methods aim to overcome the
+exploration challenges and improve performance in robotic
+arm control tasks. Our proposed EECL module addresses this
+by providing additional rewards for novel state discovery,
+promoting more effective exploration and improved TD3
+performance.
+B. Exploration Methods in RL
+Exploration is a critical challenge in RL, where the agent
+must balance exploiting known inform ation to maximize
+rewards and exploring new actions to discover better
+strategies. Count -based exploration methods [6] provide
+exploration bonuses for revisiting under-explored state-action
+pairs [7]. Leshem Choshen extended these ideas by
+constructing an additional MDP for exploration -value
+estimation [8].
+Curiosity-driven methods, such as those by Deepak Pathak
+[9] and Yuri Burda [10], design intrinsic rewards to encourage
+exploration in continuous state tasks. These rewards are based
+on prediction errors or state novelty, promoting self-motivated
+exploration. Optimistic initialization techniques, such as those
+by Ian Osband [11], assign higher initial Q -values to rarely
+visited state-action pairs, naturally encouraging exploration.

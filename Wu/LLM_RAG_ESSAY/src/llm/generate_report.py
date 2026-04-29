@@ -140,15 +140,16 @@ def _build_ieee_reference_entry(meta: Dict, ref_id: int) -> str:
     issue = _strip_outer_punctuation(str(meta.get("issue") or "").strip())
     pages = _strip_outer_punctuation(str(meta.get("pages") or "").strip())
     content_type = str(meta.get("content_type") or "").strip().lower()
+    pages = pages.replace("-", "--")
 
-    item_parts = [rf"\textbf{{[{ref_id}]}}"]
+    item_parts: List[str] = []
     if authors:
         item_parts.append(_latex_escape_text(authors) + ",")
     if title:
-        item_parts.append('"' + _latex_escape_text(title) + ',"')
+        item_parts.append("``" + _latex_escape_text(title) + ",''")
     if venue:
         if "conference" in content_type or "proceeding" in content_type:
-            item_parts.append(r"\textit{in} " + _latex_escape_text(venue) + ",")
+            item_parts.append("in " + r"\textit{" + _latex_escape_text(venue) + "},")
         else:
             item_parts.append(r"\textit{" + _latex_escape_text(venue) + "},")
     if volume:
@@ -350,10 +351,10 @@ def _normalize_reference_citations(
             key_to_global_id[key] = len(key_to_global_id) + 1
         if key not in key_to_meta:
             key_to_meta[key] = {}
-        return f"[{key_to_global_id[key]}]"
+        return rf"\cite{{ref{key_to_global_id[key]}}}"
 
     text = re.sub(r"\[\s*REF[_\-\s]*(\d+)\s*\]", _replace, section_text, flags=re.I)
-    text = re.sub(r"(\[\d+\])\s*\1+", r"\1", text)
+    text = re.sub(r"(\\cite\{ref\d+\})\s*\1+", r"\1", text)
     return text
 
 
@@ -365,6 +366,12 @@ def _extract_local_ref_ids(text: str) -> List[int]:
         except Exception:
             continue
     return ids
+
+
+def _has_manual_numeric_citations(text: str) -> bool:
+    if not text.strip():
+        return False
+    return bool(re.search(r"(?<!REF_)\[\s*\d+\s*\]", text))
 
 
 def _has_valid_local_references(text: str, local_to_key: Dict[int, str]) -> bool:
@@ -385,7 +392,7 @@ def _repair_section_references(
     if not section_text.strip() or not reference_context.strip() or not local_to_key:
         return section_text
 
-    if _has_valid_local_references(section_text, local_to_key):
+    if _has_valid_local_references(section_text, local_to_key) and not _has_manual_numeric_citations(section_text):
         return section_text
 
     allowed_refs = ", ".join([f"[REF_{i}]" for i in sorted(local_to_key.keys())])
@@ -418,6 +425,54 @@ def _repair_section_references(
     return section_text
 
 
+def _repair_section_references_v2(
+    s: Settings,
+    client: SiliconFlowClient,
+    *,
+    section_title: str,
+    section_text: str,
+    reference_context: str,
+    local_to_key: Dict[int, str],
+) -> str:
+    if not section_text.strip() or not reference_context.strip() or not local_to_key:
+        return section_text
+
+    if _has_valid_local_references(section_text, local_to_key) and not _has_manual_numeric_citations(section_text):
+        return section_text
+
+    allowed_refs = ", ".join([f"[REF_{i}]" for i in sorted(local_to_key.keys())])
+    repair_prompt = (
+        "你是论文引用修订助手。\n"
+        "你只修正当前章节中的引用标记，不改动章节结构、公式、段落组织和核心论证。\n"
+        "引用规则必须严格遵守：\n"
+        "1. 只能使用已提供的局部引用占位符，格式必须是 [REF_n]。\n"
+        "2. 严禁手写 [1]、[2] 这类数字引用，严禁编造未提供的编号。\n"
+        "3. 如果同一来源在本节多次引用，必须重复使用同一个 [REF_n]。\n"
+        "4. 引用尽量放在相关句末，不要单独成句，不要输出参考文献列表。\n"
+        "5. 如果当前文本完全缺少有效引用，请至少补入 2 处有效 [REF_n]。\n"
+        "只输出修正后的完整 LaTeX 正文，不要解释。"
+    )
+    user_content = (
+        f"章节标题：{section_title}\n\n"
+        f"允许使用的局部引用占位符：{allowed_refs}\n\n"
+        "可用参考文献片段：\n"
+        f"{reference_context}\n\n"
+        "当前章节正文：\n"
+        f"{section_text}"
+    )
+    repaired = _call_llm(
+        client=client,
+        system_prompt=repair_prompt,
+        user_content=user_content,
+        max_tokens=s.max_tokens_section,
+        temperature=0.1,
+    )
+    repaired = _strip_fences(repaired)
+    if _has_valid_local_references(repaired, local_to_key) and not _has_manual_numeric_citations(repaired):
+        return repaired
+    return section_text
+
+
 def _build_reference_section_latex(
     key_to_global_id: Dict[str, int],
     key_to_meta: Dict[str, Dict],
@@ -429,15 +484,15 @@ def _build_reference_section_latex(
     lines = [
         r"\section*{References}",
         r"\addcontentsline{toc}{section}{References}",
-        r"\begin{enumerate}",
+        r"\begin{thebibliography}{99}",
     ]
 
     for i in sorted(id_to_key.keys()):
         key = id_to_key[i]
         meta = key_to_meta.get(key, {})
-        lines.append(r"\item " + _build_ieee_reference_entry(meta, i))
+        lines.append(rf"\bibitem{{ref{i}}} " + _build_ieee_reference_entry(meta, i))
 
-    lines.append(r"\end{enumerate}")
+    lines.append(r"\end{thebibliography}")
     return "\n".join(lines)
 
 
@@ -1273,7 +1328,6 @@ def _generate_one_skeleton_section(
 
     prompt = (s.prompts_dir / "skeleton_section_prompt.txt").read_text(encoding="utf-8")
     prompt = prompt.replace("{section_title}", section_title)
-
     user_content = (
         "前文章节骨架摘要（用于保证章节衔接与逻辑连续）：\n"
         f"{previous_summary}\n\n"
@@ -1289,12 +1343,12 @@ def _generate_one_skeleton_section(
         f"{derivation_context}\n\n"
         "风格参考材料（仅用于章节组织、过渡表达与公式讲解写法，不作为事实来源）：\n"
         f"{style_context}\n\n"
-        "鍙傝€冩枃鐚簱妫€绱㈢粨鏋滐紙鐢ㄤ簬娣诲姞寮曟枃锛?\n"
+        "参考文献库检索结果（用于添加引用）：\n"
         f"{reference_context}\n\n"
-        "寮曠敤瑙勫垯锛堝繀椤婚伒瀹堬級:\n"
-        "- 鍙湁浣跨敤鍒板弬鑰冩枃鐚簱鍐呭鏃舵墠娣诲姞寮曠敤鏍囪\n"
-        "- 寮曠敤鏍囪鍙兘浣跨敤鎻愪緵鐨?[REF_n]锛堜緥濡?[REF_1]锛塡n"
-        "- 寮曠敤鏍囪鏀惧湪鐩稿叧鍙ユ湯锛屼笉寰楃紪閫犱笉瀛樺湪鐨?[REF_n]\n"
+        "引用规则（必须遵守）：\n"
+        "- 只有使用到参考文献库内容时才添加引用标记。\n"
+        "- 引用标记只能使用提供的 [REF_n]，例如 [REF_1]。\n"
+        "- 引用标记放在相关句末，不得编造不存在的 [REF_n]。\n"
     )
 
     text = _call_llm(
@@ -1732,11 +1786,17 @@ def generate_one_section(
         "数学推导参考材料（这是已生成的推导说明文档，只能用于本节相关公式与逻辑展开，不可机械照抄整段）：\n"
         f"{derivation_context}\n\n"
         "风格参考材料（仅可借鉴写法、段落组织、过渡方式和公式解释方式，不能作为事实来源，不能照抄）：\n"
+        "风格参考材料（仅可借鉴写法、段落组织、过渡方式和公式解释方式，不能作为事实来源，不能照抄）：\n"
         f"{style_context}\n\n"
-        "鍙敤鍙傝€冩枃鐚墖娈碉紙濡傞渶寮曠敤锛屽彧鑳戒娇鐢?[REF_n]鏍囪锛夛細\n"
-        f"{reference_context}\n"
+        "可用参考文献片段（如需引用，只能使用 [REF_n] 标记）：\n"
+        f"{reference_context}\n\n"
+        "引用规则（必须严格遵守）：\n"
+        "- 如需引用，只能使用上面提供的局部占位符 [REF_n]。\n"
+        "- 严禁手写 [1]、[2]、[3] 这类数字引用。\n"
+        "- 严禁编造未提供的引用编号。\n"
+        "- 同一篇文献在本节多次出现时，必须重复使用同一个 [REF_n]。\n"
+        "- 只在相关句末添加引用，不要在文末额外生成参考文献列表。\n"
     )
-
     text = _call_llm(
         client=client,
         system_prompt=prompt,
@@ -1745,7 +1805,7 @@ def generate_one_section(
         temperature=s.temperature,
     )
     text = _strip_fences(text)
-    text = _repair_section_references(
+    text = _repair_section_references_v2(
         s,
         client,
         section_title=section_title,
@@ -1913,7 +1973,7 @@ def generate_full_report(s: Settings) -> Path:
                 section_text=sec_text,
                 definitions=definitions,
             )
-            sec_text = _repair_section_references(
+            sec_text = _repair_section_references_v2(
                 s,
                 client,
                 section_title=title,

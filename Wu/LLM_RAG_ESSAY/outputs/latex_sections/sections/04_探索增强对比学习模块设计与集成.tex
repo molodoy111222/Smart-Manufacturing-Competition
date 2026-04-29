@@ -1,0 +1,90 @@
+\section{探索增强对比学习模块设计与集成}
+本章阐述探索增强对比学习模块的具体设计与实现细节，及其与TD3算法框架的集成方式。
+
+\subsection{设计动机与问题定位}
+在复杂连续控制任务中，TD3算法依赖动作噪声的探索方式在广阔状态空间中效率有限。为激励智能体访问潜在高回报的新颖状态，EECL模块通过在线对比状态与历史经验，量化状态新颖性并提供结构化探索激励。
+
+\subsection{EECL模块核心组件设计}
+EECL模块由状态存储与管理、新颖性判定及探索奖励生成三个核心组件构成。
+
+\subsubsection{状态存储与管理机制}
+模块维护一个容量为 $N_{\text{max}}$ 的历史状态缓冲区（先进先出队列）。为支持高维状态的高效最近邻查询，缓冲区中的状态被周期性地组织为KD-Tree数据结构。
+
+\subsubsection{新颖性判定机制}
+该机制在线判定当前状态 $s_t$ 的新颖性。首先，查询KD-Tree找到历史缓冲区中与 $s_t$ 欧氏距离最近的状态 $s'$：
+\begin{equation}
+s' = \arg\min_{s_j \in \text{Buffer}} \| s_t - s_j \|_2。
+\end{equation}
+计算距离 $d(s_t, s') = \| s_t - s' \|_2$，并与预设阈值 $\epsilon > 0$ 比较。新颖性判定定义为：
+\begin{equation}
+\text{Novel}(s_t) = \mathbb{I}\left( d(s_t, s') \geq \epsilon \right)，
+\end{equation}
+其中 $\mathbb{I}(\cdot)$ 为指示函数。
+
+\subsubsection{探索奖励生成机制}
+若 $s_t$ 被判定为新颖，则生成内在探索奖励 $r_e(t)$：
+\begin{equation}
+r_e(t) = r_{\text{max}} \times \gamma_e^{\, n}。
+\end{equation}
+其中，$r_{\text{max}}$ 为最大奖励值，$\gamma_e$ ($0 < \gamma_e < 1$) 为衰减因子，$n$ 为累计识别的新颖状态总数（每次识别递增）。该设计使探索奖励随训练进程指数衰减，鼓励早期探索与后期利用。若非新颖状态，则 $r_e(t) = 0$。
+
+\subsection{模块协同与算法流程}
+在时间步 $t$，EECL模块工作流程如下：
+\begin{enumerate}
+    \item \textbf{状态接收与查询}：接收当前状态 $s_t$。
+    \item \textbf{新颖性判定}：查询KD-Tree计算最近邻距离 $d(s_t, s')$，根据阈值 $\epsilon$ 判断新颖性。
+    \item \textbf{状态与奖励更新}：若 $s_t$ 新颖，则 (a) 将其加入缓冲区（满则移除最旧状态），(b) 更新计数器 $n \leftarrow n + 1$，(c) 按公式(3)计算 $r_e(t)$，(d) 触发KD-Tree重建。若非新颖，则 $r_e(t)=0$。
+    \item \textbf{奖励输出}：输出探索奖励 $r_e(t)$。
+\end{enumerate}
+
+\subsection{与TD3算法的集成}
+EECL模块以插件形式集成，通过修改奖励信号影响策略优化。在每个训练时间步，将环境外部奖励 $r(t)$ 与探索奖励 $r_e(t)$ 相加，得到合成总奖励：
+\begin{equation}
+r_{\text{total}}(t) = r(t) + r_e(t)。
+\end{equation}
+该奖励用于Critic网络更新。具体地，时序差分目标 $y$ 的计算修改为：
+\begin{equation}
+y = r_{\text{total}}(t) + \gamma \, \min_{i=1,2} Q_{\theta_i'}(s_{t+1}, \tilde{a}')，
+\end{equation}
+其中 $\gamma$ 为折扣因子，$Q_{\theta_i'}$ 为目标Critic网络，$\tilde{a}'$ 为目标策略平滑处理后的动作。Actor网络则更新以最大化主Critic网络 $Q_{\theta_1}$ 估计的长期价值。此集成在不改变TD3核心架构的前提下，将状态新颖性激励注入价值函数学习过程。
+
+\subsection{完整算法描述}
+算法\ref{alg:eec1_td3} 展示了集成EECL模块的TD3算法的完整训练流程。
+\begin{algorithm}[t]
+\caption{TD3 with Exploration-Enhanced Contrastive Learning (EECL-TD3)}
+\label{alg:eec1_td3}
+\begin{algorithmic}[1]
+\STATE 初始化Critic网络 $Q_{\theta_1}, Q_{\theta_2}$，Actor网络 $\pi_{\phi}$，及其对应的目标网络 $\theta_1' \leftarrow \theta_1, \theta_2' \leftarrow \theta_2, \phi' \leftarrow \phi$
+\STATE 初始化经验回放缓冲区 $\mathcal{B}$，EECL历史状态缓冲区 $\mathcal{S}_{\text{hist}} \leftarrow \emptyset$，新颖状态计数器 $n \leftarrow 0$
+\STATE 初始化EECL参数：阈值 $\epsilon$，最大奖励 $r_{\text{max}}$，衰减因子 $\gamma_e$，最大容量 $N_{\text{max}}$
+\FOR{回合 = $1, M$}
+    \STATE 重置环境，获得初始状态 $s_1$
+    \FOR{$t = 1, T$}
+        \STATE 根据当前策略选择动作 $a_t = \pi_{\phi}(s_t) + \mathcal{N}_t$，其中 $\mathcal{N}_t$ 为探索噪声
+        \STATE 执行动作 $a_t$，观测奖励 $r_t$ 和下一状态 $s_{t+1}$
+        \STATE \textbf{EECL模块流程：}
+        \STATE 查询 $\mathcal{S}_{\text{hist}}$ 中 $s_t$ 的最近邻 $s'$，计算距离 $d = \|s_t - s'\|_2$
+        \IF{$d \geq \epsilon$ \textbf{or} $\mathcal{S}_{\text{hist}}$ 为空}
+            \STATE $r_e \leftarrow r_{\text{max}} \times \gamma_e^{\, n}$
+            \STATE $n \leftarrow n + 1$
+            \STATE 将 $s_t$ 加入 $\mathcal{S}_{\text{hist}}$，若 $|\mathcal{S}_{\text{hist}}| > N_{\text{max}}$ 则移除最旧状态
+            \STATE 重建 $\mathcal{S}_{\text{hist}}$ 的KD-Tree索引
+        \ELSE
+            \STATE $r_e \leftarrow 0$
+        \ENDIF
+        \STATE $r_{\text{total}} \leftarrow r_t + r_e$
+        \STATE 将转移样本 $(s_t, a_t, r_{\text{total}}, s_{t+1})$ 存入经验回放缓冲区 $\mathcal{B}$
+        \STATE 从 $\mathcal{B}$ 中采样一小批样本 $(s, a, r_{\text{total}}, s')$
+        \STATE 计算目标动作 $\tilde{a}' \leftarrow \pi_{\phi'}(s') + \text{clip}(\mathcal{N}', -c, c)$
+        \STATE 计算目标Q值：$y \leftarrow r_{\text{total}} + \gamma \, \min_{i=1,2} Q_{\theta_i'}(s', \tilde{a}')$
+        \STATE 更新Critic网络：$\theta_i \leftarrow \arg\min_{\theta_i} (y - Q_{\theta_i}(s, a))^2$ for $i=1,2$
+        \IF{$t$ mod $d$ == 0} \COMMENT{$d$为策略延迟更新频率}
+            \STATE 更新Actor网络：$\phi \leftarrow \nabla_{\phi} Q_{\theta_1}(s, \pi_{\phi}(s))$
+            \STATE 软更新目标网络：
+            $\theta_i' \leftarrow \tau \theta_i + (1-\tau)\theta_i'$ for $i=1,2$
+            $\phi' \leftarrow \tau \phi + (1-\tau)\phi'$
+        \ENDIF
+    \ENDFOR
+\ENDFOR
+\end{algorithmic}
+\end{algorithm}

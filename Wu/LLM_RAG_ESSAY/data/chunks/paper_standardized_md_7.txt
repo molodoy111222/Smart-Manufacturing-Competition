@@ -1,7 +1,41 @@
-#### 1.3.2 技术分歧与空白
-
-尽管存在上述共识，不同研究在具体技术路线的选择上仍存在显著分歧。在控制架构层面，集中式与分布式架构各有利弊：集中式架构便于全局优化但缺乏鲁棒性，分布式架构可扩展但信息融合复杂度较高。在收敛性能层面，有限时间控制与固定时间控制各有适用场景，前者计算简便但收敛时间依赖初始条件，后者理论保证更强但参数调节更为复杂[Ref3]。
-
-在扰动处理方面，有限时间扰动观测器虽然响应速度快，但符号函数的使用易引发抖振问题；而传统扩展状态观测器虽然输出平滑，但对初始估计误差的敏感性仍是实际应用的制约因素[Ref1]。如何设计兼具快速收敛与输出平滑特性的扰动估计方法，仍是该领域有待解决的问题。
-
-更为重要的是，现有研究在以下方面仍存在显著空白。首先，固定时间编队控制在收敛时间与系统规模解耦方面的理论潜力尚未充分挖掘，尤其在分布式架构下的实现机制有待明晰[Ref3]。其次，现有协同方法对通信约束的处理多停留于理想假设层面，缺乏对通信延迟、拓扑切换等实际因素的鲁棒设计[Ref1][Ref7]。再次，避碰避障与编队保持的协同优化仍面临计算复杂度与实时性的双重约束[Ref6]。最后，多类型扰动、执行器饱和约束与编队性能指标的联合设计仍是亟待解决的综合性问题[Ref4][Ref5]。
+he
+standard deviation of the average evaluation across 5 trials. The curves are
+uniformly smoothed for better visual clarity.
+The experimental results clearly demonstrate the
+advantages of incorporating the EECL module into the TD3
+algorithm. These benefits are evident in several key
+performance metrics:
+• Average Cumulative Reward: The EECL-enhanced
+TD3 algorithm significantly outperforms the baseline
+TD3 in terms of average cumulative reward. The
+improvement is consistently observed across different
+random seeds, indicating the robustness of our
+approach.
+• Convergence Speed: The EECL -enhanced TD3
+demonstrates a faster convergence speed compared to
+the baseline. The agent with the EECL module reaches
+stable performance levels in fewer episodes,
+highlighting the effectiveness of the enhanced
+exploration strategy.
+• Exploration Efficiency: The EECL module
+significantly improves the exploration efficiency. The
+rate of novel state discovery is higher in the EECL -
+enhanced TD3, leading to more diverse experiences
+and better policy optimization.
+C. Evaluation
+To assess our algo rithm, we evaluate its performance on
+the robosuite Panda Lift task, utilizing the GymWrapper for
+interfacing. The environment settings are kept unchanged to
+ensure a fair comparison.
+Our TD3 implementation employs a two -layer
+feedforward neural network with 400 and 300 hidden nodes
+respectively for the critic network, and 400 and 300 hidden
+nodes for the actor network, both using rectified linear units
+(ReLU) between each layer. The critic network receives both
+state and action as input to the first laye r. We update the
+network parameters using the Adam optimizer with a learning
+rate of 0.001 for the actor and the AdamW optimizer with a
+learning rate of 0.001 for the critic, along with a weight decay
+of 0.005. After each time step, the networks are trained using
+a mini -batch of 128 transitions sampled uniformly from a
+replay buffer with a maximum size of 1,000,000 transitions.

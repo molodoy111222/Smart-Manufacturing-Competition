@@ -1,11 +1,51 @@
-#### 1.2.3 分布式协同机制的多元化路径
+## Page 2
 
-分布式控制框架为多USV协同提供了一条不依赖中心节点的技术路径。在该框架下，每个USV根据本地感知信息和邻居通信数据自主规划路径或调节运动状态。
+In robotic arm control, effective exploration is crucial for
+discovering optimal policies. Our EECL module integrates
+these principles by providing exploration rewards within the
+TD3 framework, enhancing the agent's ability to explore novel
+states and improve performance.
+C. Contrastive Learning in DRL
+Contrastive learning is effective for unsupervised and self-
+supervised learning tasks, involving training models to
+distinguish between similar and dissimilar data points. In
+DRL, contrastive learning can enhance exploration by
+identifying and rewarding novel states.
+Applications of contrastive learning in DRL, such as those
+by Aaron van den Oord [12] and Michael Laskin [13], have
+improved representation learning and sample efficiency.
+These methods train auxiliary networks to predict future states
+or rewards, using contrastive losses to encourage diverse state
+exploration.
+Our EECL module builds on these ideas by incorporating
+contrastive learning into TD3. By storing explored states in a
+buffer and using a KDTree to identify novel states, the EECL
+module provides additional exploration rewards, accelerating
+exploration and leading to more effective strategy
+optimization in robotic arm control tasks.
+III. E
+XPLORATION-ENHANCED CONTRASTIVE LEARNING
+(EECL) MODULE
+A. Objective
+The goal of the Exploration -Enhanced Contrastive
+Learning (EECL) module is to enhance the exploration
+efficiency of the TD3 algorithm in controlling 7-DOF robotic
+arms. The module achieves this by providing additional
+rewards for encountering novel states, encouraging the agent
+to explore more comprehensively and avoid suboptimal
+policies.
+Formally, let the state trajectory be denoted as 𝑇𝑇=
+(𝑠𝑠
+1, 𝑠𝑠2, … , 𝑠𝑠𝑇𝑇), where each state 𝑠𝑠𝑖𝑖 is encountered during the
+learning process. The EECL module aims to maximize the
+exploration reward by identifying and rewarding novel states.
+To model the exploration process, we define the probability
+𝑝𝑝(𝑠𝑠) of encountering a state 𝑠𝑠 as:
 
-在协同编队控制方面，研究者提出了多种编队控制器设计方法。领航-跟随结构通过指定部分智能体作为领航者，其他智能体跟随领航者的状态调整自身运动[Ref10]。虚拟领导者引导方法则通过引入虚拟领导者来生成期望的编队构型[Ref2]。包围控制作为一种特殊的编队形式，要求跟随者收敛至由多个虚拟领导者形成的凸包区域[Ref2]。
-
-局部路径规划方面，零空间引导向量场方法结合深度强化学习策略，能够在未知障碍物环境中实现实时避障。该方法通过激光雷达返回的点云数据动态调整障碍物规避系数，使USV在沿全局路径行进的同时具备局部规避能力[Ref6]。也有研究将其他USV视为虚拟障碍物，直接在优化问题中引入碰撞避免约束，以简化协同路径规划的计算复杂度[Ref7]。
-
-在处理通信约束方面，障碍函数法被用于修改向量场引导模块和代价函数，以实现安全的协同运动[Ref1]。此外，Lyapunov-Krasovskii函数与自适应动态规划算法的结合为通信时滞条件下的鲁棒性分析提供了有效工具[Ref1][Ref9]。
-
-然而，现有分布式协同方法多假设通信实时无延迟，对网络拓扑动态变化、通信距离受限等实际约束的考虑尚不充分[Ref7]。有限时间扰动观测器虽然在快速收敛方面表现出优势，但其使用的符号函数易引发抖振现象，且观测器增益的选择往往依赖于扰动边界的先验知识[Ref1]。
+𝑝𝑝(𝑠𝑠) = � 𝑝𝑝(𝑠𝑠𝑖𝑖|, 𝑠𝑠𝑖𝑖−1, … , 𝑠𝑠1)
+𝑇𝑇
+𝑖𝑖=1
+(1)
+The exploration reward 𝑟𝑟𝑒𝑒 is computed for each novel state
+identified during the trajectory, and the total exploration
+reward is the sum of rewards for all nov
