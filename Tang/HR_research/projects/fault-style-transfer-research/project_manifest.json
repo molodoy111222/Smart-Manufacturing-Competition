@@ -1,24 +1,26 @@
 {
   "search_plan": {
     "topic_terms": [
-      "power systems",
-      "industrial processes",
-      "mechanical systems",
       "fault diagnosis",
-      "condition monitoring"
+      "condition monitoring",
+      "industrial systems",
+      "mechanical systems",
+      "power systems",
+      "sensor networks"
     ],
     "task_terms": [
-      "transfer learning",
-      "domain adaptation",
       "cross-domain",
-      "few-shot learning"
+      "domain adaptation",
+      "few-shot learning",
+      "transfer learning",
+      "fault data generation"
     ],
     "method_terms": [
-      "deep learning",
-      "fault data generation",
       "style transfer",
       "domain adversarial training",
-      "feature alignment"
+      "feature alignment",
+      "deep learning",
+      "data augmentation"
     ],
     "exclusion_terms": [
       "software engineering",
@@ -39,26 +41,26 @@
     "source_queries": [
       {
         "source": "ieee",
-        "query": "(\"power systems\" OR \"industrial processes\" OR \"mechanical systems\" OR \"fault diagnosis\" OR \"condition monitoring\") AND ((\"transfer learning\" OR \"domain adaptation\" OR cross-domain OR \"few-shot learning\") AND (\"deep learning\" OR \"fault data generation\" OR \"style transfer\" OR \"domain adversarial training\" OR \"feature alignment\")) NOT (\"software engineering\" OR \"natural language processing\" OR \"computer vision\" OR \"medical imaging\")",
+        "query": "(\"fault diagnosis\" OR \"condition monitoring\" OR \"industrial systems\" OR \"mechanical systems\" OR \"power systems\" OR \"sensor networks\") AND ((cross-domain OR \"domain adaptation\" OR \"few-shot learning\" OR \"transfer learning\" OR \"fault data generation\") AND (\"style transfer\" OR \"domain adversarial training\" OR \"feature alignment\" OR \"deep learning\" OR \"data augmentation\")) NOT (\"software engineering\" OR \"natural language processing\" OR \"computer vision\" OR \"medical imaging\")",
         "rationale": "Primary engineering source; query follows IEEE bucket style: TOPIC AND (CONTROL AND METHOD)."
       },
       {
         "source": "arxiv",
-        "query": "(\"power systems\" OR \"industrial processes\" OR \"mechanical systems\" OR \"fault diagnosis\" OR \"condition monitoring\") AND ((\"transfer learning\" OR \"domain adaptation\" OR cross-domain OR \"few-shot learning\") AND (\"deep learning\" OR \"fault data generation\" OR \"style transfer\" OR \"domain adversarial training\" OR \"feature alignment\")) NOT (\"software engineering\" OR \"natural language processing\" OR \"computer vision\" OR \"medical imaging\")",
+        "query": "(\"fault diagnosis\" OR \"condition monitoring\" OR \"industrial systems\" OR \"mechanical systems\" OR \"power systems\" OR \"sensor networks\") AND ((cross-domain OR \"domain adaptation\" OR \"few-shot learning\" OR \"transfer learning\" OR \"fault data generation\") AND (\"style transfer\" OR \"domain adversarial training\" OR \"feature alignment\" OR \"deep learning\" OR \"data augmentation\")) NOT (\"software engineering\" OR \"natural language processing\" OR \"computer vision\" OR \"medical imaging\")",
         "rationale": "Planning-only reference at the moment; no runnable arXiv acquisition bridge is implemented yet."
       },
       {
         "source": "semantic_scholar",
-        "query": "(\"power systems\" OR \"industrial processes\" OR \"mechanical systems\" OR \"fault diagnosis\" OR \"condition monitoring\") AND ((\"transfer learning\" OR \"domain adaptation\" OR cross-domain OR \"few-shot learning\") AND (\"deep learning\" OR \"fault data generation\" OR \"style transfer\" OR \"domain adversarial training\" OR \"feature alignment\")) NOT (\"software engineering\" OR \"natural language processing\" OR \"computer vision\" OR \"medical imaging\")",
+        "query": "(\"fault diagnosis\" OR \"condition monitoring\" OR \"industrial systems\" OR \"mechanical systems\" OR \"power systems\" OR \"sensor networks\") AND ((cross-domain OR \"domain adaptation\" OR \"few-shot learning\" OR \"transfer learning\" OR \"fault data generation\") AND (\"style transfer\" OR \"domain adversarial training\" OR \"feature alignment\" OR \"deep learning\" OR \"data augmentation\")) NOT (\"software engineering\" OR \"natural language processing\" OR \"computer vision\" OR \"medical imaging\")",
         "rationale": "Planning-only reference at the moment; no runnable Semantic Scholar bridge is implemented yet."
       },
       {
         "source": "crossref",
-        "query": "(\"power systems\" OR \"industrial processes\" OR \"mechanical systems\" OR \"fault diagnosis\" OR \"condition monitoring\") AND ((\"transfer learning\" OR \"domain adaptation\" OR cross-domain OR \"few-shot learning\") AND (\"deep learning\" OR \"fault data generation\" OR \"style transfer\" OR \"domain adversarial training\" OR \"feature alignment\")) NOT (\"software engineering\" OR \"natural language processing\" OR \"computer vision\" OR \"medical imaging\")",
+        "query": "(\"fault diagnosis\" OR \"condition monitoring\" OR \"industrial systems\" OR \"mechanical systems\" OR \"power systems\" OR \"sensor networks\") AND ((cross-domain OR \"domain adaptation\" OR \"few-shot learning\" OR \"transfer learning\" OR \"fault data generation\") AND (\"style transfer\" OR \"domain adversarial training\" OR \"feature alignment\" OR \"deep learning\" OR \"data augmentation\")) NOT (\"software engineering\" OR \"natural language processing\" OR \"computer vision\" OR \"medical imaging\")",
         "rationale": "Planning-only reference at the moment; no runnable Crossref bridge is implemented yet."
       }
     ],
-    "year_from": 2015,
+    "year_from": 2018,
     "year_to": 2024,
     "max_items": 40
   },
@@ -67,10 +69,10 @@
     "01_scoping": "pending",
     "02_search": "completed",
     "03_papers": "completed",
-    "04_reading": "completed",
-    "05_synthesis": "completed",
-    "06_ideation": "completed",
-    "07_code": "ready",
+    "04_reading": "in_progress",
+    "05_synthesis": "ready",
+    "06_ideation": "in_progress",
+    "07_code": "pending",
     "08_writing": "pending"
   },
   "settings": {
@@ -141,6 +143,6 @@
     "writing_goal": "Form a paper-ready research package after literature review and code planning.",
     "notes": ""
   },
-  "project_dir": "C:\\Code\\Smart-Manufacturing-Competition\\Tang\\HR_research\\projects\\fault-style-transfer-research",
+  "project_dir": "D:\\Smart Manufacturing Competition\\Tang\\HR_research\\projects\\fault-style-transfer-research",
   "project_slug": "fault-style-transfer-research"
 }

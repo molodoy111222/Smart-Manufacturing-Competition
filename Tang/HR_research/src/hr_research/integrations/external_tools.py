@@ -166,22 +166,55 @@ REGISTRY_PATH = cfg.BASE_DIR / "metadata" / "paper_download_registry.json"
 BATCH_DIR = cfg.BASE_DIR / "metadata" / "batches"
 RAW_META_CSV = cfg.BASE_DIR / "metadata" / "ieee_metadata_raw.csv"
 LATEST_BATCH_JSON = cfg.BASE_DIR / "metadata" / "latest_ieee_batch.json"
+DOWNLOAD_BATCH_CSV = cfg.BASE_DIR / "metadata" / "latest_ieee_download_batch.csv"
 
 
 def _normalize_title(text: str) -> str:
     return re.sub(r"\\s+", " ", str(text or "").strip().lower())
 
 
-def _identity(record: dict) -> str:
-    doi = str(record.get("doi", "") or "").strip().lower()
-    if doi:
-        return f"doi:{{doi}}"
+def _identity_candidates(record: dict) -> list[str]:
+    candidates = []
     arnumber = str(record.get("arnumber", "") or "").strip()
     if arnumber:
-        return f"arnumber:{{arnumber}}"
-    return f"title:{{_normalize_title(record.get('title', ''))}}"
+        candidates.append(f"arnumber:{{arnumber}}")
+    doi = str(record.get("doi", "") or "").strip().lower()
+    if doi:
+        candidates.append(f"doi:{{doi}}")
+    title = _normalize_title(record.get("title", ""))
+    if title:
+        candidates.append(f"title:{{title}}")
+    return list(dict.fromkeys(candidates))
 
 
+def _identity(record: dict) -> str:
+    candidates = _identity_candidates(record)
+    return candidates[0] if candidates else "title:"
+
+
+
+
+def _matching_registry_keys(registry: dict, record: dict) -> list[str]:
+    candidates = set(_identity_candidates(record))
+    arnumber = str(record.get("arnumber", "") or "").strip()
+    doi = str(record.get("doi", "") or "").strip().lower()
+    title = _normalize_title(record.get("title", ""))
+    matches = []
+    for key, entry in registry.items():
+        if key in candidates:
+            matches.append(key)
+            continue
+        if not isinstance(entry, dict):
+            continue
+        if arnumber and str(entry.get("arnumber", "") or "").strip() == arnumber:
+            matches.append(key)
+            continue
+        if doi and str(entry.get("doi", "") or "").strip().lower() == doi:
+            matches.append(key)
+            continue
+        if title and _normalize_title(entry.get("title", "")) == title:
+            matches.append(key)
+    return list(dict.fromkeys(matches))
 
 
 def _first_nonempty(record: dict, *keys: str) -> str:
@@ -272,6 +305,63 @@ def _ensure_citation_columns(df):
     return df
 
 
+def _read_existing_metadata_df():
+    if not cfg.META_CSV.exists():
+        return module.pd.DataFrame()
+    try:
+        df = module.pd.read_csv(
+            cfg.META_CSV,
+            dtype=str,
+            keep_default_na=False,
+            encoding="utf-8-sig",
+        )
+    except Exception:
+        return module.pd.DataFrame()
+    return _ensure_citation_columns(df.fillna(""))
+
+
+def _merge_metadata_df(existing_df, incoming_df):
+    if existing_df is None or len(existing_df) == 0:
+        if incoming_df is None:
+            return module.pd.DataFrame()
+        return _ensure_citation_columns(incoming_df.copy()).reset_index(drop=True)
+    if incoming_df is None or len(incoming_df) == 0:
+        return _ensure_citation_columns(existing_df.copy()).reset_index(drop=True)
+
+    existing_df = _ensure_citation_columns(existing_df.copy()).fillna("")
+    incoming_df = _ensure_citation_columns(incoming_df.copy()).fillna("")
+    all_columns = list(dict.fromkeys(list(existing_df.columns) + list(incoming_df.columns)))
+
+    for df in (existing_df, incoming_df):
+        for column in all_columns:
+            if column not in df.columns:
+                df[column] = ""
+
+    merged_records = {{}}
+    order = []
+    for frame in (existing_df, incoming_df):
+        for record in frame[all_columns].to_dict(orient="records"):
+            normalized = {{
+                column: str(record.get(column, "") or "").strip()
+                for column in all_columns
+            }}
+            key = _identity(normalized)
+            if key not in merged_records:
+                merged_records[key] = {{column: "" for column in all_columns}}
+                order.append(key)
+            for column, value in normalized.items():
+                if value:
+                    merged_records[key][column] = value
+    return module.pd.DataFrame([merged_records[key] for key in order], columns=all_columns)
+
+
+def _save_merged_metadata(df, params):
+    existing_df = _read_existing_metadata_df()
+    merged_df = _merge_metadata_df(existing_df, df)
+    module.save_metadata(merged_df, params, cfg)
+    return merged_df
+
+
 def _load_registry() -> dict:
     if not REGISTRY_PATH.exists():
         return {{}}
@@ -295,8 +385,8 @@ def _filter_previously_downloaded(df, registry: dict):
     skipped = 0
     for _, row in df.iterrows():
         record = row.to_dict()
-        key = _identity(record)
-        if registry.get(key, {{}}).get("downloaded"):
+        keys = _matching_registry_keys(registry, record)
+        if any(registry.get(key, {{}}).get("downloaded") for key in keys):
             skipped += 1
             continue
         kept_records.append(record)
@@ -315,9 +405,18 @@ def _update_registry_from_df(df, registry: dict) -> dict:
     for _, row in df.iterrows():
         record = row.to_dict()
         key = _identity(record)
+        alias_keys = _matching_registry_keys(registry, record)
         arnumber = str(record.get("arnumber", "") or "").strip()
         matches = list(cfg.PDF_DIR.glob(f"{{arnumber}}_*.pdf")) if arnumber else []
-        entry = dict(registry.get(key, {{}}))
+        entry = {{}}
+        for alias in alias_keys:
+            candidate = registry.get(alias, {{}})
+            if isinstance(candidate, dict):
+                entry = dict(candidate)
+                break
+        for alias in alias_keys:
+            if alias != key:
+                registry.pop(alias, None)
         entry.update({{
             "identity": key,
             "source": "ieee",
@@ -452,7 +551,7 @@ try:
         print(f"[HR Bridge] skipped {{skipped_existing}} previously downloaded papers via registry")
 
     if len(df100) == 0:
-        module.save_metadata(df100, params, cfg)
+        merged_df = _save_merged_metadata(df100, params)
         print("[HR Bridge] Skipping DOI enrichment and PDF download because the filtered result set is empty.")
     else:
         if "doi" in df100.columns:
@@ -462,10 +561,11 @@ try:
         else:
             print("[HR Bridge] No DOI column was found in the result set; skipping venue enrichment.")
 
-        module.save_metadata(df100, params, cfg)
+        merged_df = _save_merged_metadata(df100, params)
 
         if cfg.DOWNLOAD_PDFS:
-            module.download_pdfs_from_csv(driver, cfg.META_CSV, cfg.PDF_DIR)
+            df100.to_csv(DOWNLOAD_BATCH_CSV, index=False, encoding="utf-8-sig")
+            module.download_pdfs_from_csv(driver, DOWNLOAD_BATCH_CSV, cfg.PDF_DIR)
             batch_payload = _update_registry_from_df(df100, registry)
             safe_stamp = re.sub(r"[^0-9T]", "-", batch_payload["created_at"])
             batch_path = BATCH_DIR / f"ieee_batch_{{safe_stamp}}.json"
