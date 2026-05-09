@@ -8,8 +8,6 @@ from typing import Callable
 
 import streamlit as st
 
-from hr_research.io_utils import ensure_dir, write_text
-
 from backend_bridge import (
     backend_label,
     bootstrap_project as backend_bootstrap_project,
@@ -23,6 +21,16 @@ from backend_bridge import (
     process_streamlit_turn,
     writing_packet_status as backend_writing_packet_status,
 )
+
+
+def ensure_dir(path: Path) -> Path:
+    path.mkdir(parents=True, exist_ok=True)
+    return path
+
+
+def write_text(path: Path, text: str) -> None:
+    ensure_dir(path.parent)
+    path.write_text(text, encoding="utf-8")
 
 
 STAGE_META = [
