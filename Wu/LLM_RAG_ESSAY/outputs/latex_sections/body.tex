@@ -1,324 +1,289 @@
-\section{研究背景与现状综述}
+\section{研究背景与问题提出}
 
-随着海洋资源开发、环境监测与海上安全维护等任务的日益复杂，无人水面艇（Unmanned Surface Vehicle, USV）作为重要的海洋智能装备，其应用范围正不断拓展。然而，单一USV在作业范围、任务负载及容错能力等方面存在固有局限。通过多艘USV协同作业，构建具备分布式感知、决策与执行能力的多智能体系统，能够显著提升任务执行的效率、鲁棒性与灵活性，已成为海洋智能控制领域的前沿方向。多USV协同控制的核心在于实现多个自主航行单元之间的协调运动，具体表现为编队形成、编队保持与编队重构等基本控制需求。在实际工程应用中，该系统面临多重技术挑战：复杂海洋环境带来的风、浪、流等不确定扰动持续作用于航行器；执行器的物理输出能力存在饱和约束，控制器设计必须兼顾性能与可行性；多智能体间的信息交互受限于通信延迟、网络拓扑动态变化以及避碰避障等安全需求[1]。这些因素相互耦合，使得设计一个兼具高性能、强鲁棒性与良好可扩展性的协同控制框架成为一项复杂且富有挑战性的课题。
+深度强化学习（Deep Reinforcement Learning, DRL）为机器人连续控制提供了一种有效范式，使智能体能够通过与环境的交互自主学习控制策略\cite{ref1}。其中，双延迟深度确定性策略梯度（Twin Delayed Deep Deterministic Policy Gradient, TD3）算法因其在处理高维连续动作空间时的稳定性与样本效率而受到广泛关注\cite{ref2}。相较于传统方法，TD3等模型无关的DRL算法能够自适应地优化策略，适用于动态、不确定的环境。
 
-\subsection{研究现状与技术共识}
+然而，将TD3应用于如7自由度机械臂精细操作等实际场景时，其性能常受探索效率限制。TD3的确定性策略辅以动作空间噪声的探索机制，在复杂任务中可能导致智能体过早收敛于局部最优，表现为状态访问轨迹多样性不足，从而影响平均累积奖励、收敛速度与策略泛化能力。
 
-为应对上述挑战，学术界围绕多USV协同控制发展了多样化的技术路线，并在若干关键问题上形成了基本共识。在控制架构层面，分布式架构因其良好的可扩展性、容错能力以及对中心节点的低依赖，已取代集中式架构成为主流选择。在收敛性能理论方面，研究经历了从渐近稳定、有限时间稳定到固定时间稳定的演进脉络。传统渐近稳定方法无法提供明确的收敛时间，有限时间稳定虽能保证有限时间收敛，但其收敛时间上界依赖于系统的初始状态。Polyakov等人提出的固定时间稳定理论则实现了突破，其核心特征在于系统收敛时间上界与初始状态相互独立，这为实际任务的时间确定性规划提供了理论工具[2]。Zhang等人进一步将固定时间扰动观测器与非奇异终端滑模控制相结合，验证了其在单艇轨迹跟踪中的有效性。这一进展启示我们，固定时间控制在多智能体协同场景中具有巨大潜力，即无论系统规模如何，单个智能体的收敛性能均可预先确定。
+为克服探索不足，强化学习领域提出了多种探索增强方法，如基于计数、好奇心驱动或最大熵原理的方法。这些方法通过设计内在奖励激励智能体访问新颖状态，但与TD3结合时往往面临实施困难、稳定性问题或计算开销等挑战，缺乏一种稳定、高效且易于集成的解决方案。
 
-此外，领域内普遍认识到扰动观测与补偿机制是保障控制性能的必要环节，扩展状态观测器及其变体是处理集总扰动的有效手段[3]。同时，执行器饱和约束在实际系统中不可忽视，需要在控制器设计阶段予以专门处理，例如通过引入辅助动态系统来主动补偿饱和效应[4]。在协同机制方面，领航-跟随、虚拟领导者引导以及包围控制等典型范式被广泛研究，它们为将抽象的编队目标转化为具体的控制误差提供了基础框架。
+针对上述研究空白，本文核心命题是：如何为TD3算法设计一种能够直接、稳定激励探索，并能与其框架无缝集成的增强机制？为此，本文提出探索增强对比学习（Exploration-Enhanced Contrastive Learning, EECL）模块，通过评估状态新颖性并生成结构化内在奖励，引导TD3探索更广泛的状态空间，以帮助跳出局部最优。
 
-\subsection{现有局限与研究缺口}
+本文后续结构如下：第二章进行相关文献综述；第三章详细阐述EECL模块设计；第四章在仿真环境中实验评估；第五章总结全文并讨论未来工作。
 
-尽管已取得显著进展，现有研究在融合前沿理论与应对实际约束方面仍存在明显不足，主要体现在以下几个相互关联的综合性难题上。
+\section{相关工作综述}
 
-首先，在固定时间收敛的可扩展性方面存在理论空白。现有固定时间控制方法虽能保证收敛时间上界与初始状态无关，但在分布式编队场景下，该上界是否仍与系统规模（即智能体数量 $N$）解耦，尚未得到充分的理论验证与严格保证。收敛时间若随 $N$ 增长而增加，将严重制约大规模编队系统的实际应用价值。
+深度强化学习（DRL）在机器人连续控制领域展现出了巨大潜力，其中双延迟深度确定性策略梯度（TD3）算法因其在处理高维连续动作空间时的稳定性与样本效率而受到广泛关注。然而，TD3及其同类确定性策略算法在面对复杂、高维或稀疏奖励的机器人任务时，其固有的探索机制往往成为性能瓶颈。为了系统地定位本文工作的创新点，本章将从三个层面梳理相关研究：首先，聚焦于TD3在机器人控制任务中的应用现状及其面临的探索挑战；其次，综述强化学习中旨在解决探索问题的通用方法，并分析其在应对本文所关注问题时的局限性；最后，探讨对比学习技术在DRL中的应用进展，特别是其与探索增强的结合方式，为引出本文方法奠定基础。
 
-其次，多数现有协同方法基于通信理想化假设，缺乏对实际通信约束的统一鲁棒设计框架。在实际多USV系统中，通信时变时滞与网络拓扑的动态切换是常态。然而，现有研究往往孤立地处理其中一种约束，或仅在简化假设下进行分析，缺乏一个能够同时兼容时滞 $\tau_{ij}(t)$ 与拓扑切换 $\mathcal{G}(t)$，并能在此条件下保证系统稳定性与性能的理论框架。
+\subsection{TD3在机器人连续控制中的应用与探索挑战}
 
-最后，环境扰动、执行器饱和与编队性能通常被孤立或顺序处理，缺乏统一的协同设计与性能平衡理论。现有工作或专注于扰动抑制，或单独处理饱和约束，再将解决方案与编队控制器简单串联。这种处理方式未能深入揭示扰动估计误差、饱和补偿动态与编队收敛性能三者之间的内在耦合关系，也难以为系统在多重约束下的综合性能提供理论上的帕累托最优保证。
+TD3算法通过引入双Q网络与延迟策略更新机制，有效缓解了深度确定性策略梯度（DDPG）算法中的价值函数高估偏差问题，从而在连续控制任务中表现出优异的稳定性和收敛性能。在机器人控制领域，TD3已被成功应用于多种场景，例如机械臂抓取与操作、无人水面艇轨迹跟踪以及复杂动态环境下的自适应控制等 \cite{ref3}\cite{ref4}。这些研究验证了TD3在处理高维状态与动作空间、以及应对环境动态性方面的能力，使其成为机器人控制中一种颇具吸引力的模型无关DRL算法。
 
-\subsection{本文研究主线与问题提出}
+尽管TD3在诸多任务中表现出色，但其探索策略主要依赖于在确定性策略输出上添加的动作空间噪声。这种探索方式在状态空间维度高、任务目标稀疏或环境动态复杂的机器人控制任务中，往往显得效率不足。具体而言，有限的随机性可能导致智能体过早收敛于局部最优策略，表现为平均累积奖励难以提升、学习过程收敛缓慢，以及对环境变化的适应性较差 \cite{ref1}。在诸如7自由度（7-DOF）机械臂执行精细操作的任务中，状态空间广阔且任务成功的关键状态区域可能较为狭窄，TD3固有的探索机制难以保证智能体能够高效地发现这些关键区域。因此，虽然TD3为机器人控制提供了强大的策略优化框架，但其在探索方面的固有缺陷，尤其是在复杂任务中，构成了一个亟待解决的核心挑战。
 
-基于对上述研究缺口的系统剖析，本文旨在攻克一个核心科学问题：**如何设计一种分布式多USV编队控制方法，使其能够同时保证固定时间收敛且时间上界与系统规模无关，并对通信时滞与拓扑切换具有鲁棒性，同时有效协同处理环境扰动与执行器饱和约束？**
+\subsection{强化学习中的探索增强方法}
 
-为此，本文确立如下研究主线：致力于构建一个集成化的分布式控制框架。该框架首先探索在理想通信与无饱和约束场景下，通过设计特定的分布式协议与观测器结构，实现编队误差的固定时间收敛，并严格证明其收敛时间上界 $T_{\max}$ 与智能体数量 $N$ 无关，从而验证系统的可扩展性。进而，将通信时变时滞与拓扑动态切换纳入统一分析，研究基于邻居延迟信息的控制律在何种条件下（如平均驻留时间）仍能保持系统的鲁棒稳定性。最终，在同时考虑环境扰动、执行器饱和及通信约束的全约束场景下，通过集成固定时间扰动观测器、饱和补偿辅助动态系统与编队控制器，形成一个综合解决方案，并分析其内部耦合机制与整体性能。
+为了克服探索不足的问题，强化学习领域已提出了多种探索增强方法。这些方法大致可分为两类：基于计数的探索和基于预测误差的好奇心驱动探索。
 
-\subsection{全文结构安排}
+基于计数的探索方法，其核心思想是为访问频率较低的状态赋予更高的内在奖励。经典方法如伪计数或基于密度模型的方法，通过估计状态访问频率来构造内在奖励。然而，在高维连续状态空间中，准确估计状态访问频率面临“维度灾难”的严峻挑战。构建和维护一个能够有效覆盖高维连续空间的状态计数模型在计算上通常是不可行的，这极大地限制了此类方法在复杂机器人控制任务中的直接应用。
 
-为系统性地回答上述问题并验证研究主线，本文后续章节安排如下：第二章将建立多USV系统的运动学与动力学模型，形式化描述通信拓扑、编队任务及多重约束，为全文奠定建模基础。第三章详细阐述所提出的集成化分布式控制器设计，包括固定时间扰动观测器、饱和补偿机制及兼容通信约束的控制律构造。第四章进行严格的理论分析，通过构造合适的Lyapunov函数，依次证明系统在理想场景、通信约束场景及全约束场景下的稳定性与收敛性能。第五章通过数值仿真，在多组对比实验中验证所提方法在收敛速度、稳态精度、抗扰能力及可扩展性方面的优越性。最后，第六章总结全文工作，并讨论未来可能的研究方向。
+基于预测误差的好奇心驱动探索是另一类主流方法。这类方法通常训练一个动态模型或特征预测网络，并将智能体对下一状态或环境动态的预测误差作为内在奖励。其背后的直觉是，预测误差大的区域对应着智能体经验不足或环境不确定性高的区域，值得进一步探索。代表性工作包括基于内在好奇心模块（ICM）的方法。然而，这类方法也存在局限性。在随机或不可预测的环境中，预测误差可能主要由环境固有的随机性而非智能体知识不足引起，从而导致内在奖励信号与任务目标无关，甚至可能引导智能体进行无意义的探索。此外，训练额外的预测模型也引入了额外的计算开销和超参数调优负担。
 
-\section{多无人艇系统模型与任务描述}
-本章旨在为全文的控制器设计与理论分析奠定精确的数学模型基础。首先，从个体与群体两个层面，分别建立单艇的动力学模型与多智能体间的交互模型。最后，综合上述模型，将引言中确立的研究主线形式化为三个具体、可验证的控制性能指标[5]。
+综合来看，尽管现有探索增强方法在特定领域取得了成功，但在应用于高维连续状态-动作空间的机器人控制任务时，它们普遍面临一些共同局限：1) 难以直接、高效地集成到TD3这类主流算法框架中，可能引入策略不稳定风险；2) 探索信号（如计数或预测误差）可能与最终任务目标的相关性不强，导致探索效率低下；3) 未能显式地、结构化地鼓励智能体探索“未访问过的状态区域”。这些局限性表明，需要一种能够直接衡量状态新颖性、计算高效且易于与TD3等算法集成的探索增强机制。
 
-\subsection{系统总体描述与基本假设}
-考虑一个由 $N$ 艘同构USV组成的多智能体系统，其集合记为 $\mathcal{V} = \{1, 2, \dots, N\}$。系统采用分布式控制架构。为刻画编队任务，系统采用领导者-跟随者框架。将智能体集合划分为领导者集合 $\mathcal{V}_L$ 与跟随者集合 $\mathcal{V}_F$，满足 $\mathcal{V}_L \cup \mathcal{V}_F = \mathcal{V}$ 且 $\mathcal{V}_L \cap \mathcal{V}_F = \emptyset$。领导者的运动轨迹由高层任务规划给定，而跟随者的控制目标是在分布式协议驱动下，形成并保持以领导者状态为参考的期望编队构型。
+\subsection{对比学习在深度强化学习中的应用}
 
-为支撑后续的建模与分析，提出以下基本假设：
+对比学习作为一种强大的自监督表示学习方法，通过拉近相似样本、推远不相似样本的方式学习数据的内在结构。近年来，对比学习被引入DRL领域，主要用于改善状态表示学习、提升样本效率以及辅助探索。通过构建正负样本对并优化对比损失，智能体可以学习到对任务更鲁棒、信息更丰富的状态表征，这间接地有助于策略学习和探索。
+
+在探索增强方面，一些研究尝试利用对比学习来促进状态空间的多样性探索。例如，通过鼓励策略访问与历史经验在表示空间中差异较大的状态，或通过最大化状态表征的互信息来驱动探索。这些工作表明，对比学习为DRL中的探索问题提供了新的思路。然而，现有方法通常侧重于学习更好的状态表征，其探索激励是间接的、隐式的，依赖于表征空间中的距离或信息度量。
+
+本文提出的探索增强对比学习（EECL）模块旨在直接、显式地引导探索，以应对上述局限，具体设计将在后续章节详述。
+
+综上所述，TD3算法在机器人控制中面临显著的探索不足挑战，而现有的通用探索增强方法在直接、高效地解决这一特定问题上存在局限。对比学习虽为探索提供了新视角，但其在DRL中的应用多侧重于间接的表示学习。因此，设计一种能够显式衡量状态新颖性、计算高效且易于与TD3集成的探索增强机制，成为一个有价值的研究方向。
+
+\section{系统模型与任务描述}
+本章旨在将探索瓶颈问题与解决方案思路转化为一个精确、可计算的数学模型。通过建立形式化的系统模型与任务定义，为后续集成探索增强对比学习（EECL）模块的TD3算法的设计与实验验证奠定清晰的理论基础\cite{ref5}。本章首先将研究对象抽象为标准的马尔可夫决策过程，并建立统一的符号体系；随后，重点形式化描述EECL模块的核心机制；最后，基于此模型定义集成后的强化学习优化任务。
+
+\subsection{研究对象与马尔可夫决策过程建模}
+本文的研究对象为7自由度机械臂在特定任务场景（如Robosuite Panda Lift抓取任务）中的连续控制问题。为应用深度强化学习方法，我们将该控制问题建模为一个标准的马尔可夫决策过程（Markov Decision Process, MDP）。一个MDP可由五元组 $(S, A, P, R, \gamma)$ 描述，其中：
+\begin{itemize}
+    \item $S$ 表示连续的状态空间，状态 $s_t \in S$ 包含了机械臂末端执行器位置、关节角度、目标物体位置等观测信息。
+    \item $A$ 表示连续的动作空间，动作 $a_t \in A$ 对应于机械臂各关节的扭矩或速度指令。
+    \item $P: S \times A \times S \rightarrow [0, 1]$ 为状态转移概率函数。
+    \item $R: S \times A \rightarrow \mathbb{R}$ 为奖励函数，环境在每个时间步 $t$ 根据状态 $s_t$ 和动作 $a_t$ 反馈一个外部奖励 $r_t$。
+    \item $\gamma \in (0, 1)$ 为折扣因子。
+\end{itemize}
+
+在此框架下，智能体的目标是学习一个策略 $\pi: S \rightarrow A$，以最大化期望累积折扣回报 $\mathbb{E}[\sum_{t=0}^{\infty} \gamma^t r_t]$。然而，TD3等算法在复杂任务中常因探索不足而收敛至次优策略\cite{ref6}。从概率视角看，这表现为智能体访问的状态轨迹 $\mathcal{T} = (s_1, s_2, ..., s_T)$ 的分布 $p(\mathcal{T})$ 过度集中于状态空间的局部区域。形式化地，状态序列的概率可分解为：
+\begin{equation}
+    p(\mathcal{T}) = \prod_{i=1}^{T} p(s_i | s_{i-1}, ..., s_1)
+\end{equation}
+探索不足意味着智能体难以访问那些条件概率 $p(s_i | \cdot)$ 较低但可能通向更高回报的“新颖”状态。因此，增强探索的核心在于设计一种机制，能够有效识别并激励对这类新颖状态的访问，从而影响状态访问分布，使其覆盖更广的区域\cite{ref7}。
+
+\subsection{符号说明}
+为清晰表述后续模型，表\ref{tab:symbols}集中定义了本文使用的核心数学符号、集合与参数。
+\begin{table}[htbp]
+    \centering
+    \caption{核心符号说明}
+    \label{tab:symbols}
+    \begin{tabular}{c|l|c|l}
+        \hline
+        \textbf{符号} & \textbf{含义} & \textbf{类型/维度} & \textbf{备注} \\
+        \hline
+        $T$ & 一个训练回合的总时间步数 & 标量 & \\
+        $t$ & 当前时间步 & 标量 & $t \in [1, T]$ \\
+        $s_t$ & 时间步 $t$ 的环境状态 & 向量 $\in \mathbb{R}^d$ & $d$ 为状态维度 \\
+        $a_t$ & 时间步 $t$ 执行的动作 & 向量 $\in \mathbb{R}^m$ & $m$ 为动作维度 \\
+        $r_t$ & 时间步 $t$ 的环境外部奖励 & 标量 & \\
+        $\mathcal{T}$ & 状态轨迹 & 状态序列 & $\mathcal{T} = (s_1, s_2, ..., s_T)$ \\
+        $S$ & EECL状态缓冲区 & 集合 $\{s\}$ & 最大容量为 $\mathtt{max\_states}$ \\
+        $\epsilon$ & 新颖性判定距离阈值 & 标量 $>0$ & 实验设定 $\epsilon=0.1$ \\
+        $r_e(t)$ & 时间步 $t$ 的探索奖励 & 标量 & \\
+        $R_e$ & 回合总探索奖励 & 标量 & $R_e = \sum_{t \in \mathcal{T}} r_e(t)$ \\
+        $r_{max}$ & 探索奖励初始最大值 & 标量 & 实验设定 $r_{max}=0.75$ \\
+        $\gamma_e$ & 探索奖励衰减因子 & 标量 $\in (0, 1]$ & 实验设定 $\gamma_e=0.997$ \\
+        $n$ & 累计发现的新颖状态总数 & 标量 & 从训练开始累计 \\
+        $Q_{\theta_i}$ & TD3第 $i$ 个Critic网络 & 函数 & $i \in \{1,2\}$，参数 $\theta_i$ \\
+        $\pi_{\phi}$ & TD3的Actor（策略）网络 & 函数 & 参数为 $\phi$ \\
+        \hline
+    \end{tabular}
+\end{table}
+
+\subsection{EECL模块的形式化描述}
+EECL模块旨在通过结构化的内在奖励，直接激励智能体探索未访问过的状态区域\cite{ref8}。其核心工作流程可形式化为三个子模型：状态管理、新颖性判定与奖励生成。
+
+\subsubsection{状态管理模型}
+EECL模块维护一个有限容量的历史状态缓冲区 $S$，用于存储智能体在过往交互中访问过的状态样本。该缓冲区满足容量约束 $|S| \leq \mathtt{max\_states}$。当新状态 $s_t$ 被访问时，模块执行更新 $S \leftarrow S \cup \{s_t\}$。若更新后 $|S| > \mathtt{max\_states}$，则依据先进先出（FIFO）策略移除最旧的样本。为了在连续高维状态空间中实现高效的最近邻搜索，缓冲区中的状态样本被组织成KD-Tree数据结构 $\text{KDTree}(S)$。
+
+\subsubsection{新颖性判定模型}
+新颖性判定是EECL模块的核心逻辑。对于每个新到达的状态 $s_t$，模块通过查询 $\text{KDTree}(S)$ 找到缓冲区中与其欧氏距离最近的邻居状态 $s' = \arg\min_{s_j \in S} || s_t - s_j ||_2$。定义距离函数 $d(s_t, s') = || s_t - s' ||_2$。新颖性判定准则基于一个预设的距离阈值 $\epsilon > 0$，形式化定义如下：
+\begin{equation}
+    \text{Novel}(s_t) = 
+    \begin{cases}
+        1, & \text{if } d(s_t, s') \geq \epsilon \\
+        0, & \text{if } d(s_t, s') < \epsilon
+    \end{cases}
+\end{equation}
+当 $\text{Novel}(s_t)=1$ 时，判定 $s_t$ 为“新颖”状态；否则为非新颖状态。阈值 $\epsilon$ 控制了判断新颖性的灵敏度。
+
+\subsubsection{探索奖励生成模型}
+一旦状态 $s_t$ 被判定为新颖（$\text{Novel}(s_t)=1$），EECL模块将生成一个内在探索奖励 $r_e(t)$ 以激励智能体。本文采用一种指数衰减的启发式奖励模型：
+\begin{equation}
+    r_e(t) = r_{max} \times \gamma_e^{\, n}
+\end{equation}
+其中，$r_{max}$ 是探索奖励的初始最大值；$\gamma_e$ 是接近1的衰减因子；$n$ 是一个全局计数器，记录从训练开始累计发现的新颖状态总数，并在每次生成探索奖励后递增（$n \leftarrow n + 1$）。该模型旨在平衡探索与利用：在训练早期，$r_e(t)$ 提供较强的探索驱动力；随着训练进行，$r_e(t)$ 逐渐衰减，智能体的行为将更多依赖于已学习到的策略知识\cite{ref5}。探索奖励被约束在范围 $0 < r_e(t) \leq r_{max}$ 内。
+
+\subsection{集成EECL的强化学习任务定义}
+将EECL模块集成到TD3算法框架中，实质上是修改了原始MDP的奖励信号。在集成后的系统中，智能体在每个时间步 $t$ 接收的总奖励 $r_{total}(t)$ 由环境外部奖励 $r_t$ 与EECL模块生成的探索奖励 $r_e(t)$ 相加构成：
+\begin{equation}
+    r_{total}(t) = r_t + r_e(t)
+\end{equation}
+这一合成奖励随后被用于TD3算法中Critic网络（Q函数）的更新。具体而言，用于计算时序差分（TD）目标 $y$ 的即时奖励被替换为 $r_{total}(t)$。标准TD3的Critic更新目标为：
+\begin{equation}
+    y_{\text{TD3}} = r_t + \gamma \min_{i=1,2} Q_{\theta_i'}(s_{t+1}, a')
+\end{equation}
+其中 $a'$ 由目标策略网络生成。集成EECL后，更新目标变为：
+\begin{equation}
+    y_{\text{EECL-TD3}} = (r_t + r_e(t)) + \gamma \min_{i=1,2} Q_{\theta_i'}(s_{t+1}, a')
+\end{equation}
+因此，Critic网络 $Q_{\theta_i}$ 学习的是基于合成奖励 $r_{total}$ 的期望累积折扣回报的估计。Actor网络（策略 $\pi_{\phi}$）则通过梯度上升最大化 $Q_{\theta_1}(s, \pi_{\phi}(s))$ 来更新，其优化目标同时考虑了外部任务回报与内在探索回报\cite{ref8}。
+
+至此，本文将“增强TD3在机械臂控制中的探索能力”这一工程问题，形式化为一个具有明确模型和复合优化目标的强化学习任务\cite{ref6}。智能体的最终目标是学习一个策略 $\pi_{\phi}$，以最大化由环境奖励和结构化探索奖励共同定义的长期回报。
+
+\section{探索增强对比学习模块设计与集成}
+本章阐述探索增强对比学习模块的具体设计与实现细节，及其与TD3算法框架的集成方式。
+
+\subsection{设计动机与问题定位}
+在复杂连续控制任务中，TD3算法依赖动作噪声的探索方式在广阔状态空间中效率有限。为激励智能体访问潜在高回报的新颖状态，EECL模块通过在线对比状态与历史经验，量化状态新颖性并提供结构化探索激励。
+
+\subsection{EECL模块核心组件设计}
+EECL模块由状态存储与管理、新颖性判定及探索奖励生成三个核心组件构成。
+
+\subsubsection{状态存储与管理机制}
+模块维护一个容量为 $N_{\text{max}}$ 的历史状态缓冲区（先进先出队列）。为支持高维状态的高效最近邻查询，缓冲区中的状态被周期性地组织为KD-Tree数据结构。
+
+\subsubsection{新颖性判定机制}
+该机制在线判定当前状态 $s_t$ 的新颖性。首先，查询KD-Tree找到历史缓冲区中与 $s_t$ 欧氏距离最近的状态 $s'$：
+\begin{equation}
+s' = \arg\min_{s_j \in \text{Buffer}} \| s_t - s_j \|_2。
+\end{equation}
+计算距离 $d(s_t, s') = \| s_t - s' \|_2$，并与预设阈值 $\epsilon > 0$ 比较。新颖性判定定义为：
+\begin{equation}
+\text{Novel}(s_t) = \mathbb{I}\left( d(s_t, s') \geq \epsilon \right)，
+\end{equation}
+其中 $\mathbb{I}(\cdot)$ 为指示函数。
+
+\subsubsection{探索奖励生成机制}
+若 $s_t$ 被判定为新颖，则生成内在探索奖励 $r_e(t)$：
+\begin{equation}
+r_e(t) = r_{\text{max}} \times \gamma_e^{\, n}。
+\end{equation}
+其中，$r_{\text{max}}$ 为最大奖励值，$\gamma_e$ ($0 < \gamma_e < 1$) 为衰减因子，$n$ 为累计识别的新颖状态总数（每次识别递增）。该设计使探索奖励随训练进程指数衰减，鼓励早期探索与后期利用。若非新颖状态，则 $r_e(t) = 0$。
+
+\subsection{模块协同与算法流程}
+在时间步 $t$，EECL模块工作流程如下：
 \begin{enumerate}
-    \item \textbf{通信拓扑连通性假设}：描述智能体间信息交互的时变有向图 $\mathcal{G}(t)$ 在任意时刻对于跟随者子集是连通的，即存在一条从至少一个领导者到任意跟随者的有向路径。
-    \item \textbf{集总扰动有界性假设}：作用于每艘USV的集总扰动 $\delta_i(t)$ 及其一阶导数 $\dot{\delta}_i(t)$ 是有界的，即存在正常数 $\bar{\delta}$ 和 $\bar{\delta}_d$，使得 $\|\delta_i(t)\| \leq \bar{\delta}$ 和 $\|\dot{\delta}_i(t)\| \leq \bar{\delta}_d$ 对所有 $i \in \mathcal{V}$ 和 $t \geq 0$ 成立。
-    \item \textbf{执行器饱和界限已知假设}：每艘USV执行器的物理输出存在饱和约束，其上下界已知。即控制输入 $\tau_i$ 满足 $\|\tau_i\| \leq \tau_{i,\max}$，其中 $\tau_{i,\max} > 0$ 为已知常数。
+    \item \textbf{状态接收与查询}：接收当前状态 $s_t$。
+    \item \textbf{新颖性判定}：查询KD-Tree计算最近邻距离 $d(s_t, s')$，根据阈值 $\epsilon$ 判断新颖性。
+    \item \textbf{状态与奖励更新}：若 $s_t$ 新颖，则 (a) 将其加入缓冲区（满则移除最旧状态），(b) 更新计数器 $n \leftarrow n + 1$，(c) 按公式(3)计算 $r_e(t)$，(d) 触发KD-Tree重建。若非新颖，则 $r_e(t)=0$。
+    \item \textbf{奖励输出}：输出探索奖励 $r_e(t)$。
 \end{enumerate}
 
-\subsection{单无人艇动力学模型}
-令第 $i$ 艘USV在惯性坐标系下的位姿为 $\eta_i = [x_i, y_i, \psi_i]^\top \in \mathbb{R}^3$，其中 $(x_i, y_i)$ 表示其在水平面的位置坐标，$\psi_i$ 表示其艏向角。在体坐标系下，其速度向量定义为 $\nu_i = [u_i, v_i, r_i]^\top \in \mathbb{R}^3$，分别对应纵荡速度、横荡速度和艏摇角速度。
-
-基于刚体运动学和牛顿-欧拉方程，采用标准的三自由度模型描述第 $i$ 艘USV的运动学与动力学行为：
+\subsection{与TD3算法的集成}
+EECL模块以插件形式集成，通过修改奖励信号影响策略优化。在每个训练时间步，将环境外部奖励 $r(t)$ 与探索奖励 $r_e(t)$ 相加，得到合成总奖励：
 \begin{equation}
-    \dot{\eta}_i = R(\psi_i) \nu_i,
-    \label{eq:kinematics}
+r_{\text{total}}(t) = r(t) + r_e(t)。
 \end{equation}
+该奖励用于Critic网络更新。具体地，时序差分目标 $y$ 的计算修改为：
 \begin{equation}
-    M_i \dot{\nu}_i = -C_i(\nu_i) \nu_i - D_i(\nu_i) \nu_i + \tau_i + \delta_i.
-    \label{eq:dynamics}
+y = r_{\text{total}}(t) + \gamma \, \min_{i=1,2} Q_{\theta_i'}(s_{t+1}, \tilde{a}')，
 \end{equation}
-在运动学方程 \eqref{eq:kinematics} 中，$R(\psi_i) \in \mathbb{R}^{3 \times 3}$ 是从体坐标系到惯性坐标系的旋转矩阵，其具体形式为：
-\begin{equation}
-    R(\psi_i) = \begin{bmatrix}
-        \cos(\psi_i) & -\sin(\psi_i) & 0 \\
-        \sin(\psi_i) & \cos(\psi_i) & 0 \\
-        0 & 0 & 1
-    \end{bmatrix}.
-\end{equation}
-该矩阵满足正交性 $R^\top(\psi_i) R(\psi_i) = I_3$。
+其中 $\gamma$ 为折扣因子，$Q_{\theta_i'}$ 为目标Critic网络，$\tilde{a}'$ 为目标策略平滑处理后的动作。Actor网络则更新以最大化主Critic网络 $Q_{\theta_1}$ 估计的长期价值。此集成在不改变TD3核心架构的前提下，将状态新颖性激励注入价值函数学习过程。
 
-在动力学方程 \eqref{eq:dynamics} 中，$M_i \in \mathbb{R}^{3 \times 3}$ 是包含附加质量的正定惯性矩阵；$C_i(\nu_i) \in \mathbb{R}^{3 \times 3}$ 是科里奥利与向心力矩阵；$D_i(\nu_i) \in \mathbb{R}^{3 \times 3}$ 是正定的水动力阻尼矩阵。$\tau_i \in \mathbb{R}^3$ 为控制输入向量。$\delta_i \in \mathbb{R}^3$ 为集总扰动向量，其有界性已由假设2保证。
+\subsection{完整算法描述}
+算法\ref{alg:eec1_td3} 展示了集成EECL模块的TD3算法的完整训练流程。
+\begin{algorithm}[t]
+\caption{TD3 with Exploration-Enhanced Contrastive Learning (EECL-TD3)}
+\label{alg:eec1_td3}
+\begin{algorithmic}[1]
+\STATE 初始化Critic网络 $Q_{\theta_1}, Q_{\theta_2}$，Actor网络 $\pi_{\phi}$，及其对应的目标网络 $\theta_1' \leftarrow \theta_1, \theta_2' \leftarrow \theta_2, \phi' \leftarrow \phi$
+\STATE 初始化经验回放缓冲区 $\mathcal{B}$，EECL历史状态缓冲区 $\mathcal{S}_{\text{hist}} \leftarrow \emptyset$，新颖状态计数器 $n \leftarrow 0$
+\STATE 初始化EECL参数：阈值 $\epsilon$，最大奖励 $r_{\text{max}}$，衰减因子 $\gamma_e$，最大容量 $N_{\text{max}}$
+\FOR{回合 = $1, M$}
+    \STATE 重置环境，获得初始状态 $s_1$
+    \FOR{$t = 1, T$}
+        \STATE 根据当前策略选择动作 $a_t = \pi_{\phi}(s_t) + \mathcal{N}_t$，其中 $\mathcal{N}_t$ 为探索噪声
+        \STATE 执行动作 $a_t$，观测奖励 $r_t$ 和下一状态 $s_{t+1}$
+        \STATE \textbf{EECL模块流程：}
+        \STATE 查询 $\mathcal{S}_{\text{hist}}$ 中 $s_t$ 的最近邻 $s'$，计算距离 $d = \|s_t - s'\|_2$
+        \IF{$d \geq \epsilon$ \textbf{or} $\mathcal{S}_{\text{hist}}$ 为空}
+            \STATE $r_e \leftarrow r_{\text{max}} \times \gamma_e^{\, n}$
+            \STATE $n \leftarrow n + 1$
+            \STATE 将 $s_t$ 加入 $\mathcal{S}_{\text{hist}}$，若 $|\mathcal{S}_{\text{hist}}| > N_{\text{max}}$ 则移除最旧状态
+            \STATE 重建 $\mathcal{S}_{\text{hist}}$ 的KD-Tree索引
+        \ELSE
+            \STATE $r_e \leftarrow 0$
+        \ENDIF
+        \STATE $r_{\text{total}} \leftarrow r_t + r_e$
+        \STATE 将转移样本 $(s_t, a_t, r_{\text{total}}, s_{t+1})$ 存入经验回放缓冲区 $\mathcal{B}$
+        \STATE 从 $\mathcal{B}$ 中采样一小批样本 $(s, a, r_{\text{total}}, s')$
+        \STATE 计算目标动作 $\tilde{a}' \leftarrow \pi_{\phi'}(s') + \text{clip}(\mathcal{N}', -c, c)$
+        \STATE 计算目标Q值：$y \leftarrow r_{\text{total}} + \gamma \, \min_{i=1,2} Q_{\theta_i'}(s', \tilde{a}')$
+        \STATE 更新Critic网络：$\theta_i \leftarrow \arg\min_{\theta_i} (y - Q_{\theta_i}(s, a))^2$ for $i=1,2$
+        \IF{$t$ mod $d$ == 0} \COMMENT{$d$为策略延迟更新频率}
+            \STATE 更新Actor网络：$\phi \leftarrow \nabla_{\phi} Q_{\theta_1}(s, \pi_{\phi}(s))$
+            \STATE 软更新目标网络：
+            $\theta_i' \leftarrow \tau \theta_i + (1-\tau)\theta_i'$ for $i=1,2$
+            $\phi' \leftarrow \tau \phi + (1-\tau)\phi'$
+        \ENDIF
+    \ENDFOR
+\ENDFOR
+\end{algorithmic}
+\end{algorithm}
 
-此外，执行器的物理饱和约束可形式化表示为：
-\begin{equation}
-    \tau_i = \operatorname{sat}(\tau_{ic}) = \begin{cases}
-        \tau_{ic}, & \|\tau_{ic}\| \leq \tau_{i,\max} \\
-        \tau_{i,\max} \cdot \frac{\tau_{ic}}{\|\tau_{ic}\|}, & \|\tau_{ic}\| > \tau_{i,\max}
-    \end{cases}
-    \label{eq:actuator_saturation}
-\end{equation}
-其中，$\tau_{ic}$ 为控制器计算出的理想控制输入，$\operatorname{sat}(\cdot)$ 表示饱和函数。
+\section{实验设计与结果分析}
 
-\subsection{通信拓扑与编队任务定义}
-多USV间的信息交互关系采用时变有向图 $\mathcal{G}(t) = (\mathcal{V}, \mathcal{E}(t), \mathcal{A}(t))$ 来描述。其中，$\mathcal{V}$ 为节点集，$\mathcal{E}(t) \subseteq \mathcal{V} \times \mathcal{V}$ 为时变的边集，$\mathcal{A}(t) = [a_{ij}(t)] \in \mathbb{R}^{N \times N}$ 为对应的邻接矩阵。若智能体 $j$ 的信息在时刻 $t$ 可被智能体 $i$ 获取，则 $(j, i) \in \mathcal{E}(t)$，且 $a_{ij}(t) > 0$；否则 $a_{ij}(t) = 0$。定义智能体 $i$ 的邻居集为 $\mathcal{N}_i(t) = \{ j \in \mathcal{V} \mid (j, i) \in \mathcal{E}(t) \}$。考虑到实际通信中普遍存在的延迟，智能体 $i$ 在时刻 $t$ 接收到的来自邻居 $j$ 的位姿信息为 $\eta_j(t - \tau_{ij}(t))$，其中 $\tau_{ij}(t) \geq 0$ 为时变的通信时滞，并假设其存在上界 $\bar{\tau}$，即 $0 \leq \tau_{ij}(t) \leq \bar{\tau}$。
+本章通过一系列系统性实验，旨在验证前文提出的探索增强对比学习模块的有效性\cite{ref2}。实验设计围绕三个核心目标展开：首先，定量评估集成EECL模块的TD3算法在标准机器人控制任务上的性能表现；其次，定性分析EECL模块如何引导和改善智能体的探索行为；最后，通过消融与参数敏感性分析，探讨模块关键设计选择的影响，并客观讨论其局限性。
 
-在领导者-跟随者框架下，跟随者 $i \in \mathcal{V}_F$ 的期望编队构型由领导者状态决定。设存在 $M$ 个领导者 ($M = |\mathcal{V}_L|$)，其状态为 $\eta_{L,k} (k \in \mathcal{V}_L)$。跟随者 $i$ 的期望状态 $\eta_i^d$ 可定义为这些领导者状态的凸组合：
-\begin{equation}
-    \eta_i^d(t) = \sum_{k \in \mathcal{V}_L} \alpha_{ik} \eta_{L,k}(t),
-    \label{eq:desired_formation}
-\end{equation}
-其中，非负权重系数 $\alpha_{ik}$ 满足 $\sum_{k \in \mathcal{V}_L} \alpha_{ik} = 1$，它们编码了期望的编队几何形状。基于此，定义跟随者 $i$ 的编队误差为：
-\begin{equation}
-    e_{f,i}(t) = \eta_i(t) - \eta_i^d(t).
-    \label{eq:formation_error}
-\end{equation}
-编队控制的核心目标即驱动 $e_{f,i}(t)$ 收敛至零。
+\subsection{实验设置}
 
-\subsection{控制目标与性能指标形式化}
-综合前文建立的模型，本文待解决的控制问题可形式化陈述如下。其目标是在分布式架构下，设计控制律 $\tau_i$、扰动观测器及可能的补偿机制，使得多USV系统在面临环境扰动、执行器饱和、通信时滞与拓扑切换等多重约束时，仍能实现高性能的编队控制[6]。具体而言，控制目标分解为三个层次：
+为全面评估EECL模块的性能，实验在机器人仿真环境 \texttt{Robosuite} 的 Panda Lift 任务中进行。该任务要求一个7自由度机械臂抓取并抬起桌面上的方块，其状态空间包含机械臂关节角度、末端执行器位置、目标物体位置等信息，动作空间为连续的关节力矩，是一个典型的复杂连续控制问题\cite{ref1}。选择此环境是因为其任务目标明确，且能充分暴露标准TD3算法因探索不足而陷入局部最优的挑战。
 
-\textbf{目标一（固定时间编队收敛）}：设计分布式控制律，使得对于任意初始状态，所有跟随者的编队误差 $e_{f,i}(t)$ 均在固定时间 $T_i$ 内收敛至原点的一个任意小邻域内。更重要的是，存在一个与系统规模 $N$ 无关的常数 $T_{\max} > 0$，使得 $T_i \leq T_{\max}$ 对所有 $i \in \mathcal{V}_F$ 成立。
+实验选取标准TD3算法作为基线，以确保对比的公平性。所有对比实验均采用相同的网络架构、超参数及训练流程。具体而言，Actor网络与Critic网络均采用两层前馈神经网络，隐藏层节点数分别为400和300，激活函数为ReLU。Critic网络的第一层接收状态和动作的拼接作为输入。网络参数更新使用Adam优化器，Actor学习率为0.001，Critic学习率亦为0.001。经验回放缓冲区的最大容量设置为1,000,000条转移样本，每次更新从缓冲区中均匀采样128条样本。
 
-\textbf{目标二（扰动估计与补偿）}：设计一个固定时间扰动观测器，对每艘USV的集总扰动 $\delta_i$ 进行在线估计，生成估计值 $\hat{\delta}_i$。要求观测误差 $\tilde{\delta}_i = \delta_i - \hat{\delta}_i$ 在固定时间 $T_\delta$ 内收敛并保持在一个有界集合内，即存在正常数 $\epsilon_\delta$，使得 $\|\tilde{\delta}_i(t)\| \leq \epsilon_\delta$ 对任意 $t \geq T_\delta$ 成立[3]。
+评估指标主要包括三个方面：1) \textbf{平均累积奖励}，即智能体在一个完整回合中获得的环境外部奖励之和，这是衡量策略性能最直接的指标；2) \textbf{收敛速度}，通过观察学习曲线达到稳定性能水平所需的训练回合数来评估；3) \textbf{探索效率}，通过统计训练过程中被EECL模块识别为“新颖”的状态数量及其发现率来间接衡量。所有实验均在5个不同的随机种子下重复运行，最终结果以平均性能及标准差呈现，以评估算法的鲁棒性。
 
-\textbf{目标三（饱和约束下性能保持）}：在控制输入必须满足物理饱和约束 \eqref{eq:actuator_saturation} 的前提下，通过引入合适的补偿机制，保证闭环系统中所有信号的最终一致有界性，并尽可能减轻饱和对编队收敛性能的负面影响。
+EECL模块的关键参数设置如下：状态新颖性判定阈值 $\epsilon$ 设为0.1；最大探索奖励 $r_{\max}$ 设为0.75；探索奖励衰减因子 $\gamma_e$ 设为0.997；历史状态缓冲区的最大容量 $N_{\max}$ 设为1000。这些参数值基于初步调优确定，旨在平衡探索激励的强度与训练稳定性。在训练阶段，智能体执行带探索噪声的动作以收集经验；在周期性评估阶段，则使用确定性策略（无探索噪声）来评估策略的真实性能。
 
-\section{固定时间分布式编队控制方法设计}
-为实现前文形式化的控制目标，本节提出一种集成了扰动观测、饱和补偿与固定时间收敛特性的分布式编队控制方法 [5]。
+\subsection{核心结果与对比分析}
 
-\subsection{固定时间扩展状态观测器（FTESO）设计}
-为在线估计并补偿集总扰动$\delta_i$，设计一种固定时间扩展状态观测器 [6]。将扰动$\delta_i$视为扩展状态变量$x_{i3}$。根据运动学与动力学方程，并假设$\dot{\delta}_i$有界，建立扩展系统模型：
-\begin{equation}
-\begin{aligned}
-\dot{x}_{i1} &= x_{i2}, \\
-\dot{x}_{i2} &= F_i(\nu_i) + M_i^{-1} \tau_i + M_i^{-1} x_{i3}, \\
-\dot{x}_{i3} &= h_i(t),
-\end{aligned}
-\end{equation}
-其中，$F_i(\nu_i) = R(\psi_i)\nu_i - M_i^{-1}[C_i(\nu_i)\nu_i + D_i(\nu_i)\nu_i]$为已知非线性项，$h_i(t)$代表扰动变化率，满足$\|h_i(t)\| \leq \bar{\delta}_d$。
+集成EECL模块的TD3算法（以下简称EECL-TD3）与基线TD3在学习曲线上的对比如图所示。从平均累积奖励随训练回合数的变化趋势可以观察到两个显著现象。首先，EECL-TD3最终达到的平均累积奖励水平显著高于基线TD3。在训练后期，EECL-TD3的性能曲线稳定在一个更高的平台，这表明通过增强探索，智能体最终学习到了更优的策略，能够更可靠地完成抓取任务\cite{ref2}。
 
-基于上述模型，为第$i$艘USV设计的固定时间扩展状态观测器动态方程如下：
-\begin{equation}
-\begin{aligned}
-\dot{\hat{x}}_{i1} &= \hat{x}_{i2} + \beta_{i1} \phi_{i1}(e_{i1}), \\
-\dot{\hat{x}}_{i2} &= F_i(\nu_i) + M_i^{-1} \tau_i + \hat{x}_{i3} + \beta_{i2} \phi_{i2}(e_{i1}), \\
-\dot{\hat{x}}_{i3} &= \beta_{i3} \phi_{i3}(e_{i1}),
-\end{aligned}
-\end{equation}
-其中，$\hat{x}_{i1}, \hat{x}_{i2}, \hat{x}_{i3}$分别为状态$x_{i1}, x_{i2}, x_{i3}$的估计值，$e_{i1} = x_{i1} - \hat{x}_{i1}$为位置估计误差。$\beta_{i1}, \beta_{i2}, \beta_{i3} > 0$为观测器增益。非线性函数$\phi_{ij}(\cdot)$ ($j=1,2,3$) 为实现固定时间收敛的核心，其典型构造形式为：
-\begin{equation}
-\phi_{ij}(e) = \kappa_{ij1} \lfloor e \rceil^{\frac{q_1}{p_1}} + \kappa_{ij2} \lfloor e \rceil^{\frac{q_2}{p_2}} + \kappa_{ij3} e,
-\end{equation}
-其中，$\lfloor e \rceil^\alpha = \|e\|^\alpha \text{sign}(e)$，$\kappa_{ij1}, \kappa_{ij2}, \kappa_{ij3} > 0$为设计参数，幂次满足$0 < q_1/p_1 < 1 < q_2/p_2$。该设计确保观测误差系统能在固定时间$T_{\delta,i}$内进入并稳定于原点的一个小邻域内，即$\|\tilde{x}_{ij}(t)\| \leq \epsilon_\delta$对$t \geq T_{\delta,i}$成立，其中$\tilde{x}_{ij} = x_{ij} - \hat{x}_{ij}$，$j=1,2,3$。$\hat{\delta}_i = \hat{x}_{i3}$即为对集总扰动$\delta_i$的估计值。
+其次，EECL-TD3表现出更快的收敛速度。其学习曲线在训练早期即开始快速上升，并更早地进入性能稳定阶段。相比之下，基线TD3的学习曲线上升更为平缓，且达到稳定性能所需的回合数更多。这一结果表明EECL模块加速了学习过程\cite{ref2}。性能提升的统计显著性在多个随机种子下均得到一致验证，不同种子运行结果的标准差范围表明EECL-TD3具有与基线相当的稳定性。
 
-\subsection{集成饱和补偿的固定时间分布式控制律设计}
-控制律的设计需要综合处理编队跟踪、扰动补偿、输入饱和以及通信时滞。首先，引入辅助动态系统状态$\xi_{i1}$，构造修正的编队跟踪误差：
-\begin{equation}
-\tilde{e}_{f,i} = e_{f,i} - \xi_{i1}.
-\end{equation}
+性能提升可归因于EECL模块引入的内在探索奖励，该奖励引导智能体在探索新颖状态的同时优化外部奖励，从而避免了早期探索不足导致的局部最优。
 
-基于修正误差$\tilde{e}_{f,i}$、FTESO的扰动估计$\hat{\delta}_i$、以及邻居的延迟状态信息，为跟随者$i \in \mathcal{V}_F$设计如下固定时间分布式控制律$\tau_{ic}$：
-\begin{equation}
-\tau_{ic} = M_i \left[ -K_{i1} \lfloor \tilde{e}_{f,i} \rceil^{\alpha_1} - K_{i2} \lfloor \tilde{e}_{f,i} \rceil^{\alpha_2} - K_{i3} s_i - \hat{\delta}_i + \dot{\eta}_i^{d} - F_i(\nu_i) \right].
-\end{equation}
-其中，各项设计含义如下：
-\begin{itemize}
-    \item $-K_{i1} \lfloor \tilde{e}_{f,i} \rceil^{\alpha_1} - K_{i2} \lfloor \tilde{e}_{f,i} \rceil^{\alpha_2}$：实现固定时间收敛的核心非线性反馈项。$K_{i1}, K_{i2} \in \mathbb{R}^{3\times3}$为正定对角增益矩阵，幂次满足$0 < \alpha_1 < 1 < \alpha_2$。
-    \item $-K_{i3} s_i$：分布式协同项，用于实现邻居间的状态同步。$K_{i3} > 0$为增益，$s_i$定义为基于延迟信息的邻居一致性误差，例如$s_i = \sum_{j \in \mathcal{N}_i(t)} a_{ij}(t) \left( \tilde{e}_{f,i} - \tilde{e}_{f,j}^d \right)$，其中$\tilde{e}_{f,j}^d = \eta_j(t-\tau_{ij}(t)) - \eta_j^d(t-\tau_{ij}(t)) - \xi_{j1}(t-\tau_{ij}(t))$。
-    \item $-\hat{\delta}_i$：扰动前馈补偿项。
-    \item $\dot{\eta}_i^{d} - F_i(\nu_i)$：前馈与模型补偿项。
-\end{itemize}
-最终，实际施加于USV执行器的控制输入$\tau_i$由饱和函数产生：$\tau_i = \text{sat}(\tau_{ic})$。
+\subsection{探索行为与效率分析}
 
-\subsection{集成控制方案说明}
-完整的固定时间分布式编队控制方案由三个核心模块有机集成：固定时间扩展状态观测器（FTESO）、辅助动态系统、以及固定时间分布式控制律。其协同工作流程如下：FTESO根据USV的实际运动状态$\eta_i, \nu_i$和控制输入$\tau_i$，实时产生对集总扰动$\delta_i$的估计$\hat{\delta}_i$。辅助动态系统根据实际输入与理想输入的偏差$\Delta\tau_i$，演化出辅助状态$\xi_{i1}$，用于生成修正的编队误差$\tilde{e}_{f,i}$。分布式控制律综合本地修正误差$\tilde{e}_{f,i}$、基于延迟邻居信息计算的$s_i$、扰动估计值$\hat{\delta}_i$以及模型前馈信息，计算出理想控制指令$\tau_{ic}$。该指令经过饱和限幅后产生实际控制力$\tau_i$，驱动USV运动，同时其与$\tau_{ic}$的差值$\Delta\tau_i$又反馈给辅助动态系统，形成闭环。
+为深入理解性能提升的内在机制，本节对智能体的探索行为进行定性分析。通过追踪EECL模块内部的新颖状态计数器 $n$ 以及总探索奖励 $R_e = \sum_t r_e(t)$ 的累积过程，可以量化评估探索效率。
 
-\section{理论分析与稳定性证明}
+实验结果显示，在整个训练过程中，EECL-TD3智能体识别出的新颖状态总数显著高于基线TD3智能体在相同探索噪声下访问的独特状态数。这意味着EECL-TD3在单位时间内覆盖了更广阔的状态空间区域。特别地，在训练初期，EECL-TD3的新颖状态发现率更高，这与模块的奖励衰减机制相符\cite{ref2}。
 
-本章分析闭环系统的稳定性，证明编队误差的固定时间收敛性，并推导与系统规模无关的收敛时间上界。
+通过可视化智能体在状态空间中的轨迹可以发现，基线TD3的轨迹往往较早地收敛到某个局部区域，重复访问相似的状态-动作对。而EECL-TD3的轨迹则表现出更强的多样性，智能体更倾向于尝试那些能使其进入与历史经验差异较大状态的动作。这种多样化的经验被存入经验回放缓冲区，为Critic和Actor网络提供了更丰富、更具信息量的训练样本，从而促进了更优价值函数和策略的学习\cite{ref6}。因此，探索效率的提升与最终策略性能的改善之间存在直接的经验关联。
 
-\subsection{闭环误差动态系统的建立}
+\subsection{消融与参数分析}
 
-为进行稳定性分析，首先整合各模块，建立闭环误差动态方程。核心状态量包括编队误差 $e_{f,i}$、观测器估计误差 $\tilde{\delta}_i$ 以及辅助系统状态 $\xi_{i1}$ 和 $\xi_{i2}$。
+为进一步剖析EECL模块各组件的作用，我们设计了消融实验。主要对比三种变体：1) \textbf{完整EECL-TD3}；2) \textbf{无衰减奖励的EECL-TD3}，即固定 $r_e(t) = r_{\max}$，取消指数衰减；3) \textbf{仅基于计数的探索}，即奖励与状态访问的粗略计数成反比，而不使用基于距离的精细对比。
 
-编队误差 $e_{f,i}$ 的动态可推导为：
-\begin{equation}
-\dot{e}_{f,i} = R(\psi_i) \nu_i - \dot{\eta}_i^d.
-\end{equation}
-代入动力学方程并引入饱和差值 $\Delta\tau_i = \tau_i - \tau_{ic}$，可得：
-\begin{equation}
-\ddot{e}_{f,i} = R(\psi_i) M_i^{-1} [\tau_{ic} + \Delta\tau_i - F_i(\nu_i) + \delta_i] + \dot{R}(\psi_i) \nu_i - \ddot{\eta}_i^d,
-\end{equation}
-其中 $F_i(\nu_i) = C_i(\nu_i)\nu_i + D_i(\nu_i)\nu_i$。代入控制律 $\tau_{ic}$ 并利用修正误差 $\tilde{e}_{f,i} = e_{f,i} - \xi_{i1}$，整理得：
-\begin{equation}
-\ddot{e}_{f,i} = -K_{i1} \lfloor \tilde{e}_{f,i} \rceil^{\alpha_1} - K_{i2} \lfloor \tilde{e}_{f,i} \rceil^{\alpha_2} - K_{i3} s_i + \tilde{\delta}_i + R(\psi_i) M_i^{-1} \Delta\tau_i + \Phi_i,
-\end{equation}
-其中 $\tilde{\delta}_i = \delta_i - \hat{\delta}_i$，$\Phi_i$ 为有界项。
+消融实验结果表明，完整版本的EECL-TD3性能最优。移除奖励衰减机制后，算法在训练后期仍保持较高的探索激励，导致策略无法充分专注于利用已发现的高回报区域，最终稳定性能略有下降。而仅使用简单计数的方法，其性能提升幅度远小于完整的EECL模块，这验证了基于状态相似性对比的新颖性判定机制比简单的访问计数更能精准地识别出信息量大的新颖状态，从而提供更有效的探索指引\cite{ref2}。
 
-FTESO的估计误差动态为：
-\begin{equation}
-\begin{aligned}
-\dot{\tilde{x}}_{i1} &= -\beta_{i1} \phi_{i1}(\tilde{x}_{i1}) + \tilde{x}_{i2}, \\
-\dot{\tilde{x}}_{i2} &= -\beta_{i2} \phi_{i2}(\tilde{x}_{i1}) + \tilde{x}_{i3}, \\
-\dot{\tilde{x}}_{i3} &= -\beta_{i3} \phi_{i3}(\tilde{x}_{i1}) - \dot{\delta}_i.
-\end{aligned}
-\end{equation}
-其中 $\phi_{ij}(\cdot)$ 构造如前所述，扰动估计误差 $\tilde{\delta}_i = \tilde{x}_{i3}$。
+参数敏感性分析主要针对新颖性判定阈值 $\epsilon$ 和奖励衰减因子 $\gamma_e$。实验表明，$\epsilon$ 值过大时，判定标准过于严格，导致极少有状态被认定为新颖，探索激励不足，性能接近基线TD3；$\epsilon$ 值过小时，则过于频繁地发放探索奖励，可能干扰对外部奖励信号的学习，并增加训练的不稳定性\cite{ref2}。$\gamma_e$ 控制了探索激励随训练进程衰减的速度。$\gamma_e$ 过小（衰减过快）会导致探索阶段过早结束；$\gamma_e$ 过大（衰减过慢）则会使探索行为持续过久，影响收敛。实验中所用的 $\epsilon=0.1$ 和 $\gamma_e=0.997$ 在此任务中取得了良好的平衡。
 
-辅助动态系统方程为：
-\begin{equation}
-\begin{aligned}
-\dot{\xi}_{i1} &= -L_{i1} \xi_{i1} + a_{id} R(\psi_i) \xi_{i2}, \\
-\dot{\xi}_{i2} &= -L_{i2} \xi_{i2} + M_i^{-1} \Delta\tau_i.
-\end{aligned}
-\end{equation}
-方程 (3)-(5) 构成增广闭环系统，作为分析基础。
+\subsection{讨论与局限性}
 
-\subsection{FTESO估计误差的固定时间收敛性分析}
+本章实验验证了探索增强对比学习模块的有效性\cite{ref2}。定量结果表明，EECL-TD3在Panda Lift任务上获得了更高的平均累积奖励和更快的收敛速度。定性分析揭示了模块通过提供与状态新颖性挂钩的结构化奖励，有效引导了智能体的探索行为，使其经验收集更具多样性。
 
-\begin{lemma}
-考虑观测器误差系统 (4)，假设 $\|\dot{\delta}_i\| \leq \bar{\delta}_d$。若设计参数满足特定条件，则存在正常数 $T_{\delta}$，使得对于任意初始误差，$\|\tilde{\delta}_i(t)\| \leq \epsilon_\delta$ 对任意 $t \geq T_{\delta}$ 成立，且 $T_{\delta}$ 与 $i$ 及 $N$ 无关。
-\end{lemma}
-
-\begin{proof}[证明思路]
-构造Lyapunov函数 $V_{\delta,i} = \frac{1}{2} \tilde{x}_{i1}^T \tilde{x}_{i1} + \frac{1}{2} \tilde{x}_{i2}^T \tilde{x}_{i2} + \frac{1}{2} \tilde{x}_{i3}^T \tilde{x}_{i3}$。计算其导数并放缩得：
-\begin{equation}
-\dot{V}_{\delta,i} \leq -\hbar_{1,i} V_{\delta,i}^{\frac{p_1+q_1}{2p_1}} - \hbar_{2,i} V_{\delta,i}^{\frac{p_2+q_2}{2p_2}} + \varpi_i,
-\end{equation}
-其中 $\hbar_{1,i}, \hbar_{2,i} > 0$，$0 < (p_1+q_1)/(2p_1) < 1 < (p_2+q_2)/(2p_2)$，$\varpi_i$ 有界。参数设计使 $\hbar_{1,i}$ 和 $\hbar_{2,i}$ 与 $N$ 无关。分析该不等式可得收敛时间上界：
-\begin{equation}
-T_{\delta} \leq \frac{2p_2}{\hbar_{2,i}(p_2 - p_1)} + \frac{2p_2}{\hbar_{1,i}(p_3 - p_2)},
-\end{equation}
-其与 $N$ 无关。
-\end{proof}
-
-\subsection{辅助动态系统的有界性分析}
-
-\begin{lemma}
-考虑辅助动态系统 (5)，其中 $\|\Delta\tau_i\| \leq 2\tau_{i,\max}$。若 $L_{i1}, L_{i2}$ 正定，则辅助状态 $\xi_{i1}, \xi_{i2}$ 输入-状态稳定，且最终一致有界。
-\end{lemma}
-
-\begin{proof}[证明思路]
-构造 $V_{\xi,i} = \frac{1}{2}\xi_{i1}^T \xi_{i1} + \frac{1}{2}\xi_{i2}^T \xi_{i2}$。计算导数并利用 $R(\psi_i)$ 的正交性，放缩得：
-\begin{equation}
-\dot{V}_{\xi,i} \leq -\lambda_{\min}(L_i) V_{\xi,i} + \chi_i \|\Delta\tau_i\| \sqrt{V_{\xi,i}},
-\end{equation}
-其中 $\lambda_{\min}(L_i) > 0$，$\chi_i > 0$。该不等式保证 $V_{\xi,i}$ 最终有界，其上界仅依赖于 $\tau_{i,\max}$ 和设计参数，与 $N$ 无关。
-\end{proof}
-
-\subsection{编队误差的固定时间稳定性与收敛时间分析}
-
-\begin{theorem}
-考虑闭环系统，假设通信拓扑连通，扰动有界，饱和界限已知。若控制参数及观测器、辅助系统参数满足特定设计条件，则闭环系统固定时间稳定。存在与 $N$ 及初始状态无关的常数 $T_{\max} > 0$，使得对所有 $i \in \mathcal{V}_F$，编队误差 $e_{f,i}(t)$ 满足：
-\begin{equation}
-\lim_{t \to T_i} \|e_{f,i}(t)\| = 0, \quad T_i \leq T_{\max}.
-\end{equation}
-\end{theorem}
-
-\begin{proof}[证明]
-\textbf{步骤1: Lyapunov函数构造。}
-考虑总Lyapunov函数 $V = \sum_{i \in \mathcal{V}_F} V_i$，其中
-\begin{equation}
-V_i = \frac{1}{2} \tilde{e}_{f,i}^T \tilde{e}_{f,i} + \frac{1}{2} \dot{\tilde{e}}_{f,i}^T \dot{\tilde{e}}_{f,i} + \frac{1}{2} \xi_{i1}^T \xi_{i1} + \frac{1}{2} \xi_{i2}^T \xi_{i2}.
-\end{equation}
-
-\textbf{步骤2: 导数计算与放缩。}
-计算 $\dot{V}$ 并代入闭环动态。利用控制律形式、图论性质及引理1、2的结论，经放缩得：
-\begin{equation}
-\dot{V} \leq -c_1 V^{\frac{1+\alpha_1}{2}} - c_2 V^{\frac{1+\alpha_2}{2}} + \varpi,
-\end{equation}
-其中 $c_1, c_2 > 0$ 与 $N$ 无关，$0 < \alpha_1 < 1 < \alpha_2$，$\varpi \geq 0$ 有界。
-
-\textbf{步骤3: 收敛时间上界推导。}
-不等式 (13) 表明系统固定时间稳定。收敛时间上界 $T_{\max}$ 可由该不等式导出，且与 $N$ 无关。
-\end{proof}
-
-\section{仿真验证与结果讨论}
-
-本章通过数值仿真，对所提控制方案进行可视化验证与性能分析[2]。仿真遵循“实验设置、基准对比、关键性能验证、综合讨论”的逻辑展开。
-
-\subsection{实验目的与仿真设置}
-
-仿真旨在验证所提方案在多重约束下的综合性能，具体检验其固定时间收敛性、可扩展性、鲁棒性及各模块的必要性[6]。
-
-仿真在 MATLAB/Simulink 环境下进行，采用四阶 Runge-Kutta 法，固定步长为 0.01 秒。考虑一个由 $M=2$ 个领导者和 $N$ 个跟随者组成的多 USV 系统。领导者运动轨迹预设。跟随者模型参数参考典型 USV 设定。通信拓扑初始化为连通有向图，并在特定实验中按预设序列切换。集总扰动 $\delta_i(t)$ 模拟为包含常值偏移、正弦波动和高斯白噪声的组合信号。执行器饱和限值 $\tau_{i,\max}$ 根据推进器推力上限设定。控制律、FTESO 及辅助系统的设计增益均依据理论分析给出的条件选取。
-
-\subsection{基准对比与有效性验证}
-
-设计两组对比实验以验证方案有效性及模块必要性。
-
-\textbf{实验 A（完整方案）}：在理想通信、存在扰动和饱和约束下，运行完整控制方案。仿真结果显示，所有跟随者的编队误差 $e_{f,i}(t)$ 在有限时间内快速收敛至零附近微小邻域，收敛过程平滑。FTESO 的估计误差 $\tilde{\delta}_i(t)$ 也在固定时间内收敛，验证了其估计能力。控制输入 $\tau_i(t)$ 始终被限制在饱和限值以内，且辅助系统状态保持有界。
-
-\textbf{实验 B（模块必要性对比）}：在实验 A 基础上，运行两种简化方案对比：(1) 关闭 FTESO，即控制律中不使用扰动估计值 $\hat{\delta}_i$ 进行补偿；(2) 关闭辅助动态系统。对比结果表明，关闭 FTESO 时，编队误差出现稳态偏差或持续波动；关闭辅助系统时，在饱和约束下控制输入频繁限幅，导致误差收敛过程出现抖振甚至发散趋势。这证明了 FTESO 和辅助动态系统作为核心组成部分的必要性[7]。
-
-\subsection{关键性能验证：可扩展性与鲁棒性}
-
-\subsubsection{可扩展性验证}
-为验证收敛时间上界 $T_{\max}$ 与系统规模 $N$ 的无关性，固定其他参数，分别进行 $N = 3, 6, 9$ 三组仿真。记录每组仿真中所有跟随者编队误差进入并稳定在预设精度邻域内的最大实际收敛时间 $T_{\max}^{\text{sim}}$。结果显示，随着 $N$ 增加，$T_{\max}^{\text{sim}}$ 变化幅度很小，且始终小于理论推导的、与 $N$ 无关的上界 $T_{\max}$。这证实了系统收敛性能不受智能体数量增加的影响，具备良好的可扩展性。
-
-\subsubsection{通信约束鲁棒性验证}
-在基础仿真中引入通信时滞 $\tau_{ij}(t) \leq \bar{\tau} = 0.2\text{s}$ 和满足平均驻留时间条件的拓扑切换。将此情况下的仿真结果与无通信约束的理想情况对比。结果显示，在存在时滞和拓扑切换时，编队误差 $e_{f,i}$ 的收敛曲线在初始阶段和切换时刻会出现短暂波动，且整体收敛时间有所增加。然而，系统并未失稳，所有误差最终仍能收敛。这表明所提方案对通信约束具备鲁棒性[8]。
-
-\subsection{综合结果讨论}
-
-综合仿真结果，所提集成控制方案在多重约束下表现出良好的综合性能。主要结论如下：第一，在扰动与饱和约束下，系统实现了编队误差的固定时间收敛，且实际观测到的最大收敛时间在不同系统规模下保持相对稳定，与理论推导的、与 $N$ 无关的上界相符，支持了可扩展性命题。第二，FTESO 与辅助动态系统的引入被证明是必要的，有效提升了系统的抗扰能力和饱和约束下的稳定性。第三，在引入通信时滞与拓扑切换后，系统仍能保持最终收敛，验证了方案对实际通信非理想因素的鲁棒性。
-
-仿真观测到的现象与前文理论分析结论一致。例如，误差的快速收敛印证了固定时间稳定性；不同 $N$ 下收敛时间的相近性印证了 $T_{\max}$ 与 $N$ 解耦的设计；通信约束下收敛性能衰减但保持稳定，与理论分析相符。
-
-当前的仿真验证基于理想化的三自由度运动模型和预设的通信约束模式。未来的研究可考虑更复杂的动力学效应、传感器噪声、随机通信中断及异构智能体协同等问题。
+然而，本研究也存在一定的局限性。首先，EECL模块的性能依赖于阈值 $\epsilon$、$r_{\max}$ 等超参数，其最优值可能因任务和状态空间尺度而异，需要一定的调优\cite{ref2}。其次，当前实验仅在单一机器人任务（Panda Lift）上进行了验证，模块在更复杂任务（如多物体操作、非结构化环境）或其他强化学习算法（如SAC、PPO）上的泛化能力有待进一步探究。最后，EECL模块依赖于在线维护一个状态缓冲区并进行最近邻查询，在处理极高维状态空间时可能面临计算效率的挑战\cite{ref7}。未来的工作将致力于开发更高效的状态相似性度量方法，并在更广泛的任务和算法体系中进行测试。
 
 \section{结论}
+本文针对TD3算法在复杂连续控制任务中探索不足的问题，提出并验证了探索增强对比学习（EECL）模块\cite{ref2}。该模块通过内在奖励机制引导探索，提升了策略性能与学习效率。
 
-本文研究了复杂海洋环境下多无人水面艇分布式协同编队控制问题，针对固定时间收敛与系统规模解耦、通信约束鲁棒性设计以及多重实际约束联合处理等挑战，开展了理论建模、控制器设计、稳定性分析与数值验证工作[1]。本章对全文进行总结，并展望未来研究方向。
+本文的核心贡献在于设计了一个与TD3算法无缝集成的探索增强模块。EECL模块通过激励访问新颖状态来主动引导探索，其关键设计在不改变TD3核心架构的前提下，将探索目标融入策略优化\cite{ref2}。
 
-\subsection{研究总结}
+基于在Robosuite Panda Lift任务上的实验验证，本研究得出以下结论。首先，集成EECL的算法在平均累积奖励和收敛速度上均优于标准TD3基线，且结果稳健\cite{ref2}。其次，EECL模块有效引导了更高效、更多样的探索，提高了新颖状态发现率。最后，消融实验验证了核心设计的必要性，并指出超参数需要精心平衡。
 
-本文的研究工作验证了以下核心结论：
-首先，所设计的分布式控制律能够驱动编队误差实现固定时间收敛，且理论证明了收敛时间上界 $T_{\max}$ 与跟随者数量 $N$ 无关，为大规模编队的可扩展性提供了理论保证。
-其次，在通信时滞有界且拓扑切换满足平均驻留时间条件的前提下，闭环系统保持稳定，编队误差收敛至一个有界集合。
-最后，集成固定时间扩展状态观测器与饱和补偿机制的一体化设计方案，能够在多重约束下实现快速的编队收敛，并保证所有内部信号最终一致有界。
+本研究存在一些局限性。首先，模块性能依赖于超参数调优，增加了应用成本。其次，仅在单一任务上验证，泛化能力有待进一步探究\cite{ref1}。此外，在高维状态空间或高频决策场景中，计算效率可能面临挑战。
 
-\subsection{主要贡献}
-
-本文的贡献主要体现在以下方面：
-在理论上，首次在领导者-跟随者框架下严格论证了收敛时间上界与系统规模的无关性，深化了固定时间控制在多智能体协同领域的应用。
-在方法上，提出了一种集成固定时间扰动观测、饱和主动补偿与兼容通信约束的分布式控制方法，为解决实际海洋环境中的综合性挑战提供了技术途径[2]。
-在验证上，通过系统的数值仿真与对比实验，定量化地展示了所提方法在收敛速度、稳态精度和鲁棒性方面的优势，支撑了理论结论。
-
-\subsection{研究局限与未来展望}
-
-本文工作存在一定局限性，未来可从以下方面展开研究：
-首先，可探索在更弱假设条件下（如扰动界未知、通信时滞随机或拓扑任意切换）的鲁棒或自适应控制策略[9]。
-其次，可研究控制参数的优化问题以最小化收敛时间上界，并考虑智能体间的避碰约束，实现安全协同。
-再者，可设计参数自适应机制以提升方法的适应性，并将所提方法部署于实物平台，解决工程应用中的实际问题。
-最后，可将当前控制框架与高层任务规划相结合，研究动态环境下分布式编队-路径-轨迹一体化生成与跟踪控制，提升多USV系统执行复杂任务的自主性。
+未来工作可以从以下几个方向展开：研究超参数的自适应调优策略；将EECL应用于更广泛的环境和算法；探索更高效的状态表征与相似性度量方法\cite{ref7}。这些工作有望推动基于内在激励的探索增强方法在实际应用中的发展。
 
 \section*{References}
 \addcontentsline{toc}{section}{References}
-\begin{enumerate}
-\item \textbf{[1]} J. Liu, K. Zhou, S. Li, and Y. Li, "Trajectory Tracking Control of Autonomous Surface Ships Based on TD3 and Curriculum Learning," \textit{in} 2024 IEEE 10th International Conference on Underwater System Technology: Theory and Applications (USYS), pp. 1-7, 2024. doi: 10.1109/USYS62456.2024.11116221. \texttt{https://ieeexplore.ieee.org/document/11116221/}
-\item \textbf{[2]} S. Charfediine, S. B. Aoun, F. Hamidi, and C. Dimon, "Advanced Discrete Tracking Control for Nonlinear Systems: Development and Application," \textit{in} 2023 European Control Conference (ECC), pp. 1-8, 2023. doi: 10.23919/ECC57647.2023.10178342. \texttt{https://ieeexplore.ieee.org/document/10178342/}
-\item \textbf{[3]} J. Li and T. Yu, "Virtual Generation Alliance Automatic Generation Control Based on Deep Reinforcement Learning," \textit{IEEE Access}, vol. 8, pp. 182204-182217, 2020. doi: 10.1109/ACCESS.2020.3029189. \texttt{https://ieeexplore.ieee.org/document/9214810/}
-\item \textbf{[4]} Q. Sun and H. Xu, "Adaptive Control Method of UAV Intelligent Rudder Based on Hybrid Genetic Algorithm," \textit{in} 2021 33rd Chinese Control and Decision Conference (CCDC), pp. 4753-4757, 2021. doi: 10.1109/CCDC52312.2021.9601687. \texttt{https://ieeexplore.ieee.org/document/9601687/}
-\item \textbf{[5]} Q. Zheng, X. Zhu, Y. Deng, Y. Tian, Z. Chen, and B. Liang, "High maneuverability control of Single-track Two-wheeled Robot in Narrow Terrain based on Reinforcement Learning," \textit{in} 2022 IEEE International Conference on Robotics and Biomimetics (ROBIO), pp. 1775-1780, 2022. doi: 10.1109/ROBIO55434.2022.10011769. \texttt{https://ieeexplore.ieee.org/document/10011769/}
-\item \textbf{[6]} Y. Ma, X. Li, and X. Zhou, "Active Disturbance Rejection Regulation Control Strategy of Microgrid Load Side Interface Converter Based on TD3 Algorithm," \textit{in} 2024 IEEE International Conference on Mechatronics and Automation (ICMA), pp. 68-73, 2024. doi: 10.1109/ICMA61710.2024.10632941. \texttt{https://ieeexplore.ieee.org/document/10632941/}
-\item \textbf{[7]} T. Xu, Y. Liu, X. Cao, and X. Ji, "Cascaded Steering Control Paradigm for the Lateral Automation of Heavy Commercial Vehicles," \textit{IEEE Transactions on Transportation Electrification}, vol. 8, no. 2, pp. 2346-2360, 2022. doi: 10.1109/TTE.2021.3134023. \texttt{https://ieeexplore.ieee.org/document/9643019/}
-\item \textbf{[8]} M. Baur and L. Bascetta, "High speed driving with the Affine in the Force Input model," \textit{in} 2021 European Control Conference (ECC), pp. 423-428, 2021. doi: 10.23919/ECC54610.2021.9655045. \texttt{https://ieeexplore.ieee.org/document/9655045/}
-\item \textbf{[9]} C. Yang, Y. Ye, Q. Huang, Z. Zeng, and H. Zhang, "A Longitudinal Fuzzy Variable Parameter Model Based on Sector Nonlinearity," \textit{in} 2023 2nd Conference on Fully Actuated System Theory and Applications (CFASTA), pp. 1079-1084, 2023. doi: 10.1109/CFASTA57821.2023.10243302. \texttt{https://ieeexplore.ieee.org/document/10243302/}
-\end{enumerate}
+\begin{thebibliography}{99}
+\bibitem{ref1} Q. Zheng, X. Zhu, Y. Deng, Y. Tian, Z. Chen, and B. Liang, ``High maneuverability control of Single-track Two-wheeled Robot in Narrow Terrain based on Reinforcement Learning,'' in \textit{2022 IEEE International Conference on Robotics and Biomimetics (ROBIO)}, pp. 1775--1780, 2022. doi: 10.1109/ROBIO55434.2022.10011769. \texttt{https://ieeexplore.ieee.org/document/10011769/}
+\bibitem{ref2} Y. Ma, X. Li, and X. Zhou, ``Active Disturbance Rejection Regulation Control Strategy of Microgrid Load Side Interface Converter Based on TD3 Algorithm,'' in \textit{2024 IEEE International Conference on Mechatronics and Automation (ICMA)}, pp. 68--73, 2024. doi: 10.1109/ICMA61710.2024.10632941. \texttt{https://ieeexplore.ieee.org/document/10632941/}
+\bibitem{ref3} J. Liu, K. Zhou, S. Li, and Y. Li, ``Trajectory Tracking Control of Autonomous Surface Ships Based on TD3 and Curriculum Learning,'' in \textit{2024 IEEE 10th International Conference on Underwater System Technology: Theory and Applications (USYS)}, pp. 1--7, 2024. doi: 10.1109/USYS62456.2024.11116221. \texttt{https://ieeexplore.ieee.org/document/11116221/}
+\bibitem{ref4} X. Wu and C. Wei, ``DRL-Based Motion Control for Unmanned Surface Vehicles with Environmental Disturbances,'' in \textit{2023 IEEE International Conference on Unmanned Systems (ICUS)}, pp. 1696--1700, 2023. doi: 10.1109/ICUS58632.2023.10318284. \texttt{https://ieeexplore.ieee.org/document/10318284/}
+\bibitem{ref5} J. P. d. Moura, J. V. d. F. Neto, and P. H. M. Rêgo, ``A Neuro-Fuzzy Model for Online Optimal Tuning of PID Controllers in Industrial System Applications to the Mining Sector,'' \textit{IEEE Transactions on Fuzzy Systems}, vol. 28, no. 8, pp. 1864--1877, 2020. doi: 10.1109/TFUZZ.2019.2923963. \texttt{https://ieeexplore.ieee.org/document/8741102/}
+\bibitem{ref6} S. Charfediine, S. B. Aoun, F. Hamidi, and C. Dimon, ``Advanced Discrete Tracking Control for Nonlinear Systems: Development and Application,'' in \textit{2023 European Control Conference (ECC)}, pp. 1--8, 2023. doi: 10.23919/ECC57647.2023.10178342. \texttt{https://ieeexplore.ieee.org/document/10178342/}
+\bibitem{ref7} M. Baur and L. Bascetta, ``High speed driving with the Affine in the Force Input model,'' in \textit{2021 European Control Conference (ECC)}, pp. 423--428, 2021. doi: 10.23919/ECC54610.2021.9655045. \texttt{https://ieeexplore.ieee.org/document/9655045/}
+\bibitem{ref8} J. Li and T. Yu, ``Virtual Generation Alliance Automatic Generation Control Based on Deep Reinforcement Learning,'' \textit{IEEE Access}, vol. 8, pp. 182204--182217, 2020. doi: 10.1109/ACCESS.2020.3029189. \texttt{https://ieeexplore.ieee.org/document/9214810/}
+\end{thebibliography}

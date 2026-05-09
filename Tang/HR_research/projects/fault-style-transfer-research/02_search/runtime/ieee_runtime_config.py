@@ -4,19 +4,24 @@ from pathlib import Path
 
 @dataclass
 class Config:
-    TOPIC_TERMS: list = field(default_factory=lambda: ['power systems',
- 'industrial processes',
+    TOPIC_TERMS: list = field(default_factory=lambda: ['fault diagnosis',
+ 'condition monitoring',
+ 'industrial systems',
  'mechanical systems',
- 'fault diagnosis',
- 'condition monitoring'])
-    CONTROL_TERMS: list = field(default_factory=lambda: ['transfer learning', 'domain adaptation', 'cross-domain', 'few-shot learning'])
-    METHOD_TERMS: list = field(default_factory=lambda: ['deep learning',
- 'fault data generation',
- 'style transfer',
+ 'power systems',
+ 'sensor networks'])
+    CONTROL_TERMS: list = field(default_factory=lambda: ['cross-domain',
+ 'domain adaptation',
+ 'few-shot learning',
+ 'transfer learning',
+ 'fault data generation'])
+    METHOD_TERMS: list = field(default_factory=lambda: ['style transfer',
  'domain adversarial training',
- 'feature alignment'])
+ 'feature alignment',
+ 'deep learning',
+ 'data augmentation'])
 
-    START_YEAR: int = 2015
+    START_YEAR: int = 2018
     END_YEAR: int = 2024
     MAX_ITEMS: int = 40
     ROWS_PER_PAGE: int = 25
@@ -28,10 +33,10 @@ class Config:
     HEADLESS: bool = False
 
     TEMP_PROFILE_PARENT: Path = Path("./tmp_profiles").resolve()
-    BASE_DIR: Path = Path(r"C:\Code\Smart-Manufacturing-Competition\Tang\HR_research\projects\fault-style-transfer-research\03_papers").resolve()
-    PDF_DIR: Path = Path(r"C:\Code\Smart-Manufacturing-Competition\Tang\HR_research\projects\fault-style-transfer-research\03_papers\pdfs").resolve()
-    META_CSV: Path = Path(r"C:\Code\Smart-Manufacturing-Competition\Tang\HR_research\projects\fault-style-transfer-research\03_papers\metadata\ieee_metadata.csv").resolve()
-    PARAMS_JSON: Path = Path(r"C:\Code\Smart-Manufacturing-Competition\Tang\HR_research\projects\fault-style-transfer-research\03_papers\metadata\ieee_query_params.json").resolve()
+    BASE_DIR: Path = Path(r"D:\Smart Manufacturing Competition\Tang\HR_research\projects\fault-style-transfer-research\03_papers").resolve()
+    PDF_DIR: Path = Path(r"D:\Smart Manufacturing Competition\Tang\HR_research\projects\fault-style-transfer-research\03_papers\pdfs").resolve()
+    META_CSV: Path = Path(r"D:\Smart Manufacturing Competition\Tang\HR_research\projects\fault-style-transfer-research\03_papers\metadata\ieee_metadata.csv").resolve()
+    PARAMS_JSON: Path = Path(r"D:\Smart Manufacturing Competition\Tang\HR_research\projects\fault-style-transfer-research\03_papers\metadata\ieee_query_params.json").resolve()
 
     DOWNLOAD_PDFS: bool = True
     IEEE_HOME_URL: str = "https://ieeexplore.ieee.org/"

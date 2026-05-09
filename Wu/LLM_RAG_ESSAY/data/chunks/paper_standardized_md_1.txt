@@ -1,7 +1,43 @@
-#### 1.2.1 控制目标层次的演进与分类
-
-根据控制目标的差异性，USV控制问题大致可划分为三个层次。第一层次为位置镇定控制，其核心目标是使USV收敛至指定位置点并保持期望航向，主要关注位置误差与航向误差的渐近消除。第二层次为路径跟踪控制，要求USV沿预定几何路径航行，但对时间参数无严格要求，重点在于航向角与速度的协调设计。第三层次为轨迹跟踪控制，涉及对时变参数化曲线的精确追踪，由于其更贴近实际任务需求而获得广泛关注[Ref2][Ref5]。
-
-在多USV协同场景下，控制目标进一步延伸为编队形成与编队保持。编队形成关注多智能体间相对位置关系的建立，而编队保持则强调在扰动环境下维持既定几何构型。这两个目标的实现通常依赖于领航-跟随结构、虚拟领导者引导或分布式控制律设计等核心技术路线[Ref4][Ref10]。
-
-值得注意的是，USV的运动控制问题往往受到集总扰动的影响，包括不确定性、未建模动力学以及海洋扰动、洋流等环境因素。这些扰动持续作用于航行器，可能损害系统稳定性。因此，有效处理不确定性因素是USV控制器设计面临的核心挑战之一[Ref2][Ref5]。
+s. TD3's robustness and stability make it particularly
+effective in reducing training time and improving
+performance in dynamic environments.
+Traditional control methods often require extensive and
+complex computations that are impractical in dynamic
+settings [3]. RL algorithms like TD3 offer an alternative by
+dynamically adapting to the environment and continuous ly
+optimizing strategies. However, TD3 still faces challenges in
+effectively exploring new strategies, resulting in suboptimal
+policies where the agent settles for locally optimal solutions
+and adaptability issues that prevent it from quickly adjusting
+to changes in dynamic environments [4].
+Our approach introduces a contrastive learning module
+that distinguishes explored and unexplored states, providing
+additional rewards for discovering new regions. This targeted
+incentive accelerates exploration, improvin g TD3's
+adaptability and allowing robotic arms to better navigate
+dynamic tasks like precise object sorting or assembly. This
+module significantly enhances exploration efficiency and
+accelerates policy discovery, leading to quicker adaptation
+and reliable, high-precision control.
+While previous intrinsic reward strategies often resulted in
+unstable policies or overgeneralization, our contrastive
+learning module directly balances exploration and
+exploitation through a structured reward system. Despite the
+potential challenges of tuning the reward scale, our solution
+greatly improves TD3's learning process, yielding superior
+policy optimization and control strategies for industrial
+robotic arms.
+II. R
+ELATED WORK
+A. TD3 in Robotic arm grasping
+TD3 is a popular algorithm for controlling 7-DOF robotic
+arms. TD3 addresses overestimation bias in Q -learning
+algorithms by employing twin Q-networks and delayed policy
+updates, improving stability and performance in continuous
+control tasks.
+TD3's application in robotic arm grasping has shown
+promising results, enabling precise movements for grasping
+and lifting objects [5]. Its ability to handle high -dimensional
+action spaces and maintain sample efficiency makes it suitable
+for complex manipulation tasks. However, TD3 faces
+challenges in exploration, often

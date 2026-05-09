@@ -4,7 +4,7 @@ import os
 import re
 from pathlib import Path
 
-from .io_utils import write_text
+from .io_utils import ensure_dir, write_text
 from .llm_client import OpenAICompatClient
 from .papers import collect_layered_note_card_context
 from .project import load_project_manifest
@@ -15,6 +15,50 @@ REQUIRED_BLUEPRINT_SECTIONS = [
     "## Prototype File Tree",
     "## Training Workflow",
     "## Evaluation Script Checklist",
+]
+
+LAYERED_OVERVIEW_SECTIONS = [
+    "## Purpose And Usage",
+    "## Frozen Defaults",
+    "## Decision And Traceability",
+    "## Change Protocol",
+]
+
+LAYERED_MODULE_SPEC_FILES = [
+    "01_data_and_interfaces.md",
+    "02_core_components.md",
+    "03_training_runtime.md",
+    "04_evaluation_protocol.md",
+]
+
+LAYERED_SYNC_CHECKLIST_HEADINGS = [
+    "## Goal",
+    "## Step 1: Identify New Decisions",
+    "## Step 2: Update Module Specs",
+    "## Step 3: Update Blueprint Overview",
+    "## Step 4: Check For Silent Drift",
+    "## Step 5: Mark Open Items Explicitly",
+    "## Exit Condition",
+]
+
+REQUIRED_DECISION_LOG_FIELDS = [
+    "`status`",
+    "`date`",
+    "`topic`",
+    "`decision`",
+    "`rationale`",
+    "`affects`",
+    "`sources`",
+    "`supersedes`",
+]
+
+REQUIRED_MODULE_SPEC_HEADINGS = [
+    "## Status",
+    "## Purpose",
+    "## Blueprint Anchors",
+    "## Frozen Defaults And Contracts",
+    "## Non-Goals",
+    "## Open Hooks",
 ]
 
 REQUIRED_BLUEPRINT_SUBSECTIONS = {
@@ -43,6 +87,8 @@ REQUIRED_BLUEPRINT_SUBSECTIONS = {
 BLUEPRINT_EXCLUDED_NAMES = {
     "code_blueprint.md",
     "code_blueprint_template.md",
+    "decision_log.md",
+    "blueprint_sync_checklist.md",
     "code_refinement_notes.md",
     "live_code_dialogue.md",
 }
@@ -186,11 +232,164 @@ def _blueprint_detail_gaps(heading: str, body: str) -> list[str]:
 
 def _blueprint_schema_block() -> str:
     lines = ["Required Markdown structure:"]
+    for heading in LAYERED_OVERVIEW_SECTIONS:
+        lines.append(heading)
     for heading in REQUIRED_BLUEPRINT_SECTIONS:
         lines.append(heading)
         for subheading in REQUIRED_BLUEPRINT_SUBSECTIONS.get(heading, []):
             lines.append(subheading)
+    lines.extend(
+        [
+            "## Open Questions",
+            "Use `07_code/decision_log.md`, `07_code/module_specs/*.md`, and `07_code/blueprint_sync_checklist.md` as first-class companion artifacts.",
+        ]
+    )
     return "\n".join(lines)
+
+
+def _module_specs_dir(project_dir: Path) -> Path:
+    return project_dir / "07_code" / "module_specs"
+
+
+def _layered_doc_paths(project_dir: Path) -> dict[str, Path]:
+    return {
+        "decision_log": project_dir / "07_code" / "decision_log.md",
+        "sync_checklist": project_dir / "07_code" / "blueprint_sync_checklist.md",
+        **{
+            f"module_spec:{name}": _module_specs_dir(project_dir) / name
+            for name in LAYERED_MODULE_SPEC_FILES
+        },
+    }
+
+
+def _module_specs_context(project_dir: Path) -> str:
+    base = _module_specs_dir(project_dir)
+    if not base.exists():
+        return ""
+    chunks: list[str] = []
+    for name in LAYERED_MODULE_SPEC_FILES:
+        path = base / name
+        excerpt = _head_tail_excerpt(path, head_limit=500, tail_limit=900)
+        if not excerpt:
+            continue
+        chunks.append(f"### {name}\n{excerpt}")
+    return "\n\n".join(chunks).strip()
+
+
+def _overview_fallback_sections(project_dir: Path) -> dict[str, str]:
+    project_name = (load_project_manifest(project_dir) or {}).get("brief", {}).get("project_name", project_dir.name)
+    module_spec_lines = [f"- `07_code/module_specs/{name}`" for name in LAYERED_MODULE_SPEC_FILES]
+    return {
+        "## Purpose And Usage": "\n".join(
+            [
+                f"- project_name: {project_name}",
+                "- 这份 `code_blueprint.md` 只负责总览、冻结默认值和索引，不再承担保存全部细节的职责。",
+                "- 具体设计收敛过程请看 `07_code/decision_log.md`。",
+                "- 模块级输入输出契约请看 `07_code/module_specs/`。",
+                "- 后续会话回填规则请看 `07_code/blueprint_sync_checklist.md`。",
+            ]
+        ),
+        "## Frozen Defaults": "\n".join(
+            [
+                "- 当前冻结默认值应以 `07_code/decision_log.md` 中 status=adopted/refined 的条目为准。",
+                "- 如果该文件尚未充分生成，本页只保留结构骨架，待后续 `/codegen` 或继续收敛后补齐。",
+            ]
+        ),
+        "## Decision And Traceability": "\n".join(
+            [
+                "- overview: `07_code/code_blueprint.md`",
+                "- accepted decisions: `07_code/decision_log.md`",
+                *module_spec_lines,
+                "- sync rules: `07_code/blueprint_sync_checklist.md`",
+            ]
+        ),
+        "## Change Protocol": "\n".join(
+            [
+                "1. 新的代码设计如果被明确“保留/采纳/调整”，先写入 `decision_log.md`。",
+                "2. 再把影响的接口与职责回填到 `module_specs/*.md`。",
+                "3. 如果默认值、文件树或主流程改变，再同步更新 `code_blueprint.md`。",
+                "4. 最后按 `blueprint_sync_checklist.md` 逐项核对，避免细节只停留在会话里。",
+            ]
+        ),
+    }
+
+
+def _overview_section_gaps(text: str) -> list[str]:
+    sections = _extract_sections(text)
+    return [heading for heading in LAYERED_OVERVIEW_SECTIONS if not _has_meaningful_content(sections.get(heading, ""))]
+
+
+def _decision_log_status(project_dir: Path) -> dict[str, object]:
+    path = _layered_doc_paths(project_dir)["decision_log"]
+    if not path.exists():
+        return {"exists": False, "missing": ["decision_log.md"], "incomplete": []}
+    text = _read_text(path)
+    missing: list[str] = []
+    incomplete: list[str] = []
+    if "## Usage" not in text:
+        missing.append("decision_log.md / Usage")
+    sections = _extract_sections(text)
+    decision_sections = [(heading, body) for heading, body in sections.items() if re.fullmatch(r"## DEC-\d+", heading)]
+    decision_count = len(decision_sections)
+    if decision_count < 3:
+        incomplete.append("decision_log.md / decision coverage")
+    for heading, body in decision_sections:
+        if not _has_detailed_content(body, min_chars=120, min_lines=6):
+            incomplete.append(f"decision_log.md / {heading.replace('## ', '')} / detail depth")
+        missing_fields = [field for field in REQUIRED_DECISION_LOG_FIELDS if field not in body]
+        if missing_fields:
+            incomplete.append(f"decision_log.md / {heading.replace('## ', '')} / structured fields")
+    return {"exists": True, "missing": missing, "incomplete": incomplete}
+
+
+def _sync_checklist_status(project_dir: Path) -> dict[str, object]:
+    path = _layered_doc_paths(project_dir)["sync_checklist"]
+    if not path.exists():
+        return {"exists": False, "missing": ["blueprint_sync_checklist.md"], "incomplete": []}
+    text = _read_text(path)
+    missing = [heading.replace("## ", "blueprint_sync_checklist.md / ") for heading in LAYERED_SYNC_CHECKLIST_HEADINGS if heading not in text]
+    return {"exists": True, "missing": missing, "incomplete": []}
+
+
+def _module_specs_status(project_dir: Path) -> dict[str, object]:
+    base = _module_specs_dir(project_dir)
+    if not base.exists():
+        return {"exists": False, "missing": ["module_specs/"], "incomplete": []}
+    missing: list[str] = []
+    incomplete: list[str] = []
+    for name in LAYERED_MODULE_SPEC_FILES:
+        path = base / name
+        if not path.exists():
+            missing.append(f"module_specs/{name}")
+            continue
+        text = _read_text(path)
+        for heading in REQUIRED_MODULE_SPEC_HEADINGS:
+            if heading not in text:
+                incomplete.append(f"module_specs/{name} / {heading.replace('## ', '')}")
+        if "##" not in text or len(_meaningful_lines(text)) < 4:
+            incomplete.append(f"module_specs/{name} / detail depth")
+    return {"exists": True, "missing": missing, "incomplete": incomplete}
+
+
+def _layered_bundle_status(project_dir: Path) -> dict[str, object]:
+    paths = _layered_doc_paths(project_dir)
+    any_present = any(path.exists() for path in paths.values())
+    overview_gaps = _overview_section_gaps(_read_text(project_dir / "07_code" / "code_blueprint.md")) if (project_dir / "07_code" / "code_blueprint.md").exists() else []
+    decision_status = _decision_log_status(project_dir)
+    sync_status = _sync_checklist_status(project_dir)
+    module_status = _module_specs_status(project_dir)
+
+    missing = list(decision_status["missing"]) + list(sync_status["missing"]) + list(module_status["missing"])
+    incomplete = list(decision_status["incomplete"]) + list(sync_status["incomplete"]) + list(module_status["incomplete"])
+    if any_present:
+        incomplete.extend(item.replace("## ", "") for item in overview_gaps)
+
+    return {
+        "any_present": any_present,
+        "ready": any_present and not missing and not incomplete,
+        "missing": missing,
+        "incomplete": incomplete,
+    }
 
 
 def code_blueprint_status(project_dir: Path) -> dict[str, object]:
@@ -202,6 +401,7 @@ def code_blueprint_status(project_dir: Path) -> dict[str, object]:
             "ready": False,
             "missing_sections": list(REQUIRED_BLUEPRINT_SECTIONS),
             "incomplete_sections": [],
+            "format": "missing",
         }
 
     text = _read_text(path)
@@ -224,12 +424,20 @@ def code_blueprint_status(project_dir: Path) -> dict[str, object]:
     if _blueprint_semantically_misaligned(text, project_dir):
         incomplete_sections.append("当前项目一致性")
 
+    layered_status = _layered_bundle_status(project_dir)
+    if layered_status.get("any_present"):
+        missing_sections.extend(str(item) for item in layered_status.get("missing", []))
+        incomplete_sections.extend(str(item) for item in layered_status.get("incomplete", []))
+
+    format_label = "layered" if layered_status.get("ready") else ("partial-layered" if layered_status.get("any_present") else "legacy")
+
     return {
         "path": path,
         "exists": True,
         "ready": not missing_sections and not incomplete_sections,
         "missing_sections": missing_sections,
         "incomplete_sections": incomplete_sections,
+        "format": format_label,
     }
 
 
@@ -256,6 +464,9 @@ def _blueprint_context(project_dir: Path) -> str:
     dialogue_text = _head_tail_excerpt(project_dir / "07_code" / "live_code_dialogue.md", head_limit=1200, tail_limit=4200)
     note_text = _head_tail_excerpt(project_dir / "07_code" / "code_refinement_notes.md", head_limit=1200, tail_limit=3800)
     existing_blueprint_text = _head_tail_excerpt(project_dir / "07_code" / "code_blueprint.md", head_limit=1000, tail_limit=2400)
+    decision_log_text = _head_tail_excerpt(project_dir / "07_code" / "decision_log.md", head_limit=800, tail_limit=1800)
+    sync_checklist_text = _head_tail_excerpt(project_dir / "07_code" / "blueprint_sync_checklist.md", head_limit=700, tail_limit=1200)
+    module_specs_text = _module_specs_context(project_dir)
     artifact_text = project_code_artifact_summary(
         project_dir,
         max_listed_files=18,
@@ -299,6 +510,12 @@ def _blueprint_context(project_dir: Path) -> str:
         lines.append("code_refinement_notes_excerpt=\n" + note_text)
     if existing_blueprint_text:
         lines.append("existing_code_blueprint_excerpt=\n" + existing_blueprint_text)
+    if decision_log_text:
+        lines.append("existing_decision_log_excerpt=\n" + decision_log_text)
+    if sync_checklist_text:
+        lines.append("existing_blueprint_sync_checklist_excerpt=\n" + sync_checklist_text)
+    if module_specs_text:
+        lines.append("existing_module_specs_excerpt=\n" + module_specs_text)
     if artifact_text:
         lines.append("prototype_code_artifact_summary=\n" + artifact_text)
     if note_card_context:
@@ -828,6 +1045,7 @@ def _ensure_required_subsections(heading: str, body: str, fallback_body: str) ->
 def _ensure_blueprint_sections(text: str, project_dir: Path) -> str:
     sections = _extract_sections(text)
     fallback_sections = _extract_sections(_fallback_blueprint(project_dir))
+    overview_fallbacks = _overview_fallback_sections(project_dir)
     first_heading = re.search(r"(?m)^##\s+.+$", text)
     prefix = text[: first_heading.start()].strip() if first_heading else text.strip()
     lines = []
@@ -837,19 +1055,30 @@ def _ensure_blueprint_sections(text: str, project_dir: Path) -> str:
     ordered_headings: list[str] = []
     if "## Project" in sections or "## Project" in fallback_sections:
         ordered_headings.append("## Project")
+    ordered_headings.extend(LAYERED_OVERVIEW_SECTIONS[:1])
     ordered_headings.extend(REQUIRED_BLUEPRINT_SECTIONS)
+    ordered_headings.extend(LAYERED_OVERVIEW_SECTIONS[1:3])
     if "## Open Questions" in sections or "## Open Questions" in fallback_sections:
         ordered_headings.append("## Open Questions")
+    ordered_headings.append(LAYERED_OVERVIEW_SECTIONS[-1])
 
     seen: set[str] = set()
     for heading in ordered_headings:
         seen.add(heading)
         body = sections.get(heading, "")
         fallback = fallback_sections.get(heading, "")
+        overview_fallback = overview_fallbacks.get(heading, "")
         if heading in REQUIRED_BLUEPRINT_SECTIONS:
             if not body or not _has_meaningful_content(body):
                 body = fallback
             body = _ensure_required_subsections(heading, body, fallback)
+        elif heading in LAYERED_OVERVIEW_SECTIONS:
+            if not body.strip():
+                body = overview_fallback
+            elif not _has_detailed_content(body, min_chars=60, min_lines=2):
+                body = body.rstrip()
+                if overview_fallback.strip():
+                    body = (body + "\n\n" + overview_fallback.strip()).strip()
         elif not body.strip() and fallback.strip():
             body = fallback
         if not body.strip():
@@ -869,6 +1098,346 @@ def _normalize_blueprint_text(text: str, project_dir: Path, truncated: bool) -> 
     if truncated:
         return clean.rstrip() + "\n"
     return _ensure_blueprint_sections(clean, project_dir)
+
+
+def _compact_plain_text(text: str, max_chars: int = 240) -> str:
+    cleaned = re.sub(r"```.*?```", " ", str(text or ""), flags=re.S)
+    cleaned = cleaned.replace("`", "").replace("**", "").replace("*", "")
+    cleaned = re.sub(r"\s+", " ", cleaned).strip()
+    if len(cleaned) <= max_chars:
+        return cleaned
+    return cleaned[: max_chars - 1].rstrip() + "…"
+
+
+def _parse_markdown_file_bundle(text: str) -> dict[str, str]:
+    files: dict[str, str] = {}
+    for match in re.finditer(r"<<<FILE:(.+?)>>>\s*(.*?)\s*<<<END FILE>>>", text, flags=re.S):
+        rel_path = match.group(1).strip().replace("\\", "/")
+        body = match.group(2).strip()
+        if rel_path and body:
+            files[rel_path] = body + ("\n" if not body.endswith("\n") else "")
+    return files
+
+
+def _decision_log_prompt(project_dir: Path) -> str:
+    blueprint_excerpt = _head_tail_excerpt(project_dir / "07_code" / "code_blueprint.md", head_limit=1000, tail_limit=2200)
+    parts = [_blueprint_context(project_dir)]
+    if blueprint_excerpt:
+        parts.append("generated_code_blueprint_excerpt=\n" + blueprint_excerpt)
+    return "\n\n".join(part for part in parts if part.strip())
+
+
+def _generate_decision_log_with_llm(project_dir: Path, client: OpenAICompatClient) -> str:
+    try:
+        response = client.chat(
+            system_prompt=(
+                "You are generating `07_code/decision_log.md` for an academic research prototype. "
+                "Respond in Chinese. Use only the provided local project context. "
+                "Extract only decisions that were clearly adopted, retained, or explicitly refined during ideation/code convergence. "
+                "Do not invent undecided items. "
+                "Output a single Markdown file with this exact structure: "
+                "`# Decision Log`, `## Usage`, then multiple sections named exactly `## DEC-001`, `## DEC-002`, ... "
+                "Each decision section must contain flat bullet lines for `status`, `date`, `topic`, `decision`, `rationale`, `affects`, `sources`, `supersedes`."
+            ),
+            user_prompt=_decision_log_prompt(project_dir),
+            temperature=0.1,
+            max_tokens=min(3600, _codegen_max_tokens()),
+        ).strip()
+    except Exception:
+        return ""
+    response = _strip_truncation_notice(response).strip()
+    if not response.startswith("# "):
+        response = "# Decision Log\n\n" + response
+    return response + ("\n" if not response.endswith("\n") else "")
+
+
+def _fallback_decision_log(project_dir: Path) -> str:
+    lines = [
+        "# Decision Log",
+        "",
+        "## Usage",
+        "",
+        "- 本文件记录当前项目在 ideation/code 阶段已经被明确保留或收紧的设计结论。",
+        "- 如果某个主题后续被重写，应新增条目并在 `supersedes` 中指向旧条目，而不是静默覆盖。",
+        "",
+    ]
+
+    entries: list[dict[str, str]] = []
+    route_path = project_dir / "06_ideation" / "route_refinement.md"
+    if route_path.exists():
+        route_text = _read_text(route_path)
+        sections = _extract_sections(route_text)
+        summary = _compact_plain_text(sections.get("## Accepted Route Summary", route_text), max_chars=260)
+        entries.append(
+            {
+                "date": "route_refinement",
+                "topic": "Top-level route",
+                "decision": summary,
+                "rationale": "该路线来自已采纳的 route refinement 文档，是后续 code-stage 设计的上位约束。",
+                "sources": "06_ideation/route_refinement.md",
+            }
+        )
+
+    notes_path = project_dir / "07_code" / "code_refinement_notes.md"
+    if notes_path.exists():
+        note_sections = _extract_heading_blocks(_read_text(notes_path), level=2)
+        for heading, body in list(note_sections.items())[:10]:
+            raw_heading = heading.replace("##", "").strip()
+            topic, timestamp = (raw_heading.split("|", 1) + [""])[:2]
+            entries.append(
+                {
+                    "date": timestamp.strip() or "code_refinement",
+                    "topic": topic.strip() or "Code refinement",
+                    "decision": _compact_plain_text(body, max_chars=240),
+                    "rationale": "该条来自 code refinement notes 中已经被保留的实现收紧记录。",
+                    "sources": f"07_code/code_refinement_notes.md @ {timestamp.strip() or topic.strip() or 'section'}",
+                }
+            )
+
+    if not entries:
+        entries.append(
+            {
+                "date": "unknown",
+                "topic": "Pending blueprint convergence",
+                "decision": "当前还没有足够的本地 code-stage 收敛记录，需在下一轮 `/codegen` 前继续补充。",
+                "rationale": "在缺少明确采纳记录时，不应伪造决策。",
+                "sources": "07_code/live_code_dialogue.md",
+            }
+        )
+
+    for index, entry in enumerate(entries[:12], start=1):
+        lines.extend(
+            [
+                f"## DEC-{index:03d}",
+                f"- `status`: adopted",
+                f"- `date`: {entry['date']}",
+                f"- `topic`: {entry['topic']}",
+                f"- `decision`: {entry['decision']}",
+                f"- `rationale`: {entry['rationale']}",
+                "- `affects`: `code_blueprint.md`, `module_specs/*.md`",
+                f"- `sources`: {entry['sources']}",
+                "- `supersedes`: none",
+                "",
+            ]
+        )
+    return "\n".join(lines).strip() + "\n"
+
+
+def _module_spec_bundle_prompt(project_dir: Path) -> str:
+    blueprint_excerpt = _head_tail_excerpt(project_dir / "07_code" / "code_blueprint.md", head_limit=1200, tail_limit=2600)
+    decision_excerpt = _head_tail_excerpt(project_dir / "07_code" / "decision_log.md", head_limit=800, tail_limit=1800)
+    parts = [_blueprint_context(project_dir)]
+    if blueprint_excerpt:
+        parts.append("generated_code_blueprint_excerpt=\n" + blueprint_excerpt)
+    if decision_excerpt:
+        parts.append("generated_decision_log_excerpt=\n" + decision_excerpt)
+    return "\n\n".join(part for part in parts if part.strip())
+
+
+def _generate_module_specs_with_llm(project_dir: Path, client: OpenAICompatClient) -> dict[str, str]:
+    expected = [f"07_code/module_specs/{name}" for name in LAYERED_MODULE_SPEC_FILES]
+    try:
+        response = client.chat(
+            system_prompt=(
+                "You are generating the companion module-spec files for a layered code blueprint package. "
+                "Respond in Chinese. Use only local project context. "
+                "Return exactly four Markdown files using this delimiter format: "
+                "`<<<FILE:relative/path>>> ... <<<END FILE>>>`. "
+                "The files must be: "
+                + ", ".join(expected)
+                + ". "
+                "Each file must include the headings `## Status`, `## Purpose`, `## Blueprint Anchors`, `## Frozen Defaults And Contracts`, `## Non-Goals`, and `## Open Hooks`. "
+                "Do not invent execution results."
+            ),
+            user_prompt=_module_spec_bundle_prompt(project_dir),
+            temperature=0.1,
+            max_tokens=min(5200, _codegen_max_tokens()),
+        ).strip()
+    except Exception:
+        return {}
+    bundle = _parse_markdown_file_bundle(_strip_truncation_notice(response))
+    return {path: bundle[path] for path in expected if path in bundle}
+
+
+def _fallback_module_specs(project_dir: Path) -> dict[str, str]:
+    blueprint_path = project_dir / "07_code" / "code_blueprint.md"
+    sections = _extract_sections(_read_text(blueprint_path)) if blueprint_path.exists() else {}
+    module_graph_excerpt = _compact_plain_text(sections.get("## Module Graph", ""), max_chars=420)
+    tree_excerpt = _compact_plain_text(sections.get("## Prototype File Tree", ""), max_chars=420)
+    train_excerpt = _compact_plain_text(sections.get("## Training Workflow", ""), max_chars=420)
+    eval_excerpt = _compact_plain_text(sections.get("## Evaluation Script Checklist", ""), max_chars=420)
+
+    def _spec(title: str, anchors: list[str], frozen: list[str], non_goals: list[str], hooks: list[str]) -> str:
+        return "\n".join(
+            [
+                f"# {title}",
+                "",
+                "## Status",
+                "",
+                "- fallback scaffold generated from the current blueprint context",
+                "",
+                "## Purpose",
+                "",
+                "- 作为分层蓝图包中的模块规格页，承接当前 `code_blueprint.md` 的结构化细节。",
+                "",
+                "## Blueprint Anchors",
+                "",
+                *[f"- {item}" for item in anchors],
+                "",
+                "## Frozen Defaults And Contracts",
+                "",
+                *[f"- {item}" for item in frozen],
+                "",
+                "## Non-Goals",
+                "",
+                *[f"- {item}" for item in non_goals],
+                "",
+                "## Open Hooks",
+                "",
+                *[f"- {item}" for item in hooks],
+                "",
+            ]
+        ).strip() + "\n"
+
+    return {
+        "07_code/module_specs/01_data_and_interfaces.md": _spec(
+            "Module Spec 01: Data And Interfaces",
+            ["`code_blueprint.md` / Module Graph", "`code_blueprint.md` / Prototype File Tree", "`decision_log.md`"],
+            [
+                module_graph_excerpt or "当前主链路和数据流需要从 `code_blueprint.md` 的模块图继续细化。",
+                tree_excerpt or "当前原型文件树与数据落点需要从 `code_blueprint.md` 的文件树继续细化。",
+            ],
+            [
+                "不在这一页重复完整训练流程。",
+                "未明确冻结的字段契约不应被偷偷写死。",
+            ],
+            [
+                "继续补充数据字段、目录约定、接口输入输出。",
+                "继续把会话中新确认的契约写回 decision log 与本页。",
+            ],
+        ),
+        "07_code/module_specs/02_core_components.md": _spec(
+            "Module Spec 02: Core Components",
+            ["`code_blueprint.md` / Module Graph", "`decision_log.md`"],
+            [
+                module_graph_excerpt or "当前核心模块职责需要从模块图继续拆解。",
+            ],
+            [
+                "不在这一页承载全部实验或写作说明。",
+                "不把未采纳的备选方案写成主线默认值。",
+            ],
+            [
+                "继续补充组件职责、依赖、可替换边界。",
+                "如核心模块被收紧或替换，先更新 decision log。",
+            ],
+        ),
+        "07_code/module_specs/03_training_runtime.md": _spec(
+            "Module Spec 03: Training Runtime",
+            ["`code_blueprint.md` / Training Workflow", "`decision_log.md`"],
+            [
+                train_excerpt or "当前训练阶段、入口、日志和检查点规则需要从训练流程章节继续细化。",
+            ],
+            [
+                "不在这一页承担全部评估指标定义。",
+                "不把未确认的超参数当成最终冻结默认值。",
+            ],
+            [
+                "继续补充训练阶段拆分、失败门槛、日志频率和检查点规则。",
+                "继续记录哪些训练策略是主线，哪些只是备选消融。",
+            ],
+        ),
+        "07_code/module_specs/04_evaluation_protocol.md": _spec(
+            "Module Spec 04: Evaluation Protocol",
+            ["`code_blueprint.md` / Evaluation Script Checklist", "`decision_log.md`"],
+            [
+                eval_excerpt or "当前评估脚本、指标、基线和消融规则需要从评估清单章节继续细化。",
+            ],
+            [
+                "不把图像观感或展示性输出误写成主结论。",
+                "不遗漏测试集隔离、重复运行与统计汇总要求。",
+            ],
+            [
+                "继续补充主指标、结果文件、表格映射和消融规则。",
+                "继续把任何新增评估约束回填到 decision log 与本页。",
+            ],
+        ),
+    }
+
+
+def _default_blueprint_sync_checklist() -> str:
+    module_spec_lines = [f"- `07_code/module_specs/{name}`" for name in LAYERED_MODULE_SPEC_FILES]
+    return (
+        "# Blueprint Sync Checklist\n\n"
+        "## Goal\n\n"
+        "这份清单用于保证 code-stage 会话里已经确认的结构细节不会只停留在对话中，而会被同步回蓝图包。\n\n"
+        "## Step 1: Identify New Decisions\n\n"
+        "- 是否出现了新的“保留 / 采纳 / 收紧 / 降级为可选”结论？\n"
+        "- 是否新增了默认值、文件树变化、训练顺序、评估规则或接口契约？\n"
+        "- 如有，先更新 `07_code/decision_log.md`。\n\n"
+        "## Step 2: Update Module Specs\n\n"
+        + "\n".join(module_spec_lines)
+        + "\n- 按影响范围把新决策回填到对应规格页，而不是只改总览页。\n\n"
+        "## Step 3: Update Blueprint Overview\n\n"
+        "- 当冻结默认值、主流程、文件树或追溯关系变化时，同步更新 `07_code/code_blueprint.md`。\n\n"
+        "## Step 4: Check For Silent Drift\n\n"
+        "- 排查总览页是否仍保留过时默认值。\n"
+        "- 排查某个设计是否已降级为可选，但蓝图仍把它写成核心。\n"
+        "- 排查测试集隔离、日志、检查点或评估约束是否只出现在对话里。\n\n"
+        "## Step 5: Mark Open Items Explicitly\n\n"
+        "- 仍未冻结的问题必须写进 `code_blueprint.md` 的开放问题区域，而不是悬空。\n\n"
+        "## Exit Condition\n\n"
+        "- `decision_log.md` 已更新或确认无需更新\n"
+        "- 受影响的 `module_specs/*.md` 已回填\n"
+        "- `code_blueprint.md` 已同步总览、默认值与文件树\n"
+        "- 新增的未决问题已经被显式列出\n"
+    )
+
+
+def _existing_support_doc_text(path: Path, *, min_chars: int = 120, min_lines: int = 4) -> str:
+    if not path.exists():
+        return ""
+    text = _read_text(path).strip()
+    if not text:
+        return ""
+    if not _has_detailed_content(text, min_chars=min_chars, min_lines=min_lines):
+        return ""
+    return text + ("\n" if not text.endswith("\n") else "")
+
+
+def _valid_sync_checklist_text(project_dir: Path) -> str:
+    path = _layered_doc_paths(project_dir)["sync_checklist"]
+    if not path.exists():
+        return ""
+    text = _read_text(path).strip()
+    if not text:
+        return ""
+    if any(heading not in text for heading in LAYERED_SYNC_CHECKLIST_HEADINGS):
+        return ""
+    return text + ("\n" if not text.endswith("\n") else "")
+
+
+def _write_layered_support_docs(project_dir: Path, client: OpenAICompatClient | None = None) -> None:
+    ensure_dir(_module_specs_dir(project_dir))
+    paths = _layered_doc_paths(project_dir)
+
+    decision_text = ""
+    if client and client.available:
+        decision_text = _generate_decision_log_with_llm(project_dir, client)
+    if not decision_text:
+        decision_text = _existing_support_doc_text(paths["decision_log"], min_chars=180, min_lines=8) or _fallback_decision_log(project_dir)
+    write_text(paths["decision_log"], decision_text)
+
+    bundle: dict[str, str] = {}
+    if client and client.available:
+        bundle = _generate_module_specs_with_llm(project_dir, client)
+    fallback_bundle = _fallback_module_specs(project_dir)
+    for rel_path, fallback_text in fallback_bundle.items():
+        target_path = project_dir / rel_path
+        text = bundle.get(rel_path) or _existing_support_doc_text(target_path, min_chars=140, min_lines=6) or fallback_text
+        write_text(target_path, text)
+
+    sync_text = _valid_sync_checklist_text(project_dir) or _default_blueprint_sync_checklist()
+    write_text(paths["sync_checklist"], sync_text)
 
 
 def build_code_blueprint(project_dir: Path, client: OpenAICompatClient | None = None) -> tuple[Path, bool]:
@@ -909,6 +1478,7 @@ def build_code_blueprint(project_dir: Path, client: OpenAICompatClient | None = 
 
     text = _normalize_blueprint_text(text, project_dir, truncated=truncated)
     write_text(out_path, text)
+    _write_layered_support_docs(project_dir, client=client)
     return out_path, truncated
 
 
@@ -954,6 +1524,7 @@ def continue_code_blueprint(project_dir: Path, client: OpenAICompatClient | None
         merged = _fallback_blueprint(project_dir)
     merged = _normalize_blueprint_text(merged, project_dir, truncated=truncated)
     write_text(out_path, merged)
+    _write_layered_support_docs(project_dir, client=client)
     return out_path, truncated
 
 
@@ -974,6 +1545,8 @@ def project_code_artifact_summary(
         if path.name in BLUEPRINT_EXCLUDED_NAMES:
             continue
         if "__pycache__" in path.parts:
+            continue
+        if "module_specs" in path.parts:
             continue
         if path.suffix.lower() not in CODE_ARTIFACT_EXTENSIONS:
             continue

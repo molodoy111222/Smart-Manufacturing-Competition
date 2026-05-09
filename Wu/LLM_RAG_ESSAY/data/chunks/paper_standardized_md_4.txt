@@ -1,15 +1,56 @@
-#### 1.2.4 扰动估计与执行器容错控制
+he exploration process, we define the probability
+𝑝𝑝(𝑠𝑠) of encountering a state 𝑠𝑠 as:
 
-实际海洋环境中，USV运动持续受到环境扰动的影响，包括海洋扰动、洋流引起的侧滑角变化以及模型不确定性等因素。这些扰动可能损害系统稳定性，构成控制器设计的主要挑战之一[Ref5]。
+𝑝𝑝(𝑠𝑠) = � 𝑝𝑝(𝑠𝑠𝑖𝑖|, 𝑠𝑠𝑖𝑖−1, … , 𝑠𝑠1)
+𝑇𝑇
+𝑖𝑖=1
+(1)
+The exploration reward 𝑟𝑟𝑒𝑒 is computed for each novel state
+identified during the trajectory, and the total exploration
+reward is the sum of rewards for all novel states:
 
-针对扰动估计问题，扩展状态观测器及其固定时间变体被广泛采用。固定时间扩展状态观测器能够提供集总扰动的精确估计，包括未知环境扰动与执行器故障的叠加效应[Ref3]。同步设计的固定时间侧滑角观测器则用于应对洋流引起的时变侧滑角问题，以提升跟踪精度[Ref3]。
-
-积分终端滑模控制作为一种改进的滑模控制方法，通过引入积分项增强了收敛速度与稳态性能。结合扰动观测器的积分终端滑模控制策略已在异构USV-AUV协同系统中得到验证，能够实现有限时间收敛并保持对扰动的鲁棒性[Ref5]。
-
-在执行器饱和约束处理方面，辅助动态系统方法被证明是行之有效的技术手段[Ref4]。该方法通过引入辅助状态向量来处理控制输入与期望输入之间的偏差，其数学形式为：
-
-$$
-\dot{\xi}_{i1} = -L_{i1} \xi_{i1} + a_{id} R(\psi_i) \xi_{i2}, \quad \dot{\xi}_{i2} = -L_{i2} \xi_{i2} + M_i^{-1} \Delta\tau_i
-$$
-
-其中 $a_{id} = d_i + a_{i0}$，$d_i = \sum_{j \in \mathcal{N}_i} a_{ij}$ 表示智能体 $i$ 的邻居节点数，$\Delta\tau_i = \tau_i - \tau_{ic}$ 为实际控制输入与理想控制输入之差[Ref4]。
+𝑅𝑅𝑒𝑒= � 𝑟𝑟𝑒𝑒(𝑡𝑡)
+𝑡𝑡𝑡𝑡𝑇𝑇
+(2)
+The EECL module is trained to maximize this exploration
+reward, thereby improving the agent's ability to discover new
+strategies and optimize its policy effectively.
+By promoting extensive exploration, the EECL module
+helps the agent to avoid local optima and enhances its
+adaptability to dynamic environments.
+B. State Storage and Management
+The EECL module employs a state buffer to store
+previously encountered states and a KDTree for efficient state
+management. This approach ensures that the module can
+quickly and accurately identify whether a new state is novel.
+• State Buffer : Stores the states encountered during
+training. If the buffer reaches its maximum capacity,
+the oldest states are removed to accommodate new
+ones.
+• KDTree Construction : Organizes the stor ed states
+into a KDTree data structure, which facilitates efficient
+nearest neighbor searches and comparisons.
+The buffer and KDTree are updated as follows:
+𝐵𝐵𝐵𝐵𝐵𝐵𝐵𝐵𝐵𝐵𝑟𝑟← 𝐵𝐵𝐵𝐵𝐵𝐵𝐵𝐵𝐵𝐵𝑟𝑟∪ {𝑠𝑠} (3)
+𝐾𝐾𝐾𝐾𝑇𝑇𝑟𝑟𝐵𝐵𝐵𝐵← 𝐾𝐾𝐾𝐾𝑇𝑇𝑟𝑟𝐵𝐵𝐵𝐵(𝐵𝐵𝐵𝐵𝐵𝐵𝐵𝐵𝐵𝐵𝑟𝑟) (4)
+C. Novel State Identification
+To identify novel states, the EECL module compares each
+new state with the states stored in the KDTree using Euclidean
+distance. A state is considered novel if its distance to the
+nearest neighbor in the KDTree exceeds a predefined
+threshold 𝜖𝜖.
+Let 𝑠𝑠 be a new state and 𝑠𝑠′ be the nearest neighbor in the
+KDTree. The state
+𝑠𝑠 is novel if:
+||𝑠𝑠− 𝑠𝑠′||2 ≥ 𝜖𝜖 (5)
+If a state is determined to be novel, it is added to the state
+buffer and the KDTree is updated accordingly.
+D. Reward Assignment
+Once a novel state is identified, the EECL module assigns
+an exploration reward to the agent. This reward is initially set
+to a maximum value and decays over time, balancing
+exploration and exploitation.
+The exploration reward can be formulated as:
+𝑟𝑟𝑒𝑒= 𝑟𝑟𝑚𝑚𝑚𝑚𝑚𝑚× 𝛾𝛾𝑛𝑛 (6)
+where:
+• 𝑟𝑟𝑚𝑚𝑚𝑚𝑚𝑚 is the initial maximum explora

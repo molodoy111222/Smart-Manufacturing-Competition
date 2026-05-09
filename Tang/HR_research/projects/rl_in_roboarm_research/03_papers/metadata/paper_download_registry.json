@@ -1,6 +1,650 @@
 {
-  "doi:10.1109/tfuzz.2019.2923963": {
-    "identity": "doi:10.1109/tfuzz.2019.2923963",
+  "arnumber:10005004": {
+    "identity": "arnumber:10005004",
+    "source": "seeded_from_existing_project",
+    "title": "Multi-Task Reinforcement Learning for Distribution System Voltage Control With Topology Changes",
+    "arnumber": "10005004",
+    "doi": "10.1109/TSG.2022.3233766",
+    "year": "2023",
+    "document_url": "https://ieeexplore.ieee.org/document/10005004/",
+    "pdfLink": "https://ieeexplore.ieee.org/stamp/stamp.jsp?tp=&arnumber=10005004",
+    "downloaded": true,
+    "pdf_files": [
+      "D:\\Smart Manufacturing Competition\\Tang\\HR_research\\projects\\rl_in_roboarm_research\\03_papers\\pdfs\\1.pdf"
+    ],
+    "first_seen_at": "2026-04-22T14:13:03",
+    "last_seen_at": "2026-04-22T14:19:28",
+    "notes": "Seeded from existing local metadata and PDFs before follow-up re-search."
+  },
+  "arnumber:10250993": {
+    "identity": "arnumber:10250993",
+    "source": "seeded_from_existing_project",
+    "title": "Human-Guided Reinforcement Learning With Sim-to-Real Transfer for Autonomous Navigation",
+    "arnumber": "10250993",
+    "doi": "10.1109/TPAMI.2023.3314762",
+    "year": "2023",
+    "document_url": "https://ieeexplore.ieee.org/document/10250993/",
+    "pdfLink": "https://ieeexplore.ieee.org/stamp/stamp.jsp?tp=&arnumber=10250993",
+    "downloaded": true,
+    "pdf_files": [
+      "D:\\Smart Manufacturing Competition\\Tang\\HR_research\\projects\\rl_in_roboarm_research\\03_papers\\pdfs\\2.pdf"
+    ],
+    "first_seen_at": "2026-04-22T14:13:03",
+    "last_seen_at": "2026-04-22T14:19:28",
+    "notes": "Seeded from existing local metadata and PDFs before follow-up re-search."
+  },
+  "arnumber:10306453": {
+    "identity": "arnumber:10306453",
+    "source": "seeded_from_existing_project",
+    "title": "Deep Reinforcement Learning",
+    "arnumber": "10306453",
+    "doi": "10.1109/ICCCNT56998.2023.10306453",
+    "year": "2023",
+    "document_url": "https://ieeexplore.ieee.org/document/10306453/",
+    "pdfLink": "https://ieeexplore.ieee.org/stamp/stamp.jsp?tp=&arnumber=10306453",
+    "downloaded": true,
+    "pdf_files": [
+      "D:\\Smart Manufacturing Competition\\Tang\\HR_research\\projects\\rl_in_roboarm_research\\03_papers\\pdfs\\3.pdf"
+    ],
+    "first_seen_at": "2026-04-22T14:13:03",
+    "last_seen_at": "2026-04-22T14:19:28",
+    "notes": "Seeded from existing local metadata and PDFs before follow-up re-search."
+  },
+  "arnumber:10317662": {
+    "identity": "arnumber:10317662",
+    "source": "seeded_from_existing_project",
+    "title": "Autonomous Pick-and-Place using Excavator Based on Deep Reinforcement Learning",
+    "arnumber": "10317662",
+    "doi": "10.1109/ICITEE59582.2023.10317662",
+    "year": "2023",
+    "document_url": "https://ieeexplore.ieee.org/document/10317662/",
+    "pdfLink": "https://ieeexplore.ieee.org/stamp/stamp.jsp?tp=&arnumber=10317662",
+    "downloaded": true,
+    "pdf_files": [
+      "D:\\Smart Manufacturing Competition\\Tang\\HR_research\\projects\\rl_in_roboarm_research\\03_papers\\pdfs\\4.pdf"
+    ],
+    "first_seen_at": "2026-04-22T14:13:03",
+    "last_seen_at": "2026-04-22T14:19:28",
+    "notes": "Seeded from existing local metadata and PDFs before follow-up re-search."
+  },
+  "arnumber:10467705": {
+    "identity": "arnumber:10467705",
+    "source": "seeded_from_existing_project",
+    "title": "Advanced Multi-task Reinforcement Learning Utilising Task-Adaptive Episodic Memory with Hypernetwork Integration",
+    "arnumber": "10467705",
+    "doi": "10.1109/IDCIoT59759.2024.10467705",
+    "year": "2024",
+    "document_url": "https://ieeexplore.ieee.org/document/10467705/",
+    "pdfLink": "https://ieeexplore.ieee.org/stamp/stamp.jsp?tp=&arnumber=10467705",
+    "downloaded": true,
+    "pdf_files": [
+      "D:\\Smart Manufacturing Competition\\Tang\\HR_research\\projects\\rl_in_roboarm_research\\03_papers\\pdfs\\5.pdf"
+    ],
+    "first_seen_at": "2026-04-22T14:13:03",
+    "last_seen_at": "2026-04-22T14:19:28",
+    "notes": "Seeded from existing local metadata and PDFs before follow-up re-search."
+  },
+  "arnumber:10480465": {
+    "identity": "arnumber:10480465",
+    "source": "seeded_from_existing_project",
+    "title": "Multi-Task Deep Reinforcement Learning for Terahertz NOMA Resource Allocation With Hybrid Discrete and Continuous Actions",
+    "arnumber": "10480465",
+    "doi": "10.1109/TVT.2024.3381238",
+    "year": "2024",
+    "document_url": "https://ieeexplore.ieee.org/document/10480465/",
+    "pdfLink": "https://ieeexplore.ieee.org/stamp/stamp.jsp?tp=&arnumber=10480465",
+    "downloaded": true,
+    "pdf_files": [
+      "D:\\Smart Manufacturing Competition\\Tang\\HR_research\\projects\\rl_in_roboarm_research\\03_papers\\pdfs\\6.pdf"
+    ],
+    "first_seen_at": "2026-04-22T14:13:03",
+    "last_seen_at": "2026-04-22T14:19:28",
+    "notes": "Seeded from existing local metadata and PDFs before follow-up re-search."
+  },
+  "arnumber:10528514": {
+    "identity": "arnumber:10528514",
+    "source": "seeded_from_existing_project",
+    "title": "A Motion Planning Approach of Mobile Robots Based on Multi-Task Deep Reinforcement Learning",
+    "arnumber": "10528514",
+    "doi": "10.1109/ACAIT60137.2023.10528514",
+    "year": "2023",
+    "document_url": "https://ieeexplore.ieee.org/document/10528514/",
+    "pdfLink": "https://ieeexplore.ieee.org/stamp/stamp.jsp?tp=&arnumber=10528514",
+    "downloaded": true,
+    "pdf_files": [
+      "D:\\Smart Manufacturing Competition\\Tang\\HR_research\\projects\\rl_in_roboarm_research\\03_papers\\pdfs\\7.pdf"
+    ],
+    "first_seen_at": "2026-04-22T14:13:03",
+    "last_seen_at": "2026-04-22T14:19:28",
+    "notes": "Seeded from existing local metadata and PDFs before follow-up re-search."
+  },
+  "arnumber:10533086": {
+    "identity": "arnumber:10533086",
+    "source": "seeded_from_existing_project",
+    "title": "Optimizing Hybrid Multi-Task Deep Reinforcement Learning: Diverse Perspectives",
+    "arnumber": "10533086",
+    "doi": "10.1109/ICCA62361.2024.10533086",
+    "year": "2024",
+    "document_url": "https://ieeexplore.ieee.org/document/10533086/",
+    "pdfLink": "https://ieeexplore.ieee.org/stamp/stamp.jsp?tp=&arnumber=10533086",
+    "downloaded": true,
+    "pdf_files": [
+      "D:\\Smart Manufacturing Competition\\Tang\\HR_research\\projects\\rl_in_roboarm_research\\03_papers\\pdfs\\8.pdf"
+    ],
+    "first_seen_at": "2026-04-22T14:13:03",
+    "last_seen_at": "2026-04-22T14:19:28",
+    "notes": "Seeded from existing local metadata and PDFs before follow-up re-search."
+  },
+  "arnumber:10535508": {
+    "identity": "arnumber:10535508",
+    "source": "seeded_from_existing_project",
+    "title": "Decoupling Patrolling Tasks for Water Quality Monitoring: A Multi-Agent Deep Reinforcement Learning Approach",
+    "arnumber": "10535508",
+    "doi": "10.1109/ACCESS.2024.3403790",
+    "year": "2024",
+    "document_url": "https://ieeexplore.ieee.org/document/10535508/",
+    "pdfLink": "https://ieeexplore.ieee.org/stamp/stamp.jsp?tp=&arnumber=10535508",
+    "downloaded": true,
+    "pdf_files": [
+      "D:\\Smart Manufacturing Competition\\Tang\\HR_research\\projects\\rl_in_roboarm_research\\03_papers\\pdfs\\9.pdf"
+    ],
+    "first_seen_at": "2026-04-22T14:13:03",
+    "last_seen_at": "2026-04-22T14:19:28",
+    "notes": "Seeded from existing local metadata and PDFs before follow-up re-search."
+  },
+  "arnumber:10540995": {
+    "identity": "arnumber:10540995",
+    "source": "seeded_from_existing_project",
+    "title": "Sim-to-Real Transfer for Robotics using Model-free Curriculum Reinforcement Learning",
+    "arnumber": "10540995",
+    "doi": "10.1109/ICIT58233.2024.10540995",
+    "year": "2024",
+    "document_url": "https://ieeexplore.ieee.org/document/10540995/",
+    "pdfLink": "https://ieeexplore.ieee.org/stamp/stamp.jsp?tp=&arnumber=10540995",
+    "downloaded": true,
+    "pdf_files": [
+      "D:\\Smart Manufacturing Competition\\Tang\\HR_research\\projects\\rl_in_roboarm_research\\03_papers\\pdfs\\10.pdf"
+    ],
+    "first_seen_at": "2026-04-22T14:13:03",
+    "last_seen_at": "2026-04-22T14:19:28",
+    "notes": "Seeded from existing local metadata and PDFs before follow-up re-search."
+  },
+  "arnumber:10554328": {
+    "identity": "arnumber:10554328",
+    "source": "seeded_from_existing_project",
+    "title": "Research on Control Problems of vectored thruster AUVs with deep reinforcement learning",
+    "arnumber": "10554328",
+    "doi": "10.1109/IDITR62018.2024.10554328",
+    "year": "2024",
+    "document_url": "https://ieeexplore.ieee.org/document/10554328/",
+    "pdfLink": "https://ieeexplore.ieee.org/stamp/stamp.jsp?tp=&arnumber=10554328",
+    "downloaded": true,
+    "pdf_files": [
+      "D:\\Smart Manufacturing Competition\\Tang\\HR_research\\projects\\rl_in_roboarm_research\\03_papers\\pdfs\\11.pdf"
+    ],
+    "first_seen_at": "2026-04-22T14:13:03",
+    "last_seen_at": "2026-04-22T14:19:28",
+    "notes": "Seeded from existing local metadata and PDFs before follow-up re-search."
+  },
+  "arnumber:10591259": {
+    "identity": "arnumber:10591259",
+    "source": "seeded_from_existing_project",
+    "title": "Enhancing 3D Trajectory Tracking of Robotic Manipulator Using Sequential Deep Reinforcement Learning with Disturbance Rejection",
+    "arnumber": "10591259",
+    "doi": "10.23919/ECC64448.2024.10591259",
+    "year": "2024",
+    "document_url": "https://ieeexplore.ieee.org/document/10591259/",
+    "pdfLink": "https://ieeexplore.ieee.org/stamp/stamp.jsp?tp=&arnumber=10591259",
+    "downloaded": true,
+    "pdf_files": [
+      "D:\\Smart Manufacturing Competition\\Tang\\HR_research\\projects\\rl_in_roboarm_research\\03_papers\\pdfs\\12.pdf"
+    ],
+    "first_seen_at": "2026-04-22T14:13:03",
+    "last_seen_at": "2026-04-22T14:19:28",
+    "notes": "Seeded from existing local metadata and PDFs before follow-up re-search."
+  },
+  "arnumber:10598678": {
+    "identity": "arnumber:10598678",
+    "source": "seeded_from_existing_project",
+    "title": "High-Speed Trajectory Tracking Control for Quadrotors via Deep Reinforcement Learning",
+    "arnumber": "10598678",
+    "doi": "10.1109/YAC63405.2024.10598678",
+    "year": "2024",
+    "document_url": "https://ieeexplore.ieee.org/document/10598678/",
+    "pdfLink": "https://ieeexplore.ieee.org/stamp/stamp.jsp?tp=&arnumber=10598678",
+    "downloaded": true,
+    "pdf_files": [
+      "D:\\Smart Manufacturing Competition\\Tang\\HR_research\\projects\\rl_in_roboarm_research\\03_papers\\pdfs\\13.pdf"
+    ],
+    "first_seen_at": "2026-04-22T14:13:03",
+    "last_seen_at": "2026-04-22T14:19:28",
+    "notes": "Seeded from existing local metadata and PDFs before follow-up re-search."
+  },
+  "arnumber:10737545": {
+    "identity": "arnumber:10737545",
+    "source": "seeded_from_existing_project",
+    "title": "A Survey on Sim-to-Real Transfer Methods for Robotic Manipulation",
+    "arnumber": "10737545",
+    "doi": "10.1109/SISY62279.2024.10737545",
+    "year": "2024",
+    "document_url": "https://ieeexplore.ieee.org/document/10737545/",
+    "pdfLink": "https://ieeexplore.ieee.org/stamp/stamp.jsp?tp=&arnumber=10737545",
+    "downloaded": true,
+    "pdf_files": [
+      "D:\\Smart Manufacturing Competition\\Tang\\HR_research\\projects\\rl_in_roboarm_research\\03_papers\\pdfs\\14.pdf"
+    ],
+    "first_seen_at": "2026-04-22T14:13:03",
+    "last_seen_at": "2026-04-22T14:19:28",
+    "notes": "Seeded from existing local metadata and PDFs before follow-up re-search."
+  },
+  "arnumber:10802831": {
+    "identity": "arnumber:10802831",
+    "source": "seeded_from_existing_project",
+    "title": "The Power of Input: Benchmarking Zero-Shot Sim-to-Real Transfer of Reinforcement Learning Control Policies for Quadrotor Control",
+    "arnumber": "10802831",
+    "doi": "10.1109/IROS58592.2024.10802831",
+    "year": "2024",
+    "document_url": "https://ieeexplore.ieee.org/document/10802831/",
+    "pdfLink": "https://ieeexplore.ieee.org/stamp/stamp.jsp?tp=&arnumber=10802831",
+    "downloaded": true,
+    "pdf_files": [
+      "D:\\Smart Manufacturing Competition\\Tang\\HR_research\\projects\\rl_in_roboarm_research\\03_papers\\pdfs\\15.pdf"
+    ],
+    "first_seen_at": "2026-04-22T14:13:03",
+    "last_seen_at": "2026-04-22T14:19:28",
+    "notes": "Seeded from existing local metadata and PDFs before follow-up re-search."
+  },
+  "arnumber:10827283": {
+    "identity": "arnumber:10827283",
+    "source": "seeded_from_existing_project",
+    "title": "Analyzing State Space Similarities for Multi-Task Deep Reinforcement Learning in Atari Games",
+    "arnumber": "10827283",
+    "doi": "10.1109/ICTC62082.2024.10827283",
+    "year": "2024",
+    "document_url": "https://ieeexplore.ieee.org/document/10827283/",
+    "pdfLink": "https://ieeexplore.ieee.org/stamp/stamp.jsp?tp=&arnumber=10827283",
+    "downloaded": true,
+    "pdf_files": [
+      "D:\\Smart Manufacturing Competition\\Tang\\HR_research\\projects\\rl_in_roboarm_research\\03_papers\\pdfs\\16.pdf"
+    ],
+    "first_seen_at": "2026-04-22T14:13:03",
+    "last_seen_at": "2026-04-22T14:19:28",
+    "notes": "Seeded from existing local metadata and PDFs before follow-up re-search."
+  },
+  "arnumber:10836789": {
+    "identity": "arnumber:10836789",
+    "source": "seeded_from_existing_project",
+    "title": "Adaptive Control Scheme for USV Trajectory Tracking Under Complex Environmental Disturbances via Deep Reinforcement Learning",
+    "arnumber": "10836789",
+    "doi": "10.1109/JIOT.2025.3528049",
+    "year": "2025",
+    "document_url": "https://ieeexplore.ieee.org/document/10836789/",
+    "pdfLink": "https://ieeexplore.ieee.org/stamp/stamp.jsp?tp=&arnumber=10836789",
+    "downloaded": true,
+    "pdf_files": [
+      "D:\\Smart Manufacturing Competition\\Tang\\HR_research\\projects\\rl_in_roboarm_research\\03_papers\\pdfs\\17.pdf"
+    ],
+    "first_seen_at": "2026-04-22T14:13:03",
+    "last_seen_at": "2026-04-22T14:19:28",
+    "notes": "Seeded from existing local metadata and PDFs before follow-up re-search."
+  },
+  "arnumber:10839915": {
+    "identity": "arnumber:10839915",
+    "source": "seeded_from_existing_project",
+    "title": "Reinforcement Learning-based AUV Trajectory Tracking and Obstacle Avoidance Control in Wave Disturbance Environments",
+    "arnumber": "10839915",
+    "doi": "10.1109/ICUS61736.2024.10839915",
+    "year": "2024",
+    "document_url": "https://ieeexplore.ieee.org/document/10839915/",
+    "pdfLink": "https://ieeexplore.ieee.org/stamp/stamp.jsp?tp=&arnumber=10839915",
+    "downloaded": true,
+    "pdf_files": [
+      "D:\\Smart Manufacturing Competition\\Tang\\HR_research\\projects\\rl_in_roboarm_research\\03_papers\\pdfs\\18.pdf"
+    ],
+    "first_seen_at": "2026-04-22T14:13:03",
+    "last_seen_at": "2026-04-22T14:19:28",
+    "notes": "Seeded from existing local metadata and PDFs before follow-up re-search."
+  },
+  "arnumber:10840140": {
+    "identity": "arnumber:10840140",
+    "source": "seeded_from_existing_project",
+    "title": "A Federated Learning Client Selection Method via Multi-Task Deep Reinforcement Learning",
+    "arnumber": "10840140",
+    "doi": "10.1109/ICUS61736.2024.10840140",
+    "year": "2024",
+    "document_url": "https://ieeexplore.ieee.org/document/10840140/",
+    "pdfLink": "https://ieeexplore.ieee.org/stamp/stamp.jsp?tp=&arnumber=10840140",
+    "downloaded": true,
+    "pdf_files": [
+      "D:\\Smart Manufacturing Competition\\Tang\\HR_research\\projects\\rl_in_roboarm_research\\03_papers\\pdfs\\19.pdf"
+    ],
+    "first_seen_at": "2026-04-22T14:13:03",
+    "last_seen_at": "2026-04-22T14:19:28",
+    "notes": "Seeded from existing local metadata and PDFs before follow-up re-search."
+  },
+  "arnumber:10903593": {
+    "identity": "arnumber:10903593",
+    "source": "seeded_from_existing_project",
+    "title": "Control of Cable Driven Parallel Robots Through Deep Reinforcement Learning",
+    "arnumber": "10903593",
+    "doi": "10.1109/ICRoM64545.2024.10903593",
+    "year": "2024",
+    "document_url": "https://ieeexplore.ieee.org/document/10903593/",
+    "pdfLink": "https://ieeexplore.ieee.org/stamp/stamp.jsp?tp=&arnumber=10903593",
+    "downloaded": true,
+    "pdf_files": [
+      "D:\\Smart Manufacturing Competition\\Tang\\HR_research\\projects\\rl_in_roboarm_research\\03_papers\\pdfs\\20.pdf"
+    ],
+    "first_seen_at": "2026-04-22T14:13:03",
+    "last_seen_at": "2026-04-22T14:19:28",
+    "notes": "Seeded from existing local metadata and PDFs before follow-up re-search."
+  },
+  "arnumber:10903601": {
+    "identity": "arnumber:10903601",
+    "source": "seeded_from_existing_project",
+    "title": "Control of Continuum Manipulators with Shape Constraints via Deep Reinforcement Learning",
+    "arnumber": "10903601",
+    "doi": "10.1109/ICRoM64545.2024.10903601",
+    "year": "2024",
+    "document_url": "https://ieeexplore.ieee.org/document/10903601/",
+    "pdfLink": "https://ieeexplore.ieee.org/stamp/stamp.jsp?tp=&arnumber=10903601",
+    "downloaded": true,
+    "pdf_files": [
+      "D:\\Smart Manufacturing Competition\\Tang\\HR_research\\projects\\rl_in_roboarm_research\\03_papers\\pdfs\\21.pdf"
+    ],
+    "first_seen_at": "2026-04-22T14:13:03",
+    "last_seen_at": "2026-04-22T14:19:28",
+    "notes": "Seeded from existing local metadata and PDFs before follow-up re-search."
+  },
+  "arnumber:10986448": {
+    "identity": "arnumber:10986448",
+    "source": "seeded_from_existing_project",
+    "title": "Deep Reinforcement Learning For A Four Degree Of Freedom Robot Arm Accelerated By Human Demonstration",
+    "arnumber": "10986448",
+    "doi": "10.1109/ICDT63985.2025.10986448",
+    "year": "2025",
+    "document_url": "https://ieeexplore.ieee.org/document/10986448/",
+    "pdfLink": "https://ieeexplore.ieee.org/stamp/stamp.jsp?tp=&arnumber=10986448",
+    "downloaded": false,
+    "pdf_files": [],
+    "first_seen_at": "2026-04-22T14:13:03",
+    "last_seen_at": "2026-04-22T14:19:28",
+    "notes": "Seeded from existing local metadata and PDFs before follow-up re-search."
+  },
+  "arnumber:11029019": {
+    "identity": "arnumber:11029019",
+    "source": "seeded_from_existing_project",
+    "title": "Dynamic Split Computing Framework for Multi-Task Learning Models: A Deep Reinforcement Learning Approach",
+    "arnumber": "11029019",
+    "doi": "10.1109/ACCESS.2025.3578009",
+    "year": "2025",
+    "document_url": "https://ieeexplore.ieee.org/document/11029019/",
+    "pdfLink": "https://ieeexplore.ieee.org/stamp/stamp.jsp?tp=&arnumber=11029019",
+    "downloaded": true,
+    "pdf_files": [
+      "D:\\Smart Manufacturing Competition\\Tang\\HR_research\\projects\\rl_in_roboarm_research\\03_papers\\pdfs\\23.pdf"
+    ],
+    "first_seen_at": "2026-04-22T14:13:03",
+    "last_seen_at": "2026-04-22T14:19:28",
+    "notes": "Seeded from existing local metadata and PDFs before follow-up re-search."
+  },
+  "arnumber:11039829": {
+    "identity": "arnumber:11039829",
+    "source": "seeded_from_existing_project",
+    "title": "Sim-to-Real Transfer of Deep Reinforcement Learning Agents for Online Coverage Path Planning",
+    "arnumber": "11039829",
+    "doi": "10.1109/ACCESS.2025.3581035",
+    "year": "2025",
+    "document_url": "https://ieeexplore.ieee.org/document/11039829/",
+    "pdfLink": "https://ieeexplore.ieee.org/stamp/stamp.jsp?tp=&arnumber=11039829",
+    "downloaded": true,
+    "pdf_files": [
+      "D:\\Smart Manufacturing Competition\\Tang\\HR_research\\projects\\rl_in_roboarm_research\\03_papers\\pdfs\\24.pdf"
+    ],
+    "first_seen_at": "2026-04-22T14:13:03",
+    "last_seen_at": "2026-04-22T14:19:28",
+    "notes": "Seeded from existing local metadata and PDFs before follow-up re-search."
+  },
+  "arnumber:11087105": {
+    "identity": "arnumber:11087105",
+    "source": "seeded_from_existing_project",
+    "title": "Deep Reinforcement Learning-based Multi-task Optimization Algorithm for Industrial Robots",
+    "arnumber": "11087105",
+    "doi": "10.1109/ECIS65594.2025.11087105",
+    "year": "2025",
+    "document_url": "https://ieeexplore.ieee.org/document/11087105/",
+    "pdfLink": "https://ieeexplore.ieee.org/stamp/stamp.jsp?tp=&arnumber=11087105",
+    "downloaded": true,
+    "pdf_files": [
+      "D:\\Smart Manufacturing Competition\\Tang\\HR_research\\projects\\rl_in_roboarm_research\\03_papers\\pdfs\\25.pdf"
+    ],
+    "first_seen_at": "2026-04-22T14:13:03",
+    "last_seen_at": "2026-04-22T14:19:28",
+    "notes": "Seeded from existing local metadata and PDFs before follow-up re-search."
+  },
+  "arnumber:11104598": {
+    "identity": "arnumber:11104598",
+    "source": "seeded_from_existing_project",
+    "title": "Sim-to-Real transfer for AUV fault control with Deep Reinforcement Learning",
+    "arnumber": "11104598",
+    "doi": "10.1109/OCEANS58557.2025.11104598",
+    "year": "2025",
+    "document_url": "https://ieeexplore.ieee.org/document/11104598/",
+    "pdfLink": "https://ieeexplore.ieee.org/stamp/stamp.jsp?tp=&arnumber=11104598",
+    "downloaded": true,
+    "pdf_files": [
+      "D:\\Smart Manufacturing Competition\\Tang\\HR_research\\projects\\rl_in_roboarm_research\\03_papers\\pdfs\\26.pdf"
+    ],
+    "first_seen_at": "2026-04-22T14:13:03",
+    "last_seen_at": "2026-04-22T14:19:28",
+    "notes": "Seeded from existing local metadata and PDFs before follow-up re-search."
+  },
+  "arnumber:11117881": {
+    "identity": "arnumber:11117881",
+    "source": "seeded_from_existing_project",
+    "title": "The Research on Adaptive Topology Reconfiguration Algorithm for Medium Voltage Distribution Networks Based on Deep Reinforcement Learning",
+    "arnumber": "11117881",
+    "doi": "10.1109/IAECST64597.2024.11117881",
+    "year": "2024",
+    "document_url": "https://ieeexplore.ieee.org/document/11117881/",
+    "pdfLink": "https://ieeexplore.ieee.org/stamp/stamp.jsp?tp=&arnumber=11117881",
+    "downloaded": true,
+    "pdf_files": [
+      "D:\\Smart Manufacturing Competition\\Tang\\HR_research\\projects\\rl_in_roboarm_research\\03_papers\\pdfs\\27.pdf"
+    ],
+    "first_seen_at": "2026-04-22T14:13:03",
+    "last_seen_at": "2026-04-22T14:19:28",
+    "notes": "Seeded from existing local metadata and PDFs before follow-up re-search."
+  },
+  "arnumber:11213274": {
+    "identity": "arnumber:11213274",
+    "source": "seeded_from_existing_project",
+    "title": "Trajectory Tracking Control for Autonomous Driving Adaptive Cruise Control by Fusion of Model Predictive Control and Deep Reinforcement Learning",
+    "arnumber": "11213274",
+    "doi": "10.1109/IoTAAI66837.2025.11213274",
+    "year": "2025",
+    "document_url": "https://ieeexplore.ieee.org/document/11213274/",
+    "pdfLink": "https://ieeexplore.ieee.org/stamp/stamp.jsp?tp=&arnumber=11213274",
+    "downloaded": true,
+    "pdf_files": [
+      "D:\\Smart Manufacturing Competition\\Tang\\HR_research\\projects\\rl_in_roboarm_research\\03_papers\\pdfs\\28.pdf"
+    ],
+    "first_seen_at": "2026-04-22T14:13:03",
+    "last_seen_at": "2026-04-22T14:19:28",
+    "notes": "Seeded from existing local metadata and PDFs before follow-up re-search."
+  },
+  "arnumber:11221051": {
+    "identity": "arnumber:11221051",
+    "source": "seeded_from_existing_project",
+    "title": "Energy-Efficient Trajectory Tracking for Novel Hybrid UAV via Deep Reinforcement Learning",
+    "arnumber": "11221051",
+    "doi": "10.1109/IECON58223.2025.11221051",
+    "year": "2025",
+    "document_url": "https://ieeexplore.ieee.org/document/11221051/",
+    "pdfLink": "https://ieeexplore.ieee.org/stamp/stamp.jsp?tp=&arnumber=11221051",
+    "downloaded": true,
+    "pdf_files": [
+      "D:\\Smart Manufacturing Competition\\Tang\\HR_research\\projects\\rl_in_roboarm_research\\03_papers\\pdfs\\29.pdf"
+    ],
+    "first_seen_at": "2026-04-22T14:13:03",
+    "last_seen_at": "2026-04-22T14:19:28",
+    "notes": "Seeded from existing local metadata and PDFs before follow-up re-search."
+  },
+  "arnumber:11245393": {
+    "identity": "arnumber:11245393",
+    "source": "seeded_from_existing_project",
+    "title": "Multi-Task Learning-Based Adaptive Soft Actor-Critic for Real-Time UAV Trajectory Planning",
+    "arnumber": "11245393",
+    "doi": "10.1109/ISPA67752.2025.00167",
+    "year": "2025",
+    "document_url": "https://ieeexplore.ieee.org/document/11245393/",
+    "pdfLink": "https://ieeexplore.ieee.org/stamp/stamp.jsp?tp=&arnumber=11245393",
+    "downloaded": true,
+    "pdf_files": [
+      "D:\\Smart Manufacturing Competition\\Tang\\HR_research\\projects\\rl_in_roboarm_research\\03_papers\\pdfs\\30.pdf"
+    ],
+    "first_seen_at": "2026-04-22T14:13:03",
+    "last_seen_at": "2026-04-22T14:19:28",
+    "notes": "Seeded from existing local metadata and PDFs before follow-up re-search."
+  },
+  "arnumber:11283700": {
+    "identity": "arnumber:11283700",
+    "source": "seeded_from_existing_project",
+    "title": "Optimization of PID Controller for Robotic Arm Tracking Using Particle Swarm Optimization and Deep Reinforcement Learning",
+    "arnumber": "11283700",
+    "doi": "10.1109/ICSET65917.2025.11283700",
+    "year": "2025",
+    "document_url": "https://ieeexplore.ieee.org/document/11283700/",
+    "pdfLink": "https://ieeexplore.ieee.org/stamp/stamp.jsp?tp=&arnumber=11283700",
+    "downloaded": true,
+    "pdf_files": [
+      "D:\\Smart Manufacturing Competition\\Tang\\HR_research\\projects\\rl_in_roboarm_research\\03_papers\\pdfs\\31.pdf"
+    ],
+    "first_seen_at": "2026-04-22T14:13:03",
+    "last_seen_at": "2026-04-22T14:19:28",
+    "notes": "Seeded from existing local metadata and PDFs before follow-up re-search."
+  },
+  "arnumber:11293722": {
+    "identity": "arnumber:11293722",
+    "source": "seeded_from_existing_project",
+    "title": "Long-short time memory-driven deep reinforcement learning approaches for trajectory tracking control of ground mobile vehicle",
+    "arnumber": "11293722",
+    "doi": "10.1109/ICARM65671.2025.11293722",
+    "year": "2025",
+    "document_url": "https://ieeexplore.ieee.org/document/11293722/",
+    "pdfLink": "https://ieeexplore.ieee.org/stamp/stamp.jsp?tp=&arnumber=11293722",
+    "downloaded": true,
+    "pdf_files": [
+      "D:\\Smart Manufacturing Competition\\Tang\\HR_research\\projects\\rl_in_roboarm_research\\03_papers\\pdfs\\32.pdf"
+    ],
+    "first_seen_at": "2026-04-22T14:13:03",
+    "last_seen_at": "2026-04-22T14:19:28",
+    "notes": "Seeded from existing local metadata and PDFs before follow-up re-search."
+  },
+  "arnumber:11355281": {
+    "identity": "arnumber:11355281",
+    "source": "seeded_from_existing_project",
+    "title": "Human-in-the-loop sim-to-real transfer policy for robotic assembly via reinforcement learning",
+    "arnumber": "11355281",
+    "doi": "10.1109/RCAE66389.2025.11355281",
+    "year": "2025",
+    "document_url": "https://ieeexplore.ieee.org/document/11355281/",
+    "pdfLink": "https://ieeexplore.ieee.org/stamp/stamp.jsp?tp=&arnumber=11355281",
+    "downloaded": true,
+    "pdf_files": [
+      "D:\\Smart Manufacturing Competition\\Tang\\HR_research\\projects\\rl_in_roboarm_research\\03_papers\\pdfs\\33.pdf"
+    ],
+    "first_seen_at": "2026-04-22T14:13:03",
+    "last_seen_at": "2026-04-22T14:19:28",
+    "notes": "Seeded from existing local metadata and PDFs before follow-up re-search."
+  },
+  "arnumber:11355325": {
+    "identity": "arnumber:11355325",
+    "source": "seeded_from_existing_project",
+    "title": "Quadrupedal Locomotion Control in Complex Terrains Based on Deep Reinforcement Learning",
+    "arnumber": "11355325",
+    "doi": "10.1109/RCAE66389.2025.11355325",
+    "year": "2025",
+    "document_url": "https://ieeexplore.ieee.org/document/11355325/",
+    "pdfLink": "https://ieeexplore.ieee.org/stamp/stamp.jsp?tp=&arnumber=11355325",
+    "downloaded": true,
+    "pdf_files": [
+      "D:\\Smart Manufacturing Competition\\Tang\\HR_research\\projects\\rl_in_roboarm_research\\03_papers\\pdfs\\34.pdf"
+    ],
+    "first_seen_at": "2026-04-22T14:13:03",
+    "last_seen_at": "2026-04-22T14:19:28",
+    "notes": "Seeded from existing local metadata and PDFs before follow-up re-search."
+  },
+  "arnumber:11360006": {
+    "identity": "arnumber:11360006",
+    "source": "seeded_from_existing_project",
+    "title": "A Multimodal Information Fusion Framework for Robotic Assembly with Deep Reinforcement Learning",
+    "arnumber": "11360006",
+    "doi": "10.1109/ICACR68388.2025.11360006",
+    "year": "2025",
+    "document_url": "https://ieeexplore.ieee.org/document/11360006/",
+    "pdfLink": "https://ieeexplore.ieee.org/stamp/stamp.jsp?tp=&arnumber=11360006",
+    "downloaded": true,
+    "pdf_files": [
+      "D:\\Smart Manufacturing Competition\\Tang\\HR_research\\projects\\rl_in_roboarm_research\\03_papers\\pdfs\\35.pdf"
+    ],
+    "first_seen_at": "2026-04-22T14:13:03",
+    "last_seen_at": "2026-04-22T14:19:28",
+    "notes": "Seeded from existing local metadata and PDFs before follow-up re-search."
+  },
+  "arnumber:11381260": {
+    "identity": "arnumber:11381260",
+    "source": "seeded_from_existing_project",
+    "title": "Robotic Control Policies Using Deep Reinforcement Learning",
+    "arnumber": "11381260",
+    "doi": "10.1109/IEMCON67450.2025.11381260",
+    "year": "2025",
+    "document_url": "https://ieeexplore.ieee.org/document/11381260/",
+    "pdfLink": "https://ieeexplore.ieee.org/stamp/stamp.jsp?tp=&arnumber=11381260",
+    "downloaded": true,
+    "pdf_files": [
+      "D:\\Smart Manufacturing Competition\\Tang\\HR_research\\projects\\rl_in_roboarm_research\\03_papers\\pdfs\\36.pdf"
+    ],
+    "first_seen_at": "2026-04-22T14:13:03",
+    "last_seen_at": "2026-04-22T14:19:28",
+    "notes": "Seeded from existing local metadata and PDFs before follow-up re-search."
+  },
+  "arnumber:9552429": {
+    "identity": "arnumber:9552429",
+    "source": "seeded_from_existing_project",
+    "title": "A Survey of Sim-to-Real Transfer Techniques Applied to Reinforcement Learning for Bioinspired Robots",
+    "arnumber": "9552429",
+    "doi": "10.1109/TNNLS.2021.3112718",
+    "year": "2023",
+    "document_url": "https://ieeexplore.ieee.org/document/9552429/",
+    "pdfLink": "https://ieeexplore.ieee.org/stamp/stamp.jsp?tp=&arnumber=9552429",
+    "downloaded": true,
+    "pdf_files": [
+      "D:\\Smart Manufacturing Competition\\Tang\\HR_research\\projects\\rl_in_roboarm_research\\03_papers\\pdfs\\37.pdf"
+    ],
+    "first_seen_at": "2026-04-22T14:13:03",
+    "last_seen_at": "2026-04-22T14:19:28",
+    "notes": "Seeded from existing local metadata and PDFs before follow-up re-search."
+  },
+  "arnumber:9606618": {
+    "identity": "arnumber:9606618",
+    "source": "seeded_from_existing_project",
+    "title": "Learning to Solve 3-D Bin Packing Problem via Deep Reinforcement Learning and Constraint Programming",
+    "arnumber": "9606618",
+    "doi": "10.1109/TCYB.2021.3121542",
+    "year": "2023",
+    "document_url": "https://ieeexplore.ieee.org/document/9606618/",
+    "pdfLink": "https://ieeexplore.ieee.org/stamp/stamp.jsp?tp=&arnumber=9606618",
+    "downloaded": true,
+    "pdf_files": [
+      "D:\\Smart Manufacturing Competition\\Tang\\HR_research\\projects\\rl_in_roboarm_research\\03_papers\\pdfs\\38.pdf"
+    ],
+    "first_seen_at": "2026-04-22T14:13:03",
+    "last_seen_at": "2026-04-22T14:19:28",
+    "notes": "Seeded from existing local metadata and PDFs before follow-up re-search."
+  },
+  "arnumber:8741102": {
+    "identity": "arnumber:8741102",
     "source": "ieee",
     "title": "A Neuro-Fuzzy Model for Online Optimal Tuning of PID Controllers in Industrial System Applications to the Mining Sector",
     "arnumber": "8741102",
@@ -9,11 +653,19 @@
     "document_url": "https://ieeexplore.ieee.org/document/8741102/",
     "pdfLink": "https://ieeexplore.ieee.org/stamp/stamp.jsp?tp=&arnumber=8741102",
     "downloaded": true,
+    "pdf_files": [
+      "D:\\Smart Manufacturing Competition\\Tang\\HR_research\\projects\\rl_in_roboarm_research\\03_papers\\pdfs\\8741102_A Neuro-Fuzzy Model for Online Optimal Tuning of PID Controllers in Industrial System Applications to the Mining Sector.pdf"
+    ],
     "first_seen_at": "2026-04-21T09:05:07",
+<<<<<<< HEAD
     "last_seen_at": "2026-04-22T15:40:31"
+=======
+    "last_seen_at": "2026-04-22T14:19:28",
+    "notes": "Seeded from existing local metadata and PDFs before follow-up re-search."
+>>>>>>> e19b5d6 (remove python files and add team folders)
   },
-  "doi:10.1109/access.2020.3029189": {
-    "identity": "doi:10.1109/access.2020.3029189",
+  "arnumber:9214810": {
+    "identity": "arnumber:9214810",
     "source": "ieee",
     "title": "Virtual Generation Alliance Automatic Generation Control Based on Deep Reinforcement Learning",
     "arnumber": "9214810",
@@ -22,11 +674,19 @@
     "document_url": "https://ieeexplore.ieee.org/document/9214810/",
     "pdfLink": "https://ieeexplore.ieee.org/stamp/stamp.jsp?tp=&arnumber=9214810",
     "downloaded": true,
+    "pdf_files": [
+      "D:\\Smart Manufacturing Competition\\Tang\\HR_research\\projects\\rl_in_roboarm_research\\03_papers\\pdfs\\9214810_Virtual Generation Alliance Automatic Generation Control Based on Deep Reinforcement Learning.pdf"
+    ],
     "first_seen_at": "2026-04-21T09:05:07",
+<<<<<<< HEAD
     "last_seen_at": "2026-04-22T15:40:31"
+=======
+    "last_seen_at": "2026-04-22T14:19:28",
+    "notes": "Seeded from existing local metadata and PDFs before follow-up re-search."
+>>>>>>> e19b5d6 (remove python files and add team folders)
   },
-  "doi:10.1109/tte.2021.3134023": {
-    "identity": "doi:10.1109/tte.2021.3134023",
+  "arnumber:9643019": {
+    "identity": "arnumber:9643019",
     "source": "ieee",
     "title": "Cascaded Steering Control Paradigm for the Lateral Automation of Heavy Commercial Vehicles",
     "arnumber": "9643019",
@@ -35,11 +695,19 @@
     "document_url": "https://ieeexplore.ieee.org/document/9643019/",
     "pdfLink": "https://ieeexplore.ieee.org/stamp/stamp.jsp?tp=&arnumber=9643019",
     "downloaded": true,
+    "pdf_files": [
+      "D:\\Smart Manufacturing Competition\\Tang\\HR_research\\projects\\rl_in_roboarm_research\\03_papers\\pdfs\\9643019_Cascaded Steering Control Paradigm for the Lateral Automation of Heavy Commercial Vehicles.pdf"
+    ],
     "first_seen_at": "2026-04-21T09:05:07",
+<<<<<<< HEAD
     "last_seen_at": "2026-04-22T15:40:31"
+=======
+    "last_seen_at": "2026-04-22T14:19:28",
+    "notes": "Seeded from existing local metadata and PDFs before follow-up re-search."
+>>>>>>> e19b5d6 (remove python files and add team folders)
   },
-  "doi:10.1109/icrami52622.2021.9585973": {
-    "identity": "doi:10.1109/icrami52622.2021.9585973",
+  "arnumber:9585973": {
+    "identity": "arnumber:9585973",
     "source": "ieee",
     "title": "PID Gain Scheduling for 3D Trajectory Tracking of a Quadrotor with Rotating and Extendable Arms",
     "arnumber": "9585973",
@@ -48,11 +716,19 @@
     "document_url": "https://ieeexplore.ieee.org/document/9585973/",
     "pdfLink": "https://ieeexplore.ieee.org/stamp/stamp.jsp?tp=&arnumber=9585973",
     "downloaded": true,
+    "pdf_files": [
+      "D:\\Smart Manufacturing Competition\\Tang\\HR_research\\projects\\rl_in_roboarm_research\\03_papers\\pdfs\\9585973_PID Gain Scheduling for 3D Trajectory Tracking of a Quadrotor with Rotating and Extendable Arms.pdf"
+    ],
     "first_seen_at": "2026-04-21T09:05:07",
+<<<<<<< HEAD
     "last_seen_at": "2026-04-22T15:40:31"
+=======
+    "last_seen_at": "2026-04-22T14:19:28",
+    "notes": "Seeded from existing local metadata and PDFs before follow-up re-search."
+>>>>>>> e19b5d6 (remove python files and add team folders)
   },
-  "doi:10.1109/icus58632.2023.10318284": {
-    "identity": "doi:10.1109/icus58632.2023.10318284",
+  "arnumber:10318284": {
+    "identity": "arnumber:10318284",
     "source": "ieee",
     "title": "DRL-Based Motion Control for Unmanned Surface Vehicles with Environmental Disturbances",
     "arnumber": "10318284",
@@ -61,11 +737,19 @@
     "document_url": "https://ieeexplore.ieee.org/document/10318284/",
     "pdfLink": "https://ieeexplore.ieee.org/stamp/stamp.jsp?tp=&arnumber=10318284",
     "downloaded": true,
+    "pdf_files": [
+      "D:\\Smart Manufacturing Competition\\Tang\\HR_research\\projects\\rl_in_roboarm_research\\03_papers\\pdfs\\10318284_DRL-Based Motion Control for Unmanned Surface Vehicles with Environmental Disturbances.pdf"
+    ],
     "first_seen_at": "2026-04-21T09:05:07",
+<<<<<<< HEAD
     "last_seen_at": "2026-04-22T15:40:31"
+=======
+    "last_seen_at": "2026-04-22T14:19:28",
+    "notes": "Seeded from existing local metadata and PDFs before follow-up re-search."
+>>>>>>> e19b5d6 (remove python files and add team folders)
   },
-  "doi:10.1109/pedg54999.2022.9923086": {
-    "identity": "doi:10.1109/pedg54999.2022.9923086",
+  "arnumber:9923086": {
+    "identity": "arnumber:9923086",
     "source": "ieee",
     "title": "A Novel Optimal PI Controller Based DC/DC Boost Converter Application",
     "arnumber": "9923086",
@@ -74,11 +758,19 @@
     "document_url": "https://ieeexplore.ieee.org/document/9923086/",
     "pdfLink": "https://ieeexplore.ieee.org/stamp/stamp.jsp?tp=&arnumber=9923086",
     "downloaded": true,
+    "pdf_files": [
+      "D:\\Smart Manufacturing Competition\\Tang\\HR_research\\projects\\rl_in_roboarm_research\\03_papers\\pdfs\\9923086_A Novel Optimal PI Controller Based DC_DC Boost Converter Application.pdf"
+    ],
     "first_seen_at": "2026-04-21T09:05:07",
+<<<<<<< HEAD
     "last_seen_at": "2026-04-22T15:40:31"
+=======
+    "last_seen_at": "2026-04-22T14:19:28",
+    "notes": "Seeded from existing local metadata and PDFs before follow-up re-search."
+>>>>>>> e19b5d6 (remove python files and add team folders)
   },
-  "doi:10.1109/icma61710.2024.10632941": {
-    "identity": "doi:10.1109/icma61710.2024.10632941",
+  "arnumber:10632941": {
+    "identity": "arnumber:10632941",
     "source": "ieee",
     "title": "Active Disturbance Rejection Regulation Control Strategy of Microgrid Load Side Interface Converter Based on TD3 Algorithm",
     "arnumber": "10632941",
@@ -87,11 +779,19 @@
     "document_url": "https://ieeexplore.ieee.org/document/10632941/",
     "pdfLink": "https://ieeexplore.ieee.org/stamp/stamp.jsp?tp=&arnumber=10632941",
     "downloaded": true,
+    "pdf_files": [
+      "D:\\Smart Manufacturing Competition\\Tang\\HR_research\\projects\\rl_in_roboarm_research\\03_papers\\pdfs\\10632941_Active Disturbance Rejection Regulation Control Strategy of Microgrid Load Side Interface Converter Based on TD3 Algorit.pdf"
+    ],
     "first_seen_at": "2026-04-21T09:05:07",
+<<<<<<< HEAD
     "last_seen_at": "2026-04-22T15:40:31"
+=======
+    "last_seen_at": "2026-04-22T14:19:28",
+    "notes": "Seeded from existing local metadata and PDFs before follow-up re-search."
+>>>>>>> e19b5d6 (remove python files and add team folders)
   },
-  "doi:10.1109/iccad60883.2024.10553661": {
-    "identity": "doi:10.1109/iccad60883.2024.10553661",
+  "arnumber:10553661": {
+    "identity": "arnumber:10553661",
     "source": "ieee",
     "title": "Robust Model-Free Control of a Floating Offshore Wind Turbine under High Wind & Wave Conditions",
     "arnumber": "10553661",
@@ -100,11 +800,19 @@
     "document_url": "https://ieeexplore.ieee.org/document/10553661/",
     "pdfLink": "https://ieeexplore.ieee.org/stamp/stamp.jsp?tp=&arnumber=10553661",
     "downloaded": true,
+    "pdf_files": [
+      "D:\\Smart Manufacturing Competition\\Tang\\HR_research\\projects\\rl_in_roboarm_research\\03_papers\\pdfs\\10553661_Robust Model-Free Control of a Floating Offshore Wind Turbine under High Wind & Wave Conditions.pdf"
+    ],
     "first_seen_at": "2026-04-21T09:05:07",
+<<<<<<< HEAD
     "last_seen_at": "2026-04-22T15:40:31"
+=======
+    "last_seen_at": "2026-04-22T14:19:28",
+    "notes": "Seeded from existing local metadata and PDFs before follow-up re-search."
+>>>>>>> e19b5d6 (remove python files and add team folders)
   },
-  "doi:10.1109/ccdc52312.2021.9601687": {
-    "identity": "doi:10.1109/ccdc52312.2021.9601687",
+  "arnumber:9601687": {
+    "identity": "arnumber:9601687",
     "source": "ieee",
     "title": "Adaptive Control Method of UAV Intelligent Rudder Based on Hybrid Genetic Algorithm",
     "arnumber": "9601687",
@@ -113,11 +821,19 @@
     "document_url": "https://ieeexplore.ieee.org/document/9601687/",
     "pdfLink": "https://ieeexplore.ieee.org/stamp/stamp.jsp?tp=&arnumber=9601687",
     "downloaded": true,
+    "pdf_files": [
+      "D:\\Smart Manufacturing Competition\\Tang\\HR_research\\projects\\rl_in_roboarm_research\\03_papers\\pdfs\\9601687_Adaptive Control Method of UAV Intelligent Rudder Based on Hybrid Genetic Algorithm.pdf"
+    ],
     "first_seen_at": "2026-04-21T09:05:07",
+<<<<<<< HEAD
     "last_seen_at": "2026-04-22T15:40:31"
+=======
+    "last_seen_at": "2026-04-22T14:19:28",
+    "notes": "Seeded from existing local metadata and PDFs before follow-up re-search."
+>>>>>>> e19b5d6 (remove python files and add team folders)
   },
-  "doi:10.1109/robio55434.2022.10011769": {
-    "identity": "doi:10.1109/robio55434.2022.10011769",
+  "arnumber:10011769": {
+    "identity": "arnumber:10011769",
     "source": "ieee",
     "title": "High maneuverability control of Single-track Two-wheeled Robot in Narrow Terrain based on Reinforcement Learning",
     "arnumber": "10011769",
@@ -126,11 +842,19 @@
     "document_url": "https://ieeexplore.ieee.org/document/10011769/",
     "pdfLink": "https://ieeexplore.ieee.org/stamp/stamp.jsp?tp=&arnumber=10011769",
     "downloaded": true,
+    "pdf_files": [
+      "D:\\Smart Manufacturing Competition\\Tang\\HR_research\\projects\\rl_in_roboarm_research\\03_papers\\pdfs\\10011769_High maneuverability control of Single-track Two-wheeled Robot in Narrow Terrain based on Reinforcement Learning.pdf"
+    ],
     "first_seen_at": "2026-04-21T09:05:07",
+<<<<<<< HEAD
     "last_seen_at": "2026-04-22T15:40:31"
+=======
+    "last_seen_at": "2026-04-22T14:19:28",
+    "notes": "Seeded from existing local metadata and PDFs before follow-up re-search."
+>>>>>>> e19b5d6 (remove python files and add team folders)
   },
-  "doi:10.23919/ecc54610.2021.9655045": {
-    "identity": "doi:10.23919/ecc54610.2021.9655045",
+  "arnumber:9655045": {
+    "identity": "arnumber:9655045",
     "source": "ieee",
     "title": "High speed driving with the Affine in the Force Input model",
     "arnumber": "9655045",
@@ -139,11 +863,19 @@
     "document_url": "https://ieeexplore.ieee.org/document/9655045/",
     "pdfLink": "https://ieeexplore.ieee.org/stamp/stamp.jsp?tp=&arnumber=9655045",
     "downloaded": true,
+    "pdf_files": [
+      "D:\\Smart Manufacturing Competition\\Tang\\HR_research\\projects\\rl_in_roboarm_research\\03_papers\\pdfs\\9655045_High speed driving with the Affine in the Force Input model.pdf"
+    ],
     "first_seen_at": "2026-04-21T09:05:07",
+<<<<<<< HEAD
     "last_seen_at": "2026-04-22T15:40:31"
+=======
+    "last_seen_at": "2026-04-22T14:19:28",
+    "notes": "Seeded from existing local metadata and PDFs before follow-up re-search."
+>>>>>>> e19b5d6 (remove python files and add team folders)
   },
-  "doi:10.1109/icar58858.2023.10406847": {
-    "identity": "doi:10.1109/icar58858.2023.10406847",
+  "arnumber:10406847": {
+    "identity": "arnumber:10406847",
     "source": "ieee",
     "title": "Learning-Based Gain-Scheduling of Trajectory Tracking Controllers for Agricultural Mobile Manipulators Under Off-Road Conditions",
     "arnumber": "10406847",
@@ -152,11 +884,19 @@
     "document_url": "https://ieeexplore.ieee.org/document/10406847/",
     "pdfLink": "https://ieeexplore.ieee.org/stamp/stamp.jsp?tp=&arnumber=10406847",
     "downloaded": true,
+    "pdf_files": [
+      "D:\\Smart Manufacturing Competition\\Tang\\HR_research\\projects\\rl_in_roboarm_research\\03_papers\\pdfs\\10406847_Learning-Based Gain-Scheduling of Trajectory Tracking Controllers for Agricultural Mobile Manipulators Under Off-Road Co.pdf"
+    ],
     "first_seen_at": "2026-04-21T09:05:07",
+<<<<<<< HEAD
     "last_seen_at": "2026-04-22T15:40:31"
+=======
+    "last_seen_at": "2026-04-22T14:19:28",
+    "notes": "Seeded from existing local metadata and PDFs before follow-up re-search."
+>>>>>>> e19b5d6 (remove python files and add team folders)
   },
-  "doi:10.1109/icus58632.2023.10318382": {
-    "identity": "doi:10.1109/icus58632.2023.10318382",
+  "arnumber:10318382": {
+    "identity": "arnumber:10318382",
     "source": "ieee",
     "title": "Hovering Control of Full-Scaled Helicopter Based on Deep Reinforcement Learning",
     "arnumber": "10318382",
@@ -165,11 +905,19 @@
     "document_url": "https://ieeexplore.ieee.org/document/10318382/",
     "pdfLink": "https://ieeexplore.ieee.org/stamp/stamp.jsp?tp=&arnumber=10318382",
     "downloaded": true,
+    "pdf_files": [
+      "D:\\Smart Manufacturing Competition\\Tang\\HR_research\\projects\\rl_in_roboarm_research\\03_papers\\pdfs\\10318382_Hovering Control of Full-Scaled Helicopter Based on Deep Reinforcement Learning.pdf"
+    ],
     "first_seen_at": "2026-04-21T09:05:07",
+<<<<<<< HEAD
     "last_seen_at": "2026-04-22T15:40:31"
+=======
+    "last_seen_at": "2026-04-22T14:19:28",
+    "notes": "Seeded from existing local metadata and PDFs before follow-up re-search."
+>>>>>>> e19b5d6 (remove python files and add team folders)
   },
-  "doi:10.1109/argencon62399.2024.10735834": {
-    "identity": "doi:10.1109/argencon62399.2024.10735834",
+  "arnumber:10735834": {
+    "identity": "arnumber:10735834",
     "source": "ieee",
     "title": "2DOF-PID Adaptive Gain-Scheduling Control for Nonlinear Process with Dominant Delay",
     "arnumber": "10735834",
@@ -178,11 +926,19 @@
     "document_url": "https://ieeexplore.ieee.org/document/10735834/",
     "pdfLink": "https://ieeexplore.ieee.org/stamp/stamp.jsp?tp=&arnumber=10735834",
     "downloaded": true,
+    "pdf_files": [
+      "D:\\Smart Manufacturing Competition\\Tang\\HR_research\\projects\\rl_in_roboarm_research\\03_papers\\pdfs\\10735834_2DOF-PID Adaptive Gain-Scheduling Control for Nonlinear Process with Dominant Delay.pdf"
+    ],
     "first_seen_at": "2026-04-21T09:05:07",
+<<<<<<< HEAD
     "last_seen_at": "2026-04-22T15:40:31"
+=======
+    "last_seen_at": "2026-04-22T14:19:28",
+    "notes": "Seeded from existing local metadata and PDFs before follow-up re-search."
+>>>>>>> e19b5d6 (remove python files and add team folders)
   },
-  "doi:10.1109/usys62456.2024.11116221": {
-    "identity": "doi:10.1109/usys62456.2024.11116221",
+  "arnumber:11116221": {
+    "identity": "arnumber:11116221",
     "source": "ieee",
     "title": "Trajectory Tracking Control of Autonomous Surface Ships Based on TD3 and Curriculum Learning",
     "arnumber": "11116221",
@@ -191,11 +947,19 @@
     "document_url": "https://ieeexplore.ieee.org/document/11116221/",
     "pdfLink": "https://ieeexplore.ieee.org/stamp/stamp.jsp?tp=&arnumber=11116221",
     "downloaded": true,
+    "pdf_files": [
+      "D:\\Smart Manufacturing Competition\\Tang\\HR_research\\projects\\rl_in_roboarm_research\\03_papers\\pdfs\\11116221_Trajectory Tracking Control of Autonomous Surface Ships Based on TD3 and Curriculum Learning.pdf"
+    ],
     "first_seen_at": "2026-04-21T09:05:07",
+<<<<<<< HEAD
     "last_seen_at": "2026-04-22T15:40:31"
+=======
+    "last_seen_at": "2026-04-22T14:19:28",
+    "notes": "Seeded from existing local metadata and PDFs before follow-up re-search."
+>>>>>>> e19b5d6 (remove python files and add team folders)
   },
-  "doi:10.1109/cac59555.2023.10451887": {
-    "identity": "doi:10.1109/cac59555.2023.10451887",
+  "arnumber:10451887": {
+    "identity": "arnumber:10451887",
     "source": "ieee",
     "title": "LPV Modeling and Gain Scheduling H Infinity Control of Ball Screw with Varying Dynamics",
     "arnumber": "10451887",
@@ -204,11 +968,19 @@
     "document_url": "https://ieeexplore.ieee.org/document/10451887/",
     "pdfLink": "https://ieeexplore.ieee.org/stamp/stamp.jsp?tp=&arnumber=10451887",
     "downloaded": true,
+    "pdf_files": [
+      "D:\\Smart Manufacturing Competition\\Tang\\HR_research\\projects\\rl_in_roboarm_research\\03_papers\\pdfs\\10451887_LPV Modeling and Gain Scheduling H Infinity Control of Ball Screw with Varying Dynamics.pdf"
+    ],
     "first_seen_at": "2026-04-21T09:05:07",
+<<<<<<< HEAD
     "last_seen_at": "2026-04-22T15:40:31"
+=======
+    "last_seen_at": "2026-04-22T14:19:28",
+    "notes": "Seeded from existing local metadata and PDFs before follow-up re-search."
+>>>>>>> e19b5d6 (remove python files and add team folders)
   },
-  "doi:10.1109/atsip62566.2024.10638945": {
-    "identity": "doi:10.1109/atsip62566.2024.10638945",
+  "arnumber:10638945": {
+    "identity": "arnumber:10638945",
     "source": "ieee",
     "title": "Adaptive PID gain-scheduling for 3D smart quadrotor flight controller",
     "arnumber": "10638945",
@@ -217,11 +989,19 @@
     "document_url": "https://ieeexplore.ieee.org/document/10638945/",
     "pdfLink": "https://ieeexplore.ieee.org/stamp/stamp.jsp?tp=&arnumber=10638945",
     "downloaded": true,
+    "pdf_files": [
+      "D:\\Smart Manufacturing Competition\\Tang\\HR_research\\projects\\rl_in_roboarm_research\\03_papers\\pdfs\\10638945_Adaptive PID gain-scheduling for 3D smart quadrotor flight controller.pdf"
+    ],
     "first_seen_at": "2026-04-21T09:05:07",
+<<<<<<< HEAD
     "last_seen_at": "2026-04-22T15:40:31"
+=======
+    "last_seen_at": "2026-04-22T14:19:28",
+    "notes": "Seeded from existing local metadata and PDFs before follow-up re-search."
+>>>>>>> e19b5d6 (remove python files and add team folders)
   },
-  "doi:10.1109/irce62232.2024.10739797": {
-    "identity": "doi:10.1109/irce62232.2024.10739797",
+  "arnumber:10739797": {
+    "identity": "arnumber:10739797",
     "source": "ieee",
     "title": "Recovery Control of USV Based on DRL and LADRC under Environmental Disturbances",
     "arnumber": "10739797",
@@ -230,11 +1010,19 @@
     "document_url": "https://ieeexplore.ieee.org/document/10739797/",
     "pdfLink": "https://ieeexplore.ieee.org/stamp/stamp.jsp?tp=&arnumber=10739797",
     "downloaded": true,
+    "pdf_files": [
+      "D:\\Smart Manufacturing Competition\\Tang\\HR_research\\projects\\rl_in_roboarm_research\\03_papers\\pdfs\\10739797_Recovery Control of USV Based on DRL and LADRC under Environmental Disturbances.pdf"
+    ],
     "first_seen_at": "2026-04-21T09:05:07",
+<<<<<<< HEAD
     "last_seen_at": "2026-04-22T15:40:31"
+=======
+    "last_seen_at": "2026-04-22T14:19:28",
+    "notes": "Seeded from existing local metadata and PDFs before follow-up re-search."
+>>>>>>> e19b5d6 (remove python files and add team folders)
   },
-  "doi:10.1109/cfasta57821.2023.10243302": {
-    "identity": "doi:10.1109/cfasta57821.2023.10243302",
+  "arnumber:10243302": {
+    "identity": "arnumber:10243302",
     "source": "ieee",
     "title": "A Longitudinal Fuzzy Variable Parameter Model Based on Sector Nonlinearity",
     "arnumber": "10243302",
@@ -243,11 +1031,19 @@
     "document_url": "https://ieeexplore.ieee.org/document/10243302/",
     "pdfLink": "https://ieeexplore.ieee.org/stamp/stamp.jsp?tp=&arnumber=10243302",
     "downloaded": true,
+    "pdf_files": [
+      "D:\\Smart Manufacturing Competition\\Tang\\HR_research\\projects\\rl_in_roboarm_research\\03_papers\\pdfs\\10243302_A Longitudinal Fuzzy Variable Parameter Model Based on Sector Nonlinearity.pdf"
+    ],
     "first_seen_at": "2026-04-21T09:05:07",
+<<<<<<< HEAD
     "last_seen_at": "2026-04-22T15:40:31"
+=======
+    "last_seen_at": "2026-04-22T14:19:28",
+    "notes": "Seeded from existing local metadata and PDFs before follow-up re-search."
+>>>>>>> e19b5d6 (remove python files and add team folders)
   },
-  "doi:10.23919/ccc58697.2023.10240655": {
-    "identity": "doi:10.23919/ccc58697.2023.10240655",
+  "arnumber:10240655": {
+    "identity": "arnumber:10240655",
     "source": "ieee",
     "title": "Path following control for powered parafoil system based on TD3-LADRC",
     "arnumber": "10240655",
@@ -256,11 +1052,19 @@
     "document_url": "https://ieeexplore.ieee.org/document/10240655/",
     "pdfLink": "https://ieeexplore.ieee.org/stamp/stamp.jsp?tp=&arnumber=10240655",
     "downloaded": true,
+    "pdf_files": [
+      "D:\\Smart Manufacturing Competition\\Tang\\HR_research\\projects\\rl_in_roboarm_research\\03_papers\\pdfs\\10240655_Path following control for powered parafoil system based on TD3-LADRC.pdf"
+    ],
     "first_seen_at": "2026-04-21T09:05:07",
+<<<<<<< HEAD
     "last_seen_at": "2026-04-22T15:40:31"
+=======
+    "last_seen_at": "2026-04-22T14:19:28",
+    "notes": "Seeded from existing local metadata and PDFs before follow-up re-search."
+>>>>>>> e19b5d6 (remove python files and add team folders)
   },
-  "doi:10.23919/ecc57647.2023.10178342": {
-    "identity": "doi:10.23919/ecc57647.2023.10178342",
+  "arnumber:10178342": {
+    "identity": "arnumber:10178342",
     "source": "ieee",
     "title": "Advanced Discrete Tracking Control for Nonlinear Systems: Development and Application",
     "arnumber": "10178342",
@@ -269,11 +1073,19 @@
     "document_url": "https://ieeexplore.ieee.org/document/10178342/",
     "pdfLink": "https://ieeexplore.ieee.org/stamp/stamp.jsp?tp=&arnumber=10178342",
     "downloaded": true,
+    "pdf_files": [
+      "D:\\Smart Manufacturing Competition\\Tang\\HR_research\\projects\\rl_in_roboarm_research\\03_papers\\pdfs\\10178342_Advanced Discrete Tracking Control for Nonlinear Systems_ Development and Application.pdf"
+    ],
     "first_seen_at": "2026-04-21T09:05:07",
+<<<<<<< HEAD
     "last_seen_at": "2026-04-22T15:40:31"
+=======
+    "last_seen_at": "2026-04-22T14:19:28",
+    "notes": "Seeded from existing local metadata and PDFs before follow-up re-search."
+>>>>>>> e19b5d6 (remove python files and add team folders)
   },
-  "doi:10.1109/lars/sbr/wre51543.2020.9307158": {
-    "identity": "doi:10.1109/lars/sbr/wre51543.2020.9307158",
+  "arnumber:9307158": {
+    "identity": "arnumber:9307158",
     "source": "ieee",
     "title": "Gain-Scheduled Robust Recursive Lateral Control for Autonomous Ground Vehicles Subject to Polytopic Uncertainties",
     "arnumber": "9307158",
@@ -282,7 +1094,15 @@
     "document_url": "https://ieeexplore.ieee.org/document/9307158/",
     "pdfLink": "https://ieeexplore.ieee.org/stamp/stamp.jsp?tp=&arnumber=9307158",
     "downloaded": true,
+    "pdf_files": [
+      "D:\\Smart Manufacturing Competition\\Tang\\HR_research\\projects\\rl_in_roboarm_research\\03_papers\\pdfs\\9307158_Gain-Scheduled Robust Recursive Lateral Control for Autonomous Ground Vehicles Subject to Polytopic Uncertainties.pdf"
+    ],
     "first_seen_at": "2026-04-21T09:05:07",
+<<<<<<< HEAD
     "last_seen_at": "2026-04-22T15:40:31"
+=======
+    "last_seen_at": "2026-04-22T14:19:28",
+    "notes": "Seeded from existing local metadata and PDFs before follow-up re-search."
+>>>>>>> e19b5d6 (remove python files and add team folders)
   }
 }

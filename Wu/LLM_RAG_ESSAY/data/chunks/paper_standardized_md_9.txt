@@ -1,13 +1,42 @@
-### 2.1 问题归纳与研究假设的提出
-
-基于第一部分对多USV协同控制研究现状的系统综述，本文识别出该领域存在的若干关键理论空白。首先，现有固定时间控制方法虽能保证收敛时间上界与初始状态相互独立，但在分布式编队场景下，该上界是否仍与系统规模解耦尚不明确，这一问题直接影响多USV协同控制在大规模编队场景下的可扩展性[Ref3]。其次，现有协同方法多假设通信拓扑静态且无延迟，对时变拓扑与通信时滞的鲁棒性设计缺乏统一理论框架[Ref1][Ref5]。第三，环境扰动估计、执行器饱和补偿与编队收敛性能通常被分别处理，三者的联合设计问题尚未得到充分研究[Ref3][Ref4]。
-
-针对上述问题，本文提出以下研究假设：
-
-**假设1（固定时间分布式收敛假设）**：在分布式架构下，通过设计适当的控制协议与观测器结构，多USV系统的编队误差可在固定时间内收敛至零，且收敛时间上界与系统智能体数量无关。
-
-**假设2（通信约束鲁棒性假设）**：在通信拓扑动态切换且存在时变时滞的条件下，基于邻居状态估计的分布式控制律仍能保证编队稳定性，但收敛性能会有所下降。
-
-**假设3（扰动-饱和-性能联合假设）**：通过将环境扰动、执行器饱和约束与编队收敛性能统一纳入优化框架，可实现三者之间的 Pareto 最优平衡。
-
-上述假设是否成立，需要通过严格的数学建模与理论分析加以验证。以下将建立相应的数学模型，为后续章节的理论证明奠定基础。
+the EECL module effectively accelerates the learning process,
+allowing the agent to reach optimal performance more
+quickly. This enhancement not only validates the module's
+utility in complex control tasks but also highlights its potential
+for broader applications in reinforcement learning.
+V. C
+ONCLUSION
+In this paper, we addressed the issue of suboptimality in
+Twin Delayed Deep Deterministic Policy Gradient (TD3)
+when applied to the control of 7-DOF robotic arms. To tackle
+the challenge of insufficient exploration, which often leads to
+suboptimal policies, we proposed a novel Exploration -
+Enhanced Contrastive Learning (EECL) module. This module
+enhances exploration by providing additional rewards for
+encountering novel states. It effectively stores previously
+explored states in a buffer, identifies new states by comparing
+them with historical data using a KDTree framework, and
+assigns exploration rewards based on the novelty of the states
+encountered.
+Our results demonstrate that integrating the EECL module
+into the TD3 algorithm significantly impro ves both
+performance and stability. The EECL -enhanced TD3
+algorithm shows a marked increase in average cumulative
+reward, faster convergence speed, and greater exploration
+efficiency compared to the baseline TD3. These
+improvements are consistently observe d across different
+random seeds, indicating the robustness and reliability of our
+approach. The enhanced exploration strategy not only
+accelerates the learning process but also leads to more diverse
+experiences and better policy optimization, highlighting the
+effectiveness of our method in overcoming the exploration
+challenges inherent in reinforcement learning for robotic
+control tasks.
+Our findings suggest that the EECL module is a valuable
+addition to other reinforcement learning algorithms,
+enhancing exploration effectively. Future work will apply the
+EECL module in various environments, including complex
+tasks, to validate its versatility. Additionally, we plan to
+integrate EECL with other RL algorithms like PPO and SAC
+to evaluate its broader applica bility. This research aims to
+refine the EECL module, contributing to more efficient
+reinforcement learnin

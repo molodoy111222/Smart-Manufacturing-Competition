@@ -1,7 +1,43 @@
-### 1.4 研究动机与论文结构
+## Page 4
 
-鉴于上述分析，对多USV多智能体控制领域的研究现状进行系统梳理与综合评述具有重要价值。现有文献虽然已在分布式控制、鲁棒控制、优化控制等多个方向取得丰富成果，但尚缺乏对不同技术路线之间内在联系与本质差异的深入剖析，也缺乏对未来发展趋势的全面展望。通过对该领域核心问题、关键方法与主要分歧的系统回顾，可以为后续研究提供清晰的问题定位与方法选择依据。
-
-具体而言，本文认为以下问题值得进一步探索：第一，如何在分布式架构下实现固定时间编队收敛，使收敛时间上界与系统规模相互独立？第二，如何在通信约束与扰动不确定并存的条件下，设计兼具鲁棒性与实时性的协同控制律？第三，如何将环境扰动估计、执行器饱和补偿与编队性能优化纳入统一的分析框架？
-
-围绕上述问题，本文将在第二部分提出若干研究假设，并在此基础上建立抽象的数学模型，为后续理论分析与控制器设计奠定基础。
+The exploration -enhanced contrastive learning (EECL)
+module is integrated into the TD3 framework. The EECL
+module includes sever al parameters: state dimension
+(state_dim), distance threshold for novel state identification
+(threshold set to 0.1), initial maximum exploration reward
+(max_exploration_reward set to 0.75), reward decay factor
+(reward_decay set to 0.997), and maximum stat es stored
+(max_states set to 1000). The KDTree mechanism is utilized
+to manage the exploration states, where new states are added
+and old states are pruned to maintain the maximum state limit.
+Novel states are identified based on Euclidean distance
+compared to historical data, ensuring efficient exploration.
+Target policy smoothing is achieved by adding Gaussian
+noise (mean = 0, standard deviation = 0.2) to the actions
+chosen by the target actor network, which is clipped to the
+range [-0.5, 0.5]. Delayed policy updates are used, where the
+actor and target critic networks are updated every two
+iterations. Target networks are updated with a soft update
+parameter, τ, set to 0.005.
+To mitigate the dependency on the initial policy
+parameters, we employ a purely exploratory policy for the first
+1000 time steps. Following this, an off -policy exploration
+strategy is adopted by adding Gaussian noise with a standard
+deviation of 0.1 to each action.
+Each task is executed for 5000 time steps . During
+evaluations, the ave rage reward over 10 episodes without
+exploration noise is reported. Our results are averaged over 5
+random seeds to ensure robustness.
+We compare our algorithm against the baseline TD3 to
+evaluate the impact of the EECL module on exploration
+efficiency, co nvergence speed, and average cumulative
+reward. The results show that the EECL -enhanced TD3
+surpasses the baseline in all metrics, demonstrating significant
+improvements in both efficiency and stability. Specifically,
+the EECL module effectively accelerates the learning process,
+allowing the agent to reach optimal performance more
+quickly. This enhancement not only validates the module's
+utility in complex control tasks but also highlights its potential
+for broader applications in reinforcement learning.
+V. C
+ONC

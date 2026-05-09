@@ -1,5 +1,30 @@
-#### 1.2.5 最优控制与自适应动态规划
-
-在长时间续航任务的能效优化方面，自适应动态规划（Adaptive Dynamic Programming, ADP）方法受到了广泛关注。ADP作为强化学习的一种形式，凭借其强自学习能力和避免维度灾难的优势，已被成功应用于ASV、机器人 manipulator、四旋翼等多种无人系统[Ref1]。
-
-然而，现有ADP算法面临两大主要挑战：一是需要持续激励条件以确保收敛；二是大多数ADP算法仅能保证渐近收敛，收敛速度较慢[Ref1]。终端吸引子方法被首次引入ADP的训练策略中，通过缩短训练时间来实现更低能耗的控制方案[Ref4]。尽管如此，ADP在多USV协同控制中的应用仍需进一步探索，特别是其在通信约束与动态环境下的性能保证。
+identified, the EECL module assigns
+an exploration reward to the agent. This reward is initially set
+to a maximum value and decays over time, balancing
+exploration and exploitation.
+The exploration reward can be formulated as:
+𝑟𝑟𝑒𝑒= 𝑟𝑟𝑚𝑚𝑚𝑚𝑚𝑚× 𝛾𝛾𝑛𝑛 (6)
+where:
+• 𝑟𝑟𝑚𝑚𝑚𝑚𝑚𝑚 is the initial maximum exploration reward.
+• 𝛾𝛾 is the reward decay factor.
+• 𝑛𝑛 is the number of novel states discovered.
+This decay mechanism ensures early exploration is heavily
+rewarded while the incentive gradually reduces as more of the
+state space is explored. By dynamically adjusting the reward
+based on state novelty, the EECL module guides the agent
+through a diverse state space, balancing exploration and
+exploitation to achieve optimal policy. This strategy improves
+the robustness and efficiency of the learned policy.
+E. Module Architecture
+The EECL module enhances TD3's exploration by storing
+states, identifying novel states, and assigning rewards. Using
+a KDTree for efficient nearest neighbor search, it quickly
+identifies novel states. The exploration reward mechanism
+dynamically adjusts based on state novelty, promoting
+balanced exploration and exploitation.
+Algorithm provides a pseudocode overview of the integration
+of the EECL module with TD3.
+Algorithm: TD3 with EECL:
+Initialize critic networks
+𝑄𝑄1, 𝑄𝑄2, and actor network π with
+random parameters 𝜃𝜃1, 𝜃𝜃2, φ

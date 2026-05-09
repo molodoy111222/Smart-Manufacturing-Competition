@@ -1,9 +1,49 @@
-### 1.1 研究背景与问题场景
+## Page 1
 
-随着海洋任务复杂性的不断提升，无人艇（Unmanned Surface Vehicle, USV）在执行大规模监视、搜索救援、环境监测等任务时的能力边界日益显现。单一USV受限于物理尺寸、传感器视野与载荷能力，难以独立完成大范围、高动态的协同作业任务。多智能体控制系统通过协调多个USV协同作业，能够突破单体平台的物理限制，显著提升任务执行的效率、鲁棒性和容错能力，已成为海洋智能装备领域的核心研究方向之一[Ref1][Ref5]。
+Optimizing TD3 for 7-DOF Robotic Arm Grasping:
+Overcoming Suboptimality with Exploration-
+Enhanced Contrastive Learning
 
-多USV协同控制的核心目标在于实现多个自主航行单元之间的协调运动。在USV应用场景中，这一目标具体表现为编队形成、编队保持与编队重构等基本控制需求。现有研究已围绕编队控制设计了大量理论与方法，但不同研究在控制架构设计、通信约束处理、扰动估计与补偿、控制律优化等关键环节采用了差异化的技术路线，导致该领域呈现出理论框架多样、技术方案分散的格局[Ref7][Ref8]。
-
-在实际工程应用中，多USV协同控制面临多重技术挑战。首先，由于水面航行环境复杂多变，多智能体系统需要应对风、浪、流等不确定扰动的持续影响；其次，执行器饱和约束在实际航行器上普遍存在，控制器设计必须兼顾控制性能与物理可行性；再者，多智能体之间的通信延迟、网络拓扑变化以及避碰避障需求进一步增加了控制系统的设计难度[Ref4][Ref5][Ref9]。此外，在虚拟领导者引导的包围控制（Containment Control）框架下，如何在固定时间内实现编队收敛、并保证收敛时间与系统规模无关，也是当前研究中亟待解决的理论问题[Ref2][Ref3]。
-
-从控制目标的角度看，多USV协同控制涵盖路径跟踪、轨迹跟踪、编队形成与保持等多个层次。路径跟踪控制侧重于使USV沿预定几何路径航行，关注航向角与速度的协调控制[Ref5]；而编队控制则强调多智能体之间的相对位置关系保持，涉及领航-跟随结构、虚拟领导者引导、分布式控制律设计等核心问题[Ref4][Ref10]。
+Wen-Han Hsieh
+Department of Power Mechanical Engineering
+National Tsing Hua University
+Hsinchu, Taiwan
+hense54321@gmail.com
+Jen-Yuan Chang
+Department of Power Mechanical Engineering
+National Tsing Hua University
+Hsinchu, Taiwan
+jychang@pme.nthu.edu.tw
+Abstract—In actor -critic-based reinforcement learning
+algorithms such as Twin D elayed Deep Deterministic policy
+gradient (TD3), insufficient exploration of the spatial space can
+result in suboptimal policies when controlling 7 -DOF robotic
+arms. To address this issue, we propose a novel Exploration -
+Enhanced Contrastive Learning (EECL) module that improves
+exploration by providing additional rewards for encountering
+novel states. Our module stores previously explored states in a
+buffer and identifies new states by comparing them with
+historical data using Euclidean distance within a K-dimensional
+tree (KDTree) framework. When the agent explores new states,
+exploration rewards are assigned. These rewards are then
+integrated into the TD3 algorithm, ensuring that the Q-learning
+process incorporates these signals, promoting more effective
+strategy optimization. We evaluate our method on the robosuite
+panda lift task, demonstrating that it significantly outperforms
+the baseline TD3 in terms of both efficiency an d convergence
+speed in the tested environment.
+Keywords—Reinforcement learning, TD3 , EECL, KDTree,
+Robotic arm grasping
+I. INTRODUCTION
+TD3 is a robust model -free reinforcement learning (RL)
+algorithm that mitigates overestimation bias [1] through twin
+Q-networks and delayed policy updates [2]. Unlike other RL
+algorithms, such as A2C, A3C, DDPG, SAC, and PPO, TD3
+provides a balanced trade-off between convergence speed and
+sample efficiency, making it ideal for controlling robotic
+arms. TD3's robustness and stability make it particularly
+effective in reducing training time and improving
+performance in dynamic environments.
+Traditional control methods often require extensive and
+complex computations that are impractical in dynamic
+settings [3]. RL algorithms like TD3 offer an alt

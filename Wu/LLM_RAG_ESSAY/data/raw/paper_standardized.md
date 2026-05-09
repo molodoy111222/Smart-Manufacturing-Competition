@@ -1,235 +1,461 @@
-
-
-## 1 Introduction and Related Work
-
-### 1.1 研究背景与问题场景
-
-随着海洋任务复杂性的不断提升，无人艇（Unmanned Surface Vehicle, USV）在执行大规模监视、搜索救援、环境监测等任务时的能力边界日益显现。单一USV受限于物理尺寸、传感器视野与载荷能力，难以独立完成大范围、高动态的协同作业任务。多智能体控制系统通过协调多个USV协同作业，能够突破单体平台的物理限制，显著提升任务执行的效率、鲁棒性和容错能力，已成为海洋智能装备领域的核心研究方向之一[Ref1][Ref5]。
-
-多USV协同控制的核心目标在于实现多个自主航行单元之间的协调运动。在USV应用场景中，这一目标具体表现为编队形成、编队保持与编队重构等基本控制需求。现有研究已围绕编队控制设计了大量理论与方法，但不同研究在控制架构设计、通信约束处理、扰动估计与补偿、控制律优化等关键环节采用了差异化的技术路线，导致该领域呈现出理论框架多样、技术方案分散的格局[Ref7][Ref8]。
-
-在实际工程应用中，多USV协同控制面临多重技术挑战。首先，由于水面航行环境复杂多变，多智能体系统需要应对风、浪、流等不确定扰动的持续影响；其次，执行器饱和约束在实际航行器上普遍存在，控制器设计必须兼顾控制性能与物理可行性；再者，多智能体之间的通信延迟、网络拓扑变化以及避碰避障需求进一步增加了控制系统的设计难度[Ref4][Ref5][Ref9]。此外，在虚拟领导者引导的包围控制（Containment Control）框架下，如何在固定时间内实现编队收敛、并保证收敛时间与系统规模无关，也是当前研究中亟待解决的理论问题[Ref2][Ref3]。
-
-从控制目标的角度看，多USV协同控制涵盖路径跟踪、轨迹跟踪、编队形成与保持等多个层次。路径跟踪控制侧重于使USV沿预定几何路径航行，关注航向角与速度的协调控制[Ref5]；而编队控制则强调多智能体之间的相对位置关系保持，涉及领航-跟随结构、虚拟领导者引导、分布式控制律设计等核心问题[Ref4][Ref10]。
-
-### 1.2 研究现状综述
-
-#### 1.2.1 控制目标层次的演进与分类
-
-根据控制目标的差异性，USV控制问题大致可划分为三个层次。第一层次为位置镇定控制，其核心目标是使USV收敛至指定位置点并保持期望航向，主要关注位置误差与航向误差的渐近消除。第二层次为路径跟踪控制，要求USV沿预定几何路径航行，但对时间参数无严格要求，重点在于航向角与速度的协调设计。第三层次为轨迹跟踪控制，涉及对时变参数化曲线的精确追踪，由于其更贴近实际任务需求而获得广泛关注[Ref2][Ref5]。
-
-在多USV协同场景下，控制目标进一步延伸为编队形成与编队保持。编队形成关注多智能体间相对位置关系的建立，而编队保持则强调在扰动环境下维持既定几何构型。这两个目标的实现通常依赖于领航-跟随结构、虚拟领导者引导或分布式控制律设计等核心技术路线[Ref4][Ref10]。
-
-值得注意的是，USV的运动控制问题往往受到集总扰动的影响，包括不确定性、未建模动力学以及海洋扰动、洋流等环境因素。这些扰动持续作用于航行器，可能损害系统稳定性。因此，有效处理不确定性因素是USV控制器设计面临的核心挑战之一[Ref2][Ref5]。
-
-#### 1.2.2 收敛时间理论的进展脉络
-
-传统多智能体协同控制系统的设计多以渐近稳定性为准则，这意味着系统收敛时间趋于无穷。Zuo等学者将有限时间理论应用于二阶智能体，研究了无向拓扑网络下多智能体系统的鲁棒一致性问题[Ref3]。然而，有限时间控制方法中系统收敛时间仍依赖于初始条件，当初始估计误差较大时，收敛速度会显著下降。
-
-针对扰动估计问题，Zuo等学者提出了基于有限时间扰动观测器的跟踪控制方案，能够在有限时间内实现对期望轨迹的精确跟踪[Ref3]。然而，该方案中扰动观测器的收敛时间随初始估计误差的增大而增加，限制了其在大初始误差场景下的适用性。
-
-为突破上述局限，Polyakov率先提出固定时间控制方法，其核心特征在于系统收敛时间与初始状态相互独立[Ref3]。Zhang等学者进一步将固定时间扰动观测器与非奇异固定时间终端滑模控制策略相结合，实现了水面航行器在固定时间内对参考轨迹的全局稳定跟踪[Ref3]。这一理论进展对多USV协同控制具有重要意义：无论系统规模如何扩展，单个智能体的收敛时间上界均可预先确定，从而为实际任务的时间规划提供了理论依据。
-
-然而，现有研究在固定时间收敛与编队协同的深度融合方面仍有探索空间。在分布式架构下，固定时间收敛时间上界是否仍与系统规模解耦，尚未得到充分的理论分析与实验验证。
-
-#### 1.2.3 分布式协同机制的多元化路径
-
-分布式控制框架为多USV协同提供了一条不依赖中心节点的技术路径。在该框架下，每个USV根据本地感知信息和邻居通信数据自主规划路径或调节运动状态。
-
-在协同编队控制方面，研究者提出了多种编队控制器设计方法。领航-跟随结构通过指定部分智能体作为领航者，其他智能体跟随领航者的状态调整自身运动[Ref10]。虚拟领导者引导方法则通过引入虚拟领导者来生成期望的编队构型[Ref2]。包围控制作为一种特殊的编队形式，要求跟随者收敛至由多个虚拟领导者形成的凸包区域[Ref2]。
-
-局部路径规划方面，零空间引导向量场方法结合深度强化学习策略，能够在未知障碍物环境中实现实时避障。该方法通过激光雷达返回的点云数据动态调整障碍物规避系数，使USV在沿全局路径行进的同时具备局部规避能力[Ref6]。也有研究将其他USV视为虚拟障碍物，直接在优化问题中引入碰撞避免约束，以简化协同路径规划的计算复杂度[Ref7]。
-
-在处理通信约束方面，障碍函数法被用于修改向量场引导模块和代价函数，以实现安全的协同运动[Ref1]。此外，Lyapunov-Krasovskii函数与自适应动态规划算法的结合为通信时滞条件下的鲁棒性分析提供了有效工具[Ref1][Ref9]。
-
-然而，现有分布式协同方法多假设通信实时无延迟，对网络拓扑动态变化、通信距离受限等实际约束的考虑尚不充分[Ref7]。有限时间扰动观测器虽然在快速收敛方面表现出优势，但其使用的符号函数易引发抖振现象，且观测器增益的选择往往依赖于扰动边界的先验知识[Ref1]。
-
-#### 1.2.4 扰动估计与执行器容错控制
-
-实际海洋环境中，USV运动持续受到环境扰动的影响，包括海洋扰动、洋流引起的侧滑角变化以及模型不确定性等因素。这些扰动可能损害系统稳定性，构成控制器设计的主要挑战之一[Ref5]。
-
-针对扰动估计问题，扩展状态观测器及其固定时间变体被广泛采用。固定时间扩展状态观测器能够提供集总扰动的精确估计，包括未知环境扰动与执行器故障的叠加效应[Ref3]。同步设计的固定时间侧滑角观测器则用于应对洋流引起的时变侧滑角问题，以提升跟踪精度[Ref3]。
-
-积分终端滑模控制作为一种改进的滑模控制方法，通过引入积分项增强了收敛速度与稳态性能。结合扰动观测器的积分终端滑模控制策略已在异构USV-AUV协同系统中得到验证，能够实现有限时间收敛并保持对扰动的鲁棒性[Ref5]。
-
-在执行器饱和约束处理方面，辅助动态系统方法被证明是行之有效的技术手段[Ref4]。该方法通过引入辅助状态向量来处理控制输入与期望输入之间的偏差，其数学形式为：
-
-$$
-\dot{\xi}_{i1} = -L_{i1} \xi_{i1} + a_{id} R(\psi_i) \xi_{i2}, \quad \dot{\xi}_{i2} = -L_{i2} \xi_{i2} + M_i^{-1} \Delta\tau_i
-$$
-
-其中 $a_{id} = d_i + a_{i0}$，$d_i = \sum_{j \in \mathcal{N}_i} a_{ij}$ 表示智能体 $i$ 的邻居节点数，$\Delta\tau_i = \tau_i - \tau_{ic}$ 为实际控制输入与理想控制输入之差[Ref4]。
-
-#### 1.2.5 最优控制与自适应动态规划
-
-在长时间续航任务的能效优化方面，自适应动态规划（Adaptive Dynamic Programming, ADP）方法受到了广泛关注。ADP作为强化学习的一种形式，凭借其强自学习能力和避免维度灾难的优势，已被成功应用于ASV、机器人 manipulator、四旋翼等多种无人系统[Ref1]。
-
-然而，现有ADP算法面临两大主要挑战：一是需要持续激励条件以确保收敛；二是大多数ADP算法仅能保证渐近收敛，收敛速度较慢[Ref1]。终端吸引子方法被首次引入ADP的训练策略中，通过缩短训练时间来实现更低能耗的控制方案[Ref4]。尽管如此，ADP在多USV协同控制中的应用仍需进一步探索，特别是其在通信约束与动态环境下的性能保证。
-
-### 1.3 现有研究的主要共识与分歧
-
-#### 1.3.1 领域共识
-
-经过多年发展，多USV协同控制领域已形成若干基本共识。首先，分布式架构因其良好的可扩展性与容错能力，已成为多USV协同控制的主流技术路线；其次，固定时间控制理论为协调任务的时间确定性提供了有效工具，收敛时间上界与系统规模解耦是该领域的核心诉求之一[Ref3]；第三，扰动观测与补偿机制是保障控制性能的必要环节，扩展状态观测器及其变体是处理集总扰动的有效手段；第四，执行器饱和约束在实际系统中不可忽视，需要在控制器设计阶段予以专门处理[Ref4]。
-
-在控制目标层面，学者们普遍认可多层次控制目标的划分方式，即从位置镇定到路径跟踪，再到轨迹跟踪，最后到编队协同，呈现由简单到复杂的递进关系[Ref2][Ref5]。同时，避碰避障作为多智能体系统的基本安全约束，已获得广泛认可并通过多种技术手段加以处理[Ref1][Ref6]。
-
-#### 1.3.2 技术分歧与空白
-
-尽管存在上述共识，不同研究在具体技术路线的选择上仍存在显著分歧。在控制架构层面，集中式与分布式架构各有利弊：集中式架构便于全局优化但缺乏鲁棒性，分布式架构可扩展但信息融合复杂度较高。在收敛性能层面，有限时间控制与固定时间控制各有适用场景，前者计算简便但收敛时间依赖初始条件，后者理论保证更强但参数调节更为复杂[Ref3]。
-
-在扰动处理方面，有限时间扰动观测器虽然响应速度快，但符号函数的使用易引发抖振问题；而传统扩展状态观测器虽然输出平滑，但对初始估计误差的敏感性仍是实际应用的制约因素[Ref1]。如何设计兼具快速收敛与输出平滑特性的扰动估计方法，仍是该领域有待解决的问题。
-
-更为重要的是，现有研究在以下方面仍存在显著空白。首先，固定时间编队控制在收敛时间与系统规模解耦方面的理论潜力尚未充分挖掘，尤其在分布式架构下的实现机制有待明晰[Ref3]。其次，现有协同方法对通信约束的处理多停留于理想假设层面，缺乏对通信延迟、拓扑切换等实际因素的鲁棒设计[Ref1][Ref7]。再次，避碰避障与编队保持的协同优化仍面临计算复杂度与实时性的双重约束[Ref6]。最后，多类型扰动、执行器饱和约束与编队性能指标的联合设计仍是亟待解决的综合性问题[Ref4][Ref5]。
-
-### 1.4 研究动机与论文结构
-
-鉴于上述分析，对多USV多智能体控制领域的研究现状进行系统梳理与综合评述具有重要价值。现有文献虽然已在分布式控制、鲁棒控制、优化控制等多个方向取得丰富成果，但尚缺乏对不同技术路线之间内在联系与本质差异的深入剖析，也缺乏对未来发展趋势的全面展望。通过对该领域核心问题、关键方法与主要分歧的系统回顾，可以为后续研究提供清晰的问题定位与方法选择依据。
-
-具体而言，本文认为以下问题值得进一步探索：第一，如何在分布式架构下实现固定时间编队收敛，使收敛时间上界与系统规模相互独立？第二，如何在通信约束与扰动不确定并存的条件下，设计兼具鲁棒性与实时性的协同控制律？第三，如何将环境扰动估计、执行器饱和补偿与编队性能优化纳入统一的分析框架？
-
-围绕上述问题，本文将在第二部分提出若干研究假设，并在此基础上建立抽象的数学模型，为后续理论分析与控制器设计奠定基础。
-
-
-
-## 2 Hypotheses and Mathematical Modeling
-
-### 2.1 问题归纳与研究假设的提出
-
-基于第一部分对多USV协同控制研究现状的系统综述，本文识别出该领域存在的若干关键理论空白。首先，现有固定时间控制方法虽能保证收敛时间上界与初始状态相互独立，但在分布式编队场景下，该上界是否仍与系统规模解耦尚不明确，这一问题直接影响多USV协同控制在大规模编队场景下的可扩展性[Ref3]。其次，现有协同方法多假设通信拓扑静态且无延迟，对时变拓扑与通信时滞的鲁棒性设计缺乏统一理论框架[Ref1][Ref5]。第三，环境扰动估计、执行器饱和补偿与编队收敛性能通常被分别处理，三者的联合设计问题尚未得到充分研究[Ref3][Ref4]。
-
-针对上述问题，本文提出以下研究假设：
-
-**假设1（固定时间分布式收敛假设）**：在分布式架构下，通过设计适当的控制协议与观测器结构，多USV系统的编队误差可在固定时间内收敛至零，且收敛时间上界与系统智能体数量无关。
-
-**假设2（通信约束鲁棒性假设）**：在通信拓扑动态切换且存在时变时滞的条件下，基于邻居状态估计的分布式控制律仍能保证编队稳定性，但收敛性能会有所下降。
-
-**假设3（扰动-饱和-性能联合假设）**：通过将环境扰动、执行器饱和约束与编队收敛性能统一纳入优化框架，可实现三者之间的 Pareto 最优平衡。
-
-上述假设是否成立，需要通过严格的数学建模与理论分析加以验证。以下将建立相应的数学模型，为后续章节的理论证明奠定基础。
-
-### 2.2 多USV系统的数学建模
-
-#### 2.2.1 单艇运动学与动力学模型
-
-考虑由 $N$ 艘无人艇组成的多智能体系统，记第 $i$ 艘USV在惯性坐标系下的位姿为 $\eta_i = [x_i, y_i, \psi_i]^\top$，其中 $(x_i, y_i)$ 表示水平面位置坐标，$\psi_i$ 表示艏向角。采用三自由度运动模型[Ref3][Ref5]：
-
-$$
-\dot{\eta}_i = R(\psi_i) \nu_i
-$$
-
-$$
-M_i \dot{\nu}_i = -C_i(\nu_i) \nu_i - D_i(\nu_i) \nu_i + \tau_i + \delta_i
-$$
-
-其中 $\nu_i = [u_i, v_i, r_i]^\top$ 为体坐标系下的速度向量，$u_i$ 为纵荡速度，$v_i$ 为横荡速度，$r_i$ 为艏摇角速度。$R(\psi_i)$ 为坐标变换矩阵，$M_i$ 为惯性矩阵，$C_i(\nu_i)$ 为科里奥利与向心矩阵，$D_i(\nu_i)$ 为水动力阻尼矩阵。$\tau_i \in \mathbb{R}^3$ 为控制输入向量，$\delta_i \in \mathbb{R}^3$ 为外部扰动向量。
-
-旋转矩阵 $R(\psi_i)$ 具有如下形式：
-
-$$
-R(\psi_i) = \begin{bmatrix} \cos(\psi_i) & -\sin(\psi_i) & 0 \\ \sin(\psi_i) & \cos(\psi_i) & 0 \\ 0 & 0 & 1 \end{bmatrix}
-$$
-
-且满足 $R^\top(\psi_i) R(\psi_i) = I_3$，即 $R^{-1}(\psi_i) = R^\top(\psi_i)$。
-
-#### 2.2.2 通信拓扑的形式化描述
-
-多USV系统间的通信关系可采用有向图 $\mathcal{G}(t) = (\mathcal{V}, \mathcal{E}(t), \mathcal{A}(t))$ 描述，其中 $\mathcal{V} = \{1, 2, \ldots, N\}$ 为节点集合，$\mathcal{E}(t) \subseteq \mathcal{V} \times \mathcal{V}$ 为时变边集合，$\mathcal{A}(t) = [a_{ij}(t)] \in \mathbb{R}^{N \times N}$ 为时变邻接矩阵。定义如下关系：
-
-$$
-a_{ij}(t) > 0 \Leftrightarrow (j, i) \in \mathcal{E}(t)
-$$
-
-这表示智能体 $i$ 在时刻 $t$ 能够接收来自智能体 $j$ 的信息。
-
-对于包含 $M$ 个虚拟领导者的包围控制场景，将节点集合划分为领导节点集 $\mathcal{V}_L = \{1, 2, \ldots, M\}$ 与跟随节点集 $\mathcal{V}_F = \{M+1, \ldots, N\}$。定义跟随节点 $i \in \mathcal{V}_F$ 的编队误差为：
-
-$$
-e_{f,i}(t) = \bar{\eta}_i(t) - \sum_{f=M+1}^{N} a_f \bar{\eta}_f(\psi_f)
-$$
-
-其中 $\bar{\eta}_i$ 表示第 $i$ 个跟随者的实际状态，$a_f \geq 0$ 为编队系数且满足 $\sum_{f=M+1}^{N} a_f = 1$。
-
-#### 2.2.3 执行器饱和约束的建模处理
-
-考虑执行器饱和约束，控制输入满足 $\|\tau_i\| \leq \tau_{i,\max}$，其中 $\tau_{i,\max}$ 为第 $i$ 艘USV执行器的最大输出能力。参照现有研究中处理饱和约束的通用方法[Ref4]，引入辅助动态系统：
-
-$$
-\dot{\xi}_{i1} = -L_{i1} \xi_{i1} + a_{id} R(\psi_i) \xi_{i2}
-$$
-
-$$
-\dot{\xi}_{i2} = -L_{i2} \xi_{i2} + M_i^{-1} \Delta\tau_i
-$$
-
-其中 $a_{id} = d_i + a_{i0}$，$d_i = \sum_{j \in \mathcal{N}_i} a_{ij}$ 表示智能体 $i$ 的邻居节点数，$\Delta\tau_i = \tau_i - \tau_{ic}$ 为实际控制输入与理想控制输入之差，$L_{i1}, L_{i2} \in \mathbb{R}^{3 \times 3}$ 为正定对角矩阵，$\xi_{i1}, \xi_{i2}$ 为辅助状态向量。
-
-### 2.3 固定时间稳定性的数学表述
-
-#### 2.3.1 固定时间稳定性的形式化定义
-
-**定义1（固定时间稳定性）**：考虑非线性系统 $\dot{x} = f(x)$，其中 $f: \mathbb{R}^n \to \mathbb{R}^n$，$f(0) = 0$。若存在一个与初始状态 $x(0)$ 无关的常数 $T_{\max} > 0$，使得系统的解 $x(t)$ 满足：
-
-$$
-\lim_{t \to T(x(0))} x(t) = 0, \quad T(x(0)) \leq T_{\max}, \forall x(0) \in \mathbb{R}^n
-$$
-
-则称该系统在原点是固定时间稳定的，$T_{\max}$ 称为收敛时间上界。
-
-#### 2.3.2 编队控制的固定时间目标
-
-基于上述定义，多USV编队控制的固定时间目标可形式化表述为：设计分布式控制律 $\tau_i$（仅依赖智能体 $i$ 及其邻居的状态信息），使得对于任意初始状态，存在与 $N$ 无关的常数 $T_{\max} > 0$，满足：
-
-$$
-\lim_{t \to T_i} \|e_{f,i}(t)\| = 0, \quad T_i \leq T_{\max}, \forall i \in \mathcal{V}_F
-$$
-
-其中 $T_{\max}$ 与系统规模 $N$ 相互独立。
-
-根据固定时间稳定性理论，收敛时间上界通常具有如下形式[Ref3]：
-
-$$
-T_i \leq \frac{2p_2}{\hbar_{2,i}(p_2 - p_1)} + \frac{2p_2}{\hbar_{1,i}(p_3 - p_2)}
-$$
-
-其中 $p_1, p_2, p_3$ 为设计参数（通常满足 $0 < p_1 < 1 < p_2$），$\hbar_{k,i}$ 为与系统参数及控制增益相关的正常数。
-
-### 2.4 控制目标的统一形式化表达
-
-综合上述建模，多USV协同控制的设计目标可统一形式化为：
-
-**目标1（固定时间编队收敛）**：设计分布式控制律 $\tau_i$，使得编队误差 $e_{f,i}(t)$ 在固定时间 $T_i \leq T_{\max}$ 内收敛至零的任意小邻域内，其中 $T_{\max}$ 与系统规模 $N$ 无关。
-
-**目标2（扰动估计与补偿）**：设计扰动观测器 $\hat{\delta}_i$，使得估计误差 $\tilde{\delta}_i = \delta_i - \hat{\delta}_i$ 在固定时间内收敛至原点的邻域内，即 $\|\tilde{\delta}_i(t)\| \leq \epsilon_\delta$ 对 $t \geq T_\delta$ 成立。
-
-**目标3（执行器饱和处理）**：在控制输入约束 $\|\tau_i\| \leq \tau_{i,\max}$ 下，通过辅助动态系统 $\xi_{i1}, \xi_{i2}$ 的协同调节，保证闭环系统的信号最终有界。
-
-### 2.5 面向通信约束的扩展建模
-
-#### 2.5.1 时变通信时滞的数学描述
-
-考虑实际应用中存在的通信时滞，假设智能体 $i$ 接收来自邻居 $j$ 的状态信息存在时变延迟 $\tau_{ij}(t) \geq 0$。令 $\eta_j^d(t) = \eta_j(t - \tau_{ij}(t))$ 表示延迟后的状态信息，则分布式控制律可修正为：
-
-$$
-\tau_i(t) = f_i(\eta_i(t), \{\eta_j^d(t)\}_{j \in \mathcal{N}_i(t)}, \hat{\delta}_i(t))
-$$
-
-其中 $\mathcal{N}_i(t)$ 为时刻 $t$ 智能体 $i$ 的邻居集合。
-
-#### 2.5.2 时变拓扑的建模处理
-
-对于时变通信拓扑 $\mathcal{G}(t)$，假设拓扑切换发生在有限时间区间内，且存在公共 Lyapunov 函数或切换序列满足特定驻留时间条件。在此假设下，可建立如下假设：
-
-**假设4（拓扑切换条件）**：时变拓扑 $\mathcal{G}(t)$ 的切换满足平均驻留时间条件，即存在正数 $\tau_a$ 和 $\rho > 0$，使得切换次数 $N_\sigma(T, t) \leq (T - t) / \tau_a + \rho$ 对任意 $T > t \geq 0$ 成立。
-
-### 2.6 假设验证与模型局限性讨论
-
-上述数学模型建立过程中，本文对实际系统做了若干理想化假设。在后续章节中，将逐一检验研究假设的有效性，并通过反例或数值仿真揭示模型与实际系统之间的差距。
-
-**假设1的验证方向**：需要构造分布式协议结构，证明在何种条件下收敛时间上界与 $N$ 解耦，并给出 $T_{\max}$ 的显式表达式。
-
-**假设2的验证方向**：需要分析通信时滞与拓扑切换对收敛性能的影响，建立性能衰减与时滞上界、切换频率之间的定量关系。
-
-**假设3的验证方向**：需要将三者联合优化问题表述为非线性规划或多目标优化问题，并分析 Pareto 前端的结构特征。
-
-本文后续章节将围绕上述验证方向展开深入分析。
+# Optimizing TD3 for 7-DOF Robotic Arm Grasping: Overcoming Suboptimality with Exploration-
+
+- Source PDF: `2408.14009v1.pdf`
+- Extracted with `pypdf` on 2026-04-23
+- Note: This is an automatically extracted Markdown transcription; formulas, figures, and layout may be simplified.
+
+## Page 1
+
+Optimizing TD3 for 7-DOF Robotic Arm Grasping:
+Overcoming Suboptimality with Exploration-
+Enhanced Contrastive Learning
+
+Wen-Han Hsieh
+Department of Power Mechanical Engineering
+National Tsing Hua University
+Hsinchu, Taiwan
+hense54321@gmail.com
+Jen-Yuan Chang
+Department of Power Mechanical Engineering
+National Tsing Hua University
+Hsinchu, Taiwan
+jychang@pme.nthu.edu.tw
+Abstract—In actor -critic-based reinforcement learning
+algorithms such as Twin D elayed Deep Deterministic policy
+gradient (TD3), insufficient exploration of the spatial space can
+result in suboptimal policies when controlling 7 -DOF robotic
+arms. To address this issue, we propose a novel Exploration -
+Enhanced Contrastive Learning (EECL) module that improves
+exploration by providing additional rewards for encountering
+novel states. Our module stores previously explored states in a
+buffer and identifies new states by comparing them with
+historical data using Euclidean distance within a K-dimensional
+tree (KDTree) framework. When the agent explores new states,
+exploration rewards are assigned. These rewards are then
+integrated into the TD3 algorithm, ensuring that the Q-learning
+process incorporates these signals, promoting more effective
+strategy optimization. We evaluate our method on the robosuite
+panda lift task, demonstrating that it significantly outperforms
+the baseline TD3 in terms of both efficiency an d convergence
+speed in the tested environment.
+Keywords—Reinforcement learning, TD3 , EECL, KDTree,
+Robotic arm grasping
+I. INTRODUCTION
+TD3 is a robust model -free reinforcement learning (RL)
+algorithm that mitigates overestimation bias [1] through twin
+Q-networks and delayed policy updates [2]. Unlike other RL
+algorithms, such as A2C, A3C, DDPG, SAC, and PPO, TD3
+provides a balanced trade-off between convergence speed and
+sample efficiency, making it ideal for controlling robotic
+arms. TD3's robustness and stability make it particularly
+effective in reducing training time and improving
+performance in dynamic environments.
+Traditional control methods often require extensive and
+complex computations that are impractical in dynamic
+settings [3]. RL algorithms like TD3 offer an alternative by
+dynamically adapting to the environment and continuous ly
+optimizing strategies. However, TD3 still faces challenges in
+effectively exploring new strategies, resulting in suboptimal
+policies where the agent settles for locally optimal solutions
+and adaptability issues that prevent it from quickly adjusting
+to changes in dynamic environments [4].
+Our approach introduces a contrastive learning module
+that distinguishes explored and unexplored states, providing
+additional rewards for discovering new regions. This targeted
+incentive accelerates exploration, improvin g TD3's
+adaptability and allowing robotic arms to better navigate
+dynamic tasks like precise object sorting or assembly. This
+module significantly enhances exploration efficiency and
+accelerates policy discovery, leading to quicker adaptation
+and reliable, high-precision control.
+While previous intrinsic reward strategies often resulted in
+unstable policies or overgeneralization, our contrastive
+learning module directly balances exploration and
+exploitation through a structured reward system. Despite the
+potential challenges of tuning the reward scale, our solution
+greatly improves TD3's learning process, yielding superior
+policy optimization and control strategies for industrial
+robotic arms.
+II. R
+ELATED WORK
+A. TD3 in Robotic arm grasping
+TD3 is a popular algorithm for controlling 7-DOF robotic
+arms. TD3 addresses overestimation bias in Q -learning
+algorithms by employing twin Q-networks and delayed policy
+updates, improving stability and performance in continuous
+control tasks.
+TD3's application in robotic arm grasping has shown
+promising results, enabling precise movements for grasping
+and lifting objects [5]. Its ability to handle high -dimensional
+action spaces and maintain sample efficiency makes it suitable
+for complex manipulation tasks. However, TD3 faces
+challenges in exploration, often resulting in suboptimal
+policies due to insufficient exploration.
+Enhancements to TD3, such as integrating intrinsic
+motivation mechanisms and combining it with other RL
+algorithms, have been explored to encourage more diverse
+state exploration. These methods aim to overcome the
+exploration challenges and improve performance in robotic
+arm control tasks. Our proposed EECL module addresses this
+by providing additional rewards for novel state discovery,
+promoting more effective exploration and improved TD3
+performance.
+B. Exploration Methods in RL
+Exploration is a critical challenge in RL, where the agent
+must balance exploiting known inform ation to maximize
+rewards and exploring new actions to discover better
+strategies. Count -based exploration methods [6] provide
+exploration bonuses for revisiting under-explored state-action
+pairs [7]. Leshem Choshen extended these ideas by
+constructing an additional MDP for exploration -value
+estimation [8].
+Curiosity-driven methods, such as those by Deepak Pathak
+[9] and Yuri Burda [10], design intrinsic rewards to encourage
+exploration in continuous state tasks. These rewards are based
+on prediction errors or state novelty, promoting self-motivated
+exploration. Optimistic initialization techniques, such as those
+by Ian Osband [11], assign higher initial Q -values to rarely
+visited state-action pairs, naturally encouraging exploration.
+
+## Page 2
+
+In robotic arm control, effective exploration is crucial for
+discovering optimal policies. Our EECL module integrates
+these principles by providing exploration rewards within the
+TD3 framework, enhancing the agent's ability to explore novel
+states and improve performance.
+C. Contrastive Learning in DRL
+Contrastive learning is effective for unsupervised and self-
+supervised learning tasks, involving training models to
+distinguish between similar and dissimilar data points. In
+DRL, contrastive learning can enhance exploration by
+identifying and rewarding novel states.
+Applications of contrastive learning in DRL, such as those
+by Aaron van den Oord [12] and Michael Laskin [13], have
+improved representation learning and sample efficiency.
+These methods train auxiliary networks to predict future states
+or rewards, using contrastive losses to encourage diverse state
+exploration.
+Our EECL module builds on these ideas by incorporating
+contrastive learning into TD3. By storing explored states in a
+buffer and using a KDTree to identify novel states, the EECL
+module provides additional exploration rewards, accelerating
+exploration and leading to more effective strategy
+optimization in robotic arm control tasks.
+III. E
+XPLORATION-ENHANCED CONTRASTIVE LEARNING
+(EECL) MODULE
+A. Objective
+The goal of the Exploration -Enhanced Contrastive
+Learning (EECL) module is to enhance the exploration
+efficiency of the TD3 algorithm in controlling 7-DOF robotic
+arms. The module achieves this by providing additional
+rewards for encountering novel states, encouraging the agent
+to explore more comprehensively and avoid suboptimal
+policies.
+Formally, let the state trajectory be denoted as 𝑇𝑇=
+(𝑠𝑠
+1, 𝑠𝑠2, … , 𝑠𝑠𝑇𝑇), where each state 𝑠𝑠𝑖𝑖 is encountered during the
+learning process. The EECL module aims to maximize the
+exploration reward by identifying and rewarding novel states.
+To model the exploration process, we define the probability
+𝑝𝑝(𝑠𝑠) of encountering a state 𝑠𝑠 as:
+
+𝑝𝑝(𝑠𝑠) = � 𝑝𝑝(𝑠𝑠𝑖𝑖|, 𝑠𝑠𝑖𝑖−1, … , 𝑠𝑠1)
+𝑇𝑇
+𝑖𝑖=1
+(1)
+The exploration reward 𝑟𝑟𝑒𝑒 is computed for each novel state
+identified during the trajectory, and the total exploration
+reward is the sum of rewards for all novel states:
+
+𝑅𝑅𝑒𝑒= � 𝑟𝑟𝑒𝑒(𝑡𝑡)
+𝑡𝑡𝑡𝑡𝑇𝑇
+(2)
+The EECL module is trained to maximize this exploration
+reward, thereby improving the agent's ability to discover new
+strategies and optimize its policy effectively.
+By promoting extensive exploration, the EECL module
+helps the agent to avoid local optima and enhances its
+adaptability to dynamic environments.
+B. State Storage and Management
+The EECL module employs a state buffer to store
+previously encountered states and a KDTree for efficient state
+management. This approach ensures that the module can
+quickly and accurately identify whether a new state is novel.
+• State Buffer : Stores the states encountered during
+training. If the buffer reaches its maximum capacity,
+the oldest states are removed to accommodate new
+ones.
+• KDTree Construction : Organizes the stor ed states
+into a KDTree data structure, which facilitates efficient
+nearest neighbor searches and comparisons.
+The buffer and KDTree are updated as follows:
+𝐵𝐵𝐵𝐵𝐵𝐵𝐵𝐵𝐵𝐵𝑟𝑟← 𝐵𝐵𝐵𝐵𝐵𝐵𝐵𝐵𝐵𝐵𝑟𝑟∪ {𝑠𝑠} (3)
+𝐾𝐾𝐾𝐾𝑇𝑇𝑟𝑟𝐵𝐵𝐵𝐵← 𝐾𝐾𝐾𝐾𝑇𝑇𝑟𝑟𝐵𝐵𝐵𝐵(𝐵𝐵𝐵𝐵𝐵𝐵𝐵𝐵𝐵𝐵𝑟𝑟) (4)
+C. Novel State Identification
+To identify novel states, the EECL module compares each
+new state with the states stored in the KDTree using Euclidean
+distance. A state is considered novel if its distance to the
+nearest neighbor in the KDTree exceeds a predefined
+threshold 𝜖𝜖.
+Let 𝑠𝑠 be a new state and 𝑠𝑠′ be the nearest neighbor in the
+KDTree. The state
+𝑠𝑠 is novel if:
+||𝑠𝑠− 𝑠𝑠′||2 ≥ 𝜖𝜖 (5)
+If a state is determined to be novel, it is added to the state
+buffer and the KDTree is updated accordingly.
+D. Reward Assignment
+Once a novel state is identified, the EECL module assigns
+an exploration reward to the agent. This reward is initially set
+to a maximum value and decays over time, balancing
+exploration and exploitation.
+The exploration reward can be formulated as:
+𝑟𝑟𝑒𝑒= 𝑟𝑟𝑚𝑚𝑚𝑚𝑚𝑚× 𝛾𝛾𝑛𝑛 (6)
+where:
+• 𝑟𝑟𝑚𝑚𝑚𝑚𝑚𝑚 is the initial maximum exploration reward.
+• 𝛾𝛾 is the reward decay factor.
+• 𝑛𝑛 is the number of novel states discovered.
+This decay mechanism ensures early exploration is heavily
+rewarded while the incentive gradually reduces as more of the
+state space is explored. By dynamically adjusting the reward
+based on state novelty, the EECL module guides the agent
+through a diverse state space, balancing exploration and
+exploitation to achieve optimal policy. This strategy improves
+the robustness and efficiency of the learned policy.
+E. Module Architecture
+The EECL module enhances TD3's exploration by storing
+states, identifying novel states, and assigning rewards. Using
+a KDTree for efficient nearest neighbor search, it quickly
+identifies novel states. The exploration reward mechanism
+dynamically adjusts based on state novelty, promoting
+balanced exploration and exploitation.
+Algorithm provides a pseudocode overview of the integration
+of the EECL module with TD3.
+Algorithm: TD3 with EECL:
+Initialize critic networks
+𝑄𝑄1, 𝑄𝑄2, and actor network π with
+random parameters 𝜃𝜃1, 𝜃𝜃2, φ
+
+## Page 3
+
+Initialize target networks 𝜃𝜃1
+′← 𝜃𝜃1, 𝜃𝜃2
+′ ← 𝜃𝜃2, φ' ← φ
+Initialize replay buffer 𝐵𝐵
+Initialize state buffer 𝑆𝑆 and 𝐾𝐾𝐾𝐾𝑇𝑇𝑟𝑟𝐵𝐵𝐵𝐵
+for 𝑡𝑡 = 1 to 𝑇𝑇 do
+Select action with exploration noise 𝑎𝑎 ~ 𝜋𝜋𝜑𝜑(𝑠𝑠) + 𝜖𝜖 ,
+𝜖𝜖 ~ 𝑁𝑁(0, 𝜎𝜎) and observe reward 𝑟𝑟 and new state 𝑠𝑠′
+Store transition tuple (𝑠𝑠, 𝑎𝑎, 𝑟𝑟, 𝑠𝑠′) in 𝐵𝐵
+
+if Novelty (𝑠𝑠′, 𝑆𝑆, 𝐾𝐾𝐾𝐾𝑇𝑇𝑟𝑟𝐵𝐵𝐵𝐵) then
+𝑟𝑟𝑒𝑒 ← Compute exploration reward
+Store state 𝑠𝑠′ in 𝑆𝑆 and update 𝐾𝐾𝐾𝐾𝑇𝑇𝑟𝑟𝐵𝐵𝐵𝐵
+end if
+
+Sample mini-batch of 𝑁𝑁 transitions (𝑠𝑠, 𝑎𝑎, 𝑟𝑟, 𝑠𝑠′) from 𝐵𝐵
+𝑎𝑎′ ← 𝜋𝜋𝜑𝜑′(𝑠𝑠′) + 𝜖𝜖, 𝜖𝜖 ~ 𝑐𝑐𝑐𝑐𝑐𝑐𝑝𝑝(𝑁𝑁(0, 𝜎𝜎′), −𝑐𝑐, 𝑐𝑐)
+𝑦𝑦 ← 𝑟𝑟 + 𝛾𝛾 𝑚𝑚𝑐𝑐𝑛𝑛𝑖𝑖=1,2 𝑄𝑄𝜃𝜃𝑖𝑖
+′ (𝑠𝑠′, 𝑎𝑎′)
+Update critics 𝜃𝜃𝑖𝑖 ← 𝑎𝑎𝑟𝑟𝑎𝑎𝑚𝑚𝑐𝑐𝑛𝑛𝜃𝜃𝑖𝑖𝑁𝑁−1 ∑(𝑦𝑦− 𝑄𝑄𝜃𝜃𝑖𝑖(𝑠𝑠, 𝑎𝑎))2
+if 𝑡𝑡 mod 𝑑𝑑 == 0 then
+Update 𝜑𝜑 by the deterministic policy gradient:
+∇𝜑𝜑 𝐽𝐽(𝜑𝜑) = 𝑁𝑁−1∇𝑚𝑚𝑄𝑄𝜃𝜃1(𝑠𝑠, 𝑎𝑎)|𝑚𝑚=𝜋𝜋𝜑𝜑(𝑠𝑠)∇𝜑𝜑 𝜋𝜋𝜑𝜑(𝑠𝑠)
+Update target networks:
+𝜃𝜃𝑖𝑖
+′← 𝜏𝜏𝜃𝜃𝑖𝑖+ (1 − 𝜏𝜏)𝜃𝜃𝑖𝑖
+′
+𝜑𝜑′← 𝜏𝜏𝜑𝜑+ (1 − 𝜏𝜏)𝜑𝜑′
+end if
+end for
+IV. EXPERIMENTS
+In this section, we evaluate the performance of the TD3
+algorithm with the integrated EECL module. We describe our
+experimental setup, present the results, and discuss the ir
+implications.
+A. Environment
+We conducted our experiments in the Robosuite Panda
+Lift task environment, a simulated ro botic manipulation task
+where a 7 -DOF robotic arm is trained to lift a cube from a
+table, as illustrated in Fig. 1.
+
+Fig. 1. Robosuite Panda Block Lifting environment.
+B. Results
+Visual inspection of the agent's behavior as shown in Fig.
+2. shows that the EECL-enhanced TD3 algorithm enables the
+robotic arm to explore a wider range of strategies for lifting
+the cube, leading to more robust and adaptable policies. The
+baseline TD3, in contrast, tends to converge to suboptimal
+strategies that do not generalize well to variations in the task.
+
+Fig. 2. Learning curves comparsion of TD3 with EECL versus TD3 for
+Robosuite Panda Block Lifting task. The shaded area indicates half of the
+standard deviation of the average evaluation across 5 trials. The curves are
+uniformly smoothed for better visual clarity.
+The experimental results clearly demonstrate the
+advantages of incorporating the EECL module into the TD3
+algorithm. These benefits are evident in several key
+performance metrics:
+• Average Cumulative Reward: The EECL-enhanced
+TD3 algorithm significantly outperforms the baseline
+TD3 in terms of average cumulative reward. The
+improvement is consistently observed across different
+random seeds, indicating the robustness of our
+approach.
+• Convergence Speed: The EECL -enhanced TD3
+demonstrates a faster convergence speed compared to
+the baseline. The agent with the EECL module reaches
+stable performance levels in fewer episodes,
+highlighting the effectiveness of the enhanced
+exploration strategy.
+• Exploration Efficiency: The EECL module
+significantly improves the exploration efficiency. The
+rate of novel state discovery is higher in the EECL -
+enhanced TD3, leading to more diverse experiences
+and better policy optimization.
+C. Evaluation
+To assess our algo rithm, we evaluate its performance on
+the robosuite Panda Lift task, utilizing the GymWrapper for
+interfacing. The environment settings are kept unchanged to
+ensure a fair comparison.
+Our TD3 implementation employs a two -layer
+feedforward neural network with 400 and 300 hidden nodes
+respectively for the critic network, and 400 and 300 hidden
+nodes for the actor network, both using rectified linear units
+(ReLU) between each layer. The critic network receives both
+state and action as input to the first laye r. We update the
+network parameters using the Adam optimizer with a learning
+rate of 0.001 for the actor and the AdamW optimizer with a
+learning rate of 0.001 for the critic, along with a weight decay
+of 0.005. After each time step, the networks are trained using
+a mini -batch of 128 transitions sampled uniformly from a
+replay buffer with a maximum size of 1,000,000 transitions.
+
+## Page 4
+
+The exploration -enhanced contrastive learning (EECL)
+module is integrated into the TD3 framework. The EECL
+module includes sever al parameters: state dimension
+(state_dim), distance threshold for novel state identification
+(threshold set to 0.1), initial maximum exploration reward
+(max_exploration_reward set to 0.75), reward decay factor
+(reward_decay set to 0.997), and maximum stat es stored
+(max_states set to 1000). The KDTree mechanism is utilized
+to manage the exploration states, where new states are added
+and old states are pruned to maintain the maximum state limit.
+Novel states are identified based on Euclidean distance
+compared to historical data, ensuring efficient exploration.
+Target policy smoothing is achieved by adding Gaussian
+noise (mean = 0, standard deviation = 0.2) to the actions
+chosen by the target actor network, which is clipped to the
+range [-0.5, 0.5]. Delayed policy updates are used, where the
+actor and target critic networks are updated every two
+iterations. Target networks are updated with a soft update
+parameter, τ, set to 0.005.
+To mitigate the dependency on the initial policy
+parameters, we employ a purely exploratory policy for the first
+1000 time steps. Following this, an off -policy exploration
+strategy is adopted by adding Gaussian noise with a standard
+deviation of 0.1 to each action.
+Each task is executed for 5000 time steps . During
+evaluations, the ave rage reward over 10 episodes without
+exploration noise is reported. Our results are averaged over 5
+random seeds to ensure robustness.
+We compare our algorithm against the baseline TD3 to
+evaluate the impact of the EECL module on exploration
+efficiency, co nvergence speed, and average cumulative
+reward. The results show that the EECL -enhanced TD3
+surpasses the baseline in all metrics, demonstrating significant
+improvements in both efficiency and stability. Specifically,
+the EECL module effectively accelerates the learning process,
+allowing the agent to reach optimal performance more
+quickly. This enhancement not only validates the module's
+utility in complex control tasks but also highlights its potential
+for broader applications in reinforcement learning.
+V. C
+ONCLUSION
+In this paper, we addressed the issue of suboptimality in
+Twin Delayed Deep Deterministic Policy Gradient (TD3)
+when applied to the control of 7-DOF robotic arms. To tackle
+the challenge of insufficient exploration, which often leads to
+suboptimal policies, we proposed a novel Exploration -
+Enhanced Contrastive Learning (EECL) module. This module
+enhances exploration by providing additional rewards for
+encountering novel states. It effectively stores previously
+explored states in a buffer, identifies new states by comparing
+them with historical data using a KDTree framework, and
+assigns exploration rewards based on the novelty of the states
+encountered.
+Our results demonstrate that integrating the EECL module
+into the TD3 algorithm significantly impro ves both
+performance and stability. The EECL -enhanced TD3
+algorithm shows a marked increase in average cumulative
+reward, faster convergence speed, and greater exploration
+efficiency compared to the baseline TD3. These
+improvements are consistently observe d across different
+random seeds, indicating the robustness and reliability of our
+approach. The enhanced exploration strategy not only
+accelerates the learning process but also leads to more diverse
+experiences and better policy optimization, highlighting the
+effectiveness of our method in overcoming the exploration
+challenges inherent in reinforcement learning for robotic
+control tasks.
+Our findings suggest that the EECL module is a valuable
+addition to other reinforcement learning algorithms,
+enhancing exploration effectively. Future work will apply the
+EECL module in various environments, including complex
+tasks, to validate its versatility. Additionally, we plan to
+integrate EECL with other RL algorithms like PPO and SAC
+to evaluate its broader applica bility. This research aims to
+refine the EECL module, contributing to more efficient
+reinforcement learning strategies for complex robotic control
+and beyond.
+A
+CKNOWLEDGMENT
+The work desc ribed herein was conducted in the
+Vibrations Robotics Mechatronics Lab of Department of
+Power Mechanical Engineering at National Tsing Hua
+University. Lab members ’ invaluable support and guidance
+are much appreciated.
+REFERENCES
+[1] S. Thrun and A. Schwartz, "Issues in using function approximation for
+reinforcement learning," in Proceedings of the 1993 connectionist
+models summer school, 2014: Psychology Press, pp. 255-263.
+[2] S. Fujimoto, H. Hoof, and D. Meger, "Addressing function
+approximation error in actor -critic methods," in International
+conference on machine learning, 2018: PMLR, pp. 1587-1596.
+[3] A. A. Hayat, R. O. Sadanand, and S. K. Saha, "Robot manipulation
+through inverse kinematics," in Proceedings of the 2015 conference on
+advances in robotics, 2015, pp. 1-6.
+[4] J. Wu, Q. J. Wu, S. Chen, F. Pourpanah, and D. Huang, "A -TD3: An
+adaptive asynchronous twin delayed deep deterministic for continuous
+action spaces," IEEE Access, vol. 10, pp. 128077-128089, 2022.
+[5] F. Zhang, J. Xiong, S. Yuan, and K. Wen, "Research of Improved TD3
+Robotic Arm Path Planning using E volutionary Algorithm," in 2023
+WRC Symposium on Advanced Robotics and Automation (WRC
+SARA), 2023: IEEE, pp. 269-275.
+[6] M. Bellemare, S. Srinivasan, G. Ostrovski, T. Schaul, D. Saxton, and
+R. Munos, "Unifying count -based exploration and intrinsic
+motivation," Advances in neural information processing systems, vol.
+29, 2016.
+[7] G. Ostrovski, M. G. Bellemare, A. Oord, and R. Munos, "Count-based
+exploration with neural density models," in International conference on
+machine learning, 2017: PMLR, pp. 2721-2730.
+[8] L. Choshen, L. Fox, and Y. Loewenstein, "Dora the explorer: Directed
+outreaching reinforcement action -selection. arXiv 2018," arXiv
+preprint arXiv:1804.04012.
+[9] D. Pathak, P. Agrawal, A. A. Efros, and T. Darrell, "Curiosity -driven
+exploration by self-supervised prediction," in International conference
+on machine learning, 2017: PMLR, pp. 2778-2787.
+[10] Y. Burda, H. Edwards, D. Pathak, A. Storkey, T. Darrell, and A. A.
+Efros, "Large-scale study of curiosity-driven learning," arXiv preprint
+arXiv:1808.04355, 2018.
+[11] I. Osband, C. Blundell, A. Pritzel, and B. Van Roy, "Deep exploration
+via bootstrapped DQN," Advances in neural information processing
+systems, vol. 29, 2016.
+[12] A. v. d. Oord, Y. Li, and O. Vinyals, "Representation learning with
+contrastive predictive coding," arXiv preprint arXiv:1807.03748, 2018.
+[13] M. Laskin, K. Lee, A. Stooke, L. Pinto, P. Abbeel, and A. Srinivas,
+"Reinforcement learning with augmented data," Advances in neural
+information processing systems, vol. 33, pp. 19884-19895, 202

@@ -29,6 +29,7 @@ PROJECT_STAGE_DIRS = [
     "05_synthesis",
     "06_ideation",
     "07_code",
+    "07_code/module_specs",
     "08_writing",
     "09_session",
 ]
