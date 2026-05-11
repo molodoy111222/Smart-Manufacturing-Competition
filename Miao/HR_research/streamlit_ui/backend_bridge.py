@@ -26,12 +26,11 @@ def resolve_backend_root(preferred_root: Path | None = None) -> Path:
         if _looks_like_backend_root(candidate):
             return candidate
 
-    if _looks_like_backend_root(DEFAULT_TANG_ROOT):
-        return DEFAULT_TANG_ROOT.resolve()
-
     candidate = (preferred_root or UI_ROOT).resolve()
     if _looks_like_backend_root(candidate):
         return candidate
+    if _looks_like_backend_root(DEFAULT_TANG_ROOT):
+        return DEFAULT_TANG_ROOT.resolve()
     return UI_ROOT
 
 

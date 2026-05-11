@@ -8,7 +8,7 @@
 
 - 把 `brief` 形式的研究想法整理成结构化项目
 - 生成更可执行的检索词和检索计划
-- 通过外部桥接脚本完成 IEEE 下载与 MinerU 解析
+- 通过本地 arXiv / Springer 检索下载桥接与 MinerU 解析桥接完成文献获取
 - 基于本地论文正文生成论文卡片、阅读摘要和文献判断
 - 收敛成代码蓝图
 - 在代码蓝图完成后，自动生成“论文写作支撑材料包”
@@ -32,7 +32,7 @@
 - `04_reading`: 论文卡片与阅读摘要
 - `05_synthesis`: 基于论文证据的整体判断
 - `06_ideation`: 路线收敛
-- `07_code`: 代码蓝图与实现规划
+- `07_code`: 代码蓝图、决策日志、模块规格与实现规划
 - `08_writing`: 写作支撑材料
 - `09_session`: 会话日志与状态
 
@@ -51,7 +51,7 @@
 
 其中：
 
-- `acquisition` 阶段当前真正可执行的是 IEEE 下载桥接
+- `acquisition` 阶段当前真正可执行的是 arXiv / Springer 检索下载桥接
 - `reading` 阶段可调用 MinerU 解析 PDF
 - `papers.py` 负责把解析文本转成论文卡片、阅读摘要、文献判断
 - `codegen.py` 负责把路线判断转成代码蓝图
@@ -136,16 +136,16 @@ HR_LLM_DISABLE=1
 
 当前代码里真正接通的外部执行链主要是：
 
-- IEEE 下载桥接
+- arXiv / Springer 检索下载桥接
 - MinerU 解析桥接
 
 默认路径来自 `configs/default_agent.yaml`，例如：
 
-- `external_tools.ieee_pipeline`
-- `external_tools.ieee_config`
+- `default_sources`
+- `SPRINGER_API_KEY`（可选，用于提升 Springer 元数据覆盖）
 - `external_tools.mineru_convert`
 
-当前代码层面对 `arXiv`、`Semantic Scholar`、`Crossref` 的定位仍然是“规划层存在、执行桥接未真正接通”。
+当前代码层面对 `arXiv` 与 `Springer` 已接通执行桥接；`Semantic Scholar`、`Crossref` 仍然只作为规划层来源保留。
 
 ## 3.4 常用命令
 
@@ -201,7 +201,8 @@ python -m hr_research.cli prepare-writing --project .\projects\fault-style-trans
 
 - `/help`: 查看帮助
 - `/status`: 查看当前阶段和关键本地产物状态
-- `/run_ieee`: 启动 IEEE 下载桥接
+- `/run_retrieve`: 启动 arXiv / Springer 检索下载桥接
+- `/run_ieee`: 兼容别名，等价于 `/run_retrieve`
 - `/run_mineru`: 启动 MinerU 解析桥接
 - `/summarize`: 生成论文卡片、阅读摘要和文献判断
 - `/assess`: 重新生成文献判断
@@ -217,7 +218,7 @@ python -m hr_research.cli prepare-writing --project .\projects\fault-style-trans
 1. 先准备一个 `brief`，把问题背景、目标、方法线索、排除方向写清楚
 2. 用 `interactive --brief ... --fresh` 启动项目
 3. 在 `scope` 和 `search` 阶段通过少量人机交互把搜索边界收紧
-4. 进入 `acquisition` 后执行 IEEE 下载
+4. 进入 `acquisition` 后执行 arXiv / Springer 文献获取
 5. 进入 `reading` 后执行 MinerU 解析
 6. 用 `/summarize` 生成论文卡片与阅读摘要
 7. 在 `assessment` 和 `ideation` 阶段收敛出可信路线
@@ -276,7 +277,7 @@ python -m hr_research.cli prepare-writing --project .\projects\fault-style-trans
 `query_builder.py` 的职责是：
 
 - 清洗关键词
-- 约束成适合 IEEE 检索的 term 集合
+- 约束成适合 arXiv / Springer 检索的 term 集合
 - 组合出 `TOPIC AND (TASK AND METHOD)` 风格的查询
 - 在有模型时让模型给出更合理的词项
 - 在无模型或失败时使用保底规则构造搜索计划
@@ -293,7 +294,7 @@ python -m hr_research.cli prepare-writing --project .\projects\fault-style-trans
 - 阶段推进
 - 会话状态读写
 - 会话日志与阶段日志追加
-- 触发 `/run_ieee`、`/run_mineru`、`/summarize`、`/codegen`、`/write`
+- 触发 `/run_retrieve`、`/run_mineru`、`/summarize`、`/codegen`、`/write`
 - 在回答前组装上下文
 
 当前版本的上下文构造思路是：
@@ -331,7 +332,7 @@ python -m hr_research.cli prepare-writing --project .\projects\fault-style-trans
 
 ## 5.7 代码蓝图生成
 
-`codegen.py` 负责生成 `07_code/code_blueprint.md`。
+`codegen.py` 负责生成 `07_code/code_blueprint.md`，并同步生成 `07_code/decision_log.md`、`07_code/module_specs/*.md` 与 `07_code/blueprint_sync_checklist.md`。
 
 当前版本把代码蓝图是否“完成”定义得比较明确，至少要包含这些章节：
 
@@ -388,7 +389,7 @@ python -m hr_research.cli prepare-writing --project .\projects\fault-style-trans
 
 ## 7. 当前版本最值得注意的点
 
-- 当前真正可执行的获取链是 IEEE + MinerU
+- 当前真正可执行的获取链是 arXiv / Springer + MinerU
 - 系统的主记忆来自本地文档轨迹，而不是纯聊天
 - `writing` 阶段的目标是“生成支撑材料”，不是“直接写论文”
 - `prepare-writing` 与 `/write` 都受代码蓝图完成度门控

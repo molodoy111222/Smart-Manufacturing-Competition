@@ -67,7 +67,7 @@ class OpenAICompatClient:
         base_url = _pick("HR_LLM_BASE_URL", "BASE_URL", default=settings.llm_base_url)
         model = _pick("HR_LLM_MODEL", "MODEL", default=settings.llm_model)
         timeout = int(_pick("HR_LLM_TIMEOUT_S", default=str(settings.llm_timeout_s)) or settings.llm_timeout_s)
-        timeout = min(timeout, 60)
+        timeout = max(8, timeout)
         max_retries = int(_pick("HR_LLM_MAX_RETRIES", default="3") or 3)
         retry_backoff_s = float(_pick("HR_LLM_RETRY_BACKOFF_S", default="1.5") or 1.5)
         return cls(

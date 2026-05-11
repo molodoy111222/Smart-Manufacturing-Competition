@@ -40,6 +40,16 @@ STAGE_FILE_MAP = {
     "code": ("07_code", "live_code_dialogue.md"),
     "writing": ("08_writing", "live_writing_dialogue.md"),
 }
+STAGE_DISPLAY_NAMES = {
+    "scope": "scope（研究边界）",
+    "search": "search（检索规划）",
+    "acquisition": "acquisition（文献获取）",
+    "reading": "reading（阅读整理）",
+    "assessment": "assessment（综合评估）",
+    "ideation": "ideation（路线收敛）",
+    "code": "code（代码蓝图）",
+    "writing": "writing（写作支撑）",
+}
 FRESH_RESET_CLEAR_FILES = [
     "01_scoping/live_scope_dialogue.md",
     "01_scoping/user_scope_feedback.md",
@@ -87,6 +97,10 @@ TRUNCATION_NOTICE = (
     "\u4f60\u53ef\u4ee5\u76f4\u63a5\u56de\u590d\u201c\u7ee7\u7eed\u201d\uff0c"
     "\u6211\u4f1a\u4ece\u521a\u624d\u7684\u4f4d\u7f6e\u5f80\u4e0b\u63a5\u3002"
 )
+
+
+def _stage_display_name(stage: str) -> str:
+    return STAGE_DISPLAY_NAMES.get(stage, stage)
 
 
 def _prompt(label: str, default: str = "") -> str:
@@ -661,6 +675,23 @@ def _code_blueprint_ready(project_dir: Path) -> bool:
     return bool(code_blueprint_status(project_dir).get("ready"))
 
 
+def _code_blueprint_frozen_message(project_dir: Path) -> str:
+    status = code_blueprint_status(project_dir)
+    path = status.get("path")
+    rel_path = "07_code/code_blueprint.md"
+    if isinstance(path, Path):
+        try:
+            rel_path = path.relative_to(project_dir).as_posix()
+        except Exception:
+            rel_path = path.as_posix()
+    return (
+        f"当前代码蓝图已经冻结在 `{rel_path}`。\n"
+        "这里不会默认进入“写代码/生成原型实现”阶段。\n"
+        "如果你想继续修正蓝图内容，直接给修改意见或重新运行 `/codegen`；"
+        "如果你想进入论文支撑材料阶段，请显式输入 `/write`。"
+    )
+
+
 def _interactive_max_tokens() -> int:
     raw = os.getenv("HR_INTERACTIVE_MAX_TOKENS", "").strip()
     if raw.isdigit():
@@ -898,19 +929,37 @@ def _fresh_stage_status(project_dir: Path) -> dict[str, str]:
 
 
 def _fresh_reset_project(project_dir: Path) -> dict[str, object]:
+    snapshot_before = _project_snapshot(project_dir)
     removed_files = _remove_relative_files(project_dir, FRESH_RESET_CLEAR_FILES)
-    snapshot = _project_snapshot(project_dir)
+    snapshot_after = _project_snapshot(project_dir)
+    preserved_keys = ["pdf_count", "parsed_count", "card_count"]
+    regressions = [
+        key
+        for key in preserved_keys
+        if int(snapshot_after.get(key, 0)) < int(snapshot_before.get(key, 0))
+    ]
+    if regressions:
+        detail = ", ".join(
+            f"{key}: {snapshot_before.get(key, 0)} -> {snapshot_after.get(key, 0)}"
+            for key in regressions
+        )
+        raise RuntimeError(
+            "fresh 重置意外减少了本应保留的研究资产。"
+            f"已拒绝继续执行，异常详情：{detail}"
+        )
+
     start_stage = _fresh_restart_stage(project_dir)
     return {
         "removed_files": removed_files,
         "removed_count": len(removed_files),
-        "snapshot": snapshot,
+        "snapshot": snapshot_after,
+        "snapshot_before": snapshot_before,
         "start_stage": start_stage,
         "stage_status": _fresh_stage_status(project_dir),
         "log_message": (
-            "Fresh reset preserved downloaded papers and reading artifacts, "
-            f"cleared {len(removed_files)} conversation or post-reading files, "
-            f"and restarted from stage={start_stage}."
+            "fresh 重置已保留下载论文、解析文本和论文卡片，"
+            f"共清理 {len(removed_files)} 个会话或后续阶段文件，"
+            f"并从阶段 {start_stage} 重新开始。"
         ),
     }
 
@@ -1188,7 +1237,7 @@ def _context_bundle(project_dir: Path, state: dict) -> str:
         f"writing_packet_latest_source={packet_status.get('latest_source', '')}",
         f"latest_user_focus={latest_user_focus}",
         f"memory_focus_query={memory_focus}",
-        "runtime_capabilities=IEEE retrieval executable; MinerU parsing executable; summarization executable; assessment executable; writing support packet executable only after the code blueprint is ready; arXiv/Semantic Scholar/Crossref planning-only unless local artifacts explicitly show they were run.",
+        "runtime_capabilities=arXiv/Springer retrieval executable; MinerU parsing executable; summarization executable; assessment executable; writing support packet executable only after the code blueprint is ready; Semantic Scholar/Crossref planning-only unless local artifacts explicitly show they were run.",
     ]
 
     search_queries = _file_excerpt(project_dir / "02_search" / "search_queries.md", limit=3000)
@@ -1298,86 +1347,86 @@ def _fallback_agent_message(project_dir: Path, state: dict) -> str:
 
     if stage == "scope":
         return (
-            "We should tighten the research boundary first, then move directly into retrieval.\n"
-            "Please tell me the target object, the operating-condition scope, and what you most want to avoid drifting into.\n"
-            "I will update the search terms from your answer."
+            "我们先把研究边界收紧，再进入检索。\n"
+            "请告诉我研究对象、工况范围，以及你最想避免跑偏到哪里。\n"
+            "我会根据你的回答更新检索词。"
         )
 
     if stage == "search":
         return (
-            "I already have an initial search bucket, and the next step is to turn it into concrete literature acquisition.\n"
+            "我已经有一版初始检索桶，下一步应把它收成具体的文献获取方案。\n"
             f"{search_terms}\n"
-            "Please add one more layer of constraints: preferred years, preferred sources, must-exclude terms, and the method clues you care about most."
+            "请再补一层约束：偏好的年份、来源、必须排除的词，以及你最关心的方法线索。"
         ).strip()
 
     if stage == "acquisition":
         if snapshot["pdf_count"] == 0 and snapshot["parsed_count"] == 0:
             return (
-                "The search terms are ready. The next step should be to download papers rather than keep discussing in the abstract.\n"
+                "检索词已经准备好了，下一步应进入 arXiv / Springer 文献获取，而不是继续停留在抽象讨论。\n"
                 f"{search_terms}\n"
-                "If you agree with the current retrieval direction, reply `yes` and I will run the paper download step. If you want to revise the terms, tell me what to change."
+                "如果你认可当前检索方向，直接回复 `yes`，我就开始执行文献下载；如果你想调整检索词，直接告诉我改哪里。"
             )
         return (
-            f"I detected {snapshot['pdf_count']} local PDFs or {snapshot['parsed_count']} parsed files.\n"
-            "The next step is the reading stage."
+            f"我检测到本地已有 PDF {snapshot['pdf_count']} 篇，或已解析文本 {snapshot['parsed_count']} 份。\n"
+            "下一步应该进入阅读整理阶段。"
         )
 
     if stage == "reading":
         if snapshot["parsed_count"] == 0:
             return (
-                f"There are already {snapshot['pdf_count']} local PDFs, but no parsed text yet.\n"
-                "Reply `yes` and I will parse the PDFs. If you want to inspect the PDFs manually first, you can keep explaining."
+                f"当前已有本地 PDF {snapshot['pdf_count']} 篇，但还没有解析文本。\n"
+                "回复 `yes` 我就开始解析 PDF；如果你想先手动检查 PDF，也可以继续说明。"
             )
         if snapshot["pending_read_count"] > 0:
             return (
-                f"I currently have {snapshot['card_count']} completed reading note card(s) covering {snapshot['card_count']}/{snapshot['primary_parsed_count']} primary parsed papers.\n"
-                f"There are still {snapshot['pending_read_count']} parsed paper(s) left to read.\n"
-                "Reply `yes` and I will continue reading the remaining parsed papers before moving into assessment."
+                f"我当前已有 {snapshot['card_count']} 张阅读卡片，覆盖 {snapshot['card_count']}/{snapshot['primary_parsed_count']} 篇主解析论文。\n"
+                f"还有 {snapshot['pending_read_count']} 篇已解析论文尚未补成卡片。\n"
+                "回复 `yes`，我会先把剩余论文继续读完，再进入综合评估阶段。"
             )
         if not state["actions"].get("assessment_generated"):
             return (
-                "The paper note cards already exist, but there is no paper-grounded assessment yet.\n"
-                "Reply `yes` and I will generate the assessment."
+                "论文卡片已经存在，但还没有生成 paper-grounded assessment。\n"
+                "回复 `yes`，我会生成基于本地论文的综合评估。"
             )
 
     if stage == "assessment":
         assessment_excerpt = _file_excerpt(project_dir / "05_synthesis" / "paper_grounded_assessment.md", limit=1600)
         if assessment_excerpt:
             return (
-                "I already made a first literature-grounded judgment from the local papers.\n"
-                "At this stage I should extract reusable innovations, ideas, and method pieces from multiple local papers, combine them into one grounded brainstorming seed, and then let you judge whether to keep it.\n"
-                "I should not ask you to invent the method from scratch.\n"
+                "我已经基于本地论文做出第一轮判断。\n"
+                "这个阶段我应该从多篇本地论文中提取可复用的创新点、方法部件和组合线索，形成一个 grounded brainstorming seed，再交给你判断是否保留。\n"
+                "我不应该让你从零发明方法。\n"
                 f"{assessment_excerpt}\n\n"
-                "Please judge the next grounded brainstorming seed only. If you truly decide to accept it, use `/adopt`; otherwise just tell me what to keep, reject, or refine."
+                "请只评价下一轮 grounded brainstorming seed。如果你真的决定采用当前方案，用 `/adopt`；否则直接告诉我要保留、否定或细化哪里。"
             )
         if snapshot["card_count"] > 0 and not state["actions"].get("assessment_generated"):
             return (
-                "We kept the local note cards, but the old synthesis record was cleared by the fresh restart.\n"
-                "Reply `yes` or run `/assess`, and I will rebuild a fresh paper-grounded assessment from the preserved reading artifacts before we redo route convergence."
+                "本地论文卡片仍然保留，但旧的综合判断记录已被 fresh 重置清掉。\n"
+                "回复 `yes` 或执行 `/assess`，我会先从保留的阅读产物重新生成 paper-grounded assessment，再重新做路线收敛。"
             )
         return (
-            "At this point I should do literature-grounded brainstorming from multiple local papers, not ask you to provide a route first.\n"
-            "Tell me only what should be kept, rejected, or refined. Only `/adopt` should move the workflow forward."
+            "现在应该由我基于多篇本地论文做 literature-grounded brainstorming，而不是先让你提供路线。\n"
+            "你只需要告诉我要保留、否定或细化什么。只有 `/adopt` 会把流程推进到下一阶段。"
         )
 
     if stage == "ideation":
         route_status = _route_refinement_status(project_dir)
         if route_status.get("adopted"):
             return (
-                "A grounded route has already been explicitly adopted and frozen into `06_ideation/route_refinement.md`.\n"
-                "The next step is to carry that adopted route into the code-blueprint stage rather than continue unconstrained brainstorming."
+                "一条 grounded route 已经被明确采纳，并冻结到 `06_ideation/route_refinement.md`。\n"
+                "下一步应把这条已采纳路线带入代码蓝图阶段，而不是继续无约束发散。"
             )
         return (
-            "We are now in iterative route convergence.\n"
-            "Each round I should combine transferrable ideas from multiple local papers into one grounded brainstorming proposal, then wait for you to judge it.\n"
-            "You do not need to invent a route yourself. You only need to tell me what to keep or reject while I continue brainstorming. If you really want to lock the current route, use `/adopt`."
+            "现在处在迭代式路线收敛阶段。\n"
+            "每一轮我会把多篇本地论文中的可迁移想法组合成一个 grounded brainstorming proposal，然后等你判断。\n"
+            "你不需要自己发明路线，只需要告诉我保留或否定什么。如果你真的要锁定当前路线，请用 `/adopt`。"
         )
 
     if stage == "code":
         return (
-            "We are now in iterative code-design convergence.\n"
-            "At this stage I should propose one multi-paper-grounded blueprint design round at a time, based on the adopted route and the local papers, instead of asking you to invent modules from scratch.\n"
-            "You only need to tell me what to keep, reject, or refine. If you want to freeze the current design into `07_code/code_blueprint.md`, use `/codegen`."
+            "现在处在迭代式代码设计收敛阶段。\n"
+            "这个阶段我应该基于已采纳路线和本地论文，一次提出一轮由多篇论文支撑的蓝图设计，而不是让你从零发明模块。\n"
+            "你只需要告诉我要保留、否定或细化什么。如果要把当前设计冻结到 `07_code/code_blueprint.md` 和 `07_code/module_specs/`，请用 `/codegen`。"
         )
 
     if stage == "writing":
@@ -1387,28 +1436,28 @@ def _fallback_agent_message(project_dir: Path, state: dict) -> str:
         latest_source = packet.get("latest_source") or "(none)"
         if packet.get("blocked_by_blueprint"):
             return (
-                "This support-material stage only starts after the code blueprint is complete.\n"
+                "写作支撑材料阶段只会在代码蓝图完成后启动。\n"
                 + code_stage_gate_message(project_dir)
-                + "\nI will not generate or use the writing support packet until `07_code/code_blueprint.md` is ready."
+                + "\n在 `07_code/code_blueprint.md` 就绪前，我不会生成或使用 writing support packet。"
             )
         if packet.get("exists") and not packet.get("stale"):
             return (
-                "This stage is for freezing support materials for downstream paper writing, not for drafting the paper itself.\n"
-                f"I have already consolidated the core conversations, literature evidence, route decisions, and code blueprint into `{packet_rel}`.\n"
-                f"Current packet status: synced. Latest upstream source: {latest_source}.\n"
-                "If upstream materials change, I will refresh it automatically. If you want to rebuild it manually, use `/write`.\n"
-                "The downstream writing logic should read this packet first instead of relying on the current chat turn."
+                "这个阶段是为下游论文写作冻结支撑材料，不是直接写论文正文。\n"
+                f"我已经把核心对话、文献证据、路线决策和代码蓝图整理到 `{packet_rel}`。\n"
+                f"当前支撑包状态：已同步。最近上游来源：{latest_source}。\n"
+                "如果上游材料改变，我会自动刷新；如果你想手动重建，使用 `/write`。\n"
+                "下游写作逻辑应优先读取这个支撑包，而不是依赖当前聊天轮次。"
             )
         return (
-            "This stage is for freezing support materials for downstream paper writing, not for drafting the paper itself.\n"
-            f"I will consolidate the core conversations, literature evidence, route decisions, and code blueprint into `{packet_rel}`.\n"
-            f"The packet is not yet synced to the latest state. Latest upstream source: {latest_source}.\n"
-            "I will refresh it automatically before the next answer, or you can trigger it immediately with `/write`."
+            "这个阶段是为下游论文写作冻结支撑材料，不是直接写论文正文。\n"
+            f"我会把核心对话、文献证据、路线决策和代码蓝图整理到 `{packet_rel}`。\n"
+            f"当前支撑包尚未同步到最新状态。最近上游来源：{latest_source}。\n"
+            "我会在下一次回答前自动刷新，或者你可以用 `/write` 立即触发。"
         )
 
     return (
-        "The project already has enough local material for downstream writing handoff.\n"
-        "I will prioritize maintaining the local support packet and evidence inventory instead of asking for more manual input."
+        "当前项目已经具备下游写作交接所需的本地材料。\n"
+        "我会优先维护本地支撑包和证据清单，而不是继续要求你补充输入。"
     )
 
 
@@ -1436,7 +1485,7 @@ def _agent_message(client: OpenAICompatClient, project_dir: Path, state: dict) -
             "If the project only has local note cards or assessments, ground your answer in them and cite local evidence labels or filenames when possible. "
             "Do not claim that a search, download, parsing run, or paper reading has happened unless the local context explicitly shows completed artifacts. "
             "Do not invent candidate papers, retrieval counts, or execution outcomes. "
-            "Executable retrieval currently supports IEEE only; do not claim that arXiv, Semantic Scholar, or Crossref were executed unless local artifacts explicitly show it. "
+            "Executable retrieval currently supports arXiv and Springer, with `/run_ieee` kept as a compatibility alias; do not claim that any retrieval source was executed unless local artifacts explicitly show it. "
             "If evidence is incomplete, say so directly. "
             "Give the current judgment first, then ask only one most important next-step question."
         )
@@ -1580,27 +1629,27 @@ def _execute_ieee(project_dir: Path, state: dict) -> None:
         runner = project_dir / "02_search" / "runtime" / "run_ieee_pipeline.py"
     print(
         "\n[Agent]\n"
-        "Launching the literature retrieval bridge now.\n"
-        "The preferred runner targets arXiv / Springer; if only the legacy IEEE bridge exists, it will be used as a fallback.\n"
+        "现在开始执行 arXiv / Springer 文献获取桥。\n"
+        "优先使用本地 literature runner；如果旧项目里只有兼容入口，会自动回退到兼容脚本。\n"
     )
     code, output = _run_python_script_live(runner, runner.parent)
     state["actions"]["ieee_run"] = code == 0
-    _append_session(project_dir, "System", f"Retrieval runner exit={code}\n\n{output}")
-    _append_stage_note(project_dir, "acquisition", "System", f"Retrieval runner exit={code}\n\n{output}")
+    _append_session(project_dir, "System", f"文献获取执行完成，exit={code}\n\n{output}")
+    _append_stage_note(project_dir, "acquisition", "System", f"文献获取执行完成，exit={code}\n\n{output}")
     write_text(project_dir / "03_papers" / "metadata" / "literature_run_log.txt", output + "\n")
     batch_summary = _record_ieee_batch(project_dir)
     _update_stage(project_dir, "search", "completed" if code == 0 else "failed")
     print(
         "\n[Agent]\n"
-        f"Retrieval run finished with exit={code}.\n"
-        f"Batch metadata: total={batch_summary['item_count']}, new={batch_summary['new_entries']}, known={batch_summary['known_entries']}.\n"
-        f"Batch file: {batch_summary['batch_path']}\n"
+        f"文献获取已完成，exit={code}。\n"
+        f"本批次元数据：total={batch_summary['item_count']}，new={batch_summary['new_entries']}，known={batch_summary['known_entries']}。\n"
+        f"批次文件：{batch_summary['batch_path']}\n"
     )
 
 
 def _execute_mineru(project_dir: Path, state: dict) -> int:
     runner = project_dir / "03_papers" / "runtime" / "run_mineru_pipeline.py"
-    print("\n[Agent]\nLaunching the MinerU bridge for incremental PDF parsing.\n")
+    print("\n[Agent]\n现在开始执行 MinerU 增量 PDF 解析桥。\n")
     code, output = _run_python_script_live(runner, runner.parent)
     parsed_dir = project_dir / "03_papers" / "parsed_markdown"
     parsed_count = _count_files(parsed_dir, {".md", ".txt"})
@@ -1874,22 +1923,22 @@ def _auto_refresh_writing_packet(project_dir: Path, state: dict, client: OpenAIC
 
 def _show_help() -> str:
     return (
-        "Available commands:\n"
-        "/help        Show command help\n"
-        "/status      Show current stage and local artifact status\n"
-        "/run_ieee    Compatibility alias for /run_retrieve\n"
-        "/run_retrieve Run the arXiv / Springer retrieval bridge\n"
-        "/run_mineru  Run the PDF parsing bridge\n"
-        "/summarize   Continue generating remaining paper note cards and the reading digest; assess once reading is complete\n"
-        "/assess      Regenerate the paper-grounded assessment\n"
-        "/adopt       Explicitly adopt the current grounded route and freeze it into route_refinement.md\n"
-        "/codegen     Rebuild the structured code blueprint\n"
-        "/write       Refresh the paper-writing support packet after the code blueprint is ready\n"
-        "/next        Move to the next stage when prerequisites are met\n"
-        "/exit        End the current session\n\n"
-        "Tip: in acquisition/reading stages, replying `yes` can also trigger the next step. "
-        "In assessment/ideation, only `/adopt` will freeze the current grounded route and move on. "
-        "In code, only `/codegen` will freeze the current blueprint."
+        "可用命令：\n"
+        "/help        查看命令帮助\n"
+        "/status      查看当前阶段与本地产物状态\n"
+        "/run_retrieve 执行 arXiv / Springer 文献检索与下载桥\n"
+        "/run_ieee    `/run_retrieve` 的兼容别名\n"
+        "/run_mineru  执行 PDF 解析桥\n"
+        "/summarize   继续生成剩余论文卡片和阅读摘要；若阅读完成则继续评估\n"
+        "/assess      重新生成 paper-grounded assessment\n"
+        "/adopt       明确采纳当前 grounded route，并冻结到 route_refinement.md\n"
+        "/codegen     重建结构化代码蓝图\n"
+        "/write       在代码蓝图完成后进入论文支撑材料阶段并刷新 writing packet\n"
+        "/next        在前置条件满足时进入下一阶段\n"
+        "/exit        结束当前会话\n\n"
+        "提示：在 acquisition/reading 阶段，直接回复 `yes` 也可以触发下一步。"
+        "在 assessment/ideation 阶段，只有 `/adopt` 会冻结当前 grounded route 并继续推进。"
+        "在 code 阶段，只有 `/codegen` 会冻结当前蓝图；蓝图冻结后，请用 `/write` 进入论文支撑材料阶段。"
     )
 
 
@@ -2112,9 +2161,11 @@ def _manual_next_message(project_dir: Path, state: dict) -> str | None:
     if stage == "assessment" and state["stage_rounds"].get("assessment", 0) <= 0:
         return "先看一轮 paper-grounded assessment，再决定保留哪条研究路线。"
     if stage == "ideation" and not state.get("actions", {}).get("route_adopted"):
-        return "还没有明确采纳一条 grounded research route。请继续给我改进意见，或在你真的决定采用当前方案时输入 `/adopt`。"
+        return "还没有明确采纳一条 grounded route。请继续给我改进意见，或在你真的决定采用当前方案时输入 `/adopt`。"
     if stage == "code" and not _code_blueprint_ready(project_dir):
-        return "还没有冻结 code blueprint。请继续判断我提出的设计收敛方案，或在满意时输入 `/codegen`。"
+        return "还没有冻结代码蓝图。请继续判断我提出的设计收敛方案，或在满意时输入 `/codegen`。"
+    if stage == "code" and _code_blueprint_ready(project_dir):
+        return _code_blueprint_frozen_message(project_dir) + "\n如需进入论文支撑材料阶段，请显式输入 `/write`，而不是 `/next`。"
     return None
 
 
@@ -2131,14 +2182,14 @@ def _handle_route_adoption(
     out_path = _freeze_accepted_route(project_dir, state, client, adoption_note)
     state["actions"]["route_adopted"] = True
     state["current_stage"] = "code"
-    _append_session(project_dir, "System", f"Grounded research route adopted and frozen: {out_path}")
-    _append_stage_note(project_dir, stage, "System", f"Grounded research route adopted and frozen: {out_path}")
+    _append_session(project_dir, "System", f"已采纳并冻结研究路线：{out_path}")
+    _append_stage_note(project_dir, stage, "System", f"已采纳并冻结研究路线：{out_path}")
     _update_stage(project_dir, "assessment", "completed")
     _update_stage(project_dir, "ideation", "completed")
     _update_stage(project_dir, "code", "ready")
     print(
         "\n[Agent]\n"
-        f"已冻结你采纳的 research route: {out_path}\n"
+        f"已冻结你采纳的研究路线：{out_path}\n"
         "下一轮将进入 code 阶段，把这条已采纳路线收成代码蓝图。\n"
     )
     return True
@@ -2157,20 +2208,20 @@ def _handle_command(project_dir: Path, state: dict, client: OpenAICompatClient, 
         route = _route_refinement_status(project_dir)
         print(
             "\n[Agent]\n"
-            f"current_stage={state['current_stage']}\n"
-            f"pdf_count={snapshot['pdf_count']}\n"
-            f"parsed_count={snapshot['parsed_count']}\n"
-            f"primary_parsed_count={snapshot['primary_parsed_count']}\n"
-            f"card_count={snapshot['card_count']}\n"
-            f"pending_read_count={snapshot['pending_read_count']}\n"
-            f"assessment_ready={snapshot['assessment_ready']}\n"
-            f"route_refinement_exists={route.get('exists')}\n"
-            f"route_refinement_adopted={route.get('adopted')}\n"
-            f"code_blueprint_ready={blueprint['ready']}\n"
-            f"writing_packet_exists={packet.get('exists')}\n"
-            f"writing_packet_stale={packet.get('stale')}\n"
-            f"writing_packet_blocked_by_blueprint={packet.get('blocked_by_blueprint')}\n"
-            f"writing_packet_latest_source={packet.get('latest_source', '')}\n"
+            f"当前阶段={_stage_display_name(state['current_stage'])}\n"
+            f"本地 PDF 数={snapshot['pdf_count']}\n"
+            f"解析文本数={snapshot['parsed_count']}\n"
+            f"主解析论文数={snapshot['primary_parsed_count']}\n"
+            f"论文卡片数={snapshot['card_count']}\n"
+            f"待补阅读论文数={snapshot['pending_read_count']}\n"
+            f"assessment 是否就绪={snapshot['assessment_ready']}\n"
+            f"route_refinement 是否存在={route.get('exists')}\n"
+            f"route_refinement 是否已采纳={route.get('adopted')}\n"
+            f"代码蓝图是否就绪={blueprint['ready']}\n"
+            f"writing packet 是否存在={packet.get('exists')}\n"
+            f"writing packet 是否过期={packet.get('stale')}\n"
+            f"writing packet 是否被蓝图阻塞={packet.get('blocked_by_blueprint')}\n"
+            f"writing packet 最近来源={packet.get('latest_source', '（暂无）')}\n"
         )
         return True
 
@@ -2220,9 +2271,17 @@ def _handle_command(project_dir: Path, state: dict, client: OpenAICompatClient, 
         idx = STAGE_ORDER.index(state["current_stage"])
         if idx < len(STAGE_ORDER) - 1:
             state["current_stage"] = STAGE_ORDER[idx + 1]
-            print(f"\n[Agent]\nSwitched to stage: {state['current_stage']}\n")
+            stage_switched = state["current_stage"]
+            agent_text = _agent_message(client, project_dir, state)
+            state["last_agent_response"] = agent_text
+            state["last_agent_stage"] = stage_switched
+            state["continuation_pending"] = TRUNCATION_NOTICE in agent_text
+            state["continuation_mode"] = "agent_message" if state["continuation_pending"] else ""
+            print(f"\n[Agent]\n已切换到阶段：{_stage_display_name(stage_switched)}\n\n{agent_text}\n")
+            _append_session(project_dir, "Agent", agent_text)
+            _append_stage_note(project_dir, stage_switched, "Agent", agent_text)
         else:
-            print("\n[Agent]\nAlready at the final stage.\n")
+            print("\n[Agent]\n已经处于最后阶段。\n")
         return True
 
     return False
@@ -2302,11 +2361,11 @@ def _handle_followup_search_request(
     )
     _update_search_plan_from_feedback(project_dir, user_text, stage="search_followup", client=client)
     state["current_stage"] = "acquisition"
-    _append_session(project_dir, "System", "Follow-up search requested; search plan refreshed and the arXiv / Springer retrieval runner started.")
+    _append_session(project_dir, "System", "已记录补充检索请求，并刷新检索计划后重新启动 arXiv / Springer 文献获取流程。")
     print(
         "\n[Agent]\n"
-        "I captured your follow-up search request, refreshed the search plan, and will run the arXiv / Springer retrieval step again.\n"
-        "This may add new metadata or PDFs on top of the current project state.\n"
+        "我已经记录你的补充检索请求，并刷新了检索计划，接下来会重新执行 arXiv / Springer 文献获取流程。\n"
+        "这会在当前项目状态之上继续补充新的元数据或 PDF。\n"
     )
     _execute_ieee(project_dir, state)
     _advance_stage_if_ready(project_dir, state)
@@ -2431,7 +2490,7 @@ def run_interactive_session(
             f"parsed={fresh_snapshot.get('parsed_count', 0)}, "
             f"cards={fresh_snapshot.get('card_count', 0)}。\n"
             f"已清空旧会话与后续阶段记录 {fresh_reset.get('removed_count', 0) if fresh_reset else 0} 项，"
-            f"当前将从阶段 `{state.get('current_stage', 'scope')}` 继续。\n"
+            f"当前将从阶段 `{_stage_display_name(str(state.get('current_stage', 'scope')))}` 继续。\n"
             "输入 /help 查看可用命令。\n"
         )
     else:
@@ -2439,7 +2498,7 @@ def run_interactive_session(
         if existing_state.get("total_rounds", 0) > 0:
             print(
                 "[Agent]\n"
-                f"检测到这是一个已有会话，当前将从阶段 `{existing_state.get('current_stage', 'scope')}` 继续。\n"
+                f"检测到这是一个已有会话，当前将从阶段 `{_stage_display_name(str(existing_state.get('current_stage', 'scope')))}` 继续。\n"
                 "如果你想从头开始，请重新运行并加上 `--fresh`。\n"
             )
 

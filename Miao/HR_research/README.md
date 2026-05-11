@@ -54,6 +54,8 @@
   基于本地文献的证据判断
 - `07_code/code_blueprint.md`
   代码蓝图
+- `07_code/module_specs/`
+  Tang 新版分层蓝图的模块级规格页
 - `08_writing/writing_packet.md`
   写作交接包
 - `09_session/`
@@ -139,6 +141,8 @@ python -m streamlit run .\streamlit_ui\app.py
 ```text
 http://localhost:8501
 ```
+
+Streamlit 默认使用当前 `Miao\HR_research` 作为后端；如果需要临时查看 Tang 版本，可以设置 `HR_STREAMLIT_BACKEND_ROOT` 指向对应目录。
 
 ## 6. CLI 启动方式
 
@@ -286,6 +290,9 @@ python -m hr_research.cli init-project --brief .\your_brief.md --root .
 会生成：
 
 - `07_code/code_blueprint.md`
+- `07_code/decision_log.md`
+- `07_code/module_specs/*.md`
+- `07_code/blueprint_sync_checklist.md`
 
 只有蓝图足够完整时，写作包才允许继续生成。
 

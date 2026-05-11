@@ -110,6 +110,12 @@ ARTIFACTS_BY_STAGE = {
     ],
     "07_code": [
         "07_code/code_blueprint.md",
+        "07_code/decision_log.md",
+        "07_code/blueprint_sync_checklist.md",
+        "07_code/module_specs/01_data_and_interfaces.md",
+        "07_code/module_specs/02_core_components.md",
+        "07_code/module_specs/03_training_runtime.md",
+        "07_code/module_specs/04_evaluation_protocol.md",
         "07_code/live_code_dialogue.md",
     ],
     "08_writing": [
@@ -513,17 +519,18 @@ def _render_blueprint_page(project_dir: Path, manifest: dict, metrics: dict, cur
     backend_root = Path(st.session_state.get("hr_backend_root", project_dir.parents[1]))
     blueprint = backend_code_blueprint_status(backend_root, project_dir)
     writing = backend_writing_packet_status(backend_root, project_dir)
-    columns = st.columns(3)
+    columns = st.columns(4)
     columns[0].metric("蓝图就绪", "是" if blueprint.get("ready") else "否")
     columns[1].metric("写作包", "已生成" if writing.get("exists") else "缺失")
-    columns[2].metric("写作受阻", "是" if writing.get("blocked_by_blueprint") else "否")
+    columns[2].metric("模块规格", metrics["module_spec_count"])
+    columns[3].metric("写作受阻", "是" if writing.get("blocked_by_blueprint") else "否")
 
     if blueprint.get("missing_sections"):
         st.warning("蓝图缺少这些章节：" + ", ".join(str(item).replace("## ", "") for item in blueprint["missing_sections"]))
     if blueprint.get("incomplete_sections"):
         st.warning("蓝图这些章节还不完整：" + ", ".join(str(item).replace("## ", "") for item in blueprint["incomplete_sections"]))
 
-    tabs = st.tabs(["证据判断", "研究路线", "代码蓝图", "写作交接包"])
+    tabs = st.tabs(["证据判断", "研究路线", "代码蓝图", "决策日志", "模块规格", "写作交接包"])
     with tabs[0]:
         _render_markdown_file(project_dir / "05_synthesis" / "paper_grounded_assessment.md", empty="还没有生成证据判断。")
     with tabs[1]:
@@ -531,6 +538,16 @@ def _render_blueprint_page(project_dir: Path, manifest: dict, metrics: dict, cur
     with tabs[2]:
         _render_markdown_file(project_dir / "07_code" / "code_blueprint.md", empty="还没有生成代码蓝图。")
     with tabs[3]:
+        _render_markdown_file(project_dir / "07_code" / "decision_log.md", empty="还没有生成蓝图决策日志。")
+        _render_markdown_file(project_dir / "07_code" / "blueprint_sync_checklist.md", empty="还没有生成蓝图同步清单。")
+    with tabs[4]:
+        spec_paths = sorted((project_dir / "07_code" / "module_specs").glob("*.md"))
+        if not spec_paths:
+            st.info("还没有生成模块规格页。")
+        for index, path in enumerate(spec_paths):
+            with st.expander(path.name, expanded=index == 0):
+                _render_markdown_file(path, empty="这个模块规格页还是空的。")
+    with tabs[5]:
         _render_markdown_file(project_dir / "08_writing" / "writing_packet.md", empty="还没有生成写作交接包。")
 
 
@@ -551,6 +568,7 @@ def _render_project_admin_page(app_root: Path, project_dir: Path, manifest: dict
     run_left.text_input("论文文件数", value=str(metrics["pdf_count"]), disabled=True)
     run_left.text_input("解析文本数", value=str(metrics["parsed_count"]), disabled=True)
     run_right.text_input("卡片数", value=str(metrics["card_count"]), disabled=True)
+    run_right.text_input("模块规格数", value=str(metrics["module_spec_count"]), disabled=True)
     run_right.text_input("蓝图状态", value="已就绪" if metrics["blueprint_ready"] else "未完成", disabled=True)
 
     with st.expander("展开项目清单", expanded=False):
@@ -937,6 +955,7 @@ def _project_metrics(project_dir: Path) -> dict[str, object]:
         "pdf_count": _count_files(project_dir / "03_papers" / "pdfs", {".pdf"}),
         "parsed_count": _count_files(project_dir / "03_papers" / "parsed_markdown", {".md", ".txt"}),
         "card_count": _count_files(project_dir / "04_reading" / "cards", {".md"}, skip_prefix="_template"),
+        "module_spec_count": _count_files(project_dir / "07_code" / "module_specs", {".md"}),
         "blueprint_ready": bool(
             backend_code_blueprint_status(
                 Path(st.session_state.get("hr_backend_root", project_dir.parents[1])),
@@ -996,7 +1015,7 @@ def _ordered_actions(project_dir: Path, metrics: dict[str, object]) -> list[dict
             "label": "运行文献获取",
             "command": "/run_retrieve",
             "recommended": int(metrics["pdf_count"]) == 0 and int(metrics["parsed_count"]) == 0,
-            "hint": "按终端研究流程，触发当前后端配置的文献检索与下载桥接。",
+            "hint": "触发 arXiv / Springer 文献检索与开放 PDF 下载桥接。",
             "rank": 0 if int(metrics["pdf_count"]) == 0 and int(metrics["parsed_count"]) == 0 else 8,
         },
         {
