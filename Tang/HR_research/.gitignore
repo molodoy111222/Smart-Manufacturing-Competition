@@ -2,5 +2,17 @@
 __pycache__/
 *.py[cod]
 
+# Interactive session and dialogue scratch files
+projects/**/09_session/
+projects/**/0[1-8]_*/live_*.md
+
+# Generated runtime bridge files and parser staging artifacts
+projects/**/02_search/runtime/
+projects/**/03_papers/runtime/
+projects/**/03_papers/metadata/batches/
+projects/**/03_papers/metadata/latest_mineru_batch.json
+projects/**/03_papers/metadata/paper_download_registry.json
+projects/**/03_papers/metadata/paper_parse_registry.json
+
 # Backup files created when a broken session state is quarantined and rebuilt.
 projects/**/09_session/session_state.invalid-*.json

@@ -1,0 +1,6 @@
+Tang/LLM_RAG_ESSAY/outputs/latex/*.aux
+Tang/LLM_RAG_ESSAY/outputs/latex/*.log
+Tang/LLM_RAG_ESSAY/outputs/latex/*.out
+Tang/LLM_RAG_ESSAY/outputs/latex/*.pdf
+Tang/LLM_RAG_ESSAY/outputs/latex/*.synctex.gz
+Tang/LLM_RAG_ESSAY/outputs/latex/*.toc
