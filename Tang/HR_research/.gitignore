@@ -1,0 +1,6 @@
+# Python bytecode
+__pycache__/
+*.py[cod]
+
+# Backup files created when a broken session state is quarantined and rebuilt.
+projects/**/09_session/session_state.invalid-*.json

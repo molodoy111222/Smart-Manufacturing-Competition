@@ -1,0 +1,8 @@
+# Append-only session and dialogue logs can be safely combined line-wise.
+projects/**/09_session/session_log.md merge=union
+projects/**/0[1-8]_*/live_*.md merge=union
+projects/**/03_papers/runtime/*_run_log.txt merge=union
+
+# Machine-generated JSON session state must never receive conflict markers.
+# Disabling text merge keeps Git from writing <<<<<<< / ======= / >>>>>>> into the file.
+projects/**/09_session/session_state.json -merge

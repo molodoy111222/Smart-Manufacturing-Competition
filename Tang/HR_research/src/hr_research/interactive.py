@@ -12,7 +12,7 @@ from .config import load_settings
 from .codegen import build_code_blueprint, code_blueprint_status, code_stage_gate_message, continue_code_blueprint
 from .integrations.external_tools import write_runtime_files
 from .intake import parse_research_brief
-from .io_utils import dedupe_keep_order, ensure_dir, timestamp_now, write_json, write_text, write_yaml
+from .io_utils import dedupe_keep_order, ensure_dir, relativize_path_str, timestamp_now, write_json, write_text, write_yaml
 from .llm_client import OpenAICompatClient
 from .models import AgentSettings, ExternalToolPaths, ResearchBrief, SearchBucket, SearchPlan
 from .papers import (
@@ -38,6 +38,14 @@ STAGE_FILE_MAP = {
     "code": ("07_code", "live_code_dialogue.md"),
     "writing": ("08_writing", "live_writing_dialogue.md"),
 }
+
+
+def _repo_root(project_dir: Path) -> Path:
+    return project_dir.parent.parent
+
+
+def _repo_rel(project_dir: Path, path: Path | str) -> str:
+    return relativize_path_str(path, _repo_root(project_dir))
 STAGE_DISPLAY_NAMES = {
     "scope": "scope（研究边界）",
     "search": "search（检索规划）",
@@ -414,8 +422,14 @@ def _refresh_search_runtime(
 def _sync_project_manifest(project_dir: Path, runtime_settings: AgentSettings) -> dict:
     manifest = load_project_manifest(project_dir) or {}
     changed = False
+    repo_root = _repo_root(project_dir)
 
     merged_settings = _merge_settings_with_runtime(manifest.get("settings", {}) or {}, runtime_settings)
+    external = dict(merged_settings.get("external_tools", {}) or {})
+    for key, value in list(external.items()):
+        if value:
+            external[key] = relativize_path_str(value, repo_root)
+    merged_settings["external_tools"] = external
     if manifest.get("settings") != merged_settings:
         manifest["settings"] = merged_settings
         changed = True
@@ -425,8 +439,9 @@ def _sync_project_manifest(project_dir: Path, runtime_settings: AgentSettings) -
         manifest["brief"] = recovered_brief
         changed = True
 
-    if manifest.get("project_dir") != str(project_dir):
-        manifest["project_dir"] = str(project_dir)
+    project_dir_rel = _repo_rel(project_dir, project_dir)
+    if manifest.get("project_dir") != project_dir_rel:
+        manifest["project_dir"] = project_dir_rel
         changed = True
     if not manifest.get("project_slug"):
         manifest["project_slug"] = project_dir.name
@@ -534,11 +549,33 @@ def _default_session_state() -> dict:
     }
 
 
+def _backup_invalid_session_state(path: Path) -> Path:
+    stamp = timestamp_now().replace(":", "-")
+    backup_path = path.with_name(f"{path.stem}.invalid-{stamp}{path.suffix}")
+    counter = 1
+    while backup_path.exists():
+        backup_path = path.with_name(f"{path.stem}.invalid-{stamp}-{counter}{path.suffix}")
+        counter += 1
+    path.replace(backup_path)
+    return backup_path
+
+
 def _load_session_state(project_dir: Path) -> dict:
     path = _session_state_path(project_dir)
     if not path.exists():
         return _default_session_state()
-    data = json.loads(path.read_text(encoding="utf-8"))
+    try:
+        data = json.loads(path.read_text(encoding="utf-8"))
+    except json.JSONDecodeError as exc:
+        backup_path = _backup_invalid_session_state(path)
+        state = _default_session_state()
+        state["_recovery_notice"] = (
+            "Detected an invalid session state file and restored the session from project files.\n"
+            f"invalid_file={_repo_rel(project_dir, path)}\n"
+            f"backup_file={_repo_rel(project_dir, backup_path)}\n"
+            f"reason={exc}"
+        )
+        return state
     default = _default_session_state()
     for key, value in default.items():
         if key not in data:
@@ -549,7 +586,8 @@ def _load_session_state(project_dir: Path) -> dict:
 
 
 def _save_session_state(project_dir: Path, state: dict) -> None:
-    write_json(_session_state_path(project_dir), state)
+    payload = {key: value for key, value in state.items() if not str(key).startswith("_")}
+    write_json(_session_state_path(project_dir), payload)
 
 
 def _route_refinement_path(project_dir: Path) -> Path:
@@ -1087,16 +1125,29 @@ def _sync_state_with_files(project_dir: Path, state: dict) -> None:
     snapshot = _project_snapshot(project_dir)
     packet_status = writing_packet_status(project_dir)
     route_status = _route_refinement_status(project_dir)
+    blueprint_status = code_blueprint_status(project_dir)
+    blueprint_exists = bool(blueprint_status.get("exists"))
+    blueprint_ready = bool(blueprint_status.get("ready"))
+    code_dialogue_exists = (project_dir / "07_code" / "live_code_dialogue.md").exists()
     actions["ieee_run"] = bool(actions.get("ieee_run")) or snapshot["pdf_count"] > 0
     actions["mineru_run"] = bool(actions.get("mineru_run")) or snapshot["parsed_count"] > 0
     actions["papers_summarized"] = bool(actions.get("papers_summarized")) or snapshot["card_count"] > 0
     actions["assessment_generated"] = bool(snapshot["assessment_ready"])
     actions["route_adopted"] = bool(actions.get("route_adopted")) or bool(route_status.get("adopted"))
+    actions["code_blueprint_generated"] = bool(actions.get("code_blueprint_generated")) or blueprint_exists
     actions["writing_packet_generated"] = (
         bool(packet_status.get("exists"))
         and not bool(packet_status.get("stale"))
         and not bool(packet_status.get("blocked_by_blueprint"))
     )
+    current_stage = str(state.get("current_stage") or "scope")
+    current_index = STAGE_ORDER.index(current_stage) if current_stage in STAGE_ORDER else 0
+    if actions["writing_packet_generated"] and current_index < STAGE_ORDER.index("writing"):
+        state["current_stage"] = "writing"
+    elif (
+        actions["route_adopted"] or blueprint_exists or code_dialogue_exists or blueprint_ready
+    ) and current_index < STAGE_ORDER.index("code"):
+        state["current_stage"] = "code"
     if state.get("current_stage") == "assessment" and snapshot["pending_read_count"] > 0:
         state["current_stage"] = "reading"
 
@@ -1270,7 +1321,7 @@ def _context_bundle(project_dir: Path, state: dict) -> str:
         and not bool(packet_status.get("blocked_by_blueprint"))
     )
     parts = [
-        f"project_dir={project_dir}",
+        f"project_dir={_repo_rel(project_dir, project_dir)}",
         f"current_stage={state.get('current_stage', 'scope')}",
         f"project_name={brief.get('project_name', project_dir.name)}",
         f"domain={brief.get('domain', '')}",
@@ -1851,7 +1902,7 @@ def _execute_codegen(project_dir: Path, state: dict, client: OpenAICompatClient)
         project_dir,
         "System",
         (
-            f"Code blueprint generated: {out_path} | ready={status.get('ready')} "
+            f"Code blueprint generated: {_repo_rel(project_dir, out_path)} | ready={status.get('ready')} "
             f"| truncated={truncated} | missing={status.get('missing_sections', [])} "
             f"| incomplete={status.get('incomplete_sections', [])}"
         ),
@@ -1861,7 +1912,7 @@ def _execute_codegen(project_dir: Path, state: dict, client: OpenAICompatClient)
         "code",
         "System",
         (
-            f"Code blueprint generated: {out_path}\n"
+            f"Code blueprint generated: {_repo_rel(project_dir, out_path)}\n"
             f"ready={status.get('ready')}\n"
             f"truncated={truncated}\n"
             f"missing={status.get('missing_sections', [])}\n"
@@ -1872,13 +1923,13 @@ def _execute_codegen(project_dir: Path, state: dict, client: OpenAICompatClient)
     if truncated:
         print(
             "\n[Agent]\n"
-            f"代码蓝图因长度上限被截断，当前已先写入未截断部分: {out_path}\n"
+            f"代码蓝图因长度上限被截断，当前已先写入未截断部分: {_repo_rel(project_dir, out_path)}\n"
             "现在可以直接输入“继续”，我会在当前 `code_blueprint.md` 基础上往下接；不会自动跳到 writing。\n"
         )
     elif ready:
         print(
             "\n[Agent]\n"
-            f"结构化代码蓝图已生成: {out_path}\n"
+            f"结构化代码蓝图已生成: {_repo_rel(project_dir, out_path)}\n"
             "当前仍停留在 code 阶段。这里不会默认进入写代码阶段。\n"
             "你可以继续提蓝图修改意见；如需进入论文支撑材料阶段，请显式输入 `/write`。\n"
         )
@@ -1909,7 +1960,7 @@ def _continue_codegen(project_dir: Path, state: dict, client: OpenAICompatClient
         project_dir,
         "System",
         (
-            f"Code blueprint continued: {out_path} | ready={status.get('ready')} "
+            f"Code blueprint continued: {_repo_rel(project_dir, out_path)} | ready={status.get('ready')} "
             f"| truncated={truncated} | missing={status.get('missing_sections', [])} "
             f"| incomplete={status.get('incomplete_sections', [])}"
         ),
@@ -1919,7 +1970,7 @@ def _continue_codegen(project_dir: Path, state: dict, client: OpenAICompatClient
         "code",
         "System",
         (
-            f"Code blueprint continued: {out_path}\n"
+            f"Code blueprint continued: {_repo_rel(project_dir, out_path)}\n"
             f"ready={status.get('ready')}\n"
             f"truncated={truncated}\n"
             f"missing={status.get('missing_sections', [])}\n"
@@ -1930,13 +1981,13 @@ def _continue_codegen(project_dir: Path, state: dict, client: OpenAICompatClient
     if truncated:
         print(
             "\n[Agent]\n"
-            f"代码蓝图已继续补写，但这轮仍然被截断: {out_path}\n"
+            f"代码蓝图已继续补写，但这轮仍然被截断: {_repo_rel(project_dir, out_path)}\n"
             "可以再次直接输入“继续”，我会继续在当前文件基础上往下接。\n"
         )
     elif ready:
         print(
             "\n[Agent]\n"
-            f"代码蓝图已续写完成: {out_path}\n"
+            f"代码蓝图已续写完成: {_repo_rel(project_dir, out_path)}\n"
             "当前仍停留在 code 阶段。这里不会默认进入写代码阶段。\n"
             "你可以继续提蓝图修改意见；如需进入论文支撑材料阶段，请显式输入 `/write`。\n"
         )
@@ -1963,14 +2014,15 @@ def _execute_write(project_dir: Path, state: dict, client: OpenAICompatClient) -
     except RuntimeError as exc:
         print(f"\n[Agent]\n{exc}\n")
         return
+
     state["actions"]["writing_packet_generated"] = True
-    state["actions"]["writing_packet_generated"] = True
-    latest_source = previous_status.get("latest_source") or "（暂无）"
-    action = "已刷新" if previous_status.get("exists") else "已生成"
-    _append_session(project_dir, "System", f"writing support packet {action}：{out_path} | latest_source={latest_source}")
-    _append_stage_note(project_dir, "writing", "System", f"writing support packet {action}：{out_path} | latest_source={latest_source}")
+    latest_source = previous_status.get("latest_source") or "(pending)"
+    action = "refreshed" if previous_status.get("exists") else "generated"
+    out_path_rel = _repo_rel(project_dir, out_path)
+    _append_session(project_dir, "System", f"writing support packet {action}: {out_path_rel} | latest_source={latest_source}")
+    _append_stage_note(project_dir, "writing", "System", f"writing support packet {action}: {out_path_rel} | latest_source={latest_source}")
     _update_stage(project_dir, "writing", "completed")
-    print(f"\n[Agent]\nwriting support packet 已更新：{out_path}\n")
+    print(f"\n[Agent]\nwriting support packet updated: {out_path_rel}\n")
 
 
 def _auto_refresh_writing_packet(project_dir: Path, state: dict, client: OpenAICompatClient) -> None:
@@ -1993,13 +2045,15 @@ def _auto_refresh_writing_packet(project_dir: Path, state: dict, client: OpenAIC
         out_path = build_writing_packet(project_dir, client=client)
     except RuntimeError:
         return
+
     state["actions"]["writing_packet_generated"] = True
-    latest_source = packet_status.get("latest_source") or "（暂无）"
-    action = "自动刷新" if packet_status.get("exists") else "自动生成"
-    _append_session(project_dir, "System", f"writing support packet {action}：{out_path} | latest_source={latest_source}")
-    _append_stage_note(project_dir, "writing", "System", f"writing support packet {action}：{out_path} | latest_source={latest_source}")
+    latest_source = packet_status.get("latest_source") or "(pending)"
+    action = "auto-refreshed" if packet_status.get("exists") else "auto-generated"
+    out_path_rel = _repo_rel(project_dir, out_path)
+    _append_session(project_dir, "System", f"writing support packet {action}: {out_path_rel} | latest_source={latest_source}")
+    _append_stage_note(project_dir, "writing", "System", f"writing support packet {action}: {out_path_rel} | latest_source={latest_source}")
     _update_stage(project_dir, "writing", "completed")
-    print(f"\n[Agent]\nwriting support packet 已自动更新：{out_path}\n")
+    print(f"\n[Agent]\nwriting support packet auto-updated: {out_path_rel}\n")
 
 
 def _show_help() -> str:
