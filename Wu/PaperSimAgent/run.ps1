@@ -40,8 +40,16 @@ function Resolve-PythonExe {
     }
 
     $candidates += @(
-        "C:\Users\45244\miniconda3\envs\env\python.exe",
-        "C:\Users\45244\miniconda3\python.exe"
+        (Join-Path $projectRoot ".venv\Scripts\python.exe"),
+        (Join-Path $projectRoot "venv\Scripts\python.exe")
+    )
+
+    if ($env:CONDA_PREFIX) {
+        $candidates += (Join-Path $env:CONDA_PREFIX "python.exe")
+    }
+
+    $candidates += @(
+        "python.exe"
     )
 
     $pythonFromPath = Get-UsablePythonFromCommand -CommandName "python"
@@ -50,12 +58,18 @@ function Resolve-PythonExe {
     }
 
     foreach ($candidate in $candidates) {
-        if ($candidate -and (Test-Path $candidate)) {
+        if ($candidate -eq "python.exe") {
+            $pythonFromPath = Get-UsablePythonFromCommand -CommandName "python"
+            if ($pythonFromPath) {
+                return $pythonFromPath
+            }
+        }
+        elseif ($candidate -and (Test-Path $candidate)) {
             return (Resolve-Path $candidate).Path
         }
     }
 
-    throw "No usable Python interpreter found. Use -PythonExe <path> or set PAPER_SIM_AGENT_PYTHON."
+    throw "No usable Python interpreter found. Use -PythonExe <path>, set PAPER_SIM_AGENT_PYTHON, or create .venv."
 }
 
 $pythonPath = Resolve-PythonExe -RequestedPython $PythonExe

@@ -25,6 +25,9 @@ paths:
   derivations_dir: "outputs/derivations"
   literature_overview_path: "outputs/support_overview.md"
   report_title_path: "outputs/report_title.txt"
+  abstract_path: "outputs/abstract.txt"
+  keywords_path: "outputs/keywords.txt"
+  self_review_path: "outputs/self_review.md"
   skeleton_path: "writing_skeleton.md"
 
 chunking:
@@ -51,6 +54,11 @@ llm:
   model: "Pro/deepseek-ai/DeepSeek-V3.2"
   temperature: 0.3
   max_tokens_title: 160
+  max_tokens_abstract: 600
+  max_tokens_keywords: 120
+  max_tokens_self_review: 1800
+  max_tokens_reference_screen: 900
+  max_tokens_claim_plan: 1600
   max_tokens_literature_overview: 1800
   max_tokens_section: 4200
   max_tokens_outline: 1400

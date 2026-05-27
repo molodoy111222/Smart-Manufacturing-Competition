@@ -6,14 +6,14 @@ Use the project root as the working directory. This repo is already compatible w
 
 ```powershell
 cd Wu\LLM_RAG_ESSAY
-C:\Users\45244\miniconda3\Scripts\conda.exe run -n ragessay python -m src
+conda run -n ragessay python -m src
 ```
 
 If you want to activate the environment first:
 
 ```powershell
 cd Wu\LLM_RAG_ESSAY
-C:\Users\45244\miniconda3\Scripts\activate
+conda activate base
 conda activate ragessay
 python -m src
 ```
@@ -22,13 +22,13 @@ If you need to install or refresh dependencies inside that environment:
 
 ```powershell
 cd Wu\LLM_RAG_ESSAY
-C:\Users\45244\miniconda3\Scripts\conda.exe run -n ragessay python -m pip install -r requirements.txt
+conda run -n ragessay python -m pip install -r requirements.txt
 ```
 
 If your environment does not support `python -m src`, this is equivalent:
 
 ```powershell
-C:\Users\45244\miniconda3\Scripts\conda.exe run -n ragessay python -m src.main
+conda run -n ragessay python -m src.main
 ```
 
 Do not run `python src/main.py` directly, because `src/main.py` uses package-relative imports.

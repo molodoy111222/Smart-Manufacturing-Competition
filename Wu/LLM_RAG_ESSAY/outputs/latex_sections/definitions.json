@@ -1,8 +1,42 @@
 {
   "defined_terms": [
     "探索增强对比学习",
-    "EECL"
+    "EECL",
+    "EECL模块",
+    "历史状态缓冲区",
+    "KD-Tree",
+    "K维树",
+    "查询函数",
+    "NN",
+    "Novel",
+    "探索奖励"
   ],
-  "defined_symbols": [],
-  "defined_rules": []
+  "defined_symbols": [
+    "T",
+    "t",
+    "s_t",
+    "a_t",
+    "r_t",
+    "\\mathcal{T}",
+    "\\mathcal{B}",
+    "\\mathcal{S}",
+    "\\epsilon",
+    "r_e(t)",
+    "r_{max}",
+    "\\gamma_e",
+    "n",
+    "Q_{\\theta_i}(s, a)",
+    "\\pi_{\\phi}(s)",
+    "\\text{max\\_states}",
+    "s'",
+    "r_e",
+    "r_{total}(t)",
+    "y"
+  ],
+  "defined_rules": [
+    "状态管理模型",
+    "新颖性判定模型",
+    "探索奖励生成模型",
+    "集成EECL的强化学习任务定义"
+  ]
 }
