@@ -16,7 +16,7 @@
     "content_type": "IEEE Conferences",
     "source_filename": "01_high-maneuverability-control-of-single-track-two-wheeled-robot-in.md",
     "source": "cards/01_high-maneuverability-control-of-single-track-two-wheeled-robot-in.md",
-    "score": 0.576278805732727
+    "score": 0.6016720533370972
   },
   "arnumber:10632941": {
     "title": "Active Disturbance Rejection Regulation Control Strategy of Microgrid Load Side Interface Converter Based on TD3 Algorithm",
@@ -35,7 +35,7 @@
     "content_type": "IEEE Conferences",
     "source_filename": "02_active-disturbance-rejection-regulation-control-strategy-of-microgrid.md",
     "source": "cards/02_active-disturbance-rejection-regulation-control-strategy-of-microgrid.md",
-    "score": 0.5987302660942078
+    "score": 0.6031396389007568
   },
   "arnumber:11116221": {
     "title": "Trajectory Tracking Control of Autonomous Surface Ships Based on TD3 and Curriculum Learning",
@@ -54,7 +54,7 @@
     "content_type": "IEEE Conferences",
     "source_filename": "06_trajectory-tracking-control-of-autonomous-surface-ships-based-on-td3.md",
     "source": "cards/06_trajectory-tracking-control-of-autonomous-surface-ships-based-on-td3.md",
-    "score": 0.62313312292099
+    "score": 0.5681281089782715
   },
   "arnumber:10318284": {
     "title": "DRL-Based Motion Control for Unmanned Surface Vehicles with Environmental Disturbances",

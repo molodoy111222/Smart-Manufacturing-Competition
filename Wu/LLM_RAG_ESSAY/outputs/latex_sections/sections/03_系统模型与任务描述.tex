@@ -1,88 +1,98 @@
 \section{系统模型与任务描述}
-本章旨在将探索瓶颈问题与解决方案思路转化为一个精确、可计算的数学模型。通过建立形式化的系统模型与任务定义，为后续集成探索增强对比学习（EECL）模块的TD3算法的设计与实验验证奠定清晰的理论基础\cite{ref5}。本章首先将研究对象抽象为标准的马尔可夫决策过程，并建立统一的符号体系；随后，重点形式化描述EECL模块的核心机制；最后，基于此模型定义集成后的强化学习优化任务。
+
+本章旨在将前文关于探索瓶颈的定性讨论，转化为一个精确、可计算的数学模型，从而为后续提出的探索增强对比学习（EECL）模块及其与TD3算法的集成提供清晰的理论基础\cite{ref2}。我们将首先将研究对象——7自由度（7-DOF）机械臂在特定任务（如抓取）中的控制问题——形式化为一个标准的马尔可夫决策过程。在此基础上，建立统一的符号体系，并重点对EECL模块的核心机制进行形式化描述。最后，基于此模型，明确集成EECL后的TD3算法所面临的强化学习优化任务。
 
 \subsection{研究对象与马尔可夫决策过程建模}
-本文的研究对象为7自由度机械臂在特定任务场景（如Robosuite Panda Lift抓取任务）中的连续控制问题。为应用深度强化学习方法，我们将该控制问题建模为一个标准的马尔可夫决策过程（Markov Decision Process, MDP）。一个MDP可由五元组 $(S, A, P, R, \gamma)$ 描述，其中：
+
+本文的研究对象是高自由度机械臂在复杂环境（如仿真环境Robosuite Panda Lift）中的连续控制任务。为应用强化学习方法，我们将该问题建模为一个标准的连续状态-动作空间马尔可夫决策过程（MDP）。一个MDP通常由五元组 $(S, A, P, R, \gamma)$ 定义，在本研究中，其具体含义如下：
 \begin{itemize}
-    \item $S$ 表示连续的状态空间，状态 $s_t \in S$ 包含了机械臂末端执行器位置、关节角度、目标物体位置等观测信息。
-    \item $A$ 表示连续的动作空间，动作 $a_t \in A$ 对应于机械臂各关节的扭矩或速度指令。
-    \item $P: S \times A \times S \rightarrow [0, 1]$ 为状态转移概率函数。
-    \item $R: S \times A \rightarrow \mathbb{R}$ 为奖励函数，环境在每个时间步 $t$ 根据状态 $s_t$ 和动作 $a_t$ 反馈一个外部奖励 $r_t$。
-    \item $\gamma \in (0, 1)$ 为折扣因子。
+    \item $S$：连续的状态空间，状态 $s \in S$ 通常包含机械臂末端执行器的位置、姿态、关节角度、速度以及目标物体的位置等信息。
+    \item $A$：连续的动作空间，动作 $a \in A$ 对应于机械臂各关节的控制指令（如力矩或目标角度）。
+    \item $P: S \times A \times S \rightarrow [0, 1]$：状态转移概率函数，描述了在状态 $s$ 下执行动作 $a$ 后转移到状态 $s'$ 的概率。在模型无关的强化学习中，此函数通常未知。
+    \item $R: S \times A \rightarrow \mathbb{R}$：奖励函数，智能体在状态 $s$ 执行动作 $a$ 后从环境获得的即时外部奖励 $r$，用于量化任务完成的好坏（例如，成功抓取物体获得正奖励）。
+    \item $\gamma \in (0, 1)$：折扣因子，用于计算未来奖励的当前价值。
 \end{itemize}
 
-在此框架下，智能体的目标是学习一个策略 $\pi: S \rightarrow A$，以最大化期望累积折扣回报 $\mathbb{E}[\sum_{t=0}^{\infty} \gamma^t r_t]$。然而，TD3等算法在复杂任务中常因探索不足而收敛至次优策略\cite{ref6}。从概率视角看，这表现为智能体访问的状态轨迹 $\mathcal{T} = (s_1, s_2, ..., s_T)$ 的分布 $p(\mathcal{T})$ 过度集中于状态空间的局部区域。形式化地，状态序列的概率可分解为：
-\begin{equation}
-    p(\mathcal{T}) = \prod_{i=1}^{T} p(s_i | s_{i-1}, ..., s_1)
-\end{equation}
-探索不足意味着智能体难以访问那些条件概率 $p(s_i | \cdot)$ 较低但可能通向更高回报的“新颖”状态。因此，增强探索的核心在于设计一种机制，能够有效识别并激励对这类新颖状态的访问，从而影响状态访问分布，使其覆盖更广的区域\cite{ref7}。
+智能体的目标是通过学习一个策略 $\pi: S \rightarrow A$，最大化期望累积折扣回报 $\mathbb{E}_{\pi}[\sum_{t=0}^{\infty} \gamma^t r_t]$。然而，TD3等算法在求解此类高维连续MDP时，常因探索不足而陷入局部最优\cite{ref3}。从概率视角看，探索不足意味着智能体访问的状态轨迹 $\mathcal{T} = (s_1, s_2, ..., s_T)$ 的分布 $p(\mathcal{T})$ 未能充分覆盖那些可能导向更高回报的状态区域。因此，增强探索的核心在于设计一种机制，能够有效引导智能体访问更广泛、更具潜在价值的状态空间。
 
 \subsection{符号说明}
-为清晰表述后续模型，表\ref{tab:symbols}集中定义了本文使用的核心数学符号、集合与参数。
+
+为清晰描述后续模型，表\ref{tab:symbols}集中定义了本文使用的核心数学符号、集合与参数。
+
 \begin{table}[htbp]
-    \centering
-    \caption{核心符号说明}
-    \label{tab:symbols}
-    \begin{tabular}{c|l|c|l}
-        \hline
-        \textbf{符号} & \textbf{含义} & \textbf{类型/维度} & \textbf{备注} \\
-        \hline
-        $T$ & 一个训练回合的总时间步数 & 标量 & \\
-        $t$ & 当前时间步 & 标量 & $t \in [1, T]$ \\
-        $s_t$ & 时间步 $t$ 的环境状态 & 向量 $\in \mathbb{R}^d$ & $d$ 为状态维度 \\
-        $a_t$ & 时间步 $t$ 执行的动作 & 向量 $\in \mathbb{R}^m$ & $m$ 为动作维度 \\
-        $r_t$ & 时间步 $t$ 的环境外部奖励 & 标量 & \\
-        $\mathcal{T}$ & 状态轨迹 & 状态序列 & $\mathcal{T} = (s_1, s_2, ..., s_T)$ \\
-        $S$ & EECL状态缓冲区 & 集合 $\{s\}$ & 最大容量为 $\mathtt{max\_states}$ \\
-        $\epsilon$ & 新颖性判定距离阈值 & 标量 $>0$ & 实验设定 $\epsilon=0.1$ \\
-        $r_e(t)$ & 时间步 $t$ 的探索奖励 & 标量 & \\
-        $R_e$ & 回合总探索奖励 & 标量 & $R_e = \sum_{t \in \mathcal{T}} r_e(t)$ \\
-        $r_{max}$ & 探索奖励初始最大值 & 标量 & 实验设定 $r_{max}=0.75$ \\
-        $\gamma_e$ & 探索奖励衰减因子 & 标量 $\in (0, 1]$ & 实验设定 $\gamma_e=0.997$ \\
-        $n$ & 累计发现的新颖状态总数 & 标量 & 从训练开始累计 \\
-        $Q_{\theta_i}$ & TD3第 $i$ 个Critic网络 & 函数 & $i \in \{1,2\}$，参数 $\theta_i$ \\
-        $\pi_{\phi}$ & TD3的Actor（策略）网络 & 函数 & 参数为 $\phi$ \\
-        \hline
-    \end{tabular}
+\centering
+\caption{核心符号说明}
+\label{tab:symbols}
+\begin{tabular}{c|l|c|l}
+\hline
+\textbf{符号} & \textbf{定义} & \textbf{类型/维度} & \textbf{备注} \\
+\hline
+$T$ & 一个训练回合（episode）的总时间步数。 & 标量 & 任务执行长度。 \\
+$t$ & 当前时间步索引。 & 标量 & $t \in [1, T]$。 \\
+$s_t$ & 时间步 $t$ 观测到的环境状态。 & 向量 $\in \mathbb{R}^{d_s}$ & $d_s$ 为状态维度。 \\
+$a_t$ & 时间步 $t$ 由策略选择的动作。 & 向量 $\in \mathbb{R}^{d_a}$ & $d_a$ 为动作维度。 \\
+$r_t$ & 时间步 $t$ 从环境获得的外部奖励。 & 标量 & 任务相关奖励。 \\
+$\mathcal{T}$ & 一个状态轨迹，$\mathcal{T} = (s_1, s_2, ..., s_T)$。 & 状态序列 &  \\
+$\mathcal{B}$ & 经验回放缓冲区。 & 数据结构 & 存储转移元组 $(s, a, r, s')$。 \\
+$\mathcal{S}$ & EECL模块的历史状态缓冲区。 & 数据结构 & 容量有限，存储已访问状态。 \\
+$\epsilon$ & 新颖状态判定的距离阈值。 & 标量 $> 0$ & 控制新颖性判断粒度。 \\
+$r_e(t)$ & 时间步 $t$ 分配的探索奖励。 & 标量 $\ge 0$ & 由EECL模块生成。 \\
+$r_{max}$ & 探索奖励的初始最大值。 & 标量 $> 0$ &  \\
+$\gamma_e$ & 探索奖励的衰减因子。 & 标量 $\in (0, 1)$ & 接近1，控制衰减速度。 \\
+$n$ & 已发现的新颖状态累计计数。 & 标量（整数） & 全局计数器。 \\
+$Q_{\theta_i}(s, a)$ & TD3中第 $i$ 个Critic网络的价值估计。 & 标量 & $i \in \{1, 2\}$。 \\
+$\pi_{\phi}(s)$ & TD3中Actor网络（策略）输出的确定性动作。 & 向量 $\in \mathbb{R}^{d_a}$ &  \\
+\hline
+\end{tabular}
 \end{table}
 
 \subsection{EECL模块的形式化描述}
-EECL模块旨在通过结构化的内在奖励，直接激励智能体探索未访问过的状态区域\cite{ref8}。其核心工作流程可形式化为三个子模型：状态管理、新颖性判定与奖励生成。
+
+EECL模块旨在通过提供基于状态新颖性的内在奖励，系统性地增强智能体的探索行为。其核心是一个可计算的数学模型，包含状态管理、新颖性判定与奖励生成三个子机制。
 
 \subsubsection{状态管理模型}
-EECL模块维护一个有限容量的历史状态缓冲区 $S$，用于存储智能体在过往交互中访问过的状态样本。该缓冲区满足容量约束 $|S| \leq \mathtt{max\_states}$。当新状态 $s_t$ 被访问时，模块执行更新 $S \leftarrow S \cup \{s_t\}$。若更新后 $|S| > \mathtt{max\_states}$，则依据先进先出（FIFO）策略移除最旧的样本。为了在连续高维状态空间中实现高效的最近邻搜索，缓冲区中的状态样本被组织成KD-Tree数据结构 $\text{KDTree}(S)$。
+EECL模块维护一个有限容量的历史状态缓冲区 $\mathcal{S}$，用于存储智能体在训练过程中访问过的状态样本。该缓冲区具有最大容量约束 $|\mathcal{S}| \leq \text{max\_states}$，当缓冲区满时，会依据一定的策略（如先进先出）移除旧状态以容纳新状态。为了支持对海量历史状态的高效最近邻查询，模块内部使用K维树（KD-Tree）数据结构来组织缓冲区 $\mathcal{S}$ 中的数据。
 
 \subsubsection{新颖性判定模型}
-新颖性判定是EECL模块的核心逻辑。对于每个新到达的状态 $s_t$，模块通过查询 $\text{KDTree}(S)$ 找到缓冲区中与其欧氏距离最近的邻居状态 $s' = \arg\min_{s_j \in S} || s_t - s_j ||_2$。定义距离函数 $d(s_t, s') = || s_t - s' ||_2$。新颖性判定准则基于一个预设的距离阈值 $\epsilon > 0$，形式化定义如下：
+新颖性判定是EECL模块的核心逻辑。其基本思想是：如果一个新到达的状态与所有已记录的历史状态在特征空间中都“足够远”，则认为该状态是新颖的，值得给予探索奖励。我们采用欧氏距离作为状态相似性的度量。
+首先，定义查询函数 $\text{NN}(s, \mathcal{S})$，它返回在KD-Tree索引的缓冲区 $\mathcal{S}$ 中与状态 $s$ 欧氏距离最近的状态 $s'$，即：
 \begin{equation}
-    \text{Novel}(s_t) = 
-    \begin{cases}
-        1, & \text{if } d(s_t, s') \geq \epsilon \\
-        0, & \text{if } d(s_t, s') < \epsilon
-    \end{cases}
+    s' = \arg\min_{s_i \in \mathcal{S}} \| s - s_i \|_2.
 \end{equation}
-当 $\text{Novel}(s_t)=1$ 时，判定 $s_t$ 为“新颖”状态；否则为非新颖状态。阈值 $\epsilon$ 控制了判断新颖性的灵敏度。
+基于此，新颖性判定准则形式化定义为：
+\begin{equation}
+    \text{Novel}(s) = 
+    \begin{cases}
+        \text{True}, & \text{if } \| s - s' \|_2 \ge \epsilon, \\
+        \text{False}, & \text{otherwise}.
+    \end{cases}
+    \label{eq:novelty}
+\end{equation}
+其中，$\epsilon > 0$ 是一个预设的距离阈值。
 
 \subsubsection{探索奖励生成模型}
-一旦状态 $s_t$ 被判定为新颖（$\text{Novel}(s_t)=1$），EECL模块将生成一个内在探索奖励 $r_e(t)$ 以激励智能体。本文采用一种指数衰减的启发式奖励模型：
+当状态 $s$ 被判定为新颖后，EECL模块会生成一个探索奖励 $r_e$ 以激励此类行为。我们采用一种基于指数衰减的启发式奖励函数：
 \begin{equation}
-    r_e(t) = r_{max} \times \gamma_e^{\, n}
+    r_e = r_{max} \times \gamma_e^{\,n}.
+    \label{eq:explore_reward}
 \end{equation}
-其中，$r_{max}$ 是探索奖励的初始最大值；$\gamma_e$ 是接近1的衰减因子；$n$ 是一个全局计数器，记录从训练开始累计发现的新颖状态总数，并在每次生成探索奖励后递增（$n \leftarrow n + 1$）。该模型旨在平衡探索与利用：在训练早期，$r_e(t)$ 提供较强的探索驱动力；随着训练进行，$r_e(t)$ 逐渐衰减，智能体的行为将更多依赖于已学习到的策略知识\cite{ref5}。探索奖励被约束在范围 $0 < r_e(t) \leq r_{max}$ 内。
+公式(\ref{eq:explore_reward})中，$r_{max}$ 是探索奖励的初始最大值；$\gamma_e \in (0,1)$ 是一个接近1的衰减因子；$n$ 是一个全局计数器，记录自训练开始以来累计发现的新颖状态数量。
+该设计使得模块的激励作用随时间自然减弱，智能体的行为重点逐渐从探索新区域转向优化在已知区域的策略，从而实现了探索与利用的自动平衡\cite{ref2}。
 
 \subsection{集成EECL的强化学习任务定义}
-将EECL模块集成到TD3算法框架中，实质上是修改了原始MDP的奖励信号。在集成后的系统中，智能体在每个时间步 $t$ 接收的总奖励 $r_{total}(t)$ 由环境外部奖励 $r_t$ 与EECL模块生成的探索奖励 $r_e(t)$ 相加构成：
-\begin{equation}
-    r_{total}(t) = r_t + r_e(t)
-\end{equation}
-这一合成奖励随后被用于TD3算法中Critic网络（Q函数）的更新。具体而言，用于计算时序差分（TD）目标 $y$ 的即时奖励被替换为 $r_{total}(t)$。标准TD3的Critic更新目标为：
-\begin{equation}
-    y_{\text{TD3}} = r_t + \gamma \min_{i=1,2} Q_{\theta_i'}(s_{t+1}, a')
-\end{equation}
-其中 $a'$ 由目标策略网络生成。集成EECL后，更新目标变为：
-\begin{equation}
-    y_{\text{EECL-TD3}} = (r_t + r_e(t)) + \gamma \min_{i=1,2} Q_{\theta_i'}(s_{t+1}, a')
-\end{equation}
-因此，Critic网络 $Q_{\theta_i}$ 学习的是基于合成奖励 $r_{total}$ 的期望累积折扣回报的估计。Actor网络（策略 $\pi_{\phi}$）则通过梯度上升最大化 $Q_{\theta_1}(s, \pi_{\phi}(s))$ 来更新，其优化目标同时考虑了外部任务回报与内在探索回报\cite{ref8}。
 
-至此，本文将“增强TD3在机械臂控制中的探索能力”这一工程问题，形式化为一个具有明确模型和复合优化目标的强化学习任务\cite{ref6}。智能体的最终目标是学习一个策略 $\pi_{\phi}$，以最大化由环境奖励和结构化探索奖励共同定义的长期回报。
+将EECL模块集成到TD3算法框架中，构成了本文最终求解的强化学习任务。集成方式的核心在于对原始奖励信号的修改。
+
+在集成了EECL模块的系统中，智能体在每个时间步 $t$ 所接收的总奖励 $r_{total}(t)$ 由两部分构成：环境提供的外部任务奖励 $r(t)$ 和EECL模块生成的内部探索奖励 $r_e(t)$。其合成关系为：
+\begin{equation}
+    r_{total}(t) = r(t) + r_e(t).
+\end{equation}
+其中，$r_e(t)$ 仅在当前状态 $s_t$ 被EECL模块判定为新颖时非零，其值由公式(\ref{eq:explore_reward})计算。
+
+基于此合成奖励，TD3算法中Critic网络的学习目标相应地被修改。具体而言，用于更新Critic网络的目标值 $y$ 计算如下：
+\begin{equation}
+    y = r_{total} + \gamma \min_{i=1,2} Q_{\theta_i'}(s', a'),
+\end{equation}
+其中 $\gamma$ 是环境奖励的折扣因子，$Q_{\theta_i'}$ 为目标Critic网络，$a'$ 为目标策略动作加上平滑噪声。
+
+因此，集成EECL模块后，智能体策略 $\pi$ 的优化目标实际上是一个复合目标：在最大化期望累积外部任务回报的同时，也通过内在奖励机制隐式地最大化对新颖状态的探索\cite{ref3}。

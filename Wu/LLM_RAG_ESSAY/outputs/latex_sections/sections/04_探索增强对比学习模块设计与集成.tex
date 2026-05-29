@@ -1,88 +1,81 @@
 \section{探索增强对比学习模块设计与集成}
-本章阐述探索增强对比学习模块的具体设计与实现细节，及其与TD3算法框架的集成方式。
+针对TD3算法在控制高维连续系统时探索不足的问题，本章提出一种模块化的解决方案——探索增强对比学习模块。本章将介绍其三个核心组件的具体实现，描述组件间的协同工作流程，最后说明该模块如何与TD3算法框架进行集成，并给出集成后的完整算法伪代码。
 
 \subsection{设计动机与问题定位}
-在复杂连续控制任务中，TD3算法依赖动作噪声的探索方式在广阔状态空间中效率有限。为激励智能体访问潜在高回报的新颖状态，EECL模块通过在线对比状态与历史经验，量化状态新颖性并提供结构化探索激励。
+TD3算法在连续控制任务中展现出良好的稳定性，但在状态与动作空间维度高、任务结构复杂的场景中，智能体往往难以实现对状态空间的充分覆盖。这种探索不足导致学习过程过早收敛于次优策略。因此，本文旨在设计一种轻量级、易于集成的机制，在不破坏TD3原有稳定性的前提下，系统性地增强其探索能力。
 
 \subsection{EECL模块核心组件设计}
-EECL模块由状态存储与管理、新颖性判定及探索奖励生成三个核心组件构成。
+EECL模块由三个相互关联的核心组件构成：状态存储与管理、新颖性判定以及探索奖励生成。
 
 \subsubsection{状态存储与管理机制}
-模块维护一个容量为 $N_{\text{max}}$ 的历史状态缓冲区（先进先出队列）。为支持高维状态的高效最近邻查询，缓冲区中的状态被周期性地组织为KD-Tree数据结构。
+EECL模块维护一个固定容量的历史状态缓冲区 $\mathcal{S}$，采用先进先出的队列结构进行管理。当存储的状态数量达到预设上限 $\text{max\_states}$ 时，将自动移除最早存入的状态。为支持高效最近邻查询，模块采用KD-Tree数据结构对缓冲区中的状态进行周期性组织与重建。
 
 \subsubsection{新颖性判定机制}
-该机制在线判定当前状态 $s_t$ 的新颖性。首先，查询KD-Tree找到历史缓冲区中与 $s_t$ 欧氏距离最近的状态 $s'$：
+对于智能体在时间步 $t$ 观测到的新状态 $s_t$，模块通过查询构建在缓冲区 $\mathcal{S}$ 上的KD-Tree，快速找到其在 $\mathcal{S}$ 中的最近邻状态 $s'$。新颖性判定的准则基于一个预设的距离阈值 $\epsilon$（$\epsilon > 0$），其形式化定义为：
 \begin{equation}
-s' = \arg\min_{s_j \in \text{Buffer}} \| s_t - s_j \|_2。
+\text{Novel}(s_t, \mathcal{S}) = \begin{cases}
+\text{True}, & \text{if } \| s_t - s' \|_2 \ge \epsilon \\
+\text{False}, & \text{otherwise}
+\end{cases}
 \end{equation}
-计算距离 $d(s_t, s') = \| s_t - s' \|_2$，并与预设阈值 $\epsilon > 0$ 比较。新颖性判定定义为：
-\begin{equation}
-\text{Novel}(s_t) = \mathbb{I}\left( d(s_t, s') \geq \epsilon \right)，
-\end{equation}
-其中 $\mathbb{I}(\cdot)$ 为指示函数。
+其中，$s' = \arg\min_{s_i \in \mathcal{S}} \| s_t - s_i \|_2$。
 
 \subsubsection{探索奖励生成机制}
-若 $s_t$ 被判定为新颖，则生成内在探索奖励 $r_e(t)$：
+当状态 $s_t$ 被判定为新颖时，EECL模块将生成一个探索奖励 $r_e(t)$，其计算采用指数衰减形式的启发式函数：
 \begin{equation}
-r_e(t) = r_{\text{max}} \times \gamma_e^{\, n}。
+r_e(t) = r_{\text{max}} \times \gamma_e^{\,n}
 \end{equation}
-其中，$r_{\text{max}}$ 为最大奖励值，$\gamma_e$ ($0 < \gamma_e < 1$) 为衰减因子，$n$ 为累计识别的新颖状态总数（每次识别递增）。该设计使探索奖励随训练进程指数衰减，鼓励早期探索与后期利用。若非新颖状态，则 $r_e(t) = 0$。
+式中，$r_{\text{max}}$ 为探索奖励的初始最大值；$\gamma_e$ 是一个接近1的衰减因子（$0 < \gamma_e < 1$）；$n$ 是一个全局计数器，记录自训练开始以来累计发现的新颖状态数量。若状态未被判定为新颖，则 $r_e(t) = 0$。
 
-\subsection{模块协同与算法流程}
-在时间步 $t$，EECL模块工作流程如下：
-\begin{enumerate}
-    \item \textbf{状态接收与查询}：接收当前状态 $s_t$。
-    \item \textbf{新颖性判定}：查询KD-Tree计算最近邻距离 $d(s_t, s')$，根据阈值 $\epsilon$ 判断新颖性。
-    \item \textbf{状态与奖励更新}：若 $s_t$ 新颖，则 (a) 将其加入缓冲区（满则移除最旧状态），(b) 更新计数器 $n \leftarrow n + 1$，(c) 按公式(3)计算 $r_e(t)$，(d) 触发KD-Tree重建。若非新颖，则 $r_e(t)=0$。
-    \item \textbf{奖励输出}：输出探索奖励 $r_e(t)$。
-\end{enumerate}
+\subsection{模块协同与完整流程}
+在一个典型的时间步中，EECL模块的内部协同工作流程如下：智能体执行动作并观察到新状态 $s_t$ 后，模块首先调用新颖性判定机制，利用KD-Tree查询判断 $s_t$ 是否新颖。如果判定为新颖，则执行以下操作：(1) 将 $s_t$ 加入历史状态缓冲区 $\mathcal{S}$，若缓冲区已满则按先进先出规则移除旧状态；(2) 可选地，在缓冲区更新后重建KD-Tree以维持查询效率；(3) 将全局新颖状态计数器 $n$ 加一；(4) 根据公式(2)计算当前步的探索奖励 $r_e(t)$。如果状态不新颖，则 $r_e(t)$ 为零。最终，模块输出该时间步的探索奖励 $r_e(t)$。
 
 \subsection{与TD3算法的集成}
-EECL模块以插件形式集成，通过修改奖励信号影响策略优化。在每个训练时间步，将环境外部奖励 $r(t)$ 与探索奖励 $r_e(t)$ 相加，得到合成总奖励：
+EECL模块以插件形式嵌入TD3算法的训练循环中，其核心影响在于修改了Critic网络学习时所依赖的奖励信号。具体而言，在TD3算法的每一步，当从经验回放缓冲区 $\mathcal{B}$ 中采样到转移元组 $(s, a, r, s')$ 用于网络更新时，EECL模块会对下一个状态 $s'$ 执行其内部流程。若 $s'$ 被判定为新颖，则生成探索奖励 $r_e$；否则 $r_e = 0$。随后，将环境奖励 $r$ 与探索奖励 $r_e$ 相加，得到用于价值函数更新的总奖励：
 \begin{equation}
-r_{\text{total}}(t) = r(t) + r_e(t)。
+r_{\text{total}} = r + r_e
 \end{equation}
-该奖励用于Critic网络更新。具体地，时序差分目标 $y$ 的计算修改为：
+这一修改直接体现在TD3中Critic网络目标值 $y$ 的计算公式中。集成EECL模块后，目标值变为：
 \begin{equation}
-y = r_{\text{total}}(t) + \gamma \, \min_{i=1,2} Q_{\theta_i'}(s_{t+1}, \tilde{a}')，
+y = r_{\text{total}} + \gamma \min_{i=1,2} Q_{\theta_i'}(s', a') = r + r_e + \gamma \min_{i=1,2} Q_{\theta_i'}(s', a')
 \end{equation}
-其中 $\gamma$ 为折扣因子，$Q_{\theta_i'}$ 为目标Critic网络，$\tilde{a}'$ 为目标策略平滑处理后的动作。Actor网络则更新以最大化主Critic网络 $Q_{\theta_1}$ 估计的长期价值。此集成在不改变TD3核心架构的前提下，将状态新颖性激励注入价值函数学习过程。
+Actor网络的更新目标 $J(\phi) = \mathbb{E}_{s \sim \mathcal{B}} [ Q_{\theta_1}(s, \pi_{\phi}(s)) ]$ 保持不变，但其优化过程因 $Q$ 函数估计值 $Q_{\theta_1}$ 受到了包含探索奖励的总奖励 $r_{\text{total}}$ 的影响，从而间接引导策略偏好于能访问更多新颖状态的动作。
 
-\subsection{完整算法描述}
-算法\ref{alg:eec1_td3} 展示了集成EECL模块的TD3算法的完整训练流程。
-\begin{algorithm}[t]
-\caption{TD3 with Exploration-Enhanced Contrastive Learning (EECL-TD3)}
-\label{alg:eec1_td3}
+\subsection{算法伪代码}
+算法\ref{alg:td3_ecl} 展示了集成EECL模块后的完整“TD3 with EECL”算法流程。
+
+\begin{algorithm}[htbp]
+\caption{TD3 with Exploration-Enhanced Contrastive Learning (EECL)}
+\label{alg:td3_ecl}
 \begin{algorithmic}[1]
-\STATE 初始化Critic网络 $Q_{\theta_1}, Q_{\theta_2}$，Actor网络 $\pi_{\phi}$，及其对应的目标网络 $\theta_1' \leftarrow \theta_1, \theta_2' \leftarrow \theta_2, \phi' \leftarrow \phi$
-\STATE 初始化经验回放缓冲区 $\mathcal{B}$，EECL历史状态缓冲区 $\mathcal{S}_{\text{hist}} \leftarrow \emptyset$，新颖状态计数器 $n \leftarrow 0$
-\STATE 初始化EECL参数：阈值 $\epsilon$，最大奖励 $r_{\text{max}}$，衰减因子 $\gamma_e$，最大容量 $N_{\text{max}}$
-\FOR{回合 = $1, M$}
-    \STATE 重置环境，获得初始状态 $s_1$
-    \FOR{$t = 1, T$}
-        \STATE 根据当前策略选择动作 $a_t = \pi_{\phi}(s_t) + \mathcal{N}_t$，其中 $\mathcal{N}_t$ 为探索噪声
-        \STATE 执行动作 $a_t$，观测奖励 $r_t$ 和下一状态 $s_{t+1}$
-        \STATE \textbf{EECL模块流程：}
-        \STATE 查询 $\mathcal{S}_{\text{hist}}$ 中 $s_t$ 的最近邻 $s'$，计算距离 $d = \|s_t - s'\|_2$
-        \IF{$d \geq \epsilon$ \textbf{or} $\mathcal{S}_{\text{hist}}$ 为空}
-            \STATE $r_e \leftarrow r_{\text{max}} \times \gamma_e^{\, n}$
+\STATE 初始化Critic网络 $Q_{\theta_1}$, $Q_{\theta_2}$ 和Actor网络 $\pi_{\phi}$，以及对应的目标网络 $\theta'_1 \leftarrow \theta_1$, $\theta'_2 \leftarrow \theta_2$, $\phi' \leftarrow \phi$
+\STATE 初始化经验回放缓冲区 $\mathcal{B}$
+\STATE 初始化EECL模块：历史状态缓冲区 $\mathcal{S} \leftarrow \emptyset$，新颖状态计数 $n \leftarrow 0$
+\FOR{回合 $=1$ \TO $M$}
+    \STATE 初始化环境，获得初始状态 $s_1$
+    \FOR{时间步 $t=1$ \TO $T$}
+        \STATE 根据当前策略和探索噪声选择动作 $a_t = \pi_{\phi}(s_t) + \epsilon$, $\epsilon \sim \mathcal{N}(0, \sigma)$
+        \STATE 执行动作 $a_t$，观察奖励 $r_t$ 和下一个状态 $s_{t+1}$
+        \STATE \textbf{// EECL模块流程开始}
+        \STATE 查询 $\mathcal{S}$ 中与 $s_{t+1}$ 的最近邻 $s'$（通过KD-Tree）
+        \IF{$\| s_{t+1} - s' \|_2 \ge \epsilon$} \COMMENT{判定新颖性}
+            \STATE 将 $s_{t+1}$ 存入 $\mathcal{S}$，若 $|\mathcal{S}| > \text{max\_states}$ 则移除最早状态
+            \STATE 可选：更新KD-Tree
             \STATE $n \leftarrow n + 1$
-            \STATE 将 $s_t$ 加入 $\mathcal{S}_{\text{hist}}$，若 $|\mathcal{S}_{\text{hist}}| > N_{\text{max}}$ 则移除最旧状态
-            \STATE 重建 $\mathcal{S}_{\text{hist}}$ 的KD-Tree索引
+            \STATE 计算探索奖励 $r_e = r_{\text{max}} \times \gamma_e^{\,n}$
         \ELSE
-            \STATE $r_e \leftarrow 0$
+            \STATE $r_e = 0$
         \ENDIF
-        \STATE $r_{\text{total}} \leftarrow r_t + r_e$
-        \STATE 将转移样本 $(s_t, a_t, r_{\text{total}}, s_{t+1})$ 存入经验回放缓冲区 $\mathcal{B}$
-        \STATE 从 $\mathcal{B}$ 中采样一小批样本 $(s, a, r_{\text{total}}, s')$
-        \STATE 计算目标动作 $\tilde{a}' \leftarrow \pi_{\phi'}(s') + \text{clip}(\mathcal{N}', -c, c)$
-        \STATE 计算目标Q值：$y \leftarrow r_{\text{total}} + \gamma \, \min_{i=1,2} Q_{\theta_i'}(s', \tilde{a}')$
-        \STATE 更新Critic网络：$\theta_i \leftarrow \arg\min_{\theta_i} (y - Q_{\theta_i}(s, a))^2$ for $i=1,2$
-        \IF{$t$ mod $d$ == 0} \COMMENT{$d$为策略延迟更新频率}
-            \STATE 更新Actor网络：$\phi \leftarrow \nabla_{\phi} Q_{\theta_1}(s, \pi_{\phi}(s))$
-            \STATE 软更新目标网络：
-            $\theta_i' \leftarrow \tau \theta_i + (1-\tau)\theta_i'$ for $i=1,2$
-            $\phi' \leftarrow \tau \phi + (1-\tau)\phi'$
+        \STATE \textbf{// EECL模块流程结束}
+        \STATE 存储转移 $(s_t, a_t, r_t + r_e, s_{t+1})$ 到 $\mathcal{B}$
+        \STATE $s_t \leftarrow s_{t+1}$
+        \STATE 从 $\mathcal{B}$ 中采样一小批转移 $(s, a, r_{\text{total}}, s')$
+        \STATE 计算目标动作 $a' = \pi_{\phi'}(s') + \text{clip}(\mathcal{N}(0, \tilde{\sigma}), -c, c)$
+        \STATE 计算目标值 $y = r_{\text{total}} + \gamma \min_{i=1,2} Q_{\theta_i'}(s', a')$
+        \STATE 更新Critic网络：$\theta_i \leftarrow \arg\min_{\theta_i} (y - Q_{\theta_i}(s, a))^2$, $i=1,2$
+        \IF{$t$ mod $d$} \COMMENT{延迟策略更新}
+            \STATE 更新Actor网络：$\phi \leftarrow \arg\max_{\phi} Q_{\theta_1}(s, \pi_{\phi}(s))$
+            \STATE 软更新目标网络：$\theta'_i \leftarrow \tau \theta_i + (1-\tau)\theta'_i$, $\phi' \leftarrow \tau \phi + (1-\tau)\phi'$
         \ENDIF
     \ENDFOR
 \ENDFOR

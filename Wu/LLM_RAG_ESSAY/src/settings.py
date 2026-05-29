@@ -40,6 +40,9 @@ class Settings:
     derivations_dir: Path
     literature_overview_path: Path
     report_title_path: Path
+    abstract_path: Path
+    keywords_path: Path
+    self_review_path: Path
     prompts_dir: Path
     skeleton_path: Path
 
@@ -79,6 +82,11 @@ class Settings:
     max_tokens_outline: int
     max_tokens_summary: int
     max_tokens_title: int
+    max_tokens_abstract: int
+    max_tokens_keywords: int
+    max_tokens_self_review: int
+    max_tokens_reference_screen: int
+    max_tokens_claim_plan: int
     max_tokens_literature_overview: int
     max_tokens_skeleton_section: int
     max_tokens_skeleton_summary: int
@@ -128,6 +136,9 @@ def load_settings() -> Settings:
         derivations_dir=root / paths["derivations_dir"],
         literature_overview_path=root / paths["literature_overview_path"],
         report_title_path=root / paths["report_title_path"],
+        abstract_path=root / paths["abstract_path"],
+        keywords_path=root / paths["keywords_path"],
+        self_review_path=root / paths["self_review_path"],
         prompts_dir=root / "prompts",
         skeleton_path=root / paths["skeleton_path"],
         max_chars=int(chunking["max_chars"]),
@@ -154,6 +165,11 @@ def load_settings() -> Settings:
         model=model,
         temperature=float(llm["temperature"]),
         max_tokens_title=int(llm.get("max_tokens_title", 160)),
+        max_tokens_abstract=int(llm.get("max_tokens_abstract", 600)),
+        max_tokens_keywords=int(llm.get("max_tokens_keywords", 120)),
+        max_tokens_self_review=int(llm.get("max_tokens_self_review", 1800)),
+        max_tokens_reference_screen=int(llm.get("max_tokens_reference_screen", 900)),
+        max_tokens_claim_plan=int(llm.get("max_tokens_claim_plan", 1600)),
         max_tokens_literature_overview=int(llm.get("max_tokens_literature_overview", 1800)),
         max_tokens_section=int(llm["max_tokens_section"]),
         max_tokens_outline=int(llm["max_tokens_outline"]),

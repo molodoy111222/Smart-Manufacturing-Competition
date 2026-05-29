@@ -67,6 +67,48 @@ def _latex_escape_text(text: str) -> str:
     ]
     for a, b in replacements:
         escaped = escaped.replace(a, b)
+    accent_replacements = [
+        ("\u00e1", r"{\'a}"),
+        ("\u00e0", r"{\`a}"),
+        ("\u00e2", r"{\^a}"),
+        ("\u00e3", r"{\~a}"),
+        ("\u00e9", r"{\'e}"),
+        ("\u00e8", r"{\`e}"),
+        ("\u00ea", r"{\^e}"),
+        ("\u00ed", r"{\'\i}"),
+        ("\u00ec", r"{\`\i}"),
+        ("\u00ee", r"{\^\i}"),
+        ("\u00f3", r"{\'o}"),
+        ("\u00f2", r"{\`o}"),
+        ("\u00f4", r"{\^o}"),
+        ("\u00f5", r"{\~o}"),
+        ("\u00fa", r"{\'u}"),
+        ("\u00f9", r"{\`u}"),
+        ("\u00fb", r"{\^u}"),
+        ("\u00e7", r"{\c{c}}"),
+        ("\u00f1", r"{\~n}"),
+        ("\u00c1", r"{\'A}"),
+        ("\u00c0", r"{\`A}"),
+        ("\u00c2", r"{\^A}"),
+        ("\u00c3", r"{\~A}"),
+        ("\u00c9", r"{\'E}"),
+        ("\u00c8", r"{\`E}"),
+        ("\u00ca", r"{\^E}"),
+        ("\u00cd", r"{\'I}"),
+        ("\u00cc", r"{\`I}"),
+        ("\u00ce", r"{\^I}"),
+        ("\u00d3", r"{\'O}"),
+        ("\u00d2", r"{\`O}"),
+        ("\u00d4", r"{\^O}"),
+        ("\u00d5", r"{\~O}"),
+        ("\u00da", r"{\'U}"),
+        ("\u00d9", r"{\`U}"),
+        ("\u00db", r"{\^U}"),
+        ("\u00c7", r"{\c{C}}"),
+        ("\u00d1", r"{\~N}"),
+    ]
+    for a, b in accent_replacements:
+        escaped = escaped.replace(a, b)
     return escaped
 
 
@@ -159,15 +201,13 @@ def _build_ieee_reference_entry(meta: Dict, ref_id: int) -> str:
     if pages:
         item_parts.append("pp. " + _latex_escape_text(pages) + ",")
     if year:
-        item_parts.append(_latex_escape_text(year) + ".")
+        item_parts.append(_latex_escape_text(year) + ",")
     elif publisher:
         item_parts.append(_latex_escape_text(publisher) + ".")
     if doi:
         item_parts.append("doi: " + _latex_escape_text(doi) + ".")
     elif arnumber:
         item_parts.append("Art. no. " + _latex_escape_text(arnumber) + ".")
-    if document_url:
-        item_parts.append(r"\texttt{" + _latex_escape_text(document_url) + "}")
 
     return " ".join(item_parts)
 
@@ -636,6 +676,321 @@ def _fallback_report_title(raw_text: str, literature_overview_md: str, derivatio
     return "基于多源支撑材料的建模与分析"
 
 
+def _sanitize_abstract_text(text: str) -> str:
+    abstract = _strip_fences(text).replace("\r", "\n")
+    abstract = re.sub(r"^\s*摘要[:：]?\s*", "", abstract)
+    abstract = re.sub(r"\n{2,}", "\n", abstract)
+    abstract = " ".join(line.strip() for line in abstract.splitlines() if line.strip())
+    abstract = re.sub(r"\s+", " ", abstract).strip()
+    return abstract
+
+
+def _fallback_abstract(report_title: str, literature_overview_md: str, body_text: str) -> str:
+    snippets: List[str] = []
+    if report_title.strip():
+        snippets.append(f"本文围绕“{report_title.strip()}”展开研究。")
+    if literature_overview_md.strip():
+        snippets.append(_sanitize_abstract_text(literature_overview_md)[:180])
+    if body_text.strip():
+        plain_body = re.sub(r"\\[a-zA-Z]+\{.*?\}", "", body_text)
+        plain_body = re.sub(r"\\[a-zA-Z]+", "", plain_body)
+        plain_body = re.sub(r"\s+", " ", plain_body).strip()
+        if plain_body:
+            snippets.append(plain_body[:220])
+    return _sanitize_abstract_text(" ".join(snippets))[:420]
+
+
+def _sanitize_keywords(text: str) -> List[str]:
+    raw = _strip_fences(text).strip()
+    raw = re.sub(r"^\s*关键词[:：]?\s*", "", raw)
+    parts = re.split(r"[；;,，\n]+", raw)
+    keywords: List[str] = []
+    seen = set()
+    for part in parts:
+        item = re.sub(r"^\d+\s*[\.、]\s*", "", part).strip()
+        item = item.strip("`'\"[]()（）")
+        if not item:
+            continue
+        if item not in seen:
+            seen.add(item)
+            keywords.append(item)
+    return keywords[:5]
+
+
+def _fallback_keywords(report_title: str, abstract_text: str) -> List[str]:
+    source = f"{report_title}\n{abstract_text}"
+    candidates = re.findall(r"[A-Za-z][A-Za-z0-9\\-_+/.]{1,}|[\u4e00-\u9fff]{2,8}", source)
+    stop = {"本文", "研究", "分析", "方法", "系统", "模型", "结果", "摘要", "关键词"}
+    keywords: List[str] = []
+    seen = set()
+    for item in candidates:
+        cleaned = item.strip()
+        if cleaned in stop or len(cleaned) < 2:
+            continue
+        if cleaned not in seen:
+            seen.add(cleaned)
+            keywords.append(cleaned)
+        if len(keywords) >= 5:
+            break
+    return keywords[:5]
+
+
+def _extract_json_object(text: str) -> Dict:
+    cleaned = _strip_fences(text).strip()
+    try:
+        data = json.loads(cleaned)
+        if isinstance(data, dict):
+            return data
+    except Exception:
+        pass
+
+    match = re.search(r"\{.*\}", cleaned, flags=re.S)
+    if match:
+        try:
+            data = json.loads(match.group(0))
+            if isinstance(data, dict):
+                return data
+        except Exception:
+            pass
+    return {}
+
+
+def _section_control_paths(outputs_dir: Path, index: int, title: str) -> Dict[str, Path]:
+    stem = f"{index:02d}_{_safe_filename(title)}"
+    root = outputs_dir / "section_controls"
+    return {
+        "claim_ledger": root / "claim_ledgers" / f"{stem}.md",
+        "citation_screen": root / "citation_screens" / f"{stem}.md",
+    }
+
+
+def _render_reference_candidates_for_screening(chunks: List[Dict], max_chars: int = 7000) -> str:
+    if not chunks:
+        return ""
+
+    parts: List[str] = []
+    total = 0
+    for idx, chunk in enumerate(chunks, 1):
+        snippet = re.sub(r"\s+", " ", str(chunk.get("text") or "")).strip()
+        if len(snippet) > 500:
+            snippet = snippet[:500]
+        block = (
+            f"[CAND_{idx}]"
+            f" title={str(chunk.get('ref_title') or chunk.get('title') or '').strip()};"
+            f" authors={str(chunk.get('ref_authors') or '').strip()};"
+            f" year={str(chunk.get('ref_year') or '').strip()};"
+            f" venue={str(chunk.get('ref_publication_title') or chunk.get('ref_journal') or chunk.get('ref_booktitle') or '').strip()};"
+            f" score={float(chunk.get('score', 0.0)):.4f}\n"
+            f"{snippet}\n"
+        )
+        if total + len(block) > max_chars:
+            break
+        parts.append(block)
+        total += len(block)
+    return "\n---\n".join(parts).strip()
+
+
+def _fallback_reference_screen(chunks: List[Dict]) -> Dict:
+    keep_count = min(max(2, min(len(chunks), 4)), len(chunks))
+    keep_ids = list(range(1, keep_count + 1))
+    drop_ids = list(range(keep_count + 1, len(chunks) + 1))
+    return {
+        "keep_ids": keep_ids,
+        "suspect_ids": [],
+        "drop_ids": drop_ids,
+        "rationale": [
+            "Fallback screening kept the top-ranked candidates.",
+            "No structured screening result was parsed, so lower-ranked references were excluded.",
+        ],
+        "keep_notes": [
+            {"id": idx, "reason": "Retained by retrieval rank fallback."}
+            for idx in keep_ids
+        ],
+    }
+
+
+def _screen_reference_hits(
+    s: Settings,
+    client: SiliconFlowClient,
+    *,
+    section_title: str,
+    skeleton_brief: str,
+    previous_summary: str,
+    reference_hits: List[Dict],
+) -> Tuple[List[Dict], Dict]:
+    if not reference_hits:
+        return [], {
+            "keep_ids": [],
+            "suspect_ids": [],
+            "drop_ids": [],
+            "rationale": ["No candidate references were retrieved for this section."],
+            "keep_notes": [],
+        }
+
+    prompt = (s.prompts_dir / "citation_screen_prompt.txt").read_text(encoding="utf-8")
+    candidate_text = _render_reference_candidates_for_screening(reference_hits)
+    user_content = (
+        f"Section Title:\n{section_title}\n\n"
+        f"Skeleton Brief:\n{skeleton_brief[:3000]}\n\n"
+        f"Previous Summary:\n{previous_summary[:1200]}\n\n"
+        "Candidate References:\n"
+        f"{candidate_text}\n"
+    )
+    raw = _call_llm(
+        client=client,
+        system_prompt=prompt,
+        user_content=user_content,
+        max_tokens=s.max_tokens_reference_screen,
+        temperature=0.1,
+    )
+    review = _extract_json_object(raw) or _fallback_reference_screen(reference_hits)
+
+    keep_ids_raw = review.get("keep_ids", [])
+    keep_ids: List[int] = []
+    for item in keep_ids_raw if isinstance(keep_ids_raw, list) else []:
+        try:
+            idx = int(item)
+        except Exception:
+            continue
+        if 1 <= idx <= len(reference_hits) and idx not in keep_ids:
+            keep_ids.append(idx)
+
+    if len(keep_ids) < min(2, len(reference_hits)):
+        fallback = _fallback_reference_screen(reference_hits)
+        review = fallback
+        keep_ids = fallback["keep_ids"]
+
+    kept_hits = [reference_hits[idx - 1] for idx in keep_ids]
+    return kept_hits, review
+
+
+def _build_citation_screen_markdown(
+    review: Dict,
+    kept_hits: List[Dict],
+    original_hits: List[Dict],
+) -> Tuple[str, Dict[int, str], Dict[str, Dict], str]:
+    lines = [
+        "# Citation Screening",
+        "",
+        f"- Candidates: {len(original_hits)}",
+        f"- Kept: {len(kept_hits)}",
+        f"- Keep IDs: {', '.join([str(x) for x in review.get('keep_ids', [])])}",
+        f"- Suspect IDs: {', '.join([str(x) for x in review.get('suspect_ids', [])])}",
+        f"- Drop IDs: {', '.join([str(x) for x in review.get('drop_ids', [])])}",
+        "",
+        "## Rationale",
+    ]
+    for item in review.get("rationale", []):
+        if str(item).strip():
+            lines.append(f"- {item}")
+
+    lines.extend(["", "## Kept References"])
+    for idx, hit in enumerate(kept_hits, 1):
+        title = str(hit.get("ref_title") or hit.get("title") or "").strip()
+        year = str(hit.get("ref_year") or "").strip()
+        venue = str(hit.get("ref_publication_title") or hit.get("ref_journal") or hit.get("ref_booktitle") or "").strip()
+        lines.append(f"- {idx}. {title} ({year}) {venue}".strip())
+
+    return "\n".join(lines).strip() + "\n"
+
+
+def _fallback_claim_ledger(
+    section_title: str,
+    skeleton_brief: str,
+    reference_context: str,
+) -> str:
+    refs = ", ".join(sorted(set(re.findall(r"\[REF_\d+\]", reference_context)))) or "none"
+    brief = re.sub(r"\s+", " ", skeleton_brief).strip()
+    if len(brief) > 220:
+        brief = brief[:220] + "..."
+    return (
+        "## Section Claim Ledger\n\n"
+        "### Claim 1\n"
+        f"- Claim: This section should focus on {section_title} and stay within the provided skeleton.\n"
+        f"- Evidence Basis: {brief or 'Use the supplied skeleton and evidence snippets only.'}\n"
+        f"- Allowed References: {refs}\n"
+        "- Tone Constraint: Use cautious academic wording and avoid unsupported strong conclusions.\n"
+        "- Forbidden Expansion: Do not introduce unsupported experiments, metrics, or conclusions beyond the supplied evidence.\n"
+    )
+
+
+def _generate_claim_ledger(
+    s: Settings,
+    client: SiliconFlowClient,
+    *,
+    section_title: str,
+    skeleton_brief: str,
+    previous_summary: str,
+    definitions: Dict,
+    literature_overview_context: str,
+    evidence_context: str,
+    experiment_context: str,
+    derivation_context: str,
+    reference_context: str,
+) -> str:
+    prompt = (s.prompts_dir / "claim_plan_prompt.txt").read_text(encoding="utf-8")
+    user_content = (
+        f"Section Title:\n{section_title}\n\n"
+        f"Skeleton Brief:\n{skeleton_brief[:5000]}\n\n"
+        f"Previous Summary:\n{previous_summary[:1500]}\n\n"
+        "Defined Terms and Rules:\n"
+        f"{json.dumps(definitions, ensure_ascii=False, indent=2)[:2500]}\n\n"
+        f"Literature Overview Context:\n{literature_overview_context[:4000]}\n\n"
+        f"Evidence Context:\n{evidence_context[:4500]}\n\n"
+        f"Experiment Context:\n{experiment_context[:3500]}\n\n"
+        f"Derivation Context:\n{derivation_context[:3500]}\n\n"
+        f"Allowed Reference Context:\n{reference_context[:3000]}\n"
+    )
+    raw = _call_llm(
+        client=client,
+        system_prompt=prompt,
+        user_content=user_content,
+        max_tokens=s.max_tokens_claim_plan,
+        temperature=0.2,
+    )
+    ledger = _strip_fences(raw).strip()
+    if not ledger or "Claim" not in ledger:
+        ledger = _fallback_claim_ledger(
+            section_title=section_title,
+            skeleton_brief=skeleton_brief,
+            reference_context=reference_context,
+        )
+    return ledger.strip() + "\n"
+
+
+def _build_cited_reference_digest(
+    body_text: str,
+    key_to_global_id: Dict[str, int],
+    key_to_meta: Dict[str, Dict],
+    max_items: int = 12,
+) -> str:
+    ref_ids = sorted(
+        {
+            int(m.group(1))
+            for m in re.finditer(r"\\cite\{ref(\d+)\}", body_text or "")
+        }
+    )
+    if not ref_ids:
+        return ""
+
+    id_to_key = {v: k for k, v in key_to_global_id.items()}
+    parts: List[str] = []
+    for ref_id in ref_ids[:max_items]:
+        key = id_to_key.get(ref_id)
+        meta = key_to_meta.get(key or "", {})
+        title = str(meta.get("title") or "").strip()
+        venue = _first_nonempty(
+            str(meta.get("publication_title") or ""),
+            str(meta.get("journal") or ""),
+            str(meta.get("booktitle") or ""),
+        )
+        year = str(meta.get("year") or "").strip()
+        parts.append(
+            f"[ref{ref_id}] title={title}; venue={venue}; year={year}"
+        )
+    return "\n".join(parts).strip()
+
+
 def _collect_material_text(
     folder: Path,
     *,
@@ -941,6 +1296,197 @@ def _generate_report_title(
     s.report_title_path.parent.mkdir(parents=True, exist_ok=True)
     s.report_title_path.write_text(title + "\n", encoding="utf-8")
     return title
+
+
+def _generate_abstract(
+    s: Settings,
+    client: SiliconFlowClient,
+    *,
+    report_title: str,
+    raw_text: str,
+    exp_text: str,
+    derivation_md: str,
+    literature_overview_md: str,
+    body_text: str,
+) -> str:
+    prompt = (s.prompts_dir / "abstract_prompt.txt").read_text(encoding="utf-8")
+    user_content = (
+        f"论文标题：\n{report_title}\n\n"
+        "data/raw 写作支撑材料：\n"
+        f"{raw_text[:12000]}\n\n"
+        "实验/建模支撑材料：\n"
+        f"{exp_text[:8000]}\n\n"
+        "文献综合概览：\n"
+        f"{literature_overview_md[:8000]}\n\n"
+        "建模与推导材料：\n"
+        f"{derivation_md[:8000]}\n\n"
+        "已生成正文：\n"
+        f"{body_text[:16000]}\n"
+    )
+    raw_abstract = _call_llm(
+        client=client,
+        system_prompt=prompt,
+        user_content=user_content,
+        max_tokens=s.max_tokens_abstract,
+        temperature=0.2,
+    )
+    abstract = _sanitize_abstract_text(raw_abstract)
+    if not abstract:
+        abstract = _fallback_abstract(
+            report_title=report_title,
+            literature_overview_md=literature_overview_md,
+            body_text=body_text,
+        )
+
+    s.abstract_path.parent.mkdir(parents=True, exist_ok=True)
+    s.abstract_path.write_text(abstract + "\n", encoding="utf-8")
+    return abstract
+
+
+def _generate_keywords(
+    s: Settings,
+    client: SiliconFlowClient,
+    *,
+    report_title: str,
+    abstract_text: str,
+    body_text: str,
+) -> List[str]:
+    prompt = (s.prompts_dir / "keywords_prompt.txt").read_text(encoding="utf-8")
+    user_content = (
+        f"论文标题：\n{report_title}\n\n"
+        f"摘要：\n{abstract_text}\n\n"
+        f"正文：\n{body_text[:12000]}\n"
+    )
+    raw_keywords = _call_llm(
+        client=client,
+        system_prompt=prompt,
+        user_content=user_content,
+        max_tokens=s.max_tokens_keywords,
+        temperature=0.2,
+    )
+    keywords = _sanitize_keywords(raw_keywords)
+    if not keywords:
+        keywords = _fallback_keywords(report_title=report_title, abstract_text=abstract_text)
+
+    s.keywords_path.parent.mkdir(parents=True, exist_ok=True)
+    s.keywords_path.write_text("；".join(keywords) + "\n", encoding="utf-8")
+    return keywords
+
+
+def _run_self_review_and_revision(
+    s: Settings,
+    client: SiliconFlowClient,
+    *,
+    report_title: str,
+    abstract_text: str,
+    keywords: List[str],
+    body_text: str,
+    key_to_global_id: Dict[str, int],
+    key_to_meta: Dict[str, Dict],
+) -> Tuple[str, List[str], Dict]:
+    prompt = (s.prompts_dir / "self_review_prompt.txt").read_text(encoding="utf-8")
+    reference_digest = _build_cited_reference_digest(
+        body_text=body_text,
+        key_to_global_id=key_to_global_id,
+        key_to_meta=key_to_meta,
+    )
+    user_content = (
+        f"论文标题：\n{report_title}\n\n"
+        f"摘要：\n{abstract_text}\n\n"
+        f"关键词：\n{'；'.join(keywords)}\n\n"
+        f"正文：\n{body_text[:18000]}\n\n"
+        "正文已用参考文献摘要：\n"
+        f"{reference_digest}\n"
+    )
+    raw_review = _call_llm(
+        client=client,
+        system_prompt=prompt,
+        user_content=user_content,
+        max_tokens=s.max_tokens_self_review,
+        temperature=0.1,
+    )
+    review = _extract_json_object(raw_review)
+    if not review:
+        review = {
+            "abstract_review": {
+                "score": 0,
+                "decision": "keep",
+                "strengths": [],
+                "issues": ["self review parse failed"],
+                "revised_text": "",
+            },
+            "keywords_review": {
+                "score": 0,
+                "decision": "keep",
+                "strengths": [],
+                "issues": ["self review parse failed"],
+                "revised_keywords": [],
+            },
+            "citation_review": {
+                "score": 0,
+                "overall_assessment": "self review parse failed",
+                "strengths": [],
+                "issues": [],
+                "suspect_references": [],
+            },
+            "overall_summary": {
+                "risk_level": "medium",
+                "top_findings": ["self review parse failed"],
+            },
+        }
+
+    abstract_review = review.get("abstract_review", {})
+    if str(abstract_review.get("decision", "")).strip().lower() == "revise":
+        revised_text = _sanitize_abstract_text(str(abstract_review.get("revised_text") or ""))
+        if revised_text:
+            abstract_text = revised_text
+            s.abstract_path.parent.mkdir(parents=True, exist_ok=True)
+            s.abstract_path.write_text(abstract_text + "\n", encoding="utf-8")
+
+    keywords_review = review.get("keywords_review", {})
+    if str(keywords_review.get("decision", "")).strip().lower() == "revise":
+        revised_keywords_raw = keywords_review.get("revised_keywords", [])
+        revised_keywords: List[str] = []
+        if isinstance(revised_keywords_raw, list):
+            for item in revised_keywords_raw:
+                if isinstance(item, str) and item.strip():
+                    revised_keywords.append(item.strip())
+        if revised_keywords:
+            keywords = revised_keywords[:5]
+            s.keywords_path.parent.mkdir(parents=True, exist_ok=True)
+            s.keywords_path.write_text("；".join(keywords) + "\n", encoding="utf-8")
+
+    review_md_lines = [
+        "# 自动审稿与自检报告",
+        "",
+        f"- 题目：{report_title}",
+        f"- 摘要评分：{abstract_review.get('score', '')}",
+        f"- 关键词评分：{keywords_review.get('score', '')}",
+        f"- 引用贴题评分：{review.get('citation_review', {}).get('score', '')}",
+        f"- 总体风险：{review.get('overall_summary', {}).get('risk_level', '')}",
+        "",
+        "## 摘要审查",
+        f"- 决策：{abstract_review.get('decision', '')}",
+        f"- 优点：{'; '.join([str(x) for x in abstract_review.get('strengths', []) if str(x).strip()])}",
+        f"- 问题：{'; '.join([str(x) for x in abstract_review.get('issues', []) if str(x).strip()])}",
+        "",
+        "## 关键词审查",
+        f"- 决策：{keywords_review.get('decision', '')}",
+        f"- 优点：{'; '.join([str(x) for x in keywords_review.get('strengths', []) if str(x).strip()])}",
+        f"- 问题：{'; '.join([str(x) for x in keywords_review.get('issues', []) if str(x).strip()])}",
+        "",
+        "## 引用贴题审查",
+        f"- 总评：{review.get('citation_review', {}).get('overall_assessment', '')}",
+        f"- 优点：{'; '.join([str(x) for x in review.get('citation_review', {}).get('strengths', []) if str(x).strip()])}",
+        f"- 问题：{'; '.join([str(x) for x in review.get('citation_review', {}).get('issues', []) if str(x).strip()])}",
+        f"- 可疑引用：{'; '.join([str(x) for x in review.get('citation_review', {}).get('suspect_references', []) if str(x).strip()])}",
+        "",
+        "## 总结",
+        f"- 主要发现：{'; '.join([str(x) for x in review.get('overall_summary', {}).get('top_findings', []) if str(x).strip()])}",
+    ]
+    s.self_review_path.parent.mkdir(parents=True, exist_ok=True)
+    s.self_review_path.write_text("\n".join(review_md_lines).strip() + "\n", encoding="utf-8")
+    return abstract_text, keywords, review
 
 
 # =========================
@@ -1662,6 +2208,7 @@ def repeat_check_section(
 def generate_one_section(
     s: Settings,
     client: SiliconFlowClient,
+    section_index: int,
     section_title: str,
     skeleton_brief: str,
     previous_summary: str,
@@ -1714,9 +2261,7 @@ def generate_one_section(
     )
     style_context = format_context(style_hits, max_chars=s.style_context_max_chars) if style_hits else ""
 
-    ref_local_to_key: Dict[int, str]
-    ref_key_to_meta: Dict[str, Dict]
-    reference_hits = retrieve(
+    raw_reference_hits = retrieve(
         query=reference_query,
         index_dir=s.refs_index_dir,
         emb_model_name=s.emb_model_name,
@@ -1727,10 +2272,20 @@ def generate_one_section(
         emb_use_fp16=s.emb_use_fp16,
         faiss_use_gpu=s.faiss_use_gpu,
     )
+    filtered_reference_hits, citation_screen = _screen_reference_hits(
+        s=s,
+        client=client,
+        section_title=section_title,
+        skeleton_brief=skeleton_brief,
+        previous_summary=previous_summary,
+        reference_hits=raw_reference_hits,
+    )
+    ref_local_to_key: Dict[int, str]
+    ref_key_to_meta: Dict[str, Dict]
     reference_context, ref_local_to_key, ref_key_to_meta = _format_reference_context(
-        reference_hits,
+        filtered_reference_hits,
         max_chars=s.literature_overview_max_chars,
-    ) if reference_hits else ("", {}, {})
+    ) if filtered_reference_hits else ("", {}, {})
 
     experiment_context = ""
     if s.experiment_index_dir.exists():
@@ -1766,6 +2321,31 @@ def generate_one_section(
         if literature_overview_md.strip()
         else ""
     )
+    claim_ledger = _generate_claim_ledger(
+        s=s,
+        client=client,
+        section_title=section_title,
+        skeleton_brief=skeleton_brief,
+        previous_summary=previous_summary,
+        definitions=definitions,
+        literature_overview_context=literature_overview_context,
+        evidence_context=evidence_context,
+        experiment_context=experiment_context,
+        derivation_context=derivation_context,
+        reference_context=reference_context,
+    )
+    control_paths = _section_control_paths(s.outputs_dir, section_index, section_title)
+    control_paths["citation_screen"].parent.mkdir(parents=True, exist_ok=True)
+    control_paths["claim_ledger"].parent.mkdir(parents=True, exist_ok=True)
+    control_paths["citation_screen"].write_text(
+        _build_citation_screen_markdown(
+            review=citation_screen,
+            kept_hits=filtered_reference_hits,
+            original_hits=raw_reference_hits,
+        ),
+        encoding="utf-8",
+    )
+    control_paths["claim_ledger"].write_text(claim_ledger, encoding="utf-8")
 
     prompt = (s.prompts_dir / "section_prompt.txt").read_text(encoding="utf-8")
     prompt = prompt.replace("{section_title}", section_title)
@@ -1773,6 +2353,8 @@ def generate_one_section(
     user_content = (
         "当前章节骨架（这是本节必须遵循的写作蓝图，不是证据本身）：\n"
         f"{skeleton_brief}\n\n"
+        "本节论点-证据清单（必须严格遵守，只能围绕清单中的论点写作）：\n"
+        f"{claim_ledger}\n\n"
         "前文摘要（仅用于术语和逻辑一致，不是新的证据）：\n"
         f"{previous_summary}\n\n"
         "已定义内容表（这些内容后文不得再次完整定义）：\n"
@@ -1790,6 +2372,8 @@ def generate_one_section(
         f"{style_context}\n\n"
         "可用参考文献片段（如需引用，只能使用 [REF_n] 标记）：\n"
         f"{reference_context}\n\n"
+        "引用预筛结论（优先使用被保留的贴题文献，不得引用已剔除候选项）：\n"
+        f"{'; '.join([str(x) for x in citation_screen.get('rationale', []) if str(x).strip()])}\n\n"
         "引用规则（必须严格遵守）：\n"
         "- 如需引用，只能使用上面提供的局部占位符 [REF_n]。\n"
         "- 严禁手写 [1]、[2]、[3] 这类数字引用。\n"
@@ -1813,7 +2397,7 @@ def generate_one_section(
         reference_context=reference_context,
         local_to_key=ref_local_to_key,
     )
-    return text, ref_local_to_key, ref_key_to_meta
+    return text, ref_local_to_key, ref_key_to_meta, reference_context
 
 
 def build_body_tex(section_texts: List[str], reference_section: str = "") -> str:
@@ -1928,8 +2512,13 @@ def generate_full_report(s: Settings) -> Path:
         title = spec["title"]
         sec_path = sec_dir / f"{idx:02d}_{_safe_filename(title)}.tex"
         sum_path = sum_dir / f"{idx:02d}_{_safe_filename(title)}.txt"
+        control_paths = _section_control_paths(s.outputs_dir, idx, title)
 
-        if sec_path.exists():
+        if (
+            sec_path.exists()
+            and control_paths["claim_ledger"].exists()
+            and control_paths["citation_screen"].exists()
+        ):
             sec_text = sec_path.read_text(encoding="utf-8")
             sections.append(sec_text)
 
@@ -1955,9 +2544,10 @@ def generate_full_report(s: Settings) -> Path:
         print(f"==> Generating section {idx+1}/{len(skeleton_specs)}: {title}")
 
         try:
-            sec_text, ref_local_to_key, ref_key_to_meta = generate_one_section(
+            sec_text, ref_local_to_key, ref_key_to_meta, screened_reference_context = generate_one_section(
                 s=s,
                 client=client,
+                section_index=idx + 1,
                 section_title=title,
                 skeleton_brief=brief,
                 previous_summary=previous_summary,
@@ -1978,24 +2568,7 @@ def generate_full_report(s: Settings) -> Path:
                 client,
                 section_title=title,
                 section_text=sec_text,
-                reference_context=_format_reference_context(
-                    retrieve(
-                        query=_build_reference_query(
-                            section_title=title,
-                            skeleton_brief=brief,
-                            previous_summary=previous_summary,
-                        ),
-                        index_dir=s.refs_index_dir,
-                        emb_model_name=s.emb_model_name,
-                        top_k=s.top_k,
-                        emb_device=s.emb_device,
-                        emb_batch_size=s.emb_batch_size,
-                        emb_normalize_embeddings=s.emb_normalize_embeddings,
-                        emb_use_fp16=s.emb_use_fp16,
-                        faiss_use_gpu=s.faiss_use_gpu,
-                    ),
-                    max_chars=s.literature_overview_max_chars,
-                )[0] if ref_local_to_key else "",
+                reference_context=screened_reference_context if ref_local_to_key else "",
                 local_to_key=ref_local_to_key,
             )
             sec_text = _normalize_reference_citations(
@@ -2034,8 +2607,44 @@ def generate_full_report(s: Settings) -> Path:
         (out_dir / "references.tex").write_text(reference_section + "\n", encoding="utf-8")
 
     body_text = build_body_tex(sections, reference_section=reference_section)
+    abstract_text = _generate_abstract(
+        s,
+        client,
+        report_title=report_title,
+        raw_text=raw_text,
+        exp_text=exp_text,
+        derivation_md=derivation_md,
+        literature_overview_md=literature_overview_md,
+        body_text=body_text,
+    )
+    keywords = _generate_keywords(
+        s,
+        client,
+        report_title=report_title,
+        abstract_text=abstract_text,
+        body_text=body_text,
+    )
+    abstract_text, keywords, review = _run_self_review_and_revision(
+        s,
+        client,
+        report_title=report_title,
+        abstract_text=abstract_text,
+        keywords=keywords,
+        body_text=body_text,
+        key_to_global_id=reference_key_to_id,
+        key_to_meta=reference_key_to_meta,
+    )
     body_path = out_dir / "body.tex"
     body_path.write_text(body_text, encoding="utf-8")
     print(f"✅ LaTeX 正文已保存：{body_path.resolve()}")
 
+    print(f"摘要已保存：{s.abstract_path.resolve()}")
+    print(f"关键词已保存：{s.keywords_path.resolve()} -> {'；'.join(keywords)}")
+    print(f"摘要已保存：{s.abstract_path.resolve()}")
+    print(f"关键词已保存：{s.keywords_path.resolve()} -> {'；'.join(keywords)}")
+    print(
+        "自动审稿已保存："
+        f"{s.self_review_path.resolve()} -> "
+        f"risk={review.get('overall_summary', {}).get('risk_level', '')}"
+    )
     return body_path

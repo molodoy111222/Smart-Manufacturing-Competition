@@ -19,21 +19,22 @@ PaperSimAgent 用于读取论文文件，抽取其中的实验描述，调用大
 如果要直接运行任意绝对路径下的论文文件：
 
 ```powershell
-.\run.ps1 -Paper "C:\Users\45244\OneDrive\桌面\final_essay_full.pdf"
+.\run.ps1 -Paper ..\some-paper.pdf
 ```
 
 启动脚本会按以下顺序选择 Python 解释器：
 
 1. 命令行传入的 `-PythonExe`
 2. 环境变量 `PAPER_SIM_AGENT_PYTHON`
-3. `C:\Users\45244\miniconda3\envs\env\python.exe`
-4. `C:\Users\45244\miniconda3\python.exe`
-5. `PATH` 中可用且不属于 `WindowsApps` 的 `python`
+3. `.\.venv\Scripts\python.exe`
+4. `.\venv\Scripts\python.exe`
+5. 当前激活的 Conda 环境里的 `python.exe`
+6. `PATH` 中可用且不属于 `WindowsApps` 的 `python`
 
 如果你想强制指定解释器：
 
 ```powershell
-.\run.ps1 -PythonExe C:\Users\45244\miniconda3\envs\env\python.exe
+.\run.ps1 -PythonExe .\.venv\Scripts\python.exe
 ```
 
 ## 手动运行方式
@@ -41,19 +42,19 @@ PaperSimAgent 用于读取论文文件，抽取其中的实验描述，调用大
 如果你想不用 `run.ps1`，也可以在项目根目录下直接运行模块入口：
 
 ```powershell
-C:\Users\45244\miniconda3\envs\env\python.exe -m src.main
+python -m src.main
 ```
 
 指定某个论文文件：
 
 ```powershell
-C:\Users\45244\miniconda3\envs\env\python.exe -m src.main --paper .\data\input_papers\your_paper.pdf
+python -m src.main --paper .\data\input_papers\your_paper.pdf
 ```
 
 也可以直接传绝对路径：
 
 ```powershell
-C:\Users\45244\miniconda3\envs\env\python.exe -m src.main --paper "C:\Users\45244\OneDrive\桌面\final_essay_full.pdf"
+python -m src.main --paper ..\some-paper.pdf
 ```
 
 不要使用下面这种方式：
@@ -69,7 +70,7 @@ python .\src\main.py
 先安装依赖：
 
 ```powershell
-C:\Users\45244\miniconda3\envs\env\python.exe -m pip install -r .\requirements.txt
+python -m pip install -r .\requirements.txt
 ```
 
 ## 输入与输出
@@ -91,7 +92,7 @@ C:\Users\45244\miniconda3\envs\env\python.exe -m pip install -r .\requirements.t
 安装依赖：
 
 ```powershell
-C:\Users\45244\miniconda3\envs\env\python.exe -m pip install -r .\requirements.txt
+python -m pip install -r .\requirements.txt
 ```
 
 运行默认样例论文：
@@ -109,7 +110,7 @@ C:\Users\45244\miniconda3\envs\env\python.exe -m pip install -r .\requirements.t
 运行外部 PDF：
 
 ```powershell
-.\run.ps1 -Paper "C:\Users\45244\OneDrive\桌面\final_essay_full.pdf"
+.\run.ps1 -Paper ..\some-paper.pdf
 ```
 
 ## 生成项目示例
@@ -132,14 +133,14 @@ PaperSimAgent 运行完成后，会在 `data/generated_projects/` 下生成一�
 
 ```powershell
 cd .\data\generated_projects\multi_usv_formation_sim
-C:\Users\45244\miniconda3\envs\env\python.exe .\main.py
+python .\main.py
 ```
 
 运行 full 配置：
 
 ```powershell
 cd .\data\generated_projects\multi_usv_formation_sim
-C:\Users\45244\miniconda3\envs\env\python.exe .\main.py --config .\config_full.yaml
+python .\main.py --config .\config_full.yaml
 ```
 
 生成项目中常见的输出文件包括：
@@ -181,7 +182,7 @@ python .\src\main.py
 请先执行：
 
 ```powershell
-C:\Users\45244\miniconda3\envs\env\python.exe -m pip install -r .\requirements.txt
+python -m pip install -r .\requirements.txt
 ```
 
 如果仍然缺包，再补充到 `requirements.txt` 后重新安装。
