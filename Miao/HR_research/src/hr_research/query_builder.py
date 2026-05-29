@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+from dataclasses import replace
 import json
 import re
 from typing import Any
@@ -10,11 +11,71 @@ from .models import AgentSettings, ResearchBrief, SearchBucket, SearchPlan
 
 
 TERM_LIMITS = {
-    "topic_terms": 6,
-    "task_terms": 5,
-    "method_terms": 5,
-    "exclusion_terms": 4,
+    "topic_terms": 4,
+    "task_terms": 4,
+    "method_terms": 4,
+    "exclusion_terms": 8,
 }
+
+BRIEF_KEYWORD_LIMITS = {
+    "positive": 8,
+    "negative": 8,
+}
+
+POSITIVE_KEYWORD_CANONICALS = {
+    "intelligent fault diagnosis": "fault diagnosis",
+    "cross-working-condition diagnosis": "cross-condition diagnosis",
+    "cross working condition diagnosis": "cross-condition diagnosis",
+    "target-domain adaptation": "domain adaptation",
+    "target domain adaptation": "domain adaptation",
+    "vibration signal analysis": "vibration analysis",
+    "time-frequency representation": "time-frequency analysis",
+    "industrial equipment monitoring": "condition monitoring",
+    "mechanical health monitoring": "condition monitoring",
+    "predictive maintenance": "condition monitoring",
+    "robust diagnosis": "fault diagnosis",
+    "generative model": "generative modeling",
+}
+
+NEGATIVE_KEYWORD_CANONICALS = {
+    "image art generation": "artistic style transfer",
+    "neural art": "artistic style transfer",
+    "computer vision art": "artistic style transfer",
+    "natural image synthesis": "natural image generation",
+    "text-to-image generation": "natural image generation",
+    "face style transfer": "face generation",
+    "portrait generation": "face generation",
+    "disease diagnosis": "medical diagnosis",
+    "pure signal denoising": "signal denoising",
+    "anomaly detection without fault labels": "unlabeled anomaly detection",
+    "visual object detection": "object detection",
+    "non-industrial applications": "",
+}
+
+
+TASK_KEYWORD_MARKERS = (
+    "cross",
+    "working condition",
+    "operating condition",
+    "condition variation",
+    "domain adaptation",
+    "domain generalization",
+    "transfer learning",
+    "few-shot",
+    "zero-shot",
+)
+
+METHOD_KEYWORD_MARKERS = (
+    "style transfer",
+    "generative",
+    "generation",
+    "augmentation",
+    "feature",
+    "semantic",
+    "time-frequency",
+    "adversarial",
+    "alignment",
+)
 
 
 def _ascii_ratio(text: str) -> float:
@@ -49,13 +110,80 @@ def _is_ieee_query_term(term: str) -> bool:
     return True
 
 
+def _compact_keyword_values(
+    values: list[str] | tuple[str, ...] | None,
+    *,
+    max_items: int,
+    canonical_map: dict[str, str],
+) -> list[str]:
+    compacted: list[str] = []
+    seen: set[str] = set()
+    for value in values or []:
+        cleaned = _normalize_term(value)
+        if not cleaned:
+            continue
+        canonical = canonical_map.get(cleaned.lower(), cleaned)
+        canonical = _normalize_term(canonical)
+        key = canonical.lower()
+        if canonical and key not in seen and _is_ieee_query_term(canonical):
+            seen.add(key)
+            compacted.append(canonical)
+    return compacted[:max_items]
+
+
+def compact_brief_keywords(brief: ResearchBrief) -> ResearchBrief:
+    """Collapse verbose generated keyword lists into search-sized buckets."""
+
+    positive = _compact_keyword_values(
+        brief.keywords_positive,
+        max_items=BRIEF_KEYWORD_LIMITS["positive"],
+        canonical_map=POSITIVE_KEYWORD_CANONICALS,
+    )
+    negative = _compact_keyword_values(
+        brief.keywords_negative,
+        max_items=BRIEF_KEYWORD_LIMITS["negative"],
+        canonical_map=NEGATIVE_KEYWORD_CANONICALS,
+    )
+    if positive == list(brief.keywords_positive) and negative == list(brief.keywords_negative):
+        return brief
+    return replace(brief, keywords_positive=positive, keywords_negative=negative)
+
+
+def _positive_keyword_buckets(keywords: list[str]) -> tuple[list[str], list[str], list[str]]:
+    topic_terms: list[str] = []
+    task_terms: list[str] = []
+    method_terms: list[str] = []
+
+    for term in keywords:
+        lowered = term.lower()
+        if any(marker in lowered for marker in METHOD_KEYWORD_MARKERS):
+            method_terms.append(term)
+        elif any(marker in lowered for marker in TASK_KEYWORD_MARKERS):
+            task_terms.append(term)
+        else:
+            topic_terms.append(term)
+
+    return (
+        dedupe_keep_order(topic_terms),
+        dedupe_keep_order(task_terms),
+        dedupe_keep_order(method_terms),
+    )
+
+
 def _sanitize_terms(values: list[str] | tuple[str, ...] | None, max_items: int, fallback: list[str] | None = None) -> list[str]:
     safe_terms: list[str] = []
     for value in values or []:
         cleaned = _normalize_term(value)
         if _is_ieee_query_term(cleaned):
             safe_terms.append(cleaned)
-    merged = dedupe_keep_order(safe_terms + list(fallback or []))
+    merged: list[str] = []
+    seen: set[str] = set()
+    for item in safe_terms + list(fallback or []):
+        key = item.lower()
+        if key in seen:
+            continue
+        seen.add(key)
+        merged.append(item)
     return merged[:max_items]
 
 
@@ -111,13 +239,10 @@ def _fallback_search_plan(
 ) -> SearchPlan:
     fallback_topic = [
         "mechanical fault diagnosis",
-        "fault sample generation",
         "bearing fault",
         "cross-condition diagnosis",
-        "operating condition variation",
     ]
     fallback_task = [
-        "fault augmentation",
         "cross-condition diagnosis",
         "domain generalization",
         "operating condition variation",
@@ -125,7 +250,7 @@ def _fallback_search_plan(
     fallback_method = [
         "style transfer",
         "conditional generation",
-        "domain adaptation",
+        "feature alignment",
         "physics-guided generation",
     ]
 
@@ -134,9 +259,10 @@ def _fallback_search_plan(
     method_candidates = list(current_plan.method_terms if current_plan else [])
     exclusion_candidates = list(current_plan.exclusion_terms if current_plan else [])
 
-    topic_candidates.extend(brief.keywords_positive[:10])
-    task_candidates.extend(brief.keywords_positive[:10])
-    method_candidates.extend(brief.candidate_methods[:8])
+    positive_topic, positive_task, positive_method = _positive_keyword_buckets(brief.keywords_positive)
+    topic_candidates.extend(positive_topic)
+    task_candidates.extend(positive_task)
+    method_candidates.extend(positive_method + brief.candidate_methods[:8])
     exclusion_candidates.extend(brief.keywords_negative[:8])
 
     if feedback_text:
@@ -228,6 +354,7 @@ def _llm_search_plan_terms(
         "The downstream runner reshapes these buckets into source-specific queries, but the base structure is:\n"
         "TOPIC_TERMS AND (CONTROL_TERMS AND METHOD_TERMS)\n\n"
         "Your job is to infer concise English keyword buckets directly from the research brief and optional user feedback.\n"
+        "If the input contains long Positive/Negative Keyword lists, merge overlapping synonyms before searching.\n"
         "Do not translate Chinese input word-by-word. Infer professional search language used in papers.\n"
         "Do not output database names, whole sentences, or long natural-language phrases.\n"
         "Every term must be an English search phrase of 1 to 5 words, suitable for academic search queries.\n"
@@ -240,10 +367,10 @@ def _llm_search_plan_terms(
         "- method_terms: technical methods, modeling assumptions, constraints, representation cues.\n"
         "- exclusion_terms: short phrases that should be excluded.\n\n"
         "Target sizes:\n"
-        "- topic_terms: 4 to 6\n"
-        "- task_terms: 3 to 5\n"
-        "- method_terms: 3 to 5\n"
-        "- exclusion_terms: 0 to 4\n"
+        "- topic_terms: 3 to 4\n"
+        "- task_terms: 2 to 4\n"
+        "- method_terms: 2 to 4\n"
+        "- exclusion_terms: 0 to 8\n"
         "Use only English ASCII-friendly terms."
     )
     user_prompt = _llm_prompt_payload(brief, current_plan, feedback_text)
@@ -335,6 +462,7 @@ def build_search_plan(
     feedback_text: str = "",
     current_plan: SearchPlan | None = None,
 ) -> SearchPlan:
+    brief = compact_brief_keywords(brief)
     llm_data = _llm_search_plan_terms(
         brief=brief,
         settings=settings,

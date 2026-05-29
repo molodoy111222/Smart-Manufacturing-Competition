@@ -77,7 +77,7 @@ def render_external_tool_notes(brief: ResearchBrief, settings: AgentSettings, pr
     lines.append("## Retrieval Sources")
     lines.append("")
     lines.append("- arXiv: direct API search + PDF download")
-    lines.append("- Springer: API-assisted search when `SPRINGER_API_KEY` is configured, otherwise HTML search fallback")
+    lines.append("- Springer: API-assisted metadata search when `SPRINGER_API_KEY` is configured; HTML fallback stays disabled to avoid noisy hits")
     lines.append("")
     lines.append("## Referenced External Parser")
     lines.append("")

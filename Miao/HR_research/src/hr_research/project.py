@@ -7,7 +7,7 @@ from pathlib import Path
 from .integrations.external_tools import write_runtime_files
 from .io_utils import ensure_dir, read_yaml, slugify, timestamp_now, write_json, write_text, write_yaml
 from .models import AgentSettings, ProjectManifest, ResearchBrief, SearchPlan
-from .query_builder import render_search_queries_markdown
+from .query_builder import compact_brief_keywords, render_search_queries_markdown
 from .workflow import (
     build_interaction_contract_markdown,
     build_interaction_rounds,
@@ -132,6 +132,7 @@ def bootstrap_project(
     settings: AgentSettings,
     source_brief_path: Path | None = None,
 ) -> Path:
+    brief = compact_brief_keywords(brief)
     projects_root = root / settings.projects_dirname
     slug = slugify(brief.project_name)
     project_dir = _next_available_project_dir(projects_root, slug)

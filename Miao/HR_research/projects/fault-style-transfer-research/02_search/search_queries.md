@@ -2,10 +2,10 @@
 
 ## Search Buckets
 
-- topic_terms: fault diagnosis, condition monitoring, rotating machinery, mechanical systems, industrial systems, bearing fault diagnosis
-- task_terms: cross-domain, domain adaptation, transfer learning, few-shot learning, operating condition variation
-- method_terms: deep learning, style transfer, feature alignment, domain adversarial training, data augmentation, representation learning
-- exclusion_terms: software engineering, natural language processing, medical, wearable health, clinical notes, computer vision
+- topic_terms: fault diagnosis, bearing fault diagnosis, rotating machinery, condition monitoring
+- task_terms: cross-condition diagnosis, domain adaptation, transfer learning, operating condition variation
+- method_terms: style transfer, generative modeling, data augmentation, time-frequency analysis
+- exclusion_terms: artistic style transfer, natural image generation, face generation, medical diagnosis, speech emotion recognition, sentiment analysis, object detection, autonomous driving
 
 ## Query Shape
 
@@ -17,12 +17,12 @@
 ### arxiv
 
 - rationale: Runnable source. Use the LLM-shaped term buckets to query arXiv and download openly accessible PDFs directly.
-- query: `("fault diagnosis" OR "condition monitoring" OR "industrial systems" OR "mechanical systems" OR "rotating machinery" OR "bearing fault diagnosis") AND ((cross-domain OR "domain adaptation" OR "transfer learning" OR "few-shot learning" OR "operating condition variation") AND ("deep learning" OR "style transfer" OR "feature alignment" OR "domain adversarial training" OR "data augmentation")) NOT ("software engineering" OR "natural language processing" OR medical OR "wearable health" OR "clinical notes" OR "computer vision")`
+- query: `("fault diagnosis" OR "bearing fault diagnosis" OR "rotating machinery" OR "condition monitoring") AND (("cross-condition diagnosis" OR "domain adaptation" OR "transfer learning" OR "operating condition variation") AND ("style transfer" OR "generative modeling" OR "data augmentation" OR "time-frequency analysis")) NOT ("artistic style transfer" OR "natural image generation" OR "face generation" OR "medical diagnosis" OR "speech emotion recognition" OR "sentiment analysis" OR "object detection" OR "autonomous driving")`
 
 ### springer
 
 - rationale: Runnable source. Prefer Springer pages with accessible PDF links, using the Springer API when an API key is configured.
-- query: `("fault diagnosis" OR "condition monitoring" OR "industrial systems" OR "mechanical systems" OR "rotating machinery" OR "bearing fault diagnosis") AND ((cross-domain OR "domain adaptation" OR "transfer learning" OR "few-shot learning" OR "operating condition variation") AND ("deep learning" OR "style transfer" OR "feature alignment" OR "domain adversarial training" OR "data augmentation")) NOT ("software engineering" OR "natural language processing" OR medical OR "wearable health" OR "clinical notes" OR "computer vision")`
+- query: `("fault diagnosis" OR "bearing fault diagnosis" OR "rotating machinery" OR "condition monitoring") AND (("cross-condition diagnosis" OR "domain adaptation" OR "transfer learning" OR "operating condition variation") AND ("style transfer" OR "generative modeling" OR "data augmentation" OR "time-frequency analysis")) NOT ("artistic style transfer" OR "natural image generation" OR "face generation" OR "medical diagnosis" OR "speech emotion recognition" OR "sentiment analysis" OR "object detection" OR "autonomous driving")`
 
 ## Reading Questions
 

@@ -2,34 +2,31 @@
   "search_plan": {
     "topic_terms": [
       "fault diagnosis",
-      "condition monitoring",
+      "bearing fault diagnosis",
       "rotating machinery",
-      "mechanical systems",
-      "industrial systems",
-      "bearing fault diagnosis"
+      "condition monitoring"
     ],
     "task_terms": [
-      "cross-domain",
+      "cross-condition diagnosis",
       "domain adaptation",
       "transfer learning",
-      "few-shot learning",
       "operating condition variation"
     ],
     "method_terms": [
-      "deep learning",
       "style transfer",
-      "feature alignment",
-      "domain adversarial training",
+      "generative modeling",
       "data augmentation",
-      "representation learning"
+      "time-frequency analysis"
     ],
     "exclusion_terms": [
-      "software engineering",
-      "natural language processing",
-      "medical",
-      "wearable health",
-      "clinical notes",
-      "computer vision"
+      "artistic style transfer",
+      "natural image generation",
+      "face generation",
+      "medical diagnosis",
+      "speech emotion recognition",
+      "sentiment analysis",
+      "object detection",
+      "autonomous driving"
     ],
     "reading_questions": [
       "Which search terms should be refined first?",
@@ -44,12 +41,12 @@
     "source_queries": [
       {
         "source": "arxiv",
-        "query": "(\"fault diagnosis\" OR \"condition monitoring\" OR \"industrial systems\" OR \"mechanical systems\" OR \"rotating machinery\" OR \"bearing fault diagnosis\") AND ((cross-domain OR \"domain adaptation\" OR \"transfer learning\" OR \"few-shot learning\" OR \"operating condition variation\") AND (\"deep learning\" OR \"style transfer\" OR \"feature alignment\" OR \"domain adversarial training\" OR \"data augmentation\")) NOT (\"software engineering\" OR \"natural language processing\" OR medical OR \"wearable health\" OR \"clinical notes\" OR \"computer vision\")",
+        "query": "(\"fault diagnosis\" OR \"bearing fault diagnosis\" OR \"rotating machinery\" OR \"condition monitoring\") AND ((\"cross-condition diagnosis\" OR \"domain adaptation\" OR \"transfer learning\" OR \"operating condition variation\") AND (\"style transfer\" OR \"generative modeling\" OR \"data augmentation\" OR \"time-frequency analysis\")) NOT (\"artistic style transfer\" OR \"natural image generation\" OR \"face generation\" OR \"medical diagnosis\" OR \"speech emotion recognition\" OR \"sentiment analysis\" OR \"object detection\" OR \"autonomous driving\")",
         "rationale": "Runnable source. Use the LLM-shaped term buckets to query arXiv and download openly accessible PDFs directly."
       },
       {
         "source": "springer",
-        "query": "(\"fault diagnosis\" OR \"condition monitoring\" OR \"industrial systems\" OR \"mechanical systems\" OR \"rotating machinery\" OR \"bearing fault diagnosis\") AND ((cross-domain OR \"domain adaptation\" OR \"transfer learning\" OR \"few-shot learning\" OR \"operating condition variation\") AND (\"deep learning\" OR \"style transfer\" OR \"feature alignment\" OR \"domain adversarial training\" OR \"data augmentation\")) NOT (\"software engineering\" OR \"natural language processing\" OR medical OR \"wearable health\" OR \"clinical notes\" OR \"computer vision\")",
+        "query": "(\"fault diagnosis\" OR \"bearing fault diagnosis\" OR \"rotating machinery\" OR \"condition monitoring\") AND ((\"cross-condition diagnosis\" OR \"domain adaptation\" OR \"transfer learning\" OR \"operating condition variation\") AND (\"style transfer\" OR \"generative modeling\" OR \"data augmentation\" OR \"time-frequency analysis\")) NOT (\"artistic style transfer\" OR \"natural image generation\" OR \"face generation\" OR \"medical diagnosis\" OR \"speech emotion recognition\" OR \"sentiment analysis\" OR \"object detection\" OR \"autonomous driving\")",
         "rationale": "Runnable source. Prefer Springer pages with accessible PDF links, using the Springer API when an API key is configured."
       }
     ],
@@ -98,31 +95,32 @@
     "desired_outcomes": [],
     "keywords_positive": [
       "fault diagnosis",
-      "condition monitoring",
-      "industrial systems",
-      "mechanical systems",
-      "rotating machinery",
       "bearing fault diagnosis",
-      "cross-domain",
+      "rotating machinery",
+      "cross-condition diagnosis",
       "domain adaptation",
-      "transfer learning",
-      "few-shot learning"
+      "style transfer",
+      "generative modeling",
+      "data augmentation",
+      "time-frequency analysis"
     ],
     "keywords_negative": [
-      "software engineering",
-      "natural language processing",
-      "medical",
-      "wearable health",
-      "clinical notes",
-      "computer vision"
+      "artistic style transfer",
+      "natural image generation",
+      "face generation",
+      "medical diagnosis",
+      "speech emotion recognition",
+      "sentiment analysis",
+      "object detection",
+      "autonomous driving"
     ],
     "candidate_methods": [
-      "deep learning",
       "style transfer",
-      "feature alignment",
-      "domain adversarial training",
+      "generative modeling",
       "data augmentation",
-      "representation learning"
+      "time-frequency analysis",
+      "feature alignment",
+      "domain adversarial training"
     ],
     "available_assets": [],
     "seed_papers": [],

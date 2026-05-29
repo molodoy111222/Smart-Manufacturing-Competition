@@ -20,7 +20,6 @@ from ..project import load_project_manifest
 
 ARXIV_API_URL = "https://export.arxiv.org/api/query"
 SPRINGER_OPENACCESS_API_URL = "https://api.springernature.com/openaccess/json"
-SPRINGER_META_API_URL = "https://api.springernature.com/meta/v2/json"
 SPRINGER_SEARCH_URL = "https://link.springer.com/search"
 DEFAULT_TIMEOUT_S = 60
 HTTP_USER_AGENT = (
@@ -42,6 +41,21 @@ SPRINGER_TITLE_BLACKLIST = [
     r"\bcorrection\b",
     r"\bpreface\b",
     r"\bforeword\b",
+    r"\broad damage\b",
+    r"\bsmartphone-based\b",
+    r"\bautonomous driving\b",
+    r"\bobject detection\b",
+    r"\bimage classification\b",
+    r"\btext-to-image\b",
+    r"\bface\b",
+    r"\bportrait\b",
+    r"\bfashion\b",
+    r"\bspeech emotion\b",
+    r"\bsentiment\b",
+    r"\brecommendation system\b",
+    r"\bfinancial prediction\b",
+    r"\bsleep\b",
+    r"\bwearable\b",
 ]
 
 
@@ -144,6 +158,18 @@ def _http_get_bytes(url: str, *, headers: dict[str, str] | None = None, timeout:
         return resp.read(), content_type
 
 
+def _looks_like_pdf(payload: bytes) -> bool:
+    return payload[:1024].lstrip().startswith(b"%PDF-")
+
+
+def _path_looks_like_pdf(path: Path) -> bool:
+    try:
+        with path.open("rb") as handle:
+            return _looks_like_pdf(handle.read(1024))
+    except Exception:
+        return False
+
+
 def _extract_year(value: str) -> int | None:
     match = re.search(r"\b(20\d{2}|19\d{2})\b", str(value or ""))
     if not match:
@@ -236,10 +262,10 @@ def _springer_query_candidates(plan: SearchPlan, base_query: str) -> list[str]:
             candidates.append(cleaned)
 
     _add(base_query)
+    _add(" ".join(topic_terms[:2] + task_terms[:2] + method_terms[:1]))
     _add(" ".join(topic_terms[:2] + task_terms[:1] + method_terms[:1]))
-    _add(" ".join(topic_terms[:1] + task_terms[:1]))
-    _add(" ".join(topic_terms[:1] + method_terms[:1]))
-    _add(" ".join(topic_terms[:1]))
+    _add(" ".join(topic_terms[:2] + task_terms[:1]))
+    _add(" ".join(topic_terms[:2] + method_terms[:1]))
     return candidates
 
 
@@ -249,7 +275,7 @@ def _arxiv_search_query(plan: SearchPlan) -> str:
         group_expr = " OR ".join(f'all:"{item}"' for item in group)
         clauses.append(f"({group_expr})")
     query = " AND ".join(clauses)
-    for term in plan.exclusion_terms[:4]:
+    for term in plan.exclusion_terms[:8]:
         cleaned = _normalize_space(term)
         if cleaned:
             query += f' ANDNOT all:"{cleaned}"'
@@ -458,7 +484,12 @@ def _filter_springer_records(records: list[dict], plan: SearchPlan) -> list[dict
     return kept
 
 
-def _classify_relevance(record: dict, plan: SearchPlan) -> tuple[str, int, str]:
+def _classify_relevance(
+    record: dict,
+    plan: SearchPlan,
+    *,
+    require_downloaded_pdf: bool = False,
+) -> tuple[str, int, str]:
     title = _normalize_title_key(record.get("title", ""))
     abstract = _normalize_title_key(record.get("abstract", ""))
     combined = f"{title} {abstract}".strip()
@@ -467,6 +498,8 @@ def _classify_relevance(record: dict, plan: SearchPlan) -> tuple[str, int, str]:
         return ("noise", 0, "missing_title")
     if any(re.search(pattern, title) for pattern in SPRINGER_TITLE_BLACKLIST):
         return ("noise", 0, "title_blacklist")
+    if require_downloaded_pdf and not bool(record.get("downloaded")):
+        return ("noise", 0, "no_downloadable_pdf")
 
     exclusion_hits = _count_term_hits(combined, plan.exclusion_terms[:6])
     if exclusion_hits > 0:
@@ -498,9 +531,13 @@ def _classify_relevance(record: dict, plan: SearchPlan) -> tuple[str, int, str]:
     return ("noise", score, "default_noise")
 
 
-def _annotate_relevance(record: dict, plan: SearchPlan) -> dict:
+def _annotate_relevance(record: dict, plan: SearchPlan, *, require_downloaded_pdf: bool = False) -> dict:
     annotated = dict(record)
-    label, score, reason = _classify_relevance(annotated, plan)
+    label, score, reason = _classify_relevance(
+        annotated,
+        plan,
+        require_downloaded_pdf=require_downloaded_pdf,
+    )
     annotated["relevance_label"] = label
     annotated["relevance_score"] = score
     annotated["relevance_reason"] = reason
@@ -539,11 +576,40 @@ def _move_noise_pdf(record: dict, noise_dir: Path) -> dict:
     return updated
 
 
-def _split_and_cleanup_records(rows: list[dict], plan: SearchPlan, noise_dir: Path) -> tuple[list[dict], list[dict]]:
+def _quarantine_invalid_pdf_files(pdf_dir: Path, noise_dir: Path) -> list[Path]:
+    moved: list[Path] = []
+    if not pdf_dir.exists():
+        return moved
+
+    ensure_dir(noise_dir)
+    for src in pdf_dir.glob("*.pdf"):
+        if _path_looks_like_pdf(src):
+            continue
+
+        target = noise_dir / src.name
+        if target.resolve() != src.resolve():
+            counter = 1
+            while target.exists():
+                target = noise_dir / f"{src.stem}_{counter}{src.suffix}"
+                counter += 1
+            shutil.move(str(src), str(target))
+        else:
+            target = src
+        moved.append(target)
+    return moved
+
+
+def _split_and_cleanup_records(
+    rows: list[dict],
+    plan: SearchPlan,
+    noise_dir: Path,
+    *,
+    require_downloaded_pdf: bool = False,
+) -> tuple[list[dict], list[dict]]:
     kept: list[dict] = []
     noise: list[dict] = []
     for row in rows:
-        annotated = _annotate_relevance(row, plan)
+        annotated = _annotate_relevance(row, plan, require_downloaded_pdf=require_downloaded_pdf)
         if annotated.get("relevance_label") == "noise":
             noise.append(_move_noise_pdf(annotated, noise_dir))
         else:
@@ -553,7 +619,7 @@ def _split_and_cleanup_records(rows: list[dict], plan: SearchPlan, noise_dir: Pa
     return kept, noise
 
 
-def _search_arxiv(plan: SearchPlan, *, limit: int, progress: Callable[[str], None] | None = None) -> list[dict]:
+def _search_arxiv(plan: SearchPlan, *, limit: int, progress: Callable[[str], None] | None = None) -> list[dict] | None:
     query = _arxiv_search_query(plan)
     params = {
         "search_query": query,
@@ -588,6 +654,7 @@ def _search_arxiv(plan: SearchPlan, *, limit: int, progress: Callable[[str], Non
     if not xml_text:
         if last_exc is not None:
             _log(progress, f"[retrieve] arXiv skipped after retries: {type(last_exc).__name__}: {last_exc}")
+            return None
         return []
 
     root = ET.fromstring(xml_text)
@@ -760,10 +827,17 @@ def _download_pdf(record: dict, pdf_dir: Path) -> dict:
     title = _safe_filename(record.get("title") or "paper", max_len=72)
     out_path = pdf_dir / f"{source}_{source_id}_{title}.pdf"
 
-    if out_path.exists() and out_path.stat().st_size > 0:
+    if out_path.exists() and out_path.stat().st_size > 0 and _path_looks_like_pdf(out_path):
         record["downloaded"] = True
+        if not _normalize_space(record.get("pdf_url", "")) and pdf_candidates:
+            record["pdf_url"] = pdf_candidates[0]
         record["local_pdf_path"] = str(out_path.resolve())
         return record
+    if out_path.exists():
+        try:
+            out_path.unlink()
+        except Exception:
+            pass
 
     payload = b""
     content_type = ""
@@ -776,6 +850,8 @@ def _download_pdf(record: dict, pdf_dir: Path) -> dict:
         if not payload:
             continue
         if not pdf_url.lower().endswith(".pdf") and "pdf" not in content_type.lower():
+            continue
+        if not _looks_like_pdf(payload):
             continue
         selected_pdf_url = pdf_url
         break
@@ -824,6 +900,47 @@ def _write_metadata_csv(path: Path, rows: list[dict]) -> None:
         writer.writeheader()
         for row in rows:
             writer.writerow({key: row.get(key, "") for key in fieldnames})
+
+
+def _read_metadata_csv(path: Path) -> list[dict]:
+    if not path.exists():
+        return []
+    try:
+        with path.open("r", encoding="utf-8-sig", newline="") as handle:
+            return [dict(row) for row in csv.DictReader(handle)]
+    except Exception:
+        return []
+
+
+def _read_cached_source_rows(metadata_csv_path: Path, batch_dir: Path, sources: set[str]) -> list[dict]:
+    cached: list[dict] = []
+    seen: set[str] = set()
+
+    def _add_rows(rows: list[dict]) -> None:
+        for row in rows:
+            source = _normalize_space(row.get("source", "")).lower()
+            if source not in sources:
+                continue
+            identity = _paper_identity(row)
+            if identity in seen:
+                continue
+            seen.add(identity)
+            cached.append(row)
+
+    _add_rows(_read_metadata_csv(metadata_csv_path))
+
+    if batch_dir.exists():
+        batch_paths = sorted(batch_dir.glob("literature_batch_*.json"), key=lambda item: item.stat().st_mtime, reverse=True)
+        for batch_path in batch_paths:
+            try:
+                data = json.loads(batch_path.read_text(encoding="utf-8"))
+            except Exception:
+                continue
+            _add_rows([dict(item) for item in data.get("items", []) or [] if isinstance(item, dict)])
+            if all(any(_normalize_space(row.get("source", "")).lower() == source for row in cached) for source in sources):
+                break
+
+    return cached
 
 
 def _build_download_registry(existing: dict[str, dict], rows: list[dict]) -> dict[str, dict]:
@@ -881,6 +998,18 @@ def run_literature_pipeline(
     ensure_dir(pdf_dir)
     ensure_dir(metadata_dir)
 
+    metadata_csv_path = metadata_dir / "literature_metadata.csv"
+    noise_metadata_csv_path = metadata_dir / "literature_noise_metadata.csv"
+    registry_path = metadata_dir / "paper_download_registry.json"
+    latest_batch_path = metadata_dir / "latest_literature_batch.json"
+    batch_dir = metadata_dir / "batches"
+    noise_dir = papers_root / "noise_pdfs"
+    ensure_dir(batch_dir)
+
+    quarantined_paths = _quarantine_invalid_pdf_files(pdf_dir, noise_dir)
+    if quarantined_paths:
+        _log(progress, f"[retrieve] quarantined invalid PDF files={len(quarantined_paths)}")
+
     configured_sources = [str(bucket.source or "").strip().lower() for bucket in plan.source_queries]
     active_sources = [source for source in configured_sources if source in {"arxiv", "springer"}]
     if not active_sources:
@@ -893,6 +1022,7 @@ def run_literature_pipeline(
 
     gathered: list[dict] = []
     seen_identity: set[str] = set()
+    failed_sources: set[str] = set()
 
     for source in active_sources:
         bucket = next((item for item in plan.source_queries if str(item.source).strip().lower() == source), None)
@@ -903,8 +1033,12 @@ def run_literature_pipeline(
         if source == "arxiv":
             try:
                 records = _search_arxiv(plan, limit=per_source_limit, progress=progress)
+                if records is None:
+                    failed_sources.add(source)
+                    records = []
             except Exception as exc:
                 _log(progress, f"[retrieve] arXiv source failed and was skipped: {type(exc).__name__}: {exc}")
+                failed_sources.add(source)
                 records = []
         else:
             try:
@@ -931,19 +1065,33 @@ def run_literature_pipeline(
         if source == "arxiv":
             time.sleep(3.0)
 
+    if failed_sources:
+        cached_rows = _read_cached_source_rows(metadata_csv_path, batch_dir, failed_sources)
+        reused_count = 0
+        for row in cached_rows:
+            identity = _paper_identity(row)
+            if identity in seen_identity:
+                continue
+            seen_identity.add(identity)
+            gathered.append(row)
+            reused_count += 1
+        _log(progress, f"[retrieve] reused cached rows for failed sources={sorted(failed_sources)} | rows={reused_count}")
+
+    candidate_rows, predownload_noise_rows = _split_and_cleanup_records(gathered, plan, noise_dir)
+    if predownload_noise_rows:
+        _log(progress, f"[retrieve] pre-download noise filtered={len(predownload_noise_rows)}")
+
     downloaded_rows: list[dict] = []
-    for record in gathered[: max(plan.max_items, 1)]:
+    for record in candidate_rows[: max(plan.max_items, 1)]:
         downloaded_rows.append(_download_pdf(dict(record), pdf_dir))
 
-    metadata_csv_path = metadata_dir / "literature_metadata.csv"
-    noise_metadata_csv_path = metadata_dir / "literature_noise_metadata.csv"
-    registry_path = metadata_dir / "paper_download_registry.json"
-    latest_batch_path = metadata_dir / "latest_literature_batch.json"
-    batch_dir = metadata_dir / "batches"
-    noise_dir = papers_root / "noise_pdfs"
-    ensure_dir(batch_dir)
-
-    kept_rows, noise_rows = _split_and_cleanup_records(downloaded_rows, plan, noise_dir)
+    kept_rows, postdownload_noise_rows = _split_and_cleanup_records(
+        downloaded_rows,
+        plan,
+        noise_dir,
+        require_downloaded_pdf=True,
+    )
+    noise_rows = predownload_noise_rows + postdownload_noise_rows
 
     _write_metadata_csv(metadata_csv_path, kept_rows)
     _write_metadata_csv(noise_metadata_csv_path, noise_rows)
