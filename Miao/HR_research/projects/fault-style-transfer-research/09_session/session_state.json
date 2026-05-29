@@ -13,9 +13,9 @@
   },
   "actions": {
     "ieee_run": true,
-    "mineru_run": true,
+    "mineru_run": false,
     "papers_summarized": true,
-    "assessment_generated": false,
+    "assessment_generated": true,
     "route_adopted": false,
     "code_blueprint_generated": true,
     "writing_packet_generated": false
@@ -23,7 +23,7 @@
   "continuation_pending": false,
   "last_agent_response": "",
   "last_agent_stage": "code",
-  "last_user_text": "/codegen",
+  "last_user_text": "/run_mineru",
   "continuation_mode": "",
   "suppress_next_agent_turn": false
 }

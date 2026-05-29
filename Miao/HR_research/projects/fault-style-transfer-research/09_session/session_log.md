@@ -2042,3 +2042,11 @@ I will not generate or use the writing support packet until `07_code/code_bluepr
 
 Code blueprint generated: C:\Code\Smart-Manufacturing-Competition\Miao\HR_research\projects\fault-style-transfer-research\07_code\code_blueprint.md | ready=True | truncated=False | missing=[] | incomplete=[]
 
+## System | 2026-05-12T09:35:12
+
+MinerU runner exit=1
+parsed_dir=C:\Code\Smart-Manufacturing-Competition\Miao\HR_research\projects\fault-style-transfer-research\03_papers\parsed_markdown
+parsed_count=0
+
+(live output streamed to terminal)
+

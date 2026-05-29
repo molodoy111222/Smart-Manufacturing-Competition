@@ -11,7 +11,7 @@ This project now writes a local literature retrieval runner for arXiv and Spring
 
 ## Referenced External Parser
 
-- mineru_convert: `D:\\Smart Manufacturing Competition\\Yu\\DownloadPDF\\mineru_convert.py`
+- mineru_convert: `D:\Smart Manufacturing Competition\Yu\DownloadPDF\mineru_convert.py`
 
 ## Generated Bridge Files
 

@@ -23,5 +23,6 @@
     "route_adopted": false,
     "code_blueprint_generated": false,
     "writing_packet_generated": false
-  }
+  },
+  "suppress_next_agent_turn": false
 }

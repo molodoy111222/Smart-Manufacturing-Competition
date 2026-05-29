@@ -60,7 +60,7 @@
   "stage_status": {
     "01_scoping": "in_progress",
     "02_search": "completed",
-    "03_papers": "completed",
+    "03_papers": "failed",
     "04_reading": "completed",
     "05_synthesis": "in_progress",
     "06_ideation": "in_progress",

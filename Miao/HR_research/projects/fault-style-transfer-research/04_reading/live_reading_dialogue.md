@@ -505,3 +505,11 @@ MinerU runner exit=0
 Summarized 40 parsed papers. Digest: D:\Smart Manufacturing Competition\Tang\HR_research\projects\fault-style-transfer-research\04_reading\reading_digest.md
 Assessment: D:\Smart Manufacturing Competition\Tang\HR_research\projects\fault-style-transfer-research\05_synthesis\paper_grounded_assessment.md
 
+## System | 2026-05-12T09:35:12
+
+MinerU runner exit=1
+parsed_dir=C:\Code\Smart-Manufacturing-Competition\Miao\HR_research\projects\fault-style-transfer-research\03_papers\parsed_markdown
+parsed_count=0
+
+(live output streamed to terminal)
+
